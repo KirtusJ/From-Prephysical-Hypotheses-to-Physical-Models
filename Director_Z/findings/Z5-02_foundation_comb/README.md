@@ -52,3 +52,13 @@ Two defects found on the way. `edition/COMPUTATION/requirements.txt` pins sympy 
 **Closed item of OP-19 and OP-25 (G8-01-10, Proposition 5.2 of G8).** Read by the director against the degenerate case of a graph with fewer than three vertices, where the auxiliary graph has largest eigenvalue 1 and walk counts do not grow: the proposition's hypothesis (at least three vertices, with G8's standing "finite connected simple graph") excludes it. No defect found in a single reading; this is not a challenger run.
 
 **Blocks.** Lean is not installed in this container (`$HOME/.elan/bin` has no `lean`), so no Lean file of the edition was recompiled in this comb and Lemma C of Z5-01 is not formalized. The Yang–Mills comb is reported on [Millennium-Prize-Problems issue 1](https://github.com/KirtusJ/Millennium-Prize-Problems/issues/1#issuecomment-7422740129).
+
+## Addendum 2, 4 December 2026: Lean installed and the edition's Lean files recompiled
+
+The block above is lifted. elan and Lean 4.12.0 were installed in the container, and the Mathlib v4.12.0 cache was fetched (5134 files) into a scratch copy of `edition/COMPUTATION/Lean/Mathlib`.
+
+- Core files (`lean <file>`): `ParallelogramGroup`, `ParallelogramInt`, `SignedLineRecursion`, `ThreeLaw`: all four exit 0.
+- Mathlib files (`lake env lean <file>`): all 26 exit 0, no error line, and no `sorryAx`, `Lean.ofReduceBool` or `Lean.trustCompiler` in any axiom report. Log: `lean_rerun_mathlib_log.txt` (file, exit code, error count, flagged axioms, number of axiom reports).
+- New: Lemma C of Z5-01 is machine-checked (see that finding).
+
+Not compared: the recompiled output against the stored `.out` files line by line.
