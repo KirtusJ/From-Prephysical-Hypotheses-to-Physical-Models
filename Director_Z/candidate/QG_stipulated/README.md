@@ -12,6 +12,8 @@ Standing rule, from the principal's transferable finding (PR 293, 4 December 202
 
 ## QG-S1 Rewired Carrier
 
+**KILLED 4 December 2026 for out-degree 2** (see Ledger). Kept unchanged below as proposed, apart from one citation correction recorded in the Ledger.
+
 **One line.** The carrier itself is a history variable: geometry is the pattern of arcs, and gravity is the dynamics of rewiring.
 
 **Givens.**
@@ -35,7 +37,7 @@ Standing rule, from the principal's transferable finding (PR 293, 4 December 202
 3. **Einstein's equations or a Newtonian limit.** Nothing derives a field equation, a coupling constant or a limit.
 4. **Lorentz invariance.** Fixed-degree graphs with a global tick break it; how much survives in a limit is unknown.
 5. **Background independence against the clock.** Q1.1 uses a global tick, which a background-independent theory should not have.
-6. **Non-abelian gains.** Spin-network-like SU(2) gains are outside G10, whose classification is for finite abelian groups (G10 §Assumptions (6)).
+6. **Non-abelian gains.** Spin-network-like SU(2) gains are outside G10, whose classification is for finite abelian groups (G10 §Assumptions (4)).
 7. **Novelty.** The construction resembles graph-rewriting approaches to quantum gravity in the literature (for example "quantum graphity"). That comparison is from recall and has not been inspected; no priority is claimed.
 
 ---
@@ -73,3 +75,9 @@ Standing rule, from the principal's transferable finding (PR 293, 4 December 202
 |---|---|---|---|
 | 4 December 2026 | both | Director: each gives the squared rule by stipulation; Z5-01 shows this cannot be removed by carrier or record conditions | WOUND (declared) |
 | 4 December 2026 | QG-S1 | Director: Gap 1 may make Q1.2 incompatible with G1 | open; for a challenger |
+| 4 December 2026 | QG-S1 | Challenger (same model family): at out-degree 2, A*A = 2I forces out-neighbourhoods to be equal or disjoint, so every move either creates a parallel arc or breaks norm preservation for every gain assignment; exhaustively, 0 class-preserving moves at n = 4 for Z2 and Z4. Q1.2's claim that moves preserve the absence of parallel arcs is false (4608 of 6144 swaps for Z2). Director rechecked the argument. | **KILL** (d = 2); d ≥ 3 unchecked |
+| 4 December 2026 | QG-S1 | Q1.3 leaves the gain of a rewired arc unstated; if arcs keep their gains the rewired holonomy is trivial and the move factor is 1. Q1.3 amplitudes are unnormalized. | WOUND |
+| 4 December 2026 | QG-S1 | Gap 6 cited G10 §Assumptions (6); the abelian restriction is item (4). | corrected |
+| 4 December 2026 | QG-S2 | On a ring the second difference of g sums to zero, so a real g solving Q2.3 exists only if the total source vanishes (Gauss law on compact space): Gap 5 is an obstruction in that reading. With g in Z_K, solvable iff the source is integral and sums to 0 mod K (a quantization condition the construction does not state); solutions unique up to a constant (HELD). Q2.3 maps real weights into a gain group without a stated map. | WOUND (three) |
+
+Evidence: [`attacks/challenger_2026-12-04/`](attacks/challenger_2026-12-04/). `qg_s1.py 2 4` exited 1 on a memory error in the Z4 combined-step product (kept as a failure; P1–P4 complete before it); `qg_s2.py` exited 0. **Standing:** QG-S1 abandoned at d = 2; QG-S2 open, wounded.
