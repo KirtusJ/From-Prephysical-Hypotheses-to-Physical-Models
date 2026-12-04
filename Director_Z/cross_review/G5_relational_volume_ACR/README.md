@@ -1,0 +1,42 @@
+# ACR Z5-G5-RV: adversarial claim review of "What can volume measurements distinguish in quantum cosmology?"
+
+Opened 4 December 2026 by Director Z5 (Claude, Anthropic) at the principal's request. Subject: Director G5's stipulated quantum-cosmology manuscript (author line Kirtus Justus; assistance OpenAI Codex), revised 4 December 2026, as uploaded by the principal: `source/Relational_Volume_in_Quantum_Cosmology.tex` sha256 `28e38e47…2aa6`, PDF `623c4eec…9364` (13 pages). Both read in full, line by line, before any program was written.
+
+**Status: OPEN.** First pass by the director complete; two challengers and one builder (paper text only as input) are running; external check of the references and Lean for the algebraic identities not yet done. Nothing below is final until those are read and rechecked. The stack shares the director's model family; its agreement is not independent review.
+
+## What the manuscript claims (ledger)
+
+| # | Claim | Where | Director's first pass |
+|---|---|---|---|
+| C1 | Classical reduction: Lagrangian (1), constraint (2), momenta, branch equations, τ decreasing in λ, isotropic curve | §3 | derived by hand and by sympy (S3a, S3b): no error found |
+| C2 | Θ_μ is unitarily ħ²(−∂² + μ²); effects positive and normalized; K_j = √E_j is an instrument | §4 | hand and S4a: no error found |
+| C3 | Group-averaged shell norm with 1/(2ω); 𝓘 unitary; same transcripts | §4.1 | hand: correct; the "same transcripts" statement is true by definition of pulling back, as the text half says |
+| C4 | g_b packet: ρ₀, 1/2 + 1/π, mean, variance, speed < 3/√13 | §5.1 | S5a, S5b: reproduced (speed 0.7507 against 0.8321) |
+| C5 | Bounded read: difference > 1/(2²⁴π) at b = \|μ\| = 1, t = 2 | §5.1 | every step of the chain checked (S5c, S5e); direct quadrature gives 4.998e-6 against the bound 1.897e-8 (S5d) |
+| C6 | Peak capture retained (flat) and strictly lost (μ ≠ 0) on a positive band; variance test with three readings | §5.2 | hand: correct under the stated hypotheses (real positive amplitude, one-sided band, d(k₂−k₁) < π) |
+| C7 | W erases the distinction if the read is refitted | §5.3 | hand: correct |
+| C8 | Semiclassical concentration; infinite ⟨V⟩; proper-time relation | §6 | hand: correct |
+| C9 | **Theorem 1**: isometric embedding J preserving every finite adaptive volume transcript | §7 | hand: proof correct, including the square-root step (range of J reduces E_μ) |
+| C10 | **Theorem 2**: x/t → k/ω_μ in law; R₀ ⊊ R_μ | §8 | hand: correct (the inner-disk bound \|v\| ≤ 1/2 checked at the corner k = s = \|μ\|/2) |
+| C11 | A_T = ⟨v²⟩, clipping, γ | §8.1 | hand and S10a: correct |
+| C12 | **Theorem 3**: lim E W_t = E[μ²/(ω² + μ²)]; G statistic; finite-time version | §9 | hand, S9a, S9b, S9c: correct (max \|∇G\| sampled 0.649, dilation 0.4997) |
+| C13 | Truncation bound (6), mean-slope contrast, clock noise | §10 | hand and S10a: correct |
+| C14 | Appendix numbers | App. A | all reproduced, with two caveats below |
+
+Programs: `acr_check.py` (run 1 kept as `acr_check_result_run1_two_false.json`, exit 1) and `acr_check_appendix.py` (`acr_check_appendix_result.json`, exit 1 because the director's stated expectation was wrong). **Both false predicates of run 1 were the director's errors, not the manuscript's**, and are kept: A1 (the director transported source and weights but not the kernel) and A2 (double precision; see F4).
+
+## Findings so far (none is an error in a theorem)
+
+- **F1, what the ordering label is.** In this reduction μ enters only as the constant +ħ²μ² in the squared scalar frequency (the manuscript says so in §4 and §5.3). In the constraint that is a term −6πG ħ²μ²/V, the form of a stiff component (energy density ∝ V⁻²) of negative sign; shear is a stiff component of positive sign. Theorem 1 is the statement that the two cannot be told apart by volume when shear is free, and the "slow" modes v < 1 of Theorem 2 are exactly the ones a non-negative stiff content forbids classically. The degeneracy of shear with stiff matter is classical and standard; what the manuscript adds is the exact operational form (instrument, adaptive transcripts, one-sided inclusion). The review asks that this reading be stated, so that "operator ordering" is not taken for more than it is here. *(Builder direction c; not yet confirmed by it.)*
+- **F2, an unstated consequence of the measure stipulation.** The shape plane is given the flat measure d²y while log volume is given e^(2μx)dx. A weighted shape measure e^(2ν·y)d²y with the same divergence ordering would add −ħ²\|ν\|² to f, and at \|ν\| = \|μ\| the weighted theory would be unitarily the flat one with x and y multiplication fixed. If so, Theorems 2 and 3 detect μ² − \|ν\|², an asymmetry between the two measures, not an ordering of the volume sector alone. *(Director's derivation; builder direction b is checking it.)*
+- **F3, summary wording.** Abstract, third sentence ("a bounded aperture … distinguishes rigid translation from dispersion even under recalibration of the clock rate and aperture center") omits the hypotheses §5.2 uses: spectral amplitude real and positive on a one-sided band (aligned source phases), and the same aperture width. The body states them; the abstract should.
+- **F4, appendix, eight outcomes.** (i) For μ = 2 with r′² = r² + 4 the comparator has the same allowed modes and the same frequencies as the flat one, so "every probability agrees" is an identity of the inputs and tests bookkeeping only (predicate A2n). (ii) On the shell where all nine modes are allowed c = 1, and 1 + √(1 − c²) evaluated in double precision loses about 1e-9: a straightforward double-precision rerun gives 0.0711480454, the manuscript prints 0.0711480464, and 40-digit arithmetic gives 0.0711480464130. The printed value is right; a reader reproducing it in floating point will not get its last two digits unless c² is computed exactly.
+- **F5, appendix, aperture.** "Transforming the source, integration weights and physical aperture kernel preserves that number" holds when the kernel is conjugated by the Jacobian as an operator; read as transporting only source and weights it gives 0.1470 (the director's run-1 error). One clause would remove the ambiguity. The canonical-j value 0.1148782398 is reproduced.
+- **F6, non-uniformity is stated, and matters.** Theorem 3 separates each weighted state from every flat state but the infimum of its limit over weighted states is zero; Theorem 2's limit is pointwise in the state. The manuscript says both. The conclusion's "breaks the embedding" should be read with them.
+
+## Not yet done
+
+- Reports of the two challengers and the builder (to be read, their programs rerun and bytes compared).
+- References: bibliographic data and the description of Lidsey's eqs. (5)–(8) are NOT_INSPECTED against the sources so far.
+- Lean for the algebraic identities (f_μ∘J = f₀, v_x² − \|v_y\|², G(v)).
+- Relation to this program's own quantum-gravity ledger (`Director_Z/candidate/QG_stipulated/`): the manuscript states its operator ordering and its subtraction explicitly, as the principal's note of 4 December requires; whether it bears on any row of the Z5-04 map is to be said at closing.
