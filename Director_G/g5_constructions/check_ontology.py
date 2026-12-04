@@ -38,25 +38,25 @@ def main():
             base = lambda x: 0
             for k in FIELD:
                 shear = lambda x: HALF * k * x*x
-                if not (wigner_of_matrix_unit(a,b,shear,q,p) == (
-                    wigner_of_matrix_unit(a,b,base,q,p-k*q))):
+                lhs = wigner_of_matrix_unit(a,b,shear,q,p)
+                rhs = wigner_of_matrix_unit(a,b,base,q,p-k*q)
+                if lhs != rhs:
                     raise ValueError("quadratic shear mismatch")
-            if not (fourier_of_unit(a,b,q,p) == wigner_of_matrix_unit(
-                a,b,base,-p,q)):
+            if fourier_of_unit(a,b,q,p) != wigner_of_matrix_unit(a,b,base,-p,q):
                 raise ValueError("Fourier covariance mismatch")
     # |p=0> goes through a cubic kick, then the momentum detector.
     quantum = [element([(x**3-y**3-p*(x-y), Fraction(1,N**2))
                         for x,y in POINTS]) for p in FIELD]
     classical = [Fraction(sum((3*x*x-p) % N == 0 for x in FIELD),N)
                  for p in FIELD]
-    if not (quantum[0] == scalar(0) and classical[0] == Fraction(1,5)):
+    if quantum[0] != scalar(0) or classical[0] != Fraction(1,5):
         raise ValueError("zero-momentum record mismatch")
     if not (quantum[1] == element([(a-b, Fraction(1, N**2))
                                   for a in (0,0,0,1,4) for b in (0,0,0,1,4)])):
         raise ValueError("cubic character sum mismatch")
-    if not (quantum[1] not in [scalar(Fraction(k, N)) for k in range(N + 1)]):
+    if quantum[1] in [scalar(Fraction(k, N)) for k in range(N + 1)]:
         raise ValueError("five-address deterministic kick mismatch")
-    if not (tuple(map(sum,zip(*quantum))) == scalar(1) and sum(classical)==1):
+    if tuple(map(sum,zip(*quantum))) != scalar(1) or sum(classical) != 1:
         raise ValueError("total momentum probability mismatch")
     print("PASS: 3125 shear and 625 Fourier identities on all matrix units.")
     print("PASS: cubic momentum-zero detector: quantum 0; derivative kick 1/5.")
