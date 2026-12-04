@@ -24,6 +24,8 @@ A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-
 
 [A two-particle matching experiment](exchange_bond.md) compares symmetric, ordered and antisymmetric preparations on one shared sheet. A single measured half-turn selects all balanced sectors. Ignoring that bit reproduces the fully marked control at the two-pulse read.
 
+[Free fall and interference on one calibration](fall_and_phase.md) connects a fixed-action fringe phase to a recoil average of position second differences. A nearest-neighbour band predicts a recoil-dependent departure from the centered trajectory even with the same constant force and clock. Finite packet width can remove the fringe entirely.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
