@@ -42,3 +42,13 @@ Every theorem identifier cited in `OPEN_PROBLEMS.csv` and `READINESS.csv` exists
 ## Not done
 
 No result file was rerun with byte comparison in this comb. The generators of Ray_Error_Scaling and Degree_Two sit beside their results, but the sub-agent did not find them. The evidence behind the closed items of OP-19 and OP-25 was not checked.
+
+## Addendum, 4 December 2026 (later): byte reruns, a closed item, and blocks
+
+**Byte reruns of `edition/COMPUTATION/Baseline_Additions`.** All 33 top-level programs (`verify_*.py` and `check_Ms_bound.py`) were run by the director in a fresh directory holding only the `.py` files (Python 3.13.18, numpy 2.5.3; then sympy 1.14.0, scipy 1.18.1, mpmath 1.3.0). First pass, log in `rerun_baseline_additions_log.csv` (program, exit code, seconds): 27 exit 0 and 6 exit 1, each of the 6 on a missing module (sympy five times, scipy once). After installing the modules all 6 exit 0. Of the 33 result files, **32 are byte-identical** to the edition's. **One differs:** `Ms_Bound_Sanity.json` differs in the last one to three digits of floating-point values (for example 0.9926434918302559 against 0.9926434918302564); no predicate changes. It is kept as an outlier: the file is not reproducible to the byte across numerical library versions, and its stored copy does not record the versions used.
+
+Two defects found on the way. `edition/COMPUTATION/requirements.txt` pins sympy and mpmath but lists neither numpy nor scipy, which the programs import. The subdirectory programs (Abundance, Block_Law, Four_Gains, Mask_Reading, Multiset_Law, Vanishing_Sums, Vertex_Law) and `Computational_Material` were not rerun in this pass.
+
+**Closed item of OP-19 and OP-25 (G8-01-10, Proposition 5.2 of G8).** Read by the director against the degenerate case of a graph with fewer than three vertices, where the auxiliary graph has largest eigenvalue 1 and walk counts do not grow: the proposition's hypothesis (at least three vertices, with G8's standing "finite connected simple graph") excludes it. No defect found in a single reading; this is not a challenger run.
+
+**Blocks.** Lean is not installed in this container (`$HOME/.elan/bin` has no `lean`), so no Lean file of the edition was recompiled in this comb and Lemma C of Z5-01 is not formalized. The Yang–Mills comb is reported on [Millennium-Prize-Problems issue 1](https://github.com/KirtusJ/Millennium-Prize-Problems/issues/1#issuecomment-7422740129).
