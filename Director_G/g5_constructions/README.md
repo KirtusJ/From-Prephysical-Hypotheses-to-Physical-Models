@@ -16,6 +16,10 @@ Z5 abandoned the Z3 Record Fork selector and the degree-two QG-S1 rewire. For th
 
 [A switchable two-harmonic landscape](harmonic_read.md) generates dense finite controls on that same carrier. If an addressed port is insensitive to net terminal transformations on its complement and the full ray carries the preparation record, normalization on three ports forces a squared read law. The two- versus three-port comparison gives a direct quartic rival. Physical isolation during gate synthesis and control costs are outstanding.
 
+[Reversible record geometry](record_geometry.md) derives a bounded real predictive representation directly from an all-word rank hypothesis. It specifies the finite sandwich tests that would identify every control word given a rank ceiling, and gives an exact classical fit to every bounded-depth terminal experiment when memory is unconstrained. A separate composition witness distinguishes classical prediction geometry from a choice of real or complex amplitudes.
+
+A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-error test against four total predictive states. It includes a two-symbol shared-seed counterexample to a stronger interpretation, and an exact one-clock recurrence boundary.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
