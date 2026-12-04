@@ -15,7 +15,7 @@
 | Records and measurement | Full-history record gives the count (G8 Prop 7.1) | Any finite record forgets (Z5-03); no account of an apparatus inside the carrier |
 | Space, time, gravity | Stipulated only; QG-S1 abandoned, QG-S2 seven wounds | Everything |
 
-**Reading.** The program has reduced "why the Born rule" to one unexplained yes-or-no (count or square) on a class of carriers that is itself assumed. That is a real compression and it is not an explanation. Three of the eight rows have nothing derived at all. The honest standing is: a conditional kinematics, not an ontology.
+**Reading** (as first written; "one unexplained yes-or-no" is superseded by Updates 5 and 7 to 10 below, where row 2 holds three unexplained choices). The program has reduced "why the Born rule" to one unexplained yes-or-no (count or square) on a class of carriers that is itself assumed. That is a real compression and it is not an explanation. Three of the eight rows have nothing derived at all. The honest standing is: a conditional kinematics, not an ontology.
 
 **What would move the whole, in order.** (1) A reason for the binary choice that is not one of its three faces restated; or a proof that none exists inside this framework, which would close the route. (2) An apparatus built inside a carrier, so that "record" and "forgetting" are constructions; Z5-03 shows where that bites. (3) The classical limit with an error bound. Gravity stays parked until (1) and (2) move; building on stipulated space and time has cost two constructions in a day and taught only bookkeeping.
 

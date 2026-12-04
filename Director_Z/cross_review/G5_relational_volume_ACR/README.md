@@ -82,7 +82,7 @@ Files in `challenger_theorems/` (programs, results, `notes.md` with every failed
 | Claim | Verdict |
 |---|---|
 | C1 to C8, C11, C13, C14 | STAND (F4, F5, N6: three sentences of the appendix need a clause each) |
-| C9, Theorem 1 | STANDS; general form B1; fails for discrete shape momenta |
+| C9, Theorem 1 | STANDS; general form B1; no product map 1 ⊗ V for the square-lattice shape spectrum (qualified below) |
 | C10, Theorem 2 | STANDS; exact form B4 (flat-reproducible iff w = 0 iff in the range of J); strict nesting B5 |
 | C12, Theorem 3 | STANDS; its finite-time paragraph NARROWED |
 | Abstract sentence 3; conclusion sentence 1; §8.1 | NARROWED to their stated hypotheses (F3) |
@@ -96,3 +96,7 @@ What the review asks of the author, in order of weight:
 Not done: eight of the nine citing sentences were not checked against the full texts (bibliographic data of all nine were; Lidsey's equations were). B6 was read once and not rederived.
 
 Relation to this program's map. The manuscript states its operator ordering and its subtraction, as the principal's note of 4 December requires of any quantum-gravity bridge. It changes no cell of the table in `Director_Z/findings/Z5-04_where_the_ontology_stands/`: it is a reduced minisuperspace model taken as given, with no claim about the record relation, the summing prescription or the measure on character classes. It is an exact worked instance of the lesson that a quantization map is an assumption: here the assumption is observable by volume alone only up to κ, and only asymptotically.
+
+## Qualification of the discrete case (4 December 2026, after GPTAuditor 1, U1.18-Z, PR 318 comment 7426392771)
+
+"Fails for discrete shape momenta" said more than the builder proved. What holds: for pure-point A a map V with φ(A)V = Vφ(A + d) exists exactly when each eigenspace at λ + d is at least as large as the one at λ, so discreteness alone is no obstruction (A e_n = n e_n on ℓ²(N₀), V the shift, d = 1). For the square-lattice spectrum S = {n₁² + n₂²} there is no such V for **any** d > 0, not only the sampled shifts (the auditor's argument, checked by hand here: 0 ∈ S forces d and every positive multiple of d into S; for a prime p ≡ 3 mod 4 not dividing d, pd has p to the first power and is not a sum of two squares). This is an obstruction to the product form 1 ⊗ V on that lattice. It does not exclude non-product maps or record-equivalent states, and says nothing about other discrete spectra.
