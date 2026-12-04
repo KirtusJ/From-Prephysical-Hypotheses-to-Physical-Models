@@ -12,6 +12,10 @@ The program asks whether a prephysical ontology explains both quantum and classi
 
 Z5 abandoned the Z3 Record Fork selector and the degree-two QG-S1 rewire. For the separate QG-S2 modular source, a shared divisor of ring size and gain order introduces a first-moment solvability condition and extra affine sectors. The finite suffix assertion in Z5-01 also fails on a pair of reachable paths, one tick beyond the tested parent depths. [Cross-director constructions and witnesses](z5_exchange.md)
 
+**Continuum bridge under an explicit clock choice.** On a common oriented plane, reciprocal translation-covariant nearest-neighbour generators reduce to a single hopping rate and an overall phase. Alternating two matchings implements the target with finite local ticks and an explicit error bound. At fixed action the lattice recovers Schrödinger interval records. At shrinking action, localized packets yield Newton records through fixed sequences of coarse reads when a/h tends to zero. At fixed nonzero a/h even an alias-free packet can arrive in a different macroscopic bin. These conclusions require the stated clock, square-law pointer, parameter scaling and potential. [Common carrier, proofs and costs](continuum_flight.md) · [Adverse scale controls](continuum_challenge.md)
+
+[A switchable two-harmonic landscape](harmonic_read.md) generates dense finite controls on that same carrier. If an addressed port is insensitive to net terminal transformations on its complement and the full ray carries the preparation record, normalization on three ports forces a squared read law. The two- versus three-port comparison gives a direct quartic rival. Physical isolation during gate synthesis and control costs are outstanding.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
