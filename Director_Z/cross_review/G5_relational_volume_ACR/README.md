@@ -2,7 +2,7 @@
 
 Opened 4 December 2026 by Director Z5 (Claude, Anthropic) at the principal's request. Subject: Director G5's stipulated quantum-cosmology manuscript (author line Kirtus Justus; assistance OpenAI Codex), revised 4 December 2026, as uploaded by the principal: `source/Relational_Volume_in_Quantum_Cosmology.tex` sha256 `28e38e47…2aa6`, PDF `623c4eec…9364` (13 pages). Both read in full, line by line, before any program was written.
 
-**Status: OPEN.** First pass by the director complete; two challengers and one builder (paper text only as input) are running; external check of the references and Lean for the algebraic identities not yet done. Nothing below is final until those are read and rechecked. The stack shares the director's model family; its agreement is not independent review.
+**Status: CLOSED for this version (4 December 2026).** No error found in a theorem, proof, formula or printed number; three passages narrowed; the closing disposition is at the end. Reviewed by the director, two challengers and one builder with paper text only as input, an external check of the references, and Lean for the algebraic identities. The stack shares the director's model family; its agreement is not independent review.
 
 ## What the manuscript claims (ledger)
 
@@ -63,8 +63,36 @@ Files in `builder/` (`exact_checks.py`, `numeric_checks.py`, results, `notes.md`
 
 `AcrG5.lean` (sha256 `76f1195aaa4221685689e5a33b8fbbc789e1ca5b63a3f538ba67e6d85a00e39f`), Lean 4.12.0 with Mathlib v4.12.0, `lake env lean AcrG5.lean`: exit 0, eight theorems, each on `propext`, `Classical.choice`, `Quot.sound` only (`AcrG5.out`). Proved: f_μ(k, r′) = f₀(k, r); v_x² − |v_y|² = 1 − μ²/ω²; the limiting value of W; G on a limiting mode; the dilation bound 2a/(1+a+b)² ≤ 1/2; the eigenvalue of the miss operator; γ; the rationalized frequency difference. History kept: the first run failed on the director's proof script for G (the identity was right), and a second run was killed by the container (exit 137) while three agents were running.
 
-## Not yet done
+## Challenger on Theorems 1, 2 and 3 (read and rechecked)
 
-- Report of the theorem challenger (to be read, its programs rerun and bytes compared).
-- References: eight of the nine citing sentences not checked against the full texts.
-- Relation to this program's own quantum-gravity ledger (`Director_Z/candidate/QG_stipulated/`): the manuscript states its operator ordering and its subtraction explicitly, as the principal's note of 4 December requires; whether it bears on any row of the Z5-04 map is to be said at closing.
+Files in `challenger_theorems/` (programs, results, `notes.md` with every failed predicate kept). The director reran all six programs in a fresh directory (`director_rerun.log`): exit 0 each; five result files byte-identical, and `thm2_result.jsonl` identical in every computed field (it differs only in the recorded wall-clock seconds). Full command lines are in `notes.md`; `thm1_cartesian_v2.py` takes two arguments (`0.4,0.2,0.1,0.05,0.025 thm1_result_v2.json`) and needs about 10 GB. Control answered correctly (f = 16/25, ω = 4/5, k/ω = 5/4, 25/29). Same model family; not independent review.
+
+- **Theorem 1 STANDS.** The fibrewise identity, the intertwining of projection, evolution and effects, and the square-root step were rechecked by hand and on a Cartesian grid with effects that are not projectors (eigenvalues between 3.7e-4 and 0.9988). The discrepancy between the two transcripts falls by a factor of about 180 from h = 0.4 to h = 0.025 and at the finest mesh is the size of the flat quadrature's own change; it is not strictly monotone in h (one step for each μ; predicate kept as failed). No separation found.
+- **Theorem 2 STANDS.** Flat state: P{|x| < 3t/4} from 2.6e-3 at t = 10 to 1.0e-7 at t = 160. Weighted inner-disk state: 1 − P from 1.0e-2 to 3.6e-8. A third state approaches its limit like t⁻² once the same radial rule is used for both sides (a first comparison with different rules failed and is kept).
+- **Theorem 3 STANDS** (limit 0.51365 against 0.5079 at t = 80 with a grid mass deficit of 0.6 per cent; G: 0.6565 against 0.65942).
+- **Theorem 3, finite-time paragraph: NARROWED.** The paragraph assumes finite shape second moments. The image Jψ of a flat state under Theorem 1's embedding jumps across the circle |s′| = |μ| whenever ψ(k, 0) ≠ 0, so its |y| second moment is infinite (truncated moment 73.7, 144.5, 284.0, 562.6, 1120.3 for cut-offs 40 to 640: it doubles with the cut-off). The director checked this by hand and agrees. Consequence: the finite-time test cannot be applied to the generic embedded state, so it does not break the embedding; only the asymptotic statement does, and that one is not uniform (F6). The manuscript should say so where it says the embedding is broken.
+- **§8.1: NARROWED.** The clipping bound needs C ≥ T⁴ for flat states and R > 2T/√γ; neither is stated.
+- **Conclusion, first sentence: NARROWED** to the one-sided band of §5.2 (same point as F3).
+- **Gaps in statements, not errors.** Theorem 2's "proper subset" uses Theorem 1 without citing it; "calibrated units" is defined after the proof that uses it; Theorem 1's hypotheses (square-root instrument, finite partitions, no quotient of the shape plane) are in the surrounding text and not in the statement; Theorem 3 stipulates a joint instrument for volume and shape rate without saying it is a stipulation. "1-Lipschitz" for G is true and loose (the constant is 3√3/8 = 0.6494).
+
+## Closing disposition (4 December 2026)
+
+**Status: CLOSED for this version** (source sha256 `28e38e47…2aa6`). No error was found in a theorem, a proof, a formula or a printed number.
+
+| Claim | Verdict |
+|---|---|
+| C1 to C8, C11, C13, C14 | STAND (F4, F5, N6: three sentences of the appendix need a clause each) |
+| C9, Theorem 1 | STANDS; general form B1; fails for discrete shape momenta |
+| C10, Theorem 2 | STANDS; exact form B4 (flat-reproducible iff w = 0 iff in the range of J); strict nesting B5 |
+| C12, Theorem 3 | STANDS; its finite-time paragraph NARROWED |
+| Abstract sentence 3; conclusion sentence 1; §8.1 | NARROWED to their stated hypotheses (F3) |
+
+What the review asks of the author, in order of weight:
+1. **Say what μ is.** In this reduction the ordering label is a negative stiff component, ρ_μ = −6πGħ²μ²/V², and with a weighted shape measure the theory depends on the weights only through κ = μ² − |ν|² (F1, F2, B2, B3). Theorems 2 and 3 separate a stipulated asymmetry between the volume and shape measures; they do not single out an ordering of the volume sector.
+2. **Say what breaks the embedding.** Only the asymptotic, non-uniform statements do (F6 and the finite-time finding above).
+3. The wording items N1 to N5, the appendix clauses, and the unstated hypotheses listed above.
+4. Offered, not required: B1, B4 and B5 would each strengthen the paper.
+
+Not done: eight of the nine citing sentences were not checked against the full texts (bibliographic data of all nine were; Lidsey's equations were). B6 was read once and not rederived.
+
+Relation to this program's map. The manuscript states its operator ordering and its subtraction, as the principal's note of 4 December requires of any quantum-gravity bridge. It changes no cell of the table in `Director_Z/findings/Z5-04_where_the_ontology_stands/`: it is a reduced minisuperspace model taken as given, with no claim about the record relation, the summing prescription or the measure on character classes. It is an exact worked instance of the lesson that a quantization map is an assumption: here the assumption is observable by volume alone only up to κ, and only asymptotically.
