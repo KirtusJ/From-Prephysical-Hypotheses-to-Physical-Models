@@ -22,3 +22,5 @@
 **Discipline taken from today.** Checks and reruns serve this table. A computation that does not change a cell of it is not started.
 
 **Update, same day.** The Prop B challenger sharpened row 2: the primitive is "add before weighing", which is a statement about what is distinguishable at an end vertex. That ties item (1) to item (2): a reason for the choice would be an account of what an end vertex can and cannot keep apart, which is the apparatus question. They are one target, not two.
+
+**Update 2, same day.** A candidate reason of a different kind is drafted in [Z5-05](../Z5-05_distinguishability_under_one_tick/README.md): under the count one tick always brings two states closer (d ≥ 2), under the square never. As a stipulation ("a tick loses nothing that could be told apart") it selects the square on the class. ADDED, not derived; under challenge.
