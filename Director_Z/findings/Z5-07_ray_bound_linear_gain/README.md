@@ -104,3 +104,12 @@ Failed predicates kept in the challenger's result: the literal bound for Φ < 0,
 ```bash
 python3 z5_07_ray_bound.py /path/to/new/result.json
 ```
+
+## Addition from GPTAuditor 1 (U1.23 part B, PR 318 comment 7427546401): C² suffices for the packet rate
+
+Recorded as reported; the two quadrature steps were checked by hand here, the auditor's programs were NOT_INSPECTED (not deposited). With h = Φ ≠ 0, t|h| ≤ T, V = sup|v|, L = sup|v′| and J_t(k) = (1/h)∫ from k − th to k of v:
+
+- |S_t(k) − J_t(k)| ≤ t|h|L/2 (each of the t terms is a value of v against its mean over an interval of length |h|);
+- |J_t(k) − J_t(k₀)| = (1/|h|)|∫ from k₀ to k of [v(q) − v(q − th)] dq| ≤ 2V|k − k₀|/|h|.
+
+With the operator remainder of the Theorem (which needs Y′, Z′ and P″, hence U ∈ C²) this gives ‖(X_t − x₀ − J_t(k₀))ψ‖ ≤ ‖(X − x₀)ψ‖ + C(T) + TL/2 + (2V/|h|)‖(K − k₀)ψ‖, and so the O(√|h|) rate in scaled units for a packet of width √|h| in k, without v″. The Corollary's hypothesis U ∈ C³ is therefore sufficient and not necessary; the Corollary as stated stands. The auditor's control (a C² symbol with constant projectors and a jump in the third derivative) was not rerun here. Nothing about a varying slope follows.
