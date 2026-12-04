@@ -37,6 +37,12 @@ def main():
     allowed_survival = F(10, 16)/e_lo**4
     check(source_survival-allowed_survival > F(16,1000), "survival gap")
     check(16*e_lo**3*inner > 24, "moment lower bound")
+    # Odd-degree Maclaurin polynomial is a pointwise lower bound on exp(-8r).
+    flat_lower = sum(F((-8)**n, factorial(n)) *
+                     sum(F(10*(-1)**j*comb(4,j), n+2*j+2) for j in range(5))
+                     for n in range(36))
+    check(flat_lower-allowed_survival > F(1048, 10000), "integrated survival gap")
+    check(16*e_lo**4*flat_lower > 101, "integrated moment lower bound")
     # Normalized flat profile sqrt(5/pi)(1-r²)^2 for r<1.
     derivative_integral = 5*16*(F(1,2)-F(2,3)+F(1,4))
     check(derivative_integral == F(20,3), "flat second moment")
@@ -47,7 +53,7 @@ def main():
     print("Inverse-moment formula verified for orders 2 through 8.")
     print("31 dyadic shells checked for both divergent profiles.")
     print("Flat shape second moment = 20/3; one limiting setting forces > 24.")
-    print("Certified limiting survival gap > 0.016 under the annulus and cap.")
+    print("Full-profile integration certifies a limiting gap > 0.1048 and moment > 101.")
 
 
 if __name__ == "__main__":
