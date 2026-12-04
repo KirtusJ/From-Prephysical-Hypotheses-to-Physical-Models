@@ -7,7 +7,7 @@
 | Piece of the target | What the program has | What is missing |
 |---|---|---|
 | Kinematics: why amplitudes | Histories on a gain digraph; events as sets of histories; gains summed at end vertices (G8, G10) | Why a gain digraph, why this group, why end vertices are what is read |
-| The probability rule | Consistent multiplicative rules are exactly 0, the count, or one squared norm (G10-01-29, -31, on its class) | **The choice between count and square.** Z5-01: no carrier or record condition makes it. It is one binary primitive, with three equivalent faces: the rule sees gains, records change weights, interference exists (Prop B; proof under challenge) |
+| The probability rule | Consistent multiplicative rules are exactly 0, the count, or one squared norm (G10-01-29, -31, on its class) | **The choice between count and square.** Z5-01: no carrier or record condition makes it. It is one binary primitive: **whether histories arriving at one end vertex are added before they are weighed.** Adding first gives recording-sensitivity and interference at once; seeing the gains is a further property that needs ψ non-trivial on C₀ (Prop B as restated after its challenger; the three faces coincide only on the list of consistent rules) |
 | Complex structure | Unique complex structure on part of the space under a spectral condition (G9-01-05) | An obstruction on connected real carriers (G9-01-06); no operational complex state space |
 | Composition | Tensor product for products of carriers at equal length (G8-01-06) | Different carriers, different lengths, independent instruments |
 | Dynamics | A step operator; group velocity from holonomy (G9) | A Hamiltonian, a continuous time, why the step is norm-preserving (it is a restriction on carriers, not derived) |
@@ -20,3 +20,5 @@
 **What would move the whole, in order.** (1) A reason for the binary choice that is not one of its three faces restated; or a proof that none exists inside this framework, which would close the route. (2) An apparatus built inside a carrier, so that "record" and "forgetting" are constructions; Z5-03 shows where that bites. (3) The classical limit with an error bound. Gravity stays parked until (1) and (2) move; building on stipulated space and time has cost two constructions in a day and taught only bookkeeping.
 
 **Discipline taken from today.** Checks and reruns serve this table. A computation that does not change a cell of it is not started.
+
+**Update, same day.** The Prop B challenger sharpened row 2: the primitive is "add before weighing", which is a statement about what is distinguishable at an end vertex. That ties item (1) to item (2): a reason for the choice would be an account of what an end vertex can and cannot keep apart, which is the apparatus question. They are one target, not two.
