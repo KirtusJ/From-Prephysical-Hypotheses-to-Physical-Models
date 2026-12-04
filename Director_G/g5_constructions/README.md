@@ -32,6 +32,8 @@ A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-
 
 Within the separate gravity constructions, [clock recalibration](gravity_clock.md) preserves a two-slice bounded-aperture discriminator for an aligned isotropic preparation. [Two homogeneous shear modes](gravity_shear.md) allow a change of the unmeasured shape state that exactly duplicates every flat-order volume transcript in the weighted ordering, while weighted inner-disk states have a different limiting volume record. The scalar clock, quantum read and constraint reduction remain givens.
 
+[Stationary clock records](clock_constraint.md) carry both mechanical limits conditionally. A dephased history reproduces every clock-address record while failing coherent edge tests. On a four-edge clock, exact consistency eliminates the force; minimizing mismatch outside the constant sheet selects the conjugate weak-field pair under a separate source and energy premise.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
@@ -46,7 +48,7 @@ This crosswalk uses all gates and dependencies in the working register at aca292
 | P5 Probabilities ← P2,P4 | Quadratic laws arise under protected marginal and routing assumptions. The calculations here explicitly supply the squared read law. | Establish those premises operationally and test competing responses where their predictions differ. |
 | P6 Composition ← P5 | A shared sheet permits coherent joint dynamics. Tensor products and controlled addition are explicit in the finite model. | Derive a common reference from independent preparations and identify joint interactions. |
 | P7 Dynamics ← P6 | Signed steps and relative gains control a specified force. Quadratic finite gates have exact conjugation laws. | Derive the allowed dynamics, time scale and physical parameters for a wider force class. |
-| P8 Space and time ← P7 | Ring distance, tick and scalar time are supplied choices in their respective constructions. | Recover rods, clock and causal structure. Test locality at fixed propagation speed. |
+| P8 Space and time ← P7 | A stationary clock path reproduces the prescribed dynamics conditionally but has the same spectrum for every program. On a clock square, coherent path consistency constrains the gain sector. | Recover rods, clock and causal structure. Test locality at fixed propagation speed. |
 | P9 Hamiltonian mechanics ← P7 | Selected-band packet centers follow Newton trajectories. Prime-field quadratic transport is exact. | Establish interacting many-body correspondence, force range and the preparations physically obtainable. |
 | P10 Quantitative limit ← P3,P9 | The early and late readouts have different scaling charts on one flight. | Prove usable finite-order error and total incident-launch cost in the intended tolerance and parameter range. |
 | P11 Empirical correspondence ← P8,P10 | A loss threshold and a passive-path comparator give distinct finite instrument tests. Free-fall and atom-interferometer measurements supply an external acceleration comparison on different bodies. | Demonstrate the clock, input law, bin mapping, per-outcome efficiency floor and data on all original launches. |
