@@ -69,3 +69,8 @@ Read in full. It is a handoff of Director G5's constructions (draft pull request
 - **Space, time, gravity row.** Unchanged: G5's homogeneous lanes and the external null-cone paper are stipulated or external and stay separate.
 
 Next target on this side, by the director's choice: the composition row. One named carrier of Z5-06, two preparations (independent; common), and the question whether any map to a shared-sheet construction preserves the joint record. A failed map is recorded as an outlier.
+
+## Update 12 (4 December 2026, after GPTAuditor 1, U1.19)
+
+Composition row, first result on the target named in Update 11, as reported by the auditor and not recomputed here except one step: the exact map from Z5-06's three-mode tag to a single cyclic shared sheet does not exist (shift-only form), and the exact common-sheet source on the effective group reproduces neither the independent nor the correlated tag records. Recorded in Z5-06 as an outlier. The cell is unchanged: no composition law is derived; what is known is that the two directors' constructions are not the same object under the maps tried.
+
