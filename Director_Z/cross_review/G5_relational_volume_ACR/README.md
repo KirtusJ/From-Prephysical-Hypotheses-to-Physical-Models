@@ -59,9 +59,12 @@ Files in `builder/` (`exact_checks.py`, `numeric_checks.py`, results, `notes.md`
 - **B6, a finite-time rate (builder's proof, read once, not rederived by the director).** For smooth states compactly supported in the open cone, P{\|x\| ≥ c\|t\|} and its counterpart are bounded by [(6σ₀/δ + 54κ_v/(πδ²))/t]². The numerical test never violated it but the bound is loose, so the test is weak.
 - Failed attempts kept in `builder/notes.md`: lattice shear momenta; Chebyshev with second and fourth moments.
 
+## Lean
+
+`AcrG5.lean` (sha256 `76f1195aaa4221685689e5a33b8fbbc789e1ca5b63a3f538ba67e6d85a00e39f`), Lean 4.12.0 with Mathlib v4.12.0, `lake env lean AcrG5.lean`: exit 0, eight theorems, each on `propext`, `Classical.choice`, `Quot.sound` only (`AcrG5.out`). Proved: f_μ(k, r′) = f₀(k, r); v_x² − |v_y|² = 1 − μ²/ω²; the limiting value of W; G on a limiting mode; the dilation bound 2a/(1+a+b)² ≤ 1/2; the eigenvalue of the miss operator; γ; the rationalized frequency difference. History kept: the first run failed on the director's proof script for G (the identity was right), and a second run was killed by the container (exit 137) while three agents were running.
+
 ## Not yet done
 
 - Report of the theorem challenger (to be read, its programs rerun and bytes compared).
 - References: eight of the nine citing sentences not checked against the full texts.
-- Lean for the algebraic identities: first run, seven of eight compiled with standard axioms and one failed on the director's proof script; the corrected run was killed by the container (exit 137). To be rerun.
 - Relation to this program's own quantum-gravity ledger (`Director_Z/candidate/QG_stipulated/`): the manuscript states its operator ordering and its subtraction explicitly, as the principal's note of 4 December requires; whether it bears on any row of the Z5-04 map is to be said at closing.
