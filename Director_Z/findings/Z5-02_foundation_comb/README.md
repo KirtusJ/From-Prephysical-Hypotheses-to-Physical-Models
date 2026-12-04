@@ -62,3 +62,15 @@ The block above is lifted. elan and Lean 4.12.0 were installed in the container,
 - New: Lemma C of Z5-01 is machine-checked (see that finding).
 
 Not compared: the recompiled output against the stored `.out` files line by line.
+
+## Addendum 3, 4 December 2026: after the U3-05c audit (GPTAuditor 3, PR 318 comment 7423071506)
+
+Accepted, with what was done about each point.
+
+- **"Not named anywhere" was too strong.** For Bounded_Order_Confinement C1, C1b and Kernel_Rules_General_Followup G2b the evidence is in the result files and, by the auditor's reading, related values are in the bridge register. What was missing is a prose disposition under the predicate's identifier. Section 2 above should be read that way.
+- **Grouped labels.** Continuation_Selection S5 is two false keys (`S5_linear_gain_oscillates_and_periodic_staircase_drifts`, `S5_superlattice_bands_have_nonzero_group_velocity`), and `Block_Law/results_gauge_bl.json` has P5 false at Fourier d = q = 3 in addition to the polynomial Q4 row. The count "19 distinct predicates" in section 2 is therefore not a reliable census and is withdrawn as a count; the table rows stand.
+- **Keyed inventory.** `false_predicate_inventory.py` (run as `python3 false_predicate_inventory.py .` from the repository root, exit 0; 131 JSON files scanned, 3 unparsable and listed) writes one row per JSON value that is `false` or a string beginning FAIL/False, with file path, file SHA-256 and full key path: `false_predicate_inventory.csv.gz` (6649 rows; 3285 distinct after removing byte-identical copies). It is a raw inventory. Most rows are per-carrier data flags (Abundance and Character_Separation tables alone give 5712), not failed predicates, and **no disposition column is filled in**. Classifying each key as predicate or data, and attaching a disposition, is open work.
+- **Exit code is not a pass.** The byte reruns show that the programs reproduce their stored output, including their stored failures. Several verifiers exit 0 with failed predicates recorded (C1, C1b, E1). Nothing in the rerun turns a failed predicate into a passed one.
+- **Retry ledger.** `rerun_baseline_additions_retry.csv` (the six second-pass runs: exit code and stdout digest) and `rerun_baseline_additions_digests.csv` (33 result files: digest of the rerun, digest of the edition copy). The first-pass failures remain in `rerun_baseline_additions_log.csv`.
+- **Ms_Bound_Sanity.** The attribution of the last-digit difference to library versions is a conjecture; no controlled version comparison was made. `check_Ms_bound.py` opens its output for writing, so it must be run outside the issued tree (it was).
+- **Verifier.** A PASS of `verify_baseline.py` with the predecessor fallback is a local integrity result for what it checks; it is not a proof replay.
