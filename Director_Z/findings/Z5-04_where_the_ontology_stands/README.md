@@ -50,3 +50,7 @@ Row 2 therefore stands as: which histories are added before weighing (the record
 ## Update 8 (4 December 2026, after the challenger and GPTAuditor 2 on Z5-06)
 
 Row 2 keeps three separately unexplained choices, and Z5-06 with the auditor's additions now says how they depend on one another, for the square: (i) degree two: given a class, the finest record is forced and the class then makes no difference to weights; (ii) degree three: the finest record is forced (G/L), but the class is a choice that can change event weights beyond conjugation (Z_3 × Z_3 witness, 1 against 4); (iii) degree four: the finest record itself is not unique and two admissible records cannot always be combined (Z_2 × Z_4 witness). None of this bears on count against square.
+
+## Update 9 (4 December 2026, after GPTAuditor 2, 2-U01-W)
+
+Row 2, third choice, restated: a **measure on the admissible character classes** (every measure on U(D) is realizable by a coherent tag; position records cannot tell a coherent tag from a classical lottery with the same weights). On the degree-four witness the measure is readable from three position masks and differs in a stated number from the fair history count (1/4 total against 3/8). Keep apart: finest exact record, best imperfect record, combined record; the last is not free (norm 5/3 or 7/4 instead of 1). Selecting the measure by a guessing reward is a postulate. Count against square: still unexplained, now with one named finite experiment in which they differ under stipulated instruments.
