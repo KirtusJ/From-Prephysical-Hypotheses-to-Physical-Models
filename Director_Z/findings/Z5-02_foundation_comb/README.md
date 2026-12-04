@@ -74,3 +74,9 @@ Accepted, with what was done about each point.
 - **Retry ledger.** `rerun_baseline_additions_retry.csv` (the six second-pass runs: exit code and stdout digest) and `rerun_baseline_additions_digests.csv` (33 result files: digest of the rerun, digest of the edition copy). The first-pass failures remain in `rerun_baseline_additions_log.csv`.
 - **Ms_Bound_Sanity.** The attribution of the last-digit difference to library versions is a conjecture; no controlled version comparison was made. `check_Ms_bound.py` opens its output for writing, so it must be run outside the issued tree (it was).
 - **Verifier.** A PASS of `verify_baseline.py` with the predecessor fallback is a local integrity result for what it checks; it is not a proof replay.
+
+## Addendum 4, 4 December 2026: subdirectory programs, and where this comb stops
+
+The 37 programs in the seven subdirectories of `Baseline_Additions` were run once each as `python3 <file>` with no arguments in a scratch copy holding only `.py` and `.txt` files (`rerun_subdirectories_log.csv`). 15 exit 0, 21 exit 1, 1 timed out at 300 s (`chal_v1_timeout.py`, a kept timeout). Nine result files were reproduced and all nine are byte-identical; two more were written that have no counterpart at the same path. The 21 non-zero exits were sampled, not diagnosed: the five looked at stop on a missing argument, a missing input file that the scratch copy did not carry, or an existing-output guard. **So these 21 are NOT_RERUN, not failures and not passes.** Their documented command lines were not looked up.
+
+The comb stops here by decision. Further reruns would not change a cell of the map in [Z5-04](../Z5-04_where_the_ontology_stands/README.md). Left open and listed: these 21 programs, `Computational_Material`, and a disposition for `Block_Law` P5.
