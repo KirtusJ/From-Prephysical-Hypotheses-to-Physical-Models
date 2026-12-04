@@ -1,0 +1,22 @@
+# Z5-04: Where the total ontology stands, on one page (4 December 2026)
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance. A director's reading of the program's own results, written to keep the whole in view (principal, 4 December 2026). It claims nothing new. No gate is passed.
+
+**Target.** An explained emergence of quantum and classical mechanics from prephysical structure, with a full map.
+
+| Piece of the target | What the program has | What is missing |
+|---|---|---|
+| Kinematics: why amplitudes | Histories on a gain digraph; events as sets of histories; gains summed at end vertices (G8, G10) | Why a gain digraph, why this group, why end vertices are what is read |
+| The probability rule | Consistent multiplicative rules are exactly 0, the count, or one squared norm (G10-01-29, -31, on its class) | **The choice between count and square.** Z5-01: no carrier or record condition makes it. It is one binary primitive, with three equivalent faces: the rule sees gains, records change weights, interference exists (Prop B; proof under challenge) |
+| Complex structure | Unique complex structure on part of the space under a spectral condition (G9-01-05) | An obstruction on connected real carriers (G9-01-06); no operational complex state space |
+| Composition | Tensor product for products of carriers at equal length (G8-01-06) | Different carriers, different lengths, independent instruments |
+| Dynamics | A step operator; group velocity from holonomy (G9) | A Hamiltonian, a continuous time, why the step is norm-preserving (it is a restriction on carriers, not derived) |
+| Classical limit | Ray heuristics; exact momentum translation for gains of growing order (G10-01-05) | No error bound; fails for bounded-order gains (C1, C1b, E1 failures) |
+| Records and measurement | Full-history record gives the count (G8 Prop 7.1) | Any finite record forgets (Z5-03); no account of an apparatus inside the carrier |
+| Space, time, gravity | Stipulated only; QG-S1 abandoned, QG-S2 seven wounds | Everything |
+
+**Reading.** The program has reduced "why the Born rule" to one unexplained yes-or-no (count or square) on a class of carriers that is itself assumed. That is a real compression and it is not an explanation. Three of the eight rows have nothing derived at all. The honest standing is: a conditional kinematics, not an ontology.
+
+**What would move the whole, in order.** (1) A reason for the binary choice that is not one of its three faces restated; or a proof that none exists inside this framework, which would close the route. (2) An apparatus built inside a carrier, so that "record" and "forgetting" are constructions; Z5-03 shows where that bites. (3) The classical limit with an error bound. Gravity stays parked until (1) and (2) move; building on stipulated space and time has cost two constructions in a day and taught only bookkeeping.
+
+**Discipline taken from today.** Checks and reruns serve this table. A computation that does not change a cell of it is not started.

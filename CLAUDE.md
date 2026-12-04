@@ -108,4 +108,6 @@ The principal's process (13 November 2026) is in `Director_Z/candidate/CANDIDATE
 
 ## What to work on
 
+Keep the whole in view (principal, 4 December 2026): the one-page table in `Director_Z/findings/Z5-04_where_the_ontology_stands/README.md` is the map. Before starting a computation, rerun or audit reply, name the cell of that table it could change; if none, do not start it. Update the table when a cell changes.
+
 Choose the next research question using the open obligations and external evidence. Prefer a result that removes a hypothesis, unifies two results, checks a step already used or resolves a cross-director review. Issue an edition when the research findings warrant it.
