@@ -1,6 +1,6 @@
 # Z5-07: An error bound for the position of a ray under a linear gain
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance, 4 December 2026. **Status: working finding, not issued; under challenge.** No gate is passed. This bears on the classical-limit row of [the map](../Z5-04_where_the_ontology_stands/README.md), whose "missing" column reads "no error bound".
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance, 4 December 2026. **Status: working finding, not issued; challenged once and corrected (see the end).** No gate is passed. This bears on the classical-limit row of [the map](../Z5-04_where_the_ontology_stands/README.md), whose "missing" column reads "no error bound".
 
 ## What it is and is not
 
@@ -10,7 +10,7 @@ The method was prompted by Director G5's smooth-force estimate (continuous time,
 
 ## Setting
 
-Let U(k) be a 2×2 unitary matrix, twice continuously differentiable and 2π-periodic in k, with eigenvalues λ_a(k) = e^{−iω_a(k)}, a = ±, and **gap** g = min_k |λ_+(k) − λ_−(k)| > 0. Let P_a(k) be the spectral projections and v_a = ω_a′. On ℓ²(ℤ) ⊗ ℂ², with ψ̂(k) = Σ_x e^{−ikx} ψ(x), let U act by multiplication by U(k), let X be the position, and let M be the multiplication by e^{−iΦx}. The step is W = U M. Then (Wf)^(k) = U(k) f̂(k + Φ) and X = i∂_k.
+Let U(k) be a 2×2 unitary matrix, twice continuously differentiable and 2π-periodic in k, with eigenvalues λ_a(k) = e^{−iω_a(k)}, a = ±, and **gap** g = min_k |λ_+(k) − λ_−(k)| > 0. Let P_a(k) be the spectral projections and v_a = ω_a′. On ℓ²(ℤ) ⊗ ℂ², with ψ̂(k) = Σ_x e^{−ikx} ψ(x), let U act by multiplication by U(k), let X be the position, and let M be the multiplication by e^{−iΦx}. The step is W = U M, with Φ ≥ 0 (for Φ < 0 every Φ in the bounds below is to be read as |Φ|, and tΦ ≤ T as t|Φ| ≤ T). The labels ± are assumed to be 2π-periodic in k (no exchange of the two bands around the circle), so that P_±(K) are operators on ℓ²(ℤ) ⊗ ℂ². Then (Wf)^(k) = U(k) f̂(k + Φ) and X = i∂_k.
 
 For the step of G9 (6.1), U(k) = 2^{−1/2} [[e^{−ik}, e^{−ik}], [e^{ik}, −e^{ik}]], ω_+ = ω = arcsin(sin k/√2), ω_− = π − ω, v_± = ±cos k/√(1 + cos² k), and g = √2.
 
@@ -31,11 +31,11 @@ Here ‖·‖ on the right are suprema over k; P = P_+; Y(k) and Z(k) are the of
 
 In particular, for tΦ ≤ T the right side is at most a constant C(T) that does not depend on Φ.
 
-**Corollary (position of a packet).** If P_+(K)ψ = ψ, then for tΦ ≤ T
+**Corollary (position of a packet).** Let U be three times continuously differentiable (so that v_+″ exists). If ‖ψ‖ = 1, Xψ is in ℓ² and P_+(K)ψ = ψ, then for tΦ ≤ T
 
     ‖(X_t − x_0 − S_t^+(k_0)) ψ‖ ≤ ‖(X − x_0)ψ‖ + sup|∂_k S_t^+| · ‖(K − k_0)ψ‖ + C(T),
 
-and sup|∂_k S_t^+| ≤ 2 sup|v_+|/Φ + T sup|v_+″|/2. With a packet of width √Φ in k and 1/√Φ in position, the root-mean-square distance of the position from the ray x_0 + S_t^+(k_0), in the scaled unit Φx, is O(√Φ) uniformly for tΦ ≤ T. The ray is the solution of k̇ = −Φ, ẋ = v_+(k), sampled at integer times.
+and sup|∂_k S_t^+| ≤ 2 sup|v_+|/Φ + T sup|v_+″|/2. With a packet of width √Φ in k and 1/√Φ in position, the root-mean-square distance of the position from the ray x_0 + S_t^+(k_0), in the scaled unit Φx, is O(√Φ) uniformly for tΦ ≤ T. The ray is the discrete orbit k_s = k_{s−1} − Φ, x_s = x_{s−1} + v_+(k_s); it differs from the solution of k̇ = −Φ, ẋ = v_+(k) at integer times by at most T sup|v_+′|/2 sites (0.71 site for the step of G9 at k_0 = 0, T = 3), which is of the order of the remainder and O(Φ) in the scaled unit.
 
 ## Proof
 
@@ -81,10 +81,23 @@ Consequence for this note: the theorem above is a statement on times up to T/Φ 
 ## Scope and what is open
 
 - Linear gain only: a constant force. A gain with slowly varying slope is not covered; that is the analogue of Director G5's smooth-force estimate and needs a different argument, since M no longer acts as a translation in k.
-- First order only: the constant is of the order of one site and absorbs the connection term of G10 (7.1). The criterion of 0.02 site of G9 is not reached by this theorem. G10 Section 8 item (8), "an error bound for (7.1)", asks for the next order, with the connection kept; it stays open.
+- First order only: the remainder absorbs the connection term of G10 (7.1). The observed sup ‖R_t‖ is 1.4 to 2.9 sites for the step of G9; the proved constant is larger and grows with T and with the inverse gap (for the step of G9, C(0.5) = 3.19, C(1) = 5.72, C(3) = 23.3 by the challenger's computation; about 35 at T = 2π here; about 4200 at T = 1 for a coin with gap 0.10). The criterion of 0.02 site of G9 is not reached by this theorem. G10 Section 8 item (8), "an error bound for (7.1)", asks for the next order, with the connection kept; it stays open.
 - Two bands with a gap. The step of G9 has g = √2. Nothing is claimed for steps with band crossings.
 - Gains of bounded order remain as in the map: C1, C1b and E1 failed, and this note does not bear on them.
-- Sub-agents have not yet challenged this note. Until a challenger, a micro-review of the boundary cases (t = 1, Φ = 0, Φ a multiple of 2π) and a Lean check of Step 2's telescoping identity are done, the statement is the director's alone.
+- Challenged once (below). Not done: a Lean check of Step 2's telescoping identity; symbols that are C² and not analytic; t above 4096.
+
+## Challenger (4 December 2026)
+
+A `pcp-challenger` sub-agent, given the Setting, Statement and Proof only, with a control answered first. Same model family as the director: its agreement reduces exposure and is not independent review. Its program was rerun here in a fresh directory: exit 0, result identical to its own except the recorded command line. Files in `challenger/`.
+
+- **Theorem: stands for Φ ≥ 0.** Five gapped symbols (the step of G9, two other coins with gaps 0.59 and 0.10, an exponential symbol, a band-exchange symbol), 1,930,500 instances, no violation; the bound is attained at Φ = 0. Each proof step was checked by hand and numerically, including the direction of the shift and the order of the factors.
+- **Defect found in the statement as first written:** Φ ≥ 0 was not stated and the bound used Φ where the proof gives |Φ|. Read literally it failed for Φ < 0 (stated step, Φ = −0.3, t = 10: ‖R‖ = 2.84 against a "bound" of −1.33). Corrected in the Setting.
+- **Three hypotheses the Corollary used and did not state:** U three times differentiable; ‖ψ‖ = 1 and Xψ in ℓ²; band labels periodic over 2π (the challenger built a smooth gapped symbol whose bands exchange around the circle, for which P_+(K) is not an operator on the lattice space). Added.
+- **One sentence too strong:** "the ray is the solution of k̇ = −Φ, ẋ = v_+(k) sampled at integer times". S_t is the Euler sum and differs from the integral by up to T sup|v_+′|/2 sites (0.705 site in its example). Replaced by the discrete orbit with that difference stated.
+- **"The constant is of the order of one site"** was true only of the observed remainder for this step. Replaced by the numbers above.
+- When the gap closes the constants grow like g⁻³ and the statement does not become false with finite constants.
+
+Failed predicates kept in the challenger's result: the literal bound for Φ < 0, and "ray = solution of the differential equation".
 
 ## Rerun
 

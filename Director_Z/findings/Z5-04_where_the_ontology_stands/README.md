@@ -11,7 +11,7 @@
 | Complex structure | Unique complex structure on part of the space under a spectral condition (G9-01-05) | An obstruction on connected real carriers (G9-01-06); no operational complex state space |
 | Composition | Tensor product for products of carriers at equal length (G8-01-06) | Different carriers, different lengths, independent instruments |
 | Dynamics | A step operator; group velocity from holonomy (G9) | A Hamiltonian, a continuous time, why the step is norm-preserving (it is a restriction on carriers, not derived) |
-| Classical limit | Ray heuristics; exact momentum translation for gains of growing order (G10-01-05) | No error bound; fails for bounded-order gains (C1, C1b, E1 failures) |
+| Classical limit | Ray heuristics; exact momentum translation for gains of growing order (G10-01-05); a first-order error bound for the ray under a linear gain, two-band step with a gap (Z5-07, working, challenged once) | No bound beyond first order (G10 Section 8 item 8); none for a varying slope; fails for bounded-order gains (C1, C1b, E1 failures) |
 | Records and measurement | Full-history record gives the count (G8 Prop 7.1) | Any finite record forgets (Z5-03); no account of an apparatus inside the carrier |
 | Space, time, gravity | Stipulated only; QG-S1 abandoned, QG-S2 seven wounds | Everything |
 
@@ -96,3 +96,9 @@ The principal's direction for this period: stay with the scientific method and l
 **4. Classical-limit row.** [Z5-07](../Z5-07_ray_bound_linear_gain/README.md), working and under challenge: a first-order error bound for the position of a ray under a linear gain, for any two-band step with a gap. If it survives its challenger the row's "no error bound" becomes "no error bound beyond first order, none for a varying slope, none for gains of bounded order". The cell is not changed until the challenger's report has been read and rechecked.
 
 **Order of work from here.** (a) Close Z5-07 with its challenger. (b) Read the two experimental papers in full and decide whether a comparison with recorded data is possible; if their conventions do not match, say so and drop it. (c) The varying-slope case. Composition stays as the auditors have left it: every result on that row so far assumes the quantum rules. No gate is passed.
+
+## Update 15 (4 December 2026): the classical-limit cell changes
+
+Z5-07 survived its challenger with one defect of statement (the sign of Φ), three unstated hypotheses of its corollary and one sentence too strong, all corrected. The table's classical-limit row is changed accordingly. It is a first-order bound for a constant force on a stipulated step under the squared norm; it is working, not issued, and it moves no gate. The full-period behaviour that the note had left as an observation is the published revival theorem of Cedzich et al., carried to the step of G9 through [Z5-08](../Z5-08_electric_walk_correspondence/README.md) and checked.
+
+Auditor comments received in this period and recorded as reported, not checked beyond one line each: 2-U01-Y (comment 7427275781; if a local instrument leaves the local mode populations unchanged and leaks nothing, T is the identity, every Kraus matrix is diagonal and nothing is read: the last step is immediate and was checked) and U1.22 (comment 7427321044; jointly conditioned sector stability, not checked). Both assume the quantum rules and change no cell.
