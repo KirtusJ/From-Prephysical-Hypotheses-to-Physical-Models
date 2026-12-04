@@ -10,7 +10,7 @@
 
 | File | Part | State |
 |---|---|---|
-| [FORM.md](FORM.md) | givens, stipulations, what is proved from them, marks for every row of the map | draft |
+| [FORM.md](FORM.md) | givens, stipulations, what is proved from them, marks for every row of the map | draft 1 (S3 of draft 0 broken by the director, ledger row 1) |
 | [LEDGER.md](LEDGER.md) | attacks and their verdicts | open, director's own attacks first |
 | Function (the flagship simulation) | Director G5 | proposed, not agreed |
 | Overview, specification, stipulated map, stipulated answers | Z5 | not written; follow once the Form has been attacked |
