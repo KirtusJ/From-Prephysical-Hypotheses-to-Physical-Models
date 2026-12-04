@@ -1,0 +1,57 @@
+# Z5-08: The carrier of G9 with a linear gain is, in form, a laboratory walk
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance, 4 December 2026. **Status: working note, not issued, not challenged.** No gate is passed. It bears on OP-09 (no physical correspondence) and on row 2 of [the map](../Z5-04_where_the_ontology_stands/README.md).
+
+## Statement
+
+**Proposition (exact, checked).** Let W = U M_Φ be the step of G9 (6.1) on the signed arc digraph of the line followed after the gain M_Φ = multiplication by e^{−iΦx}, and let W_E = F S C be the "electric quantum walk" operator as written in Genske et al. (2013): C = exp(−iπσ_y/4), S the spin-dependent shift, F = multiplication by e^{iΦx}. Then U = S C σ_z, and with G the multiplication by e^{iπx/2},
+
+    (G σ_z) U (G σ_z)^{-1} = i · S C.
+
+G σ_z commutes with the position and with every multiplication operator, so for every start vector the position distributions of W^t ψ and of (W_0 M_Φ)^t (Gσ_z ψ) agree for all t, where W_0 = S C. For a start on one site in component 0 the distributions of W^t with −Φ and of W_E^t with Φ are equal; for that start the sign of Φ does not matter.
+
+*Proof.* C σ_z = 2^{−1/2}[[1,1],[1,−1]], which is the matrix of (6.1) without its shift factors. σ_z commutes with S, and S(k+π/2) = −i S(k) σ_z, so σ_z U σ_z = σ_z S C = i S(k+π/2) C; G shifts k by π/2. The final F and the initial M are phases on position eigenvectors. ∎
+
+## What was read
+
+Fetched 4 December 2026 into scratch, not stored here, read as text extractions:
+- M. Karski et al., Science 325, 174 (2009), arXiv:0907.1565: read for the operators, the start states and the statement of results. It reports a width proportional to the number of steps for the coherent walk "until, because of decoherence, they gradually turn into a random walk", and a binomial distribution when decoherence is introduced after each step.
+- M. Genske et al., Phys. Rev. Lett. 110, 190601 (2013), arXiv:1302.2094: read for the operators, Φ = 2π/8 from one site with spin up, and the statement "evidence of revivals at 8 and 16 steps", with theory "corrected for spin dephasing (10% per step)"; and for the irrational field 2π/φ, a walk that stays confined.
+
+**Not available from the text:** the measured numbers. They are in figures. No comparison with recorded data is made here.
+
+## Check
+
+`z5_08_electric_walk.py OUTFILE` (predicates before the first run; result SHA-256 `fb8ee362809c7390393c4027e9b3b22aedd90e1b666e23a23c0bb3f3e6631a72`; two runs identical apart from the recorded path).
+
+| Predicate | Outcome |
+|---|---|
+| E0 control: zero field, both models give the same variance at 20 steps, above the classical value 20 | holds: 86.32 for both |
+| E1: distributions of W_E^t and of W^t with the opposite sign of Φ agree to 1e-12, six fields, t ≤ 20 | holds; largest difference 2.2e-16 |
+| **E2 control: with the same sign they must differ** | **FAILED as fixed, and kept.** They agree to 1.7e-16. The predicate's own note covers this: from a one-site start the sign of the field is immaterial, so E1's "opposite sign" carries no content for that start |
+
+Computed for the experiment's setting (Φ = 2π/8, one site, component 0), probability of being at the start site:
+
+| steps | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|
+| square rule (ideal, no dephasing) | 0.375 | 0.883 | 0.287 | 0.593 |
+| count (binomial; the gain plays no part) | 0.375 | 0.273 | 0.226 | 0.196 |
+
+Root-mean-square width for the golden field: 2.02, 2.01, 1.60, 1.98, 2.49 at 4, 6, 8, 10, 12 steps (zero field: 2.24 to 6.53; a classical walk: 2, 2.45, 2.83, 3.16, 3.46).
+
+## Reading, with its limits
+
+1. **OP-09 is answered in one narrow sense.** There is a laboratory system whose idealised step is the step of G9 with a linear gain, exactly, with end-site records as positions of an atom. The identification is of the *form of the operator*; the units, clock and preparation are the laboratory's.
+2. **Under that identification the count is contradicted by the reports as read:** the count gives a start-site probability falling monotonically (0.375, 0.273, 0.226, 0.196) and a width growing as the square root of the steps whatever the field; the papers report revivals at 8 and 16 steps for 2π/8, confinement for the golden field, and linear growth at zero field. This rests on the papers' own words, not on their data, which were not extracted.
+3. **It explains nothing about why.** The atom is quantum matter. The square is supplied by the laboratory. The experiment also shows the count's signature returning under decoherence, which is the dependence on records that row 7 of the map has no account of.
+4. **What it gives the program** is a held-out test bed: statements of G9, G10 and Z5-07 about revival, confinement and ray position are statements about this apparatus, and a prediction that differed from the standard theory of that walk would be testable there. At present the program makes no prediction that differs from that theory, so nothing is tested that the cited theory (Cedzich et al., G10's [1]) does not already cover.
+
+## Open
+
+Read Cedzich et al. and state which results of G9 and G10 on the linear gain are already theirs. Extract the measured values if the published data are available in tabular form. Send this note to a micro-review of the proposition's boundary cases (start vectors on two components; rings instead of the line).
+
+## Rerun
+
+```bash
+python3 z5_08_electric_walk.py /path/to/new/result.json
+```
