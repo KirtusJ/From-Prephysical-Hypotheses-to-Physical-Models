@@ -44,3 +44,15 @@ Q2 of the second program is a failed design, not a failed predicate: the sample 
 ## What it changes on the map
 
 Row 2, second choice (character class): at degree two it is not an independent choice once the gain is read as far as the square allows; that was G10's signed lift and now holds for any abelian gain group. At degree three it is an independent residue at least up to conjugation, and reading cannot remove it. The first choice (count or square) is untouched: R2 says only that the square cannot survive a full record of the gain, which is Lemma C again.
+
+## After the challenger (4 December 2026)
+
+A challenger (same model family; not independent review) attacked R1–R4 from the statements alone with its own programs, in `challenger/`. The director reran both programs in a fresh directory: exit 0, result files byte-identical (`result_run1.json` sha256 `66f47864…b8e6`, `result_b_run1.json` `fd98e308…a022`; commands `python3 chal06.py 20261204 result_run1.json`, `python3 chal06b.py result_b_run1.json`). Its control was answered correctly ({1, 2}). Carried upward:
+
+- **R1, the equivalence: stands** (21060 carrier–subgroup–character triples over ten groups including non-cyclic ones and subgroups that are not summands; 999 norm-preserving; no failure either way).
+- **R1, the weights: NARROWED, and the proof given above is not the right one.** The claim holds for a start that is a basis state of the record register and for events that are diagonal in the vertex-and-register basis (whether or not they condition on the register). It fails for a start superposed over the register (witness: Z_2, gains [[0,0],[0,1]], H = {0}, ψ = 0 against 1, one step: 2.050 against 3.157). The working reason is S_(ψλ) = Λ S_ψ Λ⁻¹ with Λ = diag λ(c) for λ ∈ H^⊥, which needs neither norm-preservation nor a sum over the register. "When it does" in R1 is superfluous; "the record register is summed over" is withdrawn as the reason.
+- **R2: stands**, with wording: it is ψ·H^⊥, here all characters, that contains the trivial character. Finite vertex set assumed.
+- **R3: stands with two gaps now stated.** (1) "Readable modulo H exactly when H ⊃ L" needs U(D) non-empty in the same sentence. (2) Scope: in the samples every qualifying degree-two carrier was a union of 2 × 2 blocks (n even; no qualifier at n = 3 or 5), so R3 is a statement about those. "A sign on each generator" should read: the value −1 on each column difference is forced; no choice remains.
+- **R4: stands**; the proof does not use d = 3, only a three-term condition. Converse on what qualified: degree-three carriers whose columns share two rows only (all at n = 4) gave cosets in all 1647 cases. **New, degree four:** U(D) need not be a coset even without three-term conditions (witness over Z_2 × Z_4 in `result_b_run1.json`, U of size 3).
+- **Conjugate pair: NARROWED.** Equal weights need a real initial state (witness in the result file for a complex superposed start).
+- Failed predicates kept in the challenger's files: P1b_iii, P6_iii, P5. Not checked: Lean; G10's consistency hypotheses; connected carriers mixing two- and three-term conditions (none qualified in 60000 samples).
