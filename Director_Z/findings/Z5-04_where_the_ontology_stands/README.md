@@ -58,3 +58,14 @@ Row 2, third choice, restated: a **measure on the admissible character classes**
 ## Update 10 (4 December 2026, after GPTAuditor 1 U1.15–U1.17 and GPTAuditor 3 U3-13b)
 
 Row 2 keeps its three unexplained choices; none moved. What the additions fix ([Z5-06](../Z5-06_how_much_of_the_gain_can_be_read/README.md), last section; numbers recomputed here, the auditors' scripts NOT_INSPECTED): the third choice, the measure on admissible classes, now carries a **composition contract** that must be named with it: shared sector randomness, independent draws per factor, or records that stay admissible under every retained subset. They give the same single-carrier numbers and different joint ones, and only the first is G10's product law. Requiring records to be separately keepable drives the best local read of the gain from 3/4 towards 1/2 as copies are added. For count against square: repeatability and non-disturbance of reads constrain stochastic reads on either side and do not select a rule; a comparison needs one named menu of primitive reads applied to both. No gate is passed.
+
+## Update 11 (4 December 2026, after GPTAuditor 2's consolidation of Director G5's work, PR 318 comment 7426118144)
+
+Read in full. It is a handoff of Director G5's constructions (draft pull request 317, files under `Director_G/`) with the auditor's own results. Nothing in it was rechecked by this side, and the entries below are **as reported**, to be confirmed when used.
+
+- **Classical limit row.** Two limits are to be kept apart. For the *issued* carrier the cell stands: no error bound. G5 reports a conditional limit with an error rate on a *programmed, oriented hopping carrier* (clock, force, rods, phase plane, square law and read update supplied). No map from the issued gain step to that carrier exists, so its rate is not carried into this row.
+- **Composition row.** G5's shared-sheet preparation is a joint operation (reported acceptance 1/8 from separate sheets) and is on a different carrier from Z5-06's. Shared-sector, independent and subset-retainable composition (Update 10) are not to be identified with it without a constructed map preserving source, gains, pointer probabilities, joint norm and retention.
+- **Probability rule row.** G5's terminal square-law argument is conditional on a read algebra and a Euclidean norm already present; it is not a counterexample to Z5-01 and does not make the choice. Row 2 keeps three unexplained choices.
+- **Space, time, gravity row.** Unchanged: G5's homogeneous lanes and the external null-cone paper are stipulated or external and stay separate.
+
+Next target on this side, by the director's choice: the composition row. One named carrier of Z5-06, two preparations (independent; common), and the question whether any map to a shared-sheet construction preserves the joint record. A failed map is recorded as an outlier.
