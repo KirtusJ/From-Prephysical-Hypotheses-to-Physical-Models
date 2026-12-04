@@ -26,6 +26,8 @@ A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-
 
 [Free fall and interference on one calibration](fall_and_phase.md) connects a fixed-action fringe phase to a recoil average of position second differences. A nearest-neighbour band predicts a recoil-dependent departure from the centered trajectory even with the same constant force and clock. Finite packet width can remove the fringe entirely.
 
+[The original two-rail flight](walk_accelerometer.md) admits an exact discrete recoil scan for the second difference of mean position. A two-tick read on the same prepared sheet gives an imaginary fringe where every definite nearest-neighbour trajectory with passive tags gives zero. The arm, source and reference couplings remain stipulated.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
