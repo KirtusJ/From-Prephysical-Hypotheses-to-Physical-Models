@@ -36,6 +36,8 @@ Changing V_ref to exp(δ)V_ref translates preparation and aperture by −δ, pre
 
 Choose k-space packets as smooth bumps in **p=ħk** supported in [p₀−s,p₀+s], with p₀>0 and s proportional to √ħ in fixed reference units. Translate the initial center to x₀. A fixed normalized real bump dilated to width s has Δx=O(ħ/s), Δp=O(s). For H₀ the packet translates rigidly to x₀+τ. The rival velocity is p/√(p²+ħ²μ²); for s<p₀/2 its absolute difference from one is ≤ħ²μ²/[2(p₀−s)²]. In the Heisenberg picture x(τ)=x+τ v(p) on these packets. The RMS distance from x₀+τ is bounded by the initial RMS width plus |τ| times the velocity bound. Thus at fixed clock intervals the normalized volume converges **in probability** to exp(x₀+τ) by continuity. No moment bound for exp(x) follows. The bound ceases to be uniform near p=0 or at unbounded clock intervals. The earlier broad packet with b|μ|=1 deliberately targets the sensitive low-momentum scale and is a different preparation.
 
+[Clock and aperture recalibration](gravity_clock.md) separates rigid volume translation from dispersion with a bounded read at nonzero lapse. [Restoring homogeneous shear](gravity_shear.md) changes that conclusion for uncalibrated shape preparations. The weighted model contains an exact copy of all flat-order volume transcripts; its remaining states admit a reverse discrimination. The construction bounds single-read shear truncation error on a specified momentum range.
+
 ## Open obligations
 
 | Obligation | Evidence needed |

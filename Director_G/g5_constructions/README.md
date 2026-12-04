@@ -30,6 +30,8 @@ A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-
 
 [A five-tick sharp launch](sharp_flight.md) removes the sector-preparation premise for a pair of finite records. Two choices of an unobserved membership bit independently erase the mechanical second difference and the tagged interference contrast.
 
+Within the separate gravity constructions, [clock recalibration](gravity_clock.md) preserves a two-slice bounded-aperture discriminator for an aligned isotropic preparation. [Two homogeneous shear modes](gravity_shear.md) allow a change of the unmeasured shape state that exactly duplicates every flat-order volume transcript in the weighted ordering, while weighted inner-disk states have a different limiting volume record. The scalar clock, quantum read and constraint reduction remain givens.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)

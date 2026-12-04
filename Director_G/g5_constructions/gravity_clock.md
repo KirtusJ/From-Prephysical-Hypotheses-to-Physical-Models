@@ -1,0 +1,39 @@
+# Which volume reads distinguish a gravity ordering after recalibration?
+
+**Finding.** A particular clock label and bin center can cease to distinguish the two [stipulated homogeneous models](gravity.md) if the two instruments may assign different labels to the same event. A packet of known spectral phase gives a comparison that uses only two distinct clock slices, a fixed aperture width in log-volume, and the maximum initial capture. The shape of the packet matters. An unrestricted change of the volume observable instead gives an exact operational equivalence.
+
+## Fixed physical content
+
+In the flat representation of the two reduced models let x=log(V/V_ref), let k be its Fourier variable, and set ω₀(k)=|k| and ωₘ(k)=√(k²+m²), where m=|μ|>0. The scalar is monotone, preparations are reset for each read, and a bin has fixed half-width d in x; equivalently its two volume boundaries have a fixed ratio exp(2d). The physical clock may have an unknown common monotone recalibration, including rescaling and an origin shift. Only a nonzero scalar-time lapse between the two slices is required for the pointwise result. A change of V_ref or a drift of the bin center is an allowed translation. A constant affine change of log-volume units y=sx+c with s>0 transports d to sd and k to k/s. The probabilities are unchanged when the source, operator and complete bins are transported together.
+
+An abstract unitary T taking one measure to another preserves every probability for the triplet (Tψ, TUT⁻¹, TPT⁻¹), by cancellation in its inner product. In particular multiplication by exp(μx) in the parent construction commutes with volume-bin indicators. Under this transport the flat-order operator on the weighted space has the compensating zero-order term −ħ²μ² relative to the stipulated divergence operator. Omitting this term changes the model. It cannot be ascribed to changing measure alone.
+
+## A bounded comparison insensitive to the clock rate and bin center
+
+Choose a normalized real nonnegative Fourier amplitude g supported on [a,b] with 0<a<b, strictly positive almost everywhere on the interval. An overall translation or constant phase is harmless. The flat preparation and the rival preparation are matched in the flat representation. Choose d>0 with d(b−a)<π. For a clock lapse t and center c, the probability of a log-volume bin [c−d,c+d] is
+
+    Pω(c,t) = (d/π) ∫∫ g(k)g(l) sinc(d(k−l))
+                        cos((k−l)c−t(ω(k)−ω(l))) dk dl.
+
+This follows by integrating the modulus square of the unitary Fourier transform over the bin. Its pair weight is strictly positive almost everywhere on the square. The initial centered probability P*=Pω(0,0) is therefore an upper bound for every position of this aperture at every clock reading. Equality requires kc−tω(k) constant modulo 2π almost everywhere on [a,b]. Indeed, equality requires the cosine to be one for almost every pair. Fixing one regular l gives the assertion almost everywhere; continuity and connectedness then make the phase constant in ℝ.
+
+For the flat ordering and positive k, c=t attains P* at every clock reading. For the weighted ordering, ωₘ''(k)=m²/(k²+m²)^(3/2)>0. No c can make kc−tωₘ(k) constant for any t≠0. Hence every translated bin gives strictly less than P*. Even the supremum over centers is strictly smaller at each fixed nonzero lapse: Pω(c,t) is continuous in c and tends to zero as |c|→∞, since the probability density is integrable. A global maximum exists. This also explains why equating two centroid speeds by adjusting the clock fails to equate the full distributions.
+
+The operations are limited. If the clock or trajectory center is known well enough, the flat model's bin can simply be placed at c=t; otherwise its maximum must be found or bounded by scanning centers on independent preparations. One read of an arbitrary aperture can miss on either model. A fixed aperture width, stationary response, positive-k support of known aligned spectral phase, a way to find the initial maximum, and repeatable preparation are physical inputs. A width or efficiency varying independently at each slice can imitate loss or restoration of capture. Arbitrary monotone clocks give **no uniform positive gap**: as t tends to zero the initial aperture probability tends to P*. A calibrated lower bound on elapsed true time and control of parameter ranges and response are needed for finite-sample design. Finite comparisons hold for all d in the stated range and are invariant under translating the source together with the centers. The original finite-bin certificate retains its numerical bound only with its own absolute calibrations.
+
+## Alternative for an unknown spectral phase
+
+For positive-k packets with finite second x moment and momentum support in [a,b], write v(k)=ω′(k). On the first moment domain U†xU=x+tv(k) in scalar-time units. It follows by expanding the squared norm that
+
+    Var(x at t) = Var(x at 0) + 2t C + t² Var(v),
+    C = Re ⟨(x−⟨x⟩)ψ,(v−⟨v⟩)ψ⟩.
+
+The flat prediction is constant at every clock slice even for an unknown chirp. The weighted prediction is a strictly convex quadratic in true scalar time for any nonzero L² packet supported on a positive-k interval: v is strictly increasing there. Three distinct clock readings cannot all have the same variance. This equality test is invariant under any injective clock relabeling, any center translation at each slice and any common scale factor in the read. With unknown initial chirp two readings can coincide on either side of the minimum; choosing a packet by backward propagation from an unchirped source constructs this case. Computing variance is a separate instrument requiring tail control. The bounded aperture test avoids moment estimation by requiring more preparation information. Neither test uses a divergent mean of V.
+
+## Exact equivalence if the read may be changed without restriction
+
+Define j=sgn(k)(√(k²+m²)−m). This maps the real line bijectively to itself and preserves the two momentum branches. The Fourier-space map (Wg)(j)=√(dk/dj)g(k(j)) is unitary by change of variables; its singular Jacobian at the single point zero is harmless in L². It satisfies Wωₘ(D)W⁻¹=|j|+m on the transported domain. The common scalar phase exp(−imt) drops out of probabilities. Thus both time evolutions are operationally equivalent if every source and every effect is also relabeled by W. In particular W transports the original volume projectors to a different family. On smooth functions supported away from zero the commutator of the transported position with multiplication by j is i times the nonconstant derivative dj/dk expressed in j; the original flat position has commutator i. The transported bins cannot be a simple change of origin or affine units for the same log volume. An arbitrary gravitational ordering cannot be identified from spectra or an unrestricted refit of source and read. This equivalence pertains to this pair of reduced generators and their relational probabilities. An independent measurement of a fixed absolute scalar momentum would impose an additional constraint on the allowed equivalence.
+
+## Remaining work and replay
+
+No cosmological observation identifies the admissible class of recalibrations, verifies source phase alignment, or fixes a scalar clock and invariant volume response for these comparisons. Their root status remains conditional and the inhomogeneous-gravity obligations in the parent construction remain open. Replay the numerical controls with `python -I -B gravity_clock_check.py` in this directory. A finite momentum mesh checks time and coordinate relabeling, affine read units, the same transported-bin odds after nonlinear spectral reparameterization, and the difference if the old bin is instead redefined as the canonical j-Fourier aperture. The strict statements above follow from the integral proof; a finite mesh alone allows aliasing and recurrences.
