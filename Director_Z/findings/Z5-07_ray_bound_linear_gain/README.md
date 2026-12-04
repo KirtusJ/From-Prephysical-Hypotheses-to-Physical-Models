@@ -72,6 +72,12 @@ of norm at most 2‖Y‖ + (t−1)Φ‖Y′‖.
 
 Reported, not predicates: sup ‖R_t‖ ≈ 2√2 at every period, so the constant of the theorem is conservative by a factor of about 12. Φ times the root-mean-square distance from the ray through k_0 at a quarter period is 0.208, 0.088, 0.042 for periods 64, 256, 1024, a factor of about 2.2 for each factor 4 in Φ, as the rate √Φ predicts.
 
+## The full-period observation, explained (added the same day)
+
+The defect of 0.0000 at a full period is a published theorem and not an observation of this note. C. Cedzich, T. Rybár, A. H. Werner, A. Alberti, M. Genske and R. F. Werner, "Propagation and spectral properties of quantum walks in electric fields" (arXiv:1302.2081, fetched 4 December 2026, read for its abstract, its table of regimes and its Theorem 1; not read in full) prove a revival relation for Φ = 2πn/m. Carried to the step of G9 by the equivalence of [Z5-08](../Z5-08_electric_walk_correspondence/README.md), which brings a factor i per step, it reads: for m even, sup_k ‖Π_m(k) + 1‖ = 2·2^{−m/4}; for m odd, sup_k ‖Π_{2m}(k) − 1‖ = 2·2^{−m/2}. Checked for m = 3, 4, 5, 6, 7, 8, 16, 32, 64 (`z5_07_revival_check_v2.py`, relative error below 6e-11). **Version 1 of that check failed and is kept** (`z5_07_revival_check_v1_FAILED.json`): it used the paper's sign without the factor i^m, and asked a 400-point grid for nine digits of a supremum.
+
+Consequence for this note: the theorem above is a statement on times up to T/Φ with a constant of order one; at a full period of a rational field the true error is exponentially small in the period, which the theorem does not see. A keyword search of that paper finds no adiabatic or ray estimate, so the theorem here is not taken from it; that is a search, not a reading.
+
 ## Scope and what is open
 
 - Linear gain only: a constant force. A gain with slowly varying slope is not covered; that is the analogue of Director G5's smooth-force estimate and needs a different argument, since M no longer acts as a translation in k.
