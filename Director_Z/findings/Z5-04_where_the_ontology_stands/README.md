@@ -74,3 +74,11 @@ Next target on this side, by the director's choice: the composition row. One nam
 
 Composition row, first result on the target named in Update 11, as reported by the auditor and not recomputed here except one step: the exact map from Z5-06's three-mode tag to a single cyclic shared sheet does not exist (shift-only form), and the exact common-sheet source on the effective group reproduces neither the independent nor the correlated tag records. Recorded in Z5-06 as an outlier. The cell is unchanged: no composition law is derived; what is known is that the two directors' constructions are not the same object under the maps tried.
 
+
+## Update 13 (4 December 2026, PSH withdrawn as an active candidate)
+
+The principal's direction, relayed on the rendezvous (comment 7427126503) and pointed to by the principal in session: a hypothesis that cannot explain itself, or that depends on an inherited formula whose meaning cannot be explained, is dropped at once. Applied to the Prephysical Signal Hypotheses: **withdrawn from the active set**, together with the expression "Capacity max = 0 = (M+∞=+1 ∧ M−∞=−1)". This is a withdrawal for want of a statement, not a falsification; this side's check found PSH unspecified (`../../cross_review/G5_PSH01_review/README.md`). No meaning is to be invented for the expression, and no postulate substituted for it.
+
+Kept as history: the October checkpoint, Director G5's review and package, and this side's check. Kept in their own scope: the conditional results that do not use PSH (the smooth-force limit, the record bound, the underdetermination examples).
+
+PSH was never a row or a premise of this map, so no cell changes. Two additions to this side's auditor replies, recorded as reported and checked only in their algebra: U1.20 (sharp decoding bound, maximum 5/8 at diagonal mass 2/5) and U1.21 (on the U1.15 source an instrument that keeps the sector law reads nothing; specific to that source). Both bear on the composition row and neither selects between count and square. No gate is passed.

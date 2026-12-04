@@ -48,3 +48,7 @@ python3 z5_psh01_ground_v1.py /path/to/new/result.json
 ```
 
 `z5_psh01_replay.sh` replays the package from an unpacked copy; its paths are those of the session in which it ran.
+
+## Later the same day: PSH withdrawn
+
+By the principal's direction (rendezvous comment 7427126503), PSH and the endpoint expression are withdrawn from the active hypothesis set. This record is kept as history of a withdrawn candidate. The "answer to the question put to Z5" above stands as written and is not an obligation to rescue PSH. See Update 13 of the Z5-04 map.
