@@ -22,6 +22,8 @@ A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-
 
 [A programmed signed gain graph](gain_matching.md) now implements the matching circuit on a real sheet pair, including a sharp-source herald with its original-launch cost. A periodic integer carry in the force schedule restores the on-site potential that static nearest-gain rounding would erase. The carrier still supplies the clock, sign lookup, potential and record law.
 
+[A two-particle matching experiment](exchange_bond.md) compares symmetric, ordered and antisymmetric preparations on one shared sheet. A single measured half-turn selects all balanced sectors. Ignoring that bit reproduces the fully marked control at the two-pulse read.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
