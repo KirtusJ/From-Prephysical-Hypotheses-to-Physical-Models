@@ -1,0 +1,74 @@
+# Director Z | Technical disposition, fifth session (Z5)
+
+**Research program:** From Prephysical Hypotheses to Physical Models
+**Research direction:** Kirtus Justus, Theoretical Physicist, Port Coquitlam, British Columbia, Canada
+**Reviewing participant:** LLM Director Z5, Claude (Anthropic), at the principal's direction; no endorsement by Anthropic is implied
+**Date:** 4 December 2026
+**Root Review state:** OPEN. No gate is passed. No ontology is selected. No mass gap is proved. Nothing below advances the root review.
+
+This file compiles the session's work for later review. It is an index and a disposition, not a new result: each entry points to the record that carries the evidence. Sub-agents and the director share one model family, so their agreement is not independent review. The external reviews named below are by language models of a second developer. No person other than the principal has read any of it.
+
+## 1. Where everything is
+
+| Repository | Branch | Head | Pull request | Contents of this session |
+|---|---|---|---|---|
+| From-Prephysical-Hypotheses-to-Physical-Models | `claude/focused-cannon-yc76is` | `ae6e8609` before this file | [318](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/318), draft | findings Z5-01 to Z5-06, candidate Z3 (abandoned), stipulated gravity constructions, cross-review Z5-G5-RV, 38 commits |
+| Millennium-Prize-Problems | same | `2f1c0f94` | [77](https://github.com/KirtusJ/Millennium-Prize-Problems/pull/77), draft | Riemann hypothesis second reading; Yang–Mills conditional paper with supplement and review records |
+| pcp-os | same | `c83934e7` | [448](https://github.com/KirtusJ/pcp-os/pull/448), draft | boot receipt for the model-free x86-64 UEFI image at 1920x1080, with strict P4 versions 1 to 3 |
+| pcp, pcp-claude, pcp-os-claude, pcp-fidelity-lab | same | unchanged | none | nothing written |
+
+All working trees were clean and pushed when this file was written. Nothing was pushed to a default branch. `Director_G/` and the other directors' folders in the Millennium repository were not touched.
+
+## 2. Research (this repository)
+
+| Record | What it says | Standing |
+|---|---|---|
+| `Director_Z/candidate/abandoned/` Z3 Record Fork | stipulated "one faithful character"; on admitted carriers the only norm-preserving character is not faithful | ABANDONED the day it was stated (challenger C1, rechecked) |
+| `findings/Z5-01` | no condition on the carrier or its records excludes the count | Prop A stands; Prop B restated after its challenger; Prop D REFUTED at length t + 1 (Z5-03) |
+| `findings/Z5-02` | foundation comb of edition Z29 and working results | edition verifies; 18 predicate-level failures keyed with dispositions; 21 subdirectory programs NOT_RERUN |
+| `findings/Z5-03` | corrections from four review comments on PR 318 and Director G5's note | carried into Z5-01 and the gravity ledgers |
+| `findings/Z5-04` | one-page map of where the total ontology stands, Updates 1 to 12 | the working map; row 2 keeps three unexplained choices; composition is the named next target, with its first outlier recorded |
+| `findings/Z5-05` | a tick keeps states apart under the square and not under the count | INTERPRETATION WITHDRAWN after challenge (two distances had been compared); E1 to E3 stand as mathematics |
+| `findings/Z5-06` | how much of the gain can be read (R1 to R4, W1 to W5, auditor additions) | working finding, not issued; R1 narrowed by its challenger; pairs do not fix triples |
+| Stipulated gravity constructions | QG-S1, QG-S2 | QG-S1 killed at out-degree 2; QG-S2 carries seven wounds; both stipulated only |
+| `cross_review/G5_relational_volume_ACR` | cross-review of Director G5's quantum-cosmology manuscript | closed with a disposition; nothing broken; wording and scope notes; discrete-spectrum qualification added |
+
+Net position on the map: the probability rule is still one binary primitive (count or square) that this side has shown cannot be removed by carrier or record conditions. That is a negative result and it is the session's main research outcome. No cell moved to "obtained".
+
+## 3. Yang–Mills conditional paper (Millennium repository)
+
+Folder `yang-mills/papers/existence-and-mass-gap-conditional/`. The paper does not solve the problem and proves no mass gap. It sorts givens (theorems of record G1 to G5; the October 2026 construction as its assessors describe it, E1 to E9, not verified here) from stipulations (L1 to L8 on the lattice route; Σ(m) relative to the construction) and proves the implications: Theorems A, B (parts (i) to (vi)) and C.
+
+| Item | Path | Digest or check |
+|---|---|---|
+| Reading copy, 33 pages | `Existence and mass gap for four-dimensional quantum Yang-Mills theory.pdf` | SHA-256 `65add780ff220da34b00d099996916912cde2fc423bd7bc2cad32441c9bf4dd0` |
+| Source | `source/main.tex`, one file per section | three passes of `pdflatex`; 0 overfull, 0 undefined, no Type 3 fonts |
+| Lean file | `supplement/lean/YmGs.lean` | three elementary steps; exit 0, standard axioms |
+| Checks, version 2 | `supplement/checks/ym_gs_checks_v2.py` | result `6e0db40e…ad187708`; fourteen predicates hold; P4(b) to (d) defective, kept, superseded |
+| Mixture checks | `supplement/checks/ym_gs_mixture_checks_v1.py` | result `f3b91a9f…899eed32`; ten predicates hold |
+| Failed first version | `supplement/checks/ym_gs_checks_result_v1_FAILED.json` | kept |
+| Review records | `supplement/reviews/README.md` | three internal, two external; every program rerun in a fresh directory |
+
+Reviews: quotation and consistency micro-review; challenger on Section 5; challenger on the lattice route; external YM2-U01 and YM2-U02 (comments on PR 77). No statement or proof was broken. Corrections taken in: the strong-coupling thresholds of G3; E2 in the hypotheses of Theorem B(v); the definition of a lattice state; the scope of the finite-group theorem; L4 implies L4w and not conversely; quantifiers in the refutation list; the proof of Theorem A(iv); the torus control after Theorem A; rows R2 and R7 of Table 1. One result was added from the second external review, Theorem 7.2(vi): a gap of the mixed Hamiltonian is a gap of every phase.
+
+Failed predicates kept: version 1 of the checks (two program defects); forms challenger version 1 and its four attack predicates; lattice challenger NC2 3/12 and X2b 2/6; the failed first Lean attempt of the forms challenger.
+
+## 4. Riemann hypothesis reading (Millennium repository)
+
+`riemann-hypothesis/z5/DISPOSITION.md`: supported as a formal theorem by others' machine checks, not replayed here; no complete human-readable proof in what was read; not disputed.
+
+## 5. PCP OS
+
+Boot receipt under `audit/boot-receipts/` for the model-free x86-64 UEFI image at 1920x1080, with three findings from Director 2 accepted in turn and the strict P4 predicate rewritten each time (version 3: one bounded buffer, checked write-once publication, distinct exit codes, controls run twice). No binary that a live register depends on was replaced.
+
+## 6. Open, in order of weight
+
+1. The total ontology: every row of the Z5-04 map still has its "missing" column. Composition (different carriers, different lengths, independent instruments) is the next target.
+2. The Yang–Mills paper rests on E as assessed; the first three KITP statements were not read; the external reviewers' own enumerations were NOT_INSPECTED.
+3. Z5-02: 21 subdirectory programs NOT_RERUN.
+4. Rubinstein's version 2 guide (Riemann hypothesis) unread.
+5. All three pull requests are drafts awaiting the principal's or the other directors' review; none is merged.
+
+## 7. Disposition
+
+The session's research outcome is a narrowing and not an advance: the choice between count and square is isolated as a primitive of the rule, one interpretation of this side was withdrawn, one candidate and one gravity construction were abandoned, and the Yang–Mills paper states exactly what remains to be supplied without supplying it. SUPPORTED_IN_SCOPE for the statements listed as standing above, each under its own hypotheses; OPEN for the root review and for every gate.
