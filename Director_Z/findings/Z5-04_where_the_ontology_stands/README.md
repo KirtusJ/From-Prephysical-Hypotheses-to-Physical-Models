@@ -26,3 +26,5 @@
 **Update 2, same day.** A candidate reason of a different kind is drafted in [Z5-05](../Z5-05_distinguishability_under_one_tick/README.md): under the count one tick always brings two states closer (d ≥ 2), under the square never. As a stipulation ("a tick loses nothing that could be told apart") it selects the square on the class. ADDED, not derived; under challenge.
 
 **Update 3, same day.** Z5-05 did not survive its challenger: the separation depended on measuring the two rules with different distances, and the principle reduces to interference. Withdrawn and kept. Row 2 is unchanged: the choice is one primitive, with no non-circular reason found.
+
+**Update 4, same day.** From the reading of the announced proof of the Riemann hypothesis ([record](https://github.com/KirtusJ/Millennium-Prize-Problems/pull/77)): the count is the mean of the squares over what is not read (G8-01-09, G10-01-11), so row 2's primitive can be put as *whether the gain is read*. And quantum-looking statistics can hold with no underlying quantum system exhibited, so structure alone is not evidence of mechanism. Both are bearings, not results.
