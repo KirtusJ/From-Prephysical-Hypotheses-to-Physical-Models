@@ -2,7 +2,7 @@
 
 Kirtus Justus · Research note · 4 December 2026
 
-Two reduced quantum cosmologies can agree on every stipulated volume transcript while assigning very different resources to the preparations that produce those records. For a range of effective shifts, the volume laws of the smaller model impose a lower bound on the shape second moment of **every** exact counterpart in the larger model. A smooth flat-model preparation with shape second moment $20/3$ has no exact counterpart with finite shape second moment. Regular larger-model preparations can nevertheless approximate all its volume records arbitrarily well.
+Two reduced quantum cosmologies can agree on every stipulated volume transcript while assigning very different resources to the preparations that produce those records. For a range of effective shifts, the volume laws of the smaller model impose a lower bound on the shape second moment of **every** exact counterpart in the larger model. A continuously differentiable flat-model preparation with shape second moment $20/3$ has no exact counterpart with finite shape second moment. Regular larger-model preparations can nevertheless approximate all its volume records arbitrarily well.
 
 ## Givens and stipulations
 
