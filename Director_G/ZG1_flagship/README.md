@@ -1,0 +1,46 @@
+# Stepped Line · one walk, two predictions for position
+
+**Kirtus Justus**, research program *From Prephysical Hypotheses to Physical Models*. Simulation development and computational checks by OpenAI Codex. Claude contributed the candidate specification and the linear-gain reference analyses. This is the working simulation for the program’s temporary flagship candidate ZG1. Physical selection of the probability rule, empirical correspondence and emergence of mechanics remain open. [Joint specification](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/293#issuecomment-7427562923) · [Simulation contract fixed before the runs](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/293#issuecomment-7427594095)
+
+**First distinguishing record.** Start at site 0 on the right-moving input rail. With a linear phase slope π/4 per site, the two rules give exactly the same position law at ticks 0 through 3. At tick 4, site −2 has probability 6/16 under square and 4/16 under count. The total variation distance over all sites is exactly **1/8**. In the second preparation, a narrow band packet in a curved gain, count and square increasingly separate at the same scaled lapse. The square packet follows the prescribed ray on the four resolutions tested.
+
+![Three panels showing exact count versus square distance by tick, the two full position predictions at the finest scale, and RMS displacement from the ray](results/stepped_line.png)
+
+### Experiment
+
+One tick applies a site phase, the real balanced Hadamard coin, and a shift of the first rail to the right and the second to the left. The quantum rule coherently sums signed amplitudes before squaring and sums the two output rail probabilities. The counting rule adds the nonnegative weights of exclusive paths, assigning equal weights to the outgoing rails. Both start with the same position and rail populations. Neither rule loses or postselects terminal outcomes. The primary distance is half the sum of absolute site-probability differences.
+
+The localized linear-gain run enumerates exact amplitudes as integer polynomials in ζ₈ with common factor 2^(−t/2). Site probabilities have the form (a+b√2)/2ᵗ. The sign of each difference is determined by integer comparisons before summing total variation. A separate floating complex propagation matches the 33 full laws through tick 32 to a maximum TV discrepancy of 2.1×10⁻¹⁵. [Exact field solver](exact_field.py)
+
+For the curved-gain run let q=εx, t=1/ε ticks and V(q)=q+(1−cos q)/4. Apply exp(−iV(q)) per tick. Prepare a Gaussian exp(−εx²/2+0.3ix) on the first rail, apply the positive-band projector of the free walk, normalize, truncate beyond ⌈14/√ε⌉ sites and renormalize. This assumes a source capable of preparing the coherent projected packet. From q₀=0, k₀=0.3, update k by −εV′(q), then q by ε cos(k)/√(1+cos²(k)). Both models are compared with this same predetermined ray. [Packet and readout](packet.py)
+
+| Ticks | ε | Full position TV | RMS from ray, square | RMS from ray, count | Final population outside positive band |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 1/16 | 0.839344 | 0.179003 | 0.750320 | 5.51×10⁻⁴ |
+| 32 | 1/32 | 0.954719 | 0.124745 | 0.714783 | 1.35×10⁻⁴ |
+| 64 | 1/64 | 0.995535 | 0.087590 | 0.696469 | 3.32×10⁻⁵ |
+| 128 | 1/128 | 0.999944 | 0.061723 | 0.687161 | 8.26×10⁻⁶ |
+
+### How much of the effect comes from curvature?
+
+The two rules also disagree for a linear gain. To isolate the smaller curvature effect, remove the cosine term while keeping the packet, units and tick count fixed. At 128 ticks the square-rule mean shifts by −0.005812 when curvature is restored. The ray predicts −0.005796. The full square distributions for curved and linear gain differ by TV 0.038156. The RMS width about the curved ray is 0.061723, much larger than the curvature-induced mean shift. The mean contrast would therefore require repeated calibrated launches to resolve experimentally. The four-resolution trend gives numerical evidence over the specified horizon. No general varying-force theorem or physical data comparison is claimed.
+
+### Controls and limitations
+
+A challenge replaced the curved setting by zero curvature. The original norm, propagator-agreement and count–square checks all passed. That mutation still produced count–square TV 0.999944 at the finest scale, while the curved-versus-linear square contrast vanished. The replay now checks the declared gain settings and rejects numerically identical curvature controls. This regression check was added after the original run.
+
+- The exact localized run and the band-packet run use distinct prespecified preparations. Their distances answer separate questions about the same update and readout.
+- On the truncated packet the light cone fits strictly inside the numerical box. Doubling that box and replacing the coordinate shift by Fourier multiplication changed either complete law by less than 1.1×10⁻¹⁴ in TV. Norm drift stayed below 2.3×10⁻¹⁴.
+- Two finite cyclic phase resolutions were checked at each packet scale, M=64t and 64t². Rounding the site gain to its nearest phase changes a single step by at most π/M in operator norm and the final position law by at most min(1,tπ/M) in TV. At 128 ticks, M=1,048,576 changed the square law by 0.00000309. These are changing-order carriers across resolutions. A single microscopic phase order has not been justified.
+- The linear-gain calibration evaluates even-period and odd-double-period revival norms for ten periods and the localized-source RMS ballistic speed for five odd periods. Worst relative error for the revival norms was below 8×10⁻¹¹. Worst absolute squared-speed error was below 6×10⁻¹⁷. The independently differentiated two-band propagator also satisfied the sampled linear-ray remainder bound. Its derivative-supremum inputs come from the reference’s padded numerical mesh; this check does not certify continuum suprema. [Calibration code](calibrations.py) · [Corrected linear-gain analysis](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/0c873bcb34be29202a2eb9267f102091a7619b53/Director_Z/findings/Z5-07_ray_bound_linear_gain) · [Cedzich et al.](https://arxiv.org/abs/1302.2081)
+- The walk, gain, rail amplitudes, band preparation, geometry, clock and detector are stipulated. The laboratory correspondence concerns the linear-gain operator and uses an existing quantum system. No measured counts enter this simulation. Count remains a consistent rival pending physical calibration and discriminating data. [Laboratory correspondence](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/0c873bcb34be29202a2eb9267f102091a7619b53/Director_Z/findings/Z5-08_electric_walk_correspondence) · [Genske et al.](https://doi.org/10.1103/PhysRevLett.110.190601)
+
+### Replay and challenge
+
+Run from this directory with Python, NumPy and Matplotlib. The recorded run used Python 3.14.7, NumPy 2.5.5 and Matplotlib 3.11.2.
+
+```sh
+python flagship.py --output replay
+```
+
+The command writes a figure and a JSON record containing the exact site tables, all packet and calibration rows, tolerances and phase-resolution controls. Compare the integer fields exactly and floating outputs to their stated tolerances across platforms. A mismatch in the exact witness, an independently reproduced violation of the calibration bounds, or a resolved discrepancy from the ray after the numerical controls merits review. Every conclusion here is scoped to its preparation and observable. [Complete reference results](results/result.json)
