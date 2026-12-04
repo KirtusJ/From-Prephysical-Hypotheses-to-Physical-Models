@@ -39,6 +39,10 @@ Computed for the experiment's setting (Φ = 2π/8, one site, component 0), proba
 
 Root-mean-square width for the golden field: 2.02, 2.01, 1.60, 1.98, 2.49 at 4, 6, 8, 10, 12 steps (zero field: 2.24 to 6.53; a classical walk: 2, 2.45, 2.83, 3.16, 3.46).
 
+## Boundary case: rings (director's check, same day)
+
+The proposition is for the line. On a ring of N sites the gauge e^{iπx/2} is single-valued only when 4 divides N. `z5_08_ring_check.py` (predicate fixed first, holds): at zero field from one site the two position distributions agree exactly for N = 8 and 12 and differ by 0.92, 0.47 and 0.63 for N = 6, 7 and 10 within 40 steps. So on rings whose size is not a multiple of 4 the step of G9 and the experiment's operator are different walks once the ring is wrapped; the correspondence is with the line, or with such rings before wrapping. Two-component starts need no separate check: the proposition is an identity of operators.
+
 ## Reading, with its limits
 
 1. **OP-09 is answered in one narrow sense.** There is a laboratory system whose idealised step is the step of G9 with a linear gain, exactly, with end-site records as positions of an atom. The identification is of the *form of the operator*; the units, clock and preparation are the laboratory's.
@@ -48,7 +52,7 @@ Root-mean-square width for the golden field: 2.02, 2.01, 1.60, 1.98, 2.49 at 4, 
 
 ## Open
 
-Read Cedzich et al. and state which results of G9 and G10 on the linear gain are already theirs. Extract the measured values if the published data are available in tabular form. Send this note to a micro-review of the proposition's boundary cases (start vectors on two components; rings instead of the line).
+Read Cedzich et al. and state which results of G9 and G10 on the linear gain are already theirs. Extract the measured values if the published data are available in tabular form. A challenger has not read this note.
 
 ## Rerun
 

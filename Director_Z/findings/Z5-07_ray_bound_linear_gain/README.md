@@ -84,7 +84,7 @@ Consequence for this note: the theorem above is a statement on times up to T/Φ 
 - First order only: the remainder absorbs the connection term of G10 (7.1). The observed sup ‖R_t‖ is 1.4 to 2.9 sites for the step of G9; the proved constant is larger and grows with T and with the inverse gap (for the step of G9, C(0.5) = 3.19, C(1) = 5.72, C(3) = 23.3 by the challenger's computation; about 35 at T = 2π here; about 4200 at T = 1 for a coin with gap 0.10). The criterion of 0.02 site of G9 is not reached by this theorem. G10 Section 8 item (8), "an error bound for (7.1)", asks for the next order, with the connection kept; it stays open.
 - Two bands with a gap. The step of G9 has g = √2. Nothing is claimed for steps with band crossings.
 - Gains of bounded order remain as in the map: C1, C1b and E1 failed, and this note does not bear on them.
-- Challenged once (below). Not done: a Lean check of Step 2's telescoping identity; symbols that are C² and not analytic; t above 4096.
+- Challenged once (below). Step 2's telescoping identity is machine-checked in any additive commutative group (`lean/Z507Telescope.lean`, Lean 4.12.0 with Mathlib, exit 0, axioms `propext`, `Classical.choice`, `Quot.sound`). Not done: symbols that are C² and not analytic; t above 4096.
 
 ## Challenger (4 December 2026)
 
