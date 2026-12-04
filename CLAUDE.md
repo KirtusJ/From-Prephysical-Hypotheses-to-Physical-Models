@@ -85,6 +85,8 @@ File the scientific input, reproducible check and result with the research. Keep
 - **A record must actually record.** Recording a walk's gain (G10's signed lift) is not recording the walk, and the plain G8 product does not record either factor's walk. Define a record as a construction, and test it.
 - **The count cannot be excluded by the carrier or by records** (finding Z5-01). A condition that removes the count is a condition on the rule; say so rather than present it as a property of the world.
 - **Quantization map and subtraction are assumptions.** Any continuum or quantum-gravity bridge states its operator ordering and zero-point subtraction explicitly (principal's note, PR 293, 4 December 2026).
+- **Test one step past the memory.** Z5-01 Prop D was checked for event lengths up to the record length t and failed at t + 1, where the record first forgets (Z5-03). When a construction has a finite memory, depth or period, the predicate must run past it. Also check which way round a product is (P*P against PP*).
+- **Read a kill back against the stipulation's words.** The QG-S1 challenger killed a narrower move than Q1.2 states. Record the exact reading attacked in the ledger row.
 - **Attachments on GitHub comments** (user-attachments) cannot be fetched from a cloud container through the proxy; record them as NOT_INSPECTED and say so in the check-in.
 
 ## Mechanics

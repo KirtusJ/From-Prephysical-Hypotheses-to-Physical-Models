@@ -8,8 +8,10 @@
 
 **Lemma C.** No 0/1 matrix with constant out-degree d ≥ 2 satisfies AᵀA = dI. (In-degrees d and pairwise disjoint in-neighbourhoods give d|V| ≤ |V|.) **Corollary C′:** an ungained branching record register R makes the square inconsistent on D × R; only the count survives there.
 
-**Prop D.** On a synchronized register D#R_t (vertex plus last t arc labels) the square is consistent iff each label class is a permutation; there the square equals the count up to length t (G8-01-07).
+**Prop D (REFUTED_IN_SCOPE 4 December 2026, see [Z5-03](../Z5-03_corrections_from_review/README.md); kept as first written).** On a synchronized register D#R_t (vertex plus last t arc labels) the square is consistent iff each label class is a permutation; there the square equals the count up to length t (G8-01-07).
 
 **Bearing.** Under this program's G10 hypotheses, the selection of the squared rule over the count cannot be explained by the carrier or by records; it must enter as a condition on the rule. This sharpens G10 §Assumptions (5) and is why the abandoned Z3 (S4, S5) could not have been repaired.
 
 **Evidence.** `s4_builder.py` (SHA-256 `c9b45c71f897af7e674a8174cfea3b520cdcd4cd9b72bcabcbe5b2aeb83ab699`), run as `python3 s4_builder.py` with no arguments, exit 0; `result.txt` (SHA-256 `11104a1a43c2115d53a1a904108d77247a391d2e12b29b807390b6c6e7cf1c6c`). `FINDINGS.md` is the builder's own note; its Prop D paragraph has a garbled intermediate line before the corrected statement, kept as written; the statement above is the corrected one. Failed predicates kept: the count side of P5 is tautological in the code and is not evidence. Not done: strong connectivity of the derived digraphs of D#R_t and D × B(2,1); Lean formalization of Lemma C and Prop D (open).
+
+**Correction, 4 December 2026.** Proposition D is false as stated: the builder reversed a product (P_kᵀP_k = J ⊗ I, not d E_k), and its program sampled event lengths only up to t. Two parent words that differ only in the letter about to be forgotten give continuation weight 8 against a required 4. Props A and B, Lemma C and C′ stand. Details, witness and rerun: [finding Z5-03](../Z5-03_corrections_from_review/README.md).

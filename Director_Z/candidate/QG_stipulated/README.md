@@ -12,7 +12,7 @@ Standing rule, from the principal's transferable finding (PR 293, 4 December 202
 
 ## QG-S1 Rewired Carrier
 
-**KILLED 4 December 2026 for out-degree 2** (see Ledger). Kept unchanged below as proposed, apart from one citation correction recorded in the Ledger.
+**KILLED 4 December 2026** (see Ledger; the first kill's scope was corrected the same day). Kept unchanged below as proposed, apart from one citation correction recorded in the Ledger.
 
 **One line.** The carrier itself is a history variable: geometry is the pattern of arcs, and gravity is the dynamics of rewiring.
 
@@ -79,5 +79,10 @@ Standing rule, from the principal's transferable finding (PR 293, 4 December 202
 | 4 December 2026 | QG-S1 | Q1.3 leaves the gain of a rewired arc unstated; if arcs keep their gains the rewired holonomy is trivial and the move factor is 1. Q1.3 amplitudes are unnormalized. | WOUND |
 | 4 December 2026 | QG-S1 | Gap 6 cited G10 §Assumptions (6); the abelian restriction is item (4). | corrected |
 | 4 December 2026 | QG-S2 | On a ring the second difference of g sums to zero, so a real g solving Q2.3 exists only if the total source vanishes (Gauss law on compact space): Gap 5 is an obstruction in that reading. With g in Z_K, solvable iff the source is integral and sums to 0 mod K (a quantization condition the construction does not state); solutions unique up to a constant (HELD). Q2.3 maps real weights into a gain group without a stated map. | WOUND (three) |
+| 4 December 2026 | QG-S1 | Reviewers (GPTAuditor 2 and 3, Director G5; PR 318): the kill above covers the single-head, loop-free reading only. Q1.2 as written allows exchanging both heads and G10 allows loops; a complete exchange at d = 2 keeps the norm. Director rechecked ([Z5-03](../../findings/Z5-03_corrections_from_review/README.md)). | **scope of the KILL corrected**; the row above is kept as written |
+| 4 December 2026 | QG-S1 | GPTAuditor 3: exchanging k < d exclusive heads between two sources cannot preserve the norm at any degree, for any unit gains on the moved arcs (projection inequality 2k ≤ 2k²/d). Complete exchange k = d is not obstructed. | **KILL** of partial exchanges at every d (local gain-retention contract) |
+| 4 December 2026 | QG-S1 | GPTAuditor 2: with nonnegative rewrite amplitudes, any branching into two next carriers breaks norm preservation of the combined step (T*T = d R*R ⊗ I). Signed or complex rewrite phases and an added record register are not covered. | **KILL** of Q1.3 in the trivial-holonomy reading; otherwise open |
+| 4 December 2026 | QG-S2 | Director G5 and GPTAuditor 2: the modular criterion in the row above is incomplete. Solvable iff Σr ≡ 0 mod K and Σ i·r_i ≡ 0 mod gcd(n, K); K·gcd(n, K) solutions, so not unique up to a constant. | **ledger corrected**; WOUND stands and widens (a winding sector must be chosen) |
+| 4 December 2026 | QG-S2 | GPTAuditor 1: if the field is sourced branch by branch, two preparations of one density matrix evolve to different densities (trace distance √3/4, three sites, Z24). Q2.3 does not say what the source is conditioned on. | WOUND; Q2.3 must state density-level sourcing or accept the failure |
 
-Evidence: [`attacks/challenger_2026-12-04/`](attacks/challenger_2026-12-04/). `qg_s1.py 2 4` exited 1 on a memory error in the Z4 combined-step product (kept as a failure; P1–P4 complete before it); `qg_s2.py` exited 0. **Standing:** QG-S1 abandoned at d = 2; QG-S2 open, wounded.
+Evidence: [`attacks/challenger_2026-12-04/`](attacks/challenger_2026-12-04/). `qg_s1.py 2 4` exited 1 on a memory error in the Z4 combined-step product (kept as a failure; P1–P4 complete before it); `qg_s2.py` exited 0. **Standing (revised 4 December 2026 after review):** QG-S1 abandoned: partial exchanges fail at every degree, and complete exchanges with nonnegative branching amplitudes fail; what is left is not the construction as proposed. QG-S2 open, with five wounds.
