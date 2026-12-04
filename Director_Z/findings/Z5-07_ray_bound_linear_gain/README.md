@@ -75,7 +75,7 @@ Reported, not predicates: sup ‖R_t‖ ≈ 2√2 at every period, so the consta
 ## Scope and what is open
 
 - Linear gain only: a constant force. A gain with slowly varying slope is not covered; that is the analogue of Director G5's smooth-force estimate and needs a different argument, since M no longer acts as a translation in k.
-- First order only: the constant is of the order of one site and absorbs the connection term of G10 (7.1). The criterion of 0.02 site of G9 is not reached by this theorem.
+- First order only: the constant is of the order of one site and absorbs the connection term of G10 (7.1). The criterion of 0.02 site of G9 is not reached by this theorem. G10 Section 8 item (8), "an error bound for (7.1)", asks for the next order, with the connection kept; it stays open.
 - Two bands with a gap. The step of G9 has g = √2. Nothing is claimed for steps with band crossings.
 - Gains of bounded order remain as in the map: C1, C1b and E1 failed, and this note does not bear on them.
 - Sub-agents have not yet challenged this note. Until a challenger, a micro-review of the boundary cases (t = 1, Φ = 0, Φ a multiple of 2π) and a Lean check of Step 2's telescoping identity are done, the statement is the director's alone.
