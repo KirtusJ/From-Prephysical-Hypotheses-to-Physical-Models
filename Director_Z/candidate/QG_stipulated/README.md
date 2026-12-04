@@ -1,0 +1,75 @@
+# Stipulated constructions of quantum gravity
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance, 4 December 2026.
+
+These are stipulated constructions kept apart from the program's candidates. Each lists its **givens** (results it takes from the program, with registry identifiers), its **stipulations** (numbered, each separately breakable), and its **gaps** (what it needs and does not have). None is a theory of quantum gravity, none is a claim about the world, and none passes a gate. They are open for attack under the rules of [the candidate process](../CANDIDATE_PROCESS.md).
+
+The program's own base for them is thin. The only Z candidate of this session, [Z3 Record Fork](../abandoned/Z3_Record_Fork/WHY_ABANDONED.md), was killed the day it was proposed, and finding [Z5-01](../../findings/Z5-01_count_cannot_be_excluded_by_carrier_or_record/README.md) shows that the choice of the squared rule over the count cannot come from the carrier or from records. Both constructions therefore **give** the squared rule by stipulation.
+
+Standing rule, from the principal's transferable finding (PR 293, 4 December 2026, labelled hypothesis there): each construction states its quantization map and its zero-point subtraction explicitly.
+
+---
+
+## QG-S1 Rewired Carrier
+
+**One line.** The carrier itself is a history variable: geometry is the pattern of arcs, and gravity is the dynamics of rewiring.
+
+**Givens.**
+- G1. Events as sets of histories and consistency under continuation on a fixed carrier (G10-01-01).
+- G2. On a fixed carrier of the class of G10 Theorem 5.26 (G10-01-29), the consistent multiplicative rules are 0, the count, or one squared norm (G10-01-31).
+- G3. Product carriers give the tensor product (G8-01-06; stated in G8 for undirected gain graphs).
+
+**Stipulations.**
+| # | Stipulation |
+|---|---|
+| Q1.1 | The world is a sequence of carriers D_0, D_1, …, each of the G10 Theorem 5.26 class with the same vertex count and out-degree. |
+| Q1.2 | Between ticks, the carrier changes by a local move that swaps the heads of two arcs leaving one vertex for two arcs leaving a neighbour. A move preserves out-degree and the absence of parallel arcs. |
+| Q1.3 | A history is a pair (carrier sequence, walk), and its amplitude is the product of the walk's gain character and a factor ψ(h) for each move, where h is the gain holonomy around the 4-cycle the move rewires. |
+| Q1.4 | The squared rule in one character is the probability rule on histories that leave no record (given, not derived; see Z5-01). |
+| Q1.5 | Geometric quantities are counts: the distance between vertices is the least walk length; the area of a cut is the number of arcs crossing it. |
+| Q1.6 | Quantization map: none. The construction is finite, the operators are matrices on the span of histories of bounded length, and there is no ordering ambiguity. Zero-point subtraction: none, because there is no continuum mode sum. Any continuum limit must state both anew. |
+
+**Gaps.**
+1. **Consistency under a changing carrier.** G1 and G2 are proved for a fixed carrier. With Q1.2, consistency under continuation is undefined until the extension of an event through a move is defined; no result covers it. This may be an obstruction rather than a gap.
+2. **Unitarity.** Lemma C of Z5-01 shows that branching without gains is never norm-preserving. Whether the combined step on (carrier, walk) with Q1.3's move factors is norm-preserving is unchecked.
+3. **Einstein's equations or a Newtonian limit.** Nothing derives a field equation, a coupling constant or a limit.
+4. **Lorentz invariance.** Fixed-degree graphs with a global tick break it; how much survives in a limit is unknown.
+5. **Background independence against the clock.** Q1.1 uses a global tick, which a background-independent theory should not have.
+6. **Non-abelian gains.** Spin-network-like SU(2) gains are outside G10, whose classification is for finite abelian groups (G10 §Assumptions (6)).
+7. **Novelty.** The construction resembles graph-rewriting approaches to quantum gravity in the literature (for example "quantum graphity"). That comparison is from recall and has not been inspected; no priority is claimed.
+
+---
+
+## QG-S2 Gain-Gradient Gravity
+
+**One line.** The carrier is fixed, and gravity is a position-dependent gain that every walker feels in proportion to its own phase rate.
+
+**Givens.**
+- G4. A gain that grows linearly along a ring translates quasi-momentum at a fixed rate (G9-01-09). Exact translation by 2π/n per step needs gains of order at least n (G10-01-05).
+- G5. Group velocity is the derivative of the eigenphase with respect to holonomy round the ring (G9 Proposition 6.4, G9-01-10).
+- G2 and G3 as above.
+
+**Stipulations.**
+| # | Stipulation |
+|---|---|
+| Q2.1 | Space is the ring factor of a fixed carrier, and time is walk length (both stipulated, as in the abandoned Z3, S6–S7). |
+| Q2.2 | A gravitational field is a gain field g(x) on the arcs of the ring. Each species of walker reads it through the character ψ_m, with m an integer "mass index", so that the force on a walker scales with m. |
+| Q2.3 | **Source rule.** The gain field at x is set by the expected occupation of the walkers: its discrete second difference is proportional to the summed squared-rule weight at x, weighted by m. This is a discrete Poisson equation. |
+| Q2.4 | The squared rule is given, as in Q1.4. |
+| Q2.5 | Quantization map: the gain field is classical, so this is a semiclassical construction in which the field responds to expected values. No ordering arises. Zero-point subtraction: none on the finite carrier. |
+
+**Gaps.**
+1. **Equivalence principle.** Q2.2 makes the coupling scale with m, but whether a packet's acceleration is independent of m is unproved. G10's ray result is heuristic, with no error bound (G10 §Assumptions (8)), and its force reading needs gains of growing order (G10-01-05).
+2. **Semiclassical inconsistency.** A classical field sourced by expected values has the known objections of semiclassical gravity: it cannot follow the branches of a superposition. This construction inherits them and adds no remedy.
+3. **No geometry.** Gravity enters as a force, not as curvature, so there is no light bending, no time dilation and no horizon.
+4. **Bounded order.** On a finite carrier the gain order is bounded, so only a discrete set of field strengths is exact (G10-01-05). A weak field needs high order.
+5. **Self-consistency.** The existence and uniqueness of a solution to Q2.3 coupled to the walk is unchecked.
+
+---
+
+## Ledger
+
+| Date | Construction | Attack | Verdict |
+|---|---|---|---|
+| 4 December 2026 | both | Director: each gives the squared rule by stipulation; Z5-01 shows this cannot be removed by carrier or record conditions | WOUND (declared) |
+| 4 December 2026 | QG-S1 | Director: Gap 1 may make Q1.2 incompatible with G1 | open; for a challenger |

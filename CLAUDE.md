@@ -34,7 +34,7 @@ Rules for the stack:
 2. Give a sub-agent the paper text and definitions, never the director's notes. Tell it to write its own program and to keep failed predicates.
 3. Read every report and recheck its files (rerun Lean, open the result file) before using it. A sub-agent's "all pass" is a claim.
 4. Sub-agents share the director's model family. Their agreement reduces exposure; it is not independent review. Say so in the record.
-5. Findings propagate upward into the paper before issue and into the registers at issue; the report itself is filed under `REVIEW_RECORDS/Director_Z/Session_4/`.
+5. Findings propagate upward into the paper before issue and into the registers at issue; the report itself is filed under `REVIEW_RECORDS/Director_Z/Session_<n>/` for the current session (Session_5 from 4 December 2026, Director Z5).
 6. Run an outlier scan over all result files at each edition.
 7. The stack carries positive arcs as well as negative ones (principal, 13 November 2026): for a statement or candidate under attack, send a builder as well as the challengers, and carry what it proves upward in the same way as a defect. Propagate widely: prefer several narrow sub-agents in parallel to one reading by the director, and let workers pass work down one further level when it helps.
 
@@ -81,6 +81,11 @@ File the scientific input, reproducible check and result with the research. Keep
 - **Record every argument of a rerun.** A challenger's run could not be reproduced for a day because its second command-line argument was not written down. A reviewer's optional argument also changed one predicate of a rerun. Record the full command line with every result.
 - **Check that a reduction keeps the parity it uses.** Padding by two ticks fails on rings of odd size. A second closed prefix (N steps right) was needed.
 - **Scope of a hypothesis.** A theorem stated with "a faithful character" silently excluded non-cyclic groups. State hypotheses in the form the proof uses.
+- **The same lesson, paid again (Z5, 4 December 2026).** Candidate Z3 stipulated "one faithful character" and was killed the same day: on admitted carriers the only norm-preserving character is not faithful. Before stipulating a selection, check exhaustively on small carriers that the selected object exists.
+- **A record must actually record.** Recording a walk's gain (G10's signed lift) is not recording the walk, and the plain G8 product does not record either factor's walk. Define a record as a construction, and test it.
+- **The count cannot be excluded by the carrier or by records** (finding Z5-01). A condition that removes the count is a condition on the rule; say so rather than present it as a property of the world.
+- **Quantization map and subtraction are assumptions.** Any continuum or quantum-gravity bridge states its operator ordering and zero-point subtraction explicitly (principal's note, PR 293, 4 December 2026).
+- **Attachments on GitHub comments** (user-attachments) cannot be fetched from a cloud container through the proxy; record them as NOT_INSPECTED and say so in the check-in.
 
 ## Mechanics
 
