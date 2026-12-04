@@ -28,6 +28,8 @@ A [seven-setting test on a single matching bond](seven_ports.md) gives a finite-
 
 [The original two-rail flight](walk_accelerometer.md) admits an exact discrete recoil scan for the second difference of mean position. A two-tick read on the same prepared sheet gives an imaginary fringe where every definite nearest-neighbour trajectory with passive tags gives zero. The arm, source and reference couplings remain stipulated.
 
+[A five-tick sharp launch](sharp_flight.md) removes the sector-preparation premise for a pair of finite records. Two choices of an unobserved membership bit independently erase the mechanical second difference and the tagged interference contrast.
+
 ## Dependency map and release criteria
 
 This crosswalk uses all gates and dependencies in the working register at aca29276aa180af3c81ccc9f3aa06b4e2ae4d404. Each row identifies what would change its open status. Conditional results in different rows can be combined only after their preparation, record algebra, parameters and scaling limits agree. [Program register and detailed obligation histories](../ontology_gate_map.json)
@@ -35,7 +37,7 @@ This crosswalk uses all gates and dependencies in the working register at aca292
 | Gate and incoming gates | Current construction | Open obligation and discriminating evidence |
 |---|---|---|
 | P0 Primitive selection | Signed walks and the prime-address model give explicit candidate carriers. | Derive the carrier or distinguish it from another that reproduces the same observations. |
-| P1 Events ← P0 | A position-aperture bit can be produced coherently or with a hidden well copy. | Characterize physically writable records and calibrate their later disturbance. |
+| P1 Events ← P0 | A position-aperture bit can carry a hidden well copy. On a five-tick sharp launch, two distinct one-bit records selectively remove the mechanical or fringe response. | Characterize physically writable records and calibrate their later disturbance. |
 | P2 States and effects ← P1 | The finite construction stipulates positive kernels and pointer projections. The walk heralds conditional states. | Characterize the reachable preparations and effects, including inaccessible parity coherences and failure branches. |
 | P3 Transition geometry ← P2 | Fourier covariance and a selected real sheet plane support transition calculations. | Recover the geometry from preparations and comparisons independently of the chosen representation. |
 | P4 Complex phase ← P3 | The character supplies a complex structure up to conjugation on a prepared plane. | Specify an independently held phase reference or prove equivalence for the entire physical record algebra. |
@@ -45,7 +47,7 @@ This crosswalk uses all gates and dependencies in the working register at aca292
 | P8 Space and time ← P7 | Ring distance, tick and scalar time are supplied choices in their respective constructions. | Recover rods, clock and causal structure. Test locality at fixed propagation speed. |
 | P9 Hamiltonian mechanics ← P7 | Selected-band packet centers follow Newton trajectories. Prime-field quadratic transport is exact. | Establish interacting many-body correspondence, force range and the preparations physically obtainable. |
 | P10 Quantitative limit ← P3,P9 | The early and late readouts have different scaling charts on one flight. | Prove usable finite-order error and total incident-launch cost in the intended tolerance and parameter range. |
-| P11 Empirical correspondence ← P8,P10 | The calibrated-loss threshold identifies a finite instrument discriminator. | Demonstrate the clock, input law, bin mapping, per-outcome efficiency floor and data on all original launches. |
+| P11 Empirical correspondence ← P8,P10 | A loss threshold and a passive-path comparator give distinct finite instrument tests. Free-fall and atom-interferometer measurements supply an external acceleration comparison on different bodies. | Demonstrate the clock, input law, bin mapping, per-outcome efficiency floor and data on all original launches. |
 | P12 Integrated claim ← P11 | Each stipulated world connects its own premises to named records. | Discharge P0–P11 in one physical realization under compatible assumptions. |
 
 ## Outliers retained
