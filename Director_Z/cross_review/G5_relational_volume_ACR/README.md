@@ -34,9 +34,22 @@ Programs: `acr_check.py` (run 1 kept as `acr_check_result_run1_two_false.json`, 
 - **F5, appendix, aperture.** "Transforming the source, integration weights and physical aperture kernel preserves that number" holds when the kernel is conjugated by the Jacobian as an operator; read as transporting only source and weights it gives 0.1470 (the director's run-1 error). One clause would remove the ambiguity. The canonical-j value 0.1148782398 is reproduced.
 - **F6, non-uniformity is stated, and matters.** Theorem 3 separates each weighted state from every flat state but the infimum of its limit over weighted states is zero; Theorem 2's limit is pointwise in the state. The manuscript says both. The conclusion's "breaks the embedding" should be read with them.
 
+## Challenger on §3, §4, §4.1, §5, §6, §10, Appendix A and the references (read and rechecked)
+
+Files in `challenger_sections/` (six programs, each `python3 <file>`, no arguments; `notes.md`). The director reran all six in a fresh directory: exit 0 each, all six result files byte-identical. Control answered correctly (1/2 + 1/π). Same model family; not independent review. **Nothing broke.** Carried upward:
+
+- Every formula and number of §3 to §6, §10 and the appendix STANDS, including the whole chain of the 2⁻¹⁵ bound (true difference 4.99823e-6, the same value the director obtained) and all five printed appendix numbers.
+- **N1 (wording).** "Expanding" in §6, §10 and the figure caption means expanding in the scalar clock τ. With positive lapse p_x > 0 is contraction in coordinate and proper time; §3 says this once. Worth repeating where "expanding" is used.
+- **N2.** "The compression need not be a projector" applies to Bianchi I only; in the isotropic restriction Π_μ = 1 and the effects are projectors.
+- **N3 (gap).** §4.1: "scalar translations become U_μ(t)" holds for one sign convention of the scalar Fourier kernel and one direction of translation; neither is stated.
+- **N4.** §5.2: a band-limited packet with finite position second moment must vanish at both band edges (zero extension in H¹). Compatible with "strictly positive almost everywhere", but the edge condition is not stated. The clock-relabeling claim needs the aligned-phase slice to be identified as t = 0.
+- **N5.** §6: the velocity inequality holds for every 0 < s < p₀; "s < p₀/2" is sufficient, not needed.
+- **N6 (appendix), confirming F4 and F5 independently.** The j-transport sentence is a termwise identity once the kernel carries the Jacobian; the μ = 2, r′² = r² + 4 agreement is an identity of bitwise-equal inputs; and at c = 1 double precision gives 1 − c² = −2.2e-16 with Python's `sum` (NaN without a clamp), exactly 0 with numpy's `sum`, and a 1e-9 error with `numpy.linalg.norm` (the director's run 1). The text should say how c = 1 is handled.
+- **References.** Bibliographic data of all nine confirmed against Crossref and arXiv metadata by the challenger. **Lidsey's eqs. (5)–(8) confirmed by the director** from the arXiv HTML rendering of gr-qc/9506026v1 (not the typeset PDF): (7) is the Wheeler–DeWitt equation in α, β₊, β₋, φ with the ordering term 2p ∂/∂α; the rescaling Ψ̃ = Ψ e^(iqφ − pα) gives (8) with the constant q² − p². The manuscript's sentence describes it fairly. The other eight citing sentences were not checked against full texts.
+
 ## Not yet done
 
-- Reports of the two challengers and the builder (to be read, their programs rerun and bytes compared).
-- References: bibliographic data and the description of Lidsey's eqs. (5)–(8) are NOT_INSPECTED against the sources so far.
-- Lean for the algebraic identities (f_μ∘J = f₀, v_x² − \|v_y\|², G(v)).
+- Reports of the theorem challenger and the builder (to be read, their programs rerun and bytes compared).
+- References: eight of the nine citing sentences not checked against the full texts.
+- Lean for the algebraic identities: first run, seven of eight compiled with standard axioms and one failed on the director's proof script; the corrected run was killed by the container (exit 137). To be rerun.
 - Relation to this program's own quantum-gravity ledger (`Director_Z/candidate/QG_stipulated/`): the manuscript states its operator ordering and its subtraction explicitly, as the principal's note of 4 December requires; whether it bears on any row of the Z5-04 map is to be said at closing.
