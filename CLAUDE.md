@@ -87,6 +87,7 @@ File the scientific input, reproducible check and result with the research. Keep
 - **Quantization map and subtraction are assumptions.** Any continuum or quantum-gravity bridge states its operator ordering and zero-point subtraction explicitly (principal's note, PR 293, 4 December 2026).
 - **Test one step past the memory.** Z5-01 Prop D was checked for event lengths up to the record length t and failed at t + 1, where the record first forgets (Z5-03). When a construction has a finite memory, depth or period, the predicate must run past it. Also check which way round a product is (P*P against PP*).
 - **Read a kill back against the stipulation's words.** The QG-S1 challenger killed a narrower move than Q1.2 states. Record the exact reading attacked in the ledger row.
+- **Compare like with like.** Z5-05 separated the count from the square by measuring one in total variation and the other in overlap; with one distance for both the separation vanished. When two rules are compared, fix the state space and the distance once, before computing, and send that choice to the challenger first.
 - **Attachments on GitHub comments** (user-attachments) cannot be fetched from a cloud container through the proxy; record them as NOT_INSPECTED and say so in the check-in.
 
 ## Mechanics

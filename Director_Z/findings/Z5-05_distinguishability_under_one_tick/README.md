@@ -1,6 +1,6 @@
 # Z5-05: A tick keeps states apart under the square and not under the count
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance, 4 December 2026. Status: **draft, under challenge**. No gate is passed. This bears on row 2 of [the map](../Z5-04_where_the_ontology_stands/README.md).
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z5 (Claude, Anthropic) as assistance, 4 December 2026. Status: **interpretation WITHDRAWN 4 December 2026 after challenge (see the end); E1 to E3 stand as mathematics**. No gate is passed. This bears on row 2 of [the map](../Z5-04_where_the_ontology_stands/README.md).
 
 ## Question
 
@@ -32,3 +32,13 @@ It is not a derivation. The condition is ADDED, a stipulation of the same logica
 ## Evidence
 
 `python3 z5_05_check.py` (no arguments), exit 0, six predicates as expected; hypothesis tested per carrier (960 of 331,776 four-vertex d = 2 sign matrices qualify, which agrees with the census GPTAuditor 2 reported on PR 318). Program SHA-256 `ed38a3d69322c738ad0d243698c7f7f7550857c1528fb13d8326f482df219072`; result SHA-256 `38a9690b65338b0738f6c4e6018ae126768574078d780bfd13c3cd6a37ffea25`. E1 and E2 are proved above; the program is a check, not the proof.
+
+## Challenger verdict, 4 December 2026: the interpretation does not survive
+
+Sub-agent of the same model family; programs and results in `challenger/` (`python3 chalE.py`, `python3 chalE2.py`, both exit 0; result SHA-256 `f8868828…a9d6` and `00562e46…ebe7`). The director checked the two decisive witnesses by hand; the programs were not rerun.
+
+- **The verdict depends on the choice of state and distance.** Measured the same way as the count, by end-vertex distributions in total variation, the square also contracts: on the signed Hadamard carrier e₀ and e₁ go from distance 1 to distance 0 in one tick (both become uniform). It can also grow (from 0 to 1 for (1,±1)/√2). And if the count's state is the full set of histories, the count loses nothing at all. Open point (a) above was the whole matter.
+- **E2 adds nothing.** It is U*U = dI, which G10 already requires for the square to be consistent. The square keeps e₀ and e₁ "apart" only through a relative sign, and that sign is visible later only as interference. So the proposed principle is the third face again, not a new kind of reason.
+- E1 and E3 hold as stated mathematics (E1 needs only d ≥ 2 and no parallel arcs). Corrections to the text: the Setting omitted strong connectivity, with which 960 carriers qualify at n = 4, d = 2 (1152 without it; E3 holds for all 1152); that each row of U has d entries follows from UU* = dI and should have been said; the ray is undefined for events with v_S = 0.
+
+**Disposition.** "A tick loses nothing that could be told apart" is withdrawn as a candidate reason for the square. Kept as a failed attempt. What it teaches for the map: every reason tried so far for the square has turned out to be the square's own structure seen from another side. That is now three for three (gains, records, distinguishability), and it is evidence, not proof, that inside this framework the choice is primitive.
