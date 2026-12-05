@@ -14,7 +14,8 @@ Predicates, fixed before the first run:
  S0 control: 2^T histories, (T-1)(T-2)/2 plaquettes.
  S1 control: the run of Proposition 'every later horizon' (T-3 bits, T>=5) satisfies every equation when m_k is taken
     from its actual tags (integer sums).
- S2 decision by CaDiCaL 1.5.3 (optional 4th argument 'proof': on UNSAT write OUT.cnf and the DRAT proof OUT.drat for drat-trim). If SAT, the model is checked: integer sums of every equation, and the position law
+ S2 decision by CaDiCaL 1.5.3 (optional 4th argument, comma-separated: 'proof' writes OUT.cnf and the DRAT proof OUT.drat on UNSAT; 'lex' adds
+    sound lexicographic symmetry breaking on the rows of kappa). If SAT, the model is checked: integer sums of every equation, and the position law
     computed by the tag formula with classes from kappa equals B_T at 20 random V (tolerance 1e-12).
 Known answers to run first: (5,1) UNSAT, (5,2) SAT, (6,2) UNSAT, (6,3) SAT, (7,3) UNSAT, (7,4) SAT; then (8,4), (8,5).
 """
@@ -25,7 +26,9 @@ from pysat.formula import IDPool
 from pysat.card import CardEnc, EncType
 from pysat.solvers import Cadical153
 
-T = int(sys.argv[1]); Bb = int(sys.argv[2]); out = sys.argv[3]; PROOF = len(sys.argv) > 4 and sys.argv[4] == 'proof'
+T = int(sys.argv[1]); Bb = int(sys.argv[2]); out = sys.argv[3]
+OPTS = set(sys.argv[4].split(',')) if len(sys.argv) > 4 else set()
+PROOF = 'proof' in OPTS; LEX = 'lex' in OPTS
 assert not os.path.exists(out), "refusing to overwrite " + out
 t0 = time.time()
 plaq = [(s, y) for s in range(1, T - 1) for y in range(-(s - 1), s, 2)]
@@ -92,6 +95,23 @@ def xor_chain(lits):
     return acc
 
 
+if LEX:
+    # symmetry breaking (sound): rows of kappa (one per bit, as vectors over plaquettes, first plaquette most
+    # significant) in non-increasing lexicographic order; every kappa has such a row permutation.
+    for j in range(Bb - 1):
+        e_prev = None
+        for p in range(len(plaq)):
+            a, b = kap[p][j], kap[p][j + 1]
+            if e_prev is None:
+                clauses.append([a, -b])
+            else:
+                clauses.append([-e_prev, a, -b])
+            e = pool.id()
+            if e_prev is None:
+                clauses.extend([[-a, -b, e], [a, b, e]])
+            else:
+                clauses.extend([[-e_prev, -a, -b, e], [-e_prev, a, b, e]])
+            e_prev = e
 m = {}
 for k in ks:
     bits = [p for p in range(len(plaq)) if k >> p & 1]
