@@ -15,7 +15,7 @@
 | 7 | 4 | SAT | sums 0, Born dev 1.1e-16 |
 | 8 | 4 | UNSAT | |
 | 8 | 5 | SAT | sums 0, Born dev 5.6e-17 |
-| 9 | 6 | SAT | sums 0, Born dev 8.3e-17 (scratch run; not refiled) |
+| 9 | 6 | SAT | sums 0, Born dev 8.3e-17 (filed as `r_t9_b6.json`; see section T = 9) |
 
 The first six rows are known answers (Corollary 10, Propositions 12, "every later horizon", "Seven steps"), and all six agree.
 
@@ -49,3 +49,5 @@ The first six rows are known answers (Corollary 10, Propositions 12, "every late
 - **Failed attempt, kept.** The same instance without symmetry breaking (`w8sat.py 9 5`, timeout 2400 s) did not finish: exit 124, no result.
 
 **Conclusion (computer-assisted, XOR registers, this side only).** At T = 9 no 5-bit write-only XOR run gives the binomial position law at every V, so none gives the vertex law; 6 bits suffice. The least width at T = 9 is therefore 6 = T − 3 for both laws. This awaits a separate check by the other system before any use in the paper.
+
+Note on counts: `equations` counts pairs (end site, visit difference up to sign) and `distinct_k` counts distinct enclosed plaquette sets. Neither bounds the other. At T = 9 there are more distinct enclosed sets (2,285) than equations (2,030), whereas at T ≤ 8 there are fewer. Both numbers are recomputed by the script on each run.

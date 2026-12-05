@@ -11,3 +11,5 @@ Verdict: nothing broken; all numbers hold.
 - "Weaker than consistency": correct (Re D = +-1/32 per merged W5 pair at V = 0).
 
 Wording changes applied (from `patch.txt`, re-applied by hand to the current text): source-node factor is a global phase; the 0.034 control names the runs and the metric (0.034 at one vertex, 0.057 in total variation, the latter recomputed by the director); the decoherent-histories sentence no longer suggests a sum rule within each class; the cyclic-coin sentence names the coin of G1.
+
+Failed predicates, kept (P7 in result.json). Under the attack `init_left` (all coins start left) the formula P(t−2) = (t+2)/2^t fails at M = 1 (1/8 against 5/8), while the mirror image P(−(t−2)) = 5/8 holds. This is the reflected statement, not a counterexample. Under `shift_first` (shift before coin, a different walk) the law is not binomial from t = 1. That model lies outside G1 and the sentence in the paper. The summary line above ("holds … under several convention attacks") refers to the conventions G1, XHX and reversed order.
