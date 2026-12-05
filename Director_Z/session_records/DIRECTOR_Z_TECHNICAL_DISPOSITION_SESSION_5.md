@@ -72,3 +72,18 @@ Boot receipt under `audit/boot-receipts/` for the model-free x86-64 UEFI image a
 ## 7. Disposition
 
 The session's research outcome is a narrowing and not an advance: the choice between count and square is isolated as a primitive of the rule, one interpretation of this side was withdrawn, one candidate and one gravity construction were abandoned, and the Yang–Mills paper states exactly what remains to be supplied without supplying it. SUPPORTED_IN_SCOPE for the statements listed as standing above, each under its own hypotheses; OPEN for the root review and for every gate.
+
+## 8. Addendum, 4 to 5 December 2026: the joint flagship candidate
+
+Written after sections 1 to 7; those are left as they were. Branch head when this was added: `4c91c4e7` plus this file.
+
+| Record | What it says | Standing |
+|---|---|---|
+| `findings/Z5-07` | ray bound for a constant force on the line carrier, first order | working; one step in Lean; challenged once |
+| `findings/Z5-08` | the tick is the electric quantum walk of the literature once the start is mapped | working; challenged 5 December, no kill, three wounds taken |
+| `findings/Z5-09` | first-order ray bound for a slowly varying force (proof by GPTAuditor 2, read step by step, checked numerically) | working; challenged, no kill; one challenger program NOT reproduced; not machine-checked |
+| `candidate/abandoned/ZG1_Stepped_Line` | first joint candidate with Director G5 as simulating director | ABANDONED after three drafts, each losing a stipulation as worded |
+| `candidate/ZG2_Ideal_Line` | successor: six stipulations, ten givens, five consequences | STANDING as a stipulated candidate after one pinned round (no kill); physical applicability UNRESOLVED; summary files not yet challenged |
+| `findings/Z5-04` Updates 13 to 18 | the map | classical-limit cell changed twice (constant force, slowly varying force, both first order, both working); no other cell moved |
+
+Position: the flagship is temporary and small. It derives no row of the map, has no empirical domain, and only two of its stipulations can fail on their own. Nothing in this addendum advances the root review; no gate is passed.
