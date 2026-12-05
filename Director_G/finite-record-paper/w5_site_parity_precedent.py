@@ -116,3 +116,24 @@ def cosine_coefficients(groups):
 
 assert cosine_coefficients(proposed) == {}
 assert cosine_coefficients(older) == {(-1,0):2, (-1,2):-2, (1,0):-2, (1,2):2}
+
+def static_phase_signatures(groups):
+    """Full signed departure-count differences for interfering path pairs."""
+    histogram = defaultdict(int)
+    for words in groups:
+        if len(words) == 1:
+            continue
+        first, second = words
+        difference = defaultdict(int)
+        for word, weight in ((first, 1), (second, -1)):
+            site = 0
+            for move in word:
+                difference[site] += weight
+                site += 1 if move == "R" else -1
+        signature = tuple(sorted((x, n) for x, n in difference.items() if n))
+        histogram[signature] += 1
+    return dict(histogram)
+
+
+assert static_phase_signatures(proposed) == {((-1, 1), (1, -1)): 4}
+assert static_phase_signatures(older) == {(): 2, ((-1, 2), (1, -2)): 2}
