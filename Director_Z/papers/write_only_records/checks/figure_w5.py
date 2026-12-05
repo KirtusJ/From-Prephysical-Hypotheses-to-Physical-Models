@@ -32,7 +32,7 @@ ax.bar(sites, quantum, width=.94, color=blue, label="Quantum")
 ax.scatter(sites, mass, s=65, marker="_", linewidth=2, color="black", label="Classical", zorder=3)
 ax.set(xlabel="Final site", ylabel="Probability per launch", xticks=sites, ylim=(0,.42))
 ax.set_title("A   Position alone", loc="left", fontweight="bold")
-ax.legend(frameon=False, loc="upper left", fontsize=8)
+ax.legend(frameon=False, loc="upper left", fontsize=9.6)
 
 
 # Sum the 32 signed paths directly for each recording rule. The phase
@@ -81,7 +81,7 @@ ax.set(xlabel=r"Phase at site +1, $\varphi/\pi$", ylabel="Total variation distan
        xticks=[0,.5,1,1.5,2], xlim=(-.025,2.025), ylim=(-.018,.41),
        yticks=[0,.125,.25,.375], yticklabels=["0","1/8","1/4","3/8"])
 ax.set_title("B   Static phase sweep", loc="left", fontweight="bold")
-ax.legend(frameon=False, fontsize=7.2, loc="upper center", bbox_to_anchor=(.5,-.22),
+ax.legend(frameon=False, fontsize=9.6, loc="upper center", bbox_to_anchor=(.5,-.22),
           ncol=2, columnspacing=.9, handlelength=2)
 fig.savefig(dest / "w5_readout.pdf", metadata={"Creator":"OpenAI Codex", "CreationDate":None})
 fig.savefig(dest / "w5_readout.png", dpi=200, metadata={"Creator":"OpenAI Codex"})
