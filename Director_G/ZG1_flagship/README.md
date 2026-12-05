@@ -58,3 +58,21 @@ The localized launch at field π/4 gives an exact test of what this encoding pre
 | Reverse all copying operations, in reverse order | 226/256 |
 
 Leaving even one copy distinguishes the tick-four alternatives and changes their later interference. Reversing every copy restores the entire tick-eight position distribution. The historical film shows the uninterrupted walk. The control establishes reversible encoding and conditional loss of interference in this finite model. An irreversible macroscopic record, one observed outcome, the square rule itself and laboratory calibration remain open. Run `python register_walk.py` from this directory to check the complete laws, idle regression and two-tick memory controls.
+
+### How much classical information can the two-bit register retain?
+
+Take the film’s pure localized launch, both bits clean, and a closed sequence of unitary walker–register operations. Compare the reduced walker density operator with the one obtained by recording **both site and rail after every tick** and discarding each outcome. This comparison is stronger than the single binary origin read tested above. It asks for agreement under every terminal walker measurement. The terminal position histogram alone cannot decide it.
+
+After any joint unitary word, the walker has reduced rank at most four: writing the joint vector in the four register basis states expresses the reduction as a sum of four rank-one operators. For the fully recorded balanced walk at tick (t geq 1), the eigenvalues are (inom{t-1}{k}/2^t), twice for each (k=0,ldots,t-1). Indeed, fix the last step and the number of right moves among the preceding (t-1) steps. These two labels fix the end vertex, and every history has weight (2^{-t}). The fully recorded walker consequently has rank (2t).
+
+Let the ordered target eigenvalues be (p_1 geq p_2 geq cdots). Its trace distance from every walker state obtainable with the clean four-dimensional register is at least (1-sum_{i=1}^4 p_i). To see this, measure the support projector of the proposed walker state. That state assigns it probability one; the target assigns it at most the sum of its four largest eigenvalues. The bound is sharp among unrestricted rank-four density operators, by retaining and renormalizing the four largest target populations. Whether the prescribed gate set prepares that optimizer is a separate question.
+
+| Ticks | Rank after complete vertex recording | Minimum trace distance over all states of rank at most four |
+|---:|---:|---:|
+| 2 | 4 | 0 |
+| 3 | 6 | 1/4 |
+| 4 | 8 | 1/4 |
+| 8 | 16 | 29/64 |
+| 16 | 32 | 9949/16384 |
+
+For a fixed register this distance tends to one, because the largest binomial population tends to zero. In particular, the two bits cannot act as a complete dephasing environment for this launch from tick three onward. They can still encode the one origin predicate faithfully. Even a pure superposition can have the same site histogram as a classical mixture, so the rank bound alone gives no positive lower bound for a position-only experiment. The classical target assumes an external complete record at every tick; it supplies a comparison and leaves the origin of such recording open. The [exact check](readout_audit/record_capacity.py) reconstructs the vertex counts and compares all position totals with the archived count law through tick 32.
