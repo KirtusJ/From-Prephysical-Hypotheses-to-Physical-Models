@@ -87,3 +87,7 @@ Written after sections 1 to 7; those are left as they were. Branch head when thi
 | `findings/Z5-04` Updates 13 to 18 | the map | classical-limit cell changed twice (constant force, slowly varying force, both first order, both working); no other cell moved |
 
 Position: the flagship is temporary and small. It derives no row of the map, has no empirical domain, and only two of its stipulations can fail on their own. Nothing in this addendum advances the root review; no gate is passed.
+
+## 9. Addendum, later on 5 December 2026
+
+Section 8's row for ZG2 is superseded: **ZG2 "Ideal Line" was ABANDONED** on its third draft (`candidate/abandoned/ZG2_Ideal_Line/WHY_ABANDONED.md`). Its conditional correspondence was false as worded for an apparatus with memory; an earlier draft had carried a given miscopied by the director. The program has no flagship candidate at this time. The mathematics of the ideal step stands as before. Z5-04 Update 19 names records and measurement as the row that blocks an empirical domain. No gate is passed.

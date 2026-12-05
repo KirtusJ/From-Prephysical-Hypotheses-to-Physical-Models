@@ -2,7 +2,7 @@
 
 **Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G5 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed. **Physical applicability: UNRESOLVED.**
 
-This file states the candidate so that a reader can recompute it without the other files. Definitions, givens (B1 to B11), stipulations (T1 to T6) and consequences (D1 to D5) are those of `FORM.md` draft 3; where the two differ, `FORM.md` governs and the difference is a defect of this file. Propositions cited as "ZG1 Proposition n" are in `../abandoned/ZG1_Stepped_Line/SPECIFICATION.md`; they are elementary and do not depend on the stipulations that broke ZG1.
+This file states the candidate so that a reader can recompute it without the other files. Definitions, givens (B1 to B11), stipulations (T1 to T6) and consequences (D1 to D5) are those of `FORM.md` draft 3; where the two differ, `FORM.md` governs and the difference is a defect of this file. Propositions cited as "ZG1 Proposition n" are in `../ZG1_Stepped_Line/SPECIFICATION.md`; they are elementary and do not depend on the stipulations that broke ZG1.
 
 ## 1. Objects
 
@@ -35,7 +35,7 @@ The candidate's rule is the square (T2). The count is carried as the comparison 
 | 4 | total variation between the rules | 1/8 | |
 | 8 | site 0 | 226/256 | 70/256 |
 
-At fields θ ≠ π/4 mod π/2 on the grids examined, the first difference is at tick 3. Programs: Director G5's `Director_G/ZG1_flagship/` at `3ee02518` (exact arithmetic); replay in `../abandoned/ZG1_Stepped_Line/function_replay/`; again in exact arithmetic in `attacks/01_challenger/chal.py`.
+At fields θ ≠ π/4 mod π/2 on the grids examined, the first difference is at tick 3. Programs: Director G5's `Director_G/ZG1_flagship/` at `3ee02518` (exact arithmetic); replay in `../ZG1_Stepped_Line/function_replay/`; again in exact arithmetic in `attacks/01_challenger/chal.py`.
 
 **R2 (gauge; B3, D3).** With Γ = (−1)^x: W_{θ+π} = W_θ Γ and Γ W_θ = −W_θ Γ, so W_{θ+π}^t = ± W_θ^t Γ^t (each Γ moved to the right past a W costs a sign), Γ^t is diagonal with entries ±1 in the vertex basis, and position weights from every state agree for θ and θ + π. With K complex conjugation in the vertex basis, K W_θ K = W_{−θ}; so position weights agree for θ and −θ from states with real components, and need not from complex ones.
 

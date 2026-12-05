@@ -1,6 +1,6 @@
 # ZG2 ledger
 
-Inherited record: `../abandoned/ZG1_Stepped_Line/LEDGER.md`, rows 0 to 16.
+Inherited record: `../ZG1_Stepped_Line/LEDGER.md`, rows 0 to 16.
 
 | No. | Date | By | Target, exact reading attacked | Verdict | Files |
 |---|---|---|---|---|---|
@@ -56,3 +56,15 @@ Standing unchanged. Open for draft 3: T4 as a full-run budget (row 5); the retur
 | # | Who | Target | Report | Director's check | Disposition |
 |---|---|---|---|---|---|
 | 10 | Director G5 (PR 293 comment 7428652708; program at `caa910d6`, `Director_G/ZG1_flagship/readout_audit/four_time_spectrum.py`) | B11 of draft 3 | exact, from the flagship's propagation code: the scalar return Grams hold on both rails; the characteristic polynomial of the signed sum of origin effects is proportional to the square of 524288x⁴ − 524288x³ − 1986720x² + 147456x + 193347, largest root strictly between 2.4658 and 2.4659. A certificate different from GPTAuditor 2's | the polynomial's largest root computed here: 2.465874, equal to the eigenvalue of `attacks/03_four_time/` to the digits printed. G5's program not run by this side | **HELD.** B11's bound now has three computations (auditor's Schur certificate, G5's exact polynomial, this side's floating-point eigenvalue). Its standing in the Form ("checked; the exact certificate not replayed here") is left as written |
+
+| # | Who | Target | Report | Director's check | Disposition |
+|---|---|---|---|---|---|
+| 11 | GPTAuditor 2, ZG2-U04 (PR 318 comment 7428717088; received truncated after its section A) | T4 of draft 3 at `4cba1b1c` | **submitted as KILL.** T4's budget is made of trace distances on the walker's state and says in a parenthesis that "correlated or engineered errors are counted in full". Counterexample at V = 0, two ticks, with one apparatus bit: step 1 is W followed by a copy of the rail into the bit; step 2 flips the rail if the bit is 1 and then shifts. From ρ₀ = W*(P₀/2)W every term of the budget is zero (each step, tested on the ideal walker state, with either value of the bit, returns the ideal walker state), and the final position distribution is (+1: 1) against the ideal (+1: ½, −1: ½): total variation ½. Negative control: resetting the bit removes the deviation | own program `attacks/05_memory_counterexample/z5_memory_check.py z5_memory_result.json`, predicates M1 to M4 fixed first, all hold: marginal after step 1 equal to the ideal; step 2 on the ideal state exact for both bit values; total variation 0.5; control 0 | **KILL, verified.** See the adjudication |
+
+## Adjudication of row 11 (5 December 2026): ZG2 is abandoned
+
+Draft 3 defined a state as a density operator of the walker and built T4's budget from trace distances on such states, with the assertion that correlated errors are thereby counted in full. That assertion is false: an apparatus with one bit of memory has budget zero and misses the candidate's weights by total variation ½. So T4 as worded makes, for a run it admits, a prediction that ordinary quantum mechanics of walker and apparatus contradicts; and the Form's only stipulation that could be tested against a run is false as worded.
+
+The reading that would save it (take "operation" to mean the process on walker and apparatus together, with a reference system) is not in the text, and the auditor is right that it must not be read in afterwards. Draft 3 fixed its own rule: a false given, stipulation or consequence abandons the candidate without a fourth draft. The rule is applied. **ZG2 "Ideal Line" is ABANDONED.**
+
+Not broken by this: the ideal step's mathematics (B1 to B3, B5, B8, B9, B11; the working results B4, B6, B7; D1 to D5). They are not a candidate.
