@@ -50,7 +50,7 @@ In each of these works either the record is complete, or the memory acts back on
 
 \paragraph{G3 (readout).} After the last operation, the walker and the register are read once in the basis $|x,a,c\rangle$ with Born probabilities $P(x,a,c)$. The \emph{vertex law} is $P(x,a)=\sum_cP(x,a,c)$, the \emph{position law} $P(x)=\sum_aP(x,a)$.
 
-\paragraph{Comparators.} From the start vertex $(0,+1)$ the \emph{walker's own law} $Q_t^V(x)$ is the position law of $U_V^t|0,+\rangle$ without a register. The \emph{binomial law} is $B_t(2k-t)=\binom tk2^{-t}$. For a general walker start (Proposition~\ref{prop:full}) the binomial comparator is $B_t*q$, with $q$ the start's position marginal. % Comparator text contributed by the other director (source record: comparator.tex at d437958), pasted verbatim.
+\paragraph{Comparators.} From the start vertex $(0,+1)$ the \emph{walker's own law} $Q_t^V(x)$ is the position law of $U_V^t|0,+\rangle$ without a register. The \emph{binomial law} is $B_t(2k-t)=\binom tk2^{-t}$; the \emph{binomial vertex law} gives each vertex $(x,a)$ the number of histories ending there times $2^{-t}$ (it sums over $a$ to $B_t$). For a general walker start (Proposition~\ref{prop:full}) the binomial comparator is $B_t*q$, with $q$ the start's position marginal. % Comparator text contributed by the other director (source record: comparator.tex at d437958), pasted verbatim.
 For the W5 launch control the first step goes right with probability $p$,
 and the remaining four steps are independent and fair. The classical position
 law is $pB_4(x-1)+(1-p)B_4(x+1)$, where $B_4$ is zero off its support.
@@ -86,6 +86,7 @@ In the first case every class is a single history and $|A_h|^2=2^{-t}$. In the s
 and componentwise for $b$ bits.
 
 \begin{theorem}[Registers are fluxes]\label{thm:flux}
+Let the start be $(0,+1)$.
 \begin{enumerate}
 \item[(a)] For two histories with the same end vertex, $\tau(h)+\tau(h')$ is the sum of $\kappa$ over the plaquettes enclosed between the two paths.
 \item[(b)] Every assignment of values in $\F^b$ to the $(t-1)(t-2)/2$ plaquettes arises from some register. The one-bit tags are exactly the functions $h\mapsto\sum_sg_s(x_s,a_s)$, and there are $2^{(t^2+t+2)/2}$ of them.
@@ -114,7 +115,7 @@ Use diagonal coordinates $(i,j)=((s+x)/2,(s-x)/2)$, the numbers of right and lef
 
 \emph{Step 3 (isolation).} Among the histories to $(x,+)$, site $I-1$ is visited at a time $\le t-1$ only at the node $(i,j)=(I-1,0)$. Only $h^*=R^{I-1}L^JR$ visits it, and only once. Also $T_{h^*}=t-1$.
 
-\emph{Step 4 (a unique maximum).} Order visit vectors lexicographically, sites increasing, larger exponent first. Let $B_T$ be the histories to $(x,+)$ with $T_h=T$. Then $B_J=\{L^JR^{t-J}\}$, the only history visiting $-J$. For $T>J$, $g_T=L^{J-1}R^{T-J}LR^{t-T}$ is the only member of $B_T$ through $(0,J-1)$. Site $-(J-1)$ is visited only at $(0,J-1)$ and $(1,J)$. So $g_T$ is the unique lexicographic maximum of $B_T$. Its visit vector $\Lambda_T$ differs for different $T$, because $\sum_yy\,n(y)$ rises by 2 from $T$ to $T+1$. Hence the maximum over any union of the $B_T$ is attained by exactly one history.
+\emph{Step 4 (a unique maximum).} Order visit vectors lexicographically, sites increasing, larger exponent first. Let $B_T$ be the histories to $(x,+)$ with $T_h=T$. Then $B_J=\{L^JR^{t-J}\}$, the only history visiting $-J$. For $T>J$, $g_T=L^{J-1}R^{T-J}LR^{t-T}$ is the only member of $B_T$ through $(0,J-1)$. Site $-(J-1)$ is visited only at $(0,J-1)$ and $(1,J)$, and the node $(1,J)$ lies on a history of $B_T$ only if $T=J+1$. So for $T\ge J+2$, $g_T$ visits $-(J-1)$ once and every other member of $B_T$ not at all. For $T=J+1$ every member passes $(1,J)$, and $g_{J+1}$ also passes $(0,J-1)$, so it visits $-(J-1)$ twice and the others once. In both cases $g_T$ is the unique lexicographic maximum of $B_T$. Its visit vector $\Lambda_T$ differs for different $T$, because $\sum_yy\,n(y)$ rises by 2 from $T$ to $T+1$. Hence the maximum over any union of the $B_T$ is attained by exactly one history.
 
 \emph{Step 5.} Suppose $\Phi$ is not constant. Let $S=\{T:\Phi(T-J)\ne\Phi(I-1)\}$; then $S\neq\emptyset$ and $t-1\notin S$. Let $\Lambda_{T_1}$ be the maximum over $\bigcup_{T\in S}B_T$ and $M=n_{h^*}-\Lambda_{T_1}$. Then $M(I-1)=1$, so by Step 3 every pair contributing to $z^M$ has $h=h^*$. The partners with a different tag are those with $T_{h'}\in S$. By Step 4 exactly one of them has $n_{h'}=\Lambda_{T_1}$. The coefficient of $z^M$ is therefore $\pm1$, contradicting Step 1. So $\kappa=0$ on row $J-1$, and induction over $J$ covers every row.
 \end{proof}
@@ -185,7 +186,7 @@ Proposition~\ref{prop:bits} requires $2^b\ge 5-1=4$.
 \end{proof}
 
 \begin{proposition}[What the register keeps]\label{prop:hidden}
-Replace the first coin by a split with right and left probabilities $p$ and $1-p$, and compare with classical paths under the same split and the same writes. Let $C=\cos[V(1)-V(-1)]$. The joint law differs from the classical one only in four outcomes: at $(1,+)$, mask $1$: $+(1-p)C/8$ and mask $2$: $-pC/8$; at $(-1,-)$ the opposite signs. So the position law differs by $(1-2p)C/8$ at site $1$ and by the opposite at $-1$. The register-resolved law differs in total variation by $|C|/8$ for every $p$.
+Replace the first coin by a \emph{split}: the first tick sends $|0,+\rangle$ to $\sqrt p\,|1,+\rangle+\sqrt{1-p}\,|-1,-\rangle$ (right and left probabilities $p$, $1-p$), later ticks unchanged. Write the register value as the integer $\mathrm{mask}=c_1+2c_2+4c_3$. Total variation is half the $\ell^1$ distance. and compare with classical paths under the same split and the same writes. Let $C=\cos[V(1)-V(-1)]$. The joint law differs from the classical one only in four outcomes: at $(1,+)$, mask $1$: $+(1-p)C/8$ and mask $2$: $-pC/8$; at $(-1,-)$ the opposite signs. So the position law differs by $(1-2p)C/8$ at site $1$ and by the opposite at $-1$. The register-resolved law differs in total variation by $|C|/8$ for every $p$.
 \end{proposition}
 % Proof text contributed by the other director (source record: their finite-record-paper/prop_hidden.tex at d437958), pasted verbatim.
 \begin{proof}
@@ -217,7 +218,7 @@ An arbitrary single potential can miss both distinctions (Remark~\ref{rem:everyV
 \section{Limitations}
 \label{sec:limits}
 All results are theorems about the givens of Section~\ref{sec:givens}: one walker on the line, the Hadamard coin, a static potential, write-only registers and a single readout. They say nothing about how records or the readout arise physically.
-Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. At a single potential both characterizations fail (Remark~\ref{rem:everyV}). The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical when $C=\cos[V(1)-V(-1)]\neq0$ (Proposition~\ref{prop:hidden}); at $C=0$ both laws agree for every $p$. The agreement also depends on the balanced first coin.
+Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. At a single potential both characterizations fail: for Theorem~\ref{thm:own} by Remark~\ref{rem:everyV}; for Theorem~\ref{thm:criterion}, $76$ flux subgroups at $t=5$ give $B_5$ at $V=0$ without meeting the criterion (computed). The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical when $C=\cos[V(1)-V(-1)]\neq0$ (Proposition~\ref{prop:hidden}); at $C=0$ both laws agree for every $p$. The agreement also depends on the balanced first coin.
 The proof of Theorem~\ref{thm:own} was found by one system and reviewed independently by a system of another model family; Proposition~\ref{prop:five} likewise in the other direction. Computations were reproduced across the two families. The class structure and sign sums of Theorem~\ref{thm:w5} are machine-checked in Lean~4 by finite enumeration; no other step is.
 
 \section*{Acknowledgments}
