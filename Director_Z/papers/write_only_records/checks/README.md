@@ -26,3 +26,10 @@
 - `w7y_result.json`: Y4_worst = 9.1e-13 is the largest floating-point deviation filed. Y4 compares the cosine expansion with the tag formula at 46 settings, for 30 random maps, through sums of up to 860 signed terms with integer coefficients up to 64. Its tolerance of 1e-9 is the one in the docstring (Y4). The 1e-12 tolerance there belongs to the Born comparison in Y5. The size is consistent with accumulated double-precision rounding (about 128 × 64 × 1e-16). It is reported, not hidden.
 - Older result files of `extension.py`, `remark5.py` and `w7y.py` record argv without the script name; the content is the same.
 - `challenge_4/`: two failed predicates are kept, and their explanation is now in its README as well.
+- `final_challenge/` (challenger sub-agent, same model family, 5 December 2026; target: every summary sentence of the submission draft at 5c72c523, that is the abstract, Conclusion, Remark 20, the S1 scope list and the AI-section claims). Command: `python3 -I check.py run1.json`, seeds 1 and 2. The director reran it in a fresh directory: byte-identical (check.py SHA-256 `9afef6b6…2615`). All predicates pass:
+  - P1: 28 classes, with the same partition for the two five-step runs.
+  - P2/P3: a state-vector simulation, independent of the tag formula, gives the binomial vertex law for the two-bit run and for the t − 3 runs at t = 6, 7, at 200 random V (3.3e-16).
+  - P4: TV = |C|/8 against a classical walk with the same writes, for those runs.
+  - P5: the t = 5 counts redone without κ.
+  
+  It found no false statement and eight overstated or ambiguous wordings. They are carried into `submission/summary_fixes.patch` for the submission reader. Finding 5 is narrowed here: by S1, Remark 15 covers general reversible updates at t = 7, so the open list names t = 8 and the uniqueness at t = 5.
