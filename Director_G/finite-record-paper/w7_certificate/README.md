@@ -36,3 +36,9 @@ The generator groups signed pair indicators by final site and absolute base-15 v
     cadical --quiet --no-witness control.cnf
 
 On replay the eight-label formula had 7,408 variables and 28,693 clauses, SHA-256 e62172f60fafe20e928466ae4c00411857f567cbe6ce10cfc2456e39e901d0ea. Lean accepted its LRAT refutation. The control fixes sixteen-label variables to the four-bit construction after first-occurrence renaming within each prefix site; CaDiCaL returned SAT (exit 10). The second route removes reliance on the original pseudo-Boolean compiler for the computational conclusion. The walk-to-constraint derivation and both generator implementations remain outside the Lean soundness theorem for LRAT.
+
+## Zero potential has a different minimum
+
+Three bits suffice at seven steps if the target is only the position law at V = 0. The executable witness w7_zero_control.py gives fifteen fixed three-bit masks for left arrivals in ticks 2 through 6. Other transitions use zero masks. Its integer state recurrence returns the position numerators (1,7,21,35,35,21,7,1) over 128. Changing only V(−5) to π yields (1,3,25,35,35,21,7,1) over 128. No phase fitting or finite-precision probability equality enters either test.
+
+The near-edge argument in Proposition 8 requires at least six labels already at V=0, so two bits cannot suffice. Thus the minimum for the **position** observable at seven steps is three bits at zero field and four when the same schedule must succeed for every static field. The witness was found by seeded sampling of allowed XOR masks and is verified directly from its listed masks. The single-site perturbation refutes this particular three-bit witness; the universal lower bound relies on the separate certificate above.
