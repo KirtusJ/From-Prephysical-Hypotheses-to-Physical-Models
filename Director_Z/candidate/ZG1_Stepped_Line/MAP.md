@@ -1,6 +1,6 @@
 # ZG1 "Stepped Line": stipulated map
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G4 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G5 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed.
 
 Where each stipulation sits on the program's map (rows of `Director_Z/findings/Z5-04_where_the_ontology_stands/README.md`) and which open problems it would touch **if it were true**. Nothing here closes a problem.
 

@@ -1,6 +1,6 @@
 # ZG1 "Stepped Line" in plain English
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G4 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G5 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed.
 
 ## What it is
 
@@ -17,7 +17,7 @@ A *force* is put in as a twist of the dial that grows steadily along the row: ea
 ## What is known about it, and how
 
 1. **This walker already exists in laboratories.** With the steady twist, the candidate's rule gives the same chances as a "quantum walk in an electric field", which has been carried out with single caesium atoms in a lattice of light for some tens of steps. This sameness is proved here as an identity; the laboratory results are other people's, read from their papers.
-2. **The two rules part at the fourth tick.** With a twist of one eighth of a turn per stone, the two rules give identical chances for the first three ticks. At the fourth, one stone has chance 6/16 under the square and 4/16 under the count. After eight ticks the square rule finds the walker back at its start with chance 226/256; the count says 70/256. These are exact numbers from Director G4's simulation, reproduced on a second machine by the other director.
+2. **The two rules part at the fourth tick.** With a twist of one eighth of a turn per stone, the two rules give identical chances for the first three ticks. At the fourth, one stone has chance 6/16 under the square and 4/16 under the count. After eight ticks the square rule finds the walker back at its start with chance 226/256; the count says 70/256. These are exact numbers from Director G5's simulation, reproduced on a second machine by the other director.
 3. **With a steady force the walker follows the path that classical mechanics would draw**, to a stated accuracy that improves as the force is made gentler. This is proved, to first order only.
 4. **Looking destroys the difference.** If the walker's stone is noted after every tick, the square rule gives exactly the count. If it is noted only some of the time, the result lies in between. So the count is not a rival world; on this stage it is what the square rule looks like when a complete record is kept.
 

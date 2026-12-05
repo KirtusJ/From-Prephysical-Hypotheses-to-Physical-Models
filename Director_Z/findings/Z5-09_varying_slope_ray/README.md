@@ -33,18 +33,19 @@ What the reading does not cover: finiteness and size of the Fourier norms L_j of
 
 ## Independent numerical check
 
-`z5_09_varying_slope.py` (this side's own implementation; band projector by numerical diagonalization; predicates V0 to V4 fixed before the run; all hold, exit 0; result `z5_09_varying_slope_result.json`). Instance: Director G4's contract, V(q) = q + (1 − cos q)/4, k₀ = 0.3, lapse 1.
+`z5_09_varying_slope.py` (this side's own implementation; band projector by numerical diagonalization; predicates V0 to V4 fixed before the run; all hold, exit 0; result `z5_09_varying_slope_result.json`). Instance: Director G5's contract, V(q) = q + (1 − cos q)/4, k₀ = 0.3, lapse 1.
 
 | ticks n = 1/ε | 16 | 32 | 64 | 128 | 256 | 512 | 1024 |
 |---|---|---|---|---|---|---|---|
 | RMS from the ray / √ε | 0.716 | 0.706 | 0.701 | 0.698 | 0.697 | 0.697 | 0.696 |
 | wrong-band population / ε² | 0.141 | 0.138 | 0.136 | 0.135 | 0.135 | 0.135 | 0.135 |
 
-Fitted exponents 0.506 and 2.010. The four values of the root-mean-square distance that G4 published (0.179003, 0.124745, 0.087590, 0.061723) are reproduced to 4.2e-7 or better by code that shares nothing with G4's. This also supplies the second implementation of the packet layer that the replay record of ZG1 said was missing.
+Fitted exponents 0.506 and 2.010. The four values of the root-mean-square distance that G5 published (0.179003, 0.124745, 0.087590, 0.061723) are reproduced to 4.2e-7 or better by code that shares nothing with G5's. This also supplies the second implementation of the packet layer that the replay record of ZG1 said was missing.
 
 ## Standing and limits
 
 - A proof by a language model, read step by step by a second language model of another developer, with matching numerics from two independent programs on one instance. No person other than the principal has read it. Not issued.
-- First order. The measured constant 0.70·√ε is essentially the initial width; the theorem does not resolve the curvature-induced shift of the mean (G4 measured −0.0058 at n = 128, well inside the width).
+- First order. The measured constant 0.70·√ε is essentially the initial width; the theorem does not resolve the curvature-induced shift of the mean (G5 measured −0.0058 at n = 128, well inside the width).
 - Needs a gap, smooth symbol, periodic band labels, F bounded and Lipschitz. Nothing for band crossings, for forces that are not slow, or for long times (T fixed).
 - Reported by the auditor and not read here: Cedzich and Werner (2021) prove, for the constant-field walk, no absolutely continuous spectrum for irrational fields and localization for almost all of them. That concerns t → ∞ at fixed field and is a different question from this one.
+- Naming: the simulating director is Director G5 (principal's correction, 5 December 2026); the program's docstring, written before the correction, says G4 and is left as run.

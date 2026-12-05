@@ -16,6 +16,6 @@
 
 Wounds to one stipulation so far: S1 one kill of wording (draft 1); S3 one kill of wording (draft 0) and one wound (row 5); S2 one unanswered wound (row 7). By the process three unanswered wounds to one stipulation, or a wound that changes what the model claims, are a kill; row 7 was the one to watch and is answered in part by row 10.
 
-Function: Director G4's simulation replayed (`function_replay/README.md`): exact part identical, floating part to 3.3e-12.
+Function: Director G5's simulation replayed (`function_replay/README.md`): exact part identical, floating part to 3.3e-12.
 
 Open: overview, specification, stipulated map, stipulated answers; a second challenger on draft 3.

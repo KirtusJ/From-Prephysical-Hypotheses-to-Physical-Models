@@ -1,6 +1,6 @@
 # ZG1 "Stepped Line": stipulated answers
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G4 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G5 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed.
 
 Positions the candidate commits to if taken as true, written to be attacked. FOLLOWS: a consequence of the stipulations, with the argument. ADDED: a further stipulation made only to give an answer. SILENT: the candidate says nothing, with the reason. None is a solution, a proof or a claim about the world. The candidate is one walker on one line; a short list of honest silences is the correct result of asking it large questions, and no answer has been added to fill the page.
 

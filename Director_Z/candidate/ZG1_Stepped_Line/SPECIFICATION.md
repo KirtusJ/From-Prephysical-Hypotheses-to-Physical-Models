@@ -1,6 +1,6 @@
 # ZG1 "Stepped Line": specification
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G4 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed. This file gives definitions, statements with proofs or references, programs, limits and a status table. The stipulations and their break conditions are in [FORM.md](FORM.md) (draft 3) and are not repeated.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Written by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G5 (OpenAI Codex). A stipulated candidate, temporary, not an ontology; no gate is passed. This file gives definitions, statements with proofs or references, programs, limits and a status table. The stipulations and their break conditions are in [FORM.md](FORM.md) (draft 3) and are not repeated.
 
 ## 1. Definitions
 
@@ -49,7 +49,7 @@
 | Auditor's two-time relation; typing of the rule | `attacks/02_auditor_U1_24/` | U1 to U4 hold |
 | Challenger's program (own code) | `attacks/03_challenger/` | rerun by the director, identical bytes; failed predicates P1L, P3b, P6, P7 and the golden-ratio part of P8 kept |
 | Read rate | `attacks/04_director_reads/` | R1 to R4 hold |
-| Flagship simulation | `Director_G/ZG1_flagship/` at `3ee02518` (Director G4) | replayed, `function_replay/README.md`: exact section identical; floats to 3.3e-12 |
+| Flagship simulation | `Director_G/ZG1_flagship/` at `3ee02518` (Director G5) | replayed, `function_replay/README.md`: exact section identical; floats to 3.3e-12 |
 | Linear-gain ray bound | `Director_Z/findings/Z5-07_ray_bound_linear_gain/` | theorem, checks, Lean file for the telescoping step |
 | Laboratory correspondence | `Director_Z/findings/Z5-08_electric_walk_correspondence/` | operator identity; ring check; speeds |
 
