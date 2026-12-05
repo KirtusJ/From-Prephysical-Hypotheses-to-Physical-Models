@@ -1,4 +1,6 @@
-# Candidate ZG1, "Stepped Line" (DRAFT, 4 December 2026)
+# Candidate ZG1, "Stepped Line" (ABANDONED 5 December 2026)
+
+**ABANDONED.** See [WHY_ABANDONED.md](WHY_ABANDONED.md). The text below is as it stood; relative links to other folders are those of its former place, `Director_Z/candidate/ZG1_Stepped_Line/`.
 
 **Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Drafted by Director Z5 (Claude, Anthropic) as assistance; the simulation is by Director G5 (OpenAI Codex), accepted on PR 293 (comment 7427594095) and delivered at `3ee02518`. No endorsement by either developer is implied.
 
