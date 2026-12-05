@@ -12,3 +12,11 @@ A history-pair cross term acquires a factor 1−q_t precisely when its two membe
 The balanced position marginal stays binomial under both channels because the positive and negative residuals at each affected vertex acquire the same factor. Complete site dephasing immediately after tick four leaves the joint signal intact. Complete site-and-rail dephasing at that same time removes it. Full dephasing at tick three removes it for either choice. At zero cosine contrast the original signal already vanishes, so that setting cannot distinguish the two channels.
 
 A standard-library density-matrix replay compares all 28 final cells against these formulas across 64 combinations of phase, rate schedule and measured observable. Run `python w5_dephasing.py`. The numerical replay and path-pair derivation concern the stipulated channels. Identifying either channel in an apparatus requires calibration of which degrees of freedom its environment resolves.
+
+## What a passive phase scan can identify
+
+For the balanced launch, every affected output depends on the rates only through one number, the surviving contrast λ. If the position-only channel has q₃ = 5/8, its λ is 3/8. The site-and-rail channel with q₃ = 1/4 and q₄ = 1/2 has exactly the same λ. Consequently all 28 output probabilities agree for every programmed phase difference θ, including both endpoints of the cosine fringe.
+
+There is a third explanation under different givens. Let each launch evolve coherently, but let the actual static phase difference equal θ + α or θ − α with equal probabilities, where α = arccos(3/8). Averaging cos(θ ± α) gives (3/8) cos θ, so every output cell again agrees. The three-way comparison in the executable replay covers 17 distinct angles. The cosine identity establishes equality for the continuous scan. The phase jitter is assumed unobserved and independently resampled on each launch; with that assumption the entire independent sample record has the same distribution.
+
+Thus phase scans alone cannot identify which mechanism reduced the contrast. The tick-four prediction in the preceding section distinguishes channels when the timing and strength of an intervention and the phase stability are independently controlled. Observing a reduced or vanishing fringe by itself supplies no such control.

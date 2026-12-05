@@ -2,7 +2,7 @@
 from collections import defaultdict
 from cmath import exp
 from itertools import product
-from math import cos, pi, sqrt
+from math import acos, cos, pi, sqrt
 
 
 def evolve(theta, rates, resolve_rail):
@@ -53,5 +53,25 @@ def audit():
     print(f'64 schedules/settings/channel combinations, 28 cells each, worst error {worst:.3g}')
 
 
+def check_indistinguishable_models():
+    # Both dephasing schedules leave 3/8 of the original contrast.
+    site_only = [0, 0, 5/8, 0, 0]
+    site_and_rail = [0, 0, 1/4, 1/2, 0]
+    offset = acos(3/8)
+    worst = 0
+    for k in range(17):
+        theta = 2*pi*k/17
+        a = evolve(theta, site_only, False)
+        b = evolve(theta, site_and_rail, True)
+        plus = evolve(theta+offset, [0]*5, False)
+        minus = evolve(theta-offset, [0]*5, False)
+        for cell in a:
+            jitter = (plus[cell]+minus[cell])/2
+            worst = max(worst, abs(a[cell]-b[cell]), abs(a[cell]-jitter))
+    assert worst < 1e-12
+    print(f'Three mechanisms, 17 angles, 28 cells: largest discrepancy {worst:.3g}')
+
+
 if __name__ == '__main__':
     audit()
+    check_indistinguishable_models()
