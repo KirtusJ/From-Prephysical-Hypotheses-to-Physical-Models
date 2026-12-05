@@ -23,7 +23,11 @@ rows = defaultdict(Counter)
 for (x,rail), paths in cells.items():
     for (a,s,v), (b,t,w) in combinations(paths,2):
         d = tuple(i-j for i,j in zip(v,w))
-        frequency = min(d, tuple(-i for i in d))
+        if "--sweep" in sys.argv[2:]:
+            residue = sum(v*w for v,w in zip(d[4:8], (13,3,14,42))) % 46
+            frequency = min(residue, 46-residue)
+        else:
+            frequency = min(d, tuple(-i for i in d))
         rows[x,frequency][a^b] += s*t
 
 forbidden = set()
@@ -57,10 +61,26 @@ def variables(mask):
         bits[mask] = result
     return bits[mask]
 
-assert len(forbidden) == 155 and 0 not in forbidden
+assert len(forbidden) == (79 if "--sweep" in sys.argv[2:] else 155) and 0 not in forbidden
 for k in sorted(forbidden):
     clauses.append(tuple(variables(k)))
 with Path(sys.argv[1]).open('w', encoding='ascii', newline='\n') as out:
     print('p cnf',last,len(clauses),file=out)
     for clause in clauses:
         print(*clause,0,file=out)
+
+if "--sweep" in sys.argv[2:]:
+    from fractions import Fraction
+    score_path = Path(__file__).with_name('w7_mixture_sweep_score.txt')
+    weights = {}
+    for line in score_path.read_text().splitlines():
+        x, freq, weight = line.split()
+        weights[int(x), int(freq)] = Fraction(weight)
+    assert set(weights) <= rows.keys()
+    for mask in set().union(*rows.values()):
+        coefficient = sum(w*rows[key][mask] for key,w in weights.items())
+        assert coefficient >= int(mask in forbidden)
+    sensitivity = sum(abs(w)*(1 if freq in (0,23) else 2)
+                      for (x,freq),w in weights.items())
+    assert 1/(64*sensitivity) == Fraction(1,8352)
+    print('Guaranteed TV margin on the sweep: at least 1/8352')
