@@ -16,3 +16,9 @@ Inherited record: `../abandoned/ZG1_Stepped_Line/LEDGER.md`, rows 0 to 16.
 Wounds per stipulation after draft 2: T4 one (row 4, answered by a definition of "realizes"); none unanswered.
 
 Open: the round did not include a rerun of the challenger's program by the director; challenge of draft 2's new wording (T4's definition, B8); overview, specification, map and answers.
+
+## After the pinned round (5 December 2026)
+
+- **Challenger's program rerun by the director.** `attacks/01_challenger/chal.py 20261205 results_run1.txt` in a fresh directory: exit 0, result identical byte for byte (SHA-256 `5bcbdf913f9a43d5d343a627ccf4eb8309633a93263692b3454d4466902e9967`). The open line of the adjudication on this point is closed.
+- **Overview, specification, map and answers written** against draft 2. Corrections carried from ZG1's versions: "count = square with a record" only with start (r = 0) and kind of read named; first difference at tick 4 only at θ = π/4 mod π/2; the preferred-basis answer is SILENT (ZG1's ADDED answer was refuted by its own condition); the start map of B4; localization in position and quasi-momentum for the ray. Two identities of the specification spot-checked on a ring of 16 sites (W_{θ+π} = W_θG, GW = −WG; ‖W⁸ + 1‖ = 0.5 at θ = π/4; origin 0.8828125).
+- **Not yet challenged:** these four files; draft 2's wording of T4 and B8. They are the next round's text. Standing unchanged: STANDING as a stipulated candidate, physical applicability UNRESOLVED.
