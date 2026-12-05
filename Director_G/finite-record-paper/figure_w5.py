@@ -75,6 +75,12 @@ np.testing.assert_allclose(bare, bare_theory, atol=1e-14, rtol=0)
 for result, theory in ((parity, np.sin(phi)**2/8), (w5, 0), (joint, abs(np.cos(phi))/8)):
     np.testing.assert_allclose(result, theory, atol=1e-14, rtol=0)
 
+# The deposited CSV uses the same five arrays passed to the plotting calls.
+np.savetxt(dest / "w5_phase_sweep.csv",
+           np.column_stack((phi/np.pi, bare, parity, w5, joint)),
+           delimiter=",", fmt="%.17g", comments="",
+           header="phase_over_pi,unrecorded_position_tv,site_parity_position_tv,w5_position_tv,w5_joint_tv")
+
 ax = axes[1]
 for values, label, style, color in (
     (bare, "Unrecorded position", "-", "#242424"),
