@@ -22,3 +22,17 @@ CaDiCaL returns status 20 for UNSAT. Z3 translates the coefficient equations int
 ## Coefficient-by-coefficient translation audit
 
 Run `python check_translation.py` using the encoder dependencies above. A separate exact recurrence accumulates amplitudes as integer polynomials, squares them within each final site/rail/label, sums the rails, and subtracts classical counts. Exponents encode site visits in base 15, which is injective for the signed difference digits at this horizon. The script checks full separation and every single same-sixth-site pair merge. Those checks isolate all 430 possible pair-indicator columns. Both descriptions are linear functions of these indicators, so matching the baseline and all columns tests the coefficient map for every partition. The auxiliary isolating assignments use more than eight labels to expose the individual columns; the map itself does not depend on alphabet size. The four-bit positive control also gives zero discrepancy. Finally the encoder reproduces the exact archived CNF digest. This checks the optical sign, phase, final readout and grouping operations of the reduction. The pseudo-Boolean compilation and the justification for canonical label naming remain separate from the LRAT proof.
+
+## Independent Boolean translation
+
+The standard-library script w7_onehot.py generates a second formula directly. Each prefix has one Boolean variable per possible label, with exactly one true. For each pair from the same sixth-step site, a variable e represents equal labels. For each color the clauses enforce that matching the color implies e, and that e plus the first prefix having the color forces the second prefix to have it. Since each prefix has exactly one color, the implications are sufficient in both directions.
+
+The generator groups signed pair indicators by final site and absolute base-15 visit difference. Replacing each negative signed indicator with its complement raises the signed sum by the number of negative terms. The required count of true literals is therefore exactly that number. Each insertion-sort comparator outputs OR and AND, preserving the true count and sorting the two bits. Repeated insertion gives a descending bit sequence; fixing the last required true bit and first required false bit imposes the exact count. Homogeneous-sign groups use unit clauses directly.
+
+    python w7_onehot.py onehot.cnf
+    cadical --quiet --lrat onehot.cnf onehot.lrat
+    lean --run W7Check.lean onehot.cnf onehot.lrat
+    python w7_onehot.py control.cnf --four-bit-control
+    cadical --quiet --no-witness control.cnf
+
+On replay the eight-label formula had 7,408 variables and 28,693 clauses, SHA-256 e62172f60fafe20e928466ae4c00411857f567cbe6ce10cfc2456e39e901d0ea. Lean accepted its LRAT refutation. The control fixes sixteen-label variables to the four-bit construction after first-occurrence renaming within each prefix site; CaDiCaL returned SAT (exit 10). The second route removes reliance on the original pseudo-Boolean compiler for the computational conclusion. The walk-to-constraint derivation and both generator implementations remain outside the Lean soundness theorem for LRAT.
