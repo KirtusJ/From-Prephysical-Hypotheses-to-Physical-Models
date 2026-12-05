@@ -14,7 +14,8 @@ as above, at some $j\in\{0,\ldots,23\}$ the seven-step position law differs
 from $B_7$ by at least $1/(64\sqrt{1097/8})$ in total variation.
 \end{proposition}
 \begin{proof}
-Use the time--position graph through tick six. Translating each edge mask
+At tick zero the basis launch occupies a single vertex, so any write adds
+a common constant to the tags. Use the time--position graph through tick six. Translating each edge mask
 by the sum of offsets at its endpoints adds only an endpoint-dependent
 constant to a path tag. Choose offsets to make all right edges and the
 leftmost left edge in each layer zero. These edges form a spanning tree.
@@ -27,7 +28,9 @@ end vertex equally. Put $p(k)=\Pr[Hk=0]$.
 
 In this basis, identify a vector with the integer whose binary expansion
 lists its coordinates, with index zero least significant. The integers
-$1,4,272,8208$ span a four-dimensional subspace $S$. By rank--nullity,
+$1,4,272,8208$ encode respectively the left-arrival edge $(2,0)$, the edge $(3,1)$,
+the sum of $(4,0)$ and $(5,1)$, and the sum of $(4,0)$ and $(6,2)$.
+They span a four-dimensional subspace $S$. By rank--nullity,
 $\sum_{k\in S\setminus\{0\}}p(k)\ge1$.
 
 For a pair of distinct paths at one end vertex, put
