@@ -1,0 +1,143 @@
+notes.txt -- zg3_build1 (builder, target ZG3 FORM.md draft 0), 2026-12-05
+Read: ZG3 FORM.md; ZG2 FORM.md sections 1-2 (B2, B8). Not read: checks/, LEDGER.md, notes.
+
+CONTROL (answered first, before any program of mine has run):
+ TICK = S H M_V, V = pi x/4, start (0,+1), 8 ticks: position weight at site 0 = 226/256.
+ Source at this moment: the Form's W1 and ZG2 D2 state it; my program recomputes it in exact
+ arithmetic in Z[zeta_8] as predicate C0 (result recorded below once the run has exited).
+
+PLAN / predictions written before the first run
+ Item 1: branch decomposition U|psi,c0> = sum_c K_c psi (x) |c xor c0>; hence W3 general.
+   Prediction: clean register NOT needed for position weights (any basis string, or any start with
+   Tr_{c_j}[X_j Omega_0]=0); fails for a bit started in |+>. Survives COPY/FLIP if "walker alone"
+   is replaced by "walker+memory"; fails if the memory operations are dropped from the comparison.
+ Item 2: rail recorded after every tick gives the B8 formula from ANY state (rail read keeps q, kills r);
+   count from a single vertex; ticks 1 and t are not needed. Site parity predicate gives the square.
+ Item 3: one reused bit m ^= [a=-1]: m is a function of the end site, so NOTHING is recorded:
+   position weights = the square exactly from a single site.
+
+RUN 1 (only run; no predicate was changed after it)
+ command: cd <workdir> && python3 zg3_build1.py result_01.json     (exit 0, 89 s; python3, numpy 2.5.3)
+ rerun:   mkdir rerun && cd rerun && python3 ../zg3_build1.py result_01.json   (exit 0; cmp: byte-identical)
+ third call on the existing file: FileExistsError (refuses to overwrite).
+ CONTROL C0: origin weight after TICK^8 = 113/128 = 226/256, exact in Z[zeta_8]. Agrees with the answer above.
+ W4x: origin weight after TICK^4 REC TICK^4 = 59/128 = 118/256, exact.
+
+================ THEOREM 1 (W3 generalized). PROVED ================
+Setting. H_S any Hilbert space (here walker (x) memory bit m). K record bits c_1..c_K. A word
+ U = A_K R_K A_{K-1} ... R_1 A_0, where each A_i is a unitary on H_S (identity on all record bits; any product
+ of TICK_V, COPY, FLIP, or anything else), and R_j = P_j (x) X_j + (1-P_j) (x) 1, P_j an orthogonal projection
+ on H_S (for "c_j ^= f_j(x,a,m)": the diagonal projection on f_j = 1), X_j the flip of bit j.
+ Hypotheses used: (H1) the bits j are distinct and bit j is acted on by R_j only; (H2) see each part.
+ Write K_c = A_K P_K^{c_K} A_{K-1} ... P_1^{c_1} A_0 with P^1 = P, P^0 = 1-P.
+(a) Branch form. If the register starts in a basis string c0 (H2a), then for every psi in H_S
+      U (psi (x) |c0>) = sum_{c in {0,1}^K} (K_c psi) (x) |c xor c0>.
+    Proof. R_j(phi (x) |b>) = P_j phi (x) |b xor e_j> + (1-P_j) phi (x) |b>, i.e. sum over c_j of
+    P_j^{c_j} phi (x) |b xor c_j e_j>. The A_i act on the first factor only. Induct on j; the bits are distinct
+    (H1) so the flips accumulate to c xor c0. QED
+(b) Joint law of record and system. Under (H1), (H2a): the weight of (system vertex v, register string d) is
+    |<v|K_{d xor c0} psi>|^2, the selective probability of the outcome string d xor c0 and end vertex v.
+    Proof: the |c xor c0> are orthonormal for distinct c. QED.  (With c0 = 0 the record string IS the outcome.)
+(c) Non-selective form (this is W3 for K writes). Under (H1) and
+    (H2c): the joint start Omega_0 (any density operator on H_S (x) register, correlated or not) satisfies
+           Tr_{c_j}[ X_j Omega_0 ] = 0 for every j (an operator on H_S and the other bits),
+    the reduced state on H_S after U is  A_K E_K( ... A_1 E_1(A_0 rho A_0*) A_1* ... ) A_K*, where
+    rho = Tr_register Omega_0 and E_j(s) = P_j s P_j + (1-P_j) s (1-P_j). In particular all position weights agree.
+    Proof. Let Omega be the joint state just before R_j, P = P_j, Q = 1-P. Then
+      Tr_{c_j}[R_j Omega R_j*] = P Tr_{c_j}[X Omega X] P + Q Tr_{c_j}[Omega] Q + P Tr_{c_j}[X Omega] Q + Q Tr_{c_j}[Omega X] P
+                               = P w P + Q w Q + P T Q + Q T* P,  w = Tr_{c_j} Omega, T = Tr_{c_j}[X_j Omega].
+    Omega = B Omega_0 B* with B a product of operators none of which acts on bit j (H1), so
+    T = B Tr_{c_j}[X_j Omega_0] B* = 0 by (H2c). Tracing the remaining bits gives E_j on the reduced state.
+    Operators A_i commute with the partial trace over the register. Induct on the operations. QED
+    (H2c) holds for: any basis string (clean or not); any register state diagonal in the bit basis; any classical
+    correlation sum_k p_k rho_k (x) |c^k><c^k| (then rho = sum p_k rho_k); a bit in (|0> + i|1>)/sqrt2.
+(d) The hypothesis cannot be dropped: if bit j starts in |+> = (|0>+|1>)/sqrt2 then R_j(phi (x) |+>) = phi (x) |+>,
+    so R_j does nothing and the result is the run with read j DELETED. (Proof: X|+> = |+>.) Counterexample found.
+Answers to the brief:
+ - clean start needed? NOT for W3 (position weights): any basis string works, e.g. c = 1. Needed only for the
+   record to read as the outcome rather than outcome xor c0 (part b). So the Form's sentence in V3 "without it
+   W1 to W3 below are false (a start with c = 1 inverts the record)" is wrong for W3: W1 and W2 fail, W3 holds.
+   What W3 does need is (H2c); it fails for |+>.
+ - "uncorrelated with the walker" is not needed in the classical sense (part c); the comparison state is then
+   the walker's marginal.
+ - COPY/FLIP in between: survives, with "walker alone" replaced by "walker + memory bit" (H_S = both; P_j may
+   depend on m). It does NOT survive deleting the memory operations from the comparison (P1e).
+ - a record bit written twice: (H1) fails and the statement fails (P1f); see Theorem 3 for the extreme case.
+Numerical test (COMPUTED, 200 random cases, ring 16, K in 1..4, random 0/1 predicates of (x,a,m), random words
+ of TICK_V/COPY/FLIP, random V, random starts on 5 sites; hypothesis H1 tested per case: 200 of 200 qualify):
+  P1a clean register             max diff 2.2e-16   200/200 below 1e-12   PASS
+  P1b random basis start c0      max 2.2e-16        200/200               PASS
+  P1c joint law (part b)         max 2.8e-16        200/200               PASS
+  P1g classically correlated     max 1.7e-16        200/200               PASS
+  P1d bit 0 started in |+>       FAILS as predicted: 160/200 differ, max 0.234, smallest nonzero 8.5e-4
+      (the 40 that agree: not examined individually; expected when no TICK follows read 0 or the read is idle)
+  P1d2 = run with read 0 deleted max 4.4e-16        200/200               PASS
+  P1e walker alone, memory ops deleted (85 cases with COPY and FLIP): FAILS, 54/85 differ, max 0.285
+  P1f bits 0,1 merged (149 cases K>=2): FAILS, 103/149 differ, max 0.157
+  Separation between passing and failing values: 4.4e-16 against >= 2.0e-4.
+
+================ THEOREM 2 (the count from one bit per tick). PROVED ================
+One-tick formula (every V, every state rho, q and r as in ZG2 section 1):
+   q'_y = (q_{y-1} + q_{y+1})/2 + (r_{y-1} - r_{y+1})/2 .
+ Proof. (W psi)(y,+) = e^{-iV(y-1)}(psi(y-1,+) + psi(y-1,-))/sqrt2, (W psi)(y,-) = e^{-iV(y+1)}(psi(y+1,+) - psi(y+1,-))/sqrt2.
+ |.|^2 gives (q_{y-1} + r_{y-1})/2 and (q_{y+1} - r_{y+1})/2; extend to rho by linearity. QED
+(a) Let E be any channel after a tick that leaves q unchanged and outputs r = 0. With such a channel after each of
+    ticks 1..t-1, from ANY state: pi_t = B_t*q + [(B_{t-1}*r)(y-1) - (B_{t-1}*r)(y+1)]/2 (the B8 formula), every V.
+    Proof: q_1 by the one-tick formula; then r_s = 0 so q_{s+1} = B_1*q_s. QED
+    The rail read {Pi_+, Pi_-} is such a channel (it commutes with position; the output is block diagonal in the
+    rail so r = 0). By Theorem 1 so is "fresh bit ^= [a=-1]". Hence: ONE BIT PER TICK, recording the rail, gives
+    the B8 formula from every state and the count B_t*q iff r = 0 (B8's iff) -- stronger than B8's site read,
+    which needs a single start vertex (P2h: site read fails the formula from spread starts, max 0.268).
+(b) From a single start vertex, rail records after ticks 2..t-1 only (t-2 bits) give the count exactly, every V.
+    Proof: r_0 = 0; after one unread tick the state is on (x0+1,+),(x0-1,-), two different sites, so r_1 = 0;
+    for 2 <= s <= t-1 the read gives r_s = 0 and keeps q_s. So q_{s+1} = B_1*q_s for all s. QED
+(c) Any single-bit predicate f with f(x+1,+) != f(x-1,-) for all x, recorded after every tick, gives the count from
+    a single start vertex. Proof: from a vertex the tick gives two vertices with equal weight 1/2, f separates
+    them, so the state stays a mixture of vertices and the site performs the fair walk. QED
+    Examples: f = [a=-1]; f = [x mod 4 in {2,3}] (a predicate of the site alone).
+(d) The predicate [x odd] records nothing: from a start on sites of one parity the state after s ticks is on one
+    parity, so P_s or 1-P_s is the identity on it, and the result is the square. PROVED (one line).
+COMPUTED (exact, Z[zeta_8], from (0,+1), V = 0 and V = pi x/4, t = 1..9):
+  P2a rail every tick = count: TV 0 in all 18 cases. PASS.   P2b ticks 2..t-1 only: TV 0, all 16 cases. PASS.
+  P2e [x mod 4 in {2,3}] = count: PASS.   P2d [x odd] = square: PASS.
+  P2c V = 0: omitting any single tick s in 2..t-1 gives TV to the count > 0 for every t = 3..9, every s
+      (e.g. t=4: 1/8, 1/8; t=9: 5/64, 5/64, then 1/32 five times). PASS. So at V = 0 none of the t-2 bits can
+      be dropped singly (computed to t = 9; not proved in general).
+  P2c V = pi x/4 (no prediction made): omitting one EVEN tick still gives the count exactly (16 cases, t<=9);
+      omitting one odd tick does not. So "every tick 2..t-1 is needed" is FALSE as a statement for all V;
+      counterexample V = pi x/4, t = 4, tick 2 omitted. (Reason at tick 2: r_2(x0) = cos(V(x0+1)-V(x0-1))/2 = 0.)
+      Not tested: omitting several even ticks at once.
+  P2f [x = 0] on a fresh bit every tick (REC repeated): neither. TV to (square, count): V=0, t=8: 15/64, 39/128;
+      V = pi x/4, t=8: 71/128, 5/32; t=4 at pi x/4 it equals the count (TV 0), t=5: 1/16.
+  P2i one rail record at tick s: table in result file (e.g. V=pi x/4, t=8, s=4: TV 9/32 to square, 43/128 to count).
+  P2g float, 100 random states, t=1..6: rail read = B8 formula, max 4.4e-16, 600/600. PASS.
+  P2h site read = B8 formula: FAILS as predicted, 500/600 differ (the 100 that agree are t = 1), max 0.268.
+
+================ THEOREM 3 (one reused bit records nothing). PROVED ================
+Word (COPY TICK_V)^t read right to left (COPY after each TICK), memory starts m0.
+ Claim: <x,a,m|(COPY TICK)^t|x0,a0,m0> = <x,a|W^t|x0,a0> * [ m = m0 + (x - x0 - t)/2 mod 2 ].
+ Proof. One TICK then COPY sends (x,a,m) to (x+b, b, m xor [b=-1]) with the walker's gain. The quantity
+ x - 2m mod 4 goes to x+1-2m (b=+1) or x-1-2m-2 = x+1-2m mod 4 (b=-1): it increases by exactly 1 per step
+ whatever the path. So every history from (x0,a0,m0) to site x ends with the same m, and the amplitude is the
+ walker's sum over histories. QED
+ Consequences. (i) From a start on one site (any rail state), every V, every t: position weights = the SQUARE
+ exactly; the bit ends as the function [(t-x+x0)/2 odd] xor m0 of the end site. (ii) From a general start psi:
+ the position weights are sum_{j mod 4} of the squares from the parts of psi on sites x = j mod 4 (the two
+ residues of the right parity get different m; the other parity has zero amplitude). (iii) So it is NOT the
+ square from spread starts, and never the count beyond what the square gives.
+COMPUTED: P3a exact, t=1..10, V=0 and pi x/4, from (0,+1): TV to square 0 in all 20 cases; m = [(t-x)/2 odd] at
+ every joint vertex. TV to the count: V=0: 0,0,1/4,3/8,3/8,3/8,15/32,69/128,35/64,35/64;
+ V=pi x/4: 0,0,0,1/8,3/16,11/32,39/64,39/64,51/128,135/512. Origin at t=8, pi x/4: 113/128.
+ P3b float (square from spread start): FAILS as predicted, 500/600 differ (t=1 agrees), smallest nonzero 1.0e-2,
+ max 0.268.  P3c (mixture over x mod 4): max 1.1e-16, 600/600. PASS.
+
+FAILED / KEPT
+ - W3 for an arbitrary register start: false (|+>, P1d).  - W3 against the walker without the memory ops: false (P1e).
+ - W3 with a record bit written twice: false (P1f).       - site read gives B8 formula from every state: false (P2h).
+ - "each of ticks 2..t-1 must be recorded for the count, every V": false at V = pi x/4 (P2c).
+ - reused bit = square from every start: false for spread starts (P3b).
+ - An iff for Theorem 2(c) was considered and NOT claimed: the condition is sufficient; necessity not examined.
+NOT DONE: no Lean (no step is pure algebra beyond two lines); no patch file (the only repository consequence is
+ wording: V3's parenthesis about W3, W4's "director's reading" can become exact 118/256, weakness 4 can say
+ "one fresh bit per tick recording the rail suffices; t-2 bits from a vertex; one reused bit gives the square").
+Same model family as the director: this is not independent review.

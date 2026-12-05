@@ -1,0 +1,13 @@
+P0 CONTROL Q_5^0: PASS | Q_5^0 = -5:1/32, -3:5/32, -1:1/8, 1:1/8, 3:17/32, 5:1/32; direct dev 4.44e-16
+P1 amplitude model: PASS | own-law dev 1.67e-16; W5 joint dev 4.16e-17
+P2 dims: PASS | t=1:T2,E2,Q0 t=2:T4,E4,Q0 t=3:T7,E6,Q1 t=4:T11,E8,Q3 t=5:T16,E10,Q6 t=6:T22,E12,Q10 t=7:T29,E14,Q15
+P3 Thm3(a): PASS | t=3:1 plaq, 13 writes, bad=0 t=4:3 plaq, 21 writes, bad=0 t=5:6 plaq, 31 writes, bad=0 t=6:10 plaq, 43 writes, bad=0
+P8 Prop12: PASS | t=2: subspaces 1, merging 0, merging&passing 0; t=3: subspaces 2, merging 1, merging&passing 0; t=4: subspaces 16, merging 13, merging&passing 0; t=5: subspaces 2825, merging 2481, merging&passing 52 (all W5 partition: True), partitions over all subspaces 679, over merging subspaces 678, passing partitions 2 widths {'fullsep': 3, 'W5': 2}, crit const per partition True
+P9 76 at V=0: PASS | subspaces with B_5 at V=0 but failing criterion: 76 (merging: 76); distinct partitions 7
+P10 Remark5: PASS | t=3: 0/1; t=4: 1/7; plaq(2,-1): P==Q4^0 at V=0: True, tag nonconst: True; t=5: 1/63; t=6: 7/1023
+P11 Thm4 (ii)=>(iii): PASS | t=3: nonzero subspaces 1, equal-to-Q on sites t-2J: 0; t=4: nonzero subspaces 15, equal-to-Q on sites t-2J: 0; t=5: nonzero subspaces 2824, equal-to-Q on sites t-2J: 0; t=6: nonzero lines 1023, equal-to-Q on sites t-2J: 0
+P12 Thm4 steps 3-4: PASS | 156 (t,J,T) cells checked, t=3..10
+P13 d=0 classes: PASS | pairs per t 1:0 2:0 3:0 4:0 5:2 6:8 7:32 8:104 9:332 10:992
+P4 Thm9: PASS | classes 28, vertex binomial identity True, signs {((1, 1), 'RL'): -1, ((-1, -1), 'RL'): 1, ((1, 1), 'LR'): 1, ((-1, -1), 'LR'): -1}
+P5 Cor10: PASS | partition==W5 True, vertex binomial True, one-bit (dim<=1, 64) passing 0
+P6 Prop8: PASS | t=5, all 2825 subspaces
