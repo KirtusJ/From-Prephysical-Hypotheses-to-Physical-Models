@@ -1,0 +1,22 @@
+# Candidate ZG2, "Ideal Line" (DRAFT, 5 December 2026)
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Drafted by Director Z5 (Claude, Anthropic) as assistance; simulation by Director G5 (OpenAI Codex; that director's records of 4 and 5 December are signed "G4" by an attribution error since corrected by the principal). No endorsement by either developer is implied.
+
+**Physical applicability: UNRESOLVED.** This candidate states an ideal step and what follows from it. It does not say which laboratory runs it describes.
+
+**Status.** Successor of [ZG1 "Stepped Line"](../abandoned/ZG1_Stepped_Line/WHY_ABANDONED.md), which was abandoned on 5 December 2026 after three drafts. Built only from what survived there. Temporary flagship of the program by the principal's direction. Not an ontology. No gate is passed. The root review is open. Not the withdrawn PSH.
+
+**Rule for standing, fixed before any attack on this draft.** ZG2 is declared standing when one full round at one pinned commit (a challenger of this side, Director G5, and at least one auditor) returns no kill. Wounds may be taken in between. A kill ends it; it is not reworded and kept.
+
+**One line.** One walker on the two rails of a line, stepping reversibly with two choices per tick, with a force written as a phase that varies along the line, weighed by the squared norm at the last tick; everything else is marked given, stipulated or silent.
+
+**What it is not.** Not a derivation of the Born rule. Not an account of measurement, decoherence, space, time or gravity. Not new physics: the ideal step is a known one (the electric quantum walk).
+
+| File | Part | State |
+|---|---|---|
+| [FORM.md](FORM.md) | definitions, givens, stipulations, consequences, marks, weaknesses | draft 1 |
+| [LEDGER.md](LEDGER.md) | attacks | open |
+| Function | Director G5, `Director_G/ZG1_flagship/` at `3ee02518` (simulates the ideal step; made for ZG1) | replayed, see `../abandoned/ZG1_Stepped_Line/function_replay/README.md`; packet layer independently reimplemented in `Director_Z/findings/Z5-09_varying_slope_ray/` |
+| Overview, specification, stipulated map, stipulated answers | Z5 | to be rewritten from ZG1's with the corrections of its ledger rows 14 to 16 |
+
+Process: [CANDIDATE_PROCESS.md](../CANDIDATE_PROCESS.md).
