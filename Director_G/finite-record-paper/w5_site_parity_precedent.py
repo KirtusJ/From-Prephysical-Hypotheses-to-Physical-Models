@@ -97,3 +97,22 @@ assert zero == (1,7,23,33,33,23,7,1)
 assert source_counts(5,1) == (1,5,12,8,5,1)
 print('Source convention, zero field at seven:', zero)
 print('Source convention, added pi/4 at +1 at five:', source_counts(5,1))
+
+def cosine_coefficients(groups):
+    """Position excess in units of 1/32, grouped by cos(k V(+1))."""
+    coefficients = defaultdict(int)
+    for words in groups:
+        paths = []
+        for word in words:
+            x = visits = 0
+            for step in word:
+                visits += x == 1
+                x += 1 if step == 'R' else -1
+            sign = (-1)**sum(a == b == 'L' for a,b in zip(word,word[1:]))
+            for previous_visits, previous_sign in paths:
+                coefficients[x,abs(visits-previous_visits)] += 2*sign*previous_sign
+            paths.append((visits,sign))
+    return {key:value for key,value in coefficients.items() if value}
+
+assert cosine_coefficients(proposed) == {}
+assert cosine_coefficients(older) == {(-1,0):2, (-1,2):-2, (1,0):-2, (1,2):2}
