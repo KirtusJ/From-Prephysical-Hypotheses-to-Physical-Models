@@ -36,3 +36,9 @@ For η = 0.005 and a 5% family-wide error probability, a sufficient N is the cei
 | Independently sampled reference walk | 359,086 | 23,699,676 |
 
 On the simultaneous coverage event, declaring a discrepancy whenever any absolute site difference exceeds 1/64 separates a universal identity from a failure within the stated five-step model class. These conservative sufficient counts concern a search across all settings and sites. They do not estimate the cost of a preselected W5 detector test. They assume the stated calibration, faithful event registration and independent launches; neither calibration data nor an experimental run are available here.
+
+## Position-level replay of the independent 56-partition audit
+
+Run `python w5_position_sweep.py` in this directory. The family consists of full separation, W5 and each of the 54 possible individual same-vertex pair merges with all other histories separated. The code accumulates integer path-pair coefficients at each site, summing over rails without cross-rail products. These exact coefficients identify every failing site before the numerical cosine sweep. Each failing site is then tested separately against the 1/32 guarantee.
+
+Against binomial counting, 54 of 56 partitions differ at some site. The smallest maximum gap over all failing sites is 0.062500000. Against the unrecorded walk all 56 differ, and the corresponding minimum is 0.224742998 (rounded). These are results for the specified family of partitions. Universal coverage follows from the coefficient argument above.
