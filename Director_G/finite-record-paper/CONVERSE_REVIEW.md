@@ -37,3 +37,14 @@ Measure the position probability at x. Every nonzero register flux produces a di
 What remains, up to an overall sign, is 2^(1−t) times Σ c_k sin(πmk/(K+1)). For a separated partner h, k = (area(h*)−area(h))/2, with area the sum of pre-step sites. Sorting the I−1 right and J left steps before the final right step shows that the largest possible area difference is 2J(I−1). Each adjacent exchange changes area by two. The distinguished path has uniquely maximal area, so 1 ≤ k ≤ K. The smallest admissible last-left time with a separated tag supplies the unique minimum-area partner by the manuscript's Step 4. Thus the highest occupied sine coefficient is ±1. Discrete sine orthogonality on m=1,…,K gives summed square (K+1)/2 times Σ c_k². Some sine sum has magnitude at least 1/√2. One of the two individual field discrepancies has at least the magnitude of their half-difference, giving the bound.
 
 The [exact coefficient check](preservation_phase_test.py) enumerates all 4,017 nonempty patterns of tags separated from h* in the row under examination, across horizons three through twelve. It verifies the unique marked history, frequency range and unit leading coefficient. The arbitrary-horizon conclusion uses the proof above. Independent review and useful large-horizon measurement budgets remain open.
+
+**Direct state-evolution replay.** The [second implementation](preservation_state_check.py) propagates the two final rails and the binary register explicitly at every field. It compares the recorded position probability to a zero-write control at the same slope, marker and site. For multiple bits it uses the equal average over the sign sectors of the register image, enumerating every binary row space through step five. It checks normalization at each field and the sector identity against the directly propagated one-bit register.
+
+| Horizon | Nonzero one-bit schedules | Smallest observed maximum discrepancy, one bit | Smallest observed maximum discrepancy, all nontrivial row spaces |
+| ---: | ---: | ---: | ---: |
+| 3 | 1 | 0.250000 | 0.250000 |
+| 4 | 7 | 0.170753 | 0.170753 |
+| 5 | 63 | 0.125000 | 0.125000 |
+| 6 | 1023 | 0.070627 | untested |
+
+The maximum in each column is over the theorem's prescribed site/field pairs for an individual schedule. The reported minimum then ranges over schedules in the indicated class. These are floating-point simulation results; the guaranteed lower bound comes from the signed-area argument. In particular, the six-step check covers one-bit writes only.
