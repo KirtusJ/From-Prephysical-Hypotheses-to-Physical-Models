@@ -11,6 +11,7 @@ from itertools import product
 from pathlib import Path
 
 from pysat.solvers import Solver
+from w8_walk_equations import check_walk_equations
 
 
 def audit(encoder):
@@ -35,6 +36,7 @@ def audit(encoder):
             sys.settrace(None)
             sys.argv = saved
 
+    check_walk_equations(data)
     clauses = data["clauses"]
     header = f'p cnf {data["pool"].top} {len(clauses)}\n'
     dimacs = header + "".join(" ".join(map(str, c))+" 0\n" for c in clauses)
