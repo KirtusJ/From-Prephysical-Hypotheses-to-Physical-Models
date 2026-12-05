@@ -1,0 +1,387 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What can volume measurements distinguish in quantum cosmology?},pdfauthor={Kirtus Justus}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{What can volume measurements distinguish in quantum cosmology?\\[5pt]
+{\large Scalar clocks, operator ordering, and unobserved Bianchi~I shear}}
+\author{Kirtus Justus}
+\date{Revised research manuscript \enspace$\cdot$\enspace 4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A massless scalar supplies a clock for the proper volume of a homogeneous three-torus. We compare two reduced quantizations with the same classical constraint. In the isotropic model a bounded aperture in log volume distinguishes rigid translation from dispersion even under recalibration of the clock rate and aperture center. Allowing two unobserved homogeneous shear momenta changes the inference. A radial change of shear momentum embeds every flat-order state isometrically in the weighted-order theory. It preserves the physical volume observable, the scalar clock and every finite transcript of a specified family of volume measurements. The converse fails. Some weighted-order states have asymptotic probability one in a growing log-volume interval to which every flat-order state assigns probability tending to zero. We derive a finite-time alternative with controlled tails, a bound on the error from neglecting shear, and the common classical limit away from the constraint boundary. A single additional read of shape magnitude together with volume separates the two orderings for every fixed state in the large-lapse limit. The spacetime action, quantum postulates, choice of branch and volume instrument are inputs.
+\end{abstract}
+
+\section{The physical question}
+Suppose the only geometric measurement is whether the total proper volume lies between two specified values when a scalar reaches a given reading. Can these data identify a quantization of homogeneous gravity? Two freedoms matter even for an ideal instrument: changing the units of an observed quantity and changing the preparation of a degree of freedom that the apparatus never measures. Allowing unknown shape momenta can enlarge one theory's volume-record family to contain that of another, while the units, the observable and the clock stay fixed.
+
+Canonical geometrodynamics formulates general relativity as a constrained system \cite{adm,dewitt}. For homogeneous anisotropic geometries, Lidsey's Wheeler--DeWitt equation includes a logarithmic scale coordinate, two anisotropies and a scalar. Removing its first-derivative ordering term leaves a constant in the separated equation \cite[eqs.~(5)--(8)]{lidsey}. Thus the algebraic competition between an ordering constant and separation momenta has a precedent. Here the question is what that competition permits an observer to distinguish, including when the observer's measurements disturb the state.
+
+Ashtekar, Corichi and Singh compare Wheeler--DeWitt and loop quantizations and establish a bounce in their solvable loop model \cite{acs}. Ashtekar and Wilson-Ewing use a massless scalar as relational time in an anisotropic loop quantization \cite{awe}. Both comparators here use differential operators. The scalar is chosen before quantization. Changing its parametrization is more restricted than replacing it by a different internal observable \cite{hv}. Craig and Singh analyze histories of relational volume in isotropic Wheeler--DeWitt cosmology \cite{cs}; our sequential probabilities specify actual monitored outcomes and their disturbance.
+
+\section{Givens and stipulations}
+\begin{description}
+\item[Classical givens.] Einstein gravity with $G>0$, $c=1$, positive lapse, a minimally coupled real free massless scalar, zero cosmological constant and a flat compact three-torus. The observable $V>0$ is its whole proper volume. Coordinate periods and reference lengths are fixed.
+\item[Reduction.] Keep homogeneous diagonal metrics in fixed marked axes. The isotropic restriction freezes both shape variables before quantization. Spatial gradients, gravitational waves, non-diagonal torus moduli and their backreaction lie outside this system. No further quotient of the shape plane by large diffeomorphisms is imposed.
+\item[Quantum stipulations.] Use the scalar clock, the negative scalar-momentum branch, $\hbar>0$, complex amplitudes, the inner product below, Born probabilities and a positive self-adjoint generator. Specify a divergence ordering for each measure. Its label $\mu$ is dimensionless.
+\item[Measurement stipulations.] Single-time comparisons use matched independently prepared states. Sequential comparisons use the specified update within the positive-frequency space. Repeated preparations and ideal measurements of the entire torus are operational idealizations.
+\end{description}
+All speeds below refer to log volume per unit scalar lapse. A velocity threshold in those units has no interpretation as a signal speed in spacetime.
+
+\section{Classical reduction and branch choice}
+Let $\lambda$ be coordinate time, $N$ its lapse, and a dot denote $d/d\lambda$. For the scale factors $a_i$ set $\ell_i=\log(a_i/a_{i,\mathrm{ref}})$ and $x=\sum_i\ell_i=\log(V/V_{\mathrm{ref}})$. Choose two orthonormal columns $e_{ia}$ perpendicular to $(1,1,1)$ and write
+\[
+ \ell_i=x/3+\sqrt{2/3}\sum_{a=1}^2e_{ia}y_a,\qquad
+ \tau=\sqrt{12\pi G}\,\phi .
+\]
+The spatially flat gravitational kinetic term is $V[\sum_i\dot\ell_i^2-(\sum_i\dot\ell_i)^2]/(16\pi G N)$. Adding $V\dot\phi^2/(2N)$ gives the reduced Lagrangian and the Hamiltonian constraint
+\begin{align}
+ L &=\frac{V}{24\pi G N}\left(-\dot x^2+|\dot y|^2+\dot\tau^2\right),\\
+ C &=\frac{6\pi G}{V}\left(-p_x^2+|p_y|^2+p_\tau^2\right)=0 .
+ \label{eq:constraint}
+\end{align}
+The canonical momenta are $p_x=-V\dot x/(12\pi G N)$, $p_y=V\dot y/(12\pi G N)$ and $p_\tau=V\dot\tau/(12\pi G N)$. In the isotropic restriction $p_x=Vp_V$. Multiplying the classical constraint by $V/(6\pi G)$ leaves its constraint surface on $V>0$ unchanged. This densitized form supplies the symbol to be ordered.
+
+On $p_\tau=-\sqrt{p_x^2-|p_y|^2}<0$ the reduced generator is $H_{\rm cl}=\sqrt{p_x^2-|p_y|^2}$. The momenta are constant and
+\[
+  \frac{dx}{d\tau}=\frac{p_x}{H_{\rm cl}},\qquad
+  \frac{dy}{d\tau}=-\frac{p_y}{H_{\rm cl}}.
+\]
+Positive $p_x$ denotes expansion with increasing $\tau$. On the chosen branch and with positive lapse, $\tau$ decreases with increasing $\lambda$; the orientation matters in any reconstruction of proper time. The solution $p_\tau=0$ has no monotone scalar clock. For isotropy, $V(\tau)=V_0\exp[\operatorname{sgn}(p_x)(\tau-\tau_0)]$. This classical reference curve does not require a finite quantum mean volume.
+
+\section{Reduced generators and volume instruments}
+Suppress $y$ in the isotropic restriction. On $L^2(\R,e^{2\mu x}dx)$ choose
+\[
+ \Theta_\mu=-\hbar^2 e^{-2\mu x}\partial_x(e^{2\mu x}\partial_x).
+\]
+Multiplication by $e^{\mu x}$ transports vectors to flat measure and commutes with every volume-bin indicator. Direct differentiation on a core takes the closure of $\Theta_\mu$ to $\hbar^2(-\partial_x^2+\mu^2)$ with domain $H^2(\R)$. Its positive root has domain $H^1(\R)$ in flat measure. Transporting the $\mu=0$ operator to the weighted space instead would require a compensating constant term and would give identical transported probabilities. It is the choice of divergence ordering that changes the model. The sign of $\mu$ is invisible here.
+
+In diagonal Bianchi~I use the product measure with $d^2y$ and subtract the shape-momentum square as prescribed by \eqref{eq:constraint}. In the unitary Fourier convention with inverse kernel $\exp[i(kx+s\cdot y)]$, the squared scalar frequency becomes
+\[
+ f_\mu(k,s)=k^2+\mu^2-|s|^2 .
+\]
+Let $\Pi_\mu=\mathbf{1}_{f_\mu>0}$, $\HH_\mu=\Pi_\mu L^2(dk\,d^2s)$ and $\omega_\mu=\sqrt{f_\mu}$ there. The boundary has zero Lebesgue measure. The Hamiltonian is the real multiplier $\hbar\omega_\mu$ with domain $\{\psi:\omega_\mu\psi\in L^2\}$; at scalar lapse $t=\tau-\tau_0$, $U_\mu(t)\psi=e^{-it\omega_\mu}\psi$. Negative squared frequencies have been excluded by the physical-space stipulation. In isotropy $\omega_\mu(k)=\sqrt{k^2+\mu^2}$. The full line in $x$ places $V=0$ at $x=-\infty$.
+
+Let $M_B$ multiply by $\mathbf1_B(V_{\rm ref}e^x)$ in position space for a Borel bin $B\subset(0,\infty)$. The corresponding effect and single-time probability are
+\begin{equation}
+ E_\mu(B)=\Pi_\mu M_B\Pi_\mu\big|_{\HH_\mu},\qquad
+ {\mathbb P}_\rho(B,t)=\operatorname{tr}\!\left[\rho\,U_\mu(t)^\dagger E_\mu(B)U_\mu(t)\right].
+ \label{eq:vol}
+\end{equation}
+These effects are positive, normalized and weakly countably additive. A sharp cut in $x$ spreads $k$ and can take a state outside the cone. The compression $E_\mu(B)$ therefore need not be a projector. For a finite partition $\{B_j\}$ stipulate $K_j=\sqrt{E_\mu(B_j)}$. The joint state on outcome $j$ before renormalization is $K_j\rho K_j^\dagger$, with trace its probability. Include every outcome, including a complementary missed bin. A general measurement needs an instrument as well as its outcome probabilities \cite{davies}. Applying a sharp aperture and then checking the constraint would be a different instrument with an additional possible failure.
+
+\subsection{A check against the densitized quantum constraint}
+There is a useful equivalence within this same finite-dimensional reduction. Introduce the scalar Fourier coordinate $\nu=p_\tau/\hbar$ and take the densitized constraint multiplier $\nu^2-f_\mu(k,s)$ on the flat kinematical space. On smooth test functions supported away from $f_\mu=0$, group averaging the one-parameter constraint group gives, up to a common normalization, the spectral measure $\delta(\nu^2-f_\mu)\,d\nu\,dk\,d^2s$. Restrict to the branch $\nu=-\omega_\mu$. For shell data $F(k,s)$ given by restriction of a test function, the induced norm is
+\[
+    \|F\|_{\rm shell}^2=\int_{f_\mu>0}\frac{|F(k,s)|^2}{2\omega_\mu(k,s)}\,dk\,d^2s .
+\]
+The factor follows by changing variables at the simple negative root. Smooth shell functions with compact support in the interior extend to kinematical test functions and are dense for this norm. The map $\mathcal I:F\mapsto F/\sqrt{2\omega_\mu}$ consequently extends to a unitary onto $\HH_\mu$. Scalar translations on the shell become $U_\mu(t)$ under $\mathcal I$. Pulling \eqref{eq:vol} and its instrument back by $\mathcal I$ then gives the same transcript probabilities. Using the original shell amplitudes directly in a flat-measure position read would miss the Jacobian.
+
+This argument compares the same densitized constraint and the same branch, with no additional threshold-supported sector. It establishes a physical-inner-product match for these transported observables. It leaves open which clock or detector an independent Dirac-observable construction would identify. Sector-wise equivalence and the role of the clock observable in quadratic-clock systems are treated more generally by H\"ohn, Smith and Lock \cite{hsl}.
+
+\section{What a scalar clock and a volume aperture distinguish}
+\label{sec:isotropic-reads}
+
+Write $x=\log(V/V_{\rm ref})$ and let $t$ be the elapsed value of the normalized scalar clock. In a common flat representation the two isotropic orderings have angular frequencies
+\[
+       \omega_0(k)=|k|,\qquad \omega_\mu(k)=\sqrt{k^2+\mu^2},
+\]
+where $k$ is conjugate to $x$ and $\mu$ is real. We use
+$\psi(x,t)=(2\pi)^{-1/2}\int g(k)\exp(ikx-it\omega(k))\,dk$.
+A log-volume aperture $[c-d,c+d]$ reads the proper-volume interval
+$[V_{\rm ref}e^{c-d},V_{\rm ref}e^{c+d}]$. Its probability is the integral of $|\psi(x,t)|^2$ over the aperture. Each clock slice below is read on a fresh copy of the stipulated preparation. A sequence of invasive reads on a single evolving system has a different joint law.
+
+\subsection{A calibrated finite-bin separation}
+
+For $b>0$ prepare
+\[
+ g_b(k)=2b^{3/2}k e^{-bk}\,\mathbf{1}_{(0,\infty)}(k).
+\]
+It has unit norm. In the flat ordering its support has unit group velocity. Direct Fourier integration gives
+\[
+ \rho_0(x,t)=\frac{2b^3}{\pi[b^2+(x-t)^2]^2},\qquad
+ \Pr_0\{|x-t|\le b\}=\frac12+\frac1\pi .
+\]
+The mean and variance of $x$ are $t$ and $b^2$. The weighted ordering transports the centroid with constant speed
+\[
+   \frac{d}{dt}\langle x\rangle_\mu
+      =\int_0^\infty |g_b(k)|^2\frac{k}{\sqrt{k^2+\mu^2}}\,dk .
+\]
+At $b|\mu|=1$, the random variable $q=bk$ under this integral has mean $3/2$. Strict concavity of $q/\sqrt{q^2+1}$ on $q>0$ gives a speed strictly below $3/\sqrt{13}$. This comparison of means uses a calibrated ratio of log-volume to clock units.
+
+A bounded read also separates the two predictions at a named clock value. Fix $b=|\mu|=1$ and $t=2$. Then
+\[
+  \Pr_0\{|x-2|\le 2^{-15}\}-\Pr_\mu\{|x-2|\le 2^{-15}\}
+      >\frac{1}{2^{24}\pi}.
+\]
+To see this, put $w(k)=ke^{-k}$ for $k>0$. At $x=2$ all flat phases coincide. The rival phase $\theta(k)=2(k-\sqrt{k^2+1})$ increases from $-2$ to zero. The center density difference is
+\[
+   \frac{2}{\pi}\int_0^\infty\!\int_0^\infty
+       w(k)w(l)\big[1-\cos(\theta(k)-\theta(l))\big]\,dk\,dl .
+\]
+Retain the two ordered cross terms between $I=[1/4,1/2]$ and
+$J=[3/2,2]$. Their phase separation lies between $2+\sqrt5-\sqrt{13}>3/5$ and $2$. The cosine deficit therefore exceeds $1/8$. Direct lower bounds on $ke^{-k}$ give $\int_I w>1/32$ and $\int_J w>3/32$. The center density gap exceeds $3/(2048\pi)$. For either ordering the Fourier $L^1$ bounds give
+$|\psi|\le 2/\sqrt{2\pi}$ and $|\partial_x\psi|\le4/\sqrt{2\pi}$, hence $|\partial_x\rho|\le8/\pi$. The gap throughout the specified aperture exceeds $1/(1024\pi)$, giving the stated probability difference. This is a lower bound for a prepared model experiment. Its use in an observation requires source, clock, aperture and efficiency calibrations at the stated scales.
+
+\subsection{When the absolute clock rate is unknown}
+
+Fix a positive Fourier band $0<k_1<k_2$ and an amplitude $g$ that is real and strictly positive almost everywhere on its support $[k_1,k_2]$. Choose $d>0$ with $d(k_2-k_1)<\pi$. Write $\operatorname{sinc}(z)=\sin(z)/z$ with value one at zero. Integrating over the aperture gives
+\begin{align*}
+ P_\omega(c,t)=\frac{d}{\pi}\iint
+      g(k)g(l)\operatorname{sinc}(d(k-l))
+      \cos\big((k-l)c-t[\omega(k)-\omega(l)]\big)\,dk\,dl .
+\end{align*}
+The pair weight is positive almost everywhere on the band square. Thus $P_* = P_\omega(0,0)$ bounds the capture in any translated aperture. Equality requires $kc-t\omega(k)$ constant modulo $2\pi$ almost everywhere on the band. This follows by fixing one member of an almost-everywhere pair. Continuity on the connected interval then makes the phase constant as a real function.
+
+For the flat ordering the center $c=t$ realizes $P_*$ at every time. For $\mu\ne0$,
+\[
+            \omega_\mu''(k)=\frac{\mu^2}{(k^2+\mu^2)^{3/2}}>0 ,
+\]
+so equality is impossible at any $t\ne0$. At each such time the maximum over \emph{all} centers is attained and lies strictly below $P_*$: the capture is continuous in $c$, decays to zero as $|c|\to\infty$, and is positive for some center. Consequently the test of whether peak capture is retained survives injective clock relabeling and arbitrary recentering of each scan. It requires repeatable aligned source phases and the same aperture width in log-volume units, equivalently the same ratio of boundary volumes. Preparation and aperture must both be transformed under a change of $V_{\rm ref}$. As $t\to0$ the later capture tends to the initial capture, so an unknown clock permits arbitrarily small gaps. A practical trial needs control of elapsed time, the fitted center and the read response.
+
+There is a second comparison for a source of unknown spectral phase. On the positive band suppose the initial position second moment is finite. In Fourier space one has $U(t)^*xU(t)=x+t\omega'(k)$ on this packet. If $v=\omega'(k)$ and $C=\operatorname{Re}\langle (x-\langle x\rangle)\psi,(v-\langle v\rangle)\psi\rangle$, then
+\[
+ \operatorname{Var}_t x=\operatorname{Var}_0 x+2t C+t^2\operatorname{Var}_0 v .
+\]
+For the flat ordering this variance stays constant. For $\mu\ne0$ the velocity is strictly increasing on the band, and every normalized packet there has positive velocity variance. Its position variance is a strictly convex quadratic in the true clock lapse. Three distinct readings cannot all have the same variance. An unknown initial phase matters with only two readings: backward propagation of an initially unchirped packet puts its variance minimum between two equal readings. This comparison dispenses with source phase alignment at the cost of finite-moment readout and tail control.
+
+\subsection{Which recalibrations erase the distinction?}
+
+Unitary transport of preparation, evolution and effects preserves all branch probabilities. In particular $\psi\mapsto e^{\mu x}\psi$ takes the weighted position measure to flat measure and commutes with every volume bin. Transporting the flat kinetic operator to weighted space gives the divergence ordering with a compensating term $-\hbar^2\mu^2$. The two predictions above arise from omitting that compensation in the second stipulated ordering.
+
+A broader identification does erase the distinction. For $m=|\mu|>0$ let
+\[
+       j=\operatorname{sgn}(k)(\sqrt{k^2+m^2}-m),\qquad
+       (Wg)(j)=\sqrt{dk/dj}\,g(k(j)).
+\]
+This increasing change of Fourier variable is unitary on $L^2$; its exceptional Jacobian at the single point zero has zero measure. It maps the weighted frequency to $|j|+m$. The scalar phase $e^{-imt}$ cancels from the relational probabilities when the volume projectors are transported by $W$ as well. The transported position is operationally different from the flat position canonically conjugate to $j$. On smooth functions supported away from zero its commutator with $j$ is multiplication by $i\,dj/dk$ in the new coordinates, which varies across the spectrum. An unrestricted refit of both read and source can therefore reproduce the entire evolution. Independent physical identification of the volume bins supplies the content of the preceding comparisons.
+
+\section{Semiclassical concentration and the singular endpoint}
+\label{sec:isotropic-limit}
+
+Restore physical momentum $p=\hbar k$ and keep a fixed $p_0>0$. Take an $L^2$-normalized smooth momentum bump supported in $[p_0-s,p_0+s]$, with center phase chosen for initial mean $x_0$. For a fixed real bump shape scaled to this interval, $\Delta x=O(\hbar/s)$ and $\Delta p=O(s)$. On its support the weighted physical Hamiltonian is $\sqrt{p^2+\hbar^2\mu^2}$. For $s<p_0/2$ its velocity obeys
+\[
+  0\le 1-\frac{p}{\sqrt{p^2+\hbar^2\mu^2}}
+      \le \frac{\hbar^2\mu^2}{2(p_0-s)^2}.
+\]
+The corresponding flat velocity is exactly one. Applying the Heisenberg identity to the packet and using the triangle inequality gives
+\[
+ \big\|(x(t)-x_0-t)\psi\big\|
+     \le \Delta x+ |t|\frac{\hbar^2\mu^2}{2(p_0-s)^2}.
+\]
+In fixed reference units take $s$ proportional to $\sqrt{\hbar}$. The bound gives concentration in mean square on bounded clock intervals as $\hbar\to0$. Chebyshev's inequality and continuity of the exponential give $V/V_{\rm ref}\to e^{x_0+t}$ in probability there. The same construction with negative momentum gives the contracting orientation in the chosen scalar clock. The constants depend on separation from $p=0$. The estimate loses uniformity at unbounded scalar lapse or near zero momentum; the earlier discriminating packet probes momenta of order $\hbar|\mu|$.
+
+Convergence in probability of volume does not imply convergence of its mean. Indeed the explicit $g_b$ packet in the flat ordering has infinite $\langle V\rangle$ at every finite clock value because $\rho_0$ has a polynomial positive-$x$ tail. Yet for every $V_*>0$ its probability of $V<V_*$ tends to one as $t\to-\infty$ on the positive momentum branch. The endpoint $V=0$ corresponds to $x=-\infty$; the quantum evolution on $L^2(\mathbf{R},dx)$ exists at every finite scalar reading and uses no boundary condition at zero volume. Proper time is a different observable. On the associated classical solution $dt_{\rm proper}=V|d\phi|/|p_\phi|$ for a canonically normalized massless scalar, so the zero-volume end of the classical branch lies at finite proper-time distance. This classical relation and the quantum threshold probabilities establish neither quantum geodesic completeness nor a physical bounce. A claim about either would require, at minimum, an identified proper-time or continuation observable, a prescription for the neglected modes, and a test in the corresponding physical domain.
+
+\section{Unobserved shear and an exact inclusion of record families}
+Let $\mathcal{R}_\mu$ denote the family of volume transcript laws obtained by varying the normalized initial state on $\HH_\mu$. In this comparison the scalar clock, aperture calibration and square-root instruments of \eqref{eq:vol} are fixed. A preparation may depend on the proposed model, but it must then be used consistently for every measurement setting and time. Refitting a new state after learning which bin will be observed would define a different identification problem.
+
+\begin{theorem}[A volume-preserving embedding]\label{thm:embed}
+For every $\mu\ne0$ there is an isometry $J:\HH_0\to\HH_\mu$ whose range is the outer shear region $|s|\ge|\mu|$ of the latter space. For every initial density operator $\rho$, the state $J\rho J^\dagger$ reproduces the flat-order probabilities of every finite sequence of the specified volume reads, including adaptive choices of bins and scalar lapses.
+\end{theorem}
+\begin{proof}
+First define $J$ on the unconstrained Fourier spaces. In polar shape momenta write $s=(r,\theta)$, and set
+\[
+       r'=\sqrt{r^2+\mu^2},\qquad \theta'=\theta,\qquad k'=k.
+\]
+At $(k,r',\theta)$ put the old amplitude at $(k,r,\theta)$ and extend by zero into $r'<|\mu|$. Since $r'\,dr'=r\,dr$, the two-dimensional area measure and the norm are preserved. The origin presents no angular ambiguity of positive measure. The identities
+\[
+ f_\mu(k,r')=f_0(k,r),\qquad \Pi_\mu J=J\Pi_0,\qquad
+ U_\mu(t)J=JU_0(t)
+\]
+follow directly on their respective domains. All functions supported in the allowed outer annulus have inverse images.
+
+The map acts on the shape factor alone. It therefore intertwines multiplication by any bounded function of $x$, in particular $M_B$. Compression gives $E_\mu(B)J=JE_0(B)$. The projection onto the annulus commutes with the effects and evolution. Functional calculus on this reducing subspace gives $K_{\mu,j}J=JK_{0,j}$ for each outcome. For a fixed history $h$, let $A_h$ be the chronological product of evolutions and outcome operators. Then $A_{\mu,h}J=JA_{0,h}$ and cyclicity of the trace gives
+\[
+ \operatorname{tr}(A_{\mu,h}J\rho J^\dagger A_{\mu,h}^\dagger)
+     =\operatorname{tr}(A_{0,h}\rho A_{0,h}^\dagger).
+\]
+An adaptive choice is fixed on each preceding outcome string, so the same argument applies branch by branch.
+\end{proof}
+This is a degeneracy between ordering and \emph{preparation}. In physical units the map adds $\hbar^2\mu^2$ to the squared shear momentum. An independent measurement of $|p_y|$ would generally distinguish the states. Changing the log-volume detector, rescaling clock time or losing a failure branch is unnecessary for the inclusion. Conversely a volume detector which couples differently to different shears during its update is outside the theorem, even if it has the stipulated single-time probabilities. Exact isotropy is a separately reduced theory; a delta function at $s=0$ is not a normalized shear state in $\HH_\mu$.
+
+Figure~\ref{fig:qg-shear-speed} illustrates the embedding at one volume momentum. Corresponding points have the same speed even though their shear momenta differ.
+% Include \usepackage{tikz} in the preamble. All coordinates are dimensionless.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=3.85cm,y=2.65cm,font=\small,
+  flat/.style={draw=blue!65!black,line width=1pt},
+  weighted/.style={draw=orange!70!black,line width=1pt,dash pattern=on 4pt off 1.8pt}
+]
+  % The lower shaded strip encodes speed, not a probability density.
+  \fill[black!5] (0,.38) rectangle (2.26,1);
+  \draw[black!34,line width=.35pt] (0,1)--(2.26,1);
+  \draw[black!60,densely dotted,line width=.6pt] (.6,1.25)--(2.0880613,1.25);
+  \draw[flat] plot[domain=0:.848,samples=110,variable=\t]
+     (\t,{1/sqrt(1-\t*\t)});
+  \draw[weighted] plot[domain=0:2.17,samples=150,variable=\t]
+     (\t,{1/sqrt(5-\t*\t)});
+  \fill[blue!65!black] (.6,1.25) circle[radius=2.5pt];
+  \node[draw=orange!70!black,fill=white,inner sep=0pt,
+        minimum size=4.6pt,line width=.9pt] at (2.0880613,1.25) {};
+  \node[anchor=west,font=\footnotesize,text=black!75] at (.05,.81)
+     {Weighted model only};
+  \draw[black!80,line width=.45pt] (0,1.92)--(0,.38)--(2.26,.38);
+  \foreach \t/\lab in {0/0,.5/0.5,1/1,1.5/1.5,2/2}{
+    \draw (\t,.38)--++(0,-.025) node[below=2pt,font=\footnotesize] {$\lab$};}
+  \foreach \t/\lab in {.5/0.5,1/1,1.25/1.25,1.5/1.5,1.75/1.75}{
+    \draw (0,\t)--++(-.017,0) node[left=2pt,font=\footnotesize] {$\lab$};}
+  \node[anchor=north] at (1.13,.20) {Shear radius $r$};
+  \node[rotate=90] at (-.30,1.15) {Log-volume speed $v$};
+  \draw[flat] (.06,2.04)--(.20,2.04);
+  \node[anchor=west] at (.22,2.04) {Flat, $\mu=0$};
+  \draw[weighted] (1.08,2.04)--(1.22,2.04);
+  \node[anchor=west] at (1.24,2.04) {Weighted, $\mu=2$};
+\end{tikzpicture}
+\caption{At fixed expanding momentum $k=1$, the log-volume speed is
+$v=(1+\mu^2-r^2)^{-1/2}$. The marked radii $r=0.6$ (flat) and
+$r'=\sqrt{4+0.6^2}$ (weighted) give the same speed $1.25$.
+The shaded range $v<1$ is accessible only to the weighted model.
+Both curves stop before the boundary $r=\sqrt{1+\mu^2}$.}
+\label{fig:qg-shear-speed}
+\end{figure}
+
+\section{A volume-only converse obstruction}
+\begin{theorem}[Asymptotic distribution of log-volume velocity]\label{thm:velocity}
+On independent preparations with a single terminal volume read, the distribution of $x/t$ as $t\to+\infty$ converges weakly to the distribution of $v_\mu(k,s)=k/\omega_\mu(k,s)$ under the initial Fourier density. In particular $\mathcal R_0$ is a proper subset of $\mathcal R_\mu$ for nonzero $\mu$ if compared over all scalar lapses.
+\end{theorem}
+\begin{proof}
+For a normalized pure state, extend $\psi$ by zero off the allowed cone. Since the outer factors $\Pi_\mu$ in \eqref{eq:vol} act trivially on the evolved state, the characteristic function of $x/t$ is
+\[
+ \int \overline{\psi(k,s)}\,\psi(k-\xi/t,s)\,
+  e^{it[\omega_\mu(k,s)-\omega_\mu(k-\xi/t,s)]}\,dk\,d^2s .
+\]
+Give the phase any real bounded-modulus exponential extension outside the cone. The shifted amplitude can be replaced by $\psi(k,s)$ with error at most $\|\psi(\cdot-\xi/t,\cdot)-\psi\|_2$, which tends to zero. At almost every occupied interior point the exponent tends to $i\xi v_\mu$. Dominated convergence and the continuity theorem for characteristic functions prove the assertion. Countable convex decomposition and boundedness of characteristic functions extend it to density operators.
+
+For every flat-order state $|v_0|\ge1$ almost everywhere. In the weighted theory choose a smooth compactly supported state with $|s|<|\mu|/2$ and $|k|<|\mu|/2$. It lies in the inner disk and satisfies $|v_\mu|\le1/2$. The interval $(-3/4,3/4)$ has boundary of zero limiting probability for either comparison. Consequently
+\begin{equation}
+ \lim_{t\to\infty}{\mathbb P}\{|x|<3t/4\}=
+ \begin{cases}
+   0 & \text{every flat-order state},\\
+   1 & \text{the chosen inner-disk weighted states}.
+ \end{cases}\label{eq:opposition}
+\end{equation}
+Each finite-time aperture corresponds to two finite positive volume thresholds. Identical probabilities at every finite lapse are impossible for the two displayed classes.
+\end{proof}
+The thresholds assume calibrated relative units of $x$ and $\tau$. The large-$t$ limit is pointwise in the state. Translating a wave packet changes when an aperture begins to resolve its asymptotic motion. Equation~\eqref{eq:opposition} supplies no common finite observing time against all possible flat-order preparations.
+
+\subsection{A finite-time substitute with a price in tail calibration}
+Prepare fresh copies at $-T,0,T$ and define
+\[
+ A_T=\frac{\langle x^2\rangle_T+\langle x^2\rangle_{-T}
+                     -2\langle x^2\rangle_0}{2T^2}.
+\]
+For smooth compactly supported packets in the cone interior, the second moment equals $\|\partial_k(e^{-it\omega_\mu}\psi)\|^2$. Expanding cancels the linear covariance and gives $A_T=\langle v_\mu^2\rangle$. The identity extends when the zero-extended evolved amplitudes have these finite moments: their weak derivatives give the product rule in the cone interior and its boundary has measure zero. These are second moments of the compressed position \emph{measure}. Squaring the compressed first-moment operator would require a separate domain and need not give the same observable.
+
+Suppose all three fourth moments are bounded by a known $C$ for every admitted preparation. Replace $x^2$ by $\min(x^2,R^2)$. Each expectation then changes by at most $C/R^2$, so the error in $A_T$ is at most $2C/(R^2T^2)$. The ideal flat-order value is at least one. For weighted support $|k|\le b$, $|s|\le S<|\mu|$ it is at most $1-\gamma$, where
+\[
+    \gamma=\frac{\mu^2-S^2}{b^2+\mu^2-S^2}.
+\]
+Choosing $R^2>4C/(\gamma T^2)$ leaves disjoint clipped predictions with room for additional errors up to the remaining margin. The clipped read can itself be approximated uniformly by a finite simple function of volume bins, including the tails as one fixed-value outcome. The condition on $C$ restricts the candidate set. Dropping it invalidates this finite design.
+
+\section{One additional shape reading breaks the ambiguity}
+The embedding in Theorem~\ref{thm:embed} keeps every volume aperture fixed. Which further geometric observable would reveal the change of shear preparation? On the marked torus let $Y=|y|$ measure the magnitude of the two logarithmic shape coordinates relative to the fixed reference metric of Section~3. The pair $(x,Y)$ is determined by the three axis lengths. The value of $Y$ is independent of the choice of orthonormal basis in the traceless shape plane. It is a shape measurement at one clock value, rather than a direct measurement of a conjugate momentum.
+
+Extend the instrument by stipulating a terminal joint read of $(x,Y)$: on the physical space its effects are the compressions of the corresponding joint multiplication projectors. Only single-time probabilities are needed. Separate experiments that measure the marginal of $x$ and the marginal of $Y$ do not determine their correlations.
+
+\begin{theorem}[A bounded joint discriminator]\label{thm:shape}
+For $t>0$ and $z=(x,y)$ define
+\[
+ Q_t=\frac{x^2-|y|^2}{t^2},\qquad
+ W_t=\frac{(1-Q_t)_+}{1+(1-Q_t)_+},\qquad u_+=\max(u,0).
+\]
+For every normalized physical state, read on independent preparations at increasing scalar lapses,
+\begin{equation}
+ \lim_{t\to\infty}{\mathbb E}_\mu W_t
+       ={\mathbb E}_{\rho}\!\left[\frac{\mu^2}{\omega_\mu^2+\mu^2}\right].
+ \label{eq:shape-witness}
+\end{equation}
+The flat-order limit vanishes. For $\mu\ne0$ it is strictly positive for every fixed state. The statistic is bounded between zero and one and requires no position or momentum moments.
+\end{theorem}
+\begin{proof}
+Translate all three Fourier arguments $(k,s)$ by $\xi/t$ in the characteristic-function proof of Theorem~\ref{thm:velocity}. Translation continuity gives weak convergence of $(x,y)/t$ to the push-forward of the initial momentum law by $\nabla\omega_\mu=(k,-s)/\omega_\mu$. The frequency is differentiable inside the open physical cone. Velocities can diverge near its boundary, but the characteristic functions remain dominated. For the limiting velocity,
+\[
+    v_x^2-|v_y|^2=\frac{k^2-|s|^2}{\omega_\mu^2}
+                  =1-\frac{\mu^2}{\omega_\mu^2}.
+\]
+The function of the scaled positions defining $W_t$ is bounded and continuous everywhere, including at $Q_t=1$. Weak convergence therefore gives \eqref{eq:shape-witness}. Its weighted integrand is positive at every finite physical frequency. A trace-class mixture follows by bounded convergence over its pure-state decomposition.
+\end{proof}
+For the two marked configurations of Fig.~\ref{fig:qg-shear-speed}, both scalar frequencies are $4/5$ and both volume speeds are $5/4$. The flat shape speed is $3/4$; the weighted shape speed is $\sqrt{109}/4$. The limiting integrand in \eqref{eq:shape-witness} changes from zero to $25/29$. These are mode values. Normalized narrow momentum packets give arbitrarily close values by continuity away from the cone boundary.
+
+\paragraph{What can be identified.}
+An independent lower bound $w$ on the probability of frequencies $\omega_\mu\le\Omega$ gives a limiting contrast at least $w\mu^2/(\Omega^2+\mu^2)$. Without a frequency bound the weighted signal can be arbitrarily small. If the entire distribution of the scalar momentum magnitude $|p_\tau|=\hbar\omega_\mu$ is independently calibrated on the same preparation, its frequency law $P$ is fixed. The function $u\mapsto\int u/(\omega^2+u)\,dP(\omega)$ is then strictly increasing for $u\ge0$, since $\omega>0$ almost surely. The ideal asymptotic read identifies $|\mu|$ within the stipulated family. It contains no information about the sign. An unknown common drift in shape proportional to $t$, an uncalibrated relative length scale for the shape axes, or an arbitrary rescaling of scalar time changes the comparison. A fixed additive reference offset in $x$ or $y$ decays after division by $t$.
+
+\paragraph{Finite spatial precision.}
+The score $W_t$ can change rapidly near the asymptote $x^2-|y|^2=t^2$. A second statistic controls this sensitivity. Put $u=(x,y)/t$ and use $G(u)=(1+|u_y|^2)/(1+|u|^2)$. For a limiting mode its value is
+\[
+       G(v)=\tfrac12+\frac{\mu^2}{2(2k^2+\mu^2)} .
+\]
+Thus its expectation is exactly $1/2$ in the flat limit and exceeds $1/2$ in the weighted limit; the excess at fixed $k$ is independent of shear. If a fraction $\eta$ of the source satisfies $|k|\le K$, the limiting excess is at least $\eta\mu^2/[2(2K^2+\mu^2)]$. The function $G$ is globally 1-Lipschitz: write $G=1-w_x^2$ for $w=u/\sqrt{1+|u|^2}$, and bound its gradient by $2|u|/(1+|u|^2)\le1$. A scaled-coordinate error of norm at most $\delta$ costs at most $\delta$ per read. Under a clock dilation $u\mapsto\lambda u$, differentiating $G(\lambda u)$ with respect to $\log\lambda$ gives absolute derivative at most $1/2$. These are detector-error bounds; comparison with the limiting excess must also allow for finite lapse, state preparation and sampling.
+
+\paragraph{A finite-time version.}
+For regular wave packets with finite second moments on the three slices $-T,0,T$, apply the weak-derivative calculation of Section~8.1 to each coordinate. With $Q(z)=x^2-|y|^2$, the second difference of its mean divided by $2T^2$ equals $1-\mu^2\langle\omega_\mu^{-2}\rangle$ whenever the separate velocity second moments exist. A flat state gives one. If $\Pr(\omega_\mu\le\Omega)\ge w$, a weighted state gives at most $1-w\mu^2/\Omega^2$. For a bounded read replace $Q(z)$ by $Q(z)\min(1,R^2/\|z\|^2)$, taking the value zero at $z=0$. If $\mathbb E\|z\|^4\le C$ at each slice, the induced error is at most $2C/(R^2T^2)$ in either prediction. A disjoint pair of finite predictions therefore requires $w\mu^2/\Omega^2>4C/(R^2T^2)$ plus any calibration and sampling errors. The asymptotic test trades these moment assumptions for a long calibrated lapse; it supplies no uniform finite convergence time for an unbounded class of preparations.
+
+\section{Truncation error, calibration and physical range}
+\paragraph{When is dropping shear controlled?}
+Suppose an expanding state has $k\in[a,b]$ and $|s|\le S<a$. Compare its exact anisotropic evolution to propagation with the shear term frozen at zero, acting on the same initial joint state. Rationalizing the difference of frequencies and using $|e^{iu}-e^{iv}|\le |u-v|$ bounds the norm error at lapse $t$ by
+\begin{equation}
+ \frac{|t|S^2}{\sqrt{a^2+\mu^2}+\sqrt{a^2+\mu^2-S^2}}.
+ \label{eq:trunc}
+\end{equation}
+The same bound holds for the absolute single-bin probability error by trace-distance contraction; convexity extends it to mixtures on that support. Tracing out shear need not leave a pure isotropic packet. A sharp intermediate measurement can spread $k$ outside this band and \eqref{eq:trunc} cannot be reused after it without a fresh support estimate.
+
+If the common shear bound also satisfies $S<|\mu|$, the flat-order mean slope of $x$ is at least one, whereas the weighted-order slope is at most $b/\sqrt{b^2+\mu^2-S^2}<1$, for packets with the required position moment. Measuring this contrast requires bounding the physical shear momentum at the scale $\hbar|\mu|$. For bounded physical momenta separated from the classical null boundary by $p_x^2-|p_y|^2\ge D>0$, the quantum generator differs from $H_{\rm cl}$ by at most $\hbar^2\mu^2/(2\sqrt D)$. The $p_x$ and $p_y$ velocity differences tend uniformly to zero on compact subsets there, by differentiation. No estimate of this kind controls the null boundary uniformly.
+
+\paragraph{An imperfect scalar reading.}
+Consistently transporting a clock coordinate and adding noise to its measurement are different operations. As one explicit noise model, suppose the actual lapse is $t+\delta$, with $\delta$ sampled independently of the state and outcome. For a normalized packet with finite frequency standard deviation $\Delta\omega$, comparison up to the global phase $e^{-i\delta\langle\omega\rangle}$ gives
+\[
+ \left\|[e^{-i\delta(\omega-\langle\omega\rangle)}-I]\psi\right\|
+       \le |\delta|\Delta\omega .
+\]
+Thus a bounded single-bin probability changes by at most $\mathbb E|\delta|\Delta\omega$, uniformly in bin center. A discriminator with ideal probability gap $g$ survives if the combined bounds for both predictions, source and detector errors included, are below $g$. This bound concerns a classical readout kernel on scalar lapse. It does not describe a fully quantized finite-resolution clock coupled back to geometry. An identical independent clock blur in both models preserves Theorem~\ref{thm:embed} by averaging equal conditional laws.
+
+\paragraph{Which physical questions remain?}
+The integration over a compact torus eliminates an arbitrary fiducial cell. It leaves the topology, marking and identification of absolute volume as physical inputs. The reduction omits spatially varying graviton and matter modes whose energy could modify the scalar constraint. Establishing a relation to an unreduced quantum theory would require physical state and observable maps, a comparison of inner products and a bound on constraint and dynamical errors over the clock intervals studied. Densitizing classically, reducing and taking a positive square root are specified operations; their equivalence to quantizing the full set of constraints has not been derived. There are no cosmological observations, inferred parameter values, or laboratory estimates of the shear or clock error in this calculation.
+
+\section{Conclusion}
+Within the isotropic model, a fixed-width log-volume aperture retains its maximal capture under flat-order evolution; the rival ordering loses capture for an aligned packet at every nonzero scalar lapse. Within diagonal Bianchi~I, a change of two unobserved shear momenta reproduces every flat-order volume transcript in the weighted theory, even with the clock, bins and their specified disturbance fixed. Some weighted states evade this equivalence and predict slow log-volume propagation that no flat state can reproduce over all times. These conclusions locate the physical requirement for identifying the ordering: information about preparation, the scale of shear, or a record that can exclude the entire competing family. Measuring the magnitude of torus shape together with volume breaks the embedding: the bounded joint score has a strictly different limit for every weighted state. Independent scalar-frequency calibration can further identify the magnitude of the ordering parameter. A successful fit to one expansion curve cannot supply that information.
+
+\appendix
+\section{Reproducible numerical controls}
+The following checks use synthetic preparations. The analytic arguments above establish the continuum results.
+
+\paragraph{Aperture quadrature.}
+Set $\mu=1$, use 64 midpoint nodes on $[1,2]$ with weights $1/64$, and put $g(k)=\sqrt2\sin[\pi(k-1)]$ there. Evaluate the double sinc sum in Section~\ref{sec:isotropic-reads} with $d=0.7$. The initial centered probability is 0.1792553539. At $t=15$ the flat center $c=15$ gives the same result. For the weighted ordering scan $c=15(0.6+0.005i)$, $0\le i\le80$; the largest sampled capture is below the initial value by 0.0008493029. The scan is a finite-grid check, not an optimization proof. At $c=12.2$, $t=15$, the weighted capture is 0.1780172418. Under the change of spectral variable $j$ of Section~\ref{sec:isotropic-reads}, transforming the source, integration weights and physical aperture kernel preserves that number. Replacing the kernel by the canonical $j$-Fourier aperture gives 0.1148782398.
+
+\paragraph{Eight outcomes of three successive reads.}
+Use Fourier modes $k=-4,\ldots,4$, equal shell weights at $r^2=1.25,6.25$ and amplitudes proportional to $(1+ik)/(1+|k|)$ on the flat allowed modes of each shell. Normalize each shell to probability $1/2$. Use the same $k$ amplitudes for each comparator. For each selected position cell $z$ of the nine-site grid, on the allowed modes set $v_k=e^{-2\pi ikz/9}/3$ and $c=\|v\|$. Then the compressed effect is $vv^\dagger$ and its two outcome operators are
+\[
+ K_{\rm hit}=vv^\dagger/c,\qquad
+ K_{\rm miss}=I-\frac{vv^\dagger}{1+\sqrt{1-c^2}} .
+\]
+At successive lapses $1,0.4,0.7$ use cells $2,4,1$. Propagate each shell diagonally before each read, compute squared norms without intermediate renormalization, and sum over shells. All eight probabilities sum to one. For $\mu=2$ with $r'^2=r^2+4$ every probability agrees with its flat counterpart in this grid. At unchanged radii, zero-filling any newly allowed mode initially, the maximum absolute discrepancy is 0.0711480464. The finite data illustrate the change of shear preparation and the consequence of holding it fixed.
+
+\paragraph{Manuscript preparation.} Kirtus Justus is credited as author. OpenAI Codex assisted with drafting, derivations and computational checks. The calculations are theoretical and have not undergone independent scholarly peer review.
+
+\begin{thebibliography}{9}
+\bibitem{adm} R. Arnowitt, S. Deser and C. W. Misner, The dynamics of general relativity, in L. Witten (ed.), \emph{Gravitation: An Introduction to Current Research} (Wiley, 1962), pp.~227--265. \href{https://arxiv.org/abs/gr-qc/0405109}{arXiv:gr-qc/0405109}.
+\bibitem{dewitt} B. S. DeWitt, Quantum theory of gravity. I. The canonical theory, \emph{Phys. Rev.} \textbf{160}, 1113--1148 (1967). \href{https://doi.org/10.1103/PhysRev.160.1113}{doi:10.1103/PhysRev.160.1113}.
+\bibitem{lidsey} J. E. Lidsey, Wavefunctions for highly anisotropic homogeneous cosmologies, \emph{Phys. Lett. B} \textbf{352}, 207--213 (1995). \href{https://doi.org/10.1016/0370-2693(95)00494-6}{doi:10.1016/0370-2693(95)00494-6}.
+\bibitem{acs} A. Ashtekar, A. Corichi and P. Singh, Robustness of key features of loop quantum cosmology, \emph{Phys. Rev. D} \textbf{77}, 024046 (2008). \href{https://doi.org/10.1103/PhysRevD.77.024046}{doi:10.1103/PhysRevD.77.024046}.
+\bibitem{awe} A. Ashtekar and E. Wilson-Ewing, Loop quantum cosmology of Bianchi type I models, \emph{Phys. Rev. D} \textbf{79}, 083535 (2009). \href{https://doi.org/10.1103/PhysRevD.79.083535}{doi:10.1103/PhysRevD.79.083535}.
+\bibitem{hv} P. A. H\"ohn and A. Vanrietvelde, How to switch between relational quantum clocks, \emph{New J. Phys.} \textbf{22}, 123048 (2020). \href{https://doi.org/10.1088/1367-2630/abd1ac}{doi:10.1088/1367-2630/abd1ac}.
+\bibitem{cs} D. A. Craig and P. Singh, Consistent probabilities in Wheeler--DeWitt quantum cosmology, \emph{Phys. Rev. D} \textbf{82}, 123526 (2010). \href{https://doi.org/10.1103/PhysRevD.82.123526}{doi:10.1103/PhysRevD.82.123526}.
+\bibitem{hsl} P. A. H\"ohn, A. R. H. Smith and M. P. E. Lock, Equivalence of approaches to relational quantum dynamics in relativistic settings, \emph{Front. Phys.} \textbf{9}, 587083 (2021). \href{https://doi.org/10.3389/fphy.2021.587083}{doi:10.3389/fphy.2021.587083}.
+\bibitem{davies} E. B. Davies and J. T. Lewis, An operational approach to quantum probability, \emph{Commun. Math. Phys.} \textbf{17}, 239--260 (1970). \href{https://doi.org/10.1007/BF01647093}{doi:10.1007/BF01647093}.
+\end{thebibliography}
+\end{document}

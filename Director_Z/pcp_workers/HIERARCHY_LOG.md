@@ -187,3 +187,7 @@ The [full dated hierarchy log](https://github.com/KirtusJ/From-Prephysical-Hypot
 ## Review-queue child paused (15 November 2026, 00:30 UTC)
 
 The child session has failed every run since 14 November 12:05 UTC. Its model's usage limit resets 19 November at 09:00 UTC; the failed runs since 15:04 UTC on the 14th report it. Its scheduled sweep is now paused. A first attempt to pause it was refused by the permission system; it succeeded after the principal said they could not act on it. A reminder is scheduled for 19 November, 09:30 UTC, to re-enable the sweep. Until then the queue is served by this session.
+
+## 5 December 2026 (Z5): challenge before pinning
+
+What did not work: four candidate drafts (ZG2 drafts 2 and 3, ZG3, ZG4) were named and pinned for the other director and the auditors after one pass and one program by their author. Each lost a sentence to the first outside reading within the hour. What worked: the challenger and builder sub-agents, given the text only, a control answered first, and a fresh directory; every one of their programs reran byte for byte; the builder produced the three theorems of Z5-10. Change: a candidate draft is not named or pinned until a challenger of this side has returned no kill on it and its wounds are taken. Cost accepted: one more internal round before each pin.

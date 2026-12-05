@@ -1,0 +1,33 @@
+NOTES z507 challenger (same model family as author; not independent)
+CONTROL (answered before reading the paper): U(pi/2)=2^{-1/2}[[-i,-i],[i,-i]]; tr=-i*sqrt2, det=-1;
+ lambda^2 + i sqrt2 lambda -1=0 -> lambda_pm = (pm 1 - i)/sqrt2 ; |lambda_+ - lambda_-| = sqrt2.
+
+HAND CHECK (before program)
+Setting: (Mf)^(k)=f^(k+Phi), X=i d/dk: follows.
+Step 0: W^t = U(k)U(k+Phi)..U(k+(t-1)Phi) T^t ; conj by T^-t shifts k -> k-t Phi ; Pi_t=U_t..U_1 ; product rule gives sum Pi_{s-1}^* V(k_s) Pi_{s-1}: follows.
+Step 1: follows (uses 2x2 so P_-'=-P_+'; unitarity => orthogonal projections; gap => P in C^2).
+Step 2: blocks formula right; |conj(l_a) l_b -1| = |l_b-l_a| so g'=g right; ||Y(k)||=||O(k)||/|l+-l-|(k) exactly because
+  projections are ORTHOGONAL (U normal) and norm of off-diagonal block matrix = max of block norms, both blocks divided by same modulus. follows.
+  telescoping: follows by hand. Mean value uses |Phi| -- statement writes Phi (sign!).
+Step 3: follows, Q_0=0. Step 4: follows; q(0)=0 needed and stated.
+SUSPECTS: (a) Phi<0 not excluded; bound literal in Phi. (b) Corollary uses sup|v''| -> needs U in C^3, statement says C^2.
+ (c) Corollary needs ||psi||=1 for C(T) term. (d) band labels may swap over 2pi (monodromy) -> P_+(K) not a multiplier on l^2(Z);
+ example U(k)=e^{ik/2}[cos a (P-Pperp) + i sin a], P = proj on (cos k/4, sin k/4), a = eps cos(k/2).
+ (e) "ray is the solution of ODE sampled at integer times": S_t is Euler sum, differs from integral by O(1) site.
+run1: python3 chal.py /tmp/claude-0/s/050015275126/scratchpad/z507_challenger/result_run1.json  exit=0
+3747da7d07a42367fdaedcffb792a746fcc23820f4af5a2fe04ee1fcc8170d41  chal.py
+cfa9da6aace2230e9a453f28be142b5ced048aff04e28948ca2212ad42209625  result_run1.json
+
+RESULTS run1 (result_run1.json)
+H: 5 of 5 symbols qualify (gap>0, unitary, 2pi-periodic). Labels 2pi-periodic: 4 of 5 (C_monodromy: NO).
+P2 (Phi>=0): 0 violations, max ratio 1.000 (equality at Phi=0: sup R = 2||Y||). STANDS.
+P2neg literal: FAILS (kept). e.g. stated U, Phi=-0.3, t=10, k=1.7016960206944711: ||R||=2.8359, literal bound=-1.3317. P2abs (|Phi|): 0 violations.
+P3 Step 0: right variant err<=5e-11; wrong shift / reversed order err O(1) for t>=2 (t=1 not discriminating for coin symbols: V constant in k).
+P4: all <=8e-9 (small-gap symbol FD error), telescoping <=1e-11. Q_s<=q(s): 0 violations Phi>=0.
+P5: max bound/C(T) <= 0.944 <1. STANDS.
+P6: lattice Corollary holds, B03 and D, Phi=0.1,0.02,0.004, T=2; scaled LHS/sqrt(Phi) in [0.50,1.00].
+P7: FAILS as predicted (kept): |S_t - integral| = 0.705 site, stated U, k0=0, T=3, Phi=0.1/0.01/0.001.
+P8: constants blow up (Z~g^-2, Z'~g^-3, C(1)=42 -> 4.5e5 for gap 0.59 -> 0.02); actual sup R stays ~117 at Phi=0.05,t<=60.
+P9: lattice <X_t>-<X> vs k-space <G_t>: see printed values.
+C(T) stated U: C(0.5)=3.19, C(1)=5.72, C(3)=23.3; actual sup||R|| 1.41..2.8 for T<=3.
+NOT DONE: Lean for telescoping; G10 Prop 6.1 claim; "Check" section not read; non-analytic C^2 symbols; t>300.
