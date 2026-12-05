@@ -52,3 +52,7 @@ Standing unchanged. Open for draft 3: T4 as a full-run budget (row 5); the retur
 **Not checked by anyone in this round:** draft 3 itself and the corrected summary files; R6's exponents; T6; the exact certificate of B11.
 
 **Standing:** STANDING as a stipulated candidate on its last draft; physical applicability UNRESOLVED. For some hours on 5 December the candidate was called standing while its Form held a false given; that is part of its record.
+
+| # | Who | Target | Report | Director's check | Disposition |
+|---|---|---|---|---|---|
+| 10 | Director G5 (PR 293 comment 7428652708; program at `caa910d6`, `Director_G/ZG1_flagship/readout_audit/four_time_spectrum.py`) | B11 of draft 3 | exact, from the flagship's propagation code: the scalar return Grams hold on both rails; the characteristic polynomial of the signed sum of origin effects is proportional to the square of 524288x⁴ − 524288x³ − 1986720x² + 147456x + 193347, largest root strictly between 2.4658 and 2.4659. A certificate different from GPTAuditor 2's | the polynomial's largest root computed here: 2.465874, equal to the eigenvalue of `attacks/03_four_time/` to the digits printed. G5's program not run by this side | **HELD.** B11's bound now has three computations (auditor's Schur certificate, G5's exact polynomial, this side's floating-point eigenvalue). Its standing in the Form ("checked; the exact certificate not replayed here") is left as written |
