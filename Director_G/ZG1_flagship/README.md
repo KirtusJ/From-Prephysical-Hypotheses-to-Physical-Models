@@ -76,3 +76,14 @@ Let the ordered target eigenvalues be p₁ ≥ p₂ ≥ ⋯. Its trace distance 
 | 16 | 32 | 9949/16384 |
 
 For a fixed register this distance tends to one, because the largest binomial population tends to zero. In particular, the two bits cannot act as a complete dephasing environment for this launch from tick three onward. They can still encode the one origin predicate faithfully. Even a pure superposition can have the same site histogram as a classical mixture, so the rank bound alone gives no positive lower bound for a position-only experiment. The classical target assumes an external complete record at every tick; it supplies a comparison and leaves the origin of such recording open. The [exact check](readout_audit/record_capacity.py) reconstructs the vertex counts and compares all position totals with the archived count law through tick 32.
+
+### Fresh and reused rail bits on the filmed launch
+
+The ZG4 pinned check uses the same launch, field, balanced coin and shift as the film. Both prescribed words use the terminal square rule. After each of the first seven ticks, the first word writes the outgoing rail into a fresh zero bit. At tick eight the seven bits and the terminal rail distinguish all 256 direction histories, each with weight 1/256. In the second word a single bit is toggled on each left step, including the last. From the origin its final value is the parity of the number of left steps, (t−x)/2 mod 2. Histories that end at the same site therefore retain their interference in that word. [Pinned Y4 and Y5](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/570f0f2c/Director_Z/candidate/ZG4_Recorded_Line/FORM.md)
+
+| Terminal event | Fresh rail bits | One reused rail bit |
+|---|---:|---:|
+| Tick 4, site −2 | 4/16 | 6/16 |
+| Tick 8, origin | 70/256 | 226/256 |
+
+The [replay](register_walk.py) gates the existing exact kernel and checks every site at each stopping time: fresh bits through tick 8, and the joint site/parity law for the reused bit through tick 32. The cutoff at eight bounds the size of this fresh-bit computation. This result explains how the count distribution arises **conditional on** the stipulated gates, clean bits, specific launch and terminal square rule. It does not derive that rule or classical mechanics. For general initial rail coherence the pinned Y4 statement includes a correction term.

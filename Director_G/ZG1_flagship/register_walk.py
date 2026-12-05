@@ -105,6 +105,37 @@ def check_record_retention():
         raise ArithmeticError("tick-eight record-retention witness differs")
 
 
+def check_rail_records(rows):
+    # Pack the rail-write bits into the existing memory index. No new walker
+    # dynamics: both words below use the same tick() and permute() as W1-W5.
+    fresh = reused = {(0, 0): {0: (ONE, ZERO)}}
+    for t, row in enumerate(rows[1:], 1):
+        reused = permute(tick(reused), copy_rail)
+        joint = weights(reused, lambda x, rail, m, r: (x, m))
+        expected = {
+            (s["x"], ((t-s["x"])//2) % 2): tuple(s["square"])
+            for s in row["sites"] if any(s["square"])
+        }
+        if joint != expected:
+            raise ArithmeticError(f"reused rail bit or square law differs at {t}")
+
+        if t <= 8:
+            # Test this stopping time BEFORE its next write: the last rail is
+            # already distinguished by the terminal joint vertex.
+            final = tick(fresh)
+            by_site = weights(final, lambda x, rail, m, r: x)
+            if by_site != {s["x"]: (s["count"], 0) for s in row["sites"]}:
+                raise ArithmeticError(f"fresh rail bits or count law differs at {t}")
+            by_history = weights(final, lambda x, rail, m, r: (m, rail))
+            if len(by_history) != 2**t or any(v != (1, 0) for v in by_history.values()):
+                raise ArithmeticError(f"fresh records do not separate all histories at {t}")
+            if t < 8:
+                def write_next(x, rail, bits, r):
+                    return x, rail, bits ^ (rail << (t-1)), r
+
+                fresh = permute(final, write_next)
+
+
 def check_outside_read():
     # Independent oracle: enumerate histories and square each of the two
     # projected branches separately. Combine weights only after squaring.
@@ -188,10 +219,12 @@ if __name__ == "__main__":
     archive = Path(__file__).parent / "results" / "result.json"
     rows = json.loads(archive.read_text(encoding="utf-8"))["exact"]["rows"]
     check_idle(rows)
+    check_rail_records(rows)
     check_record_retention()
     check_outside_read()
     check_memory(0, zero_field_tick)  # Pinned W5 specifies V=0.
     check_memory(0)
     check_memory(-1)  # At this translation the clean origin bit detects the discrepancy.
     print(f"{len(rows)} stopping times agree with archived positions and the origin record.")
+    print("Fresh rail bits give the count through tick 8; the reused rail bit gives the square through tick 32.")
     print("Tick 8 gives 226/256. Held, randomized and inverted memory controls passed.")
