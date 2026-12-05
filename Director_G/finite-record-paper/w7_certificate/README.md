@@ -62,3 +62,17 @@ At seven steps assign each of the 13 visited sites a phase of either zero or π.
 Arbitrary labels for six-step prefixes can meet these equations with three bits (SAT). Requiring the stipulated additive event writes makes them inconsistent (UNSAT). To see why the additive encoding covers every permitted write, view each arrival event as a directed edge of the time/site graph. Translating an edge mask by the XOR of its endpoint offsets telescopes along a path to a constant at its endpoint. This preserves every tag equality within a sixth-step site. All right edges and the leftmost edge of each layer form a spanning tree, so offsets can set precisely these tree masks to zero. The remaining 15 edges carry arbitrary three-bit masks. The tag of a prefix is their XOR. Writes at the last tick translate a final vertex uniformly. A four-bit schedule already known to succeed for all real phases also succeeds on this binary subset.
 
 Generate the two instances with w7_binary.py, supplying the output filename and the comma-separated sites −6 through 6 (use ASCII minus). The default instance uses free prefix labels; append `--additive` for writable tags. CaDiCaL returns 10 for the former and 20 for the latter. The latter refutation was checked with a native build of W7Check.lean (Lean 4.19.0) on the 56,400-clause file. To avoid interpreter stack limits, compile with `lean -c W7Check.c W7Check.lean`, then `leanc -O2 -o W7Check W7Check.c`, then run the executable with the CNF and binary LRAT paths. As elsewhere, Lean certifies the Boolean refutation; the finite-character and spanning-tree reductions are mathematical review obligations.
+
+### Four controlled sites suffice at seven steps
+
+Fix the field to zero outside sites −2, −1, 0, 1. Independently switching those four sites between zero and π gives 16 settings. Every fixed admissible three-bit XOR schedule misses the binomial position distribution on at least one of them. To replay, run:
+
+```sh
+python w7_binary.py left4.cnf -2,-1,0,1 --additive
+cadical --quiet --no-witness --lrat left4.cnf left4.lrat
+./W7Check left4.cnf left4.lrat
+```
+
+The 81 coefficient equations generate 64,550 clauses (CNF SHA-256 057c758f09bb299b1cce390419f30e0fef6a33465d644707de9f9a2d6b38f0ed). The native checker accepted the refutation. With binary phases the amplitudes have integer numerators over √128. Each squared sum differs from its incoherent count by an even integer in the numerator. Normalization then gives total variation distance at least 1/64 at some failing setting for every such schedule. The setting may depend on the schedule.
+
+For the nested eight settings on −1, 0, 1 a single three-bit schedule succeeds. On left arrivals use the following mask rows, in increasing arrival position from −t+2 to t−2 at tick t. Rows for ticks 2 through 6 are (5), (4,1), (6,2,7), (5,6,2,2), (1,3,6,4,4). Every other write is zero. Independent integer propagation gives the binomial vector on all eight settings. With π only at −2 it instead gives (1,7,21,27,43,21,7,1) over 128. These nested tests give a sufficient 16-setting family and a specific insufficient eight-setting family. Optimal number or placement of settings remains open.
