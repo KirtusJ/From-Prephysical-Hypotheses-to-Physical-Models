@@ -65,7 +65,13 @@ def sweep(rule):
 bare, _ = sweep("unrecorded")
 parity, _ = sweep("parity")
 w5, joint = sweep("W5")
-assert abs(bare[0] - 3/8) < 1e-13
+# Independent rail recurrence with z=exp(-i phi) gives the site excesses
+# in units of 1/32, in increasing site order:
+# 0, 6-6c, -4-2c, -6, 4+8c, 0, with c=cos(phi).
+# Total variation is the sum of the positive excesses.
+c = np.cos(phi)
+bare_theory = (6 - 6*c + np.maximum(4 + 8*c, 0)) / 32
+np.testing.assert_allclose(bare, bare_theory, atol=1e-14, rtol=0)
 for result, theory in ((parity, np.sin(phi)**2/8), (w5, 0), (joint, abs(np.cos(phi))/8)):
     np.testing.assert_allclose(result, theory, atol=1e-14, rtol=0)
 
