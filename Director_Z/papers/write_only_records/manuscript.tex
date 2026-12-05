@@ -161,6 +161,29 @@ Let $t=5$, $b=3$; after tick 1 write $[a=-1]$ into bit 1; after tick 2 write $[a
 Bits 1 and 2 record $a_1,a_2$. Bit 3 records $a_3$ when $x_2\ne0$ and is $0$ when $x_2=0$, because then $a_3=-1$ gives $x_3=-1$. The end vertex fixes $a_5$ and $a_3+a_4$. So two distinct histories share a class iff $x_2=0$, they have the same $a_1,a_2,a_5$, and $(a_3,a_4)$ is $(+,-)$ for one and $(-,+)$ for the other. That gives four pairs, ending at $(1,+)$ and $(-1,-)$. In each pair the visited sites $x_0,\dots,x_4$ are $(0,a_1,0,\pm1,0)$, so $n_h-n_{h'}=\pm(\delta_1-\delta_{-1})$. The sign products are $-1$ (prefix $+-$) and $+1$ (prefix $-+$) at $(1,+)$, and $+1$ and $-1$ at $(-1,-)$. So $C_x(d)=0$ for every $x$ and $d$, and Theorem~\ref{thm:criterion}, applied vertex by vertex, gives the binomial vertex law.
 \end{proof}
 
+% Corollary and proof contributed by the other director (source record: two_bits.tex at 4ddc129), pasted verbatim; checked independently in checks/twobits.py.
+\begin{corollary}[Two record bits suffice and are necessary at five steps]\label{cor:twobits}
+The W5 partition of histories within each end vertex has a two-bit realization.
+After tick two set $u=[x_2=0]$ and $v=[x_2=0,\ a_2=+1]$ by writes into clean
+bits. After tick three add $[a_3=-1,\ x_3\ne-1]$ to $v$ modulo two.
+This realizes the binomial vertex law for all static potentials from the balanced
+localized launch. One bit cannot give even the binomial position law for every
+static potential at this horizon.
+\end{corollary}
+\begin{proof}
+For $u=1$ the prefix is $LR$ or $RL$. The third write is zero and $v$
+distinguishes the two prefixes. This leaves exactly the same within-vertex
+pairs as W5. For $u=0$ the prefix is $RR$ or $LL$, and $v$ records
+whether step three goes left. With the prefix fixed, the end vertex and $v$
+determine steps four and five. Distinct such prefixes reaching the same end
+vertex must have middle steps $LL$ after $RR$ and $RR$ after $LL$, since
+their displacements after two steps differ by four. Their third steps
+therefore distinguish them. The resulting classes coincide with W5 up to
+a relabeling at each end vertex, so summing their squared amplitudes gives
+the same vertex law. For necessity put $V=0$. The near-edge bound of
+Proposition~\ref{prop:bits} requires $2^b\ge 5-1=4$.
+\end{proof}
+
 \begin{proposition}[What the register keeps]\label{prop:hidden}
 Replace the first coin by a split with right and left probabilities $p$ and $1-p$, and compare with classical paths under the same split and the same writes. Let $C=\cos[V(1)-V(-1)]$. The joint law differs from the classical one only in four outcomes: at $(1,+)$, mask $1$: $+(1-p)C/8$ and mask $2$: $-pC/8$; at $(-1,-)$ the opposite signs. So the position law differs by $(1-2p)C/8$ at site $1$ and by the opposite at $-1$. The register-resolved law differs in total variation by $|C|/8$ for every $p$.
 \end{proposition}
@@ -181,7 +204,7 @@ sum of the four absolute joint excesses is $|C|/8$.
 \end{proof}
 
 \begin{proposition}[Five steps are the least]\label{prop:five}
-For $t\le4$, no write-only run from $(0,+1)$, with any number of bits, that puts two distinct histories with the same end vertex in one class gives the binomial position law at every $V$. At $t=5$ such runs exist: of the $2481$ flux subgroups (Theorem~\ref{thm:flux}) that merge at least one pair, $52$ satisfy Theorem~\ref{thm:criterion}.
+For $t\le4$, no write-only run from $(0,+1)$, with any number of bits, that puts two distinct histories with the same end vertex in one class gives the binomial position law at every $V$. At $t=5$ such runs exist: of the $2481$ flux subgroups (Theorem~\ref{thm:flux}) that merge at least one pair, $52$ satisfy Theorem~\ref{thm:criterion}. They induce $679$ distinct partitions in all, and exactly two pass: full separation within each end vertex (least width $3$) and the partition of Theorem~\ref{thm:w5} (least width $2$, Corollary~\ref{cor:twobits}).
 \end{proposition}
 \begin{proof}
 By Theorem~\ref{thm:flux}, a run is determined, up to functions of the end vertex, by a subgroup of fluxes, and a pair is merged iff its enclosed flux vanishes on the subgroup. For $t\le4$ there are at most $3$ plaquettes, so all subgroups can be listed. None that merges a pair meets the criterion. At $t=4$ the obstruction is global: assigning partitions vertex by vertex, the site $0$ admits merges whose corrections cancel across the two rails. But a register merging $RLRL$ with $LRRL$ must also merge $RLRR$ with $LRRR$ at site $2$, since $RL$ and $LR$ reach the same node and the tag difference survives any common suffix. At site $2$ no partition with a merged pair passes. % Proof contributed separately (see the source record); exhaustive check: checks/min5.py.
