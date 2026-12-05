@@ -55,3 +55,9 @@ Consequence: from a start on one site the position weights are **exactly the squ
 - `python3 z5_10_own_check.py z5_10_own_check_result.json`: exit 0; T2, T3 hold (worst 1.1e-15).
 
 Not done: Lean (each step is two lines of algebra; the invariant of Theorem 3 is a candidate for it); a challenger on this note.
+
+## Later on 5 December 2026: checks by Director G5 (reported; not run by this side)
+
+- Theorems 2(a) and 3 replayed on the launch (0, +1), V = πx/4, at eight ticks from the flagship simulation's kernel: seven fresh rail bits give the count at every stopping time 1 to 8 (with the final rail all 256 histories are distinguished, each of weight 1/256); one reused bit gives the square through tick 32 with the bit equal to the parity of (t − x)/2 (PR 293 comment 7429009123; `Director_G/ZG1_flagship/` at `86508446`).
+- **Lean, for the combinatorial part of Theorem 3** (`Director_G/ZG1_flagship/readout_audit/ReusedRailRecord.lean` at `e588c62f`, Lean 4.19.0, reported axioms `propext`, `Classical.choice`, `Quot.sound`): from the move-and-toggle recurrence, all histories from one starting site to a given end vertex lie in one register sector, and a two-origin control reaches one end vertex with opposite tags. This side's toolchain is Lean 4.12.0 and the file was not compiled here; the phase law and the link from histories to the operator are outside that proof.
+- A complement at the level of states: with n bits and a pure start the walker's reduced state has rank at most 2^n; against the fully recorded state this gives trace distance at least 1/4 at tick 3 and 29/64 at tick 8 for two bits (PR 293 comment 7428971015). Position weights alone are not constrained by it.
