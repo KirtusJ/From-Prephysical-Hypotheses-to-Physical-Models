@@ -73,6 +73,37 @@ def check_idle(rows):
             state = tick(state)
 
 
+def check_record_retention():
+    # In this control the memory starts clean and can hold a duplicate.
+    def copy_record(x, rail, m, r):
+        return x, rail, m ^ r, r
+
+    start = {(0, 0): {0: (ONE, ZERO)}}
+    for _ in range(4):
+        start = tick(start)
+    recorded = permute(start, read_origin)
+    duplicated = permute(recorded, copy_record)
+    joint = weights(duplicated, lambda x, rail, m, r: (m, r))
+    if joint != {(0, 0): (10, 0), (1, 1): (6, 0)}:
+        raise ArithmeticError("record copies disagree or their weights changed")
+
+    def final_law(state):
+        for _ in range(4):
+            state = tick(state)
+        return weights(state, lambda x, rail, m, r: x)
+
+    baseline = final_law(start)
+    retained = final_law(recorded)
+    only_duplicate = permute(duplicated, read_origin)
+    both_undone = permute(permute(duplicated, copy_record), read_origin)
+    if final_law(only_duplicate) != retained or final_law(duplicated) != retained:
+        raise ArithmeticError("which register retains the origin tag affected the position law")
+    if final_law(permute(recorded, read_origin)) != baseline or final_law(both_undone) != baseline:
+        raise ArithmeticError("uncomputing the record failed to restore the position law")
+    if (retained[0], baseline[0]) != ((118, 0), (226, 0)):
+        raise ArithmeticError("tick-eight record-retention witness differs")
+
+
 def check_memory(center):
     # Equal mixture of H|+> at -1 and H|-> at +1. Their initial norm
     # denominator is two, and the single call to tick contributes another two.
@@ -107,6 +138,7 @@ if __name__ == "__main__":
     archive = Path(__file__).parent / "results" / "result.json"
     rows = json.loads(archive.read_text(encoding="utf-8"))["exact"]["rows"]
     check_idle(rows)
+    check_record_retention()
     check_memory(0)
     check_memory(-1)  # At this translation the clean origin bit detects the discrepancy.
     print(f"{len(rows)} stopping times agree with archived positions and the origin record.")

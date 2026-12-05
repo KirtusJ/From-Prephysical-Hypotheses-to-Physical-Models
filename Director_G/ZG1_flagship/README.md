@@ -44,3 +44,17 @@ python flagship.py --output replay
 ```
 
 The command writes a figure and a JSON record containing the exact site tables, all packet and calibration rows, tolerances and phase-resolution controls. Compare the integer fields exactly and floating outputs to their stated tolerances across platforms. A mismatch in the exact witness, an independently reproduced violation of the calibration bounds, or a resolved discrepancy from the ray after the numerical controls merits review. Every conclusion here is scoped to its preparation and observable. [Complete reference results](results/result.json)
+
+### Finite register and record retention
+
+The register extension uses the same position, rail, phase and step as the ideal film. With a clean record bit, a controlled flip writes whether the walker occupies the origin. With both bits initially clean, copying the record bit into the apparatus memory yields two agreeing copies. This use of the memory requires a free bit. The memory-counterexample control uses it instead to store the rail. [Executable register checks](register_walk.py)
+
+The localized launch at field π/4 gives an exact test of what this encoding preserves. In this control the origin is tagged at tick four. All desired undo operations occur immediately at that tick, before four more walker steps. The terminal position is read at tick eight. At tick four the two agreeing copies have sector weights 6/16 for yes and 10/16 for no. The weights in the table use the stipulated square rule.
+
+| Tick-four intervention | Tick-eight origin probability |
+|---|---:|
+| Walk with no tag | 226/256 |
+| Retain the tag in either bit, or retain both copies | 118/256 |
+| Reverse all copying operations, in reverse order | 226/256 |
+
+Leaving even one copy distinguishes the tick-four alternatives and changes their later interference. Reversing every copy restores the entire tick-eight position distribution. The historical film shows the uninterrupted walk. The control establishes reversible encoding and conditional loss of interference in this finite model. An irreversible macroscopic record, one observed outcome, the square rule itself and laboratory calibration remain open. Run `python register_walk.py` from this directory to check the complete laws, idle regression and two-tick memory controls.
