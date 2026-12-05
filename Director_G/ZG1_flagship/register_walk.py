@@ -1,9 +1,10 @@
 """Finite register extension of the archived infinite-line walk at pi/4."""
 from fractions import Fraction
+from itertools import product
 import json
 from pathlib import Path
 
-from exact_field import ZERO, advance, norm_squared
+from exact_field import ZERO, advance, norm_squared, phase
 
 ONE = (1, 0, 0, 0)
 
@@ -104,7 +105,47 @@ def check_record_retention():
         raise ArithmeticError("tick-eight record-retention witness differs")
 
 
-def check_memory(center):
+def check_outside_read():
+    # Independent oracle: enumerate histories and square each of the two
+    # projected branches separately. Combine weights only after squaring.
+    for stop in range(1, 8):
+        sums = {}
+        for history in product((0, 1), repeat=8):
+            x = rail = exponent = 0
+            for t, out in enumerate(history, 1):
+                exponent += 4*rail*out - x
+                x += 1 - 2*out
+                rail = out
+                if t == stop:
+                    at_origin = x == 0
+            coeffs = sums.setdefault((x, rail, at_origin), [0]*4)
+            turns, k = divmod(exponent, 4)
+            coeffs[k] += -1 if turns % 2 else 1
+        outside = {}
+        for (x, rail, branch), coeffs in sums.items():
+            a, b = norm_squared(coeffs)
+            c, d = outside.get(x, (0, 0))
+            outside[x] = (a+c, b+d)
+        actual = {(0, 0): {0: (ONE, ZERO)}}
+        for t in range(1, 9):
+            actual = tick(actual)
+            if t == stop:
+                actual = permute(actual, read_origin)
+        expected = {x: pair for x, pair in outside.items() if pair != (0, 0)}
+        if weights(actual, lambda x, rail, m, r: x) != expected:
+            raise ArithmeticError(f"outside-read mismatch at stop {stop}")
+
+
+def zero_field_tick(sectors):
+    # Undo the fixed departure phase before using the frozen walker kernel.
+    rephased = {
+        bits: {x: tuple(phase(a, x) for a in pair) for x, pair in walker.items()}
+        for bits, walker in sectors.items()
+    }
+    return tick(rephased)
+
+
+def check_memory(center, walk_tick=tick):
     # Equal mixture of H|+> at -1 and H|-> at +1. Their initial norm
     # denominator is two, and the single call to tick contributes another two.
     sources = ({center-1: (ONE, ONE)}, {center+1: (ONE, (-1, 0, 0, 0))})
@@ -112,17 +153,26 @@ def check_memory(center):
     left = (center-1, int(center-1 == 0))
     ideal = {}
     for source in sources:
-        independent = permute(tick(tick({(0, 0): source})), read_origin)
+        independent = permute(walk_tick(walk_tick({(0, 0): source})), read_origin)
         for event, (a, b) in weights(independent, lambda x, rail, m, r: (x, r)).items():
             if b:
                 raise ArithmeticError("unexpected irrational ideal weight")
             ideal[event] = ideal.get(event, 0) + Fraction(a, 16)
     if ideal != {right: Fraction(1, 2), left: Fraction(1, 2)}:
         raise ArithmeticError("ideal two-tick memory reference differs")
+    no_copy = {}
+    for source in sources:
+        actual = permute(walk_tick({(0, 0): source}), controlled_shift)
+        for x, (a, b) in weights(actual, lambda x, rail, m, r: x).items():
+            if b:
+                raise ArithmeticError("unexpected irrational no-copy weight")
+            no_copy[x] = no_copy.get(x, 0) + Fraction(a, 8)
+    if no_copy != {center+1: Fraction(1, 2), center-1: Fraction(1, 2)}:
+        raise ArithmeticError("no-copy memory control differs")
     for flip_probability in (Fraction(0), Fraction(1, 2), Fraction(1)):
         probabilities = {}
         for source in sources:
-            correlated = permute(tick({(0, 0): source}), copy_rail)
+            correlated = permute(walk_tick({(0, 0): source}), copy_rail)
             for toggle, chance in ((0, 1-flip_probability), (1, flip_probability)):
                 toggled = {(m ^ toggle, r): walker for (m, r), walker in correlated.items()}
                 final = permute(permute(toggled, controlled_shift), read_origin)
@@ -139,6 +189,8 @@ if __name__ == "__main__":
     rows = json.loads(archive.read_text(encoding="utf-8"))["exact"]["rows"]
     check_idle(rows)
     check_record_retention()
+    check_outside_read()
+    check_memory(0, zero_field_tick)  # Pinned W5 specifies V=0.
     check_memory(0)
     check_memory(-1)  # At this translation the clean origin bit detects the discrepancy.
     print(f"{len(rows)} stopping times agree with archived positions and the origin record.")
