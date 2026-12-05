@@ -29,11 +29,13 @@ That a full which-path record gives the classical law is known and is not claime
 
 \section{Introduction}
 \label{sec:intro}
-% TODO(Z5): motivation in two paragraphs; the question as stated in the title; why "every static potential" is the right quantifier (Remark~\ref{rem:everyV}).
+A coined quantum walk on the line spreads ballistically. A classical walk with fair independent steps gives the binomial law. Between the two lies a familiar mechanism: if each step's coin outcome is kept in a fresh system that is never touched again, interference between different paths is lost and the walker's law becomes binomial \cite{BCA03coins,KS05}. This paper asks how much of such a record is needed, and of what kind. The record is a register of bits into which predicates of the walker's position and coin are written and never acted on again. We ask: exactly which registers give the binomial law, and exactly which leave the walker's own law?
+
+We quantify over every static potential $V$. At one potential, cancellations between phases can make a register look like no register or like a full record by accident (Remark~\ref{rem:everyV}). A condition required at every $V$ is a statement about the register, not about one potential.
 
 \paragraph{Prior work.} A walk whose coin is replaced by a fresh coin at each step, with the coins traced out, has exactly the classical law at every finite time \cite{BCA03coins}. With $M$ coins used cyclically the law agrees with the classical one only up to $t=M$ \cite{BCA03coins}. A decohering coin gives classical variance growth \cite{BCA03PRL,BCA03decoh}. A qubit meter coupled to the coin interpolates between the quantum and the classical walk \cite{KS05}. Memories made of recycled coins, which drive the shift, show binomial statistics in numerical studies when the memory is at least as long as the walk \cite{RBG13}. Erasing a full multi-coin record yields ballistic or uniform laws \cite{LKK18}. Random phases redrawn at every step remove cross terms between paths on average \cite{KBH06}, and random gauge fields in time decohere the walk \cite{DD16}. A dephasing channel is a mixture of unitaries \cite{AS08}.
 In each of these works either the record is complete, or the memory acts back on the walk, or the classical law is reached only in a limit or in the second moment. We found no exact criterion for a finite record that is written and never acted on, and no partial record known to give the exact binomial law. This rests on a literature search and is not a proof of absence.
-% TODO(Z5): read McGettrick et al. (recycled coins, quoted in \cite{RBG13}) before issue.
+% Mc Gettrick (arXiv:0911.1653): memory acts back (order-2 chain); not write-only. See LITERATURE.md pass 5.
 
 \paragraph{What is not claimed.} Nothing here concerns the physical origin of the Born rule or of records. The readout is a given. Every statement is a theorem about the stated givens, or a computation with its command line.
 
@@ -48,7 +50,7 @@ In each of these works either the record is complete, or the memory acts back on
 
 \paragraph{G3 (readout).} After the last operation, the walker and the register are read once in the basis $|x,a,c\rangle$ with Born probabilities $P(x,a,c)$. The \emph{vertex law} is $P(x,a)=\sum_cP(x,a,c)$, the \emph{position law} $P(x)=\sum_aP(x,a)$.
 
-\paragraph{Comparators.} From the start vertex $(0,+1)$ the \emph{walker's own law} $Q_t^V(x)$ is the position law of $U_V^t|0,+\rangle$ without a register. The \emph{binomial law} is $B_t(2k-t)=\binom tk2^{-t}$. % TODO(Z5): general starts (Proposition~\ref{prop:full}) use B_t * q.
+\paragraph{Comparators.} From the start vertex $(0,+1)$ the \emph{walker's own law} $Q_t^V(x)$ is the position law of $U_V^t|0,+\rangle$ without a register. The \emph{binomial law} is $B_t(2k-t)=\binom tk2^{-t}$. For a general walker start (Proposition~\ref{prop:full}) the binomial comparator is $B_t*q$, with $q$ the start's position marginal. When the first coin is replaced by a split with probabilities $p,1-p$ (Proposition~\ref{prop:hidden}), the comparator is the law of classical paths with that first step and fair later steps, under the same writes.
 
 \paragraph{Histories.} A history is $h=(a_1,\dots,a_t)\in\{\pm1\}^t$; $a_0=+1$, $x_0=0$, $x_s=x_{s-1}+a_s$; its end vertex is $(x_t,a_t)$. Its amplitude is
 \begin{equation}\label{eq:amp}
