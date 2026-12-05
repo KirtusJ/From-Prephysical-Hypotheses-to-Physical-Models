@@ -29,7 +29,7 @@ That a full which-path record gives the classical law is known and is not claime
 
 \section{Introduction}
 \label{sec:intro}
-A coined quantum walk on the line spreads ballistically. A classical walk with fair independent steps gives the binomial law. Between the two lies a familiar mechanism: if each step's coin outcome is kept in a fresh system that is never touched again, interference between different paths is lost and the walker's law becomes binomial \cite{BCA03coins,KS05}. This paper asks how much of such a record is needed, and of what kind. The record is a register of bits into which predicates of the walker's position and coin are written and never acted on again. We ask: exactly which registers give the binomial law, and exactly which leave the walker's own law?
+A coined quantum walk on the line spreads ballistically. A classical walk with fair independent steps gives the binomial law. Between the two lies a familiar mechanism: if each step's coin outcome is kept in a fresh system that is never touched again, interference between different paths is lost and the walker's law becomes binomial \cite{BCA03coins}; measuring the coin at every step has the same effect from a basis start \cite{KS05}. This paper asks how much of such a record is needed, and of what kind. The record is a register of bits into which predicates of the walker's position and coin are written and never acted on again. We ask: exactly which registers give the binomial law, and exactly which leave the walker's own law?
 
 We quantify over every static potential $V$. At one potential, cancellations between phases can make a register look like no register or like a full record by accident (Remark~\ref{rem:everyV}). A condition required at every $V$ is a statement about the register, not about one potential.
 
@@ -121,7 +121,7 @@ Use diagonal coordinates $(i,j)=((s+x)/2,(s-x)/2)$, the numbers of right and lef
 \end{proof}
 
 \begin{remark}\label{rem:everyV}
-``Every $V$'' cannot be replaced by $V=0$. At $t=4$ a one-bit flux on the plaquette $(2,-1)$ alone gives $P=Q_4^0$ although the tag is not constant on the histories to some end vertex. Among the nonzero one-bit fluxes, those invisible at $V=0$ number $0,1,1,7$ out of $1,7,63,1023$ for $t=3,4,5,6$ (computed exactly).
+``Every $V$'' cannot be replaced by $V=0$. At $t=4$ a one-bit flux on the plaquette $(2,-1)$ alone gives $P=Q_4^0$ although the tag is not constant on the histories to some end vertex. Among the nonzero one-bit fluxes, those invisible at $V=0$ number $0,1,1,7$ out of $1,7,63,1023$ for $t=3,4,5,6$ (computed exactly). The same holds for the binomial law: $76$ flux subgroups at $t=5$, all merging a pair and inducing $7$ distinct partitions, give $B_5$ at $V=0$ without meeting the criterion of Theorem~\ref{thm:criterion} (computed exactly).
 \end{remark}
 
 \section{The binomial law}
@@ -186,7 +186,7 @@ Proposition~\ref{prop:bits} requires $2^b\ge 5-1=4$.
 \end{proof}
 
 \begin{proposition}[What the register keeps]\label{prop:hidden}
-Replace the first coin by a \emph{split}: the first tick sends $|0,+\rangle$ to $\sqrt p\,|1,+\rangle+\sqrt{1-p}\,|-1,-\rangle$ (right and left probabilities $p$, $1-p$), later ticks unchanged. Write the register value as the integer $\mathrm{mask}=c_1+2c_2+4c_3$. Total variation is half the $\ell^1$ distance. and compare with classical paths under the same split and the same writes. Let $C=\cos[V(1)-V(-1)]$. The joint law differs from the classical one only in four outcomes: at $(1,+)$, mask $1$: $+(1-p)C/8$ and mask $2$: $-pC/8$; at $(-1,-)$ the opposite signs. So the position law differs by $(1-2p)C/8$ at site $1$ and by the opposite at $-1$. The register-resolved law differs in total variation by $|C|/8$ for every $p$.
+Replace the first coin by a \emph{split}: the first tick sends $|0,+\rangle$ to $\sqrt p\,|1,+\rangle+\sqrt{1-p}\,|-1,-\rangle$ (right and left probabilities $p$, $1-p$), later ticks unchanged. Write the register value as the integer $\mathrm{mask}=c_1+2c_2+4c_3$. Total variation is half the $\ell^1$ distance. Compare with classical paths under the same split and the same writes. Let $C=\cos[V(1)-V(-1)]$. The joint law differs from the classical one only in four outcomes: at $(1,+)$, mask $1$: $+(1-p)C/8$ and mask $2$: $-pC/8$; at $(-1,-)$ the opposite signs. So the position law differs by $(1-2p)C/8$ at site $1$ and by the opposite at $-1$. The register-resolved law differs in total variation by $|C|/8$ for every $p$.
 \end{proposition}
 % Proof text contributed by the other director (source record: their finite-record-paper/prop_hidden.tex at d437958), pasted verbatim.
 \begin{proof}
@@ -205,7 +205,7 @@ sum of the four absolute joint excesses is $|C|/8$.
 \end{proof}
 
 \begin{proposition}[Five steps are the least]\label{prop:five}
-For $t\le4$, no write-only run from $(0,+1)$, with any number of bits, that puts two distinct histories with the same end vertex in one class gives the binomial position law at every $V$. At $t=5$ such runs exist: of the $2481$ flux subgroups (Theorem~\ref{thm:flux}) that merge at least one pair, $52$ satisfy Theorem~\ref{thm:criterion}. They induce $679$ distinct partitions in all, and exactly two pass: full separation within each end vertex (least width $3$) and the partition of Theorem~\ref{thm:w5} (least width $2$, Corollary~\ref{cor:twobits}).
+For $t\le4$, no write-only run from $(0,+1)$, with any number of bits, that puts two distinct histories with the same end vertex in one class gives the binomial position law at every $V$. At $t=5$ such runs exist: of the $2481$ flux subgroups (Theorem~\ref{thm:flux}) that merge at least one pair, $52$ satisfy Theorem~\ref{thm:criterion}. All $2825$ subgroups together induce $679$ distinct partitions (the $344$ that merge nothing all give full separation), and exactly two pass: full separation within each end vertex (least width $3$) and the partition of Theorem~\ref{thm:w5} (least width $2$, Corollary~\ref{cor:twobits}); all $52$ passing subgroups that merge a pair induce the latter.
 \end{proposition}
 \begin{proof}
 By Theorem~\ref{thm:flux}, a run is determined, up to functions of the end vertex, by a subgroup of fluxes, and a pair is merged iff its enclosed flux vanishes on the subgroup. For $t\le4$ there are at most $3$ plaquettes, so all subgroups can be listed. None that merges a pair meets the criterion. At $t=4$ the obstruction is global: assigning partitions vertex by vertex, the site $0$ admits merges whose corrections cancel across the two rails. But a register merging $RLRL$ with $LRRL$ must also merge $RLRR$ with $LRRR$ at site $2$, since $RL$ and $LR$ reach the same node and the tag difference survives any common suffix. At site $2$ no partition with a merged pair passes. % Proof contributed separately (see the source record); exhaustive check: checks/min5.py.
@@ -222,7 +222,7 @@ Pool the four interfering outcomes of Proposition~\ref{prop:hidden}: $(1,+)$ wit
 \section{Limitations}
 \label{sec:limits}
 All results are theorems about the givens of Section~\ref{sec:givens}: one walker on the line, the Hadamard coin, a static potential, write-only registers and a single readout. They say nothing about how records or the readout arise physically.
-Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. At a single potential both characterizations fail: for Theorem~\ref{thm:own} by Remark~\ref{rem:everyV}; for Theorem~\ref{thm:criterion}, $76$ flux subgroups at $t=5$ give $B_5$ at $V=0$ without meeting the criterion (computed). The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical when $C=\cos[V(1)-V(-1)]\neq0$ (Proposition~\ref{prop:hidden}); at $C=0$ both laws agree for every $p$. The agreement also depends on the balanced first coin.
+Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. At a single potential both characterizations fail (Remark~\ref{rem:everyV}). The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical when $C=\cos[V(1)-V(-1)]\neq0$ (Proposition~\ref{prop:hidden}); at $C=0$ both laws agree for every $p$. The agreement also depends on the balanced first coin.
 The proof of Theorem~\ref{thm:own} was found by one system and reviewed independently by a system of another model family; Proposition~\ref{prop:five} likewise in the other direction. Computations were reproduced across the two families. The class structure and sign sums of Theorem~\ref{thm:w5} are machine-checked in Lean~4 by finite enumeration; no other step is.
 
 \section*{Acknowledgments}
