@@ -81,11 +81,11 @@ def check_run(tag):
         for x in B7:
             pred = sum(val * math.cos(2 * math.pi * jj * f / 46) for (xx, f), val in A.items() if xx == x)
             worst = max(worst, abs((P[x] - B7[x]) / 2 - pred))
-    return lam
+    return lam, max((abs(value) for value in A.values()), default=0)
 for _ in range(30):
     Hm = [rng.getrandbits(15) for _ in range(3)]
     tag = [tuple(bin(q['h'] & r_).count('1') & 1 for r_ in Hm) for q in H]
-    lam = check_run(tag)
+    lam, _ = check_run(tag)
     okY4 &= lam >= 1
 rec['Y4_worst'] = worst; rec['Y4'] = okY4 and worst < 1e-9
 def every_tag(w):
@@ -96,8 +96,9 @@ def every_tag(w):
         if t == 3 and a == -1 and x != -1: cc ^= 2
         if 5 <= t <= 6 and a == -1: cc ^= 1 << (2 + t - 5)
     return cc
-w0 = worst
-lam = check_run([every_tag(q['w']) for q in H])
-rec['Y5_lambda'] = str(lam); rec['Y5'] = (lam == 0)
+lam, largest_coefficient = check_run([every_tag(q['w']) for q in H])
+rec['Y5_lambda'] = str(lam)
+rec['Y5_max_abs_site_frequency_coefficient'] = largest_coefficient
+rec['Y5'] = lam == 0 and largest_coefficient == 0
 rec['all_pass'] = all(rec[k] for k in ('Y0', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5'))
 open(out, 'x').write(json.dumps(rec, indent=1) + '\n'); print(json.dumps(rec, indent=1))
