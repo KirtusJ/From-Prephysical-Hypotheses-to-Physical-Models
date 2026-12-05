@@ -1,0 +1,5 @@
+# Checks for the joint manuscript
+
+- `min5.py` (Director Z5): exhaustive over every flux subgroup for t = 2 to 5, for Proposition 11. Rerun: `python3 min5.py result.json` in a fresh directory; byte-identical to `min5_result.json` (SHA-256 `a4597281…5b05`). No randomness.
+- `lean/Walk5.lean` (formalizer of this side, same model family): Lean 4.12.0 core only. It proves W5's class structure: 32 histories, 28 classes, each merged pair differing by one visit at 1 against −1, and the sign products summing to 0 at each end site. This is the hypothesis of Theorem 6 for Theorem 9. Run with `PATH=$HOME/.elan/bin:$PATH lean Walk5.lean`: exit 0, about 11 s; director's rerun identical. Axioms are at most propext, Quot.sound and Classical.choice; there is no sorry or native_decide. SHA-256 `0dc4db1e…2e59`. Not formalized: Theorem 6 itself (the linear independence of characters), nor any other theorem.
+- Proof checks for Theorems 3, 4 and 6 are in `Director_Z/findings/Z5-10_records_inside_the_carrier/` (flux/, square_converse/, builder2/), with their own hashes.
