@@ -6,7 +6,7 @@ Cell of the map (Z5-04) it bears on: **records and measurement**, and the relati
 
 ## Setting
 
-Walker on the line with rails, TICK_V = S H M_V as in Z5-08. A register of bits. A *write* of a predicate f of (x, a) into bit j is the permutation c_j ↦ c_j ⊕ f(x, a). Position and rail coherence of a walker state: q_x, r_x = 2 Re ρ((x,+),(x,−)). The rule throughout is the square on joint end vertices, read once at the end. Words are written left to right in time.
+Walker on the line with rails, TICK_V = S H M_V as in Z5-08. A register of bits, each starting at 0 unless a start is named (a *fresh* bit is one at 0 that no earlier operation has acted on). A *write* of a predicate f of (x, a) into bit j is the permutation c_j ↦ c_j ⊕ f(x, a). Position and rail coherence of a walker state: q_x, r_x = 2 Re ρ((x,+),(x,−)). The rule throughout is the square on joint end vertices, read once at the end. Words are written left to right in time.
 
 ## Theorem 1 (a write is a read)
 
@@ -16,7 +16,7 @@ Let H_S be any Hilbert space (the walker, or the walker with further bits). Let 
 
 (a) If the register starts in a basis string c⁰, the final vector is Σ_c K_cψ ⊗ |c ⊕ c⁰⟩, K_c = A_K P_K^{c_K} ⋯ P_1^{c_1} A₀ (P¹ = P, P⁰ = 1 − P).
 (b) Hence the weight of (v, d) is |⟨v|K_{d⊕c⁰}ψ⟩|²: the joint law of the selective reads. With c⁰ = 0 the register string is the string of outcomes.
-(c) **(H2)** If the joint start Ω₀ satisfies Tr_{c_j}[X_jΩ₀] = 0 for every j (true for every basis string, every register state diagonal in the bit basis, and classical correlations with the walker), the final state on H_S is A_K E_K(⋯E₁(A₀ρA₀*)⋯)A_K*, E_j(σ) = P_jσP_j + (1 − P_j)σ(1 − P_j), ρ the start's marginal.
+(c) **(H2)** If the joint start Ω₀ satisfies Tr_{c_j}[X_jΩ₀] = 0 for every j (true for every basis string, every register state diagonal in the bit basis, and mixtures Σ_k p_k ρ_k ⊗ |k⟩⟨k| over basis strings k; not every separable start), the final state on H_S is A_K E_K(⋯E₁(A₀ρA₀*)⋯)A_K*, E_j(σ) = P_jσP_j + (1 − P_j)σ(1 − P_j), ρ the start's marginal.
 (d) H2 cannot be dropped: a bit started in (|0⟩ + |1⟩)/√2 makes its write do nothing.
 
 *Proof.* R_j(φ ⊗ |b⟩) = P_jφ ⊗ |b ⊕ e_j⟩ + (1 − P_j)φ ⊗ |b⟩, and the A_i act on the first factor; induction gives (a), orthonormality of the strings gives (b). For (c), with Ω the state before R_j, w = Tr_{c_j}Ω, T = Tr_{c_j}[X_jΩ], P = P_j, Q = 1 − P: Tr_{c_j}[R_jΩR_j*] = PwP + QwQ + PTQ + QT*P; by H1, Ω = BΩ₀B* with B not acting on bit j, so T = B Tr_{c_j}[X_jΩ₀]B* = 0. (d): X fixes that vector. ∎
@@ -28,11 +28,11 @@ Kept failures (builder's P1d, P1e, P1f): false for an arbitrary register start; 
 One-tick identity, every V and every state: q′_y = (q_{y−1} + q_{y+1})/2 + (r_{y−1} − r_{y+1})/2. (From (Wψ)(y, +) = e^{−iV(y−1)}(ψ(y−1,+) + ψ(y−1,−))/√2 and (Wψ)(y, −) = e^{−iV(y+1)}(ψ(y+1,+) − ψ(y+1,−))/√2.)
 
 (a) If after each of the ticks 1, …, t − 1 the rail is written into a fresh bit, then from every walker state and for every V the final position weights are π_t = B_t∗q + [(B_{t−1}∗r)(y − 1) − (B_{t−1}∗r)(y + 1)]/2; they are the count B_t∗q for all t exactly when r = 0. (By Theorem 1 the write is the rail read, which keeps q and sets r to 0.)
-(b) From a single start vertex, writes after ticks 2, …, t − 1 suffice (t − 2 bits).
+(b) From a single start vertex, writes after ticks 2, …, t − 1 suffice (t − 2 bits for t ≥ 2; none for t = 1).
 (c) Any predicate with f(x + 1, +) ≠ f(x − 1, −) for all x, written into a fresh bit after every tick, gives the count from a start vertex; a site-only example is [x mod 4 ∈ {2, 3}].
 (d) The predicate [x odd] gives the square from a start on sites of one parity: it never distinguishes anything present.
 
-Computed, not proved: at V = 0 omitting any one tick of (b) loses the count (t ≤ 9); at V = πx/4 omitting one even tick does not (kept: "every tick is needed for every V" is false). Writing [x = 0] into a fresh bit every tick gives neither rule.
+Computed, not proved: at V = 0 omitting any one tick of (b) loses the count (t ≤ 9); at V = πx/4 omitting one even tick does not (kept: "every tick is needed for every V" is false). Writing [x = 0] into a fresh bit every tick gives neither rule from (0, +1) for t = 5, …, 8 at V = 0 and V = πx/4 (for t ≤ 4 it coincides with one of them in some cases: the square at V = 0, t = 3; the count at V = πx/4, t = 4).
 
 ## Theorem 3 (one reused bit records nothing)
 
@@ -45,7 +45,7 @@ Consequence: from a start on one site the position weights are **exactly the squ
 ## What this says, and its limits
 
 1. On this carrier the **count is not a second rule once a register is admitted**: it is what the square gives for a named word (one fresh bit per tick, rail written), from starts with r = 0. This restates ZG2's B8 with the read inside. It does **not** touch Z5-01: nothing here excludes the count as a primitive rule, and nothing explains the square.
-2. **The amount of record matters exactly:** t − 1 fresh bits give the count; one reused bit gives the square. Finding Z5-03 ("finite records forget") has here its sharpest instance.
+2. **Which record is kept matters:** t − 1 fresh bits written with the rail give the count from starts with r = 0; one reused bit gives the square from a start on one site; t fresh bits written with [x odd] also give the square from a start on sites of one parity (Theorem 2(d)). No least number of bits is proved in Part 1 (Part 2, Theorem 5, gives a lower bound at zero field). Finding Z5-03 ("finite records forget") has here its sharpest instance.
 3. The final read is still from outside (the square on joint end vertices). The cut is moved, not removed.
 4. The register is put in beside the carrier; its bits are not walkers and its writes are not ticks.
 
@@ -82,7 +82,7 @@ So a write-only register does one thing: it **partitions the histories to each e
 - **4b (square).** If τ is the same on all histories with the same end vertex, the position weights are the square. Example: one bit written with the rail after every tick (Theorem 3).
 - **4c (what lies between).** Every other write-only word gives the square taken within classes. What matters is which histories the tag separates, and not how many writes there are: the word of 4b writes t times and separates nothing.
 
-From a start that is not a vertex the same holds with the start vertex made part of the history, and classes then also separate start vertices by tag (this is where Theorem 3's sum over site classes mod 4 comes from).
+From a pure start that is not a vertex the same holds with the start vertex made part of the history: amplitudes are weighted by the start amplitudes, contributions from different start vertices add when end vertex and tag agree and are squared separately when the tags differ. A mixed start is a mixture of these. (This is where Theorem 3's sum over site classes mod 4 comes from.)
 
 ## Theorem 5 (capacity; GPTAuditor 2)
 
@@ -96,9 +96,9 @@ with equality for the word that, after tick j (j = 1, …, t − 1), adds the bi
 
 Limits (the auditor's): the site has exponentially small weight, so this bounds nothing about total variation; it is for V = 0 (at other fields phases can cancel); it does not cover words with ACT. With Director G5's rank bound (walker state of rank at most 2^b from a pure start) it is the second, independent, statement that a fixed register cannot carry the count for long.
 
-## Theorem 6 (ACT and WRITE generate bit gates; GPTAuditor 1)
+## Theorem 6 (ACT, WRITE and the coin H generate bit gates; GPTAuditor 1)
 
-With D_j = WRITE(j, [a = −1]): (i) ACT(j), D_j, ACT(j) exchanges the rail value and bit j; (ii) for j ≠ k, ACT(j), D_k, ACT(j), D_k adds bit j to bit k and restores the rail; (iii) with L the word of (i), the word L, H, L acts as a Hadamard matrix on bit j and trivially on the walker and the other bits. (Checked on all basis states, F6.)
+ACT(j) reverses the rail when bit j is 1: |x, a, …, c_j, …⟩ ↦ |x, (−1)^{c_j}a, …, c_j, …⟩. H in (iii) is the coin alone, not a tick. Bit value 0 is matched with rail +1. With D_j = WRITE(j, [a = −1]): (i) ACT(j), D_j, ACT(j) exchanges the rail value and bit j; (ii) for j ≠ k, ACT(j), D_k, ACT(j), D_k adds bit j to bit k and restores the rail; (iii) with L the word of (i), the word L, H, L acts as a Hadamard matrix on bit j and trivially on the walker and the other bits. (Checked on all basis states, F6.)
 
 Consequence for any candidate built on this register: **a list of primitive operations containing ACT does not exclude superpositions of bit values or operations between bits.** The clean notion of record (Theorem 1's hypothesis H1) is a property of a word, and Theorem 4's partition picture holds for the write-only words. With ACT the register is a small quantum computer attached to the walker, and "record" has to be imposed word by word.
 
@@ -118,3 +118,17 @@ Probability rule and records rows together: on the line carrier with a write-onl
 | F6 | compiled gates | holds |
 
 The auditors' own programs and archives were NOT_INSPECTED; the statements were recomputed from their text.
+
+## Challenge of this note (6 December 2026)
+
+A challenger of this side (same model family; this file only, with its own program) read Parts 1 and 2 literally: `challenger/` (`python3 control.py`; `python3 chal.py result_01.json`, seed inside; rerun by the director in a fresh directory, result identical, SHA-256 `43b13a1c…cb90ffce`). No proof was broken. Seven sentences were wounded or false as worded, all corrected above:
+
+1. Theorem 2 did not say the bits start at 0 (with bits in superposition the count is not obtained; kept as the challenger's failed predicate P2aF).
+2. Theorem 1(c) claimed H2 for "classical correlations with the walker"; true only for mixtures over basis strings of the register (0 of 20 general separable starts satisfy H2).
+3. **False as worded:** Theorem 4's closing sentence said classes "separate start vertices by tag"; amplitudes from different start vertices add when end vertex and tag agree (smallest case: start (|0,+⟩ + |0,−⟩)/√2, no writes, one tick: weight 1 at site 1).
+4. Summary sentence 2 ("the amount of record matters exactly") contradicted Theorem 2(b), 2(d) and Corollary 4c and omitted hypotheses.
+5. "[x = 0] every tick gives neither rule" holds only for t = 5 to 8 on the launch.
+6. Theorem 6 did not define ACT and its title omitted the coin H, which (iii) needs.
+7. "t − 2 bits" at t = 1.
+
+Held under that reading: Theorems 1 (a), (b), (d); 2 with its identity's signs, (a) to (d); 3, including the bit formula under either sign convention and to tick 32; 4 on 80 words; 4a, 4b (converses not claimed, and 4a's converse is false by this note's own example of an omitted even tick); 5 clause by clause for b = 0 to 3, t = 2 to 10; 6 on all basis states. Not checked by the challenger: Lean; the cross-references to other findings.

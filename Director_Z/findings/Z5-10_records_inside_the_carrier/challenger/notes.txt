@@ -1,0 +1,15 @@
+z510_chal1 notes (challenger, same model family as author; not independent)
+CONTROL (answered first): `python3 control.py` -> weight at site 0 after 8 ticks = 226/256 (exact, Z[zeta8]; sqrt2 part 0; total 256/256).
+Full law: -8:1 -6:6 -4:6 -2:2 0:226 2:6 4:6 6:2 8:1 (/256).
+RUN: `python3 chal.py result_01.json` (seed 20261205 inside), exit 0. Kept failed predicates: P2aF, P2e.
+P1ab,P1c,P1d hold. P1cN: 0/20 separable starts with non-diagonal register satisfy H2; formula fails on all -> "classical correlations with the walker" too broad (WOUND).
+P2id,P2a,P2b,P2bO,P2c,P2d hold. P2aF FAILS: bits started in |+> : t=3 V=0 gives 1/8,1/8,5/8,1/8 not count -> register start never stated in Part 1 setting (GAP).
+P2e FAILS as unqualified sentence: [x=0] equals square at V=0,t=3 and count at V=pi x/4,t=4; neither only for t=5..8.
+P3 holds with BOTH sign conventions (0 mismatches of 2816; they agree mod 2). P3s, P3g hold.
+P4, P4ab hold (33 injective, 42 constant of 80). P4s: coherent reading holds; literal "classes separate start vertices" false: (|0,+>+|0,->)/sqrt2, no writes, t=1 -> site 1 weight 1.
+P5 holds b=0..3, t=2..10 (36 cases), incl. iff on cyclic word and whole law = count whenever site equality holds.
+P6 holds under ASSUMED ACT (undefined in file); (iii) needs bare H, which is neither ACT nor WRITE (permutations cannot give a Hadamard) -> title wound.
+PG holds (1/4, 29/64) under reading: fully recorded = diagonal count law on end vertices.
+Summary sentence 2 "amount of record matters exactly": contradicted in wording by 2(b) (t-2 suffice), 2(d) (t fresh bits -> square), 4c. Not proved minimal: a class of 4 histories with signs +,+,+,- has |sum|^2=4=count, so injectivity is not necessary at V=0.
+Patch written: z510_wording.patch (+ DESCRIPTION).
+CORRECTION to the P5 line above: "whole law = count whenever site equality holds" is WRONG. From result_01.json: the cyclic word equals the count at site t-2 but NOT on the whole law for (t,b) = (5,2),(5,3),(6,3),(7,3),(8,3),(9,3). So 2^b >= t-1 is necessary only; the text claims only "only if" (no converse claimed). HELD.
