@@ -53,7 +53,7 @@ def main():
     reader=options.reader_cut
     fig.subplots_adjust(left=.105,right=.955,bottom=.23 if reader else .14,top=.79)
     fig.text(.105,.925,"Reading position on the ideal line" if reader else "Stepped Line",fontsize=26,weight="bold",color="#142536")
-    fig.text(.105,.861,"Ideal start vertex (0, +1)   ·   Field π/4 per site" if reader else "Position probabilities for one localized launch   ·   Field π/4 per site",
+    fig.text(.105,.861,"ZG2 ideal step   ·   Start (0, +1)   ·   Field π/4 per site" if reader else "Position probabilities for one localized launch   ·   Field π/4 per site",
              fontsize=14,color="#415061")
     tick_text=fig.text(.955,.93,"",ha="right",fontsize=19,weight="bold")
     tv_text=fig.text(.955,.863,"",ha="right",fontsize=13)
@@ -97,10 +97,10 @@ def main():
                     detail.set_text("At this field the two rules agree at every site through tick 3." if t==4 else "A return detector could distinguish these ideal predictions without reading either rail.")
                 elif t==0:
                     caption.set_text("Both rules start with the same localized input.")
-                    detail.set_text("Square combines signed amplitudes at each terminal rail. Count adds path weights.")
+                    detail.set_text("The ideal step includes no noise model. Physical applicability unresolved.")
                 else:
                     caption.set_text("Each tick shows the complete terminal position distribution.")
-                    detail.set_text("Physical applicability unresolved. Preparation, noise and readout require separate calibration.")
+                    detail.set_text("Ideal step. No noise model. Physical applicability unresolved.")
             fig.canvas.draw()
             pixels=np.ascontiguousarray(np.asarray(fig.canvas.buffer_rgba())[:,:,:3])
             # Each displayed distribution is an actual discrete tick.
