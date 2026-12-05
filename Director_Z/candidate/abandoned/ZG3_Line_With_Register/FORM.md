@@ -22,7 +22,7 @@
 | | Statement | Record | Standing |
 |---|---|---|---|
 | G1 | Every operation of section 1 is unitary on the joint space; so is every word; weights sum to one | permutations and W ⊗ 1; `checks/` Q1 | proved (elementary) |
-| G2 | The mathematics of the ideal step: B1, B2, B3, B5, B8, B11 of the abandoned ZG2 Form draft 3, with the standings given there | `../abandoned/ZG2_Ideal_Line/FORM.md` section 2 | proved or checked, as marked there |
+| G2 | The mathematics of the ideal step: B1, B2, B3, B5, B8, B11 of the abandoned ZG2 Form draft 3, with the standings given there | `../ZG2_Ideal_Line/FORM.md` section 2 | proved or checked, as marked there |
 | G3 | Working results on the ideal step: B4(a), (b), B6, B7 of the same draft | the same | working; none is used by a consequence below |
 
 ## 3. Stipulations
@@ -46,7 +46,7 @@ Each is a mathematical statement that a counterexample would break. "Checked" me
 | W2 | **The record at the end is faithful.** For every V, start and t, after TICK^t REC: the position weights are those before REC; the weight of c = 1 equals the position weight of the origin; the weight of (c = 1 and x ≠ 0) and of (c = 0 and x = 0) is zero | V1 to V4 | proved (REC is a permutation fixing x); checked, 40 cases (Q3) |
 | W3 | **A record made earlier acts on the walker exactly as the outside read.** For every V, start and 1 ≤ s < t, the position weights after TICK^s REC TICK^{t−s} equal the walker's position distribution when the outside read of the origin is inserted after tick s | V1 to V4 | proved (after REC the two values of c are orthogonal and no later operation touches c); checked, 40 cases, worst 1.7e-16 (Q4) |
 | W4 | **The action of W3 is not zero.** From (0, +1), V = πx/4: the origin weight after TICK⁴ REC TICK⁴ is 118/256, against 226/256 for TICK⁸ | W3 | checked (Q5: 0.4609375); 118/256 is the director's reading of that decimal, not an exact computation |
-| W5 | **The walker's marginal does not determine the run.** At V = 0, from the mixed start W*(P₀/2)W: the word H S COPY FLIP S has, after its first two operations and COPY, the walker marginal of the ideal word after one tick, and FLIP S maps that marginal, for either value of the memory bit, to the ideal walker state after two ticks; yet its final position weights are (+1: 1) against the ideal (+1: ½, −1: ½). Without COPY the difference is zero | V1 to V3 | GPTAuditor 2 (ZG2-U04); checked (Q6, and `../abandoned/ZG2_Ideal_Line/attacks/05_memory_counterexample/`) |
+| W5 | **The walker's marginal does not determine the run.** At V = 0, from the mixed start W*(P₀/2)W: the word H S COPY FLIP S has, after its first two operations and COPY, the walker marginal of the ideal word after one tick, and FLIP S maps that marginal, for either value of the memory bit, to the ideal walker state after two ticks; yet its final position weights are (+1: 1) against the ideal (+1: ½, −1: ½). Without COPY the difference is zero | V1 to V3 | GPTAuditor 2 (ZG2-U04); checked (Q6, and `../ZG2_Ideal_Line/attacks/05_memory_counterexample/`) |
 | W6 | **REC is its own inverse.** Applying REC twice with no operation between restores the start: a record in this register is not protected against the operation that made it. A repeatable record needs a further clean bit, which this register does not have | V1 | proved (c ⊕ b ⊕ b = c); checked (Q3 d) |
 
 ## 5. Marks against the map (Z5-04)
