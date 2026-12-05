@@ -68,3 +68,7 @@ Draft 3 defined a state as a density operator of the walker and built T4's budge
 The reading that would save it (take "operation" to mean the process on walker and apparatus together, with a reference system) is not in the text, and the auditor is right that it must not be read in afterwards. Draft 3 fixed its own rule: a false given, stipulation or consequence abandons the candidate without a fourth draft. The rule is applied. **ZG2 "Ideal Line" is ABANDONED.**
 
 Not broken by this: the ideal step's mathematics (B1 to B3, B5, B8, B9, B11; the working results B4, B6, B7; D1 to D5). They are not a candidate.
+
+## After abandonment: a qualification of rows 8 and 10 and of B11's use (5 December 2026)
+
+Director G5 (PR 293 comment 7428728192; reader at `2bb8fade`, not run by this side) extracted the published error-bar caps of the figure: with the four printed 68 per cent intervals the weighted sum ranges from 2.1689 to 3.0745, which straddles the ceiling 2.4659. So the four-time bound does **not** exclude an ideal run within the published sampling bars; the earlier "±0.005" brackets were reading precision only. The sentences in row 8, in Form draft 3 (B11, T4, weakness 1) and in the overview that say the published run "is not an ideal run from any preparation if the markers are right" hold for the marker centres only and are weaker than they read. At tick 8 the published interval [0.5450, 0.6303] does lie wholly between the count (0.2734) and the square (0.8828) for a single-site start. The texts are abandoned and are left as written; this note governs.
