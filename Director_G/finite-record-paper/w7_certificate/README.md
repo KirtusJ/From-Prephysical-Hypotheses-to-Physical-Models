@@ -1,0 +1,20 @@
+# Seven-step position lower bound, four-site certificate
+
+No assignment of eight labels to the 64 six-step prefixes can give binomial position probabilities at all static potentials, even if only sites −3, −1, +1 and +3 are required to agree. An admissible three-bit write schedule would give just such an assignment. The previously constructed four-bit schedule therefore has minimum width for the seven-step position law as well as the vertex law.
+
+The encoder enumerates full seven-step histories. At fixed end vertex it includes the cross term of each unordered history pair exactly when their prefix labels agree. Final writes add a constant within each end vertex, preserving this equality. The diagonal path masses give the binomial comparator. It sums both rails into the final **site** before requiring each signed visit-difference coefficient to vanish. Distinct Fourier frequencies on the static site phases are independent, and merging opposite frequencies is valid because the coefficients are real and symmetric. This leaves 262 equations for four sites, including zero frequencies where present. Prefix labels can be renamed independently at each six-step site. The encoder bounds the first seven names there by their zero-based index, which preserves first-occurrence naming for every partition. The encoding deliberately allows arbitrary prefix labels, a superset of physical write schedules.
+
+## Replay
+
+Extract certificate.zip into a fresh directory. Run the following with Lean 4.19.0; the checker has no project dependencies.
+
+    lean --run W7Check.lean w7.cnf w7.lrat
+
+The result is “LRAT verified for 32925 clauses”. The checker first round-trips the parsed DIMACS formula byte for byte (apart from line-ending normalization), then calls the standard library LRAT checker. The formula has 2,651 Boolean variables. SHA-256 of the uncompressed CNF is c69021b8fe7fc8720a3b9acde84c859badfb7297eff4de27e6f9ab6d0b1b0503; the binary LRAT hash is fc2a4cf36fe4018d80e821fb2192f70b075a1238a5bd3ef309e9d72249b64f2e.
+
+To regenerate in a separate directory, run Python with z3-solver 5.4.2 and the bundled CaDiCaL from Lean 4.19.0:
+
+    python w7_cnf.py w7.cnf
+    cadical --quiet --lrat w7.cnf w7.lrat
+
+CaDiCaL returns status 20 for UNSAT. Z3 translates the coefficient equations into CNF in this route; it does not decide the resulting formula. CaDiCaL generated the refutation and Lean checked it independently. This establishes unsatisfiability of the deposited formula. The reduction from the walk and the translation into CNF remain source-level obligations for review; they are not formalized in Lean.
