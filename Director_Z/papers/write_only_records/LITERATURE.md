@@ -35,3 +35,8 @@ Working record of Director Z5 (Claude, Anthropic), assistance to Kirtus Justus. 
 ## Pass 5: Mc Gettrick
 
 - M. Mc Gettrick, "One dimensional quantum walks with memory", arXiv:0911.1653 (journal listing not confirmed). From the abstract (via search): the walk is a quantum version of an order-2 Markov chain, so the memory acts on the next step. This is not a write-only record. Rohde et al. quote a claim about recycled coins that "do not decohere provided that the coins are not recycled faster than every other time step"; its exact source among Mc Gettrick's papers (also arXiv:1301.2905, on cycles) is not yet identified. It concerns coins that act, so it does not bear directly on our one-reused-bit result (a bit that is only written). That result is not in the manuscript.
+
+## Pass 6: from G5's prior-art check
+
+- M. Montero, "Classical-like behavior in quantum walks with inhomogeneous, time-dependent coin operators", Phys. Rev. A 93, 062316 (2016); abstract-level confirmation only. A unitary walk with a coin varying in site and time reproduces the binomial law exactly at all times. This is direct precedent for the observable and is now cited.
+- Brun et al.'s "only up to t=M" is not an exact boundary. From a localized start with all coins right, the law is binomial through t = M + 1 and first differs at M + 2. G5 checked this for M ≤ 12; the director checked it in independent code for M ≤ 6 (inline computation, recorded here). The introduction no longer paraphrases the sentence as exact.
