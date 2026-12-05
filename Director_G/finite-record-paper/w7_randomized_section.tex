@@ -1,0 +1,85 @@
+% Proposed insertion for the working B5 manuscript, before the Limitations section.
+\subsection{Random choice of the write schedule}
+\label{sec:randomwrites}
+Suppose that before each seven-step walk an external classical random choice
+selects a three-bit write schedule. Its distribution is independent of the
+potential. Conditional on this choice, the model and the launch $(0,+1)$
+are as in Section~\ref{sec:givens}. The observed position law is the average
+over the schedules. This adds a classical source of randomness to the givens.
+
+\begin{proposition}[A finite test for random schedules]
+Let $V_j$ vanish outside $(-2,-1,0,1)$ and take the respective values
+$2\pi j(13,3,14,42)/46$ on those sites. For any distribution of schedules
+as above, at some $j\in\{0,\ldots,23\}$ the seven-step position law differs
+from $B_7$ by at least $1/(64\sqrt{1097/8})$ in total variation.
+\end{proposition}
+\begin{proof}
+Use the time--position graph through tick six. Translating each edge mask
+by the sum of offsets at its endpoints adds only an endpoint-dependent
+constant to a path tag. Choose offsets to make all right edges and the
+leftmost left edge in each layer zero. These edges form a spanning tree.
+Index the remaining fifteen left edges by increasing tick, then by increasing
+arrival site, starting from index zero. Let $h$ denote a path's formal tag,
+the XOR of the unit vectors of its indexed edges. The tag used by a
+schedule is $Hh$ up to translation, for a linear map
+$H:\F^{15}\to\F^3$. The seventh write translates every tag at a fixed
+end vertex equally. Put $p(k)=\Pr[Hk=0]$.
+
+In this basis, identify a vector with the integer whose binary expansion
+lists its coordinates, with index zero least significant. The integers
+$1,4,272,8208$ span a four-dimensional subspace $S$. By rank--nullity,
+$\sum_{k\in S\setminus\{0\}}p(k)\ge1$.
+
+For a pair of distinct paths at one end vertex, put
+$k=h\mathbin{\oplus}h'$ and let $r$ be their visit-count difference dotted
+with the four field weights, reduced modulo 46. At its site $x$ add the
+product of the two coin signs to $A_{xf,k}$, where $f=\min(r,46-r)$.
+In the position discrepancy the diagonal terms cancel $B_7$. Each unordered
+pair contributes twice its real cross term, giving
+\[
+ P_j(x)-B_7(x)=\frac1{64}\sum_{f=0}^{23}(Ap)_{xf}
+                         \cos(2\pi jf/46).
+\]
+The following finite certificate specifies weights $y_{xf}$. Each entry
+lists a frequency and its weight. Omitted weights are zero.
+\[
+\begin{array}{c|l}
+ x & (f,y_{xf}) \\ \hline
+ -3 &(18,1)\\
+ -1 &(0,1),(14,-1),(18,-1)\\
+  1 &(10,-1),(11,1),(21,2),(22,-3/2)\\
+  3 &(3,2),(4,1/2),(7,-1),(17,1),(21,2)\\
+  5 &(4,1/2),(7,4),(17,1)
+\end{array}
+\]
+Summing these weights with the signed path pairs gives
+$(yA)_k\ge {\bf 1}_{S\setminus\{0\}}(k)$ for each of the 199 distinct
+differences. The accompanying \texttt{w7\_subspace.py} enumerates the
+128 words and verifies these rational inequalities. Hence $yAp\ge1$.
+
+Set $b_0=b_{23}=1$ and $b_f=2$ otherwise. At setting $j$ score position
+$x$ by the function
+\[s_j(x)=\sum_f b_f y_{xf}\cos(2\pi jf/46).\]
+Cosine orthogonality
+makes its mean excess over $B_7$, averaged over all 46 settings, equal to
+$yAp/64$. Write $R_j=\max_x s_j(x)-\min_x s_j(x)$, and let $\bar y_f$
+denote the mean over the eight sites. The inequality
+$(u-v)^2\le2(u^2+v^2)$ and orthogonality give
+\[
+ \frac1{46}\sum_j R_j^2\le
+ 2\sum_{f,x} b_f(y_{xf}-\bar y_f)^2=1097/8.
+\]
+The score excess at each setting is at most $R_j$ times its total variation
+distance. Cauchy--Schwarz gives the stated bound. Complex conjugation
+identifies the position laws at settings $j$ and $46-j$.
+\end{proof}
+
+The choice of phases matters. On the same four sites, independently
+switching each phase between zero and $\pi$ gives sixteen fields. A single
+field-independent mixture of 26 schedules gives $B_7$ at all sixteen.
+The supplementary integer weights and the recurrence in
+\texttt{w7\_binary\_mixture.py} verify all 128 probabilities.
+The single-potential argument in Remark~\ref{rem:onesetting} uses rational
+coefficients for a deterministic schedule. Arbitrary real mixing weights
+require a separate argument. The proposition retains ideal phases and
+position readout as givens.
