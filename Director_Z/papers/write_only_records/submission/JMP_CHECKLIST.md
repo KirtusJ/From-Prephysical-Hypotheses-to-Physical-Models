@@ -4,8 +4,8 @@ Source: AIP Publishing's general author instructions (https://pubs.aip.org/pages
 
 | # | Requirement | Status in revision 3 | Action |
 |---|---|---|---|
-| 1 | Abstract: one paragraph, at most 250 words, no displayed equations or references | about 334 words; refers to theorem numbers | Draft in `abstract_250_draft.tex`: 243 words, no references. Also merge into one paragraph |
-| 2 | Order: title, author, affiliation, abstract, text, conclusion, supplementary material, acknowledgments, author declarations (conflict of interest, author contributions), data availability, appendixes, references | no Conclusion, no Supplementary Material section, no Author Declarations, no Data Availability | Add a short Conclusion; Supplementary Material; Author Declarations; Data Availability |
+| 1 | Abstract: one paragraph, at most 250 words, no displayed equations or references | about 334 words; refers to theorem numbers | **Done in the working source**: one paragraph, 243 words, no references |
+| 2 | Order: title, author, affiliation, abstract, text, conclusion, supplementary material, acknowledgments, author declarations (conflict of interest, author contributions), data availability, appendixes, references | no Conclusion, no Supplementary Material section, no Author Declarations, no Data Availability | **Drafted in the working source**: Section "Use of AI tools", Conclusion, Supplementary Material, Author Declarations, Data Availability |
 | 3 | Conflict of interest, standard wording | missing | "The author has no conflicts to disclose." (to be confirmed by the author) |
 | 4 | Author contributions (CRediT) | missing | Single author, Kirtus Justus. Proposed roles: Conceptualization, Supervision, Project administration, Validation, Writing (review and editing). The author sets the final roles. AI systems are not authors (AIP policy) |
 | 5 | AI disclosure "in detail in the Methods section": tool name, version, manufacturer, use and reason | Acknowledgments credit the AI systems; no versions | Add a "Methods and use of AI tools" paragraph (in Limitations or its own section) giving what each system did. **Exact model names and versions are supplied by the author at submission**; operational records here carry no model identifiers |
@@ -13,7 +13,7 @@ Source: AIP Publishing's general author instructions (https://pubs.aip.org/pages
 | 7 | Supplementary material uploaded as SI.pdf for peer review | none | Build SI.pdf: README of checks, commands, expected outputs, hashes (the other director's five_step_supplement.pdf is a start) |
 | 8 | Figures: at most 17 cm wide; labels at least 8 pt at final size; lines at least 0.5 pt; fonts embedded | Figure 1 is 16.9 cm wide; base font 9 pt; legend 8 pt (A) and **7.2 pt (B)** | Raise the panel B legend to 8 pt or more (the other director's figure script); check embedded fonts |
 | 9 | Alt text, a separate .txt numbered in order | `figure_alt_text.txt` exists | Recheck it against the final figure |
-| 10 | American English | "behaviour" (l. 37), "labelling(s)" (l. 98, 249) | Change to behavior, labeling |
+| 10 | American English | "behaviour" (l. 37), "labelling(s)" (l. 98, 249) | **Done** |
 | 11 | References: full author, journal, volume, page, year | LBS26 has no volume or page; LKK18 and Hal94 are arXiv only | Check for published versions (Hal94: possibly in Ann. N.Y. Acad. Sci. 1995; verify) and complete LBS26 |
 | 12 | Center dot only for scalar products; no footnotes | dots are scalar products; no footnotes | none |
 | 13 | Compiled single PDF with embedded figures; LaTeX accepted; REVTeX not stated as required | article class | Optional: port to REVTeX 4.2 (aip, jmp) if the author prefers house style |
@@ -21,3 +21,9 @@ Source: AIP Publishing's general author instructions (https://pubs.aip.org/pages
 | 15 | Cover letter, suggested referees | not required for JMP | Optional draft of a cover letter for the author |
 
 Not in the submission until the other system's check is done: the t = 9 width (checks/widths/README.md, section T = 9).
+
+Further items for the submission build:
+- Remove the title-page lines "Working draft — not issued" and "Working copy of …".
+- Strip internal `%` comments from the source sent to the journal. They cite PR comments and records of the program.
+- The author confirms the CRediT roles, the conflict-of-interest sentence and the model versions. The text says "The exact model versions are listed in the submission".
+- The next reader's base is frozen revision 3 plus the other director's reader_qa.patch and hydrogen_followup.patch (f2826b0), both applied cleanly. After the merge, the pinned link must point to the master commit.
