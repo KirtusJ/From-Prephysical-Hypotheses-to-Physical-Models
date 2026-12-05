@@ -2,7 +2,8 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -15,7 +16,7 @@
 
 \title{When does a finite record reproduce classical counting in a quantum walk?\\[4pt]\large Working draft --- not issued}
 \author{Kirtus Justus\\Theoretical Physicist, Port Coquitlam, British Columbia, Canada}
-\date{Draft of 6 December 2026}
+\date{Working copy of 5 December 2026}
 
 \begin{document}
 \maketitle
@@ -204,6 +205,14 @@ opposite excesses of magnitude $|1-2p||C|/8$ at the two sites. Half the
 sum of the four absolute joint excesses is $|C|/8$.
 \end{proof}
 
+\clearpage
+\begin{figure}[ht]
+\centering\includegraphics[width=.88\linewidth]{w5_readout.pdf}
+\caption{Five-step W5 readout for a balanced launch at zero potential.
+Left: the quantum and classical position histograms coincide. Right: joint
+probability differences per launch for the three-bit encoding. Masks 1 and 2
+correspond to prefixes $LR$ and $RL$. Every other joint outcome has zero excess.}
+\end{figure}
 \begin{proposition}[Five steps are the least]\label{prop:five}
 For $t\le4$, no write-only run from $(0,+1)$, with any number of bits, that puts two distinct histories with the same end vertex in one class gives the binomial position law at every $V$. At $t=5$ such runs exist: of the $2481$ flux subgroups (Theorem~\ref{thm:flux}) that merge at least one pair, $52$ satisfy Theorem~\ref{thm:criterion}. All $2825$ subgroups together induce $679$ distinct partitions (the $344$ that merge nothing all give full separation), and exactly two pass: full separation within each end vertex (least width $3$) and the partition of Theorem~\ref{thm:w5} (least width $2$, Corollary~\ref{cor:twobits}); all $52$ passing subgroups that merge a pair induce the latter.
 \end{proposition}
@@ -222,13 +231,13 @@ Pool the four interfering outcomes of Proposition~\ref{prop:hidden}: $(1,+)$ wit
 \section{Limitations}
 \label{sec:limits}
 All results are theorems about the givens of Section~\ref{sec:givens}: one walker on the line, the Hadamard coin, a static potential, write-only registers and a single readout. They say nothing about how records or the readout arise physically.
-Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. At a single potential both characterizations fail (Remark~\ref{rem:everyV}). The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical when $C=\cos[V(1)-V(-1)]\neq0$ (Proposition~\ref{prop:hidden}); at $C=0$ both laws agree for every $p$. The agreement also depends on the balanced first coin.
-The proof of Theorem~\ref{thm:own} was found by one system and reviewed independently by a system of another model family; Proposition~\ref{prop:five} likewise in the other direction. Computations were reproduced across the two families. The class structure and sign sums of Theorem~\ref{thm:w5} are machine-checked in Lean~4 by finite enumeration; no other step is.
+Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. Checking only the zero potential can give a false positive for either law (Remark~\ref{rem:everyV}). The preassigned multisite setting in Remark~\ref{rem:onesetting} is sufficient in exact arithmetic. The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical when $C=\cos[V(1)-V(-1)]\neq0$ (Proposition~\ref{prop:hidden}); at $C=0$ both laws agree for every $p$. Agreement of the position law for every potential requires the balanced first coin.
+The proof of Theorem~\ref{thm:own} was found by one system and reviewed independently by a system of another model family; Proposition~\ref{prop:five} likewise in the other direction. Computations were reproduced across the two families. The class structure and sign sums of Theorem~\ref{thm:w5} are machine-checked in Lean~4 by finite enumeration. An additional Lean~4 certificate checks the two-bit partition, the one-bit obstruction at site $+3$, and the balanced zero-field detector counts. The general analytical proofs remain outside these certificates.
 
 \section*{Acknowledgments}
-This work was carried out with assistance from AI systems, credited as assistance. Claude (Anthropic) drafted the manuscript and proved Theorems~\ref{thm:tag}, \ref{thm:flux}, \ref{thm:own}, \ref{thm:criterion} and~\ref{thm:w5} and Proposition~\ref{prop:full}, with internal challenges and a Lean check. OpenAI Codex contributed Propositions 10 and 11, Corollary~\ref{cor:twobits}, Remarks~\ref{rem:onesetting} and~\ref{rem:readout}, an independent review of Theorem~\ref{thm:own}, and prior-art corrections. OpenAI GPT systems contributed Proposition~\ref{prop:bits} and the compiled-gate observation that motivated the write-only stipulation. Each contribution was rechecked by a system of the other family. The fuller record is kept with the program's contribution records.
+This work was carried out with assistance from AI systems, credited as assistance. Claude (Anthropic) drafted the manuscript and proved Theorems~\ref{thm:tag}, \ref{thm:flux}, \ref{thm:own}, \ref{thm:criterion} and~\ref{thm:w5} and Proposition~\ref{prop:full}, with internal challenges and a Lean check. OpenAI Codex contributed Propositions~\ref{prop:hidden} and~\ref{prop:five}, Corollary~\ref{cor:twobits}, Remarks~\ref{rem:onesetting} and~\ref{rem:readout}, an independent review of Theorem~\ref{thm:own}, the five-step readout figure, and prior-art corrections. OpenAI GPT systems contributed Proposition~\ref{prop:bits} and the compiled-gate observation that motivated the write-only stipulation. Independent computational and proof reviews are described above. The fuller record is kept with the program's contribution records.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
 \bibitem{BCA03PRL} T.~A. Brun, H.~A. Carteret, A.~Ambainis, The quantum to classical transition for random walks, Phys.\ Rev.\ Lett.\ 91, 130602 (2003), arXiv:quant-ph/0208195.
 \bibitem{BCA03decoh} T.~A. Brun, H.~A. Carteret, A.~Ambainis, Quantum random walks with decoherent coins, Phys.\ Rev.\ A 67, 032304 (2003), arXiv:quant-ph/0210180.
 \bibitem{BCA03coins} T.~A. Brun, H.~A. Carteret, A.~Ambainis, Quantum walks driven by many coins, Phys.\ Rev.\ A 67, 052317 (2003), arXiv:quant-ph/0210161.
