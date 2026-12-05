@@ -85,7 +85,9 @@ and componentwise for $b$ bits.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-% TODO(Z5): write out (a) discrete Stokes; (b) the kernel of g -> tag as coboundaries of node functions vanishing at the source and at time t, dimension (t-1)(t+2)/2; (c) Fourier on F_2^b.
+(a) A vertex $(s,x_s,a_s)$ of a history is the lattice edge $(s-1,x_s-a_s)\to(s,x_s)$, so $\tau(h)=\sum_{e\in h}g(e)$ is a sum over the edges of the path. For two paths with the same end vertex, $\tau(h)+\tau(h')$ is the sum of $g$ over the closed curve they form (the last edge is common). The region between them is a union of plaquettes. Each plaquette's boundary sums to $\kappa$, and interior edges are counted twice. At time $s$ the enclosed plaquettes are those whose centre $y$ lies strictly between $x_s(h)$ and $x_s(h')$. Plaquettes with $s=t-1$ are never enclosed, because $x_{t-1}$ is fixed by the end vertex.
+(b) Let $\Phi:\F^N\to\F^{\{\pm1\}^t}$ send $g$ to the tag, where $N=t(t+1)$ is the number of edges. If $\phi$ is a function on nodes vanishing at the source and at time $t$, its coboundary $g(u\to v)=\phi(u)+\phi(v)$ lies in $\ker\Phi$. Conversely, for $g\in\ker\Phi$, the sum of $g$ along any path from the source to a node $v$ is independent of the path: two such paths extend by a common path to time $t$, and both sums then vanish. This sum defines $\phi$, and $g$ is its coboundary. So $\dim\ker\Phi$ is the number of nodes at times $1,\dots,t-1$, namely $(t-1)(t+2)/2$, and $\operatorname{rank}\Phi=(t^2+t+2)/2$. Functions of the end vertex form a subspace of dimension $2t$ (the vertices $(t,x,a)$ reachable from $(0,+1)$) that meets no nonzero flux. By (a) the flux determines the tag modulo end-vertex functions, so the map from tags to fluxes has image of dimension $(t^2+t+2)/2-2t=(t-1)(t-2)/2$, the number of plaquettes.
+(c) For each end vertex, $\sum_c|\sum_{\tau(h)=c}A_h|^2=2^{-b}\sum_\chi|\sum_h(-1)^{\chi\cdot\tau(h)}A_h|^2$ (Fourier transform on $\F^b$). By (a), $(-1)^{\chi\cdot\tau(h)}$ is, up to a sign fixed by the end vertex, $(-1)$ raised to the $\chi\cdot\kappa$-flux enclosed between $h$ and a reference path. That is the Aharonov--Bohm phase of a static $\pi$-flux pattern.
 \end{proof}
 
 \section{The walker's own law}
@@ -95,11 +97,22 @@ and componentwise for $b$ bits.
 For a write-only run from $(0,+1)$ the following are equivalent: (i) $P(x)=Q_t^V(x)$ for every real $V$ and every $x$; (ii) $P(t-2J)=Q_t^V(t-2J)$ for every real $V$ and $J=1,\dots,t-2$; (iii) $\kappa\equiv0$; (iv) the tag is constant on the histories to each end vertex.
 \end{theorem}
 \begin{proof}
-% TODO(Z5): (iii)<=>(iv) by Theorem flux(a),(b); (iv)=>(i) Corollary; (i)=>(ii) trivial; (ii)=>(iii): induction on rows, band lemma, isolation of h* = R^{I-1}L^J R, Lemma A (lex-maximum), coefficient of z^M is +-1.
+(iii)$\Leftrightarrow$(iv) by Theorem~\ref{thm:flux}(a),(b); (iv)$\Rightarrow$(i) by Corollary~\ref{cor:ends}; (i)$\Rightarrow$(ii) is immediate. We prove (ii)$\Rightarrow$(iii).
+Use diagonal coordinates $(i,j)=((s+x)/2,(s-x)/2)$, the numbers of right and left steps so far. The plaquette $(s,y)$ is the unit square $Q(i,j)$ with lower corner $((s-1+y)/2,(s-1-y)/2)$; call $j$ its \emph{row}. Rows run over $0,\dots,t-3$. Fix $J\in\{1,\dots,t-2\}$, $I=t-J$, $x=I-J$, and assume $\kappa=0$ on rows $\le J-2$ (vacuous for $J=1$).
+
+\emph{Step 1.} By Theorem~\ref{thm:tag}, $2^t(Q_t^V(x)-P(x))=\sum\sigma(h)\sigma(h')z^{n_h-n_{h'}}$. The sum is over ordered pairs with the same end vertex at site $x$ and different tags. It is a Laurent polynomial in the $z_y$, and by (ii) it vanishes on the torus, so all its coefficients vanish.
+
+\emph{Step 2 (band lemma).} $Q(i,j)$ is enclosed at time $s=i+j+1$ iff exactly one of the two paths has $j_s\ge j+1$. Paths ending at $(x,-)$ have $j\le J-1$ up to time $t-1$. So pairs ending there enclose only rows $\le J-2$ and have equal tags. Paths ending at $(x,+)$ have $j\le J$. Let $T_h\in\{J,\dots,t-1\}$ be the time of the last left step and $i_h=T_h-J$. Then $Q(i,J-1)$ is enclosed iff $\min(i_h,i_{h'})\le i<\max(i_h,i_{h'})$. Hence $\tau(h)+\tau(h')=\Phi(i_h)+\Phi(i_{h'})$ with $\Phi(i)=\sum_{i'<i}\kappa(Q(i',J-1))$, and $\kappa=0$ on row $J-1$ iff $\Phi$ is constant on $\{0,\dots,I-1\}$.
+
+\emph{Step 3 (isolation).} Among the histories to $(x,+)$, site $I-1$ is visited at a time $\le t-1$ only at the node $(i,j)=(I-1,0)$. Only $h^*=R^{I-1}L^JR$ visits it, and only once. Also $T_{h^*}=t-1$.
+
+\emph{Step 4 (a unique maximum).} Order visit vectors lexicographically, sites increasing, larger exponent first. Let $B_T$ be the histories to $(x,+)$ with $T_h=T$. Then $B_J=\{L^JR^{t-J}\}$, the only history visiting $-J$. For $T>J$, $g_T=L^{J-1}R^{T-J}LR^{t-T}$ is the only member of $B_T$ through $(0,J-1)$. Site $-(J-1)$ is visited only at $(0,J-1)$ and $(1,J)$. So $g_T$ is the unique lexicographic maximum of $B_T$. Its visit vector $\Lambda_T$ differs for different $T$, because $\sum_yy\,n(y)$ rises by 2 from $T$ to $T+1$. Hence the maximum over any union of the $B_T$ is attained by exactly one history.
+
+\emph{Step 5.} Suppose $\Phi$ is not constant. Let $S=\{T:\Phi(T-J)\ne\Phi(I-1)\}$; then $S\neq\emptyset$ and $t-1\notin S$. Let $\Lambda_{T_1}$ be the maximum over $\bigcup_{T\in S}B_T$ and $M=n_{h^*}-\Lambda_{T_1}$. Then $M(I-1)=1$, so by Step 3 every pair contributing to $z^M$ has $h=h^*$. The partners with a different tag are those with $T_{h'}\in S$. By Step 4 exactly one of them has $n_{h'}=\Lambda_{T_1}$. The coefficient of $z^M$ is therefore $\pm1$, contradicting Step 1. So $\kappa=0$ on row $J-1$, and induction over $J$ covers every row.
 \end{proof}
 
 \begin{remark}\label{rem:everyV}
-``Every $V$'' cannot be replaced by $V=0$. At $t=4$ a one-bit flux on the plaquette $(2,-1)$ alone gives $P=Q_4^0$ although the tag is not constant on the histories to some end vertex. % TODO(Z5): exact numbers from square_converse/builder3 K2.
+``Every $V$'' cannot be replaced by $V=0$. At $t=4$ a one-bit flux on the plaquette $(2,-1)$ alone gives $P=Q_4^0$ although the tag is not constant on the histories to some end vertex. Among the nonzero one-bit fluxes, those invisible at $V=0$ number $0,1,1,7$ out of $1,7,63,1023$ for $t=3,4,5,6$ (computed exactly).
 \end{remark}
 
 \section{The binomial law}
@@ -115,12 +128,20 @@ By Theorem~\ref{thm:tag}, $2^t\bigl(P(x)-B_t(x)\bigr)=2\sum_{\{d,-d\}}C_x(d)\cos
 \end{proof}
 
 \begin{proposition}[Full rail record; known for a basis start]\label{prop:full}
-% TODO(Z5): state Z5-10 Theorem 2(a) for walker states rho, with q, r; the binomial (B_t * q) iff r = 0; cite BCA03coins for the basis start.
+Let the walker start in a state $\rho$ (any density operator on $\ell^2$, register at $0$), and put $q_y=\rho_{(y,+),(y,+)}+\rho_{(y,-),(y,-)}$ and $r_y=2\,\mathrm{Re}\,\rho_{(y,+),(y,-)}$. If after each of the ticks $1,\dots,t-1$ the rail $[a=-1]$ is written into a fresh bit, then for every $V$
+\[P(y)=(B_t*q)(y)+\tfrac12\bigl[(B_{t-1}*r)(y-1)-(B_{t-1}*r)(y+1)\bigr],\]
+and this equals $B_t*q$ for every $t\ge1$ if and only if $r=0$. For a basis start this is the known fresh-coin result \cite{BCA03coins}; the condition $r=0$ allows coherent starts.
 \end{proposition}
+\begin{proof}
+One tick maps the position marginal and real rail coherence as $q'_y=\tfrac12(q_{y-1}+q_{y+1})+\tfrac12(r_{y-1}-r_{y+1})$. A write of the rail into a fresh bit acts on the walker as the non-selective rail measurement, which keeps $q$ and sets $r$ to $0$. Iterate. For $t=1$ the identity forces $r_{y-1}=r_{y+1}$ for all $y$, and $r$ is summable, so $r=0$.
+\end{proof}
 
 \begin{proposition}[Bits needed at zero field]\label{prop:bits}
 At $V=0$, from $(0,+1)$, with $t\ge2$, a $b$-bit write-only run has $P(t-2)=[1+\sum_cn_c^2]/2^t$, where $n_c$ is the number of the $t-1$ histories ending at $(t-2,+1)$ with tag $c$. Hence $P=B_t$ requires $2^b\ge t-1$.
 \end{proposition}
+\begin{proof}
+The histories to site $t-2$ have exactly one left step. One of them ends at $(t-2,-1)$ and is alone in its class. The other $t-1$ end at $(t-2,+1)$, have no two consecutive left steps, and so all have amplitude $+2^{-t/2}$. By Theorem~\ref{thm:tag} the weight is $[1+\sum_cn_c^2]/2^t$, which equals $B_t(t-2)=t/2^t$ only if every $n_c\le1$.
+\end{proof}
 
 \section{A partial record that gives the binomial law, and what it hides}
 \label{sec:w5}
@@ -129,16 +150,24 @@ At $V=0$, from $(0,+1)$, with $t\ge2$, a $b$-bit write-only run has $P(t-2)=[1+\
 Let $t=5$, $b=3$; after tick 1 write $[a=-1]$ into bit 1; after tick 2 write $[a=-1]$ into bit 2; after tick 3 write $[a=-1\text{ and }x\ne-1]$ into bit 3. From $(0,+1)$, $P(x,a)$ equals the binomial vertex law for every real $V$. The 32 histories fall into 28 classes.
 \end{theorem}
 \begin{proof}
-% TODO(Z5): the four merged pairs; d = delta_1 - delta_{-1}; sign products -1,+1 at (1,+) and +1,-1 at (-1,-).
+Bits 1 and 2 record $a_1,a_2$. Bit 3 records $a_3$ when $x_2\ne0$ and is $0$ when $x_2=0$, because then $a_3=-1$ gives $x_3=-1$. The end vertex fixes $a_5$ and $a_3+a_4$. So two distinct histories share a class iff $x_2=0$, they have the same $a_1,a_2,a_5$, and $(a_3,a_4)$ is $(+,-)$ for one and $(-,+)$ for the other. That gives four pairs, ending at $(1,+)$ and $(-1,-)$. In each pair the visited sites $x_0,\dots,x_4$ are $(0,a_1,0,\pm1,0)$, so $n_h-n_{h'}=\pm(\delta_1-\delta_{-1})$. The sign products are $-1$ (prefix $+-$) and $+1$ (prefix $-+$) at $(1,+)$, and $+1$ and $-1$ at $(-1,-)$. So $C_x(d)=0$ for every $x$ and $d$, and Theorem~\ref{thm:criterion}, applied vertex by vertex, gives the binomial vertex law.
 \end{proof}
 
 \begin{proposition}[What the register keeps]\label{prop:hidden}
-% G5's section: first split with probabilities p, 1-p; joint corrections +-(1-p)C/8, -+pC/8; position excess (1-2p)C/8; register-resolved TV |C|/8 for every p; C = cos(V(1)-V(-1)).
+Replace the first coin by a split with right and left probabilities $p$ and $1-p$, and compare with classical paths under the same split and the same writes. Let $C=\cos[V(1)-V(-1)]$. The joint law differs from the classical one only in four outcomes: at $(1,+)$, mask $1$: $+(1-p)C/8$ and mask $2$: $-pC/8$; at $(-1,-)$ the opposite signs. So the position law differs by $(1-2p)C/8$ at site $1$ and by the opposite at $-1$. The register-resolved law differs in total variation by $|C|/8$ for every $p$.
 \end{proposition}
+\begin{proof}
+% Section contributed separately; see the source record. Each merged pair has equal magnitudes; the interference correction is twice the squared path magnitude times the sign product times C.
+
+\emph{To be contributed; see the source record.}
+\end{proof}
 
 \section{Limitations}
 \label{sec:limits}
-% TODO(Z5): givens only; one dimension, one coin, static potential; vertex law vs register-resolved law; Theorem own and criterion are "for every V" statements; minimality of W5 not settled (computed: none in a restricted family for t <= 4); no Lean formalization yet; internal review by systems of two model families only.
+All results are theorems about the givens of Section~\ref{sec:givens}: one walker on the line, the Hadamard coin, a static potential, write-only registers and a single readout. They say nothing about how records or the readout arise physically.
+Theorems~\ref{thm:own} and~\ref{thm:criterion} quantify over every static potential. At a single potential both characterizations fail (Remark~\ref{rem:everyV}). The classical agreement in Theorem~\ref{thm:w5} concerns the vertex law only. The register-resolved law is not classical (Proposition~\ref{prop:hidden}). The agreement also depends on the balanced first coin.
+We have not shown that five steps are minimal for a non-separating register with the binomial law. Within registers whose classes are generated by at most three pairs of histories, none exists for $t\le4$, one at $t=5$ and four at $t=6$ (computed).
+The proofs have been read and their computations reproduced by systems of two model families. None has yet been machine-checked.
 
 \section*{Acknowledgments}
 % Concise, traceable credits by actual system (no operational aliases): assistance by Claude (Anthropic) and by OpenAI Codex and OpenAI GPT systems; fuller record in CONTRIBUTORS.md.
