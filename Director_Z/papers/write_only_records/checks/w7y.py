@@ -10,7 +10,10 @@ Predicates fixed first:
     has c(k) = sum over unordered pairs with difference k of sigma sigma' y[x,f] >= 1 if k in S\0, >= 0 otherwise (exact).
  Y4 control (Born): for 30 random linear H into F_2^3, 64(P_j(x)-B_7(x)) computed by the tag formula with amplitudes
     equals sum_f (A_H)_{x f} cos(2 pi j f/46) at j=0..45 (tolerance 1e-9), and sum_{x,f} y (A_H) = sum_{k in ker H\0} c(k) >= 1.
- Y5 control: the 4-bit run of Proposition 'every later horizon' gives sum_{merged pairs} y = 0 and P_j = B_7 at all j.
+ Y5 control: the 4-bit run of Proposition 'every later horizon' gives sum_{merged pairs} y = 0, every folded coefficient
+    (A)_{x f} = 0 (exact integers), and P_j = B_7 at all 46 j by the Born computation (tolerance 1e-12).
+    (Added after a review by the other director, PR 293 comment 7445712528: the first version tested only the sum.)
+ Y5n negative control: the same run without its tick-6 write has some nonzero coefficient.
 """
 import sys, os, json, math, cmath, random
 from fractions import Fraction as Fr
@@ -66,7 +69,7 @@ rec['Y3_min_on_S'] = str(min(c[k] for k in Snz)); rec['Y3_min_off_S'] = str(min(
 rec['Y3'] = all(c[k] >= 1 for k in Snz) and all(c[k] >= 0 for k in m1)
 rng = random.Random(20261205); worst = 0; okY4 = True
 B7 = {2 * j - 7: math.comb(7, j) for j in range(8)}
-def check_run(tag):
+def check_run(tag, Aout=None):
     global worst
     A = defaultdict(int); lam = Fr(0)
     for (i, j, k, e, x, f, s) in pairs:
@@ -81,6 +84,8 @@ def check_run(tag):
         for x in B7:
             pred = sum(val * math.cos(2 * math.pi * jj * f / 46) for (xx, f), val in A.items() if xx == x)
             worst = max(worst, abs((P[x] - B7[x]) / 2 - pred))
+            if Aout is not None: Aout['born_dev'] = max(Aout.get('born_dev', 0), abs(P[x] / 128 - B7[x] / 128))
+    if Aout is not None: Aout['A'] = dict(A)
     return lam
 for _ in range(30):
     Hm = [rng.getrandbits(15) for _ in range(3)]
@@ -96,8 +101,18 @@ def every_tag(w):
         if t == 3 and a == -1 and x != -1: cc ^= 2
         if 5 <= t <= 6 and a == -1: cc ^= 1 << (2 + t - 5)
     return cc
-w0 = worst
-lam = check_run([every_tag(q['w']) for q in H])
-rec['Y5_lambda'] = str(lam); rec['Y5'] = (lam == 0)
-rec['all_pass'] = all(rec[k] for k in ('Y0', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5'))
+Ae = {}
+lam = check_run([every_tag(q['w']) for q in H], Ae)
+rec['Y5_lambda'] = str(lam)
+rec['Y5_max_abs_coefficient'] = max([abs(v) for v in Ae['A'].values()] + [0])
+rec['Y5_max_born_dev'] = Ae['born_dev']
+rec['Y5'] = (lam == 0 and rec['Y5_max_abs_coefficient'] == 0 and Ae['born_dev'] < 1e-12)
+# negative control for Y5: the same run without its tick-6 write must have a nonzero coefficient
+def every_tag_no6(w):
+    return every_tag(w) & ~(1 << 3)
+An = {}
+check_run([every_tag_no6(q['w']) for q in H], An)
+rec['Y5n_max_abs_coefficient'] = max(abs(v) for v in An['A'].values())
+rec['Y5n'] = rec['Y5n_max_abs_coefficient'] > 0
+rec['all_pass'] = all(rec[k] for k in ('Y0', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y5n'))
 open(out, 'x').write(json.dumps(rec, indent=1) + '\n'); print(json.dumps(rec, indent=1))
