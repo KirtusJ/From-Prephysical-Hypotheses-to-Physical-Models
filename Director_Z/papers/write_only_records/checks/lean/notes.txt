@@ -3,3 +3,14 @@ Fix: define isum : List Int -> Int := List.foldr (.+.) 0.
 Python pre-check (chk.py): 28 classes; 4 nontrivial classes, each exactly one pair; per-class sigma products -1,1,1,-1; per-site sums {1:0,-1:0}.
 Attempt 2 (attempt2_failed.lean): exit 1. In S3 the case x not in {1,-1}, simp left goal 'isum [] = 0'; fix: add 'rfl'.
 Attempt 3 (Walk5.lean): exit 0, sha256 0dc4db1e321f80c795c1fe0247f3aa636ebc432cd1b133cce241ea3aa46b2e59. Axioms only propext/Quot.sound/Classical.choice.
+
+5 December 2026, Z5: rerun of the other director's TwoBitW5.lean
+  source: Director_G/finite-record-paper/TwoBitW5.lean at ref 2d7e25e (read only, not copied here)
+  sha256: c248cb09c3915b01f4c4a507ede358520a007e41f63f27a97ec17a28f838fc24
+  command (fresh scratch dir, Lean 4.12.0):
+    lean -o Walk5.olean Walk5.lean
+    LEAN_PATH=.:$(lean --print-libdir) lean TwoBitW5.lean
+  exit 0. Axioms: identicalClasses [propext, Quot.sound]; sameFourPairs, oneBitObstruction,
+  minimumAttained, classicalEdgeCount, detectedCounts: none.
+  detectedCounts: coherent (8,0,24)/32, incoherent (4,4,24)/32 at zero field, balanced launch,
+  matching Remark 14 with C = 1.
