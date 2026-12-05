@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large Reproducing the five-step classification}\\[5pt]
+Supplement to \emph{When does a finite record reproduce classical counting in a quantum walk?}\\[4pt]
+Kirtus Justus
+\end{center}
+
+\paragraph{Claim tested.} For the localized right-rail launch, balanced Hadamard coin, static site phases, and predetermined XOR writes of the paper, Proposition 12 classifies which records give the classical binomial position law for every static potential. Histories are compared only within the same terminal site and rail. A partition specifies which of those histories have equal final registers.
+
+\paragraph{Reproduction.} Download the \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/archive/f551a9210dd67c838bd48d31320eb7542fb224ee.zip}{revision 3 source archive}. In the extracted tree enter \texttt{Director\_Z/papers/write\_only\_records/checks}. Run both commands there with Python 3 and fresh output filenames. Both use the standard library. The second reads \texttt{min5.py} from the working directory.
+\begin{verbatim}
+python -I min5.py replay-min5.json
+python -I twobits.py replay-twobits.json
+\end{verbatim}
+
+\paragraph{Expected output.} At five steps the flux space has dimension six over the binary field. Its 2,825 subspaces induce 679 distinct partitions. The first script reports 2,481 subspaces merging at least one pair of histories. Of these, 52 pass the signed interference cancellation test at every site and every visit-count difference. The sum of the signed coefficients is computed with integers. At two, three and four steps the corresponding numbers of passing subspaces with a merge are all zero.
+
+The second script's \texttt{B3} field gives the two passing partitions. Each pair below is counted once within its terminal vertex.
+\begin{center}
+\begin{tabular}{lrr}
+Record partition & Merged pairs & Least bits\\\hline
+Full separation & 0 & 3\\
+Five-step partial record (W5) & 4 & 2
+\end{tabular}
+\end{center}
+All 52 passing subspaces with a merge induce the same partial partition. The full-separation control passes as well. The separate floating-point check in \texttt{B2} compares two realizations of W5; the integer enumeration supplies the classification.
+
+\paragraph{Figure data.} Panel (a) of Figure 1 has probabilities $(1,5,10,10,5,1)/32$ at sites $-5,-3,-1,1,3,5$. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/b6a520a/Director_G/finite-record-paper/w5_phase_sweep.csv}{panel (b) table} supplies all 513 phase settings and four distances. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/b6a520a/Director_G/finite-record-paper/figure_w5.py}{figure script} regenerates the table and vector graphic with NumPy and Matplotlib. The plotted sweep varies one site phase. Proposition 12 quantifies over all static site phases.
+\end{document}
