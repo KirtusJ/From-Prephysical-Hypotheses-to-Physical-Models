@@ -21,3 +21,18 @@ Suppose the only implementation error is in the site phases. At each tick a comm
 For one subsequent application the operator norm change is at most δ, since |exp(iu)−1| ≤ |u|. Telescoping the four changed unitaries bounds the final vector difference, after removing global phases, by 4δ. For normalized vectors the trace distance between their pure states is at most that vector difference; hence every final event probability changes by at most 4δ. Tracing out the register preserves this bound. The argument allows different errors on successive ticks and requires no distributional model for them.
 
 For one physical walk compared with a numerically exact nominal reference, or with the fixed binomial distribution, use 4δ as the systematic-error allowance. For a measured recorded walk compared with a separately measured reference walk use 8δ. Let η bound the total statistical error in the estimated difference across all sites and settings being tested. Sufficient conditions for the 1/64 decision threshold are respectively 4δ+η < 1/64 and 8δ+η < 1/64. For example, with δ = 0.001 radians and η = 0.005, even the two-walk allowance is 0.013. This example specifies a tolerance budget; it does not establish that any apparatus meets it or estimate the number of trials needed. Faults in the record writes, coin, registration or readout require additional bounds.
+
+## A sufficient launch count for a position-only experiment
+
+Fix the 33 settings, six sites, one comparator and a sample size in advance. Count every launch. For each of the 198 setting/site pairs estimate the position probability using its indicator on each launch. All six site estimates at a setting use the same launches. Assume independent launches within each setting and, when measuring two walks, independent samples in both arms. The union bound across sites and settings requires no independence between those estimates.
+
+Let N be launches per setting per measured walk and m the number of measured walks (one for an exact reference or two for an empirical difference). Each term in the probability estimate or difference has range width 1/N. Across the mN terms the squared widths sum to m/N. Applying the two-sided bounded-sum inequality and summing over 198 pairs gives a probability at most 396 exp(−2Nη²/m) of any estimation error exceeding η. The errors here are relative to the actual mean probabilities in the experiment. The phase-setting allowance above connects these to the nominal model. [Hoeffding, 1963, Theorem 2](https://doi.org/10.1080/01621459.1963.10500830)
+
+For η = 0.005 and a 5% family-wide error probability, a sufficient N is the ceiling of m log(396/0.05)/(2η²), with natural logarithm. The phase budget δ = 0.001 radians from the preceding example satisfies the decision condition in both designs.
+
+| Reference | Launches per setting per measured walk | Total launches |
+|---|---:|---:|
+| Exact numerical or binomial reference | 179,543 | 5,924,919 |
+| Independently sampled reference walk | 359,086 | 23,699,676 |
+
+On the simultaneous coverage event, declaring a discrepancy whenever any absolute site difference exceeds 1/64 separates a universal identity from a failure within the stated five-step model class. These conservative sufficient counts concern a search across all settings and sites. They do not estimate the cost of a preselected W5 detector test. They assume the stated calibration, faithful event registration and independent launches; neither calibration data nor an experimental run are available here.
