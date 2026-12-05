@@ -21,3 +21,19 @@ List the m=2t−1 possible pre-step sites from 1−t through t−1, indexed by k
 After shifting the exponents by M, evaluation at this potential is evaluation of an ordinary rational polynomial of degree at most 2M at a primitive Nth root of unity. Its minimal polynomial is X^(N/2)+1, of degree greater than 2M. For completeness, shifting X by one gives a polynomial Eisenstein at 2: all intermediate binomial coefficients are even and the constant term is 2. Hence the evaluation vanishes precisely when all original coefficients vanish. The ordinary Kronecker substitution is standard. Here it supplies an exact logical witness specialized to the finite quantum walk. [Roche, *Efficient Computation with Sparse and Dense Polynomials*](https://cs.uwaterloo.ca/~droche/phd/ch1-intro.pdf)
 
 N grows rapidly. The construction neither provides an efficient measurement protocol nor establishes that a single-site perturbation suffices. It uses rational Fourier coefficients after the common normalization. Arbitrary complex launch weights require a separate coefficient-field argument.
+
+## Finite test of the preservation converse
+
+For a fixed deterministic write schedule at horizon t ≥ 3, Theorem "Preserving the walker's own law" can be tested with a linear potential and a single site phase. This tests equality with the *unrecorded quantum walk at the same field*. It addresses a different comparator from the binomial tests. The consequence below uses the signed-area proof of the converse in revision 3.
+
+For each J = 1,…,t−2 let I=t−J, K=J(I−1), x=I−J, and m=1,…,K. Apply the two static fields
+
+    V(y) = ±πm y/[2(K+1)] + (π/2) 1[y=I−1].
+
+Measure the position probability at x. Every nonzero register flux produces a discrepancy from the unrecorded law of at least √2/2^t at some listed field and site, with ideal phases. The list has at most t(t−1)(t−2)/3 fields (two per frequency). Flat flux gives exact equality at all of them. The bound decreases exponentially with the horizon.
+
+**Proof.** Choose the first nonzero plaquette row J−1. At the designated site, all left-ending paths have a common tag by the band lemma. For the right-ending paths, comparison with the tag of h* = R^(I−1) L^J R depends only on the time T of their last left step. Only h* visits the marked site, and it visits once. In the difference between unrecorded and recorded position probabilities, unordered pairs with different tags contribute 2^(1−t) times a signed cosine. Pairs avoiding the marker give even functions of the slope. Their contributions disappear upon subtracting the minus-slope discrepancy from the plus-slope discrepancy and dividing by two.
+
+What remains, up to an overall sign, is 2^(1−t) times Σ c_k sin(πmk/(K+1)). For a separated partner h, k = (area(h*)−area(h))/2, with area the sum of pre-step sites. Sorting the I−1 right and J left steps before the final right step shows that the largest possible area difference is 2J(I−1). Each adjacent exchange changes area by two. The distinguished path has uniquely maximal area, so 1 ≤ k ≤ K. The smallest admissible last-left time with a separated tag supplies the unique minimum-area partner by the manuscript's Step 4. Thus the highest occupied sine coefficient is ±1. Discrete sine orthogonality on m=1,…,K gives summed square (K+1)/2 times Σ c_k². Some sine sum has magnitude at least 1/√2. One of the two individual field discrepancies has at least the magnitude of their half-difference, giving the bound.
+
+The [exact coefficient check](preservation_phase_test.py) enumerates all 4,017 nonempty patterns of tags separated from h* in the row under examination, across horizons three through twelve. It verifies the unique marked history, frequency range and unit leading coefficient. The arbitrary-horizon conclusion uses the proof above. Independent review and useful large-horizon measurement budgets remain open.
