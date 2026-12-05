@@ -10,9 +10,9 @@ Positions the candidate commits to if taken as true, written to be attacked. FOL
 |---|---|---|
 | Why the Born rule? | SILENT | T2 puts the square in. D5 relates it to the count on this carrier, for stated starts and one kind of record, and explains neither |
 | What is a measurement? | SILENT | reads are put in from outside (B8); no apparatus is built from the carrier |
-| Is there a preferred basis for records? | SILENT | B8 shows that the basis of an intermediate record matters (one basis gives the count, another a different walk, a third the same positions). The candidate does not choose; ZG1's ADDED answer here was refuted by its own condition and is not repeated |
+| Is there a preferred basis for records? | SILENT | B8 shows that the basis of an intermediate record matters (from a start with r = 0 one basis gives the count, another a different walk, a third the same positions). The candidate does not choose; ZG1's ADDED answer here was refuted by its own condition and is not repeated |
 | Is the classical world a limit of this one? | FOLLOWS at first order, from working givens | D4: packets meeting the hypotheses of B6 or B7 follow the ray for fixed scaled time. Refuting B6 or B7 under their hypotheses would remove this answer |
-| Does a force need complex numbers? | FOLLOWS, by definition only | with gains restricted to ±1 the potential is a multiple of π at every site, and a constant slope π has no effect on positions (D3). Nothing follows about nature |
+| Does a force need complex numbers? | SILENT | a constant force does: with gains ±1 a constant slope is a multiple of π and has no effect on positions (D3). But a potential with values in {0, π} that is not of constant slope acts on positions (for example V = π at one site only: total variation 0.656 from the free walk), and T5 calls its slope a force. So no general answer follows. An earlier version marked this FOLLOWS; that was overstated |
 
 ## Cosmology
 
@@ -35,4 +35,4 @@ A Millennium Prize problem is a mathematical statement and no physical model set
 | P versus NP; Navier–Stokes; Hodge; Birch and Swinnerton-Dyer | SILENT | no contact |
 | Poincaré conjecture (settled) | SILENT | no contact |
 
-Marks by row: 2 FOLLOWS (one from working givens, one by definition), 0 ADDED, 12 SILENT (one row covers four problems).
+Marks by row: 1 FOLLOWS (from working givens), 0 ADDED, 13 SILENT (one row covers four problems).
