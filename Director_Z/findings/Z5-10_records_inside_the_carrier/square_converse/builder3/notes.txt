@@ -1,0 +1,38 @@
+notes.txt -- sqproof (builder, positive arc), 5 Dec 2026. Source read: Z5-10 README (whole file; Parts 2-4 used), square_converse/sqconj.py, flux/flux.py.
+Step 0 (control, by hand): t=3 from (0,+1), one plaquette (s,y)=(1,0); kappa in {0,1}.
+  kappa=0 (square): site 3: 1/8, site 1: 5/8, site -1: 1/8, site -3: 1/8.
+  pi-flux on the plaquette: 1/8, 1/8, 5/8, 1/8.  kappa=1 register = average: 1/8, 3/8, 3/8, 1/8 (= the count).
+  To be rechecked by program (C0).
+Step 1 (proof idea): diagonal coordinates (i,j) = (#right, #left); plaquette (s,y) <-> unit square (i,j) with
+  bottom node (i,j), s=i+j+1, y=i-j. Induction on the row j of the squares, using end site x=t-2J, J=1..t-2;
+  isolate the unique path through the extreme site I-1 (coefficient of z_{I-1}^1), then a lex-leading-monomial
+  lemma for the blocks B_T (paths whose last left step is at time T).
+Step 2 (run 1): python3 sqproof.py result.json  (exit 0, 3 s).
+  C0 holds (control confirmed exactly). P2 (Lemma A) holds 45/45 cases t=3..11. P3 (geometry) holds, 65054 pairs.
+  P4 (Thm 10(a)) holds t=2..8. P5 holds t=3..8: qualifying (non-constant tag) 110,213,269,328,346,357 of 400 each,
+  first nonzero row J0 up to 6; coefficient of z_{I-1}^{+1} in D_x nonzero in every qualifying case; 0 failures.
+  FAILED PREDICATE P1 (kept): as worded ("among ALL histories ending at site x, exactly one visits I-1") it is false
+  in all 45 cases: histories ending at (x,-) pass through node (I,0) or (I-1,0) and also visit site I-1.
+  The proof does not need it: pairs ending at (x,-) lie in rows < J-1 (P3a), all have equal tags and contribute
+  nothing to D_x. The needed statement is P1b (histories ending at (x,+) only) -> run 2.
+  FAILED PREDICATE K1 (kept): [x=0] written after each tick at t=3 gives a tag CONSTANT on each end vertex
+  (only the write after tick 2 is non-trivial, and x_2=0 is shared by both histories to (1,+) and to (-1,-)), so it
+  is not an example showing "every V" cannot be weakened to V=0. (The README's sentence "the square at V=0, t=3" is
+  true but the square then holds for every V, by 4b.) Replacement search K2 -> run 2.
+Step 3 (run 2): python3 sqproof2.py result2.json (exit 0).
+  P1b holds 45/45 (t=3..11): among histories ending at (x,+) only R^{I-1}L^J R visits site I-1, once.
+  K2: nonzero one-bit fluxes giving the square AT V=0: t=3: 0/1, t=4: 1/7 (pi-flux on plaquette (2,-1) alone),
+      t=5: 1/63, t=6: 7/1023. So "for every V" cannot be weakened to "V = 0" (smallest example t=4, kappa=1 on (2,-1)).
+  K3: nonzero one-bit fluxes giving the square for every ONE-SITE potential V = theta*delta_u: 0 at t=3..6
+      (1+7+63+1023 tested). One-site potentials suffice on that range: COMPUTED only, not proved.
+Step 4: proof written (below, and in the report).
+THEOREM S. Write-only word, b >= 0 bits at 0, start (0,+1), t ticks. If for every real V and every J=1..t-2 the
+ position weight at site t-2J equals the walker's (the square), then kappa = 0 on every plaquette, hence the tag
+ is constant on the histories to each end vertex. Witness: if kappa != 0, with J-1 the least row carrying nonzero
+ kappa, the coefficient of z^{n_{h*} - Lambda_{T1}} in (square - register)*2^t at site t-2J is +-1.
+Proof steps: (0) coordinates (i,j); (1) Laurent form, coefficientwise; (2) band lemma [P3]; (3) isolation [P1b];
+ (4) Lemma A [P2]; (5) induction on rows. All PROVED by hand; P1b, P2, P3, P4, P5 are the computed checks.
+Step 5 (reruns): rerun/ (invoked as ../sqproof.py) differs only in argv[0] recorded in the file; rerun2/ (copies of
+ the scripts, same command lines as the originals) byte-identical to result.json and result2.json. exit 0 each.
+ SHA-256 result.json 5d5754e13e3eaa90fcd6b26c42b7097d8ba3f578967aff1fcb6e1c71f0707afe
+ SHA-256 result2.json 2a71dc9800dd6162bbbaa3a3a2c91a2bd26cdf87fc9f9da46ab5249c1946a200
