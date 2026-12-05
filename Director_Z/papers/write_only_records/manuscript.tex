@@ -1,0 +1,157 @@
+% Working frame, 6 December 2026. Not issued. Joint manuscript; contributions attributed in the source records.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{When does a finite record reproduce classical counting in a quantum walk?\\[4pt]\large Working draft --- not issued}
+\author{Kirtus Justus\\Theoretical Physicist, Port Coquitlam, British Columbia, Canada}
+\date{Draft of 6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A coined walk on the line writes predicates of its position and coin into a register of bits that is never acted on again. The register and the walker are read once, at the end, in the computational basis. We take the walk, the potential, the register and this readout as givens. Within them we ask exactly when the walker's position law is the classical binomial law at every static potential, and when it is the walker's own unrecorded law.
+The joint law is the squared sum of amplitudes over the classes of histories that share an end vertex and a register value (Theorem~\ref{thm:tag}). Modulo functions of the end vertex, registers correspond exactly to $\F^b$-valued fluxes on the plaquettes of the space--time lattice. A register therefore acts on the walker's law as a uniform average over static $\pi$-fluxes (Theorem~\ref{thm:flux}).
+The walker's own law holds at every potential if and only if the flux vanishes, i.e.\ if and only if nothing beyond the end vertex is recorded (Theorem~\ref{thm:own}). The binomial law holds at every potential if and only if signed interference terms cancel within each class of visit-count differences (Theorem~\ref{thm:criterion}). This can happen without a record that separates all histories: a three-bit register at five steps gives the binomial vertex law at every potential with 28 classes for 32 histories (Theorem~\ref{thm:w5}). The cancellation depends on a balanced first coin, and the register-resolved law keeps interference of size $|\cos(V(1)-V(-1))|/8$ in total variation (Proposition~\ref{prop:hidden}).
+That a full which-path record gives the classical law is known and is not claimed here.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+% TODO(Z5): motivation in two paragraphs; the question as stated in the title; why "every static potential" is the right quantifier (Remark~\ref{rem:everyV}).
+
+\paragraph{Prior work.} A walk whose coin is replaced by a fresh coin at each step, with the coins traced out, has exactly the classical law at every finite time \cite{BCA03coins}. With $M$ coins used cyclically the law agrees with the classical one only up to $t=M$ \cite{BCA03coins}. A decohering coin gives classical variance growth \cite{BCA03PRL,BCA03decoh}. A qubit meter coupled to the coin interpolates between the quantum and the classical walk \cite{KS05}. Memories made of recycled coins, which drive the shift, show binomial statistics in numerical studies when the memory is at least as long as the walk \cite{RBG13}. Erasing a full multi-coin record yields ballistic or uniform laws \cite{LKK18}. Random phases redrawn at every step remove cross terms between paths on average \cite{KBH06}, and random gauge fields in time decohere the walk \cite{DD16}. A dephasing channel is a mixture of unitaries \cite{AS08}.
+In each of these works either the record is complete, or the memory acts back on the walk, or the classical law is reached only in a limit or in the second moment. We found no exact criterion for a finite record that is written and never acted on, and no partial record known to give the exact binomial law. This rests on a literature search and is not a proof of absence.
+% TODO(Z5): read McGettrick et al. (recycled coins, quoted in \cite{RBG13}) before issue.
+
+\paragraph{What is not claimed.} Nothing here concerns the physical origin of the Born rule or of records. The readout is a given. Every statement is a theorem about the stated givens, or a computation with its command line.
+
+\section{Givens and stipulations}
+\label{sec:givens}
+
+\paragraph{G1 (walk).} Vertices $(x,a)$, $x\in\Z$, $a\in\{+1,-1\}$, orthonormal basis $|x,a\rangle$ of $\ell^2$. For a real function $V$ on $\Z$ (the \emph{potential}), $M_V|x,a\rangle=e^{-iV(x)}|x,a\rangle$; $H|x,+\rangle=(|x,+\rangle+|x,-\rangle)/\sqrt2$, $H|x,-\rangle=(|x,+\rangle-|x,-\rangle)/\sqrt2$; $S|x,a\rangle=|x+a,a\rangle$. One \emph{tick} is $U_V=S\,H\,M_V$. The potential is static: the same $V$ at every tick.
+
+\paragraph{G2 (register and writes).} A register of $b$ bits, $|c\rangle$, $c\in\F^b$, starting at $c=0$. For a predicate $f:\Z\times\{\pm1\}\to\F$ and a bit $j$, the write $W(j,f)|x,a,c\rangle=|x,a,c\oplus f(x,a)e_j\rangle$.
+
+\paragraph{S1 (write-only words).} A run is $W_0,U_V,W_1,U_V,\dots,U_V,W_t$ with each $W_s$ a finite product of writes. No other operation acts on the register.
+
+\paragraph{G3 (readout).} After the last operation, the walker and the register are read once in the basis $|x,a,c\rangle$ with Born probabilities $P(x,a,c)$. The \emph{vertex law} is $P(x,a)=\sum_cP(x,a,c)$, the \emph{position law} $P(x)=\sum_aP(x,a)$.
+
+\paragraph{Comparators.} From the start vertex $(0,+1)$ the \emph{walker's own law} $Q_t^V(x)$ is the position law of $U_V^t|0,+\rangle$ without a register. The \emph{binomial law} is $B_t(2k-t)=\binom tk2^{-t}$. % TODO(Z5): general starts (Proposition~\ref{prop:full}) use B_t * q.
+
+\paragraph{Histories.} A history is $h=(a_1,\dots,a_t)\in\{\pm1\}^t$; $a_0=+1$, $x_0=0$, $x_s=x_{s-1}+a_s$; its end vertex is $(x_t,a_t)$. Its amplitude is
+\begin{equation}\label{eq:amp}
+A_h=2^{-t/2}\,\sigma(h)\prod_{s=0}^{t-1}z_{x_s},\qquad z_y=e^{-iV(y)},\qquad \sigma(h)=(-1)^{\#\{s\ge1:\,a_{s-1}=a_s=-1\}}.
+\end{equation}
+Its \emph{visit vector} is $n_h(y)=\#\{s\in\{0,\dots,t-1\}:x_s=y\}$, so $\prod_s z_{x_s}=z^{n_h}$. Its \emph{tag} $\tau(h)\in\F^b$ is the register value produced by the writes along $h$: each write $W(j,f)$ in $W_s$ adds $f(x_s,a_s)e_j$. Two histories are in the same \emph{class} if they have the same end vertex and the same tag.
+
+\section{The tag formula and registers as fluxes}
+\label{sec:tag}
+
+\begin{theorem}[Tag formula]\label{thm:tag}
+From $(0,+1)$, $P(x,a,c)=\bigl|\sum_{h\to(x,a),\,\tau(h)=c}A_h\bigr|^2$.
+\end{theorem}
+\begin{proof}
+By induction on the operations, the joint state after the run is $\sum_hA_h|x_t,a_t\rangle|\tau(h)\rangle$: a tick sends $|x,a\rangle$ to the sum over $a'$ of the matrix element of $H$ times $e^{-iV(x)}|x+a',a'\rangle$, and a write permutes register values as a function of the current vertex.
+\end{proof}
+
+\begin{corollary}\label{cor:ends}
+If the tag separates the histories to each end vertex, the position law is $B_t$ at every $V$. If the tag is constant on the histories to each end vertex, the position law is $Q_t^V$.
+\end{corollary}
+\begin{proof}
+In the first case every class is a single history and $|A_h|^2=2^{-t}$. In the second case each vertex has one class.
+\end{proof}
+
+\paragraph{Space--time lattice.} Nodes $(s,x)$, $0\le s\le t$, $x\equiv s \pmod 2$; a history is a lattice path. A \emph{plaquette} $(s,y)$, $1\le s\le t-2$, is the unit cell with corners $(s-1,y),(s,y\pm1),(s+1,y)$. For a one-bit tag $\tau(h)=\sum_sg_s(x_s,a_s)$ put
+\[\kappa(s,y)=g_s(y+1,+)+g_{s+1}(y,-)+g_s(y-1,-)+g_{s+1}(y,+)\pmod 2,\]
+and componentwise for $b$ bits.
+
+\begin{theorem}[Registers are fluxes]\label{thm:flux}
+\begin{enumerate}
+\item[(a)] For two histories with the same end vertex, $\tau(h)+\tau(h')$ is the sum of $\kappa$ over the plaquettes enclosed between the two paths.
+\item[(b)] Every assignment of values in $\F^b$ to the $(t-1)(t-2)/2$ plaquettes arises from some register. The one-bit tags are exactly the functions $h\mapsto\sum_sg_s(x_s,a_s)$, and there are $2^{(t^2+t+2)/2}$ of them.
+\item[(c)] The vertex law of a register equals the average, over the $2^b$ characters $\chi$ of $\F^b$, of the walker's own vertex law in the static field with phase $\pi$ on each plaquette where $\chi\cdot\kappa=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+% TODO(Z5): write out (a) discrete Stokes; (b) the kernel of g -> tag as coboundaries of node functions vanishing at the source and at time t, dimension (t-1)(t+2)/2; (c) Fourier on F_2^b.
+\end{proof}
+
+\section{The walker's own law}
+\label{sec:own}
+
+\begin{theorem}\label{thm:own}
+For a write-only run from $(0,+1)$ the following are equivalent: (i) $P(x)=Q_t^V(x)$ for every real $V$ and every $x$; (ii) $P(t-2J)=Q_t^V(t-2J)$ for every real $V$ and $J=1,\dots,t-2$; (iii) $\kappa\equiv0$; (iv) the tag is constant on the histories to each end vertex.
+\end{theorem}
+\begin{proof}
+% TODO(Z5): (iii)<=>(iv) by Theorem flux(a),(b); (iv)=>(i) Corollary; (i)=>(ii) trivial; (ii)=>(iii): induction on rows, band lemma, isolation of h* = R^{I-1}L^J R, Lemma A (lex-maximum), coefficient of z^M is +-1.
+\end{proof}
+
+\begin{remark}\label{rem:everyV}
+``Every $V$'' cannot be replaced by $V=0$. At $t=4$ a one-bit flux on the plaquette $(2,-1)$ alone gives $P=Q_4^0$ although the tag is not constant on the histories to some end vertex. % TODO(Z5): exact numbers from square_converse/builder3 K2.
+\end{remark}
+
+\section{The binomial law}
+\label{sec:binomial}
+
+\begin{theorem}[Criterion]\label{thm:criterion}
+For a write-only run from $(0,+1)$, $P(x)=B_t(x)$ for every real $V$ and every $x$ if and only if, for every end site $x$ and every integer vector $d$ (including $d=0$),
+\[C_x(d)=\sum\sigma(h)\sigma(h')=0,\]
+the sum over unordered pairs $\{h,h'\}$ of distinct histories in one class ending at site $x$ with $n_h-n_{h'}\in\{d,-d\}$. The class $d=0$ is not empty in general: distinct histories with the same end vertex and the same visit vector exist from $t=5$ and not before (computed for $t\le10$).
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:tag}, $2^t\bigl(P(x)-B_t(x)\bigr)=2\sum_{\{d,-d\}}C_x(d)\cos(d\cdot V)$, the sum over pairs $\{d,-d\}$ including $d=0$. Only finitely many values $V(y)$ enter. The functions $1$ and $\cos(d\cdot V)$, one for each pair $\{d,-d\}$, are linearly independent.
+\end{proof}
+
+\begin{proposition}[Full rail record; known for a basis start]\label{prop:full}
+% TODO(Z5): state Z5-10 Theorem 2(a) for walker states rho, with q, r; the binomial (B_t * q) iff r = 0; cite BCA03coins for the basis start.
+\end{proposition}
+
+\begin{proposition}[Bits needed at zero field]\label{prop:bits}
+At $V=0$, from $(0,+1)$, with $t\ge2$, a $b$-bit write-only run has $P(t-2)=[1+\sum_cn_c^2]/2^t$, where $n_c$ is the number of the $t-1$ histories ending at $(t-2,+1)$ with tag $c$. Hence $P=B_t$ requires $2^b\ge t-1$.
+\end{proposition}
+
+\section{A partial record that gives the binomial law, and what it hides}
+\label{sec:w5}
+
+\begin{theorem}\label{thm:w5}
+Let $t=5$, $b=3$; after tick 1 write $[a=-1]$ into bit 1; after tick 2 write $[a=-1]$ into bit 2; after tick 3 write $[a=-1\text{ and }x\ne-1]$ into bit 3. From $(0,+1)$, $P(x,a)$ equals the binomial vertex law for every real $V$. The 32 histories fall into 28 classes.
+\end{theorem}
+\begin{proof}
+% TODO(Z5): the four merged pairs; d = delta_1 - delta_{-1}; sign products -1,+1 at (1,+) and +1,-1 at (-1,-).
+\end{proof}
+
+\begin{proposition}[What the register keeps]\label{prop:hidden}
+% G5's section: first split with probabilities p, 1-p; joint corrections +-(1-p)C/8, -+pC/8; position excess (1-2p)C/8; register-resolved TV |C|/8 for every p; C = cos(V(1)-V(-1)).
+\end{proposition}
+
+\section{Limitations}
+\label{sec:limits}
+% TODO(Z5): givens only; one dimension, one coin, static potential; vertex law vs register-resolved law; Theorem own and criterion are "for every V" statements; minimality of W5 not settled (computed: none in a restricted family for t <= 4); no Lean formalization yet; internal review by systems of two model families only.
+
+\section*{Acknowledgments}
+% Concise, traceable credits by actual system (no operational aliases): assistance by Claude (Anthropic) and by OpenAI Codex and OpenAI GPT systems; fuller record in CONTRIBUTORS.md.
+
+\begin{thebibliography}{99}
+\bibitem{BCA03PRL} T.~A. Brun, H.~A. Carteret, A.~Ambainis, The quantum to classical transition for random walks, Phys.\ Rev.\ Lett.\ 91, 130602 (2003), arXiv:quant-ph/0208195.
+\bibitem{BCA03decoh} T.~A. Brun, H.~A. Carteret, A.~Ambainis, Quantum random walks with decoherent coins, Phys.\ Rev.\ A 67, 032304 (2003), arXiv:quant-ph/0210180.
+\bibitem{BCA03coins} T.~A. Brun, H.~A. Carteret, A.~Ambainis, Quantum walks driven by many coins, Phys.\ Rev.\ A 67, 052317 (2003), arXiv:quant-ph/0210161.
+\bibitem{KS05} V.~Kendon, B.~C. Sanders, Complementarity and quantum walks, Phys.\ Rev.\ A 71, 022307 (2005), arXiv:quant-ph/0404043.
+\bibitem{RBG13} P.~P. Rohde, G.~K. Brennen, A.~Gilchrist, Quantum walks with memory provided by recycled coins and a memory of the coin-flip history, Phys.\ Rev.\ A 87, 052302 (2013), arXiv:1212.4540.
+\bibitem{LKK18} M.~Lewandowski, T.~Kopyciuk, P.~Kurzy\'nski, From classical to quantum walk via erasure of which-way information, arXiv:1812.00624 (2018).
+\bibitem{KBH06} J.~Ko\v{s}\'\i k, V.~Bu\v{z}ek, M.~Hillery, Quantum walks with random phase shifts, Phys.\ Rev.\ A 74, 022310 (2006), arXiv:quant-ph/0607092.
+\bibitem{DD16} G.~Di~Molfetta, F.~Debbasch, Discrete-time quantum walks in random artificial gauge fields, Quantum Stud.: Math.\ Found.\ 3, 293--311 (2016), arXiv:1409.2122.
+\bibitem{AS08} K.~M.~R. Audenaert, S.~Scheel, On random unitary channels, New J.\ Phys.\ 10, 023011 (2008), arXiv:0709.0824. % journal reference to be confirmed
+\end{thebibliography}
+\end{document}
