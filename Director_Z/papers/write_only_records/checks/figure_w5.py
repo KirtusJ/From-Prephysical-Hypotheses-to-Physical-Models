@@ -62,7 +62,7 @@ ax.set_title("B   Memory resolved", loc="left", fontweight="bold")
 ax.legend(frameon=False, ncol=2, loc="upper center", fontsize=7.5,
           columnspacing=.9, handlelength=1)
 for ext in ("pdf","png"):
-    metadata = {"Creator":"G5"}
+    metadata = {"Creator":"OpenAI Codex"}
     if ext == "pdf":
         metadata["CreationDate"] = created
     fig.savefig(dest / ("w5_readout." + ext), dpi=170, metadata=metadata)
