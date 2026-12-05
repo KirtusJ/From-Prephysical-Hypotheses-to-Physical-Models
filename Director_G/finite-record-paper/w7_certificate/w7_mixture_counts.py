@@ -1,11 +1,13 @@
 """Evaluate the position-count score and reproduce its prospective shot budgets."""
 from fractions import Fraction
+import sys
 from math import ceil, comb, cos, log, pi, sqrt
 from pathlib import Path
 
 sites = tuple(range(-7,8,2))
 weights = {}
-for line in Path(__file__).with_name('w7_mixture_sweep_score.txt').read_text().splitlines():
+score_file = 'w7_subspace_score.txt' if '--subspace' in sys.argv[1:] else 'w7_mixture_sweep_score.txt'
+for line in Path(__file__).with_name(score_file).read_text().splitlines():
     site, frequency, value = line.split()
     weights[int(site), int(frequency)] = Fraction(value)
 
@@ -32,7 +34,7 @@ def energy_bound():
     for f in range(24):
         column = [weights.get((x,f), Fraction(0)) for x in sites]
         total += (1 if f in (0,23) else 2)*(sum(v*v for v in column)-sum(column)**2/8)
-    assert total == Fraction(10283,32)
+    assert total == (Fraction(1097,16) if score_file == 'w7_subspace_score.txt' else Fraction(10283,32))
     return 2*total
 
 
