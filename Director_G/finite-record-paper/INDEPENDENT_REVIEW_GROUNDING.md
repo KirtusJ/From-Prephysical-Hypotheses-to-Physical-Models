@@ -27,3 +27,19 @@ Montero already obtains binomial positions through coherent, engineered coins. T
 Halliwell gives context for probability sum rules for families of histories. B5 measures a single coarse-grained endpoint law. Luppi, Benedetti and Smirne examine sequential position measurements in continuous-time walks. Simply continuing W5 without measuring at step five compares two processes and establishes no violation of a multitime consistency condition. [Halliwell (1994 preprint, 1995 publication)](https://arxiv.org/abs/gr-qc/9407040) and [Luppi et al. (2026)](https://journals.aps.org/pra/abstract/10.1103/11ty-bsfy)
 
 The audit supports a finite quantum-to-classical counting result conditional on the coined quantum walk and Born readout. The origin of those givens remains outside the paper.
+
+## Which balance assumption does the five-step mechanism use?
+
+For either W5 write implementation allow a separate two-by-two unitary coin at every site and tick, plus a scalar phase on each directed edge. Keep the right-rail basis launch and the original writes. The comparison walk uses the local transition probabilities given by squared coin entries. Its vertex law can differ from binomial.
+
+Let a be the classical probability of the two-step prefix LR, returning to the origin on the right rail. Let b be the probability of RL, returning on the left rail. **If a = b, the measured five-step vertex law agrees with that of the comparison walk for every choice of all subsequent unitary coins and edge phases.** Equality of the return weights is also necessary for this uniform statement.
+
+To see this, write U(t,x)[out,in] for a coin entry. The four merged pairs consist of a common returning prefix, either LR or RL, two alternative routes RL and LR around the diamond at ticks 3 and 4, and a shared final direction d. All other classes are singletons. The cross term for each pair contains its prefix probability. In the two pairs with the same d, the tick-three factors are U(3,0)[R,r] times the conjugate of U(3,0)[L,r], once with r=R and once with r=L. These products sum to zero by orthogonality of the rows. Their remaining factors are identical. Thus the discrepancy at vertex (d,d) is 2(a−b) Re(z_d), where
+
+    z_d = exp(iΦ) U(3,0)[R,R] conj(U(3,0)[L,R])
+                 × U(4,+1)[L,R] conj(U(4,−1)[R,L])
+                 × U(5,0)[d,L] conj(U(5,0)[d,R]).
+
+Here exp(iΦ) is the relative edge phase of the RL route against the LR route. At every other vertex the discrepancy is zero. If the factors for some d are nonzero, varying one diamond edge phase can make Re(z_d) nonzero. If both products vanish, the routes fail to interfere in the measured vertex law even with unequal return weights. For unequal weights and freely chosen later coins, nonzero factors are available, proving necessity. In particular a fair launch and a spatially uniform tick-two coin ensure equal return weights because opposite off-diagonal entries of a two-by-two unitary have equal modulus. Later coins can vary arbitrarily by site and tick.
+
+The [exact simulation](w5_local_coins.py) uses Gaussian rational entries to check both write implementations, four edge phases, unequal return weights, and a closed return route. It also tests a biased launch with probabilities 9/25 and 16/25 whose unequal second-tick coins compensate to give a=b=144/625. The counterexample with unequal return weights agrees at one phase but differs by 4,644,864/120,670,225 at a quarter-turn. This extension characterizes agreement with the same-transition classical comparator. Exact binomial counting remains the separate claim under the original balanced dynamics.
