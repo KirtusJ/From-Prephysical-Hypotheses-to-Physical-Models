@@ -1,0 +1,113 @@
+"""Finite register extension of the archived infinite-line walk at pi/4."""
+from fractions import Fraction
+import json
+from pathlib import Path
+
+from exact_field import ZERO, advance, norm_squared
+
+ONE = (1, 0, 0, 0)
+
+
+def tick(sectors):
+    """The same exact walker step acts on every occupied register sector."""
+    return {bits: advance(walker) for bits, walker in sectors.items()}
+
+
+def permute(sectors, gate):
+    """Apply a basis permutation without mixing distinct apparatus histories."""
+    result = {}
+    for (memory, record), walker in sectors.items():
+        for x, rails in walker.items():
+            for rail, amplitude in enumerate(rails):
+                if amplitude == ZERO:
+                    continue
+                y, out_rail, m, r = gate(x, rail, memory, record)
+                pair = result.setdefault((m, r), {}).setdefault(y, [ZERO, ZERO])
+                if pair[out_rail] != ZERO:
+                    raise ValueError("gate did not act injectively on occupied vertices")
+                pair[out_rail] = amplitude
+    return result
+
+
+def read_origin(x, rail, m, r):
+    return x, rail, m, r ^ int(x == 0)
+
+
+def copy_rail(x, rail, m, r):
+    return x, rail, m ^ rail, r
+
+
+def controlled_shift(x, rail, m, r):
+    out = rail ^ m
+    return x + 1 - 2*out, out, m, r
+
+
+def weights(sectors, label):
+    """Sum square numerators a+b*sqrt(2) by the requested terminal event."""
+    totals = {}
+    for (m, r), walker in sectors.items():
+        for x, rails in walker.items():
+            for rail, amplitude in enumerate(rails):
+                if amplitude != ZERO:
+                    event = label(x, rail, m, r)
+                    a, b = norm_squared(amplitude)
+                    old_a, old_b = totals.get(event, (0, 0))
+                    totals[event] = old_a + a, old_b + b
+    return totals
+
+
+def check_idle(rows):
+    state = {(0, 0): {0: (ONE, ZERO)}}
+    for t, row in enumerate(rows):
+        expected = {s["x"]: tuple(s["square"]) for s in row["sites"] if any(s["square"])}
+        recorded = permute(state, read_origin)
+        if weights(recorded, lambda x, rail, m, r: x) != expected:
+            raise ArithmeticError(f"archived position weights differ at tick {t}")
+        joint = weights(recorded, lambda x, rail, m, r: (x, m, r))
+        if joint != {(x, 0, int(x == 0)): value for x, value in expected.items()}:
+            raise ArithmeticError(f"invalid terminal encoding at tick {t}")
+        if t == 8 and (expected[0], row["denominator"]) != ((226, 0), 256):
+            raise ArithmeticError("tick-eight witness differs")
+        # Every stopping time uses a fresh final read. Continue the unread state.
+        if t + 1 < len(rows):
+            state = tick(state)
+
+
+def check_memory(center):
+    # Equal mixture of H|+> at -1 and H|-> at +1. Their initial norm
+    # denominator is two, and the single call to tick contributes another two.
+    sources = ({center-1: (ONE, ONE)}, {center+1: (ONE, (-1, 0, 0, 0))})
+    right = (center+1, int(center+1 == 0))
+    left = (center-1, int(center-1 == 0))
+    ideal = {}
+    for source in sources:
+        independent = permute(tick(tick({(0, 0): source})), read_origin)
+        for event, (a, b) in weights(independent, lambda x, rail, m, r: (x, r)).items():
+            if b:
+                raise ArithmeticError("unexpected irrational ideal weight")
+            ideal[event] = ideal.get(event, 0) + Fraction(a, 16)
+    if ideal != {right: Fraction(1, 2), left: Fraction(1, 2)}:
+        raise ArithmeticError("ideal two-tick memory reference differs")
+    for flip_probability in (Fraction(0), Fraction(1, 2), Fraction(1)):
+        probabilities = {}
+        for source in sources:
+            correlated = permute(tick({(0, 0): source}), copy_rail)
+            for toggle, chance in ((0, 1-flip_probability), (1, flip_probability)):
+                toggled = {(m ^ toggle, r): walker for (m, r), walker in correlated.items()}
+                final = permute(permute(toggled, controlled_shift), read_origin)
+                for event, (a, b) in weights(final, lambda x, rail, m, r: (x, r)).items():
+                    if b:
+                        raise ArithmeticError("unexpected irrational branch weight")
+                    probabilities[event] = probabilities.get(event, 0) + chance*a/8
+        if probabilities != {right: 1-flip_probability, left: flip_probability}:
+            raise ArithmeticError(f"incorrect memory control at q={flip_probability}")
+
+
+if __name__ == "__main__":
+    archive = Path(__file__).parent / "results" / "result.json"
+    rows = json.loads(archive.read_text(encoding="utf-8"))["exact"]["rows"]
+    check_idle(rows)
+    check_memory(0)
+    check_memory(-1)  # At this translation the clean origin bit detects the discrepancy.
+    print(f"{len(rows)} stopping times agree with archived positions and the origin record.")
+    print("Tick 8 gives 226/256. Held, randomized and inverted memory controls passed.")
