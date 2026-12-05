@@ -21,8 +21,9 @@ def constraints(end):
         groups[min(d,tuple(-x for x in d))].append((i,j,s*t))
     return list(groups.values())
 
-def search(end,limit):
-    groups=constraints(end)
+def search(end,limit,groups=None):
+    if groups is None:
+        groups=constraints(end)
     forb=[set() for _ in range(20)]
     mixed=[]
     for group in groups:
@@ -60,7 +61,7 @@ def search(end,limit):
             lower[g]-=min(s,0)
             upper[g]-=max(s,0)
         labels=range(min(used+1,limit))
-        for label in (reversed(labels) if limit==8 else labels):
+        for label in (reversed(labels) if limit>=8 else labels):
             if label in banned: continue
             tags[k]=label
             for a,g,s in pairs[k]:
