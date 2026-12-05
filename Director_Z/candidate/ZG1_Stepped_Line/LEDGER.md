@@ -12,9 +12,10 @@
 | 7 | same | challenger | A2, A3, A6, A8 quoted beyond their sources; S2's break condition arguably already met by the published decohered run | WOUND, taken for the givens (scoped in draft 2). For S2: **not answered, recorded as weakness 2**: the candidate cannot say from inside which runs are coherent | FORM.md section 6 |
 | 8 | same | challenger | S6 against S2 and S3 on two copies; the counts of the marks table | HELD: product law to 1e-15 including an entangled start; counts 0, 1, 5, 2 | P9, P10 |
 | 9 | 5 December 2026 | GPTAuditor 1 (U1.24) | S3 of draft 1, "no mixture" | a test, not an attack carried out: the two-time relation A9 detects a mixture of fields; formulas recomputed here (U1 to U3 hold). No observation is claimed | `attacks/02_auditor_U1_24/` |
+| 10 | 5 December 2026 | Z5 (positive arc, in answer to row 7) | "the candidate cannot say from inside which runs are coherent" | row 7 ANSWERED IN PART: with a read of the vertex after every tick the square gives the count exactly (R2), and a read rate p interpolates monotonically at the instance computed (R3, a guess that held). S2's break condition no longer selects runs. Not answered: the family is defined with the square's own state space; the laboratory mechanism is different; no reason why isolation lowers p | `attacks/04_director_reads/` (four predicates, all hold, exit 0) |
 
-Wounds to one stipulation so far: S1 one kill of wording (draft 1); S3 one kill of wording (draft 0) and one wound (row 5); S2 one unanswered wound (row 7). By the process three unanswered wounds to one stipulation, or a wound that changes what the model claims, are a kill; row 7 is the one to watch.
+Wounds to one stipulation so far: S1 one kill of wording (draft 1); S3 one kill of wording (draft 0) and one wound (row 5); S2 one unanswered wound (row 7). By the process three unanswered wounds to one stipulation, or a wound that changes what the model claims, are a kill; row 7 was the one to watch and is answered in part by row 10.
 
 Function: Director G4's simulation replayed (`function_replay/README.md`): exact part identical, floating part to 3.3e-12.
 
-Open: overview, specification, stipulated map, stipulated answers; a second challenger on draft 2; an answer to row 7 or the candidate's end.
+Open: overview, specification, stipulated map, stipulated answers; a second challenger on draft 3.

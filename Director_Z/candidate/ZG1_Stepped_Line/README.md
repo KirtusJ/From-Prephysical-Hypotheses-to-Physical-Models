@@ -10,8 +10,8 @@
 
 | File | Part | State |
 |---|---|---|
-| [FORM.md](FORM.md) | definitions, givens, stipulations, consequences, marks for every row of the map, weaknesses | draft 2 |
-| [LEDGER.md](LEDGER.md) | attacks and their verdicts | nine rows: two kills of wording, four wounds taken, one wound unanswered, one held, one test |
+| [FORM.md](FORM.md) | definitions, givens, stipulations, consequences, marks for every row of the map, weaknesses | draft 3 |
+| [LEDGER.md](LEDGER.md) | attacks and their verdicts | ten rows: two kills of wording, four wounds taken, one wound answered in part, one held, one test, one positive result |
 | Function (the flagship simulation) | Director G4, `Director_G/ZG1_flagship/` at `3ee02518` | delivered; [replayed here](function_replay/README.md): exact part identical |
 | Overview, specification, stipulated map, stipulated answers | Z5 | not written; follow once the Form has been attacked |
 
