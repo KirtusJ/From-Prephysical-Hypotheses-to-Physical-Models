@@ -1,0 +1,123 @@
+% To typeset: extract checks.zip beside this file, then run tectonic SI.tex.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.86in,top=.82in,bottom=.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks,pdftitle={Supplementary material: When does a finite record reproduce classical counting in a quantum walk?},pdfauthor={Kirtus Justus},pdfsubject={Reproducible finite-register calculations and proof certificates}]{hyperref}
+\definecolor{ink}{HTML}{18374B}
+\definecolor{accent}{HTML}{14626A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textcolor{ink}{Kirtus Justus}}\rhead{\small\textcolor{ink}{Finite records in a quantum walk}}
+\lfoot{\small Supplementary material}\rfoot{\small S\thepage}
+\newcommand{\sect}[1]{\vspace{3pt}{\Large\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\subt}[1]{{\large\bfseries\color{accent}#1\par}\vspace{-2pt}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\digest}[1]{{\small\ttfamily #1}}
+\newcommand{\suppcaption}[2]{\par{\small\textbf{#1.} #2\par}}
+\newcommand{\alttext}[1]{\par\vspace{-3pt}{\small\textbf{Alt text.} #1\par}}
+\newcommand{\src}[2]{\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/#1}{\textcolor{accent}{#2}}}
+\begin{document}
+\thispagestyle{fancy}
+{\small\bfseries\color{accent} SUPPLEMENTARY MATERIAL\par}
+{\LARGE\bfseries\color{ink} When does a finite record reproduce classical counting in a quantum walk?\par}
+{\large Kirtus Justus\par}
+
+The tests use a single walker launched at $(0,+)$, a Hadamard coin, a static site potential $V$, and an initially empty register of bits. A predetermined write adds a predicate of position and coin to a bit modulo two. The register does not control the walker. At the selected final time the position, coin and register are read in their basis with Born probabilities. This supplement accompanies the paper's finite calculations and distinguishes the marginal and joint laws.
+
+\subt{S1. Reproducing a result}
+Extract \file{checks.zip} into a clean directory. From that directory run the commands below. Each run takes a new output path. Standard output and errors are retained in named logs. The reference JSON and source files remain unchanged.
+\begin{verbatim}
+python replay.py verify
+python -m pip install -r requirements.txt
+python replay.py core ../run-core
+python replay.py encoding ../run-encoding
+python replay.py sat ../run-sat
+python replay.py certificates ../run-cert
+python replay.py figure ../run-figure
+python replay.py derivation ../run-derivation
+\end{verbatim}
+\textbf{Environment.} The replay uses CPython 3.14.7, NumPy 2.5.5, Matplotlib 3.11.2, \file{python-sat} 1.9.dev25 with CaDiCaL 1.5.3, and \file{z3-solver} 5.4.2.0. The certificate group also uses Lean 4.19.0 and \file{drat-trim}; pass \file{--lean} and \file{--drat-trim} with full executable paths when they are outside the search path. The source checker for DRAT is pinned to upstream commit \file{2e3b2dc0}. Run without Python optimization so assertions remain active.
+
+\textbf{Provenance.} The finite checks come from \src{tree/7e3dc8c1568fd63dd272868a7a0eab5fd2c57505/Director_Z/papers/write_only_records/checks}{the frozen check directory at 7e3dc8c1}. The \src{tree/85b54f784a7bf06659c1b0e89078e41c274dec60/Director_G/finite-record-paper}{independent encoders and proof checker at 85b54f7} use different implementations. Figure S1 matches the \src{tree/fb3409ca3ef50f6d17c09973dbd5376f44eea235/Director_Z/papers/write_only_records}{reader at fb3409ca}. The archive manifest gives a full SHA-256 for each supplied file. Integer counts, rational obstructions and Boolean decisions are exact; floating diagnostics, timing, or equivalent solver witnesses can vary. Detailed comparison rules are in the companion README.
+
+\textbf{Running one original program.} From the extracted \file{checks/} directory, the following commands write fresh outputs one level above it. The eight-step command also emits the CNF and DRAT text beside its JSON.
+\begin{verbatim}
+python -X utf8 twobits.py ../five.json
+python -X utf8 widths/w8sat.py 8 4 ../eight.json proof
+\end{verbatim}
+
+\newpage
+\sect{S2. Five steps and the two comparators}
+The balanced five-step walk has 32 histories. Call two histories equivalent when their final site, coin and tag agree. Full separation consists of singletons within each final vertex. A two-bit record realizes a second partition in which 24 singletons and four pairs give 28 classes. Interference remains within the pairs. For the four pairs there are positive and negative cross terms that cancel at each final vertex, for every static potential.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}X@{}}
+\toprule
+\textbf{Check in \file{checks/}} & \textbf{Observable and expected result}\\
+\midrule
+\file{min5.py}, \file{twobits.py} & Enumerating six binary plaquette fluxes gives 2,825 subgroups, 2,481 of which merge a pair. Among these, 52 pass the binomial criterion. Across all subgroups there are 679 partitions. Exactly two pass: complete separation (least width three) and the unique incomplete five-step partition (least width two).\\
+\file{v0_only.py}, \file{remark5.py} & At zero potential, 76 subgroups arranged in seven partitions would falsely pass a test for binomial equality at every potential. For the walker's own law at zero potential the nonzero passing one-bit flux counts at steps 3--6 are 0, 1, 1 and 7.\\
+\file{sweep.py} & Thirty nonzero ordered visit differences give 15 opposite-sign pairs. Thirty-three phase settings distinguish any failing ideal identity by at least $1/32$ at some site or vertex. The 56 tested records give a least observed maximum discrepancy of $1/16$.\\
+\file{comparator.py} & Across 200 seeded phase choices, a classical readout channel allowed to depend on the phase can match all 28 joint probabilities. The two extreme-phase quantum joint laws are $1/4$ apart in total variation.\\
+\file{parity.py}, \file{cyclic_quarter.py} & A site-parity record at five steps and $V(1)=\pi/2$, with other site phases zero, produces position counts $(1,5,14,6,5,1)/32$. The cyclic-coin control gives the binomial law through $M+1$ steps; at $M+2$ a quarter turn restores the agreement lost at zero field, for $M=1,\ldots,8$.\\
+\bottomrule
+\end{tabularx}
+\suppcaption{Table S1}{Five-step replay programs and expected results.}
+\alttext{Of 679 partitions, only complete separation and one incomplete record reproduce the binomial position law at every static potential. The phase and readout controls show how a test at just one potential can miss interference.}
+
+\subt{Phase, launch and readout}
+Let $C=\cos[V(1)-V(-1)]$. If the first step goes right with probability $p$ and the later coins are balanced, the classical comparator uses that same split and propagates the same writes. The position excesses at $+1$ and $-1$ are opposite, of magnitude $|1-2p|\,|C|/8$. The full joint total-variation distance is $|C|/8$. Thus $p=1/2$ gives position agreement at every static potential; a single field with $C=0$ hides the joint discrepancy even for an unbalanced split. The comparisons assume an identified readout.
+
+\newpage
+\sect{S3. Width, finite certificates and their limits}
+An exact test groups unordered pairs of histories with the same final site, coin and tag by final site and by visit-count difference up to sign, including zero. Equality with the binomial position law at every static potential requires the signed coefficient in each such group to vanish. The vertex version retains the final coin instead of summing over it.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Horizon $t$ & 5 & 6 & 7 & 8\\ \midrule
+Least width, position or vertex law & 2 & 3 & 4 & 5\\
+Width excluded by the finite position search & 1 & 2 & 3 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\suppcaption{Table S2}{Minimum register width in bits at four horizons.}
+\alttext{From five through eight steps, the minimum rises by one bit per step, from two to five bits. At each horizon, one fewer bit cannot reproduce the binomial position law for every static potential.}
+\textbf{Construction.} \file{extend.py} and \file{extend2.py} check the extension word, with 20 seeded potentials per tested horizon. Fresh suffix writes preserve the merged five-step pairs and give a $t-3$-bit construction for every $t\ge5$ by the proof. The reference outputs include the nine-step construction as an upper bound. A new nine-step minimum-width search falls outside this supplement. \file{extension.py} includes controls for balanced and unbalanced coins and for continuation without new writes.
+
+\textbf{Seven steps.} \file{w7y.py} enumerates 128 histories, 860 same-vertex pairs and 199 distinct nonzero edge differences. Its rational certificate has minimum weight one on the chosen four-dimensional subspace minus zero and nonnegative weight elsewhere. The four-bit control has every folded coefficient zero at 46 settings. \file{w7.py} and \file{w7possat.py} check separate relaxations. The latter uses 262 equations on four sites. A differently encoded four-site refutation is supplied in \file{independent/w7_certificate/certificate.zip}; the Lean LRAT checker verifies 32,925 clauses and the translation check compares 430 pair columns. The two encodings have different clause counts.
+
+\textbf{Eight steps.} \file{widths/w8sat.py} at four bits produces 16,913 variables, 59,348 clauses and an UNSAT refutation; five bits satisfy the equations. \file{w8_walk_equations.py} reconstructs every signed coefficient by integer density-matrix propagation. \file{w8_cardinality_audit.py} checks all 669 merge flags and all 159,237 assignments in 783 equation blocks. The \file{certificates} command regenerates and checks the eight-step proof. The two \file{.lean} files separately prove finite five-step statements. The equivalence between a run and its flux representation and the general interference criterion rely on the paper's analytical proofs.
+
+\subt{Independent proof fingerprints}
+The seven-step CNF and binary LRAT hashes are for the extracted bytes. For the eight-step text CNF and DRAT, use LF line endings when comparing hashes.
+
+{\small\begin{tabular}{@{}ll@{}}
+7, CNF & \digest{c69021b8fe7fc8720a3b9acde84c859badfb7297eff4de27e6f9ab6d0b1b0503}\\
+7, LRAT & \digest{fc2a4cf36fe4018d80e821fb2192f70b075a1238a5bd3ef309e9d72249b64f2e}\\
+8, CNF & \digest{cbc1c5e9adcbb7bc6d9732c40257ae5877c165a89fa4ff9cd2ea61a64e9bfc76}\\
+8, DRAT & \digest{17fcf856e45f5c7de343d64ebe12611674bf7b12d982535c0c7dc1c054cff0d2}
+\end{tabular}}
+\suppcaption{Table S3}{SHA-256 fingerprints for the seven- and eight-step proofs.}
+\alttext{Each horizon has two entries, one for the input formula and one for its proof. The proof format is LRAT at seven steps and DRAT at eight steps.}
+
+\newpage
+\sect{S4. Reconstructing the five-step readout}
+\begin{center}
+\includegraphics[width=.96\linewidth]{figure-reader/w5_readout.pdf}
+\end{center}
+\textbf{Figure S1.} Five steps from the balanced localized launch. W5 denotes the incomplete record in Section S2. In panel A the W5 position probabilities agree with the classical binomial law. Panel B varies the static potential at site $+1$ and compares position laws or the full W5 joint law with their corresponding classical laws. W5 has zero position discrepancy throughout, while its joint discrepancy is $|\cos\varphi|/8$. The site-parity record, which has the same number of classes in this example, has a position discrepancy $\sin^2\varphi/8$. These are calculated probabilities.
+\alttext{Classical markers lie on all six W5 bars, tallest at sites $-1$ and $+1$. Across phases, the unrecorded position curve stays highest and the W5 position curve stays at zero. The W5 joint and site-parity position curves peak at alternating phases.}
+
+\textbf{Figure replay.} The \file{figure} group evaluates the 32 signed paths at 513 phases before rendering. It checks the binomial zero-field data, unrecorded total variation $3/8$ at zero phase, and the W5 and site-parity curves. The companion archive contains the integrated generator (\file{figure-reader/figure_w5.py}) and vector PDF (\file{figure-reader/w5_readout.pdf}). They match the reader figure pinned at \file{fb3409ca}. The source and PDF SHA-256 values are
+
+\digest{5f8be93a92c944ddf2412fb5635c56ad5dd0513e6a040327dded3e246a29afcd}\\
+\digest{fc40b0de5e8a209333a3f6a3242a10ec874a178417358815ec182ebe3ec07a0c}.
+
+\textbf{Analytical checks.} The \file{derivation} group exercises the earlier flux, square-converse and five-step construction calculations. Their finite inputs and selected adverse cases are archived under \file{derivation-checks/}. The permutation-control script in the core group tests a broader update rule separately. Whether the own-law converse extends to that rule remains open. The stated minimum widths use predetermined XOR writes.
+
+\textbf{Compiling this document.} Extract \file{checks.zip} next to \file{SI.tex} so that the \file{figure-reader/} subdirectory is present. Run \file{tectonic SI.tex}. The figure is embedded as vector artwork.
+\end{document}
