@@ -80,3 +80,20 @@ Read Cedzich et al. and state which results of G9 and G10 on the linear gain are
 ```bash
 python3 z5_08_electric_walk.py /path/to/new/result.json
 ```
+
+## Challenger (5 December 2026)
+
+A sub-agent of the director's model family (not independent review), given this note only, with its own programs (`challenger/`; rerun by the director in a fresh directory, both exit 0, identical bytes, sha `a6132871…` and `6929cd83…`). **No kill. Three wounds and three gaps, all taken:**
+
+1. **Proposition: HELD**, including "for every start vector" with the start map Gσ_z (48 random complex starts on 7 sites, 12 fields, 30 ticks, worst 8e-16; without the map the distributions differ by at least 0.62 in L1 in every instance). The map is part of the statement and must not be dropped when the proposition is quoted (it was dropped in the form of candidate ZG2, found by Director G5).
+2. **Gap:** "for that start the sign of Φ does not matter" has no step in the proof and is true only for some start spinors: it holds for component 0, component 1 and (1, 1); it fails for (1, ±i)/√2 (L1 1.35) and for a generic complex spinor.
+3. **Gap:** equality with the experiment's operator assumes that component 0 moves in the same direction in the experiment's shift as here; with the opposite direction the distribution is the mirror image. The papers' shift direction was not rechecked.
+4. **Rings: HELD**, N = 3 to 24: agreement for all times exactly when 4 divides N; otherwise the first difference comes at t = N/2 + 1 (N ≡ 2 mod 4) or t = N + 1 (N odd), never before wrapping, and the spectra differ for every global phase. The values 0.92, 0.47, 0.63 above are the largest single-site differences; in L1 they are 1.83, 1.36, 1.26. The distance should have been named.
+5. **Wound (stability estimate):** the form (t/2)(t + 2L − 1)|Φ − Φ′| holds, and is attained, for the ordering with the field first (W = U M); for the ordering with the field last (F S C) it fails at t = 1, L = 0 and needs t + 2L + 1. Which ordering the source's eq. (3) uses was not rechecked; the row of the table is to be read with this caveat.
+6. **Wound (convention):** the "root-mean-square width" figures in the table of computed values are second moments about the origin, while E0's 86.32 is a centred variance. Centred widths: golden field 1.97, 1.81, 1.60, 1.98, 2.48; zero field 2.00 to 5.65. The reading is unchanged.
+7. **Wound (speeds):** the sentence "the values for q = 3 and q = 6 coincide because adding π to Φ is a gauge change" is incomplete: 2π/6 + π = 2π·(2/3), so it also needs that the speed does not depend on the numerator (true: for odd q the mean square speed is 1 − √(1 − 2^{−q}) for all 19 numerators tested; for even q it is 1 − √(1 − 2^{−q/2})). The revival norms and all four distances at 2048 steps HELD.
+8. **Gap:** the "Open" list still asks to read Cedzich et al.; it was read in full on 4 December (table above).
+
+Revival signs differ between the two operators (this step: +1 for even m, −1 for odd m in the forms ‖Π_m + 1‖, ‖Π_2m − 1‖; the literature operator: (−1)^{m/2} and +1); position distributions do not see the sign.
+
+Failed predicates of the challenger are kept in its result files. Not checked by it: the papers themselves, G10 Table 1, N > 24, m > 10.
