@@ -40,7 +40,7 @@ With one bit m and COPY (m ↦ m ⊕ [a = −1]) after every tick: ⟨x, a, m|(T
 
 *Proof.* A step sends (x, a, m) to (x + b, b, m ⊕ [b = −1]); the quantity x − 2m mod 4 increases by exactly 1 for either b. So all histories to a given site end with the same m. ∎
 
-Consequence: from a start on one site the position weights are **exactly the square**, although the rail was "recorded" at every tick; the bit ends as a function of the end site. From a spread start the result is the sum of the squares of the parts on each class of sites mod 4.
+Consequence: from a start on one site the position weights are **exactly the square**, although the rail was "recorded" at every tick; the bit ends as a function of the end site. ("Records nothing" in the title means: nothing that separates two histories with the same start site and the same end vertex. The bit is not empty of information: it is a function of the end site, and can carry one bit about position; GPTAuditor 1, U1.28.) From a spread start the result is the sum of the squares of the parts on each class of sites mod 4.
 
 ## What this says, and its limits
 
@@ -61,3 +61,60 @@ Not done: Lean (each step is two lines of algebra; the invariant of Theorem 3 is
 - Theorems 2(a) and 3 replayed on the launch (0, +1), V = πx/4, at eight ticks from the flagship simulation's kernel: seven fresh rail bits give the count at every stopping time 1 to 8 (with the final rail all 256 histories are distinguished, each of weight 1/256); one reused bit gives the square through tick 32 with the bit equal to the parity of (t − x)/2 (PR 293 comment 7429009123; `Director_G/ZG1_flagship/` at `86508446`).
 - **Lean, for the combinatorial part of Theorem 3** (`Director_G/ZG1_flagship/readout_audit/ReusedRailRecord.lean` at `e588c62f`, Lean 4.19.0, reported axioms `propext`, `Classical.choice`, `Quot.sound`): from the move-and-toggle recurrence, all histories from one starting site to a given end vertex lie in one register sector, and a two-origin control reaches one end vertex with opposite tags. This side's toolchain is Lean 4.12.0 and the file was not compiled here; the phase law and the link from histories to the operator are outside that proof.
 - A complement at the level of states: with n bits and a pure start the walker's reduced state has rank at most 2^n; against the fully recorded state this gives trace distance at least 1/4 at tick 3 and 29/64 at tick 8 for two bits (PR 293 comment 7428971015). Position weights alone are not constrained by it.
+
+# Part 2 (6 December 2026): one formula for all write-only registers
+
+Added after two auditor reports (GPTAuditor 2, 2-RC01; GPTAuditor 1, U1.28). Program: `z5_10_tag_formula.py z5_10_tag_formula_result.json` (predicates F1 to F6 fixed first, seed 20261206; all hold; exit 0). The statements below were sent to a challenger of this side before being used anywhere; see the end of this part.
+
+## Setting for Part 2
+
+A *write-only word* consists of t ticks (each M_V, H, S) with any number of writes after each tick and no ACT. Start: a vertex (x₀, a₀), bits at 0. A *history* is the list of rails a₁, …, a_t after each tick; it determines the vertices (x_s, a_s). Its amplitude is the product over ticks of 2^{−1/2}h(a_s, a_{s−1})e^{−iV(x_{s−1})}, h = −1 only for (−1, −1). Its *tag* τ is the string of bits obtained by starting at 0 and, at each write of f into bit j, adding f(x_s, a_s) to bit j modulo 2, s being the tick the write follows.
+
+## Theorem 4 (tag formula)
+
+For a write-only word, the weight of the joint vertex (x, a, c) is |Σ amplitude(h)|², the sum over the histories h ending at (x, a) with τ(h) = c. Hence the position weight of x is Σ_a Σ_c |Σ_{h → (x, a), τ(h) = c} amplitude(h)|².
+
+*Proof.* A write permutes the joint basis without moving the walker and without a phase, so a history has the walker's amplitude and ends with its bits equal to its tag. Amplitudes of histories with the same end vertex and the same tag add; different tags are orthogonal. ∎
+
+So a write-only register does one thing: it **partitions the histories to each end vertex into classes, and the rule squares class by class**. Three corollaries, each for every V:
+
+- **4a (count).** If τ takes different values on any two histories with the same end vertex, the position weights are the count. (Each class has one history, of squared amplitude 2^{−t}.) Example: bit s written with the rail after tick s, s = 1, …, t − 1.
+- **4b (square).** If τ is the same on all histories with the same end vertex, the position weights are the square. Example: one bit written with the rail after every tick (Theorem 3).
+- **4c (what lies between).** Every other write-only word gives the square taken within classes. What matters is which histories the tag separates, and not how many writes there are: the word of 4b writes t times and separates nothing.
+
+From a start that is not a vertex the same holds with the start vertex made part of the history, and classes then also separate start vertices by tag (this is where Theorem 3's sum over site classes mod 4 comes from).
+
+## Theorem 5 (capacity; GPTAuditor 2)
+
+V = 0, start (0, +1), b bits, R = 2^b, any write-only word, t ≥ 2. Of the histories ending at site t − 2 (exactly one step to the left), one ends on rail −1 and the other t − 1 end on rail +1 and all have amplitude +2^{−t/2}. If n_c of those t − 1 have tag c, then
+
+  weight of site t − 2 = [1 + Σ_c n_c²]/2^t ≥ [1 + Rq² + s(2q + 1)]/2^t, where t − 1 = Rq + s, 0 ≤ s < R,
+
+with equality for the word that, after tick j (j = 1, …, t − 1), adds the binary digits of (j − 1) mod R to the bits when the rail is −1. The count at that site is t/2^t. **So a write-only word with b bits reproduces the count at zero field only if 2^b ≥ t − 1.**
+
+*Proof.* Theorem 4 at this site: no history to it contains two consecutive steps to the left, so every sign is +1; the single history ending on rail −1 is alone in its class. Σn_c² with Σn_c = t − 1 over R classes is least when the n_c are as equal as possible. ∎
+
+Limits (the auditor's): the site has exponentially small weight, so this bounds nothing about total variation; it is for V = 0 (at other fields phases can cancel); it does not cover words with ACT. With Director G5's rank bound (walker state of rank at most 2^b from a pure start) it is the second, independent, statement that a fixed register cannot carry the count for long.
+
+## Theorem 6 (ACT and WRITE generate bit gates; GPTAuditor 1)
+
+With D_j = WRITE(j, [a = −1]): (i) ACT(j), D_j, ACT(j) exchanges the rail value and bit j; (ii) for j ≠ k, ACT(j), D_k, ACT(j), D_k adds bit j to bit k and restores the rail; (iii) with L the word of (i), the word L, H, L acts as a Hadamard matrix on bit j and trivially on the walker and the other bits. (Checked on all basis states, F6.)
+
+Consequence for any candidate built on this register: **a list of primitive operations containing ACT does not exclude superpositions of bit values or operations between bits.** The clean notion of record (Theorem 1's hypothesis H1) is a property of a word, and Theorem 4's partition picture holds for the write-only words. With ACT the register is a small quantum computer attached to the walker, and "record" has to be imposed word by word.
+
+## What Part 2 changes on the map (Z5-04)
+
+Probability rule and records rows together: on the line carrier with a write-only register, **the count and the square are the two ends of one family**, indexed by which histories a tag separates, and the square is the rule throughout. This is a relation, proved for this carrier, between the two rules that finding Z5-01 showed cannot be told apart by carrier or record conditions: it does not contradict Z5-01 (the register is an addition, and the square is still put in), and it explains nothing about why the classes are squared.
+
+## Checks
+
+| Predicate | Content | Result |
+|---|---|---|
+| F1 | tag formula against operator simulation, 60 random words (t ≤ 7, b ≤ 3, random predicates and potentials) | holds, worst 2.8e-16 |
+| F2 | injective tags give the count | holds; 17 of the 60 random words qualify (short words qualify trivially) and 10 built words |
+| F3 | endpoint-constant tags give the square | holds; 35 of 60 qualify (words with no effective write included), and the reused bit for t = 2..8 |
+| F4 | near-edge formula, exact integers, 60 random words | holds |
+| F5 | bound, attainment by the cyclic word (b = 1..3, t = 3..9), and "equal to the count only if 2^b ≥ t − 1" on those words | holds |
+| F6 | compiled gates | holds |
+
+The auditors' own programs and archives were NOT_INSPECTED; the statements were recomputed from their text.
