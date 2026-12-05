@@ -108,3 +108,19 @@ The 16-setting separation survives bounded coherent errors in the applied phases
 For any set of measured sites let P be its projector. Compute its probability minus one half using M = P − I/2, whose norm is 1/2. Twice differentiating the expectation gives an absolute bound of 2L² on the second derivative. At a binary setting all nominal operations and the input are real, so changing s to −s conjugates the state and leaves the probability invariant. The first derivative is zero at s = 0. Taylor's integral remainder now bounds the probability change by L² for every set of sites. Taking the maximum over sets gives the total variation bound.
 
 If each site error has magnitude at most ε, then L ≤ 5ε. For each fixed three-bit schedule at least one of the 16 perturbed settings consequently stays at distance ≥ 1/64 − 25ε² from the binomial target. For ε = 0.01 radians the guarantee is 0.013125. The sufficient threshold for a strictly positive guarantee is ε < 0.025 radians. The estimate applies to the modeled position probabilities. Shot noise, erroneous record writes, coin imbalance, and detector error require separate treatment. The [numerical cross-check](w7_calibration.py) uses 192 perturbed configurations of the explicit three-bit control, including spatially uniform offsets and tick-dependent errors. The uniform guarantee follows from the derivative argument.
+
+### Fixed-sample detection with position measurements
+
+A prospective test uses 30,000 independent walks at each of the 16 binary settings (480,000 position measurements in total). Prespecify the settings, counts and stopping point. Hold the record schedule fixed across settings and trials. Within each setting the trials have the same position law, with every applied phase within 0.01 radians of its prescribed value. Assume complete, correctly classified position readout. The null hypothesis is the exact binomial position law at every setting. Reject it if any one site's count in any one setting reaches its cutoff:
+
+| Final site (count each sign separately) | Null site probability | Reject at or above |
+| --- | ---: | ---: |
+| −5 or +5 | 7/128 | 1,772 |
+| −3 or +3 | 21/128 | 5,134 |
+| −1 or +1 | 35/128 | 8,458 |
+
+Under the null, each site count is marginally binomial. The cutoffs use the upper binomial tail at level 0.05/96. Summing the 96 actual tail probabilities gives a familywise false-positive probability below 0.049. The union bound permits dependence among the six counts collected at one setting.
+
+For any stipulated three-bit schedule, some binary setting has a *positive single-site* discrepancy of at least 2/128. Indeed its ideal law differs from the target, all numerator differences are even, and they sum to zero. The two extreme sites each have one path and cannot carry this discrepancy. The calibration bound preserves at least 0.013125 of the excess at that same site. A one-sided test therefore suffices. Monotonicity of the binomial upper tail puts the power at or above its value at the smallest guaranteed excess. The lowest boundary power among the six sites is 0.9625966787. The complete test thus has power above 96.25% for every fixed schedule in the specified three-bit model. An observed rejection establishes a departure from the counting law under the readout assumptions. Other mechanisms can produce such a departure.
+
+These figures are design guarantees, with no experimental observations or claim of minimum sample size. Reproduce the cutoffs and power using [w7_shot_design.py](w7_shot_design.py) and the [SciPy binomial survival function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom.html).
