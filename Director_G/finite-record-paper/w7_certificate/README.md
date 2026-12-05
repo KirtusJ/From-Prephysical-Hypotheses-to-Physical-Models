@@ -154,3 +154,20 @@ The sign deduction for zero coefficients now forces 79 collision probabilities t
 **Quantitative margin.** The [38 rational weights](w7_mixture_sweep_score.txt) define a row vector y. The replay checks entrywise that yA dominates the indicator of the 79 differences. Thus yAp ≥ 1. If the largest total variation distance across settings is D, each single-site discrepancy has magnitude at most D. The inverse cosine transform gives |(Ap)[x,f]| ≤ 64D at f=0,23 and ≤ 128D otherwise. Weighting these bounds by |y| gives 1 ≤ 64D·(261/2), as claimed. This margin is a certified lower bound. Its sharpness and the sampling cost under imperfect phase control remain open.
 
 Run `python w7_mixture_obstruction.py sweep.cnf --sweep`, then `W7Check sweep.cnf w7_mixture_sweep.lrat`. The CNF SHA-256 is 35c3034bc4f4b3efcfc8ca51c72ac3f70376a30269310134b0b1991d9f7314ca. The weight inequalities are checked with rational arithmetic, and the supplied LRAT proof was checked using Lean.
+
+### Counting statistic, calibration symmetry and shot budget for mixtures
+
+For field j and observed site x, assign the score s(j,x) = Σ_f b_f y(x,f) cos(2πjf/46), using the rational weights above, b_f = 1 at f=0,23 and b_f = 2 elsewhere. Average the observed score excess over its binomial mean equally across j=0,…,45. At ideal phases, Fourier inversion gives an expected excess of yAp/64 ≥ 1/64 for every field-independent mixture. The null mean excess is zero. Direct complex propagation of the 26-schedule binary counterexample gives an excess of approximately 0.145036 on this sweep.
+
+Let R_j be the range of s(j,x) over the eight sites. Subtract the mean over sites from each frequency column of y. For any real vector the squared range is at most twice the sum of squared centered entries. Cosine orthogonality and the supplied rational weights give mean_j R_j² ≤ 2Σ_f b_f Σ_x (y(x,f)−mean_x y(x,f))² = 10283/16. Write R = √10283/4. The mean range is at most R. The score excess is bounded above by R times the largest single-setting total variation distance. This improves the certified ideal margin to **1/(64R) ≈ 0.00061634**. Equal laws at j and 46−j still allow 24 distinct ideal settings.
+
+**Paired calibration model.** Physically run both j and −j, with the *same additive phase error* at corresponding sites and ticks in the two commands, bounded in magnitude by ε. The law at −j with that error equals the law at +j with its sign reversed, by complex conjugation. The pair average cancels the linear term in the error, including at the self-conjugate settings 0 and 23. The state derivative bounds from the calibration section apply at arbitrary nominal phases; averaging the two Taylor expansions gives an event-probability change of at most 25ε². This argument also holds after averaging over a common schedule distribution. The paired expected score excess is consequently at least g = 1/64 − 25ε²R. Unpaired or sign-reversing calibration offsets need a different error analysis.
+
+**Prospective test.** Take n independent shots at each of the 46 commands. Subtract the binomial mean from the score and reject exact binomial positions if the overall average exceeds g/2. With complete, correctly classified readout, fixed phase errors as specified, and independent field-blind selection from the same schedule distribution each trial, each one-sided error probability is at most exp(−46n g²/(2R²)). This follows by applying the bounded-variable inequality to individual scores with their own field-specific ranges. [Hoeffding (1963)](https://doi.org/10.1080/01621459.1963.10500830)
+
+| Phase-error bound | Shots per command | Total shots sufficient for ≤5% false positives and ≥95% power |
+| --- | ---: | ---: |
+| Ideal | 342,875 | 15,772,250 |
+| 0.002 radians with matched offsets | 488,545 | 22,473,070 |
+
+These are conservative planning bounds. The matched-offset assumption concerns the physical implementation of phase reversal. The [count evaluator](w7_mixture_counts.py) computes the statistic from a 46-by-8 table and reproduces the thresholds and budgets.
