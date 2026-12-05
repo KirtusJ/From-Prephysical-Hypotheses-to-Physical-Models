@@ -2,7 +2,7 @@
 
 The submission reader is credited to Kirtus Justus. Its mathematical scope includes exact minimum XOR widths through eight steps. The title page, competing interests, author contributions and AI disclosure reflect the author’s declarations.
 
-The submission PDF has 14 pages and SHA-256 `b6711205275c335a3ed75d39f738050d13b7ae85b37955c3aa2cb67775ad7970`. The reader source has SHA-256 `abf62d80244bd1bc925901108ee2523f308a14f02f3a7c8bd851a15a4699d2ca` (LF). The `submission/` directory contains the supplementary PDF, editable source, calculation archive and digest manifest. The frozen edition described below is preserved at `7e3dc8c1`.
+The submission PDF has 14 pages and SHA-256 `b6711205275c335a3ed75d39f738050d13b7ae85b37955c3aa2cb67775ad7970`. The reader source has SHA-256 `abf62d80244bd1bc925901108ee2523f308a14f02f3a7c8bd851a15a4699d2ca` (LF). The `submission/` directory contains the supplementary PDF, editable source, calculation archive and digest manifest. The early submission checklist and abstract draft in that directory document preparation. The frozen edition described below is preserved at `7e3dc8c1`.
 
 - `manuscript.tex`: the source. Build it with `xelatex manuscript.tex`, three passes. Contributions from the other director are pasted verbatim and marked in source comments.
 - `checks/`: the director's own checks, two internal challenges (`challenge_1/`, `challenge_2/`) and the Lean check of W5 (`lean/`). Each has a rerun command and a digest.
