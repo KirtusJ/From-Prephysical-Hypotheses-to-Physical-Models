@@ -25,9 +25,11 @@ def satisfying_rows(gates, variables):
 
 def check_merge_flags(data, gates):
     # Follow parity expressions in the actual certificate, with every input
-    # represented by its own basis vector in the 84-dimensional bit space.
-    basis = {lit: 1 << (4*p+j) for p, row in enumerate(data["kap"]) for j, lit in enumerate(row)}
-    assert len(basis) == 84
+    # represented by its own basis vector in the space of register maps.
+    width = data["Bb"]
+    plaquettes = len(data["kap"])
+    basis = {lit: 1 << (width*p+j) for p, row in enumerate(data["kap"]) for j, lit in enumerate(row)}
+    assert len(basis) == width*plaquettes
     known = set(basis)
     cursor = 0
     for mask, flag in sorted(data["m"].items()):
@@ -41,18 +43,18 @@ def check_merge_flags(data, gates):
             basis[output] = basis[a] ^ basis[b]
             known.add(output)
             cursor += 4
-        block = gates[cursor:cursor+5]
+        block = gates[cursor:cursor+width+1]
         outputs = sorted({abs(lit) for clause in block for lit in clause} - {flag})
-        assert len(outputs) == 4 and flag not in known
+        assert len(outputs) == width and flag not in known
         expressions = {basis[z] for z in outputs}
-        expected = {sum(1 << (4*p+j) for p in range(21) if mask & (1 << p)) for j in range(4)}
+        expected = {sum(1 << (width*p+j) for p in range(plaquettes) if mask & (1 << p)) for j in range(width)}
         assert expressions == expected
         models = set(satisfying_rows(block, (*outputs, flag)))
-        assert models == {(*v, not any(v)) for v in product((False, True), repeat=4)}
+        assert models == {(*v, not any(v)) for v in product((False, True), repeat=width)}
         known.add(flag)
-        cursor += 5
+        cursor += width+1
     assert cursor == len(gates)
-    print(f"All {len(data['m'])} merge flags compute equality of their four output bits.")
+    print(f"All {len(data['m'])} merge flags compute equality of their {width} output bits.")
 
 
 def audit(encoder):
