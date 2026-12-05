@@ -1,0 +1,5 @@
+# Challenge 3: Proposition "Every later horizon" (revision 3), 5 December 2026
+
+A challenger sub-agent (Claude, Anthropic; the director's model family, so this is not independent review) read the paper text only and wrote `chal_every.py` and `controls.py`. Predicates are in the docstrings, seed 20261205. Command: `python3 -I chal_every.py result_run1.txt`. The director reran it in a fresh directory: exit 0, output identical apart from the command-line line, no FAIL.
+
+Verdict: no break. One gap: the proof applied Theorem 6, which is stated per site, without saying "vertex by vertex". This is fixed in the text. Two wording points are also applied: "least at t = 5 and t = 6", and the Limitations sentence names the position or vertex law. Exploratory only, not a test of the statement: none of the 32,768 extensions of Corollary 10 by a third bit gives B_7 at V = 0. Of 300,000 random 3-bit runs at t = 7, 12 pass at V = 0 and none passes the exact criterion. Whether 3 bits suffice at t = 7 remains open.
