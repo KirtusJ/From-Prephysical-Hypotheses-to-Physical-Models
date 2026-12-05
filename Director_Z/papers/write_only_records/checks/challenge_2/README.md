@@ -1,0 +1,5 @@
+# Challenge 2 of the manuscript (text at a9a9e10-era, 6 December 2026)
+
+Challenger of this side (same model family), paper text only. Rerun: `python3 -I chal.py results_run3.txt notes.txt` (seed 20261205; numpy 2.5.3, sympy 1.14.0). The director's rerun in a fresh directory gave a byte-identical results_run3.txt. Control: Q_5^0 = {−5: 1/32, −3: 5/32, −1: 1/8, 1: 1/8, 3: 17/32, 5: 1/32}. The failed runs 1 and 2 crashed on harness bugs and are kept.
+
+No kills. Held: Proposition 7 (and the W₀ exclusion is needed: deviation 0.116 with W₀ = rail), Corollary 10, Proposition 11 symbolically in p and C, Proposition 12 by independent enumeration, and Remark 13 (orders 2^32 at t = 4 and 2^42 at t = 5 give correct verdicts on all subgroups; orders 2^3 to 2^6 do not). Also held: the limitations count of 76, Remark 5, Theorems 4, 6 and 9, and the abstract. Wounds, all fixed: (1) Prop 12's "they induce 679" referred to the wrong set; (2) a broken pasted sentence in Prop 11; (3) the intro and Remark 13 cited Remark 5 for the binomial case, so the count of 76 moved into Remark 5; (4) the KS05 attribution was narrowed. The AS08 note had already been resolved in a later commit.

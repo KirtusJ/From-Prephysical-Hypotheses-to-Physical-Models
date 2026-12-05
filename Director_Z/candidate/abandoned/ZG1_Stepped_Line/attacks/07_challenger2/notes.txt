@@ -1,0 +1,26 @@
+ZG1 challenger 2 notes (same model family as author; not independent). 2026-12-05
+STEP 0 CONTROL (by hand, before any program):
+ start (0,+1), theta=pi/2. Tick1: (1,+) gain 1; (-1,-) gain 1. Tick2: from (1,+) phase e^{-i pi/2}=-i:
+ (2,+): -i ; (0,-): -i. From (-1,-) phase +i: (0,+): h(+,-)=+1 -> i ; (-2,-): h(-,-)=-1 -> -i.
+ Four end vertices, one history each, |A|^2=1, w=1/4 each. Site 0 = (0,+)+(0,-) = 1/2 under the square.
+ Count: N=1 at each, c=1/4 each, site 0 = 1/2. ANSWER: 1/2 and 1/2.
+STEP 1 read SPECIFICATION, FORM, OVERVIEW, ANSWERS, MAP only. LEDGER/attacks/function_replay NOT read.
+ Hand analysis before program (hypotheses to test, predicates fixed in zg1_chal2.py docstring):
+ - p=1 one tick from rho0: weight at (x+b,b) = 1/2[rho++ + rho-- + 2 b Re rho((x,+),(x,-))]. So p=1 == count iff
+   Re rho0((x,+),(x,-)) = 0 at every site. Start (|0,+>+|0,->)/sqrt2 should break "p=1 always is the count".
+ - site-only read: W delta_v sits on two different sites, so the site read already makes it vertex-diagonal: from a
+   vertex(-diagonal) start site-read == vertex-read for ANY arc phases (proof, one line). From (|0,+>+|2,->)/sqrt2
+   rail coherence appears at site 1 after tick 1 and survives the site read: weight (2,+) at t=2 = (1-cos2theta)/4 vs 1/4.
+ - complete record in another rail basis: persistent walk, not the count.
+ - (iii) real not necessary: start (|0,+>+i|1,+>)/sqrt2 has K psi = G psi.
+ - FORM S3 "exactly those with the sign of h kept and the slope arbitrary": rail matrix [[1,i],[i,1]]/sqrt2 and gains e^{-iV(x)} are norm-preserving too.
+STEP 2 first run: python3 zg1_chal2.py 20261205  (exit 0, result results_zg1_chal2_seed20261205.json, log run1.log)
+ FAILED and kept: P3c (expected), P3h (expected), P3i (expected), P4i_c_S3_exactly (expected), P4iii_necessity_of_real (expected), P7_monotone (not predicted).
+ HELD: P0 P1 P1b P2 P3a P3b P3d P3e P3f P3g P4i_ab P4ii P4iii_real P5 P5c P6 P7_between P8.
+STEP 3 P7 detail: 109 of 464 (theta,t) cells non-monotone on p step 0.02; none at theta=2pi/8 or 0 for t<=16. First at theta=pi/2: t=7.
+STEP 4 follow-up: python3 zg1_chal2_followup.py (exit 0, results_zg1_chal2_followup.json, run2.log)
+ F1 FAILED (theta=pi/2,t=8: TV rises 0.02122 -> 0.02326 for p 0.432 -> 0.504). F2 FAILED (2pi*4/9,t=15: 0.0347 -> 0.0586, p 0.204 -> 0.336).
+ F3 FAILED: theta=2pi/8 itself is non-monotone at t=18,21,22,23,24. F3b held (theta=0, t<=24). F4 held (min TV 0.996: S7 break condition not empty).
+ F5 held: read-pattern mixture method agrees with density-matrix method to 3e-16.
+STEP 5 only now read LEDGER.md and attacks/04 docstring: its site-only run is start (0,+1) only, p=1, two fields. Ledger "Function" line says Director G5; other files say G4.
+NOT CHECKED: A4, A5, A6, A8 sources; C2 width ratios; C3; S6; quotations in G8/G10/Z5-07/Z5-08; t>24; Lean not used.

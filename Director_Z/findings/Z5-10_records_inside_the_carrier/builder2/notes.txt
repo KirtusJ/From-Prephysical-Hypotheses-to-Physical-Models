@@ -1,0 +1,24 @@
+notes.txt -- builder 2 on Z5-10 Part 2 (same model family as the author; not independent review)
+[step 0] Read only Setting + Part 2 of the README. Work folder created fresh.
+[plan] Control first (site 0, 8 ticks, V=pi x/4). Then:
+ item 1: weights are trigonometric polynomials in the values V(x); characters exp(i d.V) for distinct integer
+   vectors d are linearly independent, so "equal for all V" <=> coefficientwise. Cancellation between different
+   pairs with the same visit-count difference d may refute the converses -> search.
+ item 2: tag = sum over edges of the Pascal lattice; expect #functions = 2^((t^2+t+2)/2) by a gauge argument.
+ item 3: exact arithmetic in Z[zeta_8], TV in Z[sqrt2]/512.
+[step 1] ran: python3 build2.py result.json  (exit 0, 1.5 s)
+ CONTROL P0: site 0 after 8 ticks, V=pi x/4, start (0,+1): 226/256 (history sum == operator simulation, exact).
+ P1 FAILS at t=7 (2 counterexamples in the two-pair family, also at walker-vertex level); none t<=6 in that family.
+   R1: explicit 54-bit word, operator simulation with 5 random V: worst |w - count| = 2.8e-16; 104 classes < 128 histories.
+ P2, P2j hold exhaustively b=1, t<=5 (qualifying = 2^(2t) = functions of the end vertex only). P2r holds, only 10 qualify (weak).
+ P3 holds: rank = (t^2+t+2)/2 for t<=8.
+ P4 FAILS (TV to count not monotone; 8 violations V=0, 5 at V=pi x/4). P6 FAILS. P5 FAILS as stated (kept): adding an even
+   tick usually changes the weights. What is true (seen in table, then proved by hand): |T|>=t-2 always count; at V=pi x/4
+   omitting two ticks j<k with k-j odd still gives the count.
+[step 2] follow-up program build2b.py: Q1 (three-pair family t<=6), Q2 (b=1 exhaustive t=6 for converse ii).
+[step 2 result] python3 build2b.py result_b.json (exit 0, 6.4 s): Q1 FAILS at t=5 (1 subspace, dim K = 1) and t=6 (4); Q2 holds
+ (4194304 functions, 4096 qualify = constant on end vertices, 0 violations).
+[step 3] python3 check_t5.py check_t5.json (exit 0): annihilator word, 29 bits, 28 classes, worst 3.3e-16 over 20 random V.
+[step 4] found by hand the 3-bit word W5 with the same partition; python3 word5.py word5.json (exit 0): W1-W4 hold, worst 4.4e-16.
+[step 5] proofs written in FINDINGS.md (Theorems 7, 8, 9, item 3 P-a, P-b). Converse (ii) left CONJECTURED.
+[step 6] rerun in fresh subfolder rerun/: all four exit 0, result files byte-identical.

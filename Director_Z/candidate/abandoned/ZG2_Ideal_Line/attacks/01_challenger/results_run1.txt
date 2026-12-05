@@ -1,0 +1,27 @@
+argv=['chal.py', '20261205', 'results_run1.txt']
+PASS	P0 control	{-3: 0.125, -1: 0.125, 1: 0.625, 3: 0.125}
+PASS	P1 B1 pathsum=2^{t/2}<v|W^t|v0>, sum=1, unitary	maxdev=8.95e-16 sumdev=5.55e-16 unitdev=4.44e-16
+PASS	P2 B2 count=binomial (vertex start, V random; N_t carries no V)	
+PASS	P3a B3 theta~theta+pi, complex starts on both parities (40 qualify: support -3..3)	maxdev=2.03e-15
+PASS	P3b general V ~ V+pi x	maxdev=1.11e-15
+PASS	P3c real starts theta~-theta (40 real starts)	maxdev=0.00e+00
+PASS	P3d complex starts theta vs -theta differ somewhere (expected)	maxdev=4.882e-01
+PASS	P3e theta vs theta+pi/2 differ from vertex start (expected)	maxdev=4.127e-01
+FAIL	P3x (info, not fixed in advance) theta vs pi/2-theta from vertex start equal?	maxdev=4.127e-01
+PASS	P4a B8 formula, 200 starts (mixed/pure), random V, t=1..6	maxdev=3.89e-16
+PASS	P4b iff: r=0 -> count	qualifying r=0 starts=100, maxTV=5.91e-16
+PASS	P4b iff: r!=0 -> not count at every t=1..6	r!=0 starts=100, minTV=1.051e-02
+PASS	P4d site-only read == vertex read from single vertex (5 potentials x 2 rails, t<=6, full state)	maxdev=0.00e+00
+PASS	P4e site-only read differs from vertex read for start (|0,+>+|2,->)/sqrt2 (r=0, two sites) (expected)	maxdev=2.500e-01
+PASS	P4f X-basis complete record: different position distribution for some start (existential)	maxdev=2.870e-01
+PASS	P4g Y-basis complete record: SAME position distribution as vertex read, all 200 starts, t=1..6	pos maxdev=6.11e-16; state maxdev at t=3=7.482e-02
+PASS	P5 D2 agree t=1..3 position level	
+PASS	P5 D2 agree t=1..3 vertex level	
+PASS	P5 D2 t=4 differ, site -2 6/16 vs 4/16, TV 1/8	square={-4: '1/16', -2: '3/8', 0: '3/8', 2: '1/8', 4: '1/16'} count={-4: '1/16', -2: '1/4', 0: '3/8', 2: '1/4', 4: '1/16'} TV=1/8 irr={4: 0, 2: 0, 0: 0, -2: 0, -4: 0}
+PASS	P5 D2 t=8 origin 226/256 vs 70/256	square0=113/128 (x256=226) count0=35/128 irr0=0 full={-8: '1', -6: '6', -4: '6', -2: '2', 0: '226', 2: '6', 4: '6', 6: '2', 8: '1'}
+PASS	P5 info: start (0,-1), t=8 origin x256	226
+PASS	P5b theta=0 first difference at tick 3	3
+PASS	P5c grid k*pi/24: first diff is tick 3 except k=6 mod 12	k with first diff !=3: {6: 4, 18: 4, 30: 4, 42: 4}
+PASS	P6 D3 N_t independent of V; theta=pi == theta=0 from 20 random complex starts	maxdev=3.75e-16
+PASS	P7 B5 norms on section-1 W, m<=12, all coprime n	instances=46 fails=[]
+PASS	P7 info: opposite-sign norms (m,n,value)	[(2, 1, np.float64(2.0)), (4, 1, np.float64(2.0)), (8, 1, np.float64(2.0)), (1, 1, np.float64(2.0)), (3, 1, np.float64(2.0))]

@@ -1,0 +1,86 @@
+== P0 control: Q_4^0
+{-4: '1/16', -2: '1/8', 0: '1/8', 2: '5/8', 4: '1/16'}
+== P1 tag formula vs state vector
+P1 max |P_sim - P_tag| = 3.3306690738754696e-16 PASS
+== P2 Thm 3(a)
+t=2 g-count=64 pairs=0 violations=0 PASS
+t=3 g-count=4096 pairs=2 violations=0 PASS
+t=4 g-count=300 pairs=12 violations=0 PASS
+t=5 g-count=300 pairs=54 violations=0 PASS
+t=6 g-count=300 pairs=220 violations=0 PASS
+t=7 g-count=60 pairs=860 violations=0 PASS
+t=8 g-count=60 pairs=3304 violations=0 PASS
+== P3 Thm 3(b) ranks
+t=2 rank tags=4 claim=4 rank kappa=0 plaquettes=0 claim=0 endvertex-dim=4 PASS
+t=3 rank tags=7 claim=7 rank kappa=1 plaquettes=1 claim=1 endvertex-dim=6 PASS
+t=4 rank tags=11 claim=11 rank kappa=3 plaquettes=3 claim=3 endvertex-dim=8 PASS
+t=5 rank tags=16 claim=16 rank kappa=6 plaquettes=6 claim=6 endvertex-dim=10 PASS
+t=6 rank tags=22 claim=22 rank kappa=10 plaquettes=10 claim=10 endvertex-dim=12 PASS
+t=7 rank tags=29 claim=29 rank kappa=15 plaquettes=15 claim=15 endvertex-dim=14 PASS
+t=8 rank tags=37 claim=37 rank kappa=21 plaquettes=21 claim=21 endvertex-dim=16 PASS
+t=9 rank tags=46 claim=46 rank kappa=28 plaquettes=28 claim=28 endvertex-dim=18 PASS
+== P4 static fluxes (kappa independent of s at each y)
+t=3 fluxes=2 static-in-time=2
+t=4 fluxes=8 static-in-time=8
+t=5 fluxes=64 static-in-time=32
+t=6 fluxes=1024 static-in-time=128
+== P5 Thm 4 equivalences
+t=3 one-bit registers=2 truth-tuples (i,ii,iii,iv)->count {(True, True, True, True): 1, (False, False, False, False): 1} PASS
+t=3 two-bit registers=4 truth-tuples {(True, True, True, True): 1, (False, False, False, False): 3} PASS
+t=4 one-bit registers=8 truth-tuples (i,ii,iii,iv)->count {(True, True, True, True): 1, (False, False, False, False): 7} PASS
+t=4 two-bit registers=64 truth-tuples {(True, True, True, True): 1, (False, False, False, False): 63} PASS
+t=5 one-bit registers=64 truth-tuples (i,ii,iii,iv)->count {(True, True, True, True): 1, (False, False, False, False): 63} PASS
+t=5 two-bit registers=4096 truth-tuples {(True, True, True, True): 1, (False, False, False, False): 4095} PASS
+t=6 one-bit registers=1024 truth-tuples (i,ii,iii,iv)->count {(True, True, True, True): 1, (False, False, False, False): 1023} PASS
+t=6 two-bit registers=3000 truth-tuples {(False, False, False, False): 3000} PASS
+== P6 Thm 4 proof steps
+t=3 step violations=0 [] PASS
+t=4 step violations=0 [] PASS
+t=5 step violations=0 [] PASS
+t=6 step violations=0 [] PASS
+t=7 step violations=0 [] PASS
+t=8 step violations=0 [] PASS
+t=9 step violations=0 [] PASS
+== P7 Remark 5
+t=3 nonzero fluxes=1 invisible at V=0: position=0 vertex=0
+t=4 flux{(2,-1)}: P=Q_4^0 position True vertex True tag nonconstant at some end vertex True
+t=4 nonzero fluxes=7 invisible at V=0: position=1 vertex=1
+t=5 nonzero fluxes=63 invisible at V=0: position=1 vertex=1
+t=6 nonzero fluxes=1023 invisible at V=0: position=7 vertex=7
+== P8 Thm 6 d=0 classes
+t=1 groups with >=2 histories=0 pair sign products=[]
+t=2 groups with >=2 histories=0 pair sign products=[]
+t=3 groups with >=2 histories=0 pair sign products=[]
+t=4 groups with >=2 histories=0 pair sign products=[]
+t=5 groups with >=2 histories=2 pair sign products=[-1, 1]
+t=6 groups with >=2 histories=8 pair sign products=[-1, 1]
+t=7 groups with >=2 histories=24 pair sign products=[-1, 1]
+t=8 groups with >=2 histories=52 pair sign products=[-1, 1]
+t=9 groups with >=2 histories=116 pair sign products=[-1, 1]
+t=10 groups with >=2 histories=224 pair sign products=[-1, 1]
+t=3 distinct partitions from <=2-bit registers=2 criterion==direct 2, disagree 0 PASS
+t=4 distinct partitions from <=2-bit registers=15 criterion==direct 15, disagree 0 PASS
+t=5 distinct partitions from <=2-bit registers=715 criterion==direct 715, disagree 0 PASS
+P8 partitions where only d=0 terms are nonzero (d=0 matters): 0 []
+P14 registers with P=B_t at V=0 but not every V: 7 [(5, 43, 47), (5, 59, 63), (5, 59, 61), (5, 41, 61), (5, 47, 59)]
+== P9 Thm 9
+classes 28 vertex law binomial-count at every V: True
+merged ((1, 1), 2) [(1, -1, 1, -1, 1), (1, -1, -1, 1, 1)] sign -1 d (0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+merged ((-1, -1), 2) [(1, -1, 1, -1, -1), (1, -1, -1, 1, -1)] sign 1 d (0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+merged ((1, 1), 1) [(-1, 1, 1, -1, 1), (-1, 1, -1, 1, 1)] sign 1 d (0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+merged ((-1, -1), 1) [(-1, 1, 1, -1, -1), (-1, 1, -1, 1, -1)] sign -1 d (0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+== P10 Prop hidden: exact difference quantum-classical per outcome, split coefficients
+outcome (-1, -1) mask 1: (1-p) * {(0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0):-1, (0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0):-1} / 16  [sites -5..5]
+outcome (-1, -1) mask 2: p * {(0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0):1, (0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0):1} / 16  [sites -5..5]
+outcome (1, 1) mask 1: (1-p) * {(0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0):1, (0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0):1} / 16  [sites -5..5]
+outcome (1, 1) mask 2: p * {(0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0):-1, (0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0):-1} / 16  [sites -5..5]
+== P11 Prop full rail record, random rho
+P11 max formula error 2.220446049250313e-16 min |P - B_t*q| over trials (r!=0) 0.00854428616393623 PASS
+== P12 Prop bits
+P12 registers=1099 violations=0 PASS
+== P13 partitions generated by <=3 pair regions, binomial at every V
+t=2 distinct region masks=0 subspaces=0 binomial(position) Z=0 partitions=0 binomial(vertex) Z=0
+t=3 distinct region masks=1 subspaces=1 binomial(position) Z=0 partitions=0 binomial(vertex) Z=0
+t=4 distinct region masks=5 subspaces=12 binomial(position) Z=0 partitions=0 binomial(vertex) Z=0
+t=5 distinct region masks=18 subspaces=385 binomial(position) Z=1 partitions=1 binomial(vertex) Z=1
+t=6 distinct region masks=60 subspaces=17355 binomial(position) Z=4 partitions=4 binomial(vertex) Z=4
