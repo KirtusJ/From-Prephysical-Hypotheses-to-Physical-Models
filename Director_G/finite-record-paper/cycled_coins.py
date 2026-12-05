@@ -29,3 +29,30 @@ if __name__ == "__main__":
     print("coins first_deviation site quantum_numerator classical_numerator denominator")
     for count in range(1,13):
         print(*check(count))
+
+def quarter_turn_control(m):
+    """A single phase on departures from +1, at the first recycled collision."""
+    state = {(0, 0): (1, 0)}
+    for tick in range(m+2):
+        bit = 1 << (tick % m)
+        updated = {}
+        for (x, coins), (real, imag) in state.items():
+            if x == 1:
+                real, imag = imag, -real
+            for direction in (1, -1):
+                key = (x+direction, coins & ~bit if direction == 1 else coins | bit)
+                sign = -1 if direction == -1 and coins & bit else 1
+                a, b = updated.get(key, (0, 0))
+                updated[key] = a + sign*real, b + sign*imag
+        state = updated
+    position = Counter()
+    for (x, _), (real, imag) in state.items():
+        position[x] += real*real + imag*imag
+    t = m+2
+    assert position == {2*k-t: comb(t,k) for k in range(t+1)}
+
+
+if __name__ == "__main__":
+    for count in range(1,13):
+        quarter_turn_control(count)
+    print("Single-site quarter-turn restores the binomial law at M+2 for M=1..12.")
