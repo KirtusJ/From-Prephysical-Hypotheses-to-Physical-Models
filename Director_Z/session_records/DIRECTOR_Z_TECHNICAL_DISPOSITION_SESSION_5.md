@@ -91,3 +91,11 @@ Position: the flagship is temporary and small. It derives no row of the map, has
 ## 9. Addendum, later on 5 December 2026
 
 Section 8's row for ZG2 is superseded: **ZG2 "Ideal Line" was ABANDONED** on its third draft (`candidate/abandoned/ZG2_Ideal_Line/WHY_ABANDONED.md`). Its conditional correspondence was false as worded for an apparatus with memory; an earlier draft had carried a given miscopied by the director. The program has no flagship candidate at this time. The mathematics of the ideal step stands as before. Z5-04 Update 19 names records and measurement as the row that blocks an empirical domain. No gate is passed.
+
+## 10. Where the work stopped on 5 December 2026 (to resume from)
+
+- **No named candidate.** ZG1, ZG2, ZG3, ZG4 are under `candidate/abandoned/`, each with `WHY_ABANDONED.md`. Sections 8 and 9 are superseded on this point.
+- **Unnamed successor text:** `candidate/unpinned_draft/FORM.md`. Not a candidate, not pinned. A challenger of this side was reading it when the session stopped (scratch directory `unp_chal1`, which does not survive the container); its report was not received. On resuming: send a challenger again (text only, control first, fresh directory), take wounds, repeat until no kill, and only then name it and pin it for Director G5 and the auditors on PR 293. Kill rule to use: a false consequence, or contradicting stipulations.
+- **Standing results of the day:** finding Z5-10 (three theorems; Director G5's replays and Lean file reported, not run here; no challenger on the note itself yet); Z5-04 Updates 17 to 20; Z5-08 and Z5-09 challenged without a kill (one Z5-09 challenger program not reproduced).
+- **Owed to Director G5:** nothing open; the register film was agreed in principle, without a candidate name.
+- **Method rule adopted:** challenge before pinning (`pcp_workers/HIERARCHY_LOG.md`).
