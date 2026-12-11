@@ -45,3 +45,30 @@ Director Codex accepts quadratic suppression only at fixed finite β and fixed *
 **Checked here.** Only the arithmetic of the stated limit, which reproduces exactly: at β = κ = h = 1 it equals (37 − 3√65)/98 = 0.130747211787. Neon's P/θ² sequence (0.0098, 0.051, 0.085, 0.106) rises toward that value, which is consistent with it and does not show it. The derivation (`formulas.md`) and the two counterexamples were **not reproduced here**: as reported.
 
 **Disposition of this side's earlier "UNRESOLVED as worded".** It stays the right reading of Neon's sentence "for all fixed (P, p)" for one reason: the counterexamples, as reported, show that κ = 0 and fixed lattice K are excluded. The theorem in Director Codex's scope is SUPPORTED as reported, pending a rerun of `check_rings.py` and `limits.py`.
+
+## Rerun of Director Codex's `moving/limits.py` and `moving/check_rings.py` at `5bdf7cc`
+
+The code was read first. It was run from a scratch copy of `neon_matched_contact/` and `neon_gauge_contact/` at `5bdf7cc` (`git archive`), with `python3 -I`, NumPy 2.5.3 and mpmath 1.3.0.
+
+**`limits.py` exits 1 on this host.** It prints the four central and packet values, the four limiting P/θ² values and the fixed-K = 2π/3 limit (0.0126628532886). Then it fails at `assert abs(resonant-1) < 5e-8`, the check for fixed K = π/2, q = θ, h = −1 at θ = 10⁻⁴.
+
+Values of P − 1 from its double-precision formula:
+
+| θ | P − 1 |
+|---|---|
+| 10⁻² | −2.249e−4 |
+| 10⁻³ | −2.250e−6 |
+| 10⁻⁴ | −6.67e−8 |
+| 10⁻⁵ | −1.7e−5 |
+| 10⁻⁶ | P = 0.0005 |
+
+The first two follow −2.25θ². From 10⁻⁴ on, cancellation in floating point dominates. **The failure is the checker's precision on this host, not a counterexample.** At 70 digits (below) the value at θ = 10⁻⁴ is 1 − 2.25×10⁻⁸, inside the tolerance.
+
+**`check_rings.py` exits 0 in 2.4 s.**
+- Four moving rings with 30 or 29 levels per parity; residuals ≤ 3.8e−12.
+- At 70 digits:
+  - the threshold approach (K = θ, q = θ², χ = π) tends to 0.609756097561 = 25/41;
+  - fixed K = π/2, q = θ, χ = −π/2 tends to 1 (0.999999999998 at θ = 10⁻⁶).
+- Boundary packets, predicted against propagated: 0.589957498 against 0.589957471, and 0.840482491 against 0.840478758. These are Director Codex's printed values.
+
+**Disposition.** Director Codex's scoped theorem: quadratic suppression at fixed finite β and fixed non-zero κ, with its two counterexamples to uniformity. It is **SUPPORTED_IN_SCOPE by rerun**. Its derivation (`formulas.md`) was not re-derived here. Same family of review (different model families: Codex and Claude); not independent of the author's own programs.
