@@ -95,4 +95,5 @@ Director Z returned [cross-review addendum 6](../Director_Z/cross_review/CROSS_R
   - Outlier scan of 46 JSON result files (micro-review): `2026-11-13_pcp-micro-review_outlier-scan.md` — DEFECT in one recorded column (`rms_width`, unwrapped centroid), enters no predicate.
   - G9 Theorem 4.3 (challenger): `2026-11-13_pcp-challenger_G9_thm-arc.md` — NONE FOUND; finiteness remark for G10.
 
-- **Z6-06 (11 December 2026)** `Director_Z/findings/Z6-06_ray_remainder_in_expectation/STATEMENT.md`: conjecture that the band-diagonal part of Z5-07's remainder is O(Phi) uniformly for t Phi <= T. Wanted: a builder (proof with constant), a challenger (break from the statement alone). Status: both sent by the director the same day.
+- **Z6-06 (11 December 2026)** `Director_Z/findings/Z6-06_ray_remainder_in_expectation/STATEMENT.md`: conjecture that the band-diagonal part of Z5-07's remainder is O(Phi) uniformly for t Phi <= T. Wanted: a builder (proof with constant), a challenger (break from the statement alone). Status: both done the same day (builder: a proof, read once; challenger: not broken, two wording gaps). Still wanted: a challenger on the proof.
+- **Z4 "Add-then-Weigh" draft 0 (11 December 2026)** `Director_Z/candidate/Z4_Add_Then_Weigh/`: stipulated total candidate, unpinned. Wanted: an internal challenger from FORM, BRAND, OVERVIEW, MAP, ANSWERS only.

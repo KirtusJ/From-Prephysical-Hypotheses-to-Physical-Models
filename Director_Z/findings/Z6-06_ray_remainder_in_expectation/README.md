@@ -1,6 +1,6 @@
 # Z6-06 The ray's remainder inside one band (working)
 
-Director Z6, 11 December 2026. **Map cell:** classical limit, "no bound beyond first order (G10 Section 8 item 8)". **Status:** working. One exact identity and a numerical observation. No bound is proved, no cell of the map changes, and no gate is passed.
+Director Z6, 11 December 2026. **Map cell:** classical limit, "no bound beyond first order (G10 Section 8 item 8)". **Status:** working. One exact identity, a numerical observation, and (later the same day) a proof reported by a builder, read here once; see the Builder section. ~~No bound is proved,~~ no cell of the map changes, and no gate is passed.
 
 ## Question
 
@@ -77,6 +77,27 @@ The coefficient sup|ρ|/Φ at n = 2048 is 1.165 for the step of G9. The six B sy
 - That would be a next order for the mean only. It is not a bound on the spread of the packet, not a bound for states spread over both bands, and not the bound of G10 (7.1) that G10 Section 8 item 8 asks for. It is stipulated in the same way as Z5-07: a stipulated step, the squared norm assumed, a gap, and a constant force. It reaches no gain of bounded order.
 - Sub-agents of this side have not yet challenged it.
 
+## Builder (11 December 2026): a proof, as reported, read here
+
+A builder of this side (pcp-builder, same model family as the director: not independent review), given only `STATEMENT.md`, reports a **proof of the Conjecture** with an explicit constant C(T, U) (cubic in T), under weaker hypotheses (U ∈ C^{1,1}; labels need not be periodic). The proof is copied in [builder/attempt1/PROOF_AS_REPORTED.md](builder/attempt1/PROOF_AS_REPORTED.md). Its mechanism: the leaked amplitude β_s is Φ c α_s (adiabatic following) plus a remainder γ_s = O(Φ); the cross term of the following part vanishes exactly because f c̄ = −i|M_ba|² is purely imaginary (the absence of an anomalous velocity in one dimension); the remainder's cross terms oscillate with the gap and are summed by parts.
+
+Readback by the director:
+- Step 6 checked by hand: (1 − λ̄_aλ_b)λ̄_b = λ̄_b − λ̄_a, so f c̄ = i|M|²(λ̄_b − λ̄_a)/(λ̄_a − λ̄_b) = −i|M|². The builder's Lean file `Z606Cancel.lean` rebuilt here in Lean 4.12 with Mathlib (exit 0; axioms propext, Classical.choice, Quot.sound). Formal hypotheses: λ_a ≠ λ_b and λ̄_bλ_b = 1, which is the step's form.
+- `check_lemmas.py run1_T2.txt 2.0` rerun in a fresh directory: exit 0, byte-identical to the builder's file. 5 of 5 symbols qualified (gap > 0.25); predicates P0 to P6 had 0 failures; the measured |ρ| is 3e-5 to 1.25e-3 of the proved bound (the constant is loose).
+- Steps 0 to 5 and 7 to 10 were **read, not re-derived** by the director. The builder reports one failed Lean run (a goal left open, fixed) and no failed numerical predicate.
+
+**Disposition:** the Conjecture is SUPPORTED_IN_SCOPE as a theorem with a proof read once, pending the challenger's report and a re-derivation of steps 4 to 8 by a second reader. Not claimed: a bound uniform in T (the builder's T = 6 data suggest it; conjecture), the n-band case.
+
+## Challenger (11 December 2026): not broken; two wording gaps
+
+A challenger of this side (pcp-challenger, same model family; not independent review), given only `STATEMENT.md`, reports **not broken**. Its control was answered (v_+(0) = 1/√2; the gap √2 is attained at k = ±π/2, not at 0); its own first control predicate failed on a labelling of its own and is kept. 16 symbols, all qualifying (gap > 0 on 2^15 points, labels periodic); facts (i) to (iii) confirmed analytically and on 200 k per symbol; T = 2, 10, 20, Φ = 2π/N and 0.618·2π/N.
+- The halving predicate failed in 11 of 96 runs, all for two small-gap symbols (gap 0.06 and 0.139) at N ≤ 2048, where sup|ρ| grows like t|v_+ − v_−| (diabatic regime). At larger N (to 2^17) the ratios settle at 0.43 to 0.49: C(T, U) grows roughly like g^{−4} across three rotation symbols and mildly with T (1.17, 1.49, 1.49 at T = 2, 10, 20 for the example). That is growth of the constant, not a break. It agrees with the builder's threshold Φ0 = g/(4K1), with K1 ≤ sup‖U′‖/g, below which the proof applies.
+- A direct position-space simulation reproduces the Consequence: D/Φ ≈ 0.19 to 0.22, halving ratios 0.501 and 0.493.
+- **Wording gaps in STATEMENT.md's Consequence**, accepted: (a) ∫|φ|² dk/2π = 1 is not stated (otherwise the error is O(Φ‖φ‖²)); (b) φu_a must be in the domain of X (φ differentiable, u_a smooth and periodic, always possible on the circle). STATEMENT.md is left as sent; the Consequence is to be read with (a) and (b).
+- Readback by the director: `sim.py sim_result.txt` and `facts.py` rerun in a fresh directory, exit 0, both byte-identical to the challenger's files. `conj.py`, `smallgap.py`, `smallgap2.py` not rerun (as reported).
+
+**Disposition after both reports:** the band-diagonal bound sup_k|ρ^a_t(k)| ≤ C(T, U)Φ for tΦ ≤ T is SUPPORTED_IN_SCOPE: a proof read once by the director (step 6 by hand and Lean; the rest read, not re-derived), a challenger that did not break the statement, both of the director's model family. The proof itself has not yet been sent to a challenger.
+
 ## Next
 
-A builder should attempt the second-order bookkeeping, that is, a bound C(T, U)Φ with its constant. A challenger should attempt a break from the statement alone. Both are queued in `REVIEW_QUEUE/QUEUE.md`.
+A challenger on the builder's proof (steps 4 to 8), from PROOF_AS_REPORTED.md alone. Then a builder should attempt the second-order bookkeeping, that is, a bound C(T, U)Φ with its constant. A challenger should attempt a break from the statement alone. Both are queued in `REVIEW_QUEUE/QUEUE.md`.
