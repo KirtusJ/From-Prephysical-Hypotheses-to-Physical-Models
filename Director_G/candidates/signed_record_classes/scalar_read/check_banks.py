@@ -71,6 +71,41 @@ def phase_cycle():
     print("Four phase settings, square:",square,"count:",count,"elementary (+++) floor:",min(floor))
 
 
+def unequal_pair_control():
+    def contrast(x,y):
+        return Q(2*x*y,x*x+y*y)
+    pairs = [contrast(1,-2),contrast(-2,4),contrast(4,1)]
+    assert pairs == [Q(-4,5),Q(-4,5),Q(8,17)] and sum(pairs) == Q(-96,85)
+    # The stationary point is the unique positive zero of h^3+2h^2-2.
+    lo,hi = Q(0),Q(1)
+    for _ in range(80):
+        mid = (lo+hi)/2
+        if mid**3+2*mid**2 < 2:
+            lo = mid
+        else:
+            hi = mid
+    assert lo**3+2*lo**2 < 2 < hi**3+2*hi**2
+    # h^2/(2-h^2) increases on [0,1]. Enclose the two terms independently.
+    lower = 2*lo-hi**2/(2-hi**2)
+    upper = 2*hi-lo**2/(2-lo**2)
+    assert Q("1.13488449773624590353") < lower <= upper < Q("1.13488449773624590354")
+    print("Unequal fixed strengths, exact example",sum(pairs),"sharp maximum of minus sum",float(lower))
+    # A source can keep its law independent of the setting while violating the
+    # fixed-ratio premise. All three *mean* single-arm intensities still agree.
+    source = [(-2,1,1),(1,-2,1),(1,1,-2)]
+    mean = lambda values: sum(values,Q(0))/3
+    strength = [mean(row[i]**2 for row in source) for i in range(3)]
+    assert strength == [2,2,2]
+    for i,j in ((0,1),(0,2),(1,2)):
+        cross = mean(row[i]*row[j] for row in source)
+        assert 2*cross/(strength[i]+strength[j]) == Q(-1,2)
+    settings = [(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)]
+    rates = [mean(Q(sum(v*b for v,b in zip(row,signs))**2,18) for row in source) for signs in settings]
+    assert rates == [0,Q(4,9),Q(4,9),Q(4,9)]
+    print("Varying source ratios, equal mean intensities: all pair and named Fourier rates reproduced.")
+
+
 if __name__ == "__main__":
     calibration()
     phase_cycle()
+    unequal_pair_control()
