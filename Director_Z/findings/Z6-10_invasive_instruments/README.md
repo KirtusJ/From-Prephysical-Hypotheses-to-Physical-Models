@@ -63,7 +63,7 @@ Arithmetic is exact, in Gaussian integers.
 
 - The instruments are controlled by position only, on one walk, N = 3, T = 5.
 - Theorems A and B are general but proved by the director only.
-- Whether every state change is visible to some class evolution followed by an end read is not shown.
+- ~~Whether every state change is visible to some class evolution followed by an end read is not shown.~~ Answered by Theorem C below, for a step chosen after the instrument (not for the carrier's own fixed step).
 - ~~A challenger is owed.~~ Challenged once (attempt 1).
 
 ## Challenger, attempt 1 (separated same-family agent, statement text only)
@@ -92,3 +92,32 @@ The agent answered its control first and correctly (H*H = 2I). Its program `chal
 - registers read by later walker steps;
 - instruments controlled by another register;
 - d = 3 on Z₅.
+
+## Theorem C: every change is visible to one class step and an end read (the open limit, answered)
+
+**Statement (proof by the director).** Let the walker's vertex set have even size; every coined walker's (x, c) set does. If an instrument changes the walker's state (ρ′ ≠ d_r ρ), then there is one class step of degree 2 that sees the change when it is followed by the square read at one end vertex u. That step pairs u with a vertex v through B = [[1, g], [1, −g]], with g ∈ {1, i}, and pairs every other vertex through H. Combined with Theorem B: **under the square, an instrument is invasive for some later class step and end read exactly when its record is not constant on the occupied support. Under the count it never is (Theorem A).**
+
+*Proof.*
+1. The diagonal blocks are unchanged: P_x ρ′ P_x = d_r P_x ρ P_x, because ⟨C_x r₀|C_x r₀⟩ = d_r. So some entry (u, v) with u and v at different positions changes, by Δ ≠ 0.
+2. After B, the unnormalised weight at u is ρ_uu + ρ_vv + 2 Re(g·ρ_{uv}′), with the sign convention fixed by B. The two diagonal terms scale by d_r, so the difference from d_r times the read without the instrument is 2 Re(g Δ).
+3. One of g = 1 and g = i makes this non-zero.
+4. The blocks on the other pairs do not touch u.
+5. B and H have two unit gains per column and orthogonal columns, so the step is in the class. ∎
+
+**Check.** `programs/visible.py` (`runs/visible_run1`, 40 s) and `programs/visible_followup.py` (`runs/visible_followup_run1`, 84 s). Both were rerun in fresh directories with byte-identical results. The cases:
+- 77,824 cases in all (68,992 change the state, 8,832 do not): all of F1 from start (0, 0) at t = 1 and 2, and all of F2 from every start at t = 0 to 3;
+- 30 pairing steps applied to the actual joint state.
+
+| | Predicate | Result |
+|---|---|---|
+| Q1 | every changed case is seen by some (u, v, g) | pass |
+| Q2 | no unchanged case is seen | pass |
+| Q3 | all 30 steps are in the class | pass |
+| Q4 | control: same-position pairings never see a change | pass |
+| Q5 | count: no step sees a change | passed, but **the loop broke at the first step that saw the square difference, so Q5 covered fewer steps than its wording said** (found on reading the code after the run) |
+| Q5b | the same with no break: all 30 steps, all cases | pass |
+
+**Scope.**
+- The step that reveals the change is chosen after the instrument and depends on it. It is not the carrier's own fixed step: run1's P5 found one read of the fixed walk at which no instrument was visible.
+- For a vertex set of odd size, no degree-2 class step exists. Two columns of such a step share zero or two rows, so the vertices pair up. Theorem C does not cover that case.
+- Theorem C is proved by the director only. A challenger is owed.

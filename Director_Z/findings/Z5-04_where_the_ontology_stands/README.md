@@ -384,3 +384,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 63, 11 December 2026 (Z6). Z6-10 Theorem C (self-checked, challenger owed).** Any change an instrument makes to the walker's state is seen by one degree-2 class step chosen after it, followed by one end-vertex read. Checked exactly in 77,824 cases. The count check first covered fewer steps than its wording said; that was corrected with a full-coverage rerun.
+
+On the class, then:
+- **Under the square:** an instrument is invasive for some later class step and end read exactly when it records something on the occupied support.
+- **Under the count:** no instrument is ever invasive.
+
+This is the sharpest form yet of the count-against-square split on the records row: the count is the rule under which recording never disturbs. It is not a reason to prefer either rule. The Leggett–Garg experiments (Robens et al.) would bear on the choice only through a correspondence the program does not have (OP-09). No cell closes.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
