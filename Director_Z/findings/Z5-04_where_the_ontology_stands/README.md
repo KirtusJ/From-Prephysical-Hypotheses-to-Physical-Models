@@ -509,3 +509,12 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves: visibility is not a reason for count against square, and it gives no effect size.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 78, 11 December 2026 (Z6). Records row and rule row: Z5 candidate preparation, G3 and first G4 checks; Z6-12 challenged.** No cell moves.
+- **Z6-12.** The tick-1 reduction was challenged once and not broken. It was rerun here, byte-identical. There is one gap of wording: the criterion needs at least one α ≠ 0, and there are 0 cases without one. T ≤ 4 suffices on that class (measured, not proved).
+- **Z5 G3.** Twelve objections are mapped (`Director_Z/candidate/Z5_Gram_Records/CASE_G3.md`).
+- **Z5 G4.**
+  - S2's records are closed in the class when each register step has one degree: proved, and enumerated over 491,520 triples.
+  - F3's tick bound is N² − 1, with N the walker's dimension; this side's summary had the degree, and is corrected.
+  - The class's own F₃ read separates the cube-root state from the real mixture (3I − J)/6.
+  - Real rivals on a doubled space remain. The question goes to independent-source networks, the setting where Renou et al. (arXiv:2101.10873, abstract read) separate real from complex quantum theory. This now bears on the composition row.

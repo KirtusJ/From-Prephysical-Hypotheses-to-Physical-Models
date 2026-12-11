@@ -71,3 +71,17 @@ Director Z6, 11 December 2026. **Map cell:** records row (Z6-10's open limit). T
 - A4: the invisible ambient direction gives a principal minor of −ε², so it is not a state.
 
 **Standing.** The theorem is proved by the auditor (another session of the same family) and its proof was read here. No separate challenger and no Lean. It is short enough to formalize.
+
+## Challenger, attempt 1 (separated first pass, same model family; read back 11 December 2026)
+
+Files: `challenger/attempt1/` (chal.py, chal2.py, notes.md, result2.txt).
+- **Rerun here.** `python3 -I chal2.py result2.txt` in a fresh directory: exit 0 in 44 s, byte-identical to the challenger's result2.txt (sha256 `112f163c…2be7`).
+- The challenger's chal.py was killed after 12 minutes and wrote no result. That is recorded in its notes and kept.
+- **Control.** The challenger answered |1 + 0.5i|² = 1.25 first.
+- **Verdicts.**
+  - The steps of the tick-1 reduction (1), (2), (3) and (5) hold, and the counts are reproduced: 294,912 cases, of which 208,896 have no invisible change, 86,016 have an invisible change that is unreachable, and 0 have one that is reachable.
+  - The count of 73,728 carriers is also derived by hand: columns pair onto complementary supports, giving 3 × 6 × (16 × 4)².
+  - **One gap of wording, in (4).** The criterion assumes at least one non-zero α. If every α is zero, every change is invisible. That case has 0 instances on this class. The reduction is to be read with "at least one α_{T,y} ≠ 0".
+  - **The bound is loose.** On this class the rank never rises after T = 4 (checked to T = 40). The value 4 is measured on these carriers and is not proved in general.
+- **Not checked by the challenger:** mixed registers, instruments not of the form W, larger carriers, and Lean.
+- No predicate failed in its run 2. **Standing:** challenged once, not broken. ACR14's theorem (above) is still the general statement.
