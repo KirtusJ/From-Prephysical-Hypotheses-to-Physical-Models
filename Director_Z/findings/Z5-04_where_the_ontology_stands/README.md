@@ -518,3 +518,10 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
   - F3's tick bound is N² − 1, with N the walker's dimension; this side's summary had the degree, and is corrected.
   - The class's own F₃ read separates the cube-root state from the real mixture (3I − J)/6.
   - Real rivals on a doubled space remain. The question goes to independent-source networks, the setting where Renou et al. (arXiv:2101.10873, abstract read) separate real from complex quantum theory. This now bears on the composition row.
+
+**Update 79, 11 December 2026 (Z6). Composition row and rule row (S4 against real rivals): a class network beats the real-quantum network bound** (self-checked; no challenger). No cell moves.
+- The network uses single class steps with 24th-root gains: two sources (Φ⁺ rotated by one two-vertex step), Bob's Bell read, and two-vertex local reads.
+- It gives T = √(30 + 12√6) ≈ 7.7067 for the functional of Renou et al. (arXiv:2101.10873, read). That is above their bound for real quantum theory with independent sources, T ≤ 7.6605 (a numerical SDP; as reported).
+- The comparison is decided in rationals. At 8th, 12th and 16th roots the same family stays below the bound, at 7.6569 or less.
+- **Conditional** on writing the sequence on one clocked carrier. It does not touch a real model with a joint source, or the count.
+- `Director_Z/candidate/Z5_Gram_Records/G4/README.md`.

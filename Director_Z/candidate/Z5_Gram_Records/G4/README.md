@@ -52,8 +52,47 @@ So O1 moves to the composition row. S4's separation from real rivals needs eithe
 
 State: **O1 narrowed, open.**
 
+## O1, network form: a separation from real rivals with independent sources, written in single class steps (self-checked)
+
+**Source.** Renou et al., arXiv:2101.10873, PDF read on 11 December 2026: main text pp. 4–5 and Supplementary Section E, which gives the sources, observables, functional T (E3) and Theorem 3. Theorem 3, as the paper states it: for any distribution with a real-quantum decomposition (E1), whatever the dimension, T ≤ 7.6605. That decomposition allows independent real sources, real measurements and shared randomness. The bound is the solution of a semidefinite program solved numerically (Mosek), and the paper says it is not known to be tight. It was not recomputed here, so it is used **as reported**. No search for a correction or erratum was made.
+
+**Question.** Is there a network whose sources, joint read and local reads are each one class step of S1 with root-of-unity gains, followed by the end read, and whose T exceeds 7.6605?
+
+**Programs** (`programs/`; every run is repeated in a fresh directory and the two are byte-identical):
+
+| Program | Run | Predicates | Result |
+|---|---|---|---|
+| `network_T.py` | net_run1 | R1 FAILED, kept: the checker multiplied by p(b) twice. R2, R3 pass | not used |
+| `network_T_v2.py` | net2_run1 | R1 (the paper's ideal 6√2 is reproduced), R2, R3 | sources Φ⁺, two-vertex reads with no rotation: max T = 6, 6.5, 4 + 2√2, 6.732, 4 + 2√2, 4 + 2√2, 4 + 2√2 at M = 4, 6, 8, 12, 16, 24, 48 |
+| `network_rot.py` | rot_run1 | N1, N3 | over-approximation: a pole and a full great circle per party, any relative rotation. 400 Nelder–Mead starts give 7.7277; this is a sampled lower estimate of that supremum |
+| `network_class.py` | cls_run1 | C1 FAILED, kept: the checker required degree 4, and a degree-1 V gives a degree-2 source. C2 passes | M = 8, every pair of 80 rotations: 7.656854… |
+| `network_class2.py` | cls2_M{8,12,16,24}_run1 | C1 corrected, C2. The rotations are reduced exactly to distinct effective observable sets, and the reduction agrees with the full M = 8 search | max T = 7.656854 (M = 8), 7.562178 (M = 12), 7.656854 (M = 16), **7.706742 (M = 24)** |
+| `network_exact.py` | exact_run1 | E1 passes. E2 and E3 FAILED, kept: a checker interval filter, and a wrong control | exact T = **√(30 + 12√6)**, with minimal polynomial t⁴ − 60t² + 36 |
+| `network_exact_followup.py` | exactf_run1 | E2a, E3a, E5 | T > 7.6605 decided in rationals: c = 7.6605² − 30 = 114733041/4000000, and c² < 864 = (12√6)². Control E5: 4 + 2√2 is not above 7.6605 |
+
+**The configuration** (24th-root gains):
+- **Sources.** Each is the class step (V ⊗ I)·CNOT·(H ⊗ I) or its mirror, applied to a sharp start. Its degree is 4 for a degree-2 V, and 2 for a degree-1 V (C1). Here V_A = H on Alice's half, and V_C = [[1, e^{iπ/4}], [1, −e^{iπ/4}]]/√2 on Charlie's.
+- **Bob.** The Bell read: a class step, then the end read.
+- **Alice.** X, Z and Y.
+- **Charlie.** Six two-vertex reads: Z-type, and equatorial at multiples of π/12.
+
+The value reached is T = √(30 + 12√6) ≈ 7.70674. That is above Renou et al.'s real bound by about 0.046, and below the complex maximum 6√2 ≈ 8.485.
+
+**What this gives the case (CONDITIONAL).** Inside the class, under S3 (the square), there is a network of single class steps whose statistics no real quantum model with **independent** sources can give. This holds if Theorem 3's numerical bound holds as reported. So S4's separation from *real* rivals needs no per-preparation strength calibration, provided the sources are independent.
+
+**What it does not give.**
+1. It says nothing against a real model with a **joint** source (G6's point; Renou et al. themselves say such models reproduce any multipartite experiment).
+2. It says nothing about the count.
+3. It is not a laboratory claim (OP-09).
+4. A network is a programmed sequence of different class steps. Under S1's single homogeneous step it belongs to the class only once its clock and gates are written on one carrier (G6, 7629370923; Z6-08 Theorem 2). That is not done here.
+5. M = 24 is the first of the tested values 8, 12, 16 and 24 that exceeds the bound. Smaller or other M were not tested, and minimality is not claimed.
+6. Only one family was searched: Φ⁺-type sources rotated by one two-vertex step, the Bell read, and two-vertex local reads. Reads on larger carriers were not searched.
+7. This is a self-check of this side. No challenger has run.
+
+State of O1: **narrowed again, CONDITIONAL.** The independent-source real rival is separated inside the class at M = 24, conditional on the clocked writing and on the reported bound. The joint-source real rival remains open and is not separable by any network test of this kind.
+
 ## Still to do in G4
 
 - O6, O7 and O9 in the specification text.
-- O1: whether the independent-sources network of arXiv:2101.10873 can be written inside the class.
+- O1: write the M = 24 network on one clocked carrier (Z6-08 Theorem 2), and send it to a challenger.
 - The separated challenger, on F1, F4 and F5 first.
