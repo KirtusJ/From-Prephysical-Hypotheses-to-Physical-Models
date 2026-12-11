@@ -6,6 +6,8 @@ Imagine two routes arriving at a common port. On this proposal each route carrie
 
 **Dated disposition after cross-review, 11 December.** Z6 reproduced the finite three-route enumeration, four eraser examples and design numbers. The [record-reader attack](record_read/README.md) finds that varying arm brightness alone cannot reconcile the elementary optical mapping with two of the reported polarization scores. A label-dependent loss model can. The original Lean file proves one face and its weighted extension. [Follow-up formalization of the complete region](record_read/SignedRecordRegion.lean). Z4 was subsequently abandoned. References to its draft below preserve the original interface. Its finite closed example has period 32, whereas another four-vertex carrier has only approximate positive-time revival of the named tag. [Return-time comparison and source update](record_read/recurrence.md)
 
+The [three-counter proposal](port_counts/README.md) counts misses, plus coincidences and the complementary output on each herald. It tests the elementary-arm identification and admits explicit counterfeits from unequal losses or hidden optical modes. A finer signed assignment plus an outcome-sampling postulate reproduces its coherent comparison.
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
