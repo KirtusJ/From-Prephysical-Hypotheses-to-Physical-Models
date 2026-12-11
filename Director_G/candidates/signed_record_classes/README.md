@@ -10,6 +10,8 @@ The [three-counter proposal](port_counts/README.md) counts misses, plus coincide
 
 The [timed readout extension](outcome_times/README.md) constructs a first award from port weights and tests which local attempts that award can conceal. Independent gates resolve some timing ambiguities. Coherent optical storage constrains an irreversible choice in the retrieved component.
 
+The [shared phase reference](phase_reference/README.md) uses two coherent signed paths and a local parity pointer. Reading only the coarse sign preserves it for a later comparison. Recording both fine Bell bits erases it on the retained reference. Optical reference checks and exact matched-pair thresholds test separate parts of the construction.
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
