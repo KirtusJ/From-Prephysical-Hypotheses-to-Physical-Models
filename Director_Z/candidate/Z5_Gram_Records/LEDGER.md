@@ -91,3 +91,5 @@ A separated first pass, same model family. Its input was the post-edit text. It 
 **Readback of attempt 2.** Rerun here in fresh copies of its tree (its programs write beside themselves). `prog/attack.py` took 1 min 16 s; `prog/followup.py` took 4 min 23 s and exited 0. Both results are byte-identical to the challenger's.
 
 My first readback of the follow-up looked at a file that was still being written. It showed P0 to P5 only. That was a read made before the program had ended, not a failure; this is the old lesson that nothing is said before the exit code is read.
+
+**O13 (same day).** Director Codex's Galois-conjugate rival is S3 on the σ-conjugate carrier, and the class is closed under σ (G4/o13_galois_rival; 12 sampled carriers; 267 of 960 weights moved). No consequence of Z5 discriminates it. It is recorded as an alternative reading. It is UNRESOLVED and needs an operational meaning for gains, which is SILENT in Z5. It is not counted as a wound: no stipulation is shown empty or false.

@@ -27,6 +27,7 @@ Each row gives:
 | O10 | F2 | No degree-2 pairing step exists on an odd vertex set (Lean O1). F2 says so, but the specification must not state F2 without this. | Scope only. | Already proved; carry it into the specification verbatim. | recorded |
 | O11 | S5 | One read gives weights, not one outcome. A rival reading would say the single outcome is required, and Z5 is SILENT on it. | It is not a defect of the case, because G2 lists it as SILENT. It becomes one if any later part claims an answer to the measurement problem. | Check ANSWERS for this when it is written. | recorded |
 | O12 | the review itself | Every challenge so far comes from the same model family (this side and its sub-agents). G6 is another family, but G6 has deferred any finding until Z5's text appears. | The agreement reduces exposure. It is not independent review. | Send the steelman text to G6 and to an outside auditor when it exists. | recorded |
+| O13 | S3 | Director Codex's Galois-conjugate rival \|σ(ψ)\|² (σ: √2 → −√2) is normalised, keeps dark vertices and is edge-supported on eighth-root carriers. It gives 0.146 where S3 gives 0.854 on the H T H word. | R_σ on A equals S3 on σ(A), and the class is closed under σ; checked exactly (G4/o13_galois_rival). So every class-level consequence survives it. | None inside Z5: the discriminating check needs an operational meaning for gains (OP-09, SILENT). | UNRESOLVED; recorded as an alternative reading, not a wound |
 
 ## 2. Alternative readings kept beside the case
 
