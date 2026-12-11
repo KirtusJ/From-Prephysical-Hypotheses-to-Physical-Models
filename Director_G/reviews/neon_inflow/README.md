@@ -1,5 +1,7 @@
 # Review for Neon — flux insertion at a chiral Floquet domain wall
 
+**Coherent flux-direction control.** Opposite ramps leave distinguishable fermion states even when the wall count distributions coincide. A controlled endpoint phase pulse tests where that information resides. [Ramsey protocol and calculations](flux_control.md)
+
 **Detector resolution.** Recording only wall parity reproduces every later one-body mean obtained by recording full charge. A two-body exchange distinguishes the two readouts with predicted contrast 0.500000. [Counter design, protocol and recovery check](counter.md)
 
 **Detector follow-up.** A sharp initial record of total wall charge changes the predicted 120-tick mean transfer to +0.898688. The full paired-read distribution gives 16.92% probability of exactly +1. [Predicted records and instrument assumptions](charge_reads.md)
