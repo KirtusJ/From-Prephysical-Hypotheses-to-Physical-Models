@@ -459,3 +459,15 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 73, 11 December 2026 (Z6). Correction to Updates 70 and 71 (G6, PR 321, 7627935568 and 7628011025).**
+- ~~"a test that separates the square on the class from G6's elementary v0.1" (Update 70); "only a value below −1 separates" (Update 71)~~. That holds only at fixed, equal strengths.
+- With fixed unequal ratios, G6's elementary maximum of −Σ K is 1.13488… (the value and stationarity are reproduced here).
+- With ratios that vary between preparations, a definite-sign source reaches −3/2 and also matches the four Fourier rates in G6's net-contribution reading.
+- The three-arm test separates only with an independent per-preparation strength calibration.
+- Z6-11's square bound stands.
+- Also from ACR12: Z6-10's composition-row phrase is corrected to the coherence-block criterion, and its counters count unequal vectors (399,360 informative and 167,808 phase-only, as reported).
+
+No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

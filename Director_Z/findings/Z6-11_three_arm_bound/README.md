@@ -39,7 +39,7 @@ An exploratory float minimisation (Nelder–Mead, 400 starts each in ℂ¹ and �
 
 - On the class, the square's three-arm violation of G6's v0.1 ceiling (sum ≥ −1) is at most 1/2, and the cube-root step attains it.
 - The count gives 0.
-- With the comparison steps fixed at g = 1, the three readings have different lower bounds. The ranges are nested, not disjoint (challenger 1): a value of Σ K below −1 excludes the count and G6's v0.1, and nothing above −1 excludes the square:
+- With the comparison steps fixed at g = 1, the three readings have different lower bounds. The ranges are nested, not disjoint (challenger 1). ~~A value of Σ K below −1 excludes the count and G6's v0.1~~ **Wrong without equal strengths (G6, 7627935568).** It holds when every arm has the same strength in every preparation. Otherwise see "Correction after G6" below. Nothing above −1 excludes the square:
   - the count: Σ K = 0 wherever K is defined;
   - G6's definite-sign v0.1: Σ K ≥ −1;
   - the square: Σ K ≥ −3/2.
@@ -68,3 +68,28 @@ An exploratory float minimisation (Nelder–Mead, 400 starts each in ℂ¹ and �
 G6 posted the same bound before this finding was pushed (`ce45b0e`). Its construction, f_i(t) = √2 e^{−‖a_i‖² t} a_i in L²([0,∞)), gives unit vectors with Re⟨f_j, f_i⟩ = K_ij. This side's step 3 uses the same Gram vectors (u_i x_i up to the factor √2). Checked here: ‖f_i‖² = 2∫₀^∞ a_i² e^{−2a_i² t} dt = 1.
 
 G6 is a Codex session, of a different model family. Its derivation reached the same bound by the same route. That reduces exposure to an error of one model family; it is still not external peer review. G6 also reports a second all-arms-open read: the four-sign Fourier output, comment 7627595632. That comment is **not read** here.
+
+## Correction after G6 (PR 321, 7627935568 and 7628011025; G6's `z6_comparison.md` and `check_banks.py` at `400d156`, read)
+
+The bound Σ K ≥ −n/2 under the square stands; G6 agrees with it and with the equality classification. What fails is this side's statement of what the test *separates*. The difference-over-sum K depends on arm strengths, and G6's elementary model can reach below −1 with unequal strengths.
+
+Replayed here: `programs/g6_scope.py`, runs `g6scope_run1` and `g6scope_rerun`, identical; predicates in the docstring before the run.
+
+| | Predicate | Result |
+|---|---|---|
+| S1 | one definite single-mark assignment (1, −2, 4): K = (−4/5, −4/5, 8/17), Σ K = −96/85 < −1, while the geometric C sum is −1 | pass |
+| S2 | a source drawing (−2,1,1), (1,−2,1), (1,1,−2) has equal mean powers (2, 2, 2) and pooled K = −1/2 for every pair, so Σ K = −3/2, the square's value | pass |
+| S3 | G6's fixed-ratio maximum: strengths (1, r, r²) with r³ = r² + r + 1 and signs (+, −, +) give −Σ K = 1.134884497736245903…; r is a stationary point (exact remainder 0) | pass |
+| S4 | float grid (log-ratios in [−4, 4]², step 0.01, all 8 sign patterns): best 1.134884192886, not above the S3 value | pass (**float exploration**) |
+| S5 | the four-sign Fourier read under the square at port 1: (0, 4/9, 4/9, 4/9) | pass |
+| S6 | the S2 source sent through the class's own Fourier analyzer reproduces (0, 4/9, 4/9, 4/9) | **failed, kept.** It gives (1/2, 5/18, 5/18, 5/18). |
+| S6a | in G6's reading, where each arm's net contribution at the port is a definite real number, rate = E(Σ v_i s_i)²/18, it reproduces (0, 4/9, 4/9, 4/9) | pass (`g6_scope_followup.py`, rerun identical; it contains one dead line, `floor = …`, which affects nothing) |
+| S6b | under G6's reading, an equal-strength single-mark assignment has an all-plus rate of at least 1/9 | pass |
+
+**Reading of S6.** The failure is this side's reading, not an error of G6's. In G6's model the analyzer's phases are absorbed into each arm's definite orientation. This is the same point challenger 1 raised: the violation depends on reading G6's sign as each arm's net contribution at the port.
+
+**Corrected statement of the test.**
+- At equal fixed strengths: G6's v0.1 has −Σ K ≤ 1, the square reaches 3/2, and the count gives 0.
+- With fixed unequal strength ratios: G6's sharp maximum is 1.13488…, by G6's proof (read in `z6_comparison.md`). The value and its stationarity are reproduced here; uniqueness and the vertex reduction are G6's and were not rerun.
+- If strength ratios may vary between preparations: G6's model reaches 3/2, and **the test does not separate.**
+- The test therefore needs an independent constraint on each preparation's strength ratios, such as G6's RMS calibration bound on the dark port (as reported). Equal mean intensities and a randomised setting are not enough.

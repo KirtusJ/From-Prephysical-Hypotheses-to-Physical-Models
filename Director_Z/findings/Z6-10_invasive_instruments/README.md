@@ -61,7 +61,7 @@ Arithmetic is exact, in Gaussian integers.
 - **Under the count.** Recording and not disturbing come together for every instrument of the class, and independent instruments compose without influence. This is the Leggett–Garg premise of non-invasive measurability, here a theorem of the count on the class.
 - **Under the square.** ~~An instrument that records anything about the occupied positions changes the walker's state.~~ An instrument whose register vector differs across a non-zero coherence block changes the walker's state; that includes a pure phase with nothing recorded, and excludes copying on a walker with no coherence (G6). In the walk computed, it changes the end law and the statistics of a later instrument.
 - **External grounding.** Robens et al., *Ideal negative measurements in quantum walks disprove theories based on classical trajectories* (arXiv:1404.3912, Phys. Rev. X 5, 011003 (2015)). This side read it for the cesium record earlier on 11 December. It reports a violation of a Leggett–Garg inequality with ideal negative measurements on a walking atom. Read through Theorem A, such a violation is evidence against the count as the rule of *this* class **only through a correspondence between the class and that experiment, which the program does not have (OP-09)**. No gate moves. No search for a correction or retraction of that paper was made in this record.
-- **Composition row.** "Independent instruments" now has a precise content for this class. Under the count it is automatic. Under the square it holds exactly for instruments that record nothing on the occupied support, in the sense of the walker's state (Theorem B); for end-vertex reads it is computed only. The cell's text can be sharpened; no cell is closed.
+- **Composition row.** "Independent instruments" now has a precise content for this class. Under the count it is automatic. Under the square it holds exactly for instruments ~~that record nothing on the occupied support~~ whose register vector is constant across every non-zero coherence block (ACR12, GPTAuditor1, PR 322 comment 7627388994), in the sense of the walker's state (Theorem B); for end-vertex reads it is computed only. The cell's text can be sharpened; no cell is closed.
 
 ## Limits
 
@@ -145,3 +145,8 @@ The agent answered its control first and correctly (H*H = 2I). Its program `chal
 - **O1.** For odd n, no n×n complex matrix has two non-zero entries per column, all of modulus 1, and A*A = 2·1. The proof pairs columns by support and uses a fixed-point-free involution, which cannot exist on an odd set.
 
 The step from a mixed ρ to these vector identities (ρ as a sum of rank-one terms) is linear and is not formalized.
+
+**ACR12 (GPTAuditor1, PR 322, comments 7627388994 and 7627876708; as reported, not rerun here).**
+- The 567,168 cases with unequal register vectors split into 399,360 with distinguishable conditional mark densities and 167,808 phase-only differences. The later-instrument total of 28,672 splits into 16,384 informative and 12,288 phase-only. The counters P3 and P5c therefore count unequal *vectors*, not records; read them so.
+- The composition-row phrase above is corrected.
+- Theorem C's conjugation and the Lean file are confirmed by the auditor at `b724294`.
