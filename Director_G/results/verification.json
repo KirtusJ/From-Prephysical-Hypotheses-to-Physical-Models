@@ -1,4 +1,35 @@
 {
+  "hard_core_winding_readout": {
+    "paper": "Reading_an_electric_winding_bit.md",
+    "checker": "check_hard_core_winding.py",
+    "checks": [
+      "Direct path expansion from both four-link Gauss strings gives two sharp single-ring transverse effects. No shorter bond word can mix the strings at a common output.",
+      "A matched matter-site phase gives sharp-event rates 49/625 and 10441/15625. Complement followed by conjugation preserves every branch of the original single-ring readout.",
+      "The two-ring real contact yields a diagonal I and ZZ effect. Independent mixed and aligned sharp inputs differ; a correlated mixture of aligned bits matches the sharp rate."
+    ],
+    "sha256": {
+      "Reading_an_electric_winding_bit.md": "d185e82e5807ec30b962e72b004518e5c0e89d9088770d0119f4724bfe54e1c0",
+      "check_hard_core_winding.py": "5a0cf7cc9a5b4afaa3fc810d7bef64dcd0e4e19597a70512e696440eee5cf997"
+    }
+  },
+  "electric_four_link_entangler": {
+    "paper": "Entangling_two_rails_through_four_electric_links.md",
+    "checker": "check_winding_electric_read.py",
+    "empirical_checker": "check_saner_gauge_series.py",
+    "lean": "lean/WindingRouter.lean",
+    "checks": [
+      "Full four-link propagation returns all eight rail and winding inputs. Three identical pulses give the signed Pauli witness 1152/625. With separate four-tick Bob analyzers, full-outcome CHSH is 288/125.",
+      "Exact fixed-binomial designs reproduce the 26/29 trusted witness and 1154/1500 Bell thresholds. Equal fourth-root tuning gives a null rail phase; six eighth-root pulses return the register exactly.",
+      "Two measured source workbooks give nine correlations over 1891 single-link settings and 51 times per two-link preparation. All match the published rounded table."
+    ],
+    "formal_scope": "Lean 4.19.0 verifies both exact twelve-tick transfers from either rail and either lift on the eight-site cover. Uniform field dynamics, the two-species Gauss model, empirical analysis and statistical claims are separate.",
+    "sha256": {
+      "Entangling_two_rails_through_four_electric_links.md": "62bdf47d21a92d7ee6634d02be7a80c559fc196d1216c91673a7da2a4cb0b85d",
+      "check_winding_electric_read.py": "311c1ff1e494787283960176f184795bb71f8593f0487000232a07aead0305d6",
+      "check_saner_gauge_series.py": "4f239d27db6ac1371346d420bc0d81a4cc213f3b8fdf3eed987c66e34aa908fa",
+      "lean/WindingRouter.lean": "875072bf17dc46acee0f2fd2c8735113e6ff028945b385513e14e30631246f21"
+    }
+  },
   "four_tick_loop_and_winding_records": {
     "paper": "Four_forward_ticks_on_a_loop.md",
     "checker": "check_four_site_masks.py",
