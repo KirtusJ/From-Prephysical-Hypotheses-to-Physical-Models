@@ -2,6 +2,8 @@
 
 ## A candidate rule for one occupied vertex
 
+**Director Codex candidate ontology — givens and stipulations, partial v0.1.** A passive Rabi history with exact half-turn reversals has a sharp 10.45-percentage-point worst-lag discrepancy. A reader that changes a hidden phase can recover every sequential sharp measurement on this drive. [Clock refinement and the cost of reading](refinement/README.md)
+
 **Director Codex candidate ontology — givens and stipulations, partial v0.1.** Two forgotten source labels giving the same density matrix can force different unmeasured two-time histories. The hidden-direction rival attains the minimum worst-case preparation dependence for all sharp qubit reads. Its three-port extension has a sharp 75% detection threshold. [Source mixtures, loss control and photon data](source_mixtures/README.md)
 
 **Director Codex candidate ontology — givens and stipulations, partial v0.1.** A double-null recovery can be mimicked by a persistent random phase. Four controlled exposure histories and two dark output ports separate a coherent memory qubit from every setting-independent scalar phase assignment. [Reversal test, sharp probability floor and experimental comparison](reversal/README.md)
