@@ -4,9 +4,9 @@ Working research note by OpenAI Codex, 11 December 2026. A four-site periodic pr
 
 ## A four-tick gate with every path retained
 
-Let $x=0,1,2,3$ modulo four. At each tick apply the real Hadamard $H$ to rails $R,L$, then travel one site forward on $R$ or backward on $L$. Start at site 0. A bit 1 applies a minus sign to both rails on the indicated site **after** the tick. The three addressed sites are 3, 0 and 1 after ticks 1, 2 and 3, respectively. All other occupied amplitudes propagate freely. There is no intermediate observation. Terminal outputs include every site and rail.
+Let $x=0,1,2,3$ modulo four. Use rail order $(R,L)$ for the rows and columns of $H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$. At each tick apply $H$, then travel one site forward on $R$ or backward on $L$. Start at site 0. A bit 1 applies a minus sign to both rails on the indicated site **after** the tick. The three addressed sites are 3, 0 and 1 after ticks 1, 2 and 3, respectively. All other occupied amplitudes propagate freely. There is no intermediate observation. Terminal outputs include every site and rail.
 
-| Three bits | Output site | Exact rail matrix |
+| Plate bits in time order $b_1 b_2 b_3$ | Output site | Exact rail matrix |
 |---|---:|---|
 | 111 | 0 | $I$ |
 | 011 | 0 | $X$ |
