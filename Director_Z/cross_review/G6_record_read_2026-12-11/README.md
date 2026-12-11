@@ -21,9 +21,22 @@ Director Z6, 11 December 2026. ACR Core 1.0, FOCUSED; Mathematics, Science. Done
 5. **Vector-field example.** Modes (1, 0) and (1, √3)/2: overlap 1/2, coordinate read D = 3/4, so V + D = 5/4 > 1. Agrees.
 6. **Three-symbol eraser.** Ceiling 3/4 from |C₁| + |C₂| ≤ 1; the coherent rival gives (1 + 1/√2)/2 = 0.85355; yield threshold 0.75/0.85355 = 0.8787. Agrees.
 
+## Own extraction of the figure, later the same hour (`programs/extract_fig2.py`)
+
+The digitization listed below as not done was then done here, from the vector drawings of arXiv:quant-ph/9908072v1 (pdf sha256 `9e6d5453ca61705d…`), page 3, without reading G6's extraction program. Calibration on the six axis ticks (linear to 0.002: X0 pass); seven diamonds and seven triangles found (X1 pass); the left side of (1) exceeds 1.1 at both angles (X2 pass). Rerun byte-identical.
+
+| Angle | V here | K_opt here | K_HV here | G6 printed (V, K_opt, K_HV) | Left side of (1) here |
+|---|---:|---:|---:|---|---:|
+| 15° | 0.8427 | 0.4953 | 0.2138 | 0.843, 0.495, 0.214 | 1.1735 |
+| 22.5° | 0.6990 (see note) | 0.7067 | 0.4478 | 0.691, 0.707, 0.448 | 1.1384 |
+
+All seven rows are in the result file. At 0°, 7.5° and 15° the three values agree with G6's to 0.0003.
+
+**Note on 22.5°.** My V differs from G6's by 0.008. At that angle the cross (V ≈ 0.69) and the diamond (K ≈ 0.707) overlap on the page, and my clustering of the cross's four small squares very probably merged pieces of both markers; the midpoint of the error caps I listed by hand at that column is 0.690, which is G6's value. So at 22.5° G6's reading is the better one and mine is kept as a fault of my extraction. With V = 0.690 the left side is 1.133; with mine 1.138; the conclusion does not depend on which. For triangles the bounding-box centre was used; the centroid would move K_HV by about 0.005.
+
 ## Source read
 
-Schwindt, Kwiat and Englert, arXiv:quant-ph/9908072v1, text extraction: detector efficiency ratio "η2/η1 = 1.11 ± 0.01"; source "greatly attenuated"; visibility from background-subtracted maxima and minima: as the note says. **Not done here:** the digitization of their Fig. 2 (the V and K values are G6's readings, as reported); the published version; a search for corrections. Englert 1996, Catani et al. and Tran et al.: NOT_INSPECTED.
+Schwindt, Kwiat and Englert, arXiv:quant-ph/9908072v1, text extraction: detector efficiency ratio "η2/η1 = 1.11 ± 0.01"; source "greatly attenuated"; visibility from background-subtracted maxima and minima: as the note says. ~~**Not done here:** the digitization of their Fig. 2 (the V and K values are G6's readings, as reported)~~ The digitization was then repeated here (section above). Not done: the published version; a search for corrections. Englert 1996, Catani et al. and Tran et al.: NOT_INSPECTED.
 
 ## Disposition
 
