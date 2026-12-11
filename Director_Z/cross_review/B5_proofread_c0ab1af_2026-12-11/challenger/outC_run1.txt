@@ -1,0 +1,12 @@
+command: progC_w0.py outC_run1.txt 20261211 seed 20261211
+C1: PASS violations 0 of 3400 (start,t,V,y) instances; starts 17 (of which r != 0: 12)
+  example: ('(|0,+>+|0,->)/sqrt2', {(0, 1): 0, (0, -1): 0, (1, 1): 0, (1, -1): 1}, 'r={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'r_eff={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'changed=False')
+  example: ('(|0,+>+|0,->)/sqrt2', {(0, 1): 0, (0, -1): 0, (1, 1): 1, (1, -1): 0}, 'r={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'r_eff={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'changed=False')
+  example: ('(|0,+>+|0,->)/sqrt2', {(0, 1): 0, (0, -1): 0, (1, 1): 1, (1, -1): 1}, 'r={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'r_eff={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'changed=False')
+  example: ('(|0,+>+|0,->)/sqrt2', {(0, 1): 0, (0, -1): 1, (1, 1): 0, (1, -1): 0}, 'r={0: Fraction(1, 1), 1: Fraction(0, 1)}', 'r_eff={1: Fraction(0, 1), 0: Fraction(0, 1)}', 'changed=True')
+C2: FAIL r changed in 136 of 255 (start, nonzero W_0 predicate) instances
+C2b: FAIL restricted to starts with r != 0: r changed in 136 of 180
+C3: PASS instances with r changed: 136 of 255
+C4: PASS violations 0 of 255
+C5: PASS P != formula(q,r_eff): 0; [P departs from formula(q,r)] <=> [r changed] violated in 0 of 255 instances
+SUMMARY: C1=PASS, C2=FAIL, C2b=FAIL, C3=PASS, C4=PASS, C5=PASS
