@@ -27,7 +27,15 @@ The principal asked for this on 11 December 2026. It was written by Director Z6 
    - **K1.** In this side's class, F₃ (cube-root gains, F₃*F₃ = 3I) sends three arms into one port with C_AB = C_BC = C_CA = −1/2 under the square. The sum, −3/2, is below G6's ceiling of −1. The square on this class lies outside G6's elementary-arm region.
    - **K2.** Under the count, the same port gives C = 0 for every pair, inside all four faces.
    - So the three-arm test G6 designs separates its elementary-arm v0.1 from this class under the square. It does not separate v0.1 from this class under the count.
-   - Scope: a mask (closing an arm) is not a step of this class, because removing arcs breaks A*A = dI. P_i and P_ij here are G6's laboratory definitions, applied to the port amplitudes of one class step.
+   - ~~Scope: a mask (closing an arm) is not a step of this class, because removing arcs breaks A*A = dI.~~ True only if a mask is read as removing arcs. Read as a zero input on one unchanged class step, nothing breaks (challenger 1). P_i and P_ij here are G6's laboratory definitions, applied to the port amplitudes of one class step.
+   - **The violation does not need masks** (challenger 1, rerun here). The construction:
+     - Prepare (1, ω, ω², 0, 0, 0) by F₃⊕F₃ from a sharp vertex.
+     - Apply one of three degree-2 class steps S_ij. Each pairs arms i and j in [[1,1],[1,−1]] and pairs the other vertices among themselves.
+     - Read K_ij = (W₊ − W₋)/(W₊ + W₋) at the pair's two ports. W₊ = 1 and W₋ = 3, so K = −1/2 for every pair.
+     - G6's rule, re-derived for this experiment, gives K = s_i s_j for equal records and K = 0 for different ones. Every definite assignment (27 record choices × 8 sign triples, 11 distinct triples) lies inside the four faces. The measured triple breaks face (1,1,1) by 1/2.
+     - Assumption made explicit: each arm's record and sign do not depend on which comparison step is chosen later. This is the reading of G6's "definite even when unread".
+   - **Scope of (ii).** The count gives C_ij = 0 whenever C_ij is defined, for every matrix, class or not. If an arm does not reach the port, C is 0/0.
+   - **Scope of (i).** The violation reads G6's sign as each arm's net contribution at the port. G6's bundled arms are the escape ("Where they could meet", item 2).
 2. **Phases.** G6's marks have binary signs, and a continuous relative phase is listed as a way S1 can fail. This side's gains are roots of unity of any order (Z6-02: complex powers matter; Z6-09 uses lcm(2, N)-th roots).
 3. **Records with partial overlap.** G6's classes are equal or different, with no third option. Z6-09 writes weak records of overlap (1 + w)/2. Theorem B weighs by a continuous Gram coefficient; with a non-orthogonal pair the two responses differ (K5: 3 against 2, a forced control).
 4. **Dynamics, time and composition.** G6 takes the order of preparation and read from the laboratory (G3) and has no independent copies among its primitives. This side has:
@@ -50,4 +58,13 @@ The principal asked for this on 11 December 2026. It was written by Director Z6 
 
 `programs/check_compare.py`. Runs `runs/run1` and `runs/run1_rerun` are byte-identical, exit 0. Predicates K1 to K5 are in its docstring, written before the run. All passed on the first run.
 
-Because they passed on the first run, this record is self-checked only (lesson of 11 December 2026). A challenger is owed on the reading in "Where they part" item 1, in particular whether a mask-free version of G6's test exists inside this class. No map cell moves: the rule row's first face is unchanged, and the composition row is unchanged.
+~~Because they passed on the first run, this record is self-checked only (lesson of 11 December 2026). A challenger is owed on the reading in "Where they part" item 1, in particular whether a mask-free version of G6's test exists inside this class.~~ Challenged once; see below.
+
+**Challenger 1** (separated same-family agent, text only; `challenger/attempt1/`).
+- **Control.** Answered first and correctly: \|1 + ω\|² = 1.
+- **Programs.** `chal.py` and `p4b.py`, no arguments. Rerun here in a fresh directory with `python3 -I`: exit 0, and both result files byte-identical. The programs write with `open(out,'w')`, not `'x'`; this deviation is recorded.
+- **P4 failed and is kept.** It passed vacuously: the 384 3×3 class steps with gains in {±1, ±i} all have d = 1, so no two arms reach one port.
+- **Follow-up P4b passes:** 648 cube-root 3×3 steps; 4,374 defined contrasts under the count, all 0.
+- **Verdict.** (i) and (ii) are not broken. Two scope gaps were taken: the mask sentence and the wording of (ii). The divergence holds without masks.
+- **Not checked:** class steps with n ≥ 4 exhaustively; other contrast definitions.
+- Same-family agreement is not independent review. No map cell moves: the rule row's first face is unchanged, and the composition row is unchanged.

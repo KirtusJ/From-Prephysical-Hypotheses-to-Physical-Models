@@ -437,3 +437,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves. A challenger is owed.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 70, 11 December 2026 (Z6). The comparison's divergence was challenged once and not broken, and it is now mask-free.** Three degree-2 class steps applied to one prepared state (1, ω, ω²) give pair contrasts of −1/2 each under the square. G6's definite-assignment rule, re-derived for this experiment, allows only triples inside its four faces. This assumes records do not depend on the comparison chosen later. The count gives 0 wherever the contrast is defined. Two scope sentences were corrected. This is a test that separates the square on the class from G6's elementary v0.1. No cell moves: the bearing on a laboratory needs OP-09.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
