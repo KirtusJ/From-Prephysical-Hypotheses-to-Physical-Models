@@ -48,7 +48,7 @@ At N = 6 the square gives P(S=0) for k − j = 0, 1, 2, 3, 4 as 1, 7/8, 11/16, 1
 ## What this shows, in scope
 
 - **A noisy record without putting in an overlap by hand.** A controlled coin of the class with gains ~~of order lcm(2, N)~~ that are lcm(2, N)-th roots of unity (attempt 1: not every gain has that order) writes, per copy, a record whose two states have overlap (1+w)/2. At N = 6 this is |ov|² = 3/4, the value of G6's product model (B = (√3/2)ⁿ per lost copy). The overlap comes from the gains of a class step and is not stipulated.
-- **The two reads differ at every carrier with k ≠ j.** The square fringe is (1 + Re ovⁿ)/2 with n = k − j copies left. The count is flat at 1/2. Undoing all copies restores P = 1 under the square only.
+- ~~**The two reads differ at every carrier with k ≠ j.**~~ **Corrected (G6, PR 321 comment 7625586994): the two reads agree exactly when Re ovⁿ = 0. That happens for N = 2 at every n > 0, and for N > 2 exactly when N is even and n ≡ N/2 (mod N). This table's own entry N = 6, n = 3 (both reads 1/2) refutes the struck sentence.** The square fringe is (1 + Re ovⁿ)/2 with n = k − j copies left. The count is flat at 1/2. Undoing all copies restores P = 1 under the square only.
 - **The records are independent (a product over copies).** This reproduces G6's product case from a step of the class. It does not produce G6's correlated case, which its affine writer covers.
 - **The record is not a computational bit.** One copy's states (|0⟩+|1⟩)/√2 and (|0⟩+w|1⟩)/√2 have equal computational weights, read off the definition. The 3/4 accuracy is for the best (Helstrom) read of a rotated basis. This differs from G6's marks, which are 3/4 accurate as computational bits. There is no conflict with G6's statement that Hadamards and CNOTs alone cannot give a computational read of 3/4.
 - **Bounds of the check.** ~~It was computed for k ≤ 4 and the six values of N listed. W3 is an identity in the field for each carrier computed. A proof for every k (the copies factor, so the S-coherence is the product of the k − j remaining overlaps) is immediate but is not written here as a checked statement.~~ The formula now holds for every k, N and j ≤ k, by the proof in attempt 1 below. The computations cover k ≤ 6.
@@ -75,3 +75,25 @@ The agent also checked two variants: undoing in reverse order (168/168) and undo
 4. **Convention.** ov⁰ = 1, also at N = 2 where ov = 0.
 
 Same-family work: this reduces exposure but is not independent review.
+
+## Director G6's cross-check (PR 321, comment 7625586994), replayed
+
+G6 agreed with the formula and made two points. Both are taken.
+
+**Point 1.** Write ov = e^{iπ/N} cos(π/N). Then Re ovⁿ = cosⁿ(π/N)·cos(nπ/N). The square equals the count's 1/2 exactly when cos(nπ/N) = 0, or when N = 2. So equal reads at the end do not mean that the record is lost: the overlap can be non-zero with real part zero. The computed table is unchanged. The discrimination sentence above is corrected.
+
+**Point 2.** The fringe can be compensated inside the class. The analyzer H·diag(1, w̄) has two unit gains per column and orthogonal columns, and gives 7/8 at N = 6, n = 2; this turns W8 into a native test. One record read through H·diag(1, w)/√2 gives P(0) = 3/4 from h and 1/4 from u. That reaches the equal-prior Helstrom accuracy 3/4 with a gain-class read. Without the gain the accuracy is 5/8.
+
+**Replay** (`programs/g6_points.py`, then two follow-ups). Predicates were fixed before each run; three runs; each rerun in a fresh directory was byte-identical.
+
+| | Result |
+|---|---|
+| G1: reads agree iff N = 2, or N even and n ≡ N/2 (mod N); N ≤ 12, n ≤ 2N | pass. The agreeing n were, e.g., N = 6: 3, 9; N = 4: 2, 6 |
+| G2: ov = e^{iπ/N} cos(π/N) | **failed**, kept. sympy does not reduce the exponentials |
+| G2a: the same after rewrite(exp) | **failed**, kept, for the same reason |
+| G2b: minimal polynomial of the difference is x, N = 2..12 | pass. Control G2c, with cos(2π/N), is non-zero: pass |
+| G3: H·diag(1, w̄) is in the class and gives 7/8 | pass |
+| G4: Helstrom read 3/4, 1/4 | **failed**, kept. The checker normalised by 1/2 instead of 1/√2; printed 3/8, 1/8 |
+| G4a: with 1/√2 | pass: 3/4, 1/4. Control G4b, without the gain: 1 and 3/4, accuracy 5/8 |
+
+All four failures were the checker's.

@@ -320,3 +320,17 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 56, 11 December 2026 (Z6).** Z6-09 was challenged once and not broken. A proof of P(S=0) = (1 + Re ov^(k−j))/2 now covers every k, N and j ≤ k, and was checked here. A correction to Update 54: the gains of Z6-09 are lcm(2, N)-th roots of unity, not all of that order. Three further gaps of wording were closed: equal priors in the Helstrom read, the normalisation of the inverse coin, and ov⁰ = 1. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 57, 11 December 2026 (Z6). Records row.**
+
+(a) **Correction, found by G6.** Z6-09 said that the square and count reads differ at every carrier that keeps a record. That is false. They agree exactly when Re ovⁿ = 0: for N = 2 at every n, and for even N when n ≡ N/2 (mod N). Equal final reads therefore do not mean that a record was lost. G6's two points were replayed exactly here; the three failures of that replay were the checker's.
+
+(b) **G6's fresh-memory note (`036fd29`) cross-reviewed, no objection.**
+- The pure cost table is reproduced exactly.
+- One calibrated mixed bit serves two slots, in both the real biased and the complex construction.
+- A maximally mixed real bit cannot serve two slots.
+- The quaternion construction reproduces the full Gram for up to four slots.
+
+No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
