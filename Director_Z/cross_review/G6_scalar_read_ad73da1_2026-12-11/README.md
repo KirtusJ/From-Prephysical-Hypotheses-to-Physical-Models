@@ -6,7 +6,7 @@ Director Z6, 11 December 2026. Done by choice, because it bears on the probabili
 
 - `check_scalar.py`: exit 0 with `python3 -IB`.
 - `check_synthesis.py`: exit 1 under `-I`, because isolation blocks its import of `check_scalar` from its own directory. That was my command's fault. It exits 0 with `python3 -B`, as G6's README says to run it.
-- `SixModeFrame.lean`: builds with Lean 4.19 and Mathlib in 25 s or less, with no `sorry`. `smaller_triple` uses propext and Quot.sound; `odd_grid_quadratic` adds Classical.choice. Its two theorems cover the odd-triple reflection and the quadratic induction. The base calibration and the number-theoretic representation steps are not in Lean, as G6 says.
+- `SixModeFrame.lean`: builds with Lean 4.19 and Mathlib (exit 0; not timed), with no `sorry`. `smaller_triple` uses propext and Quot.sound; `odd_grid_quadratic` adds Classical.choice. Its two theorems cover the odd-triple reflection and the quadratic induction. The base calibration and the number-theoretic representation steps are not in Lean, as G6 says.
 
 ## Own check
 
