@@ -22,3 +22,5 @@ Each row is an attack, its target, who made it, its files and its verdict:
 All five programs of `attacks/D1_free_fall/` were rerun in fresh directories with byte-identical results (sha256 prefixes 19b66dbf, 0727a69a, de9c2733, 5580d0f7, 1a00895b).
 
 **Closing entry (11 December 2026).** Draft 0 is abandoned by the director on rows 7, 8 and 9, each verified. No repair in place; the name Z4 "Add-then-Weigh" is not reused. See WHY_ABANDONED.md.
+
+**Correction to row 8 (11 December 2026, later).** Downgraded from KILL to WOUND after Z6-07: single valleys exist in the gain class at d = 4 (the searches behind row 8 used thresholds without a basis). Rows 7 and 9 stand.

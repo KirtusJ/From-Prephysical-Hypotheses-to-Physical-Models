@@ -205,3 +205,9 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 - **Classical limit.** A second sub-agent checked the builder's proof of Z6-06 step by step with its own program (10 symbols, all qualifying; every stated bound held; no failed predicate) before the usage limit stopped it; it left no written report, so its hand check of the steps is not on file. Its `check.py` reruns byte-identical here. The cell stays as in Update 30.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
+## Update 33 (11 December 2026): valleys in the gain class; a correction to Update 32
+
+[Z6-07](../Z6-07_valleys_in_the_gain_class/README.md), a self-check: in the gain class with two arcs per vertex the two bands are never closer than √2 (proved; 1,216 carriers at N = 4 and all at N = 8, 12 checked), so no light particle exists there; with four arcs single valleys exist, massless at N = 4 and massive with smallest mass 1.042, 0.547, 0.368 at N = 4, 8, 12. Update 32's sentence "a single light valley was not found among equal-modulus gain steps, so matter as a light valley may need a carrier class outside G10's" is **withdrawn**: it rested on thresholds without a basis. **No cell changes.** The dynamics row gains one fact about its stipulated class and no reason for it.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.

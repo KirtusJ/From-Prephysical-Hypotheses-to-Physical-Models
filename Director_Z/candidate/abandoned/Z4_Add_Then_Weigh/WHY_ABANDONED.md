@@ -23,3 +23,7 @@
 - Equal-modulus gains with A*A = d·I may not admit a single light valley at all; if so, matter as "a light valley" needs unequal arc weights, which is a different carrier class from G10's and loses G10's restriction on rules.
 
 Relative links in the files beside this one were written for the folder's place before the move (`Director_Z/candidate/Z4_Add_Then_Weigh/`) and are left as written.
+
+## Correction (11 December 2026, later): kill 2 was overstated
+
+[Z6-07](../../../findings/Z6-07_valleys_in_the_gain_class/README.md) classified the gap of every carrier of a small gain class without thresholds. With two arcs per vertex the gap is at least √2 everywhere (proved), so no valley exists there. With four arcs single valleys **do** exist in the class: massless cones already with fourth roots of unity, and massive ones with smallest mass 1.042, 0.547, 0.368 for N = 4, 8, 12. So ~~"A10 was empty on the class A1 and A4 define, as far as searched"~~ should read: A10's existence check was made outside the class, and its literal wording (thresholds 0.15 and 0.8) is not met at N ≤ 12; a lighter single valley may exist at higher order. Kill 2 is downgraded to a WOUND. Kills 1 and 3 stand, each sufficient; the candidate remains abandoned and the name is not reused.
