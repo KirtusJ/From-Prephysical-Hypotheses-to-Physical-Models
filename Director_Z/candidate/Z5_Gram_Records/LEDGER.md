@@ -143,3 +143,16 @@ A separated first pass, same model family. Its input was the text before Directo
 - the original F3, REFUTED_IN_SCOPE (O6).
 
 Z5 now has four stipulations (S1, S2, S3, S5) and the consequences F1 to F10.
+
+**Micro-review of the new statements (same day).** Separated, same family. Files in `micro_review/new_statements_1/`. Rerun here with paths rewritten: exit 0, result byte-identical.
+
+| # | Target | Verdict | Answer |
+|---|---|---|---|
+| L33 | F10 "Σ E[s_i s_j] ≥ −(n − 1)/2" with no parity | **derived statement refuted as worded** (even n). It would kill a standing candidate. This side's own H3 had printed the even minimum −n/2: a summary error of the old kind | parity stated; n ≥ 3; root-order condition for class arms |
+| L34 | D4 "(for one instrument, C_x\|r₀⟩)" | WOUND (a clause left unrestricted) | "S complete" |
+| L35 | F6 K at two zero arms (0/0) | WOUND (silent) | domain stated |
+| L36 | D4's restricted form, 1000 exact cases including empty S, a single history and a path with no continuation in S | HELD | — |
+
+**Changes in preparation that a standing candidate would not survive, to date (five):** F7, F8, S4, the original F3, and F10 as first worded.
+
+*(The first commit of this entry, `2b376fd6`, carried the FORM edits and the micro-review files but not this ledger text or the D4 edit: my edit script stopped at a clause whose text it had guessed. Completed in the next commit.)*
