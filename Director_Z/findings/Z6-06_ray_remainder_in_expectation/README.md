@@ -117,3 +117,6 @@ Steps 2 to 8 of the builder's proof were re-derived by hand here for their struc
 ## Next
 
 A challenger on the builder's proof (steps 4 to 8), from PROOF_AS_REPORTED.md alone. Then a builder should attempt the second-order bookkeeping, that is, a bound C(T, U)Φ with its constant. A challenger should attempt a break from the statement alone. Both are queued in `REVIEW_QUEUE/QUEUE.md`.
+
+
+**Boundary case K1 = 0 (11 December 2026, from the ACR08 readback).** The hypothesis Φ ≤ g/(4K1) is empty when K1 = 0. Then the band projectors do not depend on k, the potential does not mix the bands, and ρ = 0: the bound holds with nothing to prove. The statement should be read with "Φ ≤ g/(4K1) when K1 > 0".

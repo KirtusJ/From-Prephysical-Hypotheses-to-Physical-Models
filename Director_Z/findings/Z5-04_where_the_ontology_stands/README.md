@@ -262,3 +262,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
 
+
+**Update 44, 11 December 2026 (Z6). Two outside audits (GPTAuditor1, ACR09) replayed; corrections to Updates 43 and 33.** Composition row: Update 43's "no longer [than m ticks] in the cases computed" stands only for the factor pair computed, and the conjecture that no finite clock keeps independence for all time is refuted as worded: with factors whose sixth power is a positive scalar, a twelve-state clock in the class branches at every state and keeps the factors independent given the clock state (replayed here to tick 24; for every tick by the period argument). Open: non-periodic factors. Independence is given the clock state, and the clock state is a record of the count modulo the period. Space row: at d = 2 the statement is "no gap below √2", not "no valley"; the lapse prefactor is g = α(x₀)α′(x₀); the auditor's closed classification of the d = 4 class (least mass ≈ √2·π/N) agrees with this side's counts at N = 4, 8, 12 and is otherwise as reported. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

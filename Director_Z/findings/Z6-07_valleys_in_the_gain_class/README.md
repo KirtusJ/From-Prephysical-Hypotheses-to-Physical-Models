@@ -26,13 +26,13 @@ Translation-invariant gain steps on ℤ × {0, 1}: arcs (x, a) → (x + s, a′)
 
 ## What it says
 
-1. In the gain class, a walker with two arcs per vertex has no light valley at all: its two bands are never closer than √2. A light particle needs at least d = 3 (not enumerated; the Z4 challenger reports no unit columns at d = 3 for its class, as reported) or d = 4.
+1. In the gain class, a walker with two arcs per vertex ~~has no light valley at all~~ has no gap below √2: its two bands are never closer than √2. (A valley can exist: for U(k) = (1/√2)[[1, 1], [e^{ik}, −e^{ik}]] the squared gap is 3 + cos k, with a unique minimum √2 at k = π; pointed out in ACR09 and checked here by hand from tr² − 4 det. "No valley" was too strong; "no light valley" is what T1 gives.) A light particle needs at least d = 3 (not enumerated; the Z4 challenger reports no unit columns at d = 3 for its class, as reported) or d = 4.
 2. With d = 4 a single massless cone exists already at N = 4, and single massive valleys exist with a mass set by the gain group: lighter needs gains of higher order, in the three cases computed. That parallels G10 Proposition 6.1 (a finer force needs gains of higher order) without being derived from it.
-3. **Correction to Z4's ledger row 8** (an unsupported objection is also an error): "A10 empty on the class as far as searched" was true only under thresholds without a basis. What stands: Z4's own existence check was made outside the class; at d = 2 no valley exists (T1); at d = 4 and N ≤ 8 no single valley is lighter than 0.547. Z4 remains abandoned on rows 7 and 9.
+3. **Correction to Z4's ledger row 8** (an unsupported objection is also an error): "A10 empty on the class as far as searched" was true only under thresholds without a basis. What stands: Z4's own existence check was made outside the class; at d = 2 ~~no valley exists~~ no gap is below √2 (T1); at d = 4 and N ≤ 8 no single **massive** valley is lighter than 0.547 (massless single cones exist already at N = 4). Z4 remains abandoned on rows 7 and 9.
 
 ## Free fall under a lapse for the in-class valleys (`programs/valley_fall.py N OUT`; N = 4 and 8; ray level only)
 
-For every d = 4 carrier with a single massive minimum, the zero of quasi-energy is set at the centre of the gap at k* (a stipulation) and P = ε̃(k*)·ε̃″(k*) is computed for both bands; under a lapse H = α(x)ε̃(k) the fall from rest is −(g/2)P t². Counts reproduce `valleys.py` (control U0: 1,792 and 28,672 qualifying; the same numbers of single-minimum carriers per mass).
+For every d = 4 carrier with a single massive minimum, the zero of quasi-energy is set at the centre of the gap at k* (a stipulation) and P = ε̃(k*)·ε̃″(k*) is computed for both bands; under a lapse H = α(x)ε̃(k) the fall from rest is −(g/2)P t², with g = α(x₀)α′(x₀) (from ẋ = αε̃′, k̇ = −α′ε̃ at ε̃′(k*) = 0; the prefactor was left undefined until ACR09 asked). "Single minimum" in this section means a unique global minimum of the gap. Counts reproduce `valleys.py` (control U0: 1,792 and 28,672 qualifying; the same numbers of single-minimum carriers per mass).
 
 | N | m | carriers | P (both bands) |
 |---|---|---|---|
@@ -83,6 +83,10 @@ Tested on all single-minimum massive carriers whose k* is a rest point: 512 at N
 
 So for N = 4 and 8 the scope sentence of the previous section is sharpened: **every** rest-valley carrier of the class has constant determinant and 2 cos ε(k) = cos(k − k*) + b, and therefore P = arcsin(m/2)/m exactly (the derivation above uses only that form). For N = 12 and beyond this is not enumerated; the seven-pair agreement includes N = 12 values. `rest_form_followup2.py 4` rerun in a fresh directory: byte-identical; the N = 8 runs were not rerun.
 
+## ACR09 (GPTAuditor1, PR 322 comment 7620805801)
+
+Four scope corrections taken, each marked in place above: "no valley" at d = 2; "massive" in the 0.547 sentence; the lapse prefactor g = αα′; "single minimum" and the stale "Not done" entry. The auditor also reports a closed classification: 7N⁴ carriers, 4N³(N − 2) rest-massive ones, and least mass m_min(N) = √(4 − (1 + cos(π/N))²). Checked here by arithmetic against this side's enumerated counts only: 7N⁴ = 1,792, 28,672, 145,152 and 4N³(N − 2) = 512, 12,288 (N = 4, 8; 69,120 at N = 12 is not enumerated here) and m_min = 1.042, 0.547, 0.368 agree with the values above. The completeness proof behind the classification is the auditor's and has not been read here line by line: as reported. If it holds, "three values, not a law" above is superseded: the formula gives m_min(N)·N/π = 1.41407 at N = 100 and 1.414212 at N = 1000 (computed here), that is m_min ≈ √2·π/N. That limit inherits the status of the classification: as reported.
+
 ## Not done
 
-Free fall at N = 12 for the whole class and at N beyond 12; a formula for P(m); a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
+Free fall at N = 12 for the whole class and at N beyond 12; ~~a formula for P(m);~~ (stale: P = arcsin(m/2)/m for rest valleys is above) a formula for the moving valleys; a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).

@@ -1,0 +1,67 @@
+catalogue 16 equal-d ordered pairs 90
+P1 450 / 450
+P1x d1=2,d2=1 scalar? False diag values [np.float64(3.0)] offdiag max 1.0
+P2 90160 / 90160 first fails []
+P4 factor/start-independent clock weights: 12880 / 12880
+P3 instances independent at n=m+1: 1896 / 3220
+  pairs always independent (49): [('1x1[1]', '1x1[1]'), ('1x1[1]', '1x1[i]'), ('1x1[1]', 'perm3cyc'), ('1x1[1]', 'perm4cyc'), ('1x1[1]', 'swap2'), ('1x1[1]', 'diag(1,i)'), ('1x1[1]', 'monomial3'), ('1x1[i]', '1x1[1]'), ('1x1[i]', '1x1[i]'), ('1x1[i]', 'perm3cyc'), ('1x1[i]', 'perm4cyc'), ('1x1[i]', 'swap2'), ('1x1[i]', 'diag(1,i)'), ('1x1[i]', 'monomial3'), ('perm3cyc', '1x1[1]'), ('perm3cyc', '1x1[i]'), ('perm3cyc', 'diag(1,i)'), ('perm4cyc', '1x1[1]'), ('perm4cyc', '1x1[i]'), ('perm4cyc', 'diag(1,i)'), ('swap2', '1x1[1]'), ('swap2', '1x1[i]'), ('swap2', 'diag(1,i)'), ('diag(1,i)', '1x1[1]'), ('diag(1,i)', '1x1[i]'), ('diag(1,i)', 'perm3cyc'), ('diag(1,i)', 'perm4cyc'), ('diag(1,i)', 'swap2'), ('diag(1,i)', 'diag(1,i)'), ('diag(1,i)', 'monomial3'), ('monomial3', '1x1[1]'), ('monomial3', '1x1[i]'), ('monomial3', 'diag(1,i)'), ('H2', 'diag(1+i,1-i)'), ('Y2', 'diag(1+i,1-i)'), ('H2*swapphase', 'diag(1+i,1-i)'), ('diag(1+i,1-i)', 'H2'), ('diag(1+i,1-i)', 'Y2'), ('diag(1+i,1-i)', 'H2*swapphase'), ('diag(1+i,1-i)', 'diag(1+i,1-i)'), ('H4', '2*I2'), ('F4', '2*I2'), ('H2xY2', '2*I2'), ('F4*cyc', '2*I2'), ('2*I2', 'H4'), ('2*I2', 'F4'), ('2*I2', 'H2xY2'), ('2*I2', 'F4*cyc'), ('2*I2', '2*I2')]
+  pairs sometimes (41): [(('perm3cyc', 'perm3cyc'), 9, 45), (('perm3cyc', 'perm4cyc'), 24, 60), (('perm3cyc', 'swap2'), 18, 30), (('perm3cyc', 'monomial3'), 9, 45), (('perm4cyc', 'perm3cyc'), 24, 60), (('perm4cyc', 'perm4cyc'), 16, 80), (('perm4cyc', 'swap2'), 16, 40), (('perm4cyc', 'monomial3'), 24, 60), (('swap2', 'perm3cyc'), 18, 30), (('swap2', 'perm4cyc'), 16, 40), (('swap2', 'swap2'), 8, 20), (('swap2', 'monomial3'), 18, 30), (('monomial3', 'perm3cyc'), 9, 45), (('monomial3', 'perm4cyc'), 24, 60), (('monomial3', 'swap2'), 18, 30), (('monomial3', 'monomial3'), 9, 45), (('H2', 'H2'), 8, 20), (('H2', 'Y2'), 8, 20), (('H2', 'H2*swapphase'), 13, 20), (('Y2', 'H2'), 8, 20), (('Y2', 'Y2'), 8, 20), (('Y2', 'H2*swapphase'), 8, 20), (('H2*swapphase', 'H2'), 13, 20), (('H2*swapphase', 'Y2'), 10, 20), (('H2*swapphase', 'H2*swapphase'), 8, 20), (('H4', 'H4'), 32, 80), (('H4', 'F4'), 32, 80), (('H4', 'H2xY2'), 32, 80), (('H4', 'F4*cyc'), 32, 80), (('F4', 'H4'), 32, 80), (('F4', 'F4'), 32, 80), (('F4', 'H2xY2'), 32, 80), (('F4', 'F4*cyc'), 32, 80), (('H2xY2', 'H4'), 32, 80), (('H2xY2', 'F4'), 32, 80), (('H2xY2', 'H2xY2'), 32, 80), (('H2xY2', 'F4*cyc'), 32, 80), (('F4*cyc', 'H4'), 32, 80), (('F4*cyc', 'F4'), 32, 80), (('F4*cyc', 'H2xY2'), 32, 80), (('F4*cyc', 'F4*cyc'), 32, 80)]
+  pairs never (0): []
+  law start i0=0 m=1 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1'] ['0']  sum over i by j: ['1']
+  law start i0=0 m=1 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/2'] ['1/2']  sum over i by j: ['1']
+  law start i0=0 m=2 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1', '0'] ['0', '0']  sum over i by j: ['1', '0']
+  law start i0=0 m=2 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2'] ['1/2', '0']  sum over i by j: ['1/2', '1/2']
+  law start i0=0 m=2 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/4', '1/4'] ['1/4', '1/4']  sum over i by j: ['1/2', '1/2']
+  law start i0=0 m=3 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1', '0', '0'] ['0', '0', '0']  sum over i by j: ['1', '0', '0']
+  law start i0=0 m=3 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2', '0'] ['1/2', '0', '0']  sum over i by j: ['1/2', '1/2', '0']
+  law start i0=0 m=3 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/4', '1/4'] ['1/4', '1/4', '0']  sum over i by j: ['1/4', '1/2', '1/4']
+  law start i0=0 m=3 n=3 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/8', '1/8', '1/2'] ['1/8', '0', '1/8']  sum over i by j: ['1/4', '1/8', '5/8']
+  law start i0=0 m=4 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1', '0', '0', '0'] ['0', '0', '0', '0']  sum over i by j: ['1', '0', '0', '0']
+  law start i0=0 m=4 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2', '0', '0'] ['1/2', '0', '0', '0']  sum over i by j: ['1/2', '1/2', '0', '0']
+  law start i0=0 m=4 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/4', '1/4', '0'] ['1/4', '1/4', '0', '0']  sum over i by j: ['1/4', '1/2', '1/4', '0']
+  law start i0=0 m=4 n=3 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/8', '1/2', '1/8'] ['1/8', '0', '1/8', '0']  sum over i by j: ['1/8', '1/8', '5/8', '1/8']
+  law start i0=0 m=4 n=4 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/16', '1/16', '1/16', '9/16'] ['1/16', '1/16', '1/16', '1/16']  sum over i by j: ['1/8', '1/8', '1/8', '5/8']
+  law start i0=0 m=5 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1', '0', '0', '0', '0'] ['0', '0', '0', '0', '0']  sum over i by j: ['1', '0', '0', '0', '0']
+  law start i0=0 m=5 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2', '0', '0', '0'] ['1/2', '0', '0', '0', '0']  sum over i by j: ['1/2', '1/2', '0', '0', '0']
+  law start i0=0 m=5 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/4', '1/4', '0', '0'] ['1/4', '1/4', '0', '0', '0']  sum over i by j: ['1/4', '1/2', '1/4', '0', '0']
+  law start i0=0 m=5 n=3 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/8', '1/2', '1/8', '0'] ['1/8', '0', '1/8', '0', '0']  sum over i by j: ['1/8', '1/8', '5/8', '1/8', '0']
+  law start i0=0 m=5 n=4 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/16', '1/16', '9/16', '1/16'] ['1/16', '1/16', '1/16', '1/16', '0']  sum over i by j: ['1/16', '1/8', '1/8', '5/8', '1/16']
+  law start i0=0 m=5 n=5 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/32', '1/32', '0', '0', '1/2'] ['1/32', '1/8', '1/8', '1/8', '1/32']  sum over i by j: ['1/16', '5/32', '1/8', '1/8', '17/32']
+P2b 90160 / 90160 first fails []
+P4 start(1,0) factor/start-independent clock weights: 12880 / 12880
+P3b instances independent at n=m+1: 1896 / 3220
+  pairs always independent (49): [('1x1[1]', '1x1[1]'), ('1x1[1]', '1x1[i]'), ('1x1[1]', 'perm3cyc'), ('1x1[1]', 'perm4cyc'), ('1x1[1]', 'swap2'), ('1x1[1]', 'diag(1,i)'), ('1x1[1]', 'monomial3'), ('1x1[i]', '1x1[1]'), ('1x1[i]', '1x1[i]'), ('1x1[i]', 'perm3cyc'), ('1x1[i]', 'perm4cyc'), ('1x1[i]', 'swap2'), ('1x1[i]', 'diag(1,i)'), ('1x1[i]', 'monomial3'), ('perm3cyc', '1x1[1]'), ('perm3cyc', '1x1[i]'), ('perm3cyc', 'diag(1,i)'), ('perm4cyc', '1x1[1]'), ('perm4cyc', '1x1[i]'), ('perm4cyc', 'diag(1,i)'), ('swap2', '1x1[1]'), ('swap2', '1x1[i]'), ('swap2', 'diag(1,i)'), ('diag(1,i)', '1x1[1]'), ('diag(1,i)', '1x1[i]'), ('diag(1,i)', 'perm3cyc'), ('diag(1,i)', 'perm4cyc'), ('diag(1,i)', 'swap2'), ('diag(1,i)', 'diag(1,i)'), ('diag(1,i)', 'monomial3'), ('monomial3', '1x1[1]'), ('monomial3', '1x1[i]'), ('monomial3', 'diag(1,i)'), ('H2', 'diag(1+i,1-i)'), ('Y2', 'diag(1+i,1-i)'), ('H2*swapphase', 'diag(1+i,1-i)'), ('diag(1+i,1-i)', 'H2'), ('diag(1+i,1-i)', 'Y2'), ('diag(1+i,1-i)', 'H2*swapphase'), ('diag(1+i,1-i)', 'diag(1+i,1-i)'), ('H4', '2*I2'), ('F4', '2*I2'), ('H2xY2', '2*I2'), ('F4*cyc', '2*I2'), ('2*I2', 'H4'), ('2*I2', 'F4'), ('2*I2', 'H2xY2'), ('2*I2', 'F4*cyc'), ('2*I2', '2*I2')]
+  pairs sometimes (41): [(('perm3cyc', 'perm3cyc'), 9, 45), (('perm3cyc', 'perm4cyc'), 24, 60), (('perm3cyc', 'swap2'), 18, 30), (('perm3cyc', 'monomial3'), 9, 45), (('perm4cyc', 'perm3cyc'), 24, 60), (('perm4cyc', 'perm4cyc'), 16, 80), (('perm4cyc', 'swap2'), 16, 40), (('perm4cyc', 'monomial3'), 24, 60), (('swap2', 'perm3cyc'), 18, 30), (('swap2', 'perm4cyc'), 16, 40), (('swap2', 'swap2'), 8, 20), (('swap2', 'monomial3'), 18, 30), (('monomial3', 'perm3cyc'), 9, 45), (('monomial3', 'perm4cyc'), 24, 60), (('monomial3', 'swap2'), 18, 30), (('monomial3', 'monomial3'), 9, 45), (('H2', 'H2'), 8, 20), (('H2', 'Y2'), 8, 20), (('H2', 'H2*swapphase'), 13, 20), (('Y2', 'H2'), 8, 20), (('Y2', 'Y2'), 8, 20), (('Y2', 'H2*swapphase'), 10, 20), (('H2*swapphase', 'H2'), 13, 20), (('H2*swapphase', 'Y2'), 8, 20), (('H2*swapphase', 'H2*swapphase'), 8, 20), (('H4', 'H4'), 32, 80), (('H4', 'F4'), 32, 80), (('H4', 'H2xY2'), 32, 80), (('H4', 'F4*cyc'), 32, 80), (('F4', 'H4'), 32, 80), (('F4', 'F4'), 32, 80), (('F4', 'H2xY2'), 32, 80), (('F4', 'F4*cyc'), 32, 80), (('H2xY2', 'H4'), 32, 80), (('H2xY2', 'F4'), 32, 80), (('H2xY2', 'H2xY2'), 32, 80), (('H2xY2', 'F4*cyc'), 32, 80), (('F4*cyc', 'H4'), 32, 80), (('F4*cyc', 'F4'), 32, 80), (('F4*cyc', 'H2xY2'), 32, 80), (('F4*cyc', 'F4*cyc'), 32, 80)]
+  pairs never (0): []
+  law start i0=1 m=1 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0'] ['1']  sum over i by j: ['1']
+  law start i0=1 m=1 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/2'] ['1/2']  sum over i by j: ['1']
+  law start i0=1 m=2 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '0'] ['1', '0']  sum over i by j: ['1', '0']
+  law start i0=1 m=2 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2'] ['1/2', '0']  sum over i by j: ['1/2', '1/2']
+  law start i0=1 m=2 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/4', '1/4'] ['1/4', '1/4']  sum over i by j: ['1/2', '1/2']
+  law start i0=1 m=3 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '0', '0'] ['1', '0', '0']  sum over i by j: ['1', '0', '0']
+  law start i0=1 m=3 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2', '0'] ['1/2', '0', '0']  sum over i by j: ['1/2', '1/2', '0']
+  law start i0=1 m=3 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/4', '1/4'] ['1/4', '1/4', '0']  sum over i by j: ['1/4', '1/2', '1/4']
+  law start i0=1 m=3 n=3 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/8', '1/8', '0'] ['1/8', '1/2', '1/8']  sum over i by j: ['1/4', '5/8', '1/8']
+  law start i0=1 m=4 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '0', '0', '0'] ['1', '0', '0', '0']  sum over i by j: ['1', '0', '0', '0']
+  law start i0=1 m=4 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2', '0', '0'] ['1/2', '0', '0', '0']  sum over i by j: ['1/2', '1/2', '0', '0']
+  law start i0=1 m=4 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/4', '1/4', '0'] ['1/4', '1/4', '0', '0']  sum over i by j: ['1/4', '1/2', '1/4', '0']
+  law start i0=1 m=4 n=3 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/8', '0', '1/8'] ['1/8', '1/2', '1/8', '0']  sum over i by j: ['1/8', '5/8', '1/8', '1/8']
+  law start i0=1 m=4 n=4 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/16', '1/16', '1/16', '1/16'] ['1/16', '9/16', '1/16', '1/16']  sum over i by j: ['1/8', '5/8', '1/8', '1/8']
+  law start i0=1 m=5 n=0 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '0', '0', '0', '0'] ['1', '0', '0', '0', '0']  sum over i by j: ['1', '0', '0', '0', '0']
+  law start i0=1 m=5 n=1 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/2', '0', '0', '0'] ['1/2', '0', '0', '0', '0']  sum over i by j: ['1/2', '1/2', '0', '0', '0']
+  law start i0=1 m=5 n=2 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/4', '1/4', '0', '0'] ['1/4', '1/4', '0', '0', '0']  sum over i by j: ['1/4', '1/2', '1/4', '0', '0']
+  law start i0=1 m=5 n=3 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/8', '0', '1/8', '0'] ['1/8', '1/2', '1/8', '0', '0']  sum over i by j: ['1/8', '5/8', '1/8', '1/8', '0']
+  law start i0=1 m=5 n=4 (i=0 j=0..m-1 | i=1 j=0..m-1): ['0', '1/16', '1/16', '1/16', '1/16'] ['1/16', '9/16', '1/16', '1/16', '0']  sum over i by j: ['1/16', '5/8', '1/8', '1/8', '1/16']
+  law start i0=1 m=5 n=5 (i=0 j=0..m-1 | i=1 j=0..m-1): ['1/32', '1/32', '1/8', '1/8', '1/8'] ['1/32', '1/2', '0', '0', '1/32']  sum over i by j: ['1/16', '17/32', '1/8', '1/8', '5/32']
+P4a n=3 m=5 law k=0..n ['1/8', '1/8', '5/8', '1/8'] PASS
+P4b n=m=3 sum over i by j ['1/4', '1/8', '5/8'] FAIL (n values, not n+1; j=0 merges k=0,k=m)
+P4c n=3 start(1,0) law ['1/8', '5/8', '1/8', '1/8'] FAIL mirror of (0,0) law? True
+P4a n=4 m=5 law k=0..n ['1/16', '1/8', '1/8', '5/8', '1/16'] PASS
+P4b n=m=4 sum over i by j ['1/8', '1/8', '1/8', '5/8'] FAIL (n values, not n+1; j=0 merges k=0,k=m)
+P4c n=4 start(1,0) law ['1/16', '5/8', '1/8', '1/8', '1/16'] FAIL mirror of (0,0) law? True
+P5 Hadamard start coin 0, coin0 moves +1, x=2k-n: equals clock(0,0) law n=1..6: [True, True, True, True, True, True]  equals clock(1,0) law: [True, True, False, False, False, False]
+P5 Hadamard start coin 0, coin0 moves -1, x=2k-n: equals clock(0,0) law n=1..6: [True, True, False, False, False, False]  equals clock(1,0) law: [True, True, True, True, True, True]
+P5 Hadamard start coin 1, coin0 moves +1, x=2k-n: equals clock(0,0) law n=1..6: [True, True, False, False, False, False]  equals clock(1,0) law: [True, True, True, True, True, True]
+P5 Hadamard start coin 1, coin0 moves -1, x=2k-n: equals clock(0,0) law n=1..6: [True, True, True, True, True, True]  equals clock(1,0) law: [True, True, False, False, False, False]
+   clock law n=5 ['1/32', '5/32', '1/8', '1/8', '17/32', '1/32'] n=6 ['1/64', '5/32', '5/64', '1/8', '13/64', '13/32', '1/64']
+P6 random trials 200 C1 max rel residual 1.1030764358633365e-15 | C2 max rel minor n<=m 0.9755716325230531 FAIL | C3 min rel minor at n=m+1 over all 0.0 ; over the 118 trials with both sizes>=2: 0.00010472649814158302

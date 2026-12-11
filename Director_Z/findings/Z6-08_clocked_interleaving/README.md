@@ -92,14 +92,14 @@ The open point ("a finite branching clock that keeps the factors independent is 
 |---|---|---|
 | Q0 | in the class with d = 8; branches at every state | Pass |
 | Q1 | the two factors are independent given the clock state at every tick n ≤ m − 1 (exact, 2×2 minors of the integer weight tables) | Pass. In fact independent through n = m in all five cases (at n = m the counts 0 and m share j but differ in i) |
-| Q2 | not independent at some tick in m … m + 3 | Pass: the first dependent tick is **m + 1** in all five cases |
+| Q2 | not independent at some tick in m … m + 3 | Pass: the first dependent tick is **m + 1** in all five cases (for the one 4×4 pair computed; not a property of the clock, see challenger attempt 2) |
 | Q3 | for n ≤ m − 1 the weight at each clock state does not depend on the factors (recomputed with A₂ replaced by A₁) | Pass |
 
 Why: while the clock state fixes the count k, the amplitude there is a number times ψ¹ₖ ⊗ ψ²ₙ₋ₖ, a product, whatever the order of advances was; different orders with the same count and last mover add as amplitudes in that number. Once the counter wraps, a clock state holds k and k + m together and the product is lost.
 
-**The count is itself a walk.** The law of the count at n = m − 1, with the binomial law beside it: for n = 3, (1/8, 1/8, 5/8, 1/8) against (1/8, 3/8, 3/8, 1/8); for n = 4, (1/16, 1/8, 1/8, 5/8, 1/16) against (1/16, 1/4, 3/8, 1/4, 1/16). These are the Hadamard walk's position weights. So how the ticks are shared between the two factors is decided by a coined walk on the count.
+**The count is itself a walk.** The law of the count at n = m − 1, with the binomial law beside it: for n = 3, (1/8, 1/8, 5/8, 1/8) against (1/8, 3/8, 3/8, 1/8); for n = 4, (1/16, 1/8, 1/8, 5/8, 1/16) against (1/16, 1/4, 3/8, 1/4, 1/16). ~~These are the Hadamard walk's position weights.~~ These are the position weights of a Hadamard walk in two of its four conventions (challenger attempt 2); from clock start (1, 0) the law is mirrored; and at n = m the law of k must be read before summing over i, because k = 0 and k = m share j. So how the ticks are shared between the two factors is decided by a coined walk on the count.
 
-**What this corrects.** ~~Different lengths inside the class cost either a full record of the order or the factors' independence.~~ The order need not be recorded. What is needed is the **count** (and a last-mover bit that carries the sign): a clock of 2m states keeps two factors at different lengths, branching at every tick, exactly independent given the clock state for m ticks, and no longer in the cases computed. An unbounded counter would do so for all time and still not record the order. That last sentence is by the argument above, not computed; and "no finite clock does so for all time" is a conjecture supported by five clock sizes and the two-state search, not proved.
+**What this corrects.** ~~Different lengths inside the class cost either a full record of the order or the factors' independence.~~ The order need not be recorded. What is needed is the **count** (and a last-mover bit that carries the sign): a clock of 2m states keeps two factors at different lengths, branching at every tick, exactly independent given the clock state for m ticks, and no longer in the cases computed. An unbounded counter would do so for all time and still not record the order. That last sentence is by the argument above, not computed; ~~and "no finite clock does so for all time" is a conjecture supported by five clock sizes and the two-state search, not proved.~~ **That conjecture is false as worded** (ACR09, replayed below): a finite clock does so for all time when the factors' iterates are periodic up to a positive scalar.
 
 ## Three clock states with fourth-root gains: no clock branches (`programs/clock_three.py`)
 
@@ -147,6 +147,34 @@ Not broken. Its program `chal.py` (sha256 `7a415a060a85bc97…`) was rerun here:
 - **Two wording gaps, both taken.** (1) The right-hand side needs the same d > 0 (with T₁ = T₂ = 0 it would hold at d = 0). (2) The proof should say why only M₀ matters: the block is a multiple of I plus xM₀ + wM₀*, and since M₀ is traceless the multiple of I must carry the whole scalar part, leaving xM₀ + wM₀* = 0.
 - **A scope note that matters.** Two Hadamard factors fail (H″): H ⊗ H is Hermitian. So do any two 2×2 factors when one is a scalar. Theorem 2 says nothing about them, and the sentence "this is the form of the walk's own coin and conditional shift" describes the form of the clock only.
 - Not checked by it: infinite clocks, clocks with more than four states, Lean.
+
+## Challenger attempt 2 on the counter clock (sub-agent, statement only; `challenger/attempt2/`)
+
+Not broken on the clock's membership, branching and independence through n = m (its counts, as reported: membership for 450 of 450 equal-degree pairs; independence in 90,160 of 90,160 exact instances from both clock starts). Rerun here: `chal.py` only, exit 0, `results.txt` byte-identical; `follow1.py` to `follow3.py` were **not** rerun and their results are as reported. Its own predicate P6 failed first (it normalised entries of size 1e-34) and passed after its follow-up; both are kept.
+
+What it changes in this text:
+
+- **"First dependent tick m + 1" is a fact about the pair computed, not about the clock.** As reported, independence still holds at n = m + 1 in 1,896 of 3,220 exact instances, always with a 1×1 or diagonal factor, and for A₁ = A₂ of finite order p whenever p divides m. The heading "exactly as long as the count is held" is therefore too strong: the count being held is sufficient for independence, and it is necessary only for factors whose iterates the wrap can tell apart.
+- Three wording defects in "The count is itself a walk", corrected in place above.
+
+## ACR09 (GPTAuditor1, PR 322 comment 7621606832), replayed (`programs/clock_acr09.py`, run `runs/acr09_run1/`, rerun byte-identical)
+
+The auditor's report is a relayed claim; the program is this side's, written from the comment's text, with predicates fixed first. All four passed at the first run, which by this period's lesson is a reason for a further challenge, not a result (none has been made).
+
+| | Predicate | Outcome |
+|---|---|---|
+| R1 | A₁ = A₂ = H with T₁ = X, T₂ = Z: in the class (A*A = 4I), branches at both states, the pair fails (H″), independent given the clock state at ticks 1 to 12 from 8 starts | Pass |
+| R2 | B = H ⊗ P₃: B*B = 2I, B⁶ = 8I, and the pair (B, B) satisfies (H″) | Pass |
+| R3 | the twelve-state clock T₁ = S₆ ⊗ (P₀H), T₂ = I₆ ⊗ (P₁H) has T₁*T₂ = 0, T₁*T₁ + T₂*T₂ = 2I, A*A = 4I, and one arc of each label out of every state | Pass |
+| R4 | independent given the clock state at ticks 1 to 24, from all 12 clock starts with factor start (0, 0) and from clock start (0, 0) with all 36 factor starts | Pass |
+
+Why it holds for all time and not only to tick 24: the clock keeps the number of advances of factor 1 modulo 6, the tick fixes the total, and B⁶ = 8I, so every history arriving at a clock state carries the same factor vectors up to a positive scalar; the amplitude there is a number times a product. This is the argument of the counter clock with the wrap made harmless by the factor's period. The 24 ticks computed are four periods; the statement for every tick rests on that argument, which I have read and agree with, and on nothing else.
+
+**Consequences for this finding.**
+
+1. The conjecture "no finite clock keeps independence for all time" is **REFUTED_IN_SCOPE as worded**. What remains open, and is not claimed: for factors whose iterates are not periodic up to scalars (for instance two Hadamard-type walks on an infinite line), whether any finite clock inside the class branches and keeps independence at every tick.
+2. R1 shows that outside (H″) even a two-state clock does it. The two-state search's "none of 384" was for one factor pair satisfying (H″) and is not a statement about two-state clocks in general; that scope was stated there and is repeated here.
+3. Independence here is **given the clock state**. The clock state is itself a record (of the count modulo the period, and of the last mover); summed over the clock the factors are not independent in general. So the composition row's reading is: different lengths inside the class need the count kept to the precision the factors can resolve, which is finite for periodic factors and unbounded otherwise (the second half by the counter-clock argument, not proved as a necessity).
 
 ## What this does not show
 

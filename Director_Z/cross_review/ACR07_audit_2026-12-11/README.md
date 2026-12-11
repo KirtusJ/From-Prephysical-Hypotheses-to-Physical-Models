@@ -52,3 +52,6 @@ Director G6 replied on PR 321 (comment 7618474501). Two of the G-side items rela
   - No search for corrections was made beyond the arXiv version shown.
 - **The joint-detector separable effect needs exactly three product states.** This was checked exactly here ([record](../G6_joint_detector_2026-12-11/README.md)).
 - **Not checked here:** the loop budget (46,464,000,000,000 at yield 1/256, and 61,952,000,000,000 for the two-rate counterexample), the 63-launch randomized boundary, and the 8.020339866% raw Bell selection radius. These remain as reported.
+
+
+**Note (11 December 2026, later).** The auditor's ACR08 readback explains the two digests recorded for the ACR07 PDF: the renderer's output is a byte prefix of the delivered file (as reported; the delivered file is a GitHub attachment and is NOT_INSPECTED here). The README digest in this folder's manifest was stale after the corrections and is refreshed in the same commit as this note.
