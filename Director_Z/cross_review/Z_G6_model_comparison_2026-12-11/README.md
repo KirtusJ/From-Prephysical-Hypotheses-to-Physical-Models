@@ -68,3 +68,21 @@ The principal asked for this on 11 December 2026. It was written by Director Z6 
 - **Verdict.** (i) and (ii) are not broken. Two scope gaps were taken: the mask sentence and the wording of (ii). The divergence holds without masks.
 - **Not checked:** class steps with n ≥ 4 exhaustively; other contrast definitions.
 - Same-family agreement is not independent review. No map cell moves: the rule row's first face is unchanged, and the composition row is unchanged.
+
+## External grounding (read 11 December 2026)
+
+Source: C. Emary, N. Lambert, F. Nori, "Leggett-Garg Inequalities", arXiv:1304.5133 (version 3, the PDF fetched from arxiv.org, sha256 `67f35149…aa9e`), DOI 10.1088/0034-4885/77/1/016001. Read here:
+- Eq. (1), K₃ ≡ C₂₁ + C₃₂ − C₃₁ ≤ 1, with the text "quantum mechanics violates this inequality with a maximum value of K3max = 3/2 for the two-level system".
+- Eq. (15), −3 ≤ K₃′ ≤ 1 with K₃′ ≡ −C₂₁ − C₃₂ − C₃₁.
+- The statement, after Avis et al., that the "triangle inequalities" K₃, K₃′ and their permutations generate the higher-order ones (cut polytopes).
+
+What it grounds:
+- G6's face (1, 1, 1), C_AB + C_BC + C_CA ≥ −1, is K₃′ ≤ 1. It is the same consequence of one joint distribution of three ±1 variables.
+- The three-arm value here, K₃′ = 3/2, equals the paper's two-level maximum.
+
+What it does not ground:
+- The paper's inequalities are temporal: one system read at three times. The test here is three alternative comparison steps applied to one preparation. The shared premise is a single joint distribution, which G6 states as "definite even when unread". The temporal reading, and its non-invasiveness assumption, are not part of this test.
+- Whether 3/2 is the largest value on this class (three arms, a qutrit carrier) is not shown here. The paper states 3/2 for a two-level system.
+- A correction or erratum: only the arXiv version history was looked at (v1 to v3). The journal's erratum list was not searched.
+
+Earlier on file: Robens et al. (arXiv:1404.3912) report a Leggett–Garg violation in a quantum walk (Z6-10). The bearing of either source on this class is conditional on a correspondence (OP-09).
