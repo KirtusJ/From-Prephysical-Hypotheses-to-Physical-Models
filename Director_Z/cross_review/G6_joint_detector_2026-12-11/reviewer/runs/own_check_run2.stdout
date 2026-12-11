@@ -1,0 +1,85 @@
+PASS 1.1  Omega (c=1/8) Hermitian and PSD
+PASS 1.2  tr Omega = 1   | 1
+PASS 1.3  both one-copy marginals equal F
+PASS 1.4  F = (1/2)[(I+XZ)/4 + (I+ZX)/4]; both projectors of rank 2
+PASS 1.5  (I+XZ)/4 = (|+0><+0|+|-1><-1|)/2 and (I+ZX)/4 = (|0+><0+|+|1-><1-|)/2
+PASS 1.6  F weights (1/2,1/4,1/4,0) on ++,+-,-+,-- (rank-1 joint eigenprojectors)   | [1/2, 1/4, 1/4, 0]
+PASS 1.7  L sends ++ to -+ and -+ to ++, annihilates +- and --
+PASS 1.8  <-+|L|++> = -<++|L|-+> != 0 ("phases of opposite sign"), modulus 1   | a=-I b=I
+PASS 1.9  two coupled blocks: |off-diagonal| = 1/8 = sqrt(diag product)   | blocks [1/4, 1/16, 1/8] [1/8, 1/8, 1/8]
+PASS 1.10  d1 = d2 = 1 on Omega   | 1 1
+PASS 1.11  V = 0 on Omega   | 0
+PASS 1.12  K = 0 on Omega   | 0
+PASS 1.13  <(Y_A1 Y_A2)(Z_B1 Z_B2)> = 1/2 on Omega   | 1/2
+PASS 1.14  G(x)G: d1=d2=1, V=0, K=1/16; G PSD trace 1   | [1, 1, 0, 1/16]
+PASS 1.15  [unreported c=1/16] PSD, marginals F, d=1, V=K=0, correlation 1/4   | [1, 1, 0, 0, 1/4]
+FAIL 1.16  [unreported c=1/7, one step past] Omega_c PSD (expected to fail if 1/8 is the boundary)
+PASS 2.1  nominal near effects PSD (16/16) and complete; first-split table; far = product of printed one-coin effects   | psd=True complete=True far=True table=True
+PASS 2.2  sum 4ss E = -YY (near) and ZZ (far)
+PASS 2.3  YY coefficient of 64E_uv is -4uv on the 4 interior cells, 0 on the other 12   | {'(-1, -1)': '-4', '(-1, 1)': '4', '(1, -1)': '4', '(1, 1)': '-4'}
+PASS 2.4  det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells   | [(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]
+PASS 2.5  A pencil PSD at s in {-4,-2/3,0,2/3,12-8sqrt2} (20/20) and not PSD at {-5,7/10,30} (12/12)   | in={'-4': [True, True, True, True], '-2/3': [True, True, True, True], '0': [True, True, True, True], '2/3': [True, True, True, True], '12 - 8*sqrt(2)': [True, True, True, True]} out={'-5': [False, False, False, False], '7/10': [False, False, False, False], '30': [False, False, False, False]}
+PASS 2.6  det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)   | dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True
+PASS 2.7  modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs   | psd 64/64 complete=True amps=(2/3, 3)
+PASS 2.8  t-average of each modified local effect equals nominal (32/32)
+PASS 2.13  E_t[(4ss)_A (4ss)_B] = Y_A Y_B + Y_A Z_B/8 (station order)
+PASS 2.14  reading on Omega = 1/16   | 1/16
+PASS 2.9  tr[(a(x)b) YY] = 0 for all real one-coin pure states (symbolic)   | 0
+PASS 2.10  sign-averaged joint near/near histogram nominal on all 81x256 = 20736 pairs   | mismatches 0/20736; rows normalized=True
+PASS 2.11  control: conditional (t=+1) joint histogram differs from nominal somewhere (2.10 can fail)   | conditional mismatches 1936/20736
+PASS 2.12  extras: sign-averaged near/far and far/near histograms nominal on 2 x 20736 pairs (far/far is nominal by construction)   | near/far 0/20736 (cond 0), far/near 0/20736 (cond 1936)
+PASS 2.17  near/near: counterfeit vs graph distributions differ in exactly 64 of 256 bins, each by 1/2048   | differing bins 64/256, |diff| values [1/2048], normalized=True, TV=1/64
+PASS 2.15  far/far histogram of Omega equals that of G(x)G in 256/256 bins   | differing 0/256
+PASS 2.16  science score means: near/near 1/16 on both; far score equal on both; far score range [-357,251]   | near c=1/16 g=1/16; far c=0 g=0; range [-357,251]
+PASS 3.1  near/far parity 16ssss (A near, B far): -1/2 on counterfeit, 0 on graph   | A near/B far: counterfeit -1/2 graph 0 ; A far/B near: counterfeit 0 graph 0
+PASS 3.7  counterfeit: m_NN=1/256, m_NQ(Q=ZZ)=-1/8, and 4|m_NQ|/g_min > 1/256 (passive bound not violated)   | m_NN=1/256 m_N,ZZ=-1/8 4|m|/gmin=0.60355339
+PASS amps(1/2,2):2.4  det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells   | [(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]
+PASS amps(1/2,2):2.6  det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)   | dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True
+PASS amps(1/2,2):2.7  modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs   | psd 64/64 complete=True amps=(1/2, 2)
+PASS amps(1/2,2):2.8  t-average of each modified local effect equals nominal (32/32)
+PASS amps(1/2,2):2.18  [unreported amps (1/2, 2)] flag product = YAYB + (ab/16) YAZB and reading = ab/32   | reading=1/32 ~ 0.031250000
+PASS amps(12-8*sqrt(2),4):2.4  det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells   | [(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]
+PASS amps(12-8*sqrt(2),4):2.6  det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)   | dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True
+PASS amps(12-8*sqrt(2),4):2.7  modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs   | psd 64/64 complete=True amps=(12 - 8*sqrt(2), 4)
+PASS amps(12-8*sqrt(2),4):2.8  t-average of each modified local effect equals nominal (32/32)
+PASS amps(12-8*sqrt(2),4):2.18  [unreported amps (12 - 8*sqrt(2), 4)] flag product = YAYB + (ab/16) YAZB and reading = ab/32   | reading=3/2 - sqrt(2) ~ 0.085786438
+PASS amps(7/10,3):2.4  det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells   | [(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]
+PASS amps(7/10,3):2.6  det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)   | dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True
+FAIL amps(7/10,3):2.7  modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs   | psd 60/64 complete=True amps=(7/10, 3)
+PASS amps(7/10,3):2.8  t-average of each modified local effect equals nominal (32/32)
+PASS CONV(d=-2):2.4  det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells   | [(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]
+PASS CONV(d=-2):2.6  det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)   | dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True
+PASS CONV(d=-2):2.7  modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs   | psd 64/64 complete=True amps=(2/3, 3)
+PASS CONV(d=-2):2.8  t-average of each modified local effect equals nominal (32/32)
+PASS CONV(d=-2):2.13  E_t[(4ss)_A (4ss)_B] = Y_A Y_B + Y_A Z_B/8 (station order)
+PASS CONV(d=-2):2.14  reading on Omega = 1/16   | 1/16
+PASS CONV(d=-2):2.10  sign-averaged joint near/near histogram nominal on all 81x256 = 20736 pairs   | mismatches 0/20736; rows normalized=True
+PASS CONV(d=-2):2.11  control: conditional (t=+1) joint histogram differs from nominal somewhere (2.10 can fail)   | conditional mismatches 1936/20736
+PASS CONV(d=-2):2.17  near/near: counterfeit vs graph distributions differ in exactly 64 of 256 bins, each by 1/2048   | differing bins 64/256, |diff| values [1/2048], normalized=True, TV=1/64
+PASS 3.2  P=(I-D+C)/4 is the -- projector; Delta^2 = (4(P1+P2))^2; 4(P1+P2) PSD; [Delta, P_i]=0
+PASS 3.3  graph cells: defect 0 / modulus 4 / -8 with 0 / 1 / 2 copies in -- (16/16 cells)   | {'((1, 1), (1, 1))': '0', '((1, 1), (1, -1))': '0', '((1, 1), (-1, 1))': '0', '((1, 1), (-1, -1))': '4', '((1, -1), (1, 1))': '0', '((1, -1), (1, -1))': '0', '((1, -1), (-1, 1))': '0', '((1, -1), (-1, -1))': '-4', '((-1, 1), (1, 1))': '0', '((-1, 1), (1, -1))': '0', '((-1, 1), (-1, 1))': '0', '((-1, 1), (-1, -1))': '-4', '((-1, -1), (1, 1))': '4', '((-1, -1), (1, -1))': '-4', '((-1, -1), (-1, 1))': '-4', '((-1, -1), (-1, -1))': '-8'}
+PASS 3.4  4(P1+P2) - Delta and 4(P1+P2) + Delta are PSD
+PASS 3.5  D = 2(P++ - P--)
+PASS 3.6  extremal sources: K-V=+4 (opposite) / -4 (matching), B=4, both marginals PPT   | {'opposite': 'K-V=4 K=1 V=-3 B=4 marginalsPPT=True marg=(P++ + P--)/2:True', 'matching': 'K-V=-4 K=1 V=5 B=4 marginalsPPT=True marg=(P++ + P--)/2:True'}
+PASS 4.5  g^T T g = +-T for every g and T (65536 pairs)   | 65536/65536
+PASS 4.1  dense mask identity for 8 target words x 256 Pauli words M   | failures 0/2048
+PASS 4.2  character orthogonality for all 256x256 (T,P): sum_g chi_T chi_P = 256 delta   | off-diagonal nonzero 0, diagonal !=256: 0
+PASS 4.3  non-Pauli Hermitian Gaussian-integer M (seed 20261211), T=YYYY   | tr(M YYYY)=(-12+0j)
+PASS 4.4  common frame h^(x)4: chi_YYYY=+1 for 4/4; 4-term average keeps IIII; 256-term average kills IIII   | chi=[1, 1, 1, 1]; words passed unchanged by the common-frame average: 64/256
+PASS 5.1  masks with chi_YYYY=+1: 128 of 256   | 128/256
+PASS 5.2  signed mean of sign product times chi_YYYY has modulus 1/256   | m=1/256
+PASS 5.3  total variation between chi=+ and chi=- outcome laws = 1/256   | TV=1/256
+PASS 5.4  half-difference at each outcome = K tr(E_o YYYY)/16 (256/256); sum_o |tr(E_o YYYY)| reported   | sum_o|tr(E_o YYYY)| = 1 (bound 16); nonzero in 16/256 outcomes
+PASS 6.1  U and J commute
+PASS 6.2  U J = + YYYY and J U = + YYYY   | UJ==-YYYY: False
+PASS 6.3  (I-U)(I-J) Hermitian and = 4 x projector   | rank 4
+PASS 6.4  YYYY - U - J + I == (I-U)(I-J)
+PASS 6.5  <YYYY> >= <U>+<J>-1 on 6 states   | {'G(x)G station order': 'YYYY=1/16 U=0 J=0 slack=17/16', 'Omega station order': 'YYYY=0 U=0 J=0 slack=1', 'four-Y reference': 'YYYY=1 U=1 J=1 slack=0', 'tau^4': 'YYYY=0 U=1/16 J=1/16 slack=7/8', 'maximally mixed': 'YYYY=0 U=0 J=0 slack=1', '|0000>': 'YYYY=0 U=0 J=0 slack=1'}
+PASS X.1  resolution threshold e = 1/1536 from 1/256 - e = e + 2(2-2(1-e))   | [1/1536]
+PASS X.2  noise family: d=1-p, V=p, K=(1-p)/16; thresholds 1/1281 and 1/81   | d=1 - p V=p K=1/16 - p/16 thresholds [1/1281] [1/81]
+PASS X.3  shared-label sources F(x)F[I+tCC/16]: PSD, marginals F, K=V=t/16 (t=+-1)   | {1: 'K=1/16 V=1/16 d1=1 psd=True', -1: 'K=-1/16 V=-1/16 d1=1 psd=True'}
+PASS X.4  walk return matrix = X Z^b H/sqrt2; two returns give {I,X,Z,XZ}/2 up to sign; accepted probability 1/4 state-independent   | {'second b=0, first b=0': '+XZ/2', 'second b=0, first b=1': '-Z/2', 'second b=1, first b=0': '+X/2', 'second b=1, first b=1': '+I/2'}
+PASS X.5  four-Y reference (rails R,R at 0 and +2): return vector (1,1,-1,1)/4, probability 1/4, YY=-1   | {'rails (R,R) d=2': 'vec=[1/4, 1/4, -1/4, 1/4] prob=1/4 YY=-1', 'rails (R,R) d=-2': 'vec=[1/4, -1/4, 1/4, 1/4] prob=1/4 YY=-1', 'rails (L,L) d=2': 'vec=[1/4, -1/4, 1/4, 1/4] prob=1/4 YY=-1', 'rails (R,L) d=2': 'vec=[-1/4, 1/4, 1/4, 1/4] prob=1/4 YY=1', 'rails (L,R) d=2': 'vec=[-1/4, -1/4, -1/4, 1/4] prob=1/4 YY=1'}
+PASS X.6  finite ceiling b + sqrt(18)(r/g0) < 0.0022 at eta=1e-7, eps=1e-5 (exact in Q(sqrt2))   | ceiling ~ 0.002125492639
+PASS X.7  tau: <X>=<Z>=1/2; D1D2 = 4 weight-four words in I,X,Z; responses 2^-w on the 8 words   | [1/16, 1/16, 1/16, 1/16, 1/4, 1/4, 1/4, 1/4]
+predicates 84, failed 2: ['1.16', 'amps(7/10,3):2.7']

@@ -1,0 +1,18 @@
+# Challenger on Theorem B (one more tick), 11 December 2026
+
+A `pcp-challenger` sub-agent (same model family as the director: a separated first pass, not independent review) was given only `STATEMENT.md` (SHA-256 `87a1db9f…a542`: the Setting and Theorem B with its proof, as they stood before the corrections below) and a control question. Its notes are `NOTES.md`, its programs `programs/`, its outputs `outputs/`.
+
+**Control.** At horizon 4: 12 unordered pairs with a common end vertex, 8 of them enclosing exactly one plaquette. Answered first, by its own program.
+
+**Result.** No part of Theorem B was broken under the intended reading. Four gaps of wording, all real and all taken into the text of the finding:
+
+1. *The definition of S_same and S_cross did not say that the sum runs over pairs with visit difference in {d, −d}.* Read literally (all pairs at x), the "if" direction of (B1) is false for 68 of 2,825 subspaces at t = 4; instance L = {0, {(1,0),(3,0)}}, which merges two cross pairs of opposite sign in different classes of d. This was a defect of the statement as written. The proof used the restricted sum throughout.
+2. Pairs are of distinct histories (if h = h′ counted, no subspace passes).
+3. (B3) did not say how the horizon-t map acts on the new plaquettes of time t−1, nor that the rail bit is itself a flux. Any extension works (1,608 combined maps, 0 failures), and the rail bit is the flux that is 1 on every plaquette of time t−1 and 0 elsewhere (65,174 pairs). A bit holding a_{t+1} instead of a_t does not work (all 401 cases fail).
+4. "Least width" was not defined in the text given.
+
+**What it ran (denominators as it reports them; rerun by the director, below).** The cross plaquette exists and is the only extra one: 15,521 cross prefix pairs, t = 1..9. Enclosed set, sign factor and visit difference: 65,174 pairs each. (B1) on every subspace for t = 1..4 (2,844; 401 passing, 52 of them merging a pair) and on 600 random and 12,000 structured subspaces at t = 4 to 6. (B2) on 401 + 168 qualifying subspaces. Widths w_P = w_V = 0, 1, 2, 2, 3, 4, 5 at horizons 2..8 (exhaustive to 5, z3 beyond), so w_V(t+1) − w_P(t) = 1, 1, 0, 1, 1, 1 for t = 2..7 and both ends of the inequality are attained. Planted faults: wrong sign, missing plaquette, missing rail bit and truncated prefix visits caught; counting the visit at the end time not caught, correctly (paired histories share the end site). The integer step (S + C = 0 and S − C = 0 iff S = C = 0) in Lean 4.12.0 core (`programs/KeyAlgebra.lean`; axioms propext, Classical.choice, Quot.sound). Its observation that the passing subspaces for the two laws coincide at horizons 3, 4, 5 (1, 3, 396) is a fact about small horizons only: P9 is position-passing and not vertex-passing at t = 9.
+
+**Not checked by it.** The two cited theorems of the paper; pairwise identities for t ≥ 10; every subspace beyond six plaquettes; non-linear registers.
+
+**Readback by the director.** All twelve recorded commands except the 456-second one (`followup.py … 9 200`) were rerun in a fresh directory, and the Lean file rebuilt (exit 0). `control_run1.txt`, `followup_run1.txt`, `followup2_run1.txt`, `followup3_run1.txt` and `lean_run1.txt` are byte-identical; the other eight differ only in elapsed-time fields (checked by diff). Exit codes agree, including exit 1 for the four caught plants and exit 0 for the uncaught one. Its counts 396 / 1,031 / 360 at horizon 5 agree with `check_lift.py` run 2 of this finding. The plant programs were made by `sed` from `challenge_B.py`; the substitutions were not recorded by the challenger and are recoverable by diff.

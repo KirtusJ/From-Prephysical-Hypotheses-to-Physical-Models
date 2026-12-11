@@ -84,17 +84,19 @@ Q9 is a different pattern from P9 above (P9 has ten sets; the builder found SB(P
 
 ## Theorem B (one more tick)
 
-Let κ be a flux map on the plaquettes of horizon t+1 (t ≥ 2) and κ_t its restriction to the plaquettes of horizon t (times 1 to t−2). For an end site x at time t and a class {d, −d} of visit differences (visits at times 0 to t−1), let S_same(x, d) be the sum of σ(h)σ(h′) over unordered pairs of t-step histories that end at x on the same rail and are merged by κ_t, and S_cross(x, d) the same sum over pairs that end at x on different rails and satisfy κ(E ∪ {(t−1, x)}) = 0, where E is the set of plaquettes of times ≤ t−2 between them.
+Let κ be a flux map on the plaquettes of horizon t+1 (t ≥ 2) and κ_t its restriction to the plaquettes of horizon t (times 1 to t−2). For an end site x at time t and a class {d, −d} of visit differences (visits at times 0 to t−1), let S_same(x, d) be the sum of σ(h)σ(h′) over unordered pairs of distinct t-step histories with n_h − n_h′ ∈ {d, −d} that end at x on the same rail and are merged by κ_t, and S_cross(x, d) the same sum over pairs of distinct histories with n_h − n_h′ ∈ {d, −d} that end at x on different rails and satisfy κ(E ∪ {(t−1, x)}) = 0, where E is the set of plaquettes of times ≤ t−2 between them. The *least width* of a law at a horizon is the least number of bits b of a passing register for it. (The restriction to one class {d, −d} and the word "distinct" were missing from the first version of this definition; the challenger showed that the literal reading makes (B1) false at t = 4. The proof always used the restricted sums.)
 
 **(B1)** κ gives the binomial vertex law at every potential at horizon t+1 iff every S_same and every S_cross vanishes.
 **(B2)** In that case κ_t gives the binomial position law at every potential at horizon t.
-**(B3)** If a flux map on the plaquettes of horizon t gives the binomial position law at horizon t, then that map together with one more bit holding the rail a_t gives the binomial vertex law at horizon t+1.
+**(B3)** If a flux map on the plaquettes of horizon t gives the binomial position law at horizon t, then that map, extended in any way to the plaquettes of time t−1, together with one more bit holding the rail a_t, gives the binomial vertex law at horizon t+1. (The bit holding a_t is the flux that is 1 on every plaquette of time t−1 and 0 on the others: two histories with a common end vertex at t+1 differ in a_t exactly when they enclose a plaquette of time t−1, and they enclose at most one.)
 
 Hence, for the least widths w_P and w_V of the position and vertex laws: **w_P(t) ≤ w_V(t+1) ≤ w_P(t) + 1** (and w_P(t) ≤ w_V(t), from the paper).
 
 *Proof.* Two (t+1)-step histories with a common end vertex (x+a, a) are two t-step histories ending at the same site x, each followed by the step a. If the two prefixes end on the same rail, their enclosed set lies in times ≤ t−2 and σσ′ is unchanged by the last step. If they end on different rails, they are at x ± 1 at time t−1, so they enclose exactly one more plaquette, (t−1, x), and since exactly one of them has a_t = −1 the last step multiplies σσ′ by +1 for a = +1 and by −1 for a = −1. The visit at time t is at x for both, so the visit difference is that of the prefixes. The vertex key ((x+a, a), {d, −d}) at horizon t+1 is therefore S_same(x, d) + S_cross(x, d) for a = +1 and S_same(x, d) − S_cross(x, d) for a = −1; both end vertices exist for every x reached at time t. All keys vanish iff every S_same and S_cross does: (B1). S_same(x, d) is the position key (x, {d, −d}) of κ_t at horizon t: (B2). For (B3), the extra bit a_t separates every pair of prefixes on different rails, so no cross pair is merged and S_cross = 0, and it leaves the same-rail pairs as κ_t has them. ∎
 
 Check (`check_lift.py`, run 2; run 1 kept with a note on a mislabelled count): (B1) on every subspace at horizons 4 and 5 (16 and 2,825; among the 2,825, 396 pass, 52 of them merging a pair, 1,031 have S_same = 0 with some S_cross ≠ 0 and 360 the reverse) and on 404, 440, 440 maps at horizons 6, 7, 8 (400 random and up to 40 passing ones from z3 each; 8, 43, 41 passing and merging a pair); (B2) on every passing map; (B3) on 1, 1, 2, 5, 41 position-passing maps at t = 3..7. 3 of 3 predicates pass.
+
+Challenge (`challenger_B/`): a separated challenger of the same family, given the statement as first written, broke nothing under the intended reading and found the four gaps of wording now closed above (the missing class restriction, "distinct", the extension in (B3), the definition of width). It checked the pairwise identities on 65,174 pairs for t = 1..9, (B1) on all 2,844 subspaces for t ≤ 4, and found both ends of the inequality attained (w_V(t+1) − w_P(t) = 1, 1, 0, 1, 1, 1 for t = 2..7). Reran here: identical apart from timing fields.
 
 What Theorem B gives and does not give. It explains the patterns the solver returned: the ten-step vertex pattern with SB = 6 is exactly the nine-step position pattern Q9 below, one tick later. With the recorded value w_P(9) = 6 it gives **6 ≤ w_V(10) ≤ 7**. It does not decide between 6 and 7: that needs a six-bit position-passing flux at t = 9 that extends to the eight plaquettes of time 8 inside the same six bits with every S_cross = 0, or a proof that none exists.
 
@@ -130,9 +132,28 @@ So the two patterns that defeated the shattered-set bound each need more than t�
 | 7 | vertex | 3 | 14 | 0 | UNSAT: width ≥ 4 | 0.0 s |
 | 8 | position | 4 | 18 | 0 | UNSAT: width ≥ 5 | 0.1 s |
 | 9 | position | 5 | 22 | 1 | **UNSAT: width ≥ 6** | 115 s |
-| 10 | vertex | 6 | 26 | see "State of the ten-step question" | | |
+| 10 | vertex | 6 | 26 | in progress: see "State of the ten-step question" | | |
 
 The nine-step line is a third route to w_P(9) = 6, after the two DRAT refutations on record (Z5's and G5's): a different encoding (arbitrary kernel, no width in the formula), a different solver, 23 cuts, two minutes. It is not a proof log; its weight is that of one more solver run on a differently posed question.
+
+**H. A second solver on the same question (`satwidth.py`).** Director Z5's SAT encoder `w8sat.py` (flux map κ per plaquette, Tseitin XORs, totalizers, CaDiCaL 1.5.3 through PySAT, optional row-order symmetry breaking) decides the position law only. `satwidth.py` is that program with one change, the key of an equation (end vertex for the vertex law, end site for the position law); the diff is four lines. It shares the definitions with `cegar.py` and nothing else (map against kernel, SAT against SMT).
+
+| run | result |
+|---|---|
+| known answers, both laws, (t, b) = (5,1), (5,2), (6,2), (6,3), (7,3), (7,4), (8,4), (8,5), option `lex` | 16 of 16 as expected (UNSAT, SAT alternating); every SAT model satisfies every equation in integer sums; equation counts for the position law equal Z5's (783 at t = 8) (`runs/satwidth_controls_run1/SUMMARY.txt`) |
+| (9, 5, vertex), `lex` | **UNSAT**, 369 s, 2,518 equations, 2,285 distinct enclosed sets, 98,920 variables, 356,302 clauses. No proof file was written (the option `proof` was not used), so this is the solver's word. It is the first run in this session that decides the nine-step vertex value directly: with the paper's six-bit construction, w_V(9) = 6 |
+| (10, 6, vertex), `lex`, 570 s limit | no result (exit 124), kept; a longer run is recorded in "State of the ten-step question" |
+
+## State of the ten-step question (11 December 2026; open at the time of writing)
+
+What is established: **6 ≤ w_V(10) ≤ 7.** The lower bound is Theorem B with w_P(9) ≥ 6 (two DRAT refutations on record, as reported, and `cegar.py` here at the solver's word); the upper bound is the paper's construction (t−3 bits suffice) or Theorem B with w_P(9) ≤ 6.
+
+What is being run, with nothing concluded from either until its ending has been read back:
+
+1. `cegar.py 10 vertex 6 60` (`runs/cegar_t10_vertex_b6_run1/`, 26 starting cuts). Round 0 returned the fourteen-set pattern (Q9 one tick later), for which the search found the certificate of dimension 7 in 7 nodes; that cut is in, and the solver is on round 1. Possible endings: UNSAT (no six-bit register, so w_V(10) = 7 at the solver's word and the conjecture "t−3 for all t" stands at t = 10), an explicit six-bit register (w_V(10) = 6 = t−4, which refutes the conjecture), or no decision.
+2. `satwidth.py 10 6 vertex … lex` (`runs/satwidth_t10_vertex_b6_run2/`, limit 6,900 s), the second solver. Run 1 under 570 s gave no result and is kept.
+
+Until one of them ends with a decision the disposition of "the least width is t−3 at t = 10" is UNRESOLVED, and nothing in this finding should be cited for it. Director Z5's record notes that the six-bit search at ten steps was not finished there either.
 
 ## Attempts that failed (kept)
 
@@ -153,7 +174,7 @@ Items 1 to 4 come from exploration scripts that were not run under fixed predica
 
 ## Review standing
 
-Checks are by the author's programs, an independent replay program by the same author, and z3. A separated challenger of the same model family was given the Setting, Theorem A and the corollaries as text (`challenger/STATEMENT.md`, SHA-256 `154ed5f6…0951`), answered its control (12 pairs at t = 4) and wrote its own programs: no part of Theorem A or its proof was broken (part (i) on every subset of P for t ≤ 8, 2,097,152 subsets at t = 8, and by growth for t = 9 to 11; the construction of the proof on every compatible set for t ≤ 11; 2,512 registers and 95,360 register-set instances for part (iii) and Corollary 2 with no violation; a planted fault in the compatibility bound caught). It reported gaps of scope and wording, all taken into the text above: the range of t, the XOR scope of Corollary 1, "merges subsets" in Corollary 2, the t ≥ 5 clause of Corollary 3, Z⁺ shattered already at t = 4, the common end vertex for the position law, and the plaquette check for Z in the proof of (ii). Its failed predicates at t = 1 are kept in its outputs. The director reran its seven recorded commands in a fresh directory: outputs byte-identical (`extra.py`, 115 s, rerun separately; see `challenger/README.md`). Same-family agreement reduces exposure and is not independent review. Director G6 has been asked for a readback. The reductions from the walk to these computations rest on the paper's Theorems "Registers are fluxes" and "Criterion", which are not formalized.
+Checks are by the author's programs, an independent replay program by the same author, and z3. Theorem B has its own separated challenger (`challenger_B/`), whose four gaps of wording are closed in the text; Theorem C was proved by the builder and has had no challenger; `cegar.py` and `satwidth.py` have had no review by anyone but the author (both are in the review queue). A separated challenger of the same model family was given the Setting, Theorem A and the corollaries as text (`challenger/STATEMENT.md`, SHA-256 `154ed5f6…0951`), answered its control (12 pairs at t = 4) and wrote its own programs: no part of Theorem A or its proof was broken (part (i) on every subset of P for t ≤ 8, 2,097,152 subsets at t = 8, and by growth for t = 9 to 11; the construction of the proof on every compatible set for t ≤ 11; 2,512 registers and 95,360 register-set instances for part (iii) and Corollary 2 with no violation; a planted fault in the compatibility bound caught). It reported gaps of scope and wording, all taken into the text above: the range of t, the XOR scope of Corollary 1, "merges subsets" in Corollary 2, the t ≥ 5 clause of Corollary 3, Z⁺ shattered already at t = 4, the common end vertex for the position law, and the plaquette check for Z in the proof of (ii). Its failed predicates at t = 1 are kept in its outputs. The director reran its seven recorded commands in a fresh directory: outputs byte-identical (`extra.py`, 115 s, rerun separately; see `challenger/README.md`). Same-family agreement reduces exposure and is not independent review. Director G6 has been asked for a readback. The reductions from the walk to these computations rest on the paper's Theorems "Registers are fluxes" and "Criterion", which are not formalized.
 
 ## Commands
 
@@ -167,6 +188,10 @@ python3 programs/replay.py runs/refute_t<t>_<law>_run1/prooflog.json runs/replay
 python3 programs/z3check.py <t> <vertex|position> runs/z3check_t<t>_<law>_run1/result.json
 python3 programs/z3shatter.py <t> <vertex|position> <b> runs/z3shatter_t<t>_<law>_b<b>_run1/result.json
 python3 programs/check_pattern.py runs/pattern_run1/result.json
+python3 programs/check_lift.py runs/lift_run2/result.json
+python3 programs/subspace_bound.py <t> <pattern.json|P9> <target> <node cap> <new result.json>
+python3 programs/cegar.py <t> <vertex|position> <b> <max rounds> runs/cegar_t<t>_<law>_b<b>_run1/result.json
+python3 -I programs/satwidth.py <t> <b> <vertex|position> runs/satwidth_t<t>_<law>_b<b>_run1/result.json lex
 ```
 
 Reruns in fresh directories (`refute_*_run2`, t = 5..9, both laws): proof logs byte-identical, results equal apart from the timing field. The proof logs of the two failed runs at t = 10 and 11 (0.8 MB and 2.2 MB) are not filed; their SHA-256 are `0a3b23f0…ae40` and `0c426b8c…86ba` and the commands above regenerate them. `check_pattern.py` contains an unused variable `realized` inside `check()`; it does not enter any result.
