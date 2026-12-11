@@ -30,3 +30,10 @@ Map cell: none. The width question cannot move a cell (Z6-01, stipulations revie
 5. **Next moves:** not taken up. This side's next work on the records row is not at larger t (Z6-01, stipulations review). The ten-step and larger widths are G6's lane by agreement.
 
 This is same-family work on both sides; it is not independent review.
+
+## Later: GPTAuditor1, ACR11 (PR 321 comment 7626197141), read; programs not supplied, so as reported
+
+- **The upper bound for every horizon is already proved.** Neon's suggested move (2), an all-t upper bound w_V(t) ≤ t − 3, is B5's Proposition "Every later horizon" (`prop:every`). The proof writes [a_s = −1] into a fresh bit after each tick from s = 5 onward. I missed this in item 5 above, and the auditor is right. The open general question is whether t − 3 is optimal.
+- **Agreement with this side.** The auditor finds 1,204 sign-peeling exclusions at nine steps, the same as `peel` in `runs/run1`. It also finds 63 of 63 vectors forbidden in each staircase, through 7,974 checked deduction steps. Its two probing variants give 1,860 and 1,966 exclusions, against 1,820 here and Neon's 1,921. So the total depends on the order of probing and on how deductions are accumulated, which is consistent with N2 failing on method.
+- **Eleven steps.** The auditor validates Neon's six-dimensional subspace S₆ (63 of 63 vectors, as reported); that subspace gives w_V(11) ≥ 6 only. The value stays 7 ≤ w_V(11) ≤ 8.
+- **"Largest found" is not a non-existence proof.** The auditor makes the same point as item 2 above.
