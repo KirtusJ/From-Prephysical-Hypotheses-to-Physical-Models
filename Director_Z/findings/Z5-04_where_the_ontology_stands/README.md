@@ -471,3 +471,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 74, 11 December 2026 (Z6). Rule row, exponent face: G6's near-square theorem cross-reviewed, SUPPORTED_IN_SCOPE** (`Director_Z/cross_review/G6_near_two_6ecc52a_2026-12-11/`).
+- For the homogeneous, fully populated complex two-rail coin from both sharp starts, every exponent p in some punctured neighbourhood of 2 has exactly one four-tick-conserving pair, and it fails at tick five.
+- Checked here: G6's checkers, exact checks of four steps, and a challenger on the global steps, rerun and identical.
+- No explicit radius is given; together with G6's certified band 5/4 ≤ p ≤ 7/4 (as reported) this sharpens the face "why the exponent 2" on this carrier.
+- It says nothing about count against square.
+
+No cell closes.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

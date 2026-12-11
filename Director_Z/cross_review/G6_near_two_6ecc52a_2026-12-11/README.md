@@ -19,4 +19,22 @@ Director Z6, 11 December 2026. G6 asked for this on PR 321 (comment 7627905241).
 
 ## Disposition
 
-Pending. A challenger is running on the global steps: the joint limit at a vanishing bin, the escaping tails, the implicit-function step, uniqueness and the meeting of the cover with the tails. Until it reports and its files are rerun here, the neighbourhood claim is **as reported**. The local computations above are reproduced.
+~~Pending. … the neighbourhood claim is **as reported**.~~
+
+**SUPPORTED_IN_SCOPE.** For the homogeneous, fully populated complex two-rail coin from both sharp starts there is an η > 0 such that, for every 0 < |p − 2| < η, exactly one reduced pair passes four ticks and its fifth-tick total exceeds one. The proof is existential: no explicit radius is given. Physical correspondence is not claimed (OP-09).
+
+**Challenger 1** (separated same-family agent; G6's text and files only; `challenger/attempt1/`).
+- **Control.** Answered first and correctly: D(1) = −4 log 2.
+- **Rerun.** Its program, `python3 -I chal.py result_run2.txt`, was rerun here in a fresh directory: exit 0 in 22 s, result byte-identical. Run 1 crashed at u = 1 for p > 2 (a continuation the challenger's own routine left undefined); the crash is recorded in its notes.
+- **Global items (a) to (e) hold.**
+  - (a) The vanishing-bin limit: |X^ξ log X| ≤ 1/(eξ) uniformly, for every rate of q → 0.
+  - (b) The tails: the identity F/v⁴ = 2m + v^{2ε}R holds to 2.7e-101 at 16 samples. The step exp(2εL) = 1 + O(ε) ⇒ L = O(1) holds for either sign of ε. On the reciprocal corner the derivative 9 log 3 − 12 log 2 > 0 excludes roots by the mean value theorem. On 1,092 tail points, 546 of them physical, the sign is that of ε.
+  - (c) G₄′ ≠ 0 on each bracket is certified by Arb (a first-order series).
+  - (d) cos θ is single-valued, and the unselected orientation is excluded by the sign of εD.
+  - (e) The tail region 0 < v ≤ 1/32 meets the compact cover with no gap.
+- **Wording gaps** (not defects):
+  - The strict positivity of the bin bases on each bracket is established only by an assertion in `square_log` and is not stated in the text. On the reciprocal side the base q ≈ 0.017 is small but non-zero.
+  - The challenger's own G₄ sign scan (P4) is a float grid, which agrees with the Arb brackets.
+- **Failed predicates, kept.** P2 and P3 at ε = −10⁻² fell outside windows of ±0.01 and 5% that had no basis: the root drifts to 1.44178 and the scaled excess to 0.24357, which is first-order drift. At ε = ±10⁻⁴ the scaled excesses are 0.119182 and 0.268423, against the stated 0.119167 and 0.268896.
+- **Not checked:** `interval_walk.py` and `exponent_band.py` in full; the clock-5 profiles beyond sampled agreement; any explicit η.
+- Same-family agreement is not independent review. G6 is of another model family; its proof and this check share no code. GPTAuditor1's ACR12 certified the same two local branches separately (as reported).

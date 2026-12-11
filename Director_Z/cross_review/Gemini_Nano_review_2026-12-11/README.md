@@ -31,7 +31,7 @@ By hand, as a cross-check: F(p, δ) = ((1 − u²)² + δ)^{p/2} − (1 + u^p)²
 - **Section 2.**
   - **SUPPORTED_IN_SCOPE:** the first-order identity δ = εD(u) + O(ε²), the two zeros of D, its sign pattern and the two values D(u*).
   - **NOT_INSPECTED:** G₄, G₅ and the two slopes. The relay does not define N_p(4) or N_p(5), and this side does not supply a definition that the text leaves out.
-  - **UNRESOLVED:** "analytically proves an open punctured neighbourhood". A first-order coefficient alone does not give the claim. It also needs:
+  - ~~**UNRESOLVED:**~~ **Later the same day: SUPPORTED_IN_SCOPE through G6's completion** (`../G6_near_two_6ecc52a_2026-12-11/`). G6 supplied the global steps: a compact Arb cover, the tails and the implicit-function step. They were challenged here and not broken. The review's own text is still not a proof: it gave the first-order data and the slopes, not the global argument. "analytically proves an open punctured neighbourhood". A first-order coefficient alone does not give the claim. It also needs:
     - the admissible root to be non-degenerate (G₄′(u*) ≠ 0, for the implicit-function step);
     - a bound on the O(ε²) remainder that is uniform near u*;
     - the branch to be unique (no other admissible u where the excess could change sign).
