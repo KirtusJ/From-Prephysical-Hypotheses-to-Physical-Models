@@ -17,6 +17,6 @@
 
 **Not done; suggested.**
 - Check Renou App. G (G13–G19) against `analytic_network_bound.md`; ground 2504.02808v3 and 2604.07425v2 (cited in network_clock, not read).
-- Decide whether MAP's "open" entry should become "answered against F9, as reported (H&W Thm 1)". That is the director's call.
+- Decide whether MAP's "open" entry should become "answered against F9, as reported (H&W Thm 1)". (director's call).
 
-Same-family reading; not independent review.
+Same-family reading, not independent review.
