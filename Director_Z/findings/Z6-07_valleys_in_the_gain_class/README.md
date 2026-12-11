@@ -57,6 +57,18 @@ At most 200 carriers per mass were analysed (the first 200 in enumeration order:
 
 Over the three runs the rest valleys give seven (m, P) pairs: (0.368, 0.503), (0.547, 0.506), (0.72, 0.511), (1.042, 0.526), (1.323, 0.546), (1.445, 0.559), (1.554, 0.573). Read after the runs (a description, not a predicate): (P − 1/2)/m² is 0.022, 0.020, 0.021, 0.024, 0.026, 0.028, 0.030, so the excess over 1/2 shrinks about as m²/48 at the light end. One prediction about the limit (W1) was made before its run and held; the limit itself is not proved.
 
+## A formula for the rest valleys (derived for one carrier, compared with all seven pairs)
+
+Example carrier (N = 8, m = 0.547; column a = 0: arcs to (−1,0), (−1,1), (0,0), (0,1) with gains 1, 1, 1, −1; column a = 1: arcs to (0,0), (0,1), (1,0), (1,1) with gains ω, ω, −ω, ω; ω = e^{iπ/4}; printed by enumeration, then computed with sympy): det U = ω for every k and tr U = (e^{ik} + 1 + ω + ωe^{−ik})/2. Writing U = ω^{1/2}V with V in SU(2), tr V = cos(k − θ/2) + cos(θ/2) with θ = π/4, so the two quasi-energies are θ/2 ± ε(k) with
+
+    cos ε(k) = [cos(k − θ/2) + cos(θ/2)]/2.
+
+The gap is least at k* = θ/2, where cos ε_m = cos²(θ/4) and m = 2 sin ε_m (0.5466 for θ = π/4). Differentiating twice at k*: ε′ = 0 and ε″ = 1/(2 sin ε_m), so
+
+    P = ε_m ε″ = ε_m/(2 sin ε_m) = arcsin(m/2)/m,      P − 1/2 = m²/48 + O(m⁴).
+
+Compared with the seven computed pairs (table values rounded to three places): arcsin(m/2)/m gives 0.5029, 0.5063, 0.5114, 0.5262, 0.5463, 0.5588, 0.5727 against 0.503, 0.506, 0.511, 0.526, 0.546, 0.559, 0.573; worst difference 0.0004, within rounding. So the earlier description "about m²/48" is the leading term of this formula. **Scope:** the formula is derived for the one carrier above; that every rest-valley carrier has a dispersion of the form cos ε = [cos(k − k*) + b]/2 is supported only by the agreement of P at the seven masses, not proved. With that form, P → 1/2 as the mass goes to zero, so free fall from rest under the stipulated lapse is universal in the light limit within the rest valleys, with a correction m²/48. Ray level; stipulated lapse and zero; no claim about the world.
+
 ## Not done
 
 Free fall at N = 12 for the whole class and at N beyond 12; a formula for P(m); a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
