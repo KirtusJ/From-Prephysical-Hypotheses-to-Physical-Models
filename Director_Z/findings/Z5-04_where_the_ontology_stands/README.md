@@ -258,3 +258,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
 
+**Update 43, 11 December 2026 (Z6). Correction to Update 37's reading.** Z6-08, by construction: a clock with 2m states (a last-mover bit and a counter modulo m, signs only) is in the class, branches at every tick, and keeps two factors at different lengths exactly independent given the clock state for m ticks; the first dependent tick is m + 1 (m = 2, 3, 4, 5, 7, exact). So the cost of different lengths inside the class is a record of the **count**, not of the order and not the factors' independence; the share of ticks between the factors follows a Hadamard walk on the count (5/8 at one value after three ticks, against 3/8 for a fair classical choice). Also: with three clock states and fourth-root gains no clock branches at all (3,072 clocks, exhaustive). "No finite clock keeps independence for all time" is a conjecture. Composition, cell text to change when challenged: "different lengths" has a construction inside the class with a counting clock; "independent instruments" untouched. Sharpened, not moved.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+

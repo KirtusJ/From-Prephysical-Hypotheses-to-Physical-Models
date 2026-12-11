@@ -82,6 +82,25 @@ Question left by the section above: is there a finite clock in the class that br
 
 So for two clock states, these gains and this pair of factors: **no clock in the class both branches and keeps the factors independent.** This is one pair of factors, one clock size and a start at one vertex; it is a finite search, not a theorem. Three clock states with gains (5¹⁸ clocks) were not searched. A general argument is not on file: a sketch (given the clock state, the amplitude is Σₖ ψ¹ₖ ⊗ ψ²ₙ₋ₖ · τₖ(c), a product only if one k survives at each clock state for factors whose iterates are independent) suggests why, and is not checked.
 
+## A coined counter clock: independence lasts exactly as long as the count is held (`programs/clock_counter.py`)
+
+The open point ("a finite branching clock that keeps the factors independent is neither found nor excluded") has an answer by construction. The idea and the predicates were written before the run; rerun byte-identical.
+
+**Clock.** States (i, j): i says which factor moved last, j counts modulo m how often factor 1 has moved. From (i, j) the clock goes to (0, j + 1) with gain 1 while factor 1 advances, and to (1, j) with gain +1 from i = 0 and −1 from i = 1 while factor 2 advances. It has 2m states, gains 0, ±1, and the form of Corollary 4 (a Hadamard step on i, then the count).
+
+| | Predicate, for m = 2, 3, 4, 5, 7 | Outcome |
+|---|---|---|
+| Q0 | in the class with d = 8; branches at every state | Pass |
+| Q1 | the two factors are independent given the clock state at every tick n ≤ m − 1 (exact, 2×2 minors of the integer weight tables) | Pass. In fact independent through n = m in all five cases (at n = m the counts 0 and m share j but differ in i) |
+| Q2 | not independent at some tick in m … m + 3 | Pass: the first dependent tick is **m + 1** in all five cases |
+| Q3 | for n ≤ m − 1 the weight at each clock state does not depend on the factors (recomputed with A₂ replaced by A₁) | Pass |
+
+Why: while the clock state fixes the count k, the amplitude there is a number times ψ¹ₖ ⊗ ψ²ₙ₋ₖ, a product, whatever the order of advances was; different orders with the same count and last mover add as amplitudes in that number. Once the counter wraps, a clock state holds k and k + m together and the product is lost.
+
+**The count is itself a walk.** The law of the count at n = m − 1, with the binomial law beside it: for n = 3, (1/8, 1/8, 5/8, 1/8) against (1/8, 3/8, 3/8, 1/8); for n = 4, (1/16, 1/8, 1/8, 5/8, 1/16) against (1/16, 1/4, 3/8, 1/4, 1/16). These are the Hadamard walk's position weights. So how the ticks are shared between the two factors is decided by a coined walk on the count.
+
+**What this corrects.** ~~Different lengths inside the class cost either a full record of the order or the factors' independence.~~ The order need not be recorded. What is needed is the **count** (and a last-mover bit that carries the sign): a clock of 2m states keeps two factors at different lengths, branching at every tick, exactly independent given the clock state for m ticks, and no longer in the cases computed. An unbounded counter would do so for all time and still not record the order. That last sentence is by the argument above, not computed; and "no finite clock does so for all time" is a conjecture supported by five clock sizes and the two-state search, not proved.
+
 ## Three clock states with fourth-root gains: no clock branches (`programs/clock_three.py`)
 
 All pairs (T₁, T₂) with entries in {0, ±1, ±i} satisfying the right-hand side of Theorem 2 (d₁ = d₂) were enumerated column by column. The program does not form the joint step; membership in the class is through Theorem 2. Rerun byte-identical.
