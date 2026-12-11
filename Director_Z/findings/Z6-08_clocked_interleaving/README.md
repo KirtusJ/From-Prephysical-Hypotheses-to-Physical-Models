@@ -188,7 +188,7 @@ Map cell: composition (different lengths). The question left open by ACR09 above
 
 *Proof.* If one k is present the amplitude is a number times a product vector. Conversely let k₋ < k₊ be the least and greatest k present. By (G) there is a vertex x₁* in the support of A₁^{k₊}ψ¹ outside the supports of A₁^jψ¹ for j < k₊, and a vertex x₂* in the support of A₂^{n−k₋}ψ² outside the supports of A₂^{n−j}ψ² for j > k₋. In the row x₁* only the term k₊ survives, so W(x₁*, x₂) = |a(c, k₊)|²|A₁^{k₊}ψ¹(x₁*)|²|A₂^{n−k₊}ψ²(x₂)|², which is not zero for some x₂. In the column x₂* only the term k₋ survives and W(x₁, x₂*) is not zero for some x₁. At (x₁*, x₂*) both terms vanish and W = 0. A product table f(x₁)g(x₂) with f(x₁*) ≠ 0 and g(x₂*) ≠ 0 is not zero there. ∎
 
-The theorem is about weights, not amplitudes, so it covers the case R1 of ACR09 cannot arise under (G). It is proved by the director only; not in Lean; no reader but its author.
+The theorem is about weights, not amplitudes: under (G) a weight table cannot be a product while the amplitude is not, which is what happens for the periodic pair R1 of ACR09 outside (G). It is proved by the director only; not in Lean; no reader but its author.
 
 **Corollary 5.** Under (G), a clock with m states that keeps the factors independent given the clock state holds at most m different counts at any tick, one per occupied clock state. The counter clock above is the case where the counts are consecutive; it fails at tick m + 1 for such factors because a state then holds k and k + m.
 
