@@ -50,7 +50,7 @@ A finite horizon can even be chosen before the coin is known, for each fixed $p>
 
 Up to the row and column signs just analyzed, the surviving coin is $(1+t^p)^{-1/p}\left(\begin{smallmatrix}t&-1\\1&t\end{smallmatrix}\right)$, $t>0$. The third-tick condition is
 $$1+t^{2p}-|1-t^2|^p=(2^p-2)t^p.$$
-For the right-rail start the eight reachable endpoint slots at tick four, before common normalization and in increasing site then rail order, have amplitudes
+For the right-rail start the eight reachable endpoint slots at tick four, before common normalization and in increasing site order with the right-moving rail first within each site, have amplitudes
 $$
  t^3,\;-t^2,\;t^3-2t,\;1-2t^2,\;t^3-2t,\;-3t^2,\;t^3,\;t^4 .
 $$
