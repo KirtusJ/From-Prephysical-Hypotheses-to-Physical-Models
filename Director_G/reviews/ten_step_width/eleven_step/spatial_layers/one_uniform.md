@@ -15,7 +15,7 @@ For each of the four exclusions there is an eight-dimensional binary subspace on
 
 Among the 70 choices of four varying layers, 69 omit at least one required layer. For the remaining choice {3,4,5,7}, run `python -IB check_four.py --case 3 4 5 7`. Its exclusion proves that a fifth layer must vary. [Four-layer checker](check_four.py) · [Four-layer proof data](four_layer_bases.json)
 
-The bounded single-layer search tested all s = 2 through 9. For layers 2, 6, 8, and 9, the four tested eight-dimensional subspaces left seven-bit feasibility unresolved. The eight-bit construction varies only on layer 3, so eight is the **exact** minimum with layer 4, 5 or 7 required to be uniform. The unrestricted eleven-step minimum remains seven or eight.
+The bounded single-layer search tested all s = 2 through 9. For layers 2, 6, 8, and 9, the four tested eight-dimensional subspaces gave no decision. The subsequent unrestricted proof excludes seven bits in every case. Since the eight-bit construction can place all its spatial variation on any of layers 3, 5, 7 or 9, the minimum with any one layer required to be uniform is **exactly eight**. [Unrestricted proof](unrestricted.md) · [Movable exceptional layer](../movable_layer.md)
 
 ## Reproduce the four exclusions
 

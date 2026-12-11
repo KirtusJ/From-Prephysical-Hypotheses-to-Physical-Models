@@ -12,8 +12,9 @@ PERMS = list(permutations(range(3)))
 
 
 def determinant(m):
-    return sum((-1)**sum(p[i]>p[j] for i in range(3) for j in range(i+1,3))
-               * prod(m[i][p[i]] for i in range(3)) for p in PERMS)
+    n = len(m)
+    return sum((-1)**sum(p[i]>p[j] for i in range(n) for j in range(i+1,n))
+               * prod(m[i][p[i]] for i in range(n)) for p in permutations(range(n)))
 
 
 def ceil_sqrt(k):
@@ -62,7 +63,39 @@ def minimum_corner(delta):
                for signs in product((-1,1), repeat=9))
 
 
+def rephased_control():
+    # A fixed first-side basis change maps model D to laboratory R. The
+    # second analyzer has relative efficiency 9/10 in its D setting.
+    H,V,D = ((1,0),(0,1),(1,1))
+    gain = F(9,10)
+    h,v,r = COUNTS
+    a,b = h[:2]
+    c,d = v[:2]
+    total = a+b+c+d
+    x = h[2]/gain-F(a+b,2)
+    y = v[2]/gain-F(c+d,2)
+    u = r[0]-F(a+c,2)
+    w = r[1]-F(b+d,2)
+    z = 2*r[2]/gain-F(total,2)-x-y-u-w
+    state = ((a,x,u,z),(x,b,0,w),(u,0,c,y),(z,w,y,d))
+    for n in range(1,5):
+        assert determinant([row[:n] for row in state[:n]]) > 0
+    for i,local in enumerate((H,V,D)):
+        for j,remote in enumerate((H,V,D)):
+            ket = [s*t for s in local for t in remote]
+            weight = sum(state[k][l]*ket[k]*ket[l] for k,l in product(range(4),repeat=2))
+            measured = F(weight,sum(t*t for t in ket))*(gain if j==2 else 1)
+            assert measured == COUNTS[i][j]
+    # In this basis the lab's D analyzer on the first arm is circular. On a
+    # real second setting it therefore gives half the sum of the H,V reads.
+    predicted_d = [F(u+w,2) for u,w in zip(h,v)]
+    actual_d = (16901,13441,32028)
+    assert len({F(n,mu) for n,mu in zip(actual_d,predicted_d)}) == 3
+    print('Nine-cell rephased real fit; held-out D,D prediction', predicted_d[2], 'observed', actual_d[2])
+
+
 def run():
+    rephased_control()
     assert determinant(COUNTS)==934360726437
     a,b,c = COUNTS
     den = a[0]*b[1]-a[1]*b[0]

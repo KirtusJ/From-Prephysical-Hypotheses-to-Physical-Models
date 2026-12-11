@@ -10,6 +10,8 @@ Conversely take the terminal vertex at position `T−2` on the positive rail. It
 
 ## How many bits one diagonal needs
 
+B5's earlier Proposition on register size already proves the logarithmic lower bound using the near-edge paths. The result audited here additionally identifies every inactive noninterval, the maximum linear subspace lying in the intervals, and a sharp labeling for the isolated side constraints. [Earlier B5 manuscript, Proposition labelled “bits”](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/02c0829298a9a4379e28081641fe96deb82ac878/Director_Z/papers/write_only_records/manuscript.tex)
+
 Represent an interval by its two endpoints among `n+1` cuts. The finite-difference map is linear over the binary field. A plane consisting of three nonzero intervals maps to the edges of a triangle. Indeed two independent edges must meet for their XOR to have weight two, and their sum completes the triangle. An edge outside this triangle cannot meet all three edges, so no three-dimensional subspace is possible. There are exactly `choose(n+1,3)` such planes, hence 120 per side at eleven steps; the maximum dimension is two for `n≥2`.
 
 The *whole set* of interval requirements is stronger than the dimension of any such plane. The images of all `n+1` prefixes must be pairwise distinct. Conversely, assign successive prefixes the labels `0,1,…,n` in binary, and set each plaquette label to the XOR of adjacent labels. This attains the minimum width `ceil(log2(n+1))` for these side constraints alone. At eleven steps the side requires four bits. Extending that assignment to a passing register on the full triangle is a separate problem.

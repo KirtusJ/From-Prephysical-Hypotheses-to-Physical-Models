@@ -36,7 +36,7 @@ def coordinates(basis, dimension):
     return convert
 
 
-def encode(dimension, forbidden, rows, basis):
+def encode(dimension, forbidden, rows, basis, *, long_rows=False):
     span = {0}
     for vector in basis:
         assert vector not in span
@@ -111,7 +111,15 @@ def encode(dimension, forbidden, rows, basis):
         return indicator
 
     for row in remaining:
-        if len(row) > 5:
+        if long_rows and len(row) > 7:
+            # A nonzero summand of either sign requires an active summand of
+            # the opposite sign in the same zero-sum row.
+            positive = [merged(m) for m,a in row if a > 0]
+            negative = [merged(m) for m,a in row if a < 0]
+            clauses.extend((-i,*negative) for i in positive)
+            clauses.extend((-i,*positive) for i in negative)
+            continue
+        if len(row) > (7 if long_rows else 5):
             continue
         indicators = [merged(m) for m,_ in row]
         for bits in product((0,1), repeat=len(row)):
