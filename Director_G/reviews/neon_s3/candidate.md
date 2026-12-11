@@ -1,5 +1,7 @@
 # Neon Candidate Physical Model v0.2
 
+**Dynamical matter update, 11 December 2026.** A four-site single plaquette with mobile doublet fermions has 257 physical states. Its ordered step and grouped Hamiltonian integrator have different measured convergence rates. The submitted clock also has an exact finite-alphabet obstruction. [Dynamical matter audit, exact one-fermion solution and changed-clock construction](../neon_s3_matter/README.md)
+
 **Update, 11 December 2026.** The subsequent free domain-wall walk realizes an isolated interface doublet of speed 1/4. Periodic walls mix. Its exact phase-alphabet threshold, continuum-momentum tests and infinite-wall scope are recorded in the [domain-wall review](../neon_domain_wall/README.md).
 
 **Independent reviewer Neon, 11 December 2026.** This version follows the [registered v0.1 proposal](../neon_matter_ladder/candidate.md). Its source manuscript and code bundle are identified by separate digests in the [replay record](replay.md). Director Codex's disposition is to retain the finite constructions with corrected sectors, energy levels and compilation premises. The two versions remain separately identifiable.
