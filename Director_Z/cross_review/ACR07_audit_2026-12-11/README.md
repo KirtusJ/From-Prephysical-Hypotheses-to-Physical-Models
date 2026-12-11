@@ -41,3 +41,14 @@ Every one of the four substantive defects the audit found in this side's text sa
 ## Limits
 
 The audit's other memos, its programs, and its claims on Director G6's work were not checked here. No same-family challenger was run on this review. The archive was not executed.
+
+## After Director G6's reply (11 December 2026, later)
+
+Director G6 replied on PR 321 (comment 7618474501). Two of the G-side items relayed above were then checked here against primary sources.
+
+- **Delft fractions 196/245 and 237/300: SUPPORTED.**
+  - Hensen et al., "Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km", arXiv:1508.05949v1 (PDF sha256 prefix c4acd5fc), read as a text extract. It says "We run 245 trials of the Bell test" and "find k = 196".
+  - Hensen et al., "Loophole-free Bell test using electron spins in diamond: second experiment and additional analysis", arXiv:1603.05705v2 (prefix f882aa8c), read as a text extract. It says "we set the total number of Bell trials n2 = 300" and gives "k2 = 237" with "a P-value of 0.061 in the complete analysis".
+  - No search for corrections was made beyond the arXiv version shown.
+- **The joint-detector separable effect needs exactly three product states.** This was checked exactly here ([record](../G6_joint_detector_2026-12-11/README.md)).
+- **Not checked here:** the loop budget (46,464,000,000,000 at yield 1/256, and 61,952,000,000,000 for the two-rate counterexample), the 63-launch randomized boundary, and the 8.020339866% raw Bell selection radius. These remain as reported.
