@@ -215,6 +215,19 @@ All eight passed at the first run, so a challenge was written at once (`clock_me
 4. Not decided: a clock that branches at **every** state and has the monomial property from some start.
 5. Same-family challenger on Theorem 3 and the clock: owed, queued.
 
+## Challenger attempt 3 on Theorem 3, Corollary 5 and the merge clock (sub-agent, statement only; `challenger/attempt3/`)
+
+Input: `challenger/attempt3/STATEMENT.md` only, with a control question answered first (correctly). **Not broken.** Its program `challenge.py` was rerun here in a fresh directory: exit 0, output identical to its `result_run1.txt` apart from the line recording the path. Same model family; a separated first pass, not independent review. All twelve of its predicates passed at its first run.
+
+As reported and reproduced by that rerun: 980 instances (n = 0 to 4, 14 factors squared) of which 650 satisfy (G), tested per instance; on those, 13,668 coefficient vectors with at least two counts (6,580 with at least three) and no counterexample; among non-qualifying instances 6,123 of 19,260 such vectors do give a zero or rank-one table, so (G) is doing work. The clock: (zT₁ + T₂)⁸ = −z⁴·I exactly, so the monomial property at ticks 0 to 7 proves it for every tick; independence in 1,008 tables over six factor pairs, including pairs outside the class and non-sharp starts. The Hadamard walk has (G) for every k because the amplitude at (site k, rail 0) is 2^{−k/2}.
+
+Four gaps of wording, all taken:
+
+1. In the proof, "which is not zero for some x₂" needs A₂^{n−k₊}ψ² ≠ 0. It holds by (G) at k = n − k₊ (or by A*A = dI, d > 0). The reason is now stated here.
+2. The proof uses (G) only for factor 1 at k₊ and factor 2 at n − k₋ and n − k₊. The class condition and sharp starts are not used by Theorem 3.
+3. Corollary 5 should read "under (G) up to that tick". A finite factor has (G) only for fewer ticks than it has vertices, and the corollary says nothing beyond.
+4. The clock keeps any two factors independent, but the joint step is in the class only for d₁ = d₂ (T₁*T₁ is not a scalar matrix).
+
 ## What this does not show
 
 - Clocks whose arcs depend on the factors' vertices are outside the model. Clocks with gains are outside the theorem, and the section above shows its corollaries fail for them.

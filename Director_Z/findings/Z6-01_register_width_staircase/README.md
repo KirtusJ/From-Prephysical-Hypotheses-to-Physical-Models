@@ -158,7 +158,9 @@ What is being run, with nothing concluded from either until its ending has been 
 
 **Ending of run 2:** `satwidth.py` was stopped by the director after about 75 minutes, on the principal's direction to prefer work that finishes at once (`runs/satwidth_t10_vertex_b6_run2/ENDING.txt`). No output; it decides nothing.
 
-**Standing of the ten-step question: 6 ≤ w_V(10) ≤ 7, UNRESOLVED, and left there.** By the stipulation review in this folder the width question cannot move a cell of the map; no further run at larger t is planned.
+**Later the same day: decided.** An outside review (the second "Gemini Neon" review, relayed by the principal) claimed w_V(10) = 7 and named a route (integer sign peeling, then fixing κ on a four-dimensional space of forced masks). Rebuilt here from this side's equations: kissat returns UNSATISFIABLE at six bits in about a minute and drat-trim verifies its proof; a seven-bit control through the same program is satisfiable with a model that passes every equation. **w_V(10) = 7 = t − 3, SUPPORTED_IN_SCOPE**; record and trust base in `Director_Z/cross_review/Gemini_Neon_review2_2026-12-11/`. The two runs below failed for want of those two reductions, not of time alone. The sentence that follows is kept as written and is superseded.
+
+~~**Standing of the ten-step question: 6 ≤ w_V(10) ≤ 7, UNRESOLVED, and left there.**~~ By the stipulation review in this folder the width question cannot move a cell of the map; no further run at larger t is planned.
 
 Until one of them ends with a decision the disposition of "the least width is t−3 at t = 10" is UNRESOLVED, and nothing in this finding should be cited for it. Director Z5's record notes that the six-bit search at ten steps was not finished there either.
 
