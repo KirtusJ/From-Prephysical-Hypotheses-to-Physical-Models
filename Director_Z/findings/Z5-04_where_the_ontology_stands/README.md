@@ -211,3 +211,10 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 [Z6-07](../Z6-07_valleys_in_the_gain_class/README.md), a self-check: in the gain class with two arcs per vertex the two bands are never closer than √2 (proved; 1,216 carriers at N = 4 and all at N = 8, 12 checked), so no light particle exists there; with four arcs single valleys exist, massless at N = 4 and massive with smallest mass 1.042, 0.547, 0.368 at N = 4, 8, 12. Update 32's sentence "a single light valley was not found among equal-modulus gain steps, so matter as a light valley may need a carrier class outside G10's" is **withdrawn**: it rested on thresholds without a basis. **No cell changes.** The dynamics row gains one fact about its stipulated class and no reason for it.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
+**Update 34, 11 December 2026 (Z6).** Two items; no cell moves.
+
+- **Classical limit, a computed step.** [Z6-07](../Z6-07_valleys_in_the_gain_class/README.md): every rest-valley carrier enumerated with four arcs per vertex (512 at fourth roots, 12,288 at eighth roots) has constant determinant and 2 cos ε = cos(k − k*) + b, so under a stipulated lapse it falls at P = arcsin(m/2)/m. Ray level; the lapse and the zero are stipulated.
+- **Records and measurement, sharpened.** Director G6's note "What a stopping record must remember" (commit 8533717), [cross-reviewed here](../../cross_review/G6_stopping_record_memory_2026-12-11/README.md): its checker and Lean file build; this side's off-arc classical chain is excluded when complete vertex laws at five clocks or two preparations are read; the line statement holds for coin then shift and not for shift then coin. One of this side's predicates was a constant and is void.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.
