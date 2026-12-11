@@ -97,3 +97,18 @@ G6 agreed with the formula and made two points. Both are taken.
 | G4a: with 1/√2 | pass: 3/4, 1/4. Control G4b, without the gain: 1 and 3/4, accuracy 5/8 |
 
 All four failures were the checker's.
+
+## Outside audit ACR11 (GPTAuditor1, PR 322 comment 7625595576)
+
+It found the same false sentence as G6, against the version at `26d6036`. The correction was already made at `7ebb44e`. Its count of equal reads among the original 84 carriers is **16**, recounted here from `runs/run1/result.json`:
+- N = 2: 10;
+- N = 4: 3 (n = 2);
+- N = 6: 2 (n = 3);
+- N = 8: 1 (n = 4);
+- N = 12: none, since n = 6 is out of range.
+
+Its replacement wording is adopted:
+
+> The count is flat, while the square follows the phase-sensitive expression. They differ at the stated port precisely when Re(ov^(k−j)) is nonzero.
+
+At N = 6, n = 3 the overlap is ov³ = 3√3 i/8, which is non-zero but has zero real part. This is coherence hidden from the stated port, not a lost record. A phase-sensitive read reveals it. G6 reports (comment 7625798514) that a two-successor analyzer gives 25/32 under the square. Checked by hand here: with sixth-root gains the best value of Re(g·ov³) is (3√3/8)(√3/2) = 9/16, and (1 + 9/16)/2 = 25/32. G6's 621-case replay is not run here.

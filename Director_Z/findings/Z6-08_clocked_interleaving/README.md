@@ -311,6 +311,14 @@ Also noted by the auditor and agreed: tracing out the clock can leave the factor
 
 ## Disposition
 
+**Current disposition (11 December 2026, reconciled after ACR11, GPTAuditor1, PR 322 comment 7625595576).**
+- Theorem 2 and Corollary 4: SUPPORTED_IN_SCOPE (challenger attempt 2).
+- Theorem 3 and Corollary 5: SUPPORTED_IN_SCOPE. Challenged, not broken (attempt 3, and ACR10 as reported). Corollary 5 bounds the number of counts, not their distance.
+- Theorem 4 (no drift at non-vanishing weight): SUPPORTED_IN_SCOPE. Challenged, not broken (attempt 4; constant 4).
+- The spread is not bounded by 1: the 4L-state clock, replayed by ACR11 for L = 1, 2, 3, 5, 8 (as reported).
+- Open: the least clock dimension at a given spread.
+- The "challenger owed" sentences in the two dated paragraphs below are superseded; they are kept as written.
+
 **Updated 11 December 2026, after the merge clock.** Theorem 2 and Corollary 4: SUPPORTED_IN_SCOPE (proof, exhaustive two-state check, one challenger). Theorem 3 and Corollary 5: SUPPORTED_IN_SCOPE by a proof read by its author only and one instance computed; challenger owed. Every conjecture this finding has made about what finite clocks cannot do is refuted or withdrawn; what stands is the criterion (one count per occupied clock state, under (G)). Earlier disposition text follows as written.
 
 Theorem and Corollaries 1 to 3: SUPPORTED_IN_SCOPE as mathematics of the stated model, by a proof read by its author only and an exhaustive check on small clocks. Same-family review has not been done; a challenger is owed and is in the queue.
