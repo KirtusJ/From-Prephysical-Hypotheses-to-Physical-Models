@@ -2,6 +2,8 @@
 
 ## When a local terminal read must give the square
 
+The [finite-bank follow-up](protected_banks.md) establishes the required locality from protected-port comparisons with coherent padding. It also gives an eight-mode test on which both the five-mode and residue rivals fail, and a separate sufficient continuity condition on a fixed bank.
+
 On the stipulated signed carrier, **six real modes** suffice to determine the probability of every resolved outcome from a sharp, normalized preparation. With quarter-turn phases, **four complex modes** suffice. Both results require the following operational premise. When two preparations give a specified port exactly the same amplitude, its absolute probability per launch agrees across those preparations. Each port may initially have its own response function. A normalized complete read with dark empty ports then gives $P_i=|z_i|^2$ on every admitted state.
 
 With five real modes or three complex modes, explicit positive alternatives obey the same premise, normalize on every allowed state, and disagree at attained amplitudes. These are sharp thresholds for a menu that realizes the full individual amplitude alphabet. At very small mode counts the attainable alphabet itself collapses. The thresholds count resolved modes at the read, independent of the number of gates needed to prepare a state. [Proof and counterexamples](proof.md)

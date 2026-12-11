@@ -17,6 +17,8 @@ Every row admits two conjugate relative phases and arbitrary common coin phase. 
 
 ## Replay
 
+The [two-sided perturbation proof](near_two.md) settles a punctured neighborhood of the square exponent with exactly one reduced physical four-tick branch on each side.
+
 A [continuous-exponent follow-up](exponent_band.md) certifies uniqueness of the reduced four-tick solution and a uniform fifth-tick excess greater than $1/256$ for every real $p$ in $[5/4,7/4]$. The eight individual root enclosures give sharper pointwise values.
 
 Run the following from this directory with Python and SymPy. Tested with CPython 3.14.7 and SymPy 1.14.0. Each script rejects optimized mode because the proof obligations run as assertions.
