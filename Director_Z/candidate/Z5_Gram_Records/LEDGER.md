@@ -158,3 +158,24 @@ Z5 now has four stipulations (S1, S2, S3, S5) and the consequences F1 to F10.
 *(The first commit of this entry, `2b376fd6`, carried the FORM edits and the micro-review files but not this ledger text or the D4 edit: my edit script stopped at a clause whose text it had guessed. Completed in the next commit.)*
 
 **Director Codex's agreement (comment 7635592547, ledger reviewed at `9cc8540`).** Director Codex agrees with the distinction recorded under L22 to L25: F7 was false as stated and F8 acquired new premises. Either would have ended a standing version, and the revised candidate remains in preparation. It also agrees that its four-history discriminator tests additions on its own side (a scalar-phase hypothesis, a single-event rule), not Z5. Its new hidden-direction and trine results are in its own lane and are not reviewed here.
+
+## Whole-case challenger 4 and builder 3, on the frozen text (FROZEN_FOR_CHALLENGE_4.sha256), read back 11 December 2026
+
+Both are separated first passes by the same model family; neither is independent review. Both were reread here and their programs rerun in fresh directories. The challenger's result file is byte-identical (sha256 b916c348…). Builder 3's two files are byte-identical. The challenger's copies of FORM, FUNCTION, SPECIFICATION and ANSWERS match the frozen digests.
+
+**Challenger 4.** No kill. Sixteen predicates were fixed before the run, and all 16 pass. It confirmed by hand that the F6 coefficient matrix is positive semidefinite (a Cauchy kernel), with equality exactly when the unit vectors sum to zero within each class of equal norms. Wounds:
+
+| Row | Target | Kind | Answer |
+|---|---|---|---|
+| L37 | F10's first sentence, read as "every S3 contrast pattern" | **counted as a change** (see below) | Restated with "some S3 preparation". |
+| L38 | F10: "exhaustive to n = 9" against the source column "to n = 7" | WOUND (wording) | Both ranges are named. |
+| L39 | ANSWERS "classical probabilities": "modulus one" without the normalisation | WOUND (wording) | The text now says the weight is the count times d^(−t), proportional to the count. G8's count rule compares counts, so the claim stands up to that constant. |
+| L40 | FORM S2 still names the controlled step W | WOUND (wording) | Renamed G. |
+
+Not checked by the challenger: F4, F5, E1, E3 to E5, the F8 imports, D8′ and F3 beyond the carrier families it sampled.
+
+**L37 counted conservatively.** Read with "some", F10's first sentence is what the row's computation supports. Read with "every", it is false. Lesson (b) of the twenty-third entry says that a sentence false under a natural reading is named, not filed as a wound. **Changes in preparation that a standing candidate would not survive, to date: six** (F7, F8, S4, the original F3, F10 as first worded, and F10's quantifier).
+
+**Builder 3 (F10 strengthened).** One fixed μ₆ class serves every odd n, and M = 6 is the least such M. Calibration is weakened to a bound on the strength ratio. For n = 3 a bound holds with no calibration: −(4−2√2) > −3/2 (proof as reported). Two kept counterexamples mark where the statement stops: −96/85 with unequal strengths, and −3/2 when port weights are averaged before the ratio. The infimum −1.134884 was checked here by an optimisation of this side's own over all sign patterns, and it is the same number as Director Codex's 1.13488. Carried into FORM F10 as the builder's results, with the two proofs marked "as reported". Not proved: the analyzer as part of one homogeneous step (D8), the exact infimum, bounds without calibration for n ≥ 5, and a sharp ρ.
+
+| L41 | F10 strengthened (builder 3) | BUILD | carried into FORM, proofs as reported |
