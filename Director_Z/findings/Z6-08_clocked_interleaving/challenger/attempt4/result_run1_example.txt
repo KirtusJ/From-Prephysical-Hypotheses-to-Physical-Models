@@ -1,0 +1,29 @@
+command: python3 chal.py run1 example  numpy 2.5.3  seed 20261211  TOL 1e-09
+E1 T1*T2=0: True  T1*T1+T2*T2=I: True  -> PASS
+  start x, n = 1  P_n = [0, 0, sqrt(2)*z/2, sqrt(2)/2]
+  start x, n = 2  P_n = [sqrt(2)*z/2, sqrt(2)*w*z/2, 0, 0]
+  start x, n = 3  P_n = [0, 0, z**2*(w + 1)/2, -z*(w - 1)/2]
+  start x, n = 4  P_n = [-z**2*(w - 1)/2, w*z**2*(w + 1)/2, 0, 0]
+  start x, n = 5  P_n = [0, 0, sqrt(2)*z**3*(w**2 + 1)/4, -sqrt(2)*z**2*(w**2 + 2*w - 1)/4]
+  start x, n = 30  P_n = [15, 15, 0, 0]
+E2 MP exact, 4 starts, n<=30, max number of z-terms in a component: 1 -> PASS
+E3 det M(1) = w  ratio det/w = 1 -> PASS
+   char poly of M(1): -(-2*lambda**4 + sqrt(2)*lambda**2*w + sqrt(2)*lambda**2 - 2*w)/2
+E4 min_{1<=n<=20000} ||M(1)^n - I||_F = 0.044310627710371475 at n = 1910 -> PASS (finite prefix)
+E5 eps 0.5 returns 460 largest gap 64 first returns [0, 62, 126, 188, 250, 252, 314, 376] -> PASS (finite prefix)
+E5 eps 0.2 returns 70 largest gap 1220 first returns [0, 188, 314, 502, 1408, 1596, 1722, 1910] -> PASS (finite prefix)
+E5 eps 0.1 returns 18 largest gap 1910 first returns [0, 1910, 3632, 3820, 5542, 5730, 7138, 7452] -> PASS (finite prefix)
+--- part example(numerical lemma tests)
+ instances (clock,start) enumerated: 16  passing algebraic constraint: 16  passing MP n<=30: 16  of those failing MP in 31..60 (excluded): 0  H-instances used: 16
+ of H-instances, with T1=0 or T2=0 (trivial): 0
+ zero decision: largest |coef| treated as zero 2.1083176530078787e-16  smallest treated as nonzero 0.011048543456038937
+ Lemma 3/4 (n,r) cases with 0<d<1 tested: 2046  max ||err||/d (L3): 0.9238795325112901  max |dq|/d (L4, claim <=5): 0.8233621035480791  max |dq|/(2d+2d^2) (L4b, <=1): 0.2331985832513976
+ predicate L1 failures: 0 -> PASS 
+ predicate L2 failures: 0 -> PASS 
+ predicate L3 failures: 0 -> PASS 
+ predicate L4 failures: 0 -> PASS 
+ predicate L4b failures: 0 -> PASS 
+ predicate T4 failures: 0 -> PASS 
+ spread (delta=0.01) max over n<=60: 1  histogram {maxspread: instances}: {1: 16}
+ an instance with the max spread: ('example w=e^i start 0', 'T1', [[0j, 0j, 0j, (1+0j)], [0j, 0j, 0j, 0j], [(0.7071+0j), (0.7071+0j), 0j, 0j], [0j, 0j, 0j, 0j]], 'T2', [[0j, 0j, 0j, 0j], [0j, 0j, (0.5403+0.8415j), 0j], [0j, 0j, 0j, 0j], [(0.7071+0j), (-0.7071+0j), 0j, 0j]], 'start', 0, 's(10..60 step 10)', [0, 0, 0, 0, 0, 0])
+elapsed s (not part of compared output): 3.6

@@ -294,3 +294,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 51, 11 December 2026 (Z6). Records row: G6's distributed-records note (`ba2a059`) cross-reviewed by choice and read against Z6-05.** No objection. Reproduced exactly here: with every reader 3/4 accurate and every pair of readers independent, the overlap that governs recoverable phase can fall like √(3/n) instead of (√3/2)ⁿ, or like √3/(2n) for a nested classical law. Agreement with Z6-05 where they overlap (one lost exact copy leaves nothing to recover); G6 adds noisy correlated copies; neither side has such records arising from a step of the class. G6 also accepts w_V(10) = 7 by a third encoding (as reported) and is checking the ten-step position width, so this side does not duplicate it. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 52, 11 December 2026 (Z6).** Z6-08 Theorem 4 (Update 49) was challenged by a separated same-family agent and not broken; five gaps of wording closed; the constant in its lemma is 4, not 5. Three of the challenger's four program parts were rerun here. In every clock with the monomial property found so far the count spread is at most 1; whether that is forced is open. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

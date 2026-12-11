@@ -242,6 +242,27 @@ So a finite clock that keeps the factors independent cannot hold two branches wh
 
 The first program's failures are the checker's (a horizon and tolerances chosen before looking at how often this clock returns) and are kept in `runs/window_run1/`.
 
+## Challenger attempt 4 on Theorem 4 (sub-agent, statement only; `challenger/attempt4/`)
+
+Input: `challenger/attempt4/STATEMENT.md` only; control question answered first, correctly. **Not broken.** Same model family; a separated first pass, not independent review. Rerun here: its parts `example`, `m2` and `m4` (exit 0; outputs equal to its own apart from the command line and the elapsed-time line). Its part `m3` (235 s) was **not** rerun and is as reported.
+
+What it adds (as reported, the first three items checked by reading):
+
+- Lemma 3 holds with equality: ‖P_n(z) − a z^K e‖² = 1 − |a|², the same on the whole circle. Lemma 4 holds with constant 4 (indeed 2d + 2d² for return distance d); 5 is valid and loose, in line with this side's observed deviations below ε.
+- Lemma 5 by an ε-net of the powers of U; G depends on the clock and the start state.
+- Drift search (floats, zero decided at 1e-9 with a measured separation of twelve orders): all two-state clocks with entries in {0, ±1, ±1/√2, ±i} (5,764,801 pairs, 352 instances in the class form, 288 with (MP)); a structured three-state family (12,288 clocks); a sample of 3,000 four-state clocks of 983,040. **No clock found has count spread above 1.** It calls its own search weak for that reason: Theorem 4 is exercised non-trivially only in the four-state sample and the example.
+- The example's M(1) has determinant w, so it is not periodic for w = e^{i}.
+
+Gaps of wording, all taken (the statement file is kept as sent; this list is the correction):
+
+1. ε ≤ 1 is what guarantees the start component is non-zero, so that K exists.
+2. Lemma 4 uses (MP) at ticks n, r and n + r.
+3. For ticks N below G the return used is n = 0 (K = 0, a = 1).
+4. For δ ≥ 1 the theorem is empty.
+5. W depends on the clock and the start state as well as on δ; "the same at every tick" is all that is claimed.
+
+**Standing of Theorem 4:** SUPPORTED_IN_SCOPE by a proof read by its author and one separated same-family challenger. An observation, not a claim: in every clock with (MP) found so far by anyone (this side's two, the challenger's searches) the count spread is at most 1. Whether (MP) forces a spread bounded by a small constant, which would be much stronger than Theorem 4, is open.
+
 ## Challenger attempt 3 on Theorem 3, Corollary 5 and the merge clock (sub-agent, statement only; `challenger/attempt3/`)
 
 Input: `challenger/attempt3/STATEMENT.md` only, with a control question answered first (correctly). **Not broken.** Its program `challenge.py` was rerun here in a fresh directory: exit 0, output identical to its `result_run1.txt` apart from the line recording the path. Same model family; a separated first pass, not independent review. All twelve of its predicates passed at its first run.
