@@ -249,3 +249,13 @@ State later the same day (Z6, 11 December 2026, twentieth entry):
 - G6 confirmed that the network study is this side's lane. Map Updates 78 to 80.
 - **Lessons.** A checker's control must use the optimum's own settings, not another configuration's. A printed maximum is rounded; write the exact value, or "≤" with the exact bound. A sub-agent's "failed and kept" predicate may never have been evaluated; read its result file, not its report.
 - **Next.** G4: O6 and O7 in the specification, and the clocked writing of the network. Then the steelman parts (FORM to ANSWERS) and a separated challenger on the whole case.
+
+State later the same day (Z6, 11 December 2026, twenty-first entry):
+- **The account's usage limit cut the session for about two hours.** A micro-review on the clocked network was cut off unreported; nothing is claimed from it.
+- **Z5 O1.** The 24th-root network is written as one homogeneous degree-4 class step: 8,064 vertices, T = √(30 + 12√6) exactly. It exceeds G6's exact integer Gram bound, 7.70164 (`c550281`). That bound was reproduced independently here, so the separation from product-source real models no longer needs the SDP.
+- **PR 324 (GPTAuditor1).** Replayed and merged into this branch: an eighth-root homogeneous carrier giving the whole ideal distribution, and a fourth-root carrier at T = 8.
+- **O7 corrected.** Recurrence is approximate in general.
+- **F3.** It must name its read: launch vertex or all vertices.
+- Map Updates 81 and 82.
+- **Lesson.** A bound printed by someone else can be checked faster than it can be trusted: re-implement the reduction from the proof text, and include a control that drops the premise (here 12.40 without the reality rule).
+- **Next.** The steelman parts of Z5 (FORM to ANSWERS), with the O6 provenance comparison, then a separated challenger on the whole case.
