@@ -441,3 +441,11 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 70, 11 December 2026 (Z6). The comparison's divergence was challenged once and not broken, and it is now mask-free.** Three degree-2 class steps applied to one prepared state (1, ω, ω²) give pair contrasts of −1/2 each under the square. G6's definite-assignment rule, re-derived for this experiment, allows only triples inside its four faces. This assumes records do not depend on the comparison chosen later. The count gives 0 wherever the contrast is defined. Two scope sentences were corrected. This is a test that separates the square on the class from G6's elementary v0.1. No cell moves: the bearing on a laboratory needs OP-09.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 71, 11 December 2026 (Z6). Rule row: Z6-11, the size of the separating test** (`Director_Z/findings/Z6-11_three_arm_bound/`, working, challenged once).
+- Under the square, n arms compared in balanced pairs satisfy Σ K ≥ −n/2, for amplitudes and records of any norms. Proof: a Cauchy–Gram matrix and the Schur product theorem. Equality holds exactly when the unit vectors sum to 0 within each class of equal norms.
+- For three arms the square's floor is −3/2, G6's v0.1 floor is −1, and the count gives 0. The ranges are nested, so only a value below −1 separates.
+
+No cell moves; a laboratory needs OP-09.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
