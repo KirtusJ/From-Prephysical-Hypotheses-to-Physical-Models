@@ -306,3 +306,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 54, 11 December 2026 (Z6). Records row: weak records from a step of the class (Z6-09, working).** A controlled coin with gains of order lcm(2, N) writes, per copy, a one-bit record with overlap (1+w)/2. That is |ov|² = 3/4 at N = 6, G6's product value, here from the carrier and not by hand. The square fringe is (1 + Re ovⁿ)/2: displaced as well as reduced. The count stays at 1/2. This was checked exactly on 84 carriers, with one failed predicate kept (gains of order 2N for odd N). The records are a product over copies. Correlated noisy records from a class step are G6's affine writer (as reported, not yet read here). No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 55, 11 December 2026 (Z6). Records row: G6's affine writer (`4bf17e4`) cross-reviewed by choice, no objection.** G6's six checkers exit 0 here. An own program written from the text reproduces the following exactly at n = 4 and 16:
+
+- the record law: each mark is 3/4 accurate and the errors are pairwise independent, with the error counts 0, n/4 and n;
+- the fringes 0, 1/(2n) and 3/(4n), which vanish when the seed is copied away;
+- the word-only coefficient √3/(2n).
+
+Correlated noisy records therefore arise from a stipulated step of the signed class, through a nonlinear (Toffoli-type) write. Z6-09's product records arise through gains. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
