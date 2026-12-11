@@ -82,6 +82,31 @@ Question left by the section above: is there a finite clock in the class that br
 
 So for two clock states, these gains and this pair of factors: **no clock in the class both branches and keeps the factors independent.** This is one pair of factors, one clock size and a start at one vertex; it is a finite search, not a theorem. Three clock states with gains (5¹⁸ clocks) were not searched. A general argument is not on file: a sketch (given the clock state, the amplitude is Σₖ ψ¹ₖ ⊗ ψ²ₙ₋ₖ · τₖ(c), a product only if one k survives at each clock state for factors whose iterates are independent) suggests why, and is not checked.
 
+## Structure theorem for clocks with any arc weights (`programs/clock_struct.py`)
+
+This replaces the gain-free theorem as the main statement; the gain-free one is its special case with non-negative entries.
+
+**Hypothesis (H″):** M₀ is not a phase times a Hermitian matrix (this includes M₀ ≠ 0). T₁, T₂ are now arbitrary complex matrices on the clock; * is the conjugate transpose.
+
+**Theorem 2.** Under (H″), A*A = d·I with d > 0 if and only if T₁*T₂ = 0 and d₁T₁*T₁ + d₂T₂*T₂ = d·I.
+
+**Proof.** As before, the block of A*A at clock states (c, c′) is a multiple of I plus xM + wM*, with x = (T₁*T₂)[c, c′] and w the conjugate of (T₁*T₂)[c′, c]. So xM₀ + wM₀* = 0. If exactly one of x, w is zero then M₀ = 0. If neither is, M₀* = λM₀ with λ = −x/w; taking adjoints, M₀ = |λ|²M₀, so |λ| = 1 and λ^{1/2}M₀ is Hermitian. Both contradict (H″). ∎
+
+**Corollary 4 (a coin, then a choice).** For a finite clock, the right-hand side holds if and only if T′ = √d₁·T₁ + √d₂·T₂ equals √d times a unitary U and Tᵢ = √(d/dᵢ)·ΠᵢU, with Π₁, Π₂ complementary orthogonal projections. *Proof.* T′*T′ = d₁T₁*T₁ + d₂T₂*T₂ (the cross terms vanish) = d·I, so T′ = √d·U. The ranges of T₁ and T₂ are orthogonal and together contain the range of U, which is everything; Πᵢ projects on the range of Tᵢ, and ΠᵢT′ = √dᵢ·Tᵢ. The converse is direct. ∎
+
+So under (H″) every finite clock that interleaves two factors inside the class is the same object: **a norm-preserving step on the clock, followed by a two-way split of the clock's space that decides which factor advances.** This is the form of the walk's own coin and conditional shift. With arc weights restricted to 0 and unit modulus, and the split along clock states, it is a coined clock; the gain-free case allows only permutations for U, which is Corollary 2.
+
+| | Predicate | Outcome |
+|---|---|---|
+| S0 | (H″) holds for the two test pairs and fails for (H2, H2), decided exactly | Pass |
+| S1 | Theorem 2 on all 390,625 two-state clocks with entries in {0, ±1, ±i}, for each of the two pairs | Pass: 0 disagreements; 768 clocks in the class for each pair |
+| S2 | control: for (H2, H2) the equivalence breaks | Pass: 2,048 disagreements; 2,816 clocks in the class |
+| S3 | rank patterns of (T₁, T₂) over in-class clocks | Pass: (1,1) 576, (2,0) 96, (0,2) 96; in 384 the split is along clock states |
+
+Rerun byte-identical. Three-state clocks with gains were not enumerated; for them the theorem rests on the proof.
+
+**With the independence search above.** In the 384 two-state clocks that branch, the clock's step U mixes the two states and the factors come out correlated. Why a mixing U must correlate them in general is not proved here.
+
 ## What this does not show
 
 - Clocks whose arcs depend on the factors' vertices are outside the model. Clocks with gains are outside the theorem, and the section above shows its corollaries fail for them.

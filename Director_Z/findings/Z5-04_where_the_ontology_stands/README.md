@@ -239,3 +239,7 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
+**Update 39, 11 December 2026 (Z6).** Z6-08 now has one statement covering clocks with any arc weights: unless A₁*⊗A₂ minus its trace part is a phase times a Hermitian matrix, a finite clock interleaves two factors inside the class exactly when it is a norm-preserving step on the clock followed by a two-way split of the clock's space that chooses the factor to advance (proof four lines; all 390,625 two-state clocks with gains in {0, ±1, ±i}, two pairs, no disagreement; a control pair breaks it as predicted). This is the form of the walk's own coin and conditional shift, so two results are one: the composition of factors at different lengths inside the class is a coined walk on which factor moves. Self-checked only. Composition: sharpened, not moved; independent instruments untouched.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
