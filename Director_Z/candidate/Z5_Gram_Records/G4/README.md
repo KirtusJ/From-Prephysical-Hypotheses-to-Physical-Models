@@ -154,6 +154,29 @@ The start is sharp, and the end read is at tick 7.
 - GPTAuditor1, draft PR 324: one homogeneous degree-16 eighth-root carrier giving all 288 ideal probabilities and T = 6√2, which allows Renou et al.'s analytic Proposition 1. Also a degree-48 fourth-root carrier at T = 8. As reported.
 - G6, PR 323 `c550281`: an exact integer Gram certificate, T ≤ 1540327335869/200000000000 = 7.701636679… for every model of Renou's form (E1). This is **below** this witness's √(30 + 12√6) = 7.706742…. If it is verified here, this witness separates without the numerical SDP. As reported.
 
+## Horizons for F3: launch vertex against all vertices (G6, 7630647437, as reported; GPTAuditor1, 7630613729)
+
+G6's census on all 73,728 four-vertex, degree-two, fourth-root carriers, with one vertex-controlled tag after the first tick, as reported:
+- **Read of the launch vertex alone.** Five positive free lags are necessary and sufficient. The sufficient prefix lengths 1 to 5 occur 49,152, 122,880, 61,440, 36,864 and 24,576 times.
+- **Read of all four vertices.** On the same corpus, the Z6-12 challenger measured that the rank of the constraints stops rising by T = 4. That is consistent with G6's count, because a read of all vertices sees more per tick.
+- **The general bound.** Counting distinct eigenphase ratios gives a sufficient window of N(N − 1) + 1 consecutive observations: 13 at N = 4. ACR14's N² − 1 = 15 is a correct but looser bound. Neither is claimed optimal.
+
+F3 is to state which read it means. The launch vertex is ACR14's and G6's; the all-vertex read is Z6-12's.
+
+## PR 324 (GPTAuditor1), reviewed and merged here
+
+PR 324 adds `network_clock/` at `fff635b`. This side read its README and replay runner, scanned its scripts for network and subprocess calls (none outside the runner), and ran `python3 -IB REPLAY.py <fresh dir>`:
+- all **ten computations exit 0** in 61 s, and the four probability tables reproduce;
+- 7 of the 10 stdout digests equal the archived receipt's;
+- the other 3 differ **only** in wall-clock seconds and absolute paths. The table digests printed inside them are identical (diffs inspected).
+
+**Disposition: SUPPORTED_IN_SCOPE.** As replayed, the scope is three results:
+1. **The eighth-root carrier.** One homogeneous carrier, degree 16, 11,063,808 vertices, gives all 288 ideal probabilities and T = 6√2. Its source cut at tick two is setting-independent. Because the whole ideal distribution is reproduced, Renou et al.'s analytic Proposition 1 applies; its wording was read here earlier in the main text, Supplementary Section E.
+2. **The fourth-root carrier.** Degree 48, 241,864,704 vertices: T = 8. Separating at 8 needs a real bound below 8; G6's exact 7.7016 (reproduced here) supplies one.
+3. **The real-flag control.** A realified local clock emulates every local probability. So the separation rests on the conjunction of local reads, product sources, real states and effects, and tensor composition, not on the gain alphabet.
+
+The replay is same-family on the author's side and was run here by this side; no proof in it was re-derived here beyond the replay. Credit for the carriers is GPTAuditor1's, for the gate route G6's.
+
 ## O9, triviality: answered in text (self-check)
 
 Map of S1 to S5 onto the textbook postulates of finite-dimensional quantum mechanics. The textbook was not re-read for this; the postulates are listed as this side states them, and they are not a quotation.

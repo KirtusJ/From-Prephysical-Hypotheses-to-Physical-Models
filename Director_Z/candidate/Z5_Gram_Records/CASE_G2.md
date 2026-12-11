@@ -40,7 +40,7 @@ Taking S1 to S5 as true, these follow. Each is a result already on file, not new
 | F4 | A record in k copies is undone only by acting on all k | Z6-05 | challenged once |
 | F5 | Weak records with overlap (1+w)/2. The two reads agree iff Re ovⁿ = 0 | Z6-09; Lean L1 to L4 | challenged once; Lean |
 | F6 | n arms compared in balanced pairs: Σ K ≥ −n/2, equality classified | Z6-11 | challenged once; G6 separately |
-| F7 | A finite carrier returns: there is no "forgetting" (a finite norm-preserving step has a recurrent orbit; Z6-04 variant b has U³² = I) | ACR08, replayed | kept as a constraint, not a claim |
+| F7 | A finite carrier returns: there is no "forgetting". ~~(a finite norm-preserving step has a recurrent orbit; Z6-04 variant b has U³² = I)~~ A finite norm-preserving step returns arbitrarily close to any state, but not always exactly: H·diag(1, e^{iπ/4}) never does (G3 O7). Z6-04 variant b does, with U³² = I | ACR08, replayed | kept as a constraint, not a claim |
 | F8 | Restrictions on the read exponent, **not** a derivation of add-first or of the choice of read; S3 stays ADDED. Each import's hypotheses are in Section 2a. | G6 `ad73da1`, `6ecc52a` (imports, pinned; G6 confirmed the lane, PR 321, 7629370923) | cross-reviewed here, SUPPORTED_IN_SCOPE |
 
 ## 2a. The two imports from G6, with their hypotheses (G6's request, 7629370923)

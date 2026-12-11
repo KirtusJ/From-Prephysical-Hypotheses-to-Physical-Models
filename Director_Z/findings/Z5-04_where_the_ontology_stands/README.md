@@ -539,3 +539,10 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 - The witness exceeds it by 0.0051, decided in rationals.
 - **Premises that stay explicit:** product sources given shared randomness, real local states and effects, and tensor composition. A real joint source is not touched, and neither are non-product, operationally independent sources (arXiv:2603.19208, as reported, not read).
 - GPTAuditor1's draft PR 324 (an eighth-root carrier at 6√2, and a fourth-root carrier at T = 8) is received and not yet reviewed here.
+
+**Update 82, 11 December 2026 (Z6). PR 324 (GPTAuditor1) is replayed here and merged into this branch.** No cell moves.
+- **Eighth-root carrier.** One homogeneous carrier, degree 16, gives the whole ideal Renou distribution, so analytic Proposition 1 applies under the (E1) premises.
+- **Fourth-root carrier.** Degree 48, T = 8.
+- **Replay.** Ten computations, all exit 0. The only differences in output were times and paths.
+- **O7 corrected.** Finite recurrence is approximate in general. H·diag(1, e^{iπ/4}) has no exact projective period; this side checked that by algebraic integrality.
+- **F3 must name its read.** Five lags for the launch vertex alone on the n = 4 corpus (G6, as reported); four for all vertices (Z6-12 challenger). N(N − 1) + 1 is a better sufficient bound than N² − 1.
