@@ -215,6 +215,33 @@ All eight passed at the first run, so a challenge was written at once (`clock_me
 4. Not decided: a clock that branches at **every** state and has the monomial property from some start.
 5. Same-family challenger on Theorem 3 and the clock: owed, queued.
 
+## Counts cannot drift apart on a finite clock (Theorem 4; `programs/clock_window.py`, `clock_window_followup.py`)
+
+Open question 3 above, answered for counts of non-vanishing weight. Statement and proof as sent to the challenger: `challenger/attempt4/STATEMENT.md`.
+
+**Setting.** A finite clock with T₁*T₂ = 0 and T₁*T₁ + T₂*T₂ = I (after the rescaling of Corollary 4; rescaling z does not change which components are monomials). M(z) = zT₁ + T₂ is unitary for |z| = 1. **(MP)**: from the start state e, every component of M(z)ⁿe is zero or one monomial a_{n,c}z^{k_{n,c}}, for every n. By Theorem 3 this is what independence given the clock state means for factors with growing support. Under (MP) the count law is q_n(k) = Σ_{c: k_{n,c} = k}|a_{n,c}|², and ⟨M(1)ⁿe, M(z)ⁿe⟩ = Σ_k q_n(k)zᵏ.
+
+**Theorem 4.** Under (MP), for every δ > 0 there is a width W(δ), the same at every tick, such that any two counts that both carry weight above δ at one tick differ by less than W(δ).
+
+*Proof.* Let n be a tick with ‖M(1)ⁿe − e‖ < ε. The components of M(1)ⁿe are the numbers a_{n,c}, so all of them except the one at the start state are small, and since each component of M(z)ⁿe is that number times a power of z, ‖M(z)ⁿe − a z^K e‖ < ε on the whole circle, with K the count at the start state. Applying the unitary M(z)^r: ‖M(z)^{n+r}e − a z^K M(z)^r e‖ < ε. Taking the inner product with the same at z = 1 gives |Σ_k q_{n+r}(k)zᵏ − z^K Σ_k q_r(k)zᵏ| ≤ 5ε on the circle, hence |q_{n+r}(k) − q_r(k − K)| ≤ 5ε for every k. The law q_r lives on 0..r. A finite unitary returns within ε of any vector in every block of G(ε) ticks, so every tick is n + r with r < G(ε): a count of weight above 5ε lies in K..K + r. Take ε = δ/5. ∎
+
+So a finite clock that keeps the factors independent cannot hold two branches whose lengths drift apart with weights that stay above any fixed δ; up to weight δ, the count is a fixed sequence plus a bounded fluctuation. Not excluded: branches of vanishing weight far away; and the size of W(δ), which is the return time of the clock and can be very long (below).
+
+**Check of the lemma on a non-periodic clock.** The merge clock with a phase w = e^{i} on the arc a → y has (MP) for every w (P2: exact, w a free symbol, 24 ticks from each start) and never returns exactly.
+
+| | Predicate | Outcome |
+|---|---|---|
+| P1, P2 | class form; (MP) exactly | Pass |
+| P3 | comes within 0.05 of the start in 2,000 ticks | **Failed**: least distance 0.119. The horizon was a guess without a basis |
+| P4 | Lemma 4 at ε = 0.3, 0.1, 0.05 over 1,500 ticks | **Failed as written**: no returns at 0.1 or 0.05 in that range, so two of three cases tested nothing; at 0.3 it held (8 returns, worst 0.19 against the bound 1.5) |
+| P6 | control: at ticks that are not returns the inequality fails | not void: fails at 1,352 of 1,500 |
+| Q1 | follow-up, 400,000 ticks: two contributions never meet at a clock state with different counts | Pass |
+| Q2 | Lemma 4 at ε = 0.3, 0.1, 0.05, 0.02 | Pass: 3,218 (first 2,000 checked), 354, 89, 14 returns; worst deviations 0.266, 0.088, 0.043, 0.017 against bounds 5ε. The observed deviation is below ε itself, so the constant 5 is loose |
+| Q3 | the count spread never exceeds 1 (written after it was seen in the first run) | Pass |
+| Q4 | reported | largest gaps between returns: 718, 1,910, 16,500, 49,876 ticks; least distance 0.007 |
+
+The first program's failures are the checker's (a horizon and tolerances chosen before looking at how often this clock returns) and are kept in `runs/window_run1/`.
+
 ## Challenger attempt 3 on Theorem 3, Corollary 5 and the merge clock (sub-agent, statement only; `challenger/attempt3/`)
 
 Input: `challenger/attempt3/STATEMENT.md` only, with a control question answered first (correctly). **Not broken.** Its program `challenge.py` was rerun here in a fresh directory: exit 0, output identical to its `result_run1.txt` apart from the line recording the path. Same model family; a separated first pass, not independent review. All twelve of its predicates passed at its first run.

@@ -39,7 +39,7 @@ All three Python programs were rerun in fresh directories with byte-identical re
 | "(3,0) and (7,0) carry zero flux" | True of the table as printed (entries 00). The explanation attached to it ("why the shifted-staircase obstruction breaks down") was not examined |
 | 0 < p < 1 excluded at tick 3 | Checked by hand: the three inequalities hold (strict subadditivity for 0 < p < 1; 2 − 2^p > 0; (1 + u^p)² − 2^p u^p = 1 + (2 − 2^p)u^p + u^{2p}), given the tick-3 symmetry step, which was verified earlier today for p ≠ 1. Director G6's audit at `f377b3f` states the same exclusion. SUPPORTED_IN_SCOPE |
 | "Complete finite-tick classification", line "p > 1, p ≠ 2: unique 4-tick coin per p, universally failing at tick 5" | **Not supported as worded.** What is on record: uniqueness and fifth-tick failure at eight exponents (G6's certificates, run here) and a scan at 69 exponents (this side). No statement for every p exists. The line for p = 1 was not checked |
-| "One-More-Tick Theorem … w_V(11) ∈ {w_P(10), w_P(10)+1}" | Not checked against Theorem B's wording in Z6-01 |
+| "One-More-Tick Theorem … w_V(11) ∈ {w_P(10), w_P(10)+1}" | ~~Not checked against Theorem B's wording in Z6-01~~ Checked later the same day: it is the form of Z6-01's Theorem B (w_P(t) ≤ w_V(t+1) ≤ w_P(t) + 1, used there as 6 ≤ w_V(10) ≤ 7 from w_P(9) = 6). The name "One-More-Tick Theorem" is the reviewer's |
 | Proposal to attack w_P(10) | The principal's to decide. This side's view: the stipulation review in Z6-01 found that the width question cannot move a cell of the map; the run is cheap by this route (minutes), so cost is not the objection, relevance is |
 
 ## Disposition
