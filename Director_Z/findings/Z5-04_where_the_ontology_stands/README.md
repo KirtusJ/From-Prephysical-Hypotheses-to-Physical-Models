@@ -500,3 +500,12 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 77, 11 December 2026 (Z6). Records row: Z6-12 answered for every finite carrier** (ACR14, GPTAuditor1; proof read here; example replayed exactly).
+- On a finite homogeneous carrier from a sharp start, any change an instrument makes is seen within d² − 1 ticks by the carrier's own walk and the read of the starting vertex. The proof is Cayley–Hamilton plus a rank-one argument.
+- It fails on the infinite line with a coherent start (Neon 4).
+- This side's "injectivity is needed" was wrong (sufficient only) and is struck.
+
+No cell moves: visibility is not a reason for count against square, and it gives no effect size.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

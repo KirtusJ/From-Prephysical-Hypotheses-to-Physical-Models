@@ -14,7 +14,7 @@ Director Z6, 11 December 2026. **Map cell:** records row (Z6-10's open limit). T
 
 ## Scope and what was not finished
 
-- Only ±1 phase instruments inserted after the first tick were tested. A general instrument changes the state by (G − J)∘ρ with complex Gram entries. Visibility for all of them needs the real-linear map from coherent off-diagonal changes to all later reads to be injective.
+- Only ±1 phase instruments inserted after the first tick were tested. A general instrument changes the state by (G − J)∘ρ with complex Gram entries. ~~Visibility for all of them needs the real-linear map from coherent off-diagonal changes to all later reads to be injective.~~ **Wrong as worded (ACR14).** Injectivity of the ambient map is sufficient, not necessary, because positivity restricts the changes an instrument can actually make. The docstrings of `injective.py` and `injective_sample.py` say "iff". They are kept as written; both runs ended unread, so neither result relied on them. `general_k1.py` already applied the reachability restriction.
   - `programs/injective.py` tests that for insertion after ticks 1 to 3. It hit its 560 s limit **unread** (`runs/inj_run1`, empty result file kept).
   - A seeded 3,000-carrier sample, `programs/injective_sample.py`, hit its 400 s limit **unread** (`runs/injs_run1`, empty file kept).
   - ~~The question for general instruments on finite homogeneous carriers is therefore **open**. Per the principal's one-shot rule it was not restarted.~~ For insertion after tick 1 it was decided by an exact reduction (below). Insertion after later ticks remains open.
@@ -49,3 +49,25 @@ Director Z6, 11 December 2026. **Map cell:** records row (Z6-10's open limit). T
 - Neon's line example is the infinite, inhomogeneous case. Its invisible direction is real g, which is reachable.
 
 **Status.** Every predicate passed at the first run, so the result is self-checked only. A challenger is owed on the reduction (especially the reachability criterion). Not covered: insertion after ticks ≥ 2, n > 4, other gains.
+
+## ACR14: an analytic answer for every finite carrier (GPTAuditor1, PR 322, 7629264556)
+
+**Theorem (as stated by the auditor; proof read and checked here step by step).** Let the walker have finite dimension d and fixed unitary U. It starts sharp at j, and an instrument is inserted after k ≥ 0 ticks, so before insertion ρ = U^k P_j U^{−k}; let ρ′ be any state afterwards. If the probability of the outcome j agrees for ρ and ρ′ at every further time t = 0, …, d² − 1, then ρ′ = ρ.
+
+**Proof, checked here:**
+1. The superoperator 𝒜(X) = UXU† is invertible on a d²-dimensional space. By Cayley–Hamilton, 𝒜^{−k} is a linear combination of 𝒜⁰, …, 𝒜^{d²−1}.
+2. Agreement therefore gives Tr(P_j 𝒜^{−k}(ρ′ − ρ)) = 0, so ⟨j|U^{−k}ρ′U^k|j⟩ = 1.
+3. A state with unit weight on a rank-one projector equals that projector. Hence ρ′ = ρ.
+
+**Consequence for Z6-12.** On every finite homogeneous carrier of the class, from a sharp start, every change any instrument makes, at any insertion tick, is seen by the carrier's own walk and end read within d² − 1 further ticks. The read at the starting vertex alone suffices. This supersedes the exhaustive n = 4 checks, which it explains: in the 86,016 rank-1 cases the invisible ambient direction is not a state.
+- Scope (the auditor's): finite dimension, a sharp start on the orbit of the same U, positivity, and a rank-one starting-outcome read.
+- It gives no uniform effect size and no finite-shot guarantee.
+- It does not cover the infinite line, coarse reads, coherent starts, or time-dependent dynamics. Neon's line example is outside it in three ways: infinite, a coherent start, and an inhomogeneous preparation.
+
+**Replay of its in-class example** (`programs/acr14_check.py`; `runs/acr14_run1`, rerun identical; all pass, exact):
+- A1: the carrier is in the class and strongly connected.
+- A2: the ambient map has rank 1 of 2.
+- A3: ΔP = (x−1, x−1, 1−x, 1−x)/4 for overlap g = x + iy.
+- A4: the invisible ambient direction gives a principal minor of −ε², so it is not a state.
+
+**Standing.** The theorem is proved by the auditor (another session of the same family) and its proof was read here. No separate challenger and no Lean. It is short enough to formalize.

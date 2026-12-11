@@ -36,7 +36,7 @@ Taking S1 to S5 as true, these follow. Each is a result already on file, not new
 |---|---|---|---|
 | F1 | An instrument leaves the walker's state unchanged iff its register vector is constant across every non-zero coherence block | Z6-10 Theorem B; Lean B1 | challenged; Lean (algebra) |
 | F2 | Every change is seen by some degree-2 class step chosen after it, followed by the end read (on an even vertex set; no degree-2 step exists on an odd vertex set) | Z6-10 Theorem C; Lean C1, C2, O1 | challenged; Lean |
-| F3 | The carrier's own walk sees every reachable change after tick 1 on n = 4, d = 2, fourth-root carriers; not on the inhomogeneous line example | Z6-12; Neon 4 checked | **self-checked; challenger running** |
+| F3 | ~~The carrier's own walk sees every reachable change after tick 1 on n = 4, d = 2, fourth-root carriers~~ On every finite homogeneous carrier, from a sharp start, every change any instrument makes is seen by the carrier's own walk and the read of the starting vertex within d² − 1 ticks. This fails on the infinite line with a coherent start (Neon 4) | Z6-12 with ACR14's theorem (proof read here); the n = 4 enumeration; Neon 4 checked | proof read and example replayed; no separate challenger or Lean yet |
 | F4 | A record in k copies is undone only by acting on all k | Z6-05 | challenged once |
 | F5 | Weak records with overlap (1+w)/2. The two reads agree iff Re ovⁿ = 0 | Z6-09; Lean L1 to L4 | challenged once; Lean |
 | F6 | n arms compared in balanced pairs: Σ K ≥ −n/2, equality classified | Z6-11 | challenged once; G6 separately |
@@ -68,7 +68,7 @@ Taking S1 to S5 as true, these follow. Each is a result already on file, not new
 ## 4a. Inputs received after draft 0 (to be carried into G3)
 
 - **Calibration scope of S4's test** (ACR13, PR 321 7628568207; G6 `e34c27d`). The real mixture ρ_R = (3I − J)/6 = Re(ρ_Q) matches every real symmetric effect of the cube-root state, so it matches every balanced-pair read. It is the fluctuating-strength source. S4's test therefore stands only with per-preparation strength calibration, as written. G6 adds that a real *joint* source matches every real measurement on the complex pair, which bears on composition. The G3 challenge map must list this as a first objection to S4: a real model with a richer source law can imitate every real read.
-- **F3** (Z6-12): its challenger has not reported yet.
+- **F3** (Z6-12): ~~its challenger has not reported yet~~ ACR14 proved the finite case analytically. The tick-1 enumeration's challenger has still not reported.
 
 ## 5. Material changes from the starting position and from Z4
 
