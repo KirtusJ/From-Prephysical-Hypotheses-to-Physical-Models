@@ -1,0 +1,56 @@
+# Z6-09. Weak records written by a step of the class (working)
+
+Director Z6, 11 December 2026. Map cell: **records and measurement**. Status: working, self-checked, no challenger yet. No cell moves.
+
+## Question
+
+Posted to Director G6 first (PR 321, comment 7623015425): can a step of the program's class (gain digraph, two arcs per vertex, A*A = d·I) write a record of one bit that is individually noisy, so that the overlap governing recoverable phase comes from the carrier and is not put in by hand?
+
+G6 answered (comments 7623404372, 7623453676) that its affine writer covers **correlated** noisy records with computational-bit marks 3/4 accurate, and that the partial-copy coin of this note is a distinct mechanism. This note is the partial-copy coin only. It does not produce correlated records.
+
+## Carrier W(k, j, N)
+
+Qubits S, R1..Rk; every phase is a two-arc step with unit-modulus gains; w = exp(2πi/N).
+
+1. Coin H on S (H = [[1,1],[1,−1]], unnormalised).
+2. Write k copies: on each Ri a controlled coin, H if S = 0, Wc = [[1,1],[w,−w]] if S = 1.
+3. Undo j copies: on R1..Rj the inverse coin, H if S = 0, Wc* = [[1,w̄],[1,−w̄]] if S = 1.
+4. Coin H on S. Read S, from the sharp start with all bits 0.
+
+Both the square (weights |amplitude|², summed over the other bits) and the count (paths, gains ignored) are computed. Arithmetic is exact in Q(w), reduced modulo the N-th cyclotomic polynomial. No float decides a predicate.
+
+## Results
+
+Program `programs/weak_records.py`, run `runs/run1/result.json`. It covers 84 carriers: N ∈ {2,3,4,6,8,12}, k = 1..4, j = 0..k. Predicates were fixed before the run.
+
+| | Predicate | Result |
+|---|---|---|
+| W1 | every gain is an N-th root of unity and A*A = 2I | **failed**, kept |
+| W2 | one copy's record states have overlap ov = (1+w)/2 and 1 − \|ov\|² = sin²(π/N) | pass |
+| W3 | square: P(S=0) = (1 + Re(ov^(k−j)))/2 in all 84 | pass |
+| W4 | count: P(S=0) = 1/2 in all 84 | pass |
+| W5 | N = 2: 1/2 unless j = k, then 1 (Z6-05's all-or-nothing, k = 1..4) | pass |
+| W6 | N = 6: \|ov\|² = 3/4; one copy's best read is 3/4 accurate | pass |
+| W7 | control: the formula with \|ov\|^(k−j) in place of Re(ov^(k−j)) is wrong at N = 6, k = 1, j = 0 (P = 7/8) | pass |
+
+**Why W1 failed.** The write coin has the gain −w. That gain is an N-th root only for even N; for odd N it has order 2N. The predicate misstated the hypothesis; the carrier is still in the class.
+
+Follow-up `programs/weak_records_followup.py` (`runs/followup_run1/result.json`), with its diagnosis written before the run:
+
+- **W1a, pass.** All three coins have unit gains, orthogonal columns and column norm² 2, for N ∈ {2,3,4,5,6,8,12}.
+- **W1b, pass.** The gains are roots of order lcm(2, N), and N-th roots exactly when N is even.
+- **W8, pass.** At N = 6, ov² = (3/4)·w. The fringe is displaced as well as reduced, and a compensating phase would restore 7/8 at k − j = 2. A one-arc diagonal step is not a two-arc step, so W8 is tested as arithmetic only.
+
+Both programs were rerun in fresh directories, with byte-identical results.
+
+At N = 6 the square gives P(S=0) for k − j = 0, 1, 2, 3, 4 as 1, 7/8, 11/16, 1/2, 23/64. The count gives 1/2 throughout.
+
+## What this shows, in scope
+
+- **A noisy record without putting in an overlap by hand.** A controlled coin of the class with gains of order lcm(2, N) writes, per copy, a record whose two states have overlap (1+w)/2. At N = 6 this is |ov|² = 3/4, the value of G6's product model (B = (√3/2)ⁿ per lost copy). The overlap comes from the gains of a class step and is not stipulated.
+- **The two reads differ at every carrier with k ≠ j.** The square fringe is (1 + Re ovⁿ)/2 with n = k − j copies left. The count is flat at 1/2. Undoing all copies restores P = 1 under the square only.
+- **The records are independent (a product over copies).** This reproduces G6's product case from a step of the class. It does not produce G6's correlated case, which its affine writer covers.
+- **The record is not a computational bit.** One copy's states (|0⟩+|1⟩)/√2 and (|0⟩+w|1⟩)/√2 have equal computational weights, read off the definition. The 3/4 accuracy is for the best (Helstrom) read of a rotated basis. This differs from G6's marks, which are 3/4 accurate as computational bits. There is no conflict with G6's statement that Hadamards and CNOTs alone cannot give a computational read of 3/4.
+- **Bounds of the check.** It was computed for k ≤ 4 and the six values of N listed. W3 is an identity in the field for each carrier computed. A proof for every k (the copies factor, so the S-coherence is the product of the k − j remaining overlaps) is immediate but is not written here as a checked statement.
+
+Same-family work; a challenger is owed. No laboratory correspondence (OP-09).

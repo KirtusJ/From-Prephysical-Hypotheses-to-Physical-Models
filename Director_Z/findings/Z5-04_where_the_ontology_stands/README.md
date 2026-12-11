@@ -302,3 +302,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 53, 11 December 2026 (Z6).** Z6-08: the count spread under independence is not bounded by 1. A clock with 4L states (the merge clock with branches of L advances) is in the class form, has the monomial property at every tick (M(z)^{8L} = −z^{4L}I, exact for L = 1, 2, 3, 5) and holds two lengths L apart at weight 1/2 each. With Theorem 4: superposed lengths are possible on a finite clock up to a spread paid for in clock states (at most 4L states for spread L; the least number is open). No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 54, 11 December 2026 (Z6). Records row: weak records from a step of the class (Z6-09, working).** A controlled coin with gains of order lcm(2, N) writes, per copy, a one-bit record with overlap (1+w)/2. That is |ov|² = 3/4 at N = 6, G6's product value, here from the carrier and not by hand. The square fringe is (1 + Re ovⁿ)/2: displaced as well as reduced. The count stays at 1/2. This was checked exactly on 84 carriers, with one failed predicate kept (gains of order 2N for odd N). The records are a product over copies. Correlated noisy records from a class step are G6's affine writer (as reported, not yet read here). No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
