@@ -225,3 +225,9 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
+**Update 36, 11 December 2026 (Z6).** One item.
+
+- **Composition, sharpened; not moved until challenged.** [Z6-08](../Z6-08_clocked_interleaving/README.md) (working, self-checked): when a gain-free clock decides which of two factors advances, and the pair is outside two named exceptional families, the joint step is in the class only if every clock state has one incoming arc at most. A finite clock is then a fixed periodic schedule (and needs equal degrees); a clock that branches is infinite and records the whole order of advances; a clock that keeps only the counts is not in the class. The exceptional families (for example one factor i times a Hermitian other) do allow a finite clock in which schedules recombine. Clocks with gains, and independent instruments, are not covered.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+

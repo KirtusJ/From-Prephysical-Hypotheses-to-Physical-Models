@@ -1,0 +1,63 @@
+# Z6-08. Two factors at different lengths: what the clock must be
+
+Director Z6, 11 December 2026. **Working; self-checked only; not challenged.** ACR Core 1.0, FOCUSED; Mathematics. Map cell: Composition, "different lengths". The question was posted to Director G6 before this was written (PR 321, comment 7620783209).
+
+## Question
+
+G8's product advances both factors at every step, so Proposition 6 there "concerns one common length". Its remark adds that the product in which one factor advances at a time has the sum of the two adjacency operators. Inside the class (A*A = d·I), when can a single carrier hold two factors at different lengths?
+
+## Setting (a restricted model; this is the scope)
+
+Factors A₁, A₂ with Aᵢ*Aᵢ = dᵢ·I. A clock is a set C with two 0/1 matrices T₁, T₂: T_i[c′, c] = 1 when the clock has an arc c → c′ on which factor i advances. The clock's arcs do not depend on the factors' vertices and carry no gains. The joint step is
+
+A = A₁ ⊗ I ⊗ T₁ + I ⊗ A₂ ⊗ T₂.
+
+Put M = A₁* ⊗ A₂, μ = tr M / dim, M₀ = M − μI, X = T₁ᵀT₂. **Hypothesis (H):** M₀ ≠ 0 and M₀* ≠ −M₀.
+
+## Statement
+
+**Theorem.** Under (H), A*A = d·I for some d > 0 if and only if X = 0 and d₁T₁ᵀT₁ + d₂T₂ᵀT₂ = d·I.
+
+**Proof.** A*A = d₁ I⊗I⊗T₁ᵀT₁ + d₂ I⊗I⊗T₂ᵀT₂ + M⊗X + M*⊗Xᵀ. Read the block at a pair of clock states (c, c′), with x = X[c, c′] ≥ 0 and y = X[c′, c] ≥ 0: a multiple of I, plus xM + yM*, must be a multiple of I. So xM₀ + yM₀* = 0. If y = 0 and x > 0 then M₀ = 0; the same with x and y exchanged. If both are positive then M₀* = −(x/y)M₀; taking adjoints gives M₀ = (x/y)²M₀, so x = y and M₀* = −M₀. Each case contradicts (H), so X = 0, and what is left is the second condition. The converse is the same expansion. ∎
+
+**Corollary 1 (one arc in).** Under (H), in a clock of the class every state has at most one incoming arc, counting both labels. *Proof.* The entries of T₁ᵀT₁ and T₂ᵀT₂ are non-negative and their weighted sum is diagonal, so each is diagonal: two different states never reach one state by arcs of the same label. X = 0: no state is reached by a label-1 arc and by a label-2 arc. ∎
+
+**Corollary 2 (finite clock).** Under (H), a finite clock of the class has exactly one arc out of every state and one into every state: it is a fixed periodic schedule. If both labels occur, d₁ = d₂. *Proof.* The diagonal condition d₁k₁(c) + d₂k₂(c) = d > 0 gives every state an outgoing arc; with at most one incoming arc each, counting arcs gives exactly one of each. Then d = d₁ at a state where factor 1 moves and d = d₂ where factor 2 moves. ∎
+
+**Corollary 3 (branching clock).** Under (H), a clock of the class in which some reachable state lets either factor advance is infinite, and the state reached after n ticks from a given start determines the whole sequence of advances. *Proof.* Finite is excluded by Corollary 2. With one arc in, the path back from a state is unique. ∎ Then schedules never recombine, and the end law is a mixture over schedules of the factors' product laws at the lengths (c₁, c₂) of each schedule (computed for the tree clock, K7).
+
+So within this model and under (H): two factors sit at different lengths in one carrier of the class only on a schedule that is fixed in advance, or on one that is recorded in full by the clock. A clock that keeps only the two counts is not in the class (K8): the two orders of advance collide.
+
+## Outside (H): two exceptional families (found by the algebra, then computed)
+
+- **M₀* = −M₀, M₀ ≠ 0** (for example A₂ = i·A₁ with A₁ Hermitian). In the class iff X is symmetric and d₁T₁ᵀT₁ + d₂T₂ᵀT₂ + 2Re(μ)X = d·I. Example K6: a four-state ring clock, factor 1 moving it forward and factor 2 backward, with every state entered twice. Here schedules do recombine in a finite clock.
+- **M₀ = 0** (both factors scalar; one-vertex carriers). In the class iff d₁T₁ᵀT₁ + d₂T₂ᵀT₂ + μX + μ̄Xᵀ = d·I.
+
+## Program
+
+`programs/clock.py OUT` (predicates in the docstring before the first run; Gaussian-integer arithmetic, exact equality). Run 1, then a rerun in a fresh directory: byte-identical. Duration about 3.5 minutes.
+
+| | Predicate | Outcome |
+|---|---|---|
+| K0 | the 10 listed factors are in the class | Pass (10 of 10) |
+| K1 | the theorem on all 256 two-state clocks, for every ordered pair satisfying (H) | Pass: 78 of 100 ordered pairs satisfy (H) (18 are anti-Hermitian, 4 scalar); 4 or 8 clocks of 256 are in the class |
+| K2 | the theorem on all 262,144 three-state clocks, three pairs | Pass: 12, 48 and 12 clocks in the class |
+| K3 | the anti-Hermitian characterization, two and three states | Pass: 12 of 256 and 72 of 262,144 in the class |
+| K4 | the scalar characterization, two pairs, two and three states | Pass |
+| K5 | Corollaries 1 and 2 on every in-class clock found in K1 and K2 | Pass (all three parts) |
+| K6 | the ring-clock exception is in the class with two arcs into every state | Pass |
+| K7 | tree clock, depth 1 to 5, factors of degree 2 and 4: amplitude at (x₁, x₂, word) is the product of the factors' amplitudes at lengths (c₁, c₂); total weight 6ⁿ | Pass |
+| K8 | counter clock at depth 2 is not in the class | Pass (largest off-diagonal entry of A*A on the first layer: reported in the result file) |
+
+No predicate failed. That is nine first-run passes, which on this side's record is a reason for suspicion, not comfort: the theorem's proof is four lines and the program tests it only on clocks of two and three states and on ten small factors. Corollary 3 concerns infinite clocks and rests on the proof alone, with K7 as one instance.
+
+## What this does not show
+
+- Clocks whose arcs depend on the factors' vertices, or carry gains, are outside the model. A gain on a clock arc multiplies T by a phase; the proof's sign argument (x, y ≥ 0) then fails, so the theorem is **not** claimed for them.
+- More than two factors; factors that interact.
+- "Independent instruments" (the other half of the cell) is untouched.
+- Nothing here is a statement about a laboratory (OP-09).
+
+## Disposition
+
+Theorem and Corollaries 1 to 3: SUPPORTED_IN_SCOPE as mathematics of the stated model, by a proof read by its author only and an exhaustive check on small clocks. Same-family review has not been done; a challenger is owed and is in the queue.
