@@ -41,7 +41,23 @@ Taking S1 to S5 as true, these follow. Each is a result already on file, not new
 | F5 | Weak records with overlap (1+w)/2. The two reads agree iff Re ovⁿ = 0 | Z6-09; Lean L1 to L4 | challenged once; Lean |
 | F6 | n arms compared in balanced pairs: Σ K ≥ −n/2, equality classified | Z6-11 | challenged once; G6 separately |
 | F7 | A finite carrier returns: there is no "forgetting" (a finite norm-preserving step has a recurrent orbit; Z6-04 variant b has U³² = I) | ACR08, replayed | kept as a constraint, not a claim |
-| F8 | The exponent: given add-first and amplitude-local ports, the read is the square (six real or four complex modes). Near p = 2 on the two-rail coin, other exponents fail at tick five | G6 `ad73da1`, `6ecc52a` (imports) | cross-reviewed here, SUPPORTED_IN_SCOPE |
+| F8 | Restrictions on the read exponent, **not** a derivation of add-first or of the choice of read; S3 stays ADDED. Each import's hypotheses are in Section 2a. | G6 `ad73da1`, `6ecc52a` (imports, pinned; G6 confirmed the lane, PR 321, 7629370923) | cross-reviewed here, SUPPORTED_IN_SCOPE |
+
+## 2a. The two imports from G6, with their hypotheses (G6's request, 7629370923)
+
+**`ad73da1`, fixed-mode scalar read** (cross-review `Director_Z/cross_review/G6_scalar_read_ad73da1_2026-12-11/`).
+- *Carrier and preparations:* real dyadic carriers, with complete native sharp preparations at either clock parity.
+- *Read hypothesis:* each port's absolute probability is a function f_i of that port's own summed amplitude. That function is the amplitude-locality premise, which already presupposes adding before weighing.
+- *Calibration:* absolute normalisation over all outcomes, with a dark blank, β_i = f_i(0).
+- *Conclusion:* with six resolved real modes (four quarter-turn complex modes), f_i(z) = β_i + (1 − Σβ)|z|², so at a dark baseline the read is the square. Five real modes (three complex) admit positive rivals.
+- *Does not give:* whether to add first (the count is excluded by the premise, not refuted), or the choice of a physical read.
+
+**`6ecc52a`, near-two theorem** (cross-review `Director_Z/cross_review/G6_near_two_6ecc52a_2026-12-11/`).
+- *Carrier:* a homogeneous, fully populated complex two-rail coin on the unbounded moving-shift line.
+- *Inputs:* both sharp starts, with the terminal rail resolved.
+- *Read hypothesis:* the L^p total Σ|amplitude|^p over end bins, normalised.
+- *Conclusion:* there is an η > 0 such that for 0 < |p − 2| < η exactly one reduced coin conserves through four ticks, and its fifth-tick total exceeds one. The radius is existential.
+- *Does not give:* exponents away from 2 (G6's certified band 5/4 ≤ p ≤ 7/4, as reported, is separate); other carriers; reads other than L^p; any statement about count against square.
 
 ## 3. In-class existence of every object the case uses (lesson of Z3 and Z4)
 
