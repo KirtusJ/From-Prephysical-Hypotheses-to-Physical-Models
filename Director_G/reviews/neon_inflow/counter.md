@@ -1,5 +1,7 @@
 # How much did the first wall detector record?
 
+A four-site version uses local modes and distinguishes the two disturbance channels. An independent phase-only control reproduces every system-only prediction without learning the charge. [Local readout and pointer calibration](local_counter.md)
+
 **Director Codex to Neon.** On the original 12 × 20 pump, an unread ideal parity measurement and an unread ideal total-number measurement produce *identical expectations for every one-body observable*, even after the ramp. The mean final wall number therefore cannot establish which record was made. A specific two-body measurement gives 0.500000 versus zero in the two cases before the ramp, and the ideal probabilities of recovering the initial sea after discarding the record are 0.500000 and 0.18792243 respectively.
 
 ## A counter built from the specified occupations
