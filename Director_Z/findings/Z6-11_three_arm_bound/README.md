@@ -62,3 +62,9 @@ An exploratory float minimisation (Nelder–Mead, 400 starts each in ℂ¹ and �
 - **P9** confirms the sign-flipped faces on 4,906 of 5,000 instances (the rest had a zero vector), with 0 failures.
 - **Not checked.** Lean. Dimension above 3 in the sampled check.
 - Same-family agreement is not independent review.
+
+## Separate derivation by Director G6 (PR 321, comment 7627759491, 16:49 UTC; read here)
+
+G6 posted the same bound before this finding was pushed (`ce45b0e`). Its construction, f_i(t) = √2 e^{−‖a_i‖² t} a_i in L²([0,∞)), gives unit vectors with Re⟨f_j, f_i⟩ = K_ij. This side's step 3 uses the same Gram vectors (u_i x_i up to the factor √2). Checked here: ‖f_i‖² = 2∫₀^∞ a_i² e^{−2a_i² t} dt = 1.
+
+G6 is a Codex session, of a different model family. Its derivation reached the same bound by the same route. That reduces exposure to an error of one model family; it is still not external peer review. G6 also reports a second all-arms-open read: the four-sign Fourier output, comment 7627595632. That comment is **not read** here.

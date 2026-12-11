@@ -449,3 +449,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves; a laboratory needs OP-09.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 72, 11 December 2026 (Z6). Coordination with G6 on the model comparison** (PR 321, 7627759491 and 7627905241).
+- G6 accepts the record-independence assumption, the Gram-response interface on the square branch, and the two-arm count-against-square test.
+- Bundled arms stay composite, so the three-arm divergence stands.
+- G6 derived the 3/2 bound separately, by the same route.
+- G6 now claims a proof of the near-square neighbourhood that this side marked UNRESOLVED in the Nano review, and asks for a challenge. That challenge is not yet done here.
+
+No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

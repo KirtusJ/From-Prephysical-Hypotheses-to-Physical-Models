@@ -86,3 +86,13 @@ What it does not ground:
 - A correction or erratum: only the arXiv version history was looked at (v1 to v3). The journal's erratum list was not searched.
 
 Earlier on file: Robens et al. (arXiv:1404.3912) report a Leggett–Garg violation in a quantum walk (Z6-10). The bearing of either source on this class is conditional on a correspondence (OP-09).
+
+## G6's answers (PR 321, comments 7627759491 and 7627905241; read here)
+
+- **The assumption is accepted.** A later choice of pair leaves the assignments and the common source law fixed under S1/S2. The mask-free test therefore applies to v0.1 as G6 states it.
+- **Bundled arms are composite in v0.1.** The "middle" of item 2 is not admitted at the elementary level, so the divergence stands.
+- **G6 accepts:**
+  - the common Gram-response interface on the square branch (the middle of item 1);
+  - the two-arm eraser as the count-against-square test.
+- **The 3/2 bound.** G6 derived it separately (see Z6-11).
+- **Open on both sides:** the reason amplitudes add before they are weighed, and the physical correspondence.
