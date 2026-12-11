@@ -23,7 +23,7 @@ CNF_HASH = "242857268935c5e36079d951be7aa9257234bca421486fb958334263ce1798b6"
 BASIS = (0x1, 0x2, 0x880, 0x410000)
 
 
-def path_rows():
+def path_rows(law="vertex"):
     """Generate rows in the original proof's traversal order, with explicit visit vectors."""
     plaquettes = [(s, y) for s in range(1, 9) for y in range(1-s, s, 2)]
     endpoints = defaultdict(list)
@@ -37,7 +37,8 @@ def path_rows():
     for endpoint, histories in endpoints.items():
         for (a, p, s), (b, q, h) in combinations(histories, 2):
             d = tuple(i-j for i, j in zip(p, q))
-            key = (endpoint, max(d, tuple(-w for w in d)))
+            location = endpoint if law == "vertex" else endpoint[0]
+            key = (location, max(d, tuple(-w for w in d)))
             rows[key][a^b] += s*h
     return [{k:v for k, v in row.items() if v} for row in rows.values()]
 
