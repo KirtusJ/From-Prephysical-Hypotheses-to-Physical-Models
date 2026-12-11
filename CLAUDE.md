@@ -120,6 +120,8 @@ File the scientific input, reproducible check and result with the research. Keep
 - **Look at the solutions before describing them (Z6, 11 December 2026).** In the review of the total stipulations I wrote two predicates about the shape of a solution set (near permutations; a list of sixteen matrices) before printing one solution, and both failed on families I had not imagined. When a search returns solutions, print them first; the predicate about their shape comes after, and says it was written after.
 - **Some sites refuse the container** (Feynman Lectures at Caltech, APS journal PDFs: HTTP 403). Record them NOT_INSPECTED; do not work round a refusal without the principal's word.
 
+- **Work that finishes now (principal, 11 December 2026).** Going forward, prefer work that can be done and read back within the turn to background tasks, so that nothing times out unread. Size a computation to finish in the foreground (a bounded instance, a smaller horizon, an exact argument); start a background run only when the principal asks for one. The two ten-step width searches of Z6-01 ended unread for this reason: one by its limit, one stopped by the director.
+
 ## Mechanics
 
 - Edition: unpacked tree `edition/`; `python3 edition/verify_baseline.py` must pass before a push. Each edition is produced from the previous one by a script kept in `edition/tools/`, names its predecessor by digest, and lists every changed file.

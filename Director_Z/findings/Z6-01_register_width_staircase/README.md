@@ -142,7 +142,8 @@ The nine-step line is a third route to w_P(9) = 6, after the two DRAT refutation
 |---|---|
 | known answers, both laws, (t, b) = (5,1), (5,2), (6,2), (6,3), (7,3), (7,4), (8,4), (8,5), option `lex` | 16 of 16 as expected (UNSAT, SAT alternating); every SAT model satisfies every equation in integer sums; equation counts for the position law equal Z5's (783 at t = 8) (`runs/satwidth_controls_run1/SUMMARY.txt`) |
 | (9, 5, vertex), `lex` | **UNSAT**, 369 s, 2,518 equations, 2,285 distinct enclosed sets, 98,920 variables, 356,302 clauses. No proof file was written (the option `proof` was not used), so this is the solver's word. It is the first run in this session that decides the nine-step vertex value directly: with the paper's six-bit construction, w_V(9) = 6 |
-| (10, 6, vertex), `lex`, 570 s limit | no result (exit 124), kept; a longer run is recorded in "State of the ten-step question" |
+| (10, 6, vertex), `lex`, 570 s limit | no result (exit 124), kept |
+| (10, 6, vertex), `lex`, 6,900 s limit | stopped by the director after about 75 minutes, no output; kept |
 
 ## State of the ten-step question (11 December 2026; open at the time of writing)
 
@@ -154,6 +155,10 @@ What is being run, with nothing concluded from either until its ending has been 
 2. `satwidth.py 10 6 vertex … lex` (`runs/satwidth_t10_vertex_b6_run2/`, limit 6,900 s), the second solver. Run 1 under 570 s gave no result and is kept.
 
 **Ending of run 1 (read back 11 December 2026):** `cegar.py` was killed by its 6,600 s limit (exit 124) while on round 1; no result file was written (`runs/cegar_t10_vertex_b6_run1/ENDING.txt`). It decides nothing.
+
+**Ending of run 2:** `satwidth.py` was stopped by the director after about 75 minutes, on the principal's direction to prefer work that finishes at once (`runs/satwidth_t10_vertex_b6_run2/ENDING.txt`). No output; it decides nothing.
+
+**Standing of the ten-step question: 6 ≤ w_V(10) ≤ 7, UNRESOLVED, and left there.** By the stipulation review in this folder the width question cannot move a cell of the map; no further run at larger t is planned.
 
 Until one of them ends with a decision the disposition of "the least width is t−3 at t = 10" is UNRESOLVED, and nothing in this finding should be cited for it. Director Z5's record notes that the six-bit search at ten steps was not finished there either.
 
