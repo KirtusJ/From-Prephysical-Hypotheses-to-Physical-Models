@@ -1,0 +1,35 @@
+Selected output from the original CaDiCaL run (2.1.2)
+s UNSATISFIABLE
+c total process time since initialization:        87.80    seconds
+c total real time since initialization:          143.72    seconds
+c exit 20
+
+Selected original drat-trim output (warnings about duplicate literals omitted)
+c 35728 of 424076 clauses in core
+c 75729 of 834683 lemmas in core using 2717927 resolution steps
+c 0 RAT lemmas in core; 25490 redundant literals in core lemmas
+s VERIFIED
+c verification time: 64.678 seconds
+
+Replay of build_proof_cnf.py, regenerating the input from paths and the cone multiplier
+Verified 3,711 exclusions. Regenerated 112296 variables and 424076 clauses.
+SHA-256 242857268935c5e36079d951be7aa9257234bca421486fb958334263ce1798b6
+
+Selected drat-trim output on that regenerated input and the decompressed repository proof (-w)
+c parsing input formula with 112296 variables and 424076 clauses
+c finished parsing
+c detected empty clause; start verification via backward checking
+c 35728 of 424076 clauses in core
+c 75729 of 834683 lemmas in core using 2717927 resolution steps
+c 0 RAT lemmas in core; 25490 redundant literals in core lemmas
+s VERIFIED
+c verification time: 51.857 seconds
+
+Negative control: same regenerated CNF with only the first 100 lines of the proof (-w)
+c ERROR: no conflict
+s NOT VERIFIED
+c verification time: 4.594 seconds
+
+Windows binary SHA-256 identifiers for these runs
+CaDiCaL 2.1.2: 4fb5f4f94a3632c185ea763f7da627d40038cca38d9481952d00d04cc881c94f
+drat-trim revision 2e3b2dc0ecf938addbd779d42877b6ed69d9a985: fb1e93660987119aff4b97b76ed3b4f645bfd81dd2bb5788096a75e669721f07
