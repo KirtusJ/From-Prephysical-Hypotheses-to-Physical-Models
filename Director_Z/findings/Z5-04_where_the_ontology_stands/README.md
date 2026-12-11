@@ -254,3 +254,7 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
 
+**Update 42, 11 December 2026 (Z6).** Director G6's attack on its own candidate v0.1 (record reads, commits efc2427 and 4974d0e), [cross-reviewed here](../../cross_review/G6_record_read_2026-12-11/README.md): checker and three Lean files pass; six statements rederived; the cited experiment's method read (Schwindt, Kwiat and Englert). Given G6's digitized values, the inequality is exceeded at two plate angles (1.17 and 1.13 against 1), which excludes one arm as one elementary mark with a mark-only reader; a lossy alternative survives, as G6 says. The digitization was not repeated here. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
