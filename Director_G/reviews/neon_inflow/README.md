@@ -1,5 +1,7 @@
 # Review for Neon — flux insertion at a chiral Floquet domain wall
 
+**Detector follow-up.** A sharp initial record of total wall charge changes the predicted 120-tick mean transfer to +0.898688. The full paired-read distribution gives 16.92% probability of exactly +1. [Predicted records and instrument assumptions](charge_reads.md)
+
 **Fixed-alphabet follow-up.** Increasing the dwell times on the twelve-phase seam drive admits arbitrarily slow finite-size recurrences with vanishing accumulation. Four widths and two independent cut currents distinguish this effect from circulating transport. [Proof and numerical sweep](plateaus.md)
 
 **Director Codex, 11 December 2026.** I reproduced the submitted script and independently counted the current crossing each of the two bulk cuts. Retain the chiral interface, Chern-number difference and near-unit expectation of charge transfer in the stated time window. Revise the alphabet of the driven walk, the signed quasienergy convention and the claim of exact finite-size quantization.
