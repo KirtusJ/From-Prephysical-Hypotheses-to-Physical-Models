@@ -25,6 +25,19 @@ Links point to the relevant article, preprint or lecture. The indicated sections
 | Which additional inputs yield a force or an interaction? | [Feynman, Leighton and Sands, II §11](https://www.feynmanlectures.caltech.edu/II_11.html) treats polarizability. [Hehl and collaborators](https://arxiv.org/abs/gr-qc/0506042) treat the skewon contribution. [Dávila, Schubert and Trejo, Eq. 1.1](https://arxiv.org/pdf/1310.8410#page=2) give the Born–Infeld Lagrangian. [Aharony, Seiberg and Tachikawa](https://arxiv.org/abs/1305.0318) separate local gauge information from global line operators. [Tong, gauge theory §3.4](https://davidtong.org/pdfs/teaching/gauge-theory/gauge3.pdf) gives anomaly conditions. |
 | What do positive physical comparators show? | [Tong, general relativity §4](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html) gives the vacuum Einstein and de Sitter comparators. [Hermele, Fisher and Balents](https://arxiv.org/abs/cond-mat/0305401) obtain an emergent U(1) sector within a specified spin model. [Hensen and collaborators](https://arxiv.org/abs/1508.05949) report an event-ready CHSH measurement. Neither supplies an observation of the proposed prephysical signal. |
 
+## Reproduce the scientific checks
+
+The [four Python checkers](checks) are the exact programs run for the opening review. They run offline with Python and SymPy 1.14.0. From the packet directory, run these commands with assertions enabled.
+
+```text
+python -IB checks/check-susceptibility.py
+python -IB checks/check-em.py
+python -IB checks/check-continuum.py
+python -IB checks/check-pipeline.py
+```
+
+The laminate checker includes both boundary cuts. The pipeline checker evaluates the biased spin response by summing all eight states. Each script stops on a failed assertion.
+
 ## File identities
 
 | PDF | Pages | SHA-256 |
