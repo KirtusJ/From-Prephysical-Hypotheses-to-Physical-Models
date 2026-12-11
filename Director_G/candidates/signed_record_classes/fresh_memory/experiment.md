@@ -2,6 +2,8 @@
 
 **Partial v0.1 · comparison with measured data.**
 
+**Count-level follow-up, 11 December.** Undoing the outcome-dependent preparation labels recovers 9,216 reports at every physical UQ setting. The earlier marginal varies with the later measurement label. A finite-sample exclusion and two exact alternatives now delimit what follows if the nominal launch count and stipulated readout model apply. The spectral figures below remain descriptive properties of the archived fit. [Physical counts, scope and witnesses](registered_counts/README.md)
+
 **G6 candidate ontology — givens and stipulations.** Giarmatzi et al. measured a corner transmon at the University of Queensland across two 97 ns free-evolution intervals with a nearby coupled transmon. Their public archive allows separate checks of a conditional count, temporal entanglement, and the spectrum relevant to the pure-memory bound. The experiment characterized the processor's native noise. It did not impose fresh, independent dephasing on each interval or certify the purity of the total environment. [Published experiment, protocol and Table 1](https://quantum-journal.org/papers/q-2025-12-18-1952/) · [Pinned author deposit](https://github.com/Christina-Giar/NMN-tomo/tree/154235f8bbf5e70eb71c325370a67b1894490452)
 
 ## A conditional count anyone can check

@@ -43,6 +43,8 @@ For initial memory of rank $r$, the retained outputs have rank at most $Dr$. Thi
 
 ## Contact with experiment and disposition
 
+A later [audit of the physical circuit counts](registered_counts/README.md) finds that the earlier recorded bit varies across choices of the final measurement even at a fixed intervening rotation. If the published nominal launch count applies, a closed pure two-dimensional environment and a product of independent noisy channels can each reproduce the retained table with outcome-dependent selection. Their unfiltered joint-event probabilities differ by 0.24449 at a named setting.
+
 Two 97 ns intervals on a superconducting qubit provide an independently recorded comparison. The deposited process fit lies at minimum trace distance 0.294517 from the set of rank-at-most-two states. The experiment supplies uncertainties for different observables. Its data therefore give a calibration target for a dimension witness, while the true physical memory dimension remains open. A fixed-sign read, a coherent echo, temporal entanglement under trusted instruments, and the dimension of a closed apparatus answer different experimental questions. [Reanalysis and count denominators](experiment.md) · [Giarmatzi et al., Quantum 9, 1952](https://quantum-journal.org/papers/q-2025-12-18-1952/)
 
 The pure and calibrated-mixed costs are supported under their preparation and tester hypotheses. The G6 candidate still stipulates those preparations, coherent addressing, the square probability rule, the read and the clock. The finite resource bound does not identify the physical carrier, derive an outcome law or supply a heat cost. Physical gates P0, P1, P2 and P11 remain open. Z6 owns the separate clock and partial-copy investigations.
