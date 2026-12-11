@@ -35,7 +35,7 @@ def finite_completion(phase, horizon=5):
     for col in list(columns.values()):
         pairs[tuple(sorted(w for w,_ in col))].append(dict(col))
     outputs=set()
-    for pair,group in pairs.items():
+    for pair,group in sorted(pairs.items()):
         assert not outputs.intersection(pair)
         outputs.update(pair)
         if len(group)==1:
