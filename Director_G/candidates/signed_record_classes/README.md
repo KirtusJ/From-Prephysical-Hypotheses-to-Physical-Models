@@ -20,6 +20,8 @@ The [closed-memory test](fresh_memory/README.md) gives the exact pure-memory cos
 
 ## What the candidate takes as given
 
+**Conditional revision of S3, 11 December 2026.** With a complete native preparation menu and an absolute terminal probability depending only on the specified port's amplitude, six real modes or four quarter-turn complex modes force the square on both clock parities. Five real modes and three complex modes admit positive competing scores. A six-real-mode example exhibits the remaining physical premise: every dyadic spectator operation leaves the protected probability invariant, yet preparing the same protected amplitude by a different program changes its read. The signed dynamics, coordinate identification, complete accounting and mechanism of a single award remain separate obligations. [Fixed-mode proof, countermodels and trapped-ion comparison](scalar_read/README.md)
+
 | ID | Given to the description | Question it leaves open |
 | --- | --- | --- |
 | G1 | A finite list of distinguishable alternatives for a specified preparation, and a menu of named reads. A reader can compare frequencies or powers from repeated settings. | What makes an alternative physically elementary? Which records count as repeated preparations? |
