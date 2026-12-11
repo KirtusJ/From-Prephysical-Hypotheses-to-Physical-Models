@@ -96,3 +96,98 @@ theorem short_word_fiber (w : List Letter) (h : w.length ≤ 5) :
   · exact ⟨.b, fun config => fiber_zero .b config w b⟩
   · exact ⟨.c, fun config => fiber_zero .c config w c⟩
 end S3Mixture
+
+namespace S3Mixture
+set_option maxHeartbeats 10000000
+def values (a b c : G) : Label → G
+  | .a => a
+  | .b => b
+  | .c => c
+theorem total_eq (f h : G → Int) (e : ∀ g, f g = h g) : total f = total h := by
+  rw [funext e]
+theorem total_zero : total (fun _ => 0) = 0 := by decide
+theorem finite_sum (f : G → Int) : total f = f 0+(f 1+(f 2+(f 3+(f 4+(f 5+0))))) := rfl
+theorem swap_total (f : G → G → Int) :
+    (total fun a => total fun b => f a b) = (total fun b => total fun a => f a b) := by
+  simp only [finite_sum]
+  omega
+theorem scale_total (k : Int) (f : G → Int) : (total fun g => k*f g) = k*total f := by
+  simp [finite_sum,Int.mul_add]
+def signedSum (f : G → G → G → Int) :=
+  total fun a => total fun b => total fun c => sign a * sign b * sign c * f a b c
+theorem swap_inner (f : G → G → G → Int) :
+    (total fun a => total fun b => total fun c => f a b c) =
+    (total fun a => total fun c => total fun b => f a b c) := by
+  apply total_eq; intro a; apply swap_total
+theorem sum_fibers (f : G → G → G → Int) (h :
+    (∀ b c, total (fun a => sign a * f a b c) = 0) ∨
+    (∀ a c, total (fun b => sign b * f a b c) = 0) ∨
+    (∀ a b, total (fun c => sign c * f a b c) = 0)) : signedSum f = 0 := by
+  unfold signedSum
+  rcases h with ha | hb | hc
+  · rw [swap_total]
+    rw [swap_inner]
+    have e (b c : G) : (total fun a => sign a * sign b * sign c * f a b c)
+                         = sign b * sign c * total (fun a => sign a * f a b c) := by
+      rw [← scale_total]; apply total_eq; intro a; ac_rfl
+    simp only [e,ha,Int.mul_zero,total_zero]
+  · rw [swap_inner]
+    have e (a c : G) : (total fun b => sign a * sign b * sign c * f a b c)
+                        = sign a * sign c * total (fun b => sign b * f a b c) := by
+      rw [← scale_total]; apply total_eq; intro b; ac_rfl
+    simp only [e,hb,Int.mul_zero,total_zero]
+  · have e (a b : G) : (total fun c => sign a * sign b * sign c * f a b c)
+                        = sign a * sign b * total (fun c => sign c * f a b c) := by
+      rw [← scale_total]; apply total_eq; intro c; ac_rfl
+    simp only [e,hc,Int.mul_zero,total_zero]
+theorem tuple_vary (i : Label) (a b c g : G) :
+    vary (values a b c) i g = match i with
+      | .a => values g b c | .b => values a g c | .c => values a b g := by
+  funext j; cases i <;> cases j <;> rfl
+theorem short_signed_sum (w : List Letter) (h : w.length ≤ 5) :
+    signedSum (fun a b c => chi (eval (values a b c) w)) = 0 := by
+  apply sum_fibers
+  obtain ⟨i,hi⟩ := short_word_fiber w h
+  cases i with
+  | a => left; intro b c; simpa only [tuple_vary] using hi (values 0 b c)
+  | b => right; left; intro a c; simpa only [tuple_vary] using hi (values a 0 c)
+  | c => right; right; intro a b; simpa only [tuple_vary] using hi (values a b 0)
+end S3Mixture
+
+namespace S3Mixture
+theorem sub_total (f h : G → Int) : (total fun g => f g - h g) = total f - total h := by
+  simp only [finite_sum]; omega
+theorem parity_case : ∀ a b c : G, sign a * sign b * sign c = 1 ∨
+    sign a * sign b * sign c = -1 := by decide
+theorem sector_difference (f : G → G → G → Int) :
+    signedSum f = sectorSum 1 f - sectorSum (-1) f := by
+  unfold signedSum sectorSum
+  simp only [← sub_total]
+  apply total_eq; intro a; apply total_eq; intro b; apply total_eq; intro c
+  rcases parity_case a b c with e | e <;> simp [e]
+theorem same_expectations (w : List Letter) (h : w.length ≤ 5) :
+    sectorSum 1 (fun a b c => chi (eval (values a b c) w)) =
+    sectorSum (-1) (fun a b c => chi (eval (values a b c) w)) := by
+  have z := short_signed_sum w h
+  rw [sector_difference] at z
+  omega
+#print axioms same_expectations
+#print axioms separator
+end S3Mixture
+namespace S3Mixture
+def sixWord : List Letter := [(.a,false),(.a,false),(.b,false),(.b,false),(.c,false),(.c,false)]
+theorem six_is_word : ∀ a b c, chi (eval (values a b c) sixWord) = six a b c := by decide
+theorem first_distinguishing_length :
+    (∀ w : List Letter, w.length < 6 →
+      sectorSum 1 (fun a b c => chi (eval (values a b c) w)) =
+      sectorSum (-1) (fun a b c => chi (eval (values a b c) w))) ∧
+    (∃ w : List Letter, w.length = 6 ∧
+      sectorSum 1 (fun a b c => chi (eval (values a b c) w)) ≠
+      sectorSum (-1) (fun a b c => chi (eval (values a b c) w))) := by
+  constructor
+  · intro w h; apply same_expectations; omega
+  · refine ⟨sixWord, rfl, ?_⟩
+    simp only [six_is_word, separator.1, separator.2]
+    decide
+#print axioms first_distinguishing_length
+end S3Mixture
