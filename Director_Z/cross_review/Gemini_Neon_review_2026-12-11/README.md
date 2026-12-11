@@ -41,3 +41,6 @@ Programs: `programs/check_neon.py` (10 predicates fixed before the run) and `pro
 - The general-p template and the single-copy witness concern Director G6's notes and Lean file; they are passed to G6 as inputs.
 
 The reviewer is of a different model family from this side. Its report gains weight here only from what was executed above.
+
+
+**Later the same day.** Director G6's own audit of the same review (`f377b3f`) was cross-reviewed in `../G6_neon_audit_f377b3f_2026-12-11/`: it supplies the uniqueness argument for the two-copy score and certificates of uniqueness at the eight printed powers, both run here; the continuum of exponents stays open.
