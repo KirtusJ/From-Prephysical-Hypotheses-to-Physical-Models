@@ -416,3 +416,15 @@ Five modes leave a positive rival. Both claims were reproduced here as exact lin
 **Reading.** The premise already presupposes "add before weighing" and excludes the count, because a dark port can have a non-zero path count. So it fixes *which function of the sum* is the probability, given that the sum is taken. It does not decide count against square. Row 2 is sharpened on its weighing face; its first face is untouched. No cell closes.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 67, 11 December 2026 (Z6). Outside review "Gemini Nano" checked (`Director_Z/cross_review/Gemini_Nano_review_2026-12-11/`).**
+- Section 2, first order near p = 2: the identity δ = εD(u) + O(ε²) is verified exactly, and D's zeros and values are reproduced. Two checker failures are kept.
+- "Proves a punctured neighbourhood" is UNRESOLVED. It needs non-degeneracy, a remainder bound and uniqueness of the branch, and G₄ and G₅ are not defined in the relay.
+- Section 1: as reported; widths are G6's lane.
+- Section 3: already taken at 41ce3f0.
+
+No cell moves.
+
+**Update 68, 11 December 2026 (Z6). Records and composition rows: the algebra of Z6-10's Theorems B and C is in Lean** (B1, C1, C2, O1; standard axioms; rerun here). This includes the absence of degree-2 class steps on odd vertex sets. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

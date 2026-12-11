@@ -134,4 +134,14 @@ The agent answered its control first and correctly (H*H = 2I). Its program `chal
 - **Odd size, proved by hand.** Two columns with exactly one shared row have an inner product equal to one unit-modulus term, which is not zero. So no degree-2 step exists on an odd vertex set.
 - **Odd size, checked by enumeration.** 3×3: 0 of 1,953,125 matrices qualify. This used Python complex values, which are exact for these entries but are a float type. 5×5: 0 found by integer backtracking.
 - **Random instances.** 189 qualified; 0 failures of the conclusion.
-- **Not checked.** Registers of dimension above 2; n ≥ 8; Lean.
+- **Not checked.** Registers of dimension above 2; n ≥ 8; ~~Lean~~ (Lean done, below).
+
+**Lean (formalizer, separated same-family agent; `lean/Z610.lean`, notes `lean/formalizer_notes.md`).** The agent answered its control first ((2:ℂ)·star 2 = 4, true). It kept three failed runs in its scratch folder; their notes are filed. The file was rerun here from `/root/lean/mathlib_v419` (Lean 4.19.0, Mathlib): exit 0 in 9 s. Digest sha256 `4026f7eb4614a8960df0e9a874c6e43f71e687c8251a2c3000d71180c15abd61`, unchanged. Every theorem depends on propext, Classical.choice and Quot.sound only.
+
+- **B1** (step 1 of Theorem B). Two complex vectors with the same squared norm d (real) have inner product d if and only if they are equal.
+- **C1** (Theorem C's weight). |ψ_u + gψ_v|² = |ψ_u|² + |g|²|ψ_v|² + 2 Re(ψ̄_u g ψ_v). With |g| = 1 and ρ = ψψ*, this is ρ_uu + ρ_vv + 2 Re(g ρ_vu).
+- **C2.** A non-zero Δ has Re Δ ≠ 0 or Re(iΔ) ≠ 0. So g ∈ {1, i} sees any non-zero Δ.
+- **O1_key** (more general than the text: no unit-modulus hypothesis, rectangular matrices allowed). If two columns share exactly one row of support, their inner product is non-zero.
+- **O1.** For odd n, no n×n complex matrix has two non-zero entries per column, all of modulus 1, and A*A = 2·1. The proof pairs columns by support and uses a fixed-point-free involution, which cannot exist on an odd set.
+
+The step from a mixed ρ to these vector identities (ρ as a sum of rank-one terms) is linear and is not formalized.
