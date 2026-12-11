@@ -1,4 +1,30 @@
 {
+  "finite_bias_and_composition": {
+    "paper": "Finite_bias_response_and_two_site_composition.md",
+    "checker": "check_finite_bias_composition.py",
+    "lean": "lean/FiniteBiasChannel.lean",
+    "tools": "Python 3.14.7, SymPy 1.14.0, NumPy 2.5.5, SciPy 1.18.1, Lean 4.19.0",
+    "checks": [
+      "Classical: 15 laws, dimensions 1 to 5; both trees, every edge and parity attenuation pass.",
+      "Direct matrix inverses through dimension 3; zero bias and frozen-spin controls pass.",
+      "Audit 05 absolute-error boundary reproduced. Relative-error control TV = 255/192004.",
+      "Quantum: symbolic all-field conjugacy and partial transpose; exact XZ + probabilities 1/2 and 3/4.",
+      "Min partial transpose eigenvalues +1/16, -1/16. Graph-state fidelity 9/16.",
+      "Separable rival matches both full XZ and ZX distributions. Three-setting scores: 1 and 5/4.",
+      "All real local one-copy effects coincide; iid two-copy parity separates 1/16 from 0.",
+      "Shared-label countercontrol recovers 1/16 with a separable single-copy marginal.",
+      "Minimum copy correlation in trace distance for that counterfeit: exactly 1/32.",
+      "Numerical: 27 thermal settings; maximum relative trace or absolute diagonal error 7.34e-14.",
+      "Adaptive two-read probabilities match; changing to a noncommuting basis produces a detectable Z mean."
+    ],
+    "lean_result": "'FiniteBiasChannel.observe_injective' depends on axioms: [propext, Quot.sound]",
+    "sha256": {
+      "Finite_bias_response_and_two_site_composition.md": "ad578ce089f3c2cbf32c913fbff1ada81f939d13063bc82e29bf7d1a9574b210",
+      "check_finite_bias_composition.py": "2b338a0321000e80ff19f9c2eda712234f237964d0d202054caebb0c8a3784c2",
+      "lean/FiniteBiasChannel.lean": "3ea893c50b0270c4ec26e8ebd8b1a659f5fa92a6bf1d1b851eeb34c601a8745d"
+    },
+    "standing": "Scoped model results. No gates closed. The trace-distance bound on two preparations requires independent physical evidence."
+  },
   "compact_bin_reflections": {
     "paper": "Compact_transport_of_a_flight_bin.md",
     "checker": "check_compact_bin_reflections.py",

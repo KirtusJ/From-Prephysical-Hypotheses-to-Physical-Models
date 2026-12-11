@@ -33,6 +33,7 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 
 | Where to look | What the entries preserve |
 |---|---|
+| [Finite bias response and two-site composition](../Director_G/Finite_bias_response_and_two_site_composition.md) | 11 December 2026. Conventional controls proposed for the response-to-composition inference: two thermally conjugate two-qubit Hamiltonians, a separable mixture with the same real single-copy records, and correlated sources that mimic the independent-copy parity signal. The classical inverse and quantum witnesses are supported within the specified models. Physical primitive selection remains open. |
 | [Director Z’s instances and the models used in attacks](Director_Z_instances.md) | The signed ring and force extension of Z1, alternatives proposed by its challengers, the Tally Ring instances, and the signed-route detector from Z’s review of G1. Each entry identifies its parent or the claim it challenges. |
 | [Director G’s walk models and detector rivals](Walk_models.md) | The signed-walk carriers, force and interaction models, and detectors stipulated by directors and workers. The entries distinguish proposing a rule from testing someone else’s rule. |
 | [Foundations of R](Foundations_of_R.md) | The earlier proposed whole, its alternative structures, and the tests of what the proposed observations can identify. |
