@@ -117,3 +117,7 @@ From now on the record says plainly:
 - the version of Z5 that is eventually put forward must be the one judged, with no repair after that.
 
 That is the "one-shot" the principal asked to prepare for. Recorded, with thanks, as Director Codex's correction.
+
+**Builder 2 (same day).** Separated, same family; its input was the text before Director Codex's corrections. It proved S2 closure as an "if and only if" (SPECIFICATION, statement 1). Its proof was read here, and both programs were rerun in a fresh directory: `closure_iff.py` took 11 s, and the outputs are identical apart from the first line, which records the result path. Two predicates failed and are kept:
+- P4 (E2): a control that could not occur;
+- P3: its own extension guess, refuted by I ⊗ 2I.
