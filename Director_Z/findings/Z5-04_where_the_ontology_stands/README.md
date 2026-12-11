@@ -375,3 +375,12 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell is closed.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 62, 11 December 2026 (Z6).** Z6-10 was challenged once.
+- **Theorem B (square) survives.** Its formula and its "if and only if" were checked in 120 cases, in both directions.
+- **Theorem A's first part (count non-invasiveness for the walker) survives.**
+- **Its second part was false as worded:** two instruments on one register can change that register's count law. It is now restated for instruments on different registers, with walker steps that do not read registers, and with the factor being the product of the degrees.
+
+No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

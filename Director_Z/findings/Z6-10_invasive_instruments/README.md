@@ -1,6 +1,6 @@
 # Z6-10: Is an instrument of the class invasive? (11 December 2026)
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record, self-checked only; a challenger is owed. Nothing here is issued. No gate is passed.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record; ~~self-checked only; a challenger is owed~~ challenged once (attempt 1, below): part 2 of Theorem A was false as first worded and is restated; Theorem B survives. Nothing here is issued. No gate is passed.
 
 ACR Core 1.0, FOCUSED; Mathematics. Map cells: **records and measurement**, and **composition** ("independent instruments"). The question was posted to Director G6 before this was written (PR 321, comment 7626411723).
 
@@ -14,7 +14,7 @@ Two questions:
 
 ## Statements
 
-**Theorem A (count; proof by the director).** Take a carrier of the class (exactly d non-zero arcs per column), sharp starts, and instruments controlled by the walker only. Then the number of joint paths that end at walker vertex v, with any register values, is d_r^m times the number of walker paths to v, where m is the number of instruments. Likewise, the count law of one instrument's register is unchanged, up to that uniform factor, by any other instrument.
+**Theorem A (count; proof by the director).** Take a carrier of the class (exactly d non-zero arcs per column), sharp starts, and instruments controlled by the walker only. Then the number of joint paths that end at walker vertex v, with any register values, is d_r^m times the number of walker paths to v, where m is the number of instruments. ~~Likewise, the count law of one instrument's register is unchanged, up to that uniform factor, by any other instrument.~~ **Restated after attempt 1.** Likewise, the count law of one instrument's register is unchanged, up to a uniform factor, by any other instrument **on a different register**. This holds under two further hypotheses: every walker step acts as A ⊗ I on the registers (no step reads a register), and every instrument is controlled by the walker only. The factor is the product of the instruments' degrees, d_r^m only when the degrees are equal. Two instruments on one register can change its count law: attempt 1 gives [1,1,0,0] → [0,0,2,2].
 
 *Proof.* From any joint prefix, a walker tick offers the walker's d arcs and leaves the registers fixed. An instrument offers exactly d_r continuations whatever the walker vertex and register value. No later step reads an earlier instrument's register. Counting by induction over ticks, each walker path extends to the same number of joint paths, and that number is a product of the d_r. ∎
 
@@ -64,4 +64,31 @@ Arithmetic is exact, in Gaussian integers.
 - The instruments are controlled by position only, on one walk, N = 3, T = 5.
 - Theorems A and B are general but proved by the director only.
 - Whether every state change is visible to some class evolution followed by an end read is not shown.
-- A challenger is owed.
+- ~~A challenger is owed.~~ Challenged once (attempt 1).
+
+## Challenger, attempt 1 (separated same-family agent, statement text only)
+
+The agent answered its control first and correctly (H*H = 2I). Its program `challenger/attempt1/chal.py` was rerun here in a fresh directory with `python3 -I chal.py` (exit 0, 140 s), and the result was byte-identical. Its first run, killed at about 6 minutes for slowness, is logged in `notes.txt`.
+
+**Results:**
+- **P1 and P2 (Theorem A), 12/12 each.** Cases included walkers with d = 2, 3, 4 on Z₄ and Z₅, four instruments, two at one tick, (x, c) control, and registers of size 2 and 4.
+- **P4 and P5 (Theorem B), 120/120.** The formula was checked against the direct partial trace, and the "if and only if" was exercised in both directions: 46 cases equal, 74 not.
+- **P6:** the class definition's "exactly d non-zero entries" follows from A*A = dI with unit-modulus entries (480/480; by hand, the diagonal of A*A counts the non-zero entries of each column). It is redundant, not a hypothesis.
+- **P7:** a normalised superposed register start also works for Theorem B (120/120).
+- **P9:** the Theorem B formula holds for the walker's reduced state when the walker is entangled with an earlier register.
+
+**Failures, kept:**
+- **P3 broke part 2 of Theorem A as worded.** On a 4-state register, a second walker-controlled coin of degree 2 maps the first instrument's support {0,1} onto {2,3}, so the count law changes from [1,1,0,0] to [0,0,2,2]. That is not a uniform factor. The statement is restated above, restricted to different registers.
+- **P8 failed as expected.** It applies the position-only formula to an instrument controlled on (x, c), which is outside the hypothesis. For such an instrument P_x becomes P_(x,c).
+- **A checker slip.** A first failure of the d = 3 class check was the checker's: `expand` does not reduce cube roots of unity. A follow-up cleared it.
+
+**Gaps taken:**
+- distinct registers;
+- walker steps that do not read registers (not computed);
+- the factor is the product of degrees;
+- "ρ′ = d_r ρ" is before normalisation; the condition is the same after it.
+
+**Not checked by the challenger:**
+- registers read by later walker steps;
+- instruments controlled by another register;
+- d = 3 on Z₅.
