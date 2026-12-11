@@ -2,6 +2,8 @@
 
 ## Can a physical clock read out the history of an occupied vertex?
 
+With missed reads included, four equal intervals give a sharp 78.3612% joint-yield threshold for a schedule-independent detector flag at each time. Allowing the reader to reject a whole pair changes the bound. [Detector loss and a raw-count test](loss.md)
+
 **Given in this candidate.** A basis, a clock, a joint unitary carrier with its apparatus, and a calibrated interpretation of coordinate pointers. **Stipulated.** A single occupied joint vertex with square-law equilibrium. The specific transfer studied here selects the allowed flow nearest in relative entropy to \(p_i|U_{ji}|^2\). For diagonal input this reference flow is feasible and hence selected. The candidate still owes a physical account of the clock, the pointer and the selection of one event. [Parent construction](../README.md)
 
 **An extra assumption under test.** Suppose changing the decomposition of an unobserved gate preserves the history it represents. Prepare \(\rho=I/2\), rotate about \(X\) with \(U(t)=e^{-igtX}\), and let \(T=\pi/(2g)\). The coarse gate swaps the occupied bit with certainty. Using the proposed transfer for each of \(n\) equal substeps instead gives flip probability \([1-\cos(\pi/n)^n]/2\), by multiplying the \(n\) identical binary stochastic matrices. It is \(1/2\) for \(n=2\) and approaches zero under fine subdivision. There is no measuring device in that computation. A fundamental clock was already a given of the candidate. This example specifies what that choice costs when different decompositions implement the same net unitary.
