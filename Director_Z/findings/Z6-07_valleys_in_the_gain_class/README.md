@@ -51,6 +51,12 @@ Within each mass every carrier has the same P (one value per row). ~~Read after 
 
 **Correction (same day, after `valley_fall_followup.py 8`, run `runs/fallfu_N8/`).** The paragraphs struck through above guessed at the second kind of valley before separating it. Separated by mass at N = 8: for masses 0.547, 1.042, 1.445 (12,288 carriers) k* is a rest point of both bands; for masses 0.765, 1.414, 1.848 (6,144 carriers) it never is: both bands move at speed 0.5 at k*. So "fall from rest" and the number P do not describe the second kind at all, the expectation "P → 1/4" was a guess with no support, and the sentence "free fall is not universal across the two kinds" is **withdrawn**. What stands, at ray level and under the stipulated lapse and zero: for the rest valleys P = 0.506, 0.526, 0.559 at masses 0.547, 1.042, 1.445, the same for every carrier of a given mass and for both bands; this is mass-dependent at these masses and consistent with a limit 1/2 as the mass falls (the square of the cone speed 1/√2), which three values do not establish. The moving valleys (a gap minimum where both bands drift together) were not analysed further. No claim about the world.
 
+## N = 12, capped (`programs/valley_fall_capped.py 12 OUT`, run `runs/fallcap_N12/`, 198 s, not rerun)
+
+At most 200 carriers per mass were analysed (the first 200 in enumeration order: not a random sample, not the whole class; class totals are in `runs/N12/`). **W1, fixed before the run:** the lightest rest valley (m = 0.368) has P strictly between 0.500 and 0.506. **Pass:** P = 0.503 for all 200 analysed. Rest valleys at N = 12 (200 each): m = 0.368, 0.72, 1.042, 1.323, 1.554 give P = 0.503, 0.511, 0.526, 0.546, 0.573. Moving valleys (speed 0.5 at k*, 200 each): m = 0.518, 1.0, 1.414, 1.732, 1.932.
+
+Over the three runs the rest valleys give seven (m, P) pairs: (0.368, 0.503), (0.547, 0.506), (0.72, 0.511), (1.042, 0.526), (1.323, 0.546), (1.445, 0.559), (1.554, 0.573). Read after the runs (a description, not a predicate): (P − 1/2)/m² is 0.022, 0.020, 0.021, 0.024, 0.026, 0.028, 0.030, so the excess over 1/2 shrinks about as m²/48 at the light end. One prediction about the limit (W1) was made before its run and held; the limit itself is not proved.
+
 ## Not done
 
-Free fall at N = 12 and beyond; a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
+Free fall at N = 12 for the whole class and at N beyond 12; a formula for P(m); a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
