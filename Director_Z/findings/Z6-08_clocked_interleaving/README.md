@@ -210,7 +210,7 @@ All eight passed at the first run, so a challenge was written at once (`clock_me
 **What this settles and what it does not.**
 
 1. The remaining conjecture ("for non-periodic factors no finite branching clock keeps independence for all time") is **REFUTED_IN_SCOPE**. This is the fourth reading of this finding to fall in one day; three fell to this side's own challenges or constructions and one to an outside audit.
-2. What the clock buys is small. The count is 4 after every 8 ticks on every branch; only the order inside a pair of ticks is open. By Corollary 5 a finite clock can never hold more than m counts at once without breaking independence for factors with (G). So "two factors at different lengths, with the lengths themselves in superposition over a growing range" needs a clock that is not finite. That sentence is the corollary's, for factors with (G); for periodic factors ACR09's clock shows the range can be the whole residue class.
+2. What the clock buys is small. The count is 4 after every 8 ticks on every branch; only the order inside a pair of ticks is open. By Corollary 5 a finite clock can never hold more than m counts at once without breaking independence for factors with (G). ~~So "two factors at different lengths, with the lengths themselves in superposition over a growing range" needs a clock that is not finite. That sentence is the corollary's, for factors with (G);~~ **Corrected after ACR10:** Corollary 5 bounds the *number* of distinct counts held at once (at most m), not how far apart they are. A growing number of distinct counts needs a clock that is not finite. How far apart counts can be is the subject of Theorem 4 below (bounded, at non-vanishing weight). Both for factors with (G); for periodic factors ACR09's clock shows the range can be the whole residue class.
 3. Not decided: whether a finite clock can hold counts that drift apart (say 0 and n on two clock states for all n) while every component stays a monomial. The split example U = R₁ ⊕ R₀ fails by recurrence (both parts return to the start state's coordinate), which is an argument for one family, not a proof.
 4. Not decided: a clock that branches at **every** state and has the monomial property from some start.
 5. Same-family challenger on Theorem 3 and the clock: owed, queued.
@@ -254,6 +254,16 @@ Four gaps of wording, all taken:
 2. The proof uses (G) only for factor 1 at k₊ and factor 2 at n − k₋ and n − k₊. The class condition and sharp starts are not used by Theorem 3.
 3. Corollary 5 should read "under (G) up to that tick". A finite factor has (G) only for fewer ticks than it has vertices, and the corollary says nothing beyond.
 4. The clock keeps any two factors independent, but the joint step is in the class only for d₁ = d₂ (T₁*T₁ is not a scalar matrix).
+
+## ACR10 (GPTAuditor1, PR 322 comment 7622676814): challenge of Theorem 3 and the merge clock
+
+As reported: a fresh exact challenger of the auditor's, nine predicates, **the theorem and the sharp-start construction survive**; it also finds M(z)⁸ = −z⁴I (the same identity this side's attempt 3 found). Its files were not inspected here. Three scope points, all taken:
+
+1. **Corollary 5 bounds cardinality, not diameter.** Corrected in place above; map Update 47 and the note to Director G6 used "growing range" and are corrected in Update 50.
+2. **Coherent clock starts are outside the statement.** From (a + b)/√2 the clock vector at tick 2 is ((z + z²)/2)·a + ((z − 1)/2)·b (redone by hand here: tick 1 is (y + z·x)/√2), so each of a and b holds two counts and Theorem 3 gives dependence for factors with (G). The auditor's instance (two bilateral shifts, weight table [[0, 1/4], [1/4, 0]] at a) is as reported. Every statement of this finding about the merge clock is for a start at one clock basis state.
+3. **Degree normalization.** T_i = Π_iU is in the class for d₁ = d₂; for unequal degrees use Corollary 4's T_i = √(d/d_i)Π_iU, which rescales coefficients and leaves the monomial property unchanged.
+
+Also noted by the auditor and agreed: tracing out the clock can leave the factors correlated even when every clock-conditioned law is a product; "given the clock state" is a substantive qualifier throughout.
 
 ## What this does not show
 
