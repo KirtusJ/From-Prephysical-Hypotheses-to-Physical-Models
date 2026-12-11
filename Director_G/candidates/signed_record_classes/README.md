@@ -14,6 +14,8 @@ The [shared phase reference](phase_reference/README.md) uses two coherent signed
 
 The [distributed-record extension](distributed_records/README.md) asks how joint read errors and the physical location of the records bound the phase an observer can recover. A finite family with independent pairs retains polynomial overlap although every pair calibration agrees with the exponential product model. The four-photon comparison uses the published joint counts.
 
+The [finite noisy-record carrier](noisy_carrier/README.md) generates the marks from a sharp vertex. Reusing its memory or routing writes to fresh banks gives identical one-use calibrations and different third-step position probabilities. The two-probe control asks which memory operations a classical random phase can imitate.
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
