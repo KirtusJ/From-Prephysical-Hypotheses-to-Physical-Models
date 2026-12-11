@@ -28,6 +28,8 @@ A second example uses a single consistent classical process across panel sizes. 
 
 ## What physical records can establish
 
+* [Four coherently marked paths](four_paths/README.md) gives the exact return under a measurement and classical feedback, then compares it with reversing the joint writer. The marker can be fully accessible in both experiments.
+
 * [Access and reversal](access.md) gives a four-setting discrimination experiment. An inaccessible orthogonal mark can make every recoverable fringe vanish without changing any of the sharp input counts.
 * [Geometry of compatible readers](geometry.md) checks the rectangular Shor code and gives the full decoder for every authorized subset. Riedel's crossed families already show why the number of fragments cannot by itself select a unique recorded quantity. [Riedel, Appendix C](https://arxiv.org/pdf/1608.05377)
 * [Photonic measurements](optics.md) uses the 160 printed entries in Chen and colleagues' supplement. At low pump power, 302 of 312 accepted computational-basis trials gave four equal bits, while four separate settings supported a global coherence of 0.9171. Sample selection, coherent access and elapsed retention time are distinct experimental conditions. [Chen et al., Supplementary Table S1](https://arxiv.org/abs/2606.26910v3)
