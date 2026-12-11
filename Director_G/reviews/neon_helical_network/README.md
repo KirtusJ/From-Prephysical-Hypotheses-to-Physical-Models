@@ -9,3 +9,21 @@
 ![Computed node signals](network.svg)
 
 **Evidence.** Network.lean kernel-checked the endpoint matrices' scaled unitarity, all nine equal one-port probabilities and the coherent-input contrast. network.py replayed three Bloch momenta and four propagation times. The measured PCP-OS native program network_guest.c summed signed amplitudes and rendered the six plotted bars, ELF SHA-256 4304f93f401ca6390dc73d6beb0779335b0f71dff492a65cc4007373f9f06bc1. No microscopic channel injection or phase calibration has been demonstrated here.
+
+## Single-rail flux test with closed paths
+
+**Candidate physical model, stipulated inputs.** Use one ballistic channel in each of the three directed link orientations per valley, endpoint junction T=(2J-3I)/3 and a uniform prescribed Peierls field. Inject rail 0 at a single junction. One tick scatters then propagates by (1,0), (0,1) or (-1,-1) in primitive-cell coordinates. The added straight-link phase is exp[i Phi (2x+dx)dy/2], where Phi is the flux phase through a primitive parallelogram. The field is external and the contacts are calibrated. The junction and connectivity come from the single-channel approximation of [Efimkin and MacDonald](https://arxiv.org/pdf/1803.06404).
+
+**Exact three-tick response.** Return requires one step of each orientation. The two paths to each final rail enclose oppositely signed triangular areas, giving phases exp(±i Phi/2). The respective coefficient pairs before division by 27 are (8,8), (8,-4), (-4,8). Thus the three return probabilities, in input-rail-first order, are
+
+$$\frac{1}{729}\big(128+128\cos\Phi,\;80-64\cos\Phi,\;80-64\cos\Phi\big).$$
+
+The original rail goes dark at Phi=pi and reaches 256/729 at zero field. Its loss is exactly compensated by the other two rails. The total return is 288/729 at every field, also its completely path-dephased value at this tick. A flat all-rail return therefore leaves both a coherent and a dephased explanation. The loop phase difference and this single-input response survive a local rephasing of the channels with consistent edge phases.
+
+**Six ticks.** Counts of the three directions must coincide on return, so all return probabilities vanish unless the tick count is a multiple of three. At six ticks, the all-rail return is 85536/531441 at zero flux and 495648/531441 at pi. This is the earliest total-return flux dependence for this injection and junction. For real coin entries and a single localized basis input, field reversal conjugates the full wavefunction at any tick; these probabilities cannot determine the sign of the field. A different junction or a mixture over injections requires its own calculation.
+
+![Three- and six-tick return probabilities from PCP-OS](triangle_flux.svg)
+
+**Checks.** [Lean](TriangleFlux.lean) enumerated the three-tick directed paths and checked the cancellation identity. [Host replay](loop_flux.py) collected exact area polynomials through six ticks and compared the amplitudes against a normalized lattice simulation in two gauges at four field settings. [PCP-OS](triangle_guest.c) independently propagated integer real and imaginary amplitudes at zero and pi, checked all six plotted numerators and rendered the return probabilities. Guest ELF SHA-256 dbfe8c5c54bda90dfc669f98c4233f4a504c90ec05f7e43cc71a81b75ba86439.
+
+**Experimental grounding.** If one triangular domain has area A, the relative phase probes area 2A. Xu et al. report a 0.48 ± 0.02 T magnetoresistivity period for one device, assigned to one flux quantum through one triangular domain; they also resolve higher harmonics. Our selected-port return probes a two-domain area. De Beule et al. obtain a full-cell-period signal from parallel zigzag paths in a two-channel network. Thus even a matching flux period would leave the microscopic paths ambiguous. The proposed measurement specifies the initial rail, return time and final rail; neither a time-resolved junction-return experiment nor a material identification is established here. [Xu et al., Figs. 1–2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6728432/) · [De Beule et al., Fig. 4](https://arxiv.org/pdf/2005.05352)
