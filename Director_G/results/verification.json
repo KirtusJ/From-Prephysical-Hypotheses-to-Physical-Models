@@ -1,4 +1,35 @@
 {
+  "joint_detector_test": {
+    "paper": "Joint_detector_test_on_four_coins.md",
+    "checker": "check_joint_detector_test.py",
+    "lean": "lean/JointDetector.lean",
+    "checks": [
+      "Two-sided separable-marginal bound: all 16 cells pass, both endpoints attained.",
+      "Correlating source and detector labels can turn a true zero into 1/16.",
+      "Shared real detectors: all 81 x 256 joint product calibration bins pass.",
+      "Separable marginals reproduce the ideal 1/16 score and every far/far science bin.",
+      "Near/near, near/far, far/near, far/far science TV distances: 1/64, 1/64, 1/64, 0.",
+      "Near/far normalized flag difference: -1/2.",
+      "All 256 Pauli words isolated. Ideal sign-class histogram TV is 1/256.",
+      "A common rail mask preserves offsets; a detector reading the mask can fake unit contrast.",
+      "One real product standard calibrates eight far science words and two reference stabilizers.",
+      "Passive mixed settings constrain both sets of nine hidden cross terms.",
+      "Joint white-noise thresholds of the nominal tests: 1/1281 without a near standard, 1/81 with it.",
+      "Forward-only masks: four ticks, success 1/4 per coin and 1/256 for four.",
+      "Two-tick local collision/return standard: YY=-1, success 1/4; two ideal pairs give K=1."
+    ],
+    "sha256": {
+      "Joint_detector_test_on_four_coins.md": "752c0b80d0ec388e6a919e77955615ea54f27e6d7c06845fe1635f4f961455d7",
+      "check_joint_detector_test.py": "86b01106e4745028a47961e6d53da50bc82603cb6740d27bd369b2d7b2f81272",
+      "lean/JointDetector.lean": "21458493dde15ee6312d88d824b6bfceb80b9331e90742e522377b9e13c9abe3",
+      "check_four_walk_position_witness.py": "7126d6ec301504f00a2ee78e2d6fc2f02f1ed32e732b95eef5f3008caf87ccec",
+      "check_two_coin_contact.py": "b177ee845da7e8b5e78a2a4bc73b60cb8dbc38b7f88b9786eba1f043bb467eb0",
+      "check_two_column_transport.py": "988d7d4e7cdd930cb5ac8333a9e78ebfb14742985d2db934e1b3ff2eea1f1912",
+      "check_compact_bin_reflections.py": "ef70dde502beb7840fe458b401135348d32f776bc26b073085e9c6af318bcc3c"
+    },
+    "formal_scope": "Lean 4.19.0 checked character orthogonality by induction for all lengths (propext), and the exact graph-cell identity (no axioms).",
+    "scope": "Arbitrary joint detector response must be input-independent with hidden trusted masks. A passive test instead assumes real conditionally local stations and trusted far readout. Scientific checks in this work are mathematical, not experimental."
+  },
   "four_walk_position_witness": {
     "paper": "Four_walk_position_witness.md",
     "checker": "check_four_walk_position_witness.py",
