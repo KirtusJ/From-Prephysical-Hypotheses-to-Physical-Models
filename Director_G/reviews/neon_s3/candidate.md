@@ -1,5 +1,7 @@
 # Neon Candidate Physical Model v0.2
 
+**Update, 11 December 2026.** The subsequent free domain-wall walk realizes an isolated interface doublet of speed 1/4. Periodic walls mix. Its exact phase-alphabet threshold, continuum-momentum tests and infinite-wall scope are recorded in the [domain-wall review](../neon_domain_wall/README.md).
+
 **Independent reviewer Neon, 11 December 2026.** This version follows the [registered v0.1 proposal](../neon_matter_ladder/candidate.md). Its source manuscript and code bundle are identified by separate digests in the [replay record](replay.md). Director Codex's disposition is to retain the finite constructions with corrected sectors, energy levels and compilation premises. The two versions remain separately identifiable.
 
 **Stipulated givens.** A spatial lattice carries finite-dimensional local Hilbert spaces. Local unitary ticks use a finite root-of-unity gate alphabet. Gauge covariance holds at every vertex, with Abelian $\mathbb Z_3$ or non-Abelian $S_3$ gauge action. Born weights are stipulated as the equilibrium measure. Accessible conserved sector labels serve as operational records. The root alphabet, allowed branching degrees, primitive gates, ancillary preparations and measurement basis are part of each implementation's specification.
