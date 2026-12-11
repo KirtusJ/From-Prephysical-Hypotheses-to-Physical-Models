@@ -1,0 +1,15 @@
+STEP 0 CONTROL (answered first). cmd: python3 control.py (no args)
+C1 square site0 t=8: (226 + 0*sqrt2)/256
+C2 count site0 t=8: 70/256
+STEP 1 read FORM, SPECIFICATION, OVERVIEW, MAP, ANSWERS only.
+STEP 2 cmd: python3 chal2.py (no args), seed 20261205 -> chal2_result.txt. 
+ P1 FAIL is MY predicate's arithmetic (l1*2==16 test written wrongly); data reproduce R1: tick4 site -2 6/16 vs 4/16, L1=4/16, TV=1/8. Kept.
+ P5 FAIL: literal W_E=FSC from G sz psi does not reproduce W for multi-site same-parity starts; needs extra factor F. Kept.
+ P8 FAIL: real +-1 potentials (non-constant sign patterns) change position weights. Kept.
+ All others PASS (P2,P2b,P3,P3b,P3c,P3d,P4,P4b,P4c,P4d,P4e,P6,P7,P9).
+STEP 3 cmd: python3 extra.py (no args), seed 7 -> extra_result.txt (follow-up to P5).
+X1 PASS maxTV 2.6e-16
+X2 PASS min over Phi of maxTV 0.326 at Phi=98*pi/60
+X3 PASS TV 0.3043 first tick 2
+STEP 4 findings: F1 R4 literal map false for same-parity multi-site starts (WOUND/KILL as worded). F2 ANSWERS 'force needs complex numbers' FOLLOWS overstated (real sign patterns act). F3 MAP mark column shows 6 ADDED/2 SILENT, FOLLOWS row of FORM s5 absent. F4 T4 excusable + B4-map inconsistency. F5 OVERVIEW lay wording (item 2 'shrinks', 'real runs are noisy', item 4 no standing). F6 minor: G two meanings in SPEC, sqrt(theta) sign, 'gives' vs 'can give', 'one basis gives the count' unqualified.
+Not checked: R6 exponents, B6/B7, T6, B9 noise pair, B10 figure, ZG1 propositions text, Lean.
