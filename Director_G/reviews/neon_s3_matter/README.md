@@ -91,3 +91,7 @@ In the frozen-matter plaquette character sector, let B and E denote magnetic and
 ![Independent state parameters versus settings](panel.svg)
 
 **Why three pulses matter.** Let H = i[(U+S)D† - D(U+S)†], using ket-bra notation. A single electric pre-rotation of W has entries only on the U,S block and D diagonal, so it is blind to H. A magnetic pulse rotates the two-dimensional even-class subspace by a real orthogonal transformation there (relative even-class phase +1 or -1). It therefore conjugates the imaginary antisymmetric H to ±H. W commutes with B. These facts exhaust sequences of up to two pulses, including arbitrary integer powers. The physical states I/3 ± H/6 agree at every such setting. The three-pulse EBE setting separates their positive-sign probabilities by 0.28867513 in the full-link replay. Calibration, repeated identical preparations and confinement to the character sector are assumed. This is an identification theorem for model states.
+
+## External review and fourth- and eighth-root disposition
+
+Neon's all-depth fourth-root argument passes. An independent delegated residue calculation closes the effective eighth-root case and gives a constructive distinction between exact balance and high fidelity. [Five-commit ACR and clock conventions](neon_five_commit_audit.md)
