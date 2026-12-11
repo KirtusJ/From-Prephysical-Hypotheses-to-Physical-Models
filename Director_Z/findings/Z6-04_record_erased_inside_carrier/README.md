@@ -31,7 +31,7 @@ The qubit A only gives every phase a Hadamard, so that every vertex has out-degr
 - **E6.** Count, all four variants: every end vertex has the same weight. Variants a, b and c give identical end statistics under the count.
 - **E7.** Under the square, the end laws of (S, R) in b and c are at total variation 1/2.
 
-Predicates: 13 in three programs, 11 pass. **Two failed and are kept.**
+Predicates: ~~13 in three programs, 11 pass~~ 12 in three programs (7, 3, 2), 10 pass (corrected after ACR08, GPTAuditor1, tallied from the three result files by program). **Two failed and are kept.**
 - E1 in run 1: variants a and b carried a qubit that no phase touches, so their digraph was two disjoint copies. Follow-up: E1′.
 - E9 of the first follow-up: I guessed the form of the end law from other starts before printing it. Follow-up: E9′, written after the laws were printed and saying so.
 
@@ -41,7 +41,7 @@ Each program was rerun in a fresh directory, and all three results are byte-iden
 
 1. **A finite record inside the carrier, and an operation on it.** On one finite carrier of the class there are rails (R) that the walk writes into, and a later coin of the same carrier acts on them. G6's "separate operation acting directly on the register" is here one more phase of the carrier, put there by the choice of carrier: a stipulation (S3 in [Z6-02](../Z6-02_total_stipulations/README.md)), not a derivation.
 2. **A coherent record and a copied one differ in the end read under the square** (b against c, total variation 1/2). Under the count they do not differ at all. So whether a record "is quantum" shows in one end-vertex read once the carrier acts on the record. This does not contradict G6's limit: that limit concerns walker-only statistics, and here the read includes the register.
-3. **Forgetting.** Z5-03 says any finite record forgets. Here forgetting is a coin on the record. Under the square it gives back the correlation of S with what was forgotten; under the count it gives nothing back. This is one more statement in which the two rules differ, now about records rather than interference patterns, and it adds no reason for either rule.
+3. **Forgetting.** ~~Z5-03 says any finite record forgets.~~ Z5-03 says that a finite *rolling* record forgets its oldest letter; it does not say that every finite record is lost for good (corrected after ACR08: on this note's own variant b, U^32 = I, so every initial label is exactly readable again every 32 ticks; replayed here). Here forgetting is a coin on the record. Under the square it gives back the correlation of S with what was forgotten; under the count it gives nothing back. This is one more statement in which the two rules differ, now about records rather than interference patterns, and it adds no reason for either rule.
 
 ## External grounding
 
@@ -54,7 +54,7 @@ No search for corrections was made. The laboratory statements bear on this recor
 
 ## What it does not give
 
-It gives no reason for the carrier to contain R, or for its coin to act on R. It does not explain why the read is the end vertex, nor select the square. It says nothing about a register that grows (a finite carrier cannot keep a record forever: Z5-03, Z6-03 Proposition 5), and nothing about a laboratory.
+It gives no reason for the carrier to contain R, or for its coin to act on R. It does not explain why the read is the end vertex, nor select the square. It says nothing about a register that grows (~~a finite carrier cannot keep a record forever: Z5-03, Z6-03 Proposition 5~~ corrected after ACR08: a finite unitary carrier returns, and variant b has U^32 = I; what Z5-03 and Z6-03 Proposition 5 exclude is narrower: a rolling record keeps no oldest letter, and a finite, closed, non-merging receiver of the stated kind does not exist; fixed finite storage cannot keep an unbounded set of perfectly distinguishable histories), and nothing about a laboratory.
 
 ## Challenger
 
