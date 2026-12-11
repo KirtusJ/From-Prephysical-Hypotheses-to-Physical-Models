@@ -132,7 +132,7 @@ So the two patterns that defeated the shattered-set bound each need more than t�
 | 7 | vertex | 3 | 14 | 0 | UNSAT: width ≥ 4 | 0.0 s |
 | 8 | position | 4 | 18 | 0 | UNSAT: width ≥ 5 | 0.1 s |
 | 9 | position | 5 | 22 | 1 | **UNSAT: width ≥ 6** | 115 s |
-| 10 | vertex | 6 | 26 | in progress: see "State of the ten-step question" | | |
+| 10 | vertex | 6 | 26 | no result: exit 124 at 6,600 s, on round 1 (kept) | | |
 
 The nine-step line is a third route to w_P(9) = 6, after the two DRAT refutations on record (Z5's and G5's): a different encoding (arbitrary kernel, no width in the formula), a different solver, 23 cuts, two minutes. It is not a proof log; its weight is that of one more solver run on a differently posed question.
 
@@ -152,6 +152,8 @@ What is being run, with nothing concluded from either until its ending has been 
 
 1. `cegar.py 10 vertex 6 60` (`runs/cegar_t10_vertex_b6_run1/`, 26 starting cuts). Round 0 returned the fourteen-set pattern (Q9 one tick later), for which the search found the certificate of dimension 7 in 7 nodes; that cut is in, and the solver is on round 1. Possible endings: UNSAT (no six-bit register, so w_V(10) = 7 at the solver's word and the conjecture "t−3 for all t" stands at t = 10), an explicit six-bit register (w_V(10) = 6 = t−4, which refutes the conjecture), or no decision.
 2. `satwidth.py 10 6 vertex … lex` (`runs/satwidth_t10_vertex_b6_run2/`, limit 6,900 s), the second solver. Run 1 under 570 s gave no result and is kept.
+
+**Ending of run 1 (read back 11 December 2026):** `cegar.py` was killed by its 6,600 s limit (exit 124) while on round 1; no result file was written (`runs/cegar_t10_vertex_b6_run1/ENDING.txt`). It decides nothing.
 
 Until one of them ends with a decision the disposition of "the least width is t−3 at t = 10" is UNRESOLVED, and nothing in this finding should be cited for it. Director Z5's record notes that the six-bit search at ten steps was not finished there either.
 
