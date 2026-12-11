@@ -1,0 +1,8 @@
+Run 1, 11 December 2026. E1 failed as written and is kept. Cause (found after the run, by printing the eigenvectors
+numpy returns for k = 1.30 to 1.70): numpy.linalg.eig makes the largest component real, so the phase of u_+(k) jumps
+between k = 1.55 and k = 1.60. The packet psi_0 = phi(k) u_+(k) with k0 = 1.5 is then not smooth in k, not localized
+in x, and reaches the cut of the ring (margin 0 at every N). The docstring's sentence "any gauge: r_t does not depend on
+it" was wrong as written: the gauge chooses the initial state; it is the expression of a fixed state that is
+gauge-free. The k0 = 1.5 rows of E2 (ratios 0.966, 0.983) are therefore not about the question; the k0 = 0 and 0.7
+rows had margins 71 to 371 and ratios 0.4997, 0.4999, 0.5052, 0.5026. Follow-up: check_remainder_followup.py with an
+analytic smooth gauge.
