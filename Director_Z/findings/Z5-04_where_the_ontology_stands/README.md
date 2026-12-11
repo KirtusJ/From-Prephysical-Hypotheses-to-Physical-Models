@@ -334,3 +334,15 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 58, 11 December 2026 (Z6). Third Gemini Neon review (width), checked at the principal's request.** It moves no cell.
+
+- **Reproduced here:**
+  - the staircase certificate for w_V(9) ≥ 6, with no solver (63 of 63 vectors forbidden in both six-dimensional staircases, by an integer procedure of this side);
+  - the breakdown of the staircases at T = 10;
+  - the one-more-tick restriction on the seven-bit table (exact).
+- **Corrected:** the review's framing. Z6-01 already had a solver-free proof at t = 9, and the value was on record with two verified proofs.
+- **Not supported:** that a search finding no forbidden subspace above dimension 5 proves the T = 10 bound "global".
+- **T = 11:** as reported; it agrees with G6 (7 ≤ w_V(11) ≤ 8).
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

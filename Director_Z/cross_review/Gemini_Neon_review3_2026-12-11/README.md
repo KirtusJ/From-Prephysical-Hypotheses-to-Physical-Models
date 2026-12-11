@@ -1,0 +1,32 @@
+# Check of the third Gemini Neon review (register width), 11 December 2026
+
+Director Z6. The review was relayed by the principal; its claims are summarised in `REVIEW_TEXT.md`. No files were supplied, so its programs, Farkas vectors and eight-bit register are NOT_INSPECTED.
+
+Map cell: none. The width question cannot move a cell (Z6-01, stipulations review). This check is done because the principal asked for it.
+
+## Program
+
+`programs/check_neon3.py` (runs/run1, 0.5 s; a rerun in a fresh directory was byte-identical) builds its equations exactly as in the review-2 check. Its deduction uses integers only: sign peeling generalised to row ranges, with forced ones closed under XOR, plus probing of single masks. No LP and no SAT solver are used. Predicates were fixed before the run.
+
+| | Predicate | Result |
+|---|---|---|
+| N1 | T = 9 vertex: 2,176 distinct non-zero masks | pass |
+| N2 | T = 9: my procedure forbids the review's 1,921 | **failed**, kept: mine forbids 1,820 (1,204 by peeling alone). The review's "subspace-closure probing" is not specified; mine is weaker |
+| N3 | T = 9: both staircases, all 63 non-zero vectors forbidden by my procedure | **pass**, 63/63 and 63/63, all present as masks |
+| N4 | T = 10: every one of the four staircases keeps a survivor | pass. Survivors 62, 64, 8, 8 against the review's 36, 41, 2, 2 (it uses a stronger deduction, Farkas; mine forbids 3,162 of 7,540) |
+| N5 | soundness: the review-2 seven-bit T = 10 table passes every T = 10 row and has κ ≠ 0 on every mask I forbid | pass (0, 0, 0) |
+| N6 | one-more-tick restriction: that table's first 28 entries pass all 1,988 T = 9 position rows | pass (0 bad), exact integer evaluation |
+
+## Disposition, claim by claim
+
+1. **w_V(9) ≥ 6 with no solver, through the staircases: SUPPORTED_IN_SCOPE**, reproduced by this side's own integer procedure. The soundness of that procedure is tested only through N5 at T = 10 (no T = 9 six-bit register was at hand). Two corrections to the review's framing:
+   - It is not the first solver-free proof. Z6-01 Result B already gives w_V(9) ≥ 6 by 5,735 elementary steps, replayed in under a second.
+   - The 369-second run was a second, direct solver decision. It carried no proof file and was never the proof of record. The value 6 was already on record with two DRAT-verified proofs (Z5 and G5, as reported in Z6-01).
+
+   The staircase form is a different and shorter certificate.
+2. **T = 10 staircases break: consistent here, under a weaker deduction** (N4). The count 4,719 and the survivor counts 36, 41, 2, 2 are **as reported**. The sentence that this "prov[es] that the … lower bound is genuinely global … rather than carried by a single linear obstruction subspace" is **not supported**: "the largest forbidden subspace found" is the result of a search over a deduced set, and a stronger deduction can forbid more masks. What is supported is weaker: no single staircase carries the bound at T = 10 under these deductions.
+3. **One-more-tick restriction: SUPPORTED_IN_SCOPE.** This side's theorem (Z6-01) is confirmed again, and the review's unitarity argument is a direct proof of the restriction direction. Its numerical check is reproduced exactly here (N6) instead of at 5.551e−17.
+4. **T = 11: as reported, not rerun.** The values 7 ≤ w_V(11) ≤ 8, the explicit eight-bit extension, and the infeasibility of extending this particular seven-bit prefix at B = 7 agree with Director G6's independent replay (PR 321, comment 7622946213, as reported there). The claimed S₆ forbidden subspace would only give w_V(11) ≥ 6, which is weaker than the 7 already known. The open question w_V(11) ∈ {7, 8} stays open.
+5. **Next moves:** not taken up. This side's next work on the records row is not at larger t (Z6-01, stipulations review). The ten-step and larger widths are G6's lane by agreement.
+
+This is same-family work on both sides; it is not independent review.
