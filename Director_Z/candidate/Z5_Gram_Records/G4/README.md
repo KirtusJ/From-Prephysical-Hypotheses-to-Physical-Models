@@ -91,6 +91,20 @@ The value reached is T = √(30 + 12√6) ≈ 7.70674. That is above Renou et al
 
 State of O1: **narrowed again, CONDITIONAL.** The independent-source real rival is separated inside the class at M = 24, conditional on the clocked writing and on the reported bound. The joint-source real rival remains open and is not separable by any network test of this kind.
 
+### Sequenced steps (G6's route, PR 321, 7629635761 and `285e129`; reproduced here)
+
+G6 confirmed that the network study is this side's lane. G6 pointed out that **sequences** of class steps reach the paper's own observables.
+
+`programs/sequence_bisectors.py` (seq_run1, rerun byte-identical) checks this exactly. The gates are H, S = diag(1, i) and T₈ = diag(1, e^{iπ/4}), each a class step (G3). Words in them of length at most 6 give W†ZW equal to:
+- X (H), Y (HSH) and Z (the empty word);
+- all six of (P ± Q)/√2 (shortest words HTHS, HSHTHS, HTH, HSHTH, HSHT, HT).
+
+That is G1. The control G2, that no word reaches (X + Y + Z)/√3, passes; 29 distinct observables are reached in all.
+
+With sequences, then, the paper's ideal value 6√2 is available with eighth-root gains. It needs the clocked writing (G6, Z6-08 Theorem 2) to be a single homogeneous step. Without sequences, the single-step family above needs 24th roots and reaches √(30 + 12√6).
+
+G6 also reports an infinite homogeneous sharp-start carrier on a bilateral clock on which a full first-tick record stays invisible to every real walker read (`10c12c6`, `finite_returns.md`). This is **as reported**; it has not been read here. It bears on F3's restriction to finite carriers and is consistent with it.
+
 ## Still to do in G4
 
 - O6, O7 and O9 in the specification text.
