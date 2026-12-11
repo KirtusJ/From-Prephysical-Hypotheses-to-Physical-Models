@@ -30,6 +30,25 @@ Translation-invariant gain steps on ℤ × {0, 1}: arcs (x, a) → (x + s, a′)
 2. With d = 4 a single massless cone exists already at N = 4, and single massive valleys exist with a mass set by the gain group: lighter needs gains of higher order, in the three cases computed. That parallels G10 Proposition 6.1 (a finer force needs gains of higher order) without being derived from it.
 3. **Correction to Z4's ledger row 8** (an unsupported objection is also an error): "A10 empty on the class as far as searched" was true only under thresholds without a basis. What stands: Z4's own existence check was made outside the class; at d = 2 no valley exists (T1); at d = 4 and N ≤ 8 no single valley is lighter than 0.547. Z4 remains abandoned on rows 7 and 9.
 
+## Free fall under a lapse for the in-class valleys (`programs/valley_fall.py N OUT`; N = 4 and 8; ray level only)
+
+For every d = 4 carrier with a single massive minimum, the zero of quasi-energy is set at the centre of the gap at k* (a stipulation) and P = ε̃(k*)·ε̃″(k*) is computed for both bands; under a lapse H = α(x)ε̃(k) the fall from rest is −(g/2)P t². Counts reproduce `valleys.py` (control U0: 1,792 and 28,672 qualifying; the same numbers of single-minimum carriers per mass).
+
+| N | m | carriers | P (both bands) |
+|---|---|---|---|
+| 4 | 1.042 | 512 | 0.526 |
+| 4 | 1.414 | 256 | 0.196 |
+| 8 | 0.547 | 4,096 | 0.506 |
+| 8 | 0.765 | 2,048 | 0.237 |
+| 8 | 1.042 | 4,096 | 0.526 |
+| 8 | 1.414 | 2,048 | 0.196 |
+| 8 | 1.445 | 4,096 | 0.559 |
+| 8 | 1.848 | 2,048 | 0.122 |
+
+Within each mass every carrier has the same P (one value per row). Read after the run (so a description, not a predicate): there are two kinds of valley. One (masses 0.547, 1.042, 1.445) has P = 0.506, 0.526, 0.559, consistent with P → 1/2 as the mass falls, the square of the cone speed 1/√2 (gap slope 1.41). The other (0.765, 1.414, 1.848) has P = 0.237, 0.196, 0.122 and cone gap slope 1.0, for which P → 1/4 would be expected; at 0.765 it is 0.237. For 6,144 of 18,432 carriers at N = 8 (256 of 768 at N = 4) k* is not a rest point of the bands, so "fall from rest at k*" does not describe them; which rows these are was not separated.
+
+What this says, at ray level and for a stipulated lapse and zero only: inside the gain class, free fall is not universal across the two kinds of valley (rates near 1/2 and near 1/4) and is mass-dependent at the masses available (0.506 against 0.526 against 0.559). Universality could hold only within one kind and only in the limit of small mass, which needs gains of higher order than computed. N = 12 was not run for this (time). No claim about the world.
+
 ## Not done
 
-Free fall under a lapse for these in-class valleys; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
+Free fall at N = 12 and beyond; a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
