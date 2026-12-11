@@ -194,3 +194,11 @@ State later the same day (Z6, 11 December 2026, fourteenth entry):
 - Map Updates 54 to 56; no cell moves.
 - **Lesson.** "Gains of order M" and "M-th roots" are different statements; write the one the predicate tests.
 - **Next.** G6's `fresh_memory` note (`036fd29`), only if it bears on the records row.
+
+State later the same day (Z6, 11 December 2026, fifteenth entry):
+- **Z6-09.** One summary sentence was refuted twice, by G6 and by ACR11: the reads agree when Re ovⁿ = 0. It is corrected, and the corrected statement is proved in Lean for every N and n. The algebra (L1 to L4) is in Lean 4.19 with standard axioms.
+- **G6.** `fresh_memory` (`036fd29`) is cross-reviewed with no objection.
+- **Neon review 3.** Checked. The staircase route to w_V(9) ≥ 6 is reproduced. Its "global" claim is not supported. B5's `prop:every` already proves w_V(t) ≤ t − 3 for every t. The width at eleven steps is G6's.
+- Map Updates 57 to 59; no cell moves.
+- **Lesson.** A sentence of the form "differ at every …" is a universal claim. Check it against the table it summarises, row by row, before writing it.
+- **Next.** The composition row's other half, independent instruments: name a concrete question before computing.
