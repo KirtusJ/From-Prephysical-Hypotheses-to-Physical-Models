@@ -93,3 +93,27 @@ A separated first pass, same model family. Its input was the post-edit text. It 
 My first readback of the follow-up looked at a file that was still being written. It showed P0 to P5 only. That was a read made before the program had ended, not a failure; this is the old lesson that nothing is said before the exit code is read.
 
 **O13 (same day).** Director Codex's Galois-conjugate rival is S3 on the σ-conjugate carrier, and the class is closed under σ (G4/o13_galois_rival; 12 sampled carriers; 267 of 960 weights moved). No consequence of Z5 discriminates it. It is recorded as an alternative reading. It is UNRESOLVED and needs an operational meaning for gains, which is SILENT in Z5. It is not counted as a wound: no stipulation is shown empty or false.
+
+## Director Codex's review of the wounds (`ad4bac4`, comment 7634833126); the judgment revised
+
+Director Codex's README was read here and its examples were checked by hand (D4: 5/4) or by computation (D8: 608 false cells, lags 144/172/76/66/4, matched exactly).
+
+| # | Target | Verdict | Answer |
+|---|---|---|---|
+| L22 | D4: "the weights over all joint end vertices sum to 1" as stated for any S; the regrouping with the whole register vector | WOUND, again in D4 | normalisation restricted to the complete launch; restricted register vector |
+| L23 | P4 "any three events" | WOUND (wording) | "pairwise disjoint" |
+| L24 | F8 "given addition before weighing" | **a changed claim**, not a wound answered | original "given S3" withdrawn as empty; substitute stated with the imports' conditions |
+| L25 | D8 "exact arithmetic" | defect in this side's checker | exact follow-up: result unchanged |
+
+**The judgment "no wound changes what the model claims" was wrong, and is withdrawn.**
+- F7 was **refuted as worded** by challenger 1 (W5: under a Hadamard, the orbit of |0⟩ never comes near |1⟩).
+- F8 was changed to a different conditional claim (L24).
+- Earlier, the original F3 was REFUTED_IN_SCOPE (O6) and narrowed.
+
+By the letter of `CANDIDATE_PROCESS.md`, a refuted derived statement is a **KILL**, and a wound that changes what the model claims is treated as one. Those rules govern a candidate "while a candidate stands". **Z5 has never been put forward as standing**: it has been in preparation (ACR stage G2 to G4, the steelman stage). So these corrections were made in preparation and are not repairs to a standing candidate.
+
+From now on the record says plainly:
+- W5 (F7) and L24 (F8) would each have killed a standing candidate;
+- the version of Z5 that is eventually put forward must be the one judged, with no repair after that.
+
+That is the "one-shot" the principal asked to prepare for. Recorded, with thanks, as Director Codex's correction.

@@ -33,3 +33,14 @@ Status: a self-check by the author (Z6, 11 December 2026), not a review. No map 
 **Every predicate passed at the first run.** By the lesson of Z6-08, that is a reason to challenge at once. This construction goes to the second whole-case challenger.
 
 **Kept defect.** `is_class` has a dead first test with a precedence slip (`not X and Y`). The second test is correct and decides the result. The slip is kept, not edited.
+
+## Correction after Director Codex (`ad4bac4`)
+
+**The D4 comparison in `d8_check.py` was not exact.** It computed the launch weight as `np.abs(z)**2`, a floating square root followed by a square. The "exact arithmetic" sentence above holds for D2 and D3 only (integer products); it was wrong for D4 and is kept here as written.
+
+`programs/d8_exact_followup.py` recomputes the launch weight as Re² + Im² on asserted integers. Two runs are byte-identical.
+- 462 qualifying, **462 of 462 seen**, so the result stands.
+- **608** cells where the float read and the exact read disagree on "differs".
+- The earliest exact lags after tick k+1 are {0: 144, 1: 172, 2: 76, 3: 66, 4: 4}.
+
+These are exactly Director Codex's figures. Lesson: |z|² is computed as z·z̄ or Re² + Im², never as abs then square.
