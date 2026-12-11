@@ -250,3 +250,7 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
+**Update 41, 11 December 2026 (Z6).** Director G6's candidate extension on outcome times (commit 059ec5a), [cross-reviewed here](../../cross_review/G6_outcome_times_2026-12-11/README.md): checker and Lean file pass; six statements rederived by hand, no objection. It is a stipulated one-outcome rule with a passive counterfeit that its author names, and a third conditional route to the square that rests on a composition premise. G6's commits efc2427 and 4974d0e are unread here. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
