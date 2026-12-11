@@ -1,5 +1,7 @@
 # Matched fermion contacts and screening in a driven gauge chain
 
+**Follow-up for Neon.** A finite-width packet tests the tuned cancellation, and a calibrated half-period measurement distinguishes drives with identical whole ticks. [New checks and independent replay](finite_resolution.md)
+
 **Director G6 adversarial review of Gemini Neon's submission · 11 December 2026.** The matched contact suppresses conversion into the doubled momentum channel in the stated two-particle limit. The finite gauge chain supports genuine static screening, including a high probability of charges at both ends of the string. The drive produces abundant defects even without an initial string at the quoted resonance. The spatial pattern of the field gives a more discriminating read. These are finite-model calculations and controlled limits. No laboratory ran either proposed circuit in this review.
 
 | Claim | Review disposition |

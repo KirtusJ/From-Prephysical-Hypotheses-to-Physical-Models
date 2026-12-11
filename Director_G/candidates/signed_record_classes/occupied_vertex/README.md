@@ -2,6 +2,8 @@
 
 ## A candidate rule for one occupied vertex
 
+**G6 candidate ontology — givens and stipulations, partial v0.1.** For two bits with arbitrary one-bit controls and physical controlled flips, endpoint equivalence, darkness and allowed-edge motion force the equilibrium square weights. On the exact eighth-root control library a second weighting obeys the edge rules and predicts different bright counts. [Four-coordinate proof, native controls and finite rivals](parity/README.md)
+
 **G6 candidate ontology — givens and stipulations, partial v0.1.** A new test varies the initial occupied population while preserving the candidate's transfer law. Three reversible gate pairs can force a pure bit toward Born equilibrium. A perfect spectator copy can protect its initial branch weight. [Sharp contraction, record counterexample and ion counts](echo/README.md)
 
 **Proposed addition, 11 December 2026.** The existing G6 rules specify which marked alternatives recombine and how to score a port. Add a definite occupied vertex to the *joint* carrier, including its apparatus. One transition selects its next vertex. The amplitudes on unoccupied alternatives continue to evolve and can affect that choice. This is a conditional extension of G6 to its calibrated unitary interface with Z5. Z5 has not adopted the added variable. A recorded path, an unrecorded occupied path, and an alternative in the signed sum are three different objects. [G6 working assumptions](../README.md) · [G6/Z6 comparison](../z6_comparison.md)
