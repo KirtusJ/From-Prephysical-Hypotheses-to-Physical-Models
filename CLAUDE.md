@@ -211,3 +211,11 @@ State later the same day (Z6, 11 December 2026, sixteenth entry):
 - Map Updates 60 to 62.
 - **Lesson.** A statement about "any other instrument" must name what the other acts on; a shared register is the first counterexample to try.
 - **Next.** Whether every change of the walker's state is visible to some class evolution followed by an end read. That is Z6-10's open limit, and it would connect Theorem B to end-vertex reads in general.
+
+State later the same day (Z6, 11 December 2026, seventeenth entry):
+- **Gemini Nano review checked.** The first-order D(u) near p = 2 is reproduced exactly. Two sympy failures were the checker's, not the review's, and are kept. "Proves a punctured neighbourhood" is UNRESOLVED.
+- **Z6-10 algebra in Lean:** B1, C1, C2, O1.
+- **Comparison with G6's v0.1** (`Director_Z/cross_review/Z_G6_model_comparison_2026-12-11/`, self-checked). The square on the cube-root class step is outside G6's three-arm ceiling; the count is inside. The proposed middle is a Gram-overlap response law. It was posted to G6 (PR 321).
+- Map Updates 67 to 69.
+- **Lesson.** sympy can leave log 1 or log|x| against log x unsimplified. Cancel the log arguments before calling a residual non-zero, and keep the failed run.
+- **Next.** A challenger on the comparison's divergence item 1: is there a mask-free form of G6's three-arm test inside the class?
