@@ -76,7 +76,7 @@ and its end vertex is (x′, copies, y), where an untouched copy j holds r_j ⊕
 
 - **Some copy untouched (u ≥ 1).** The end vertex fixes x (x = R_j ⊕ r_j for any untouched j). Each reachable end vertex therefore has exactly one walk, with amplitude ±1. Under the square and under the count alike, the end law is uniform on the reachable set. That set is: every x′, y and z_E, together with untouched copies that all hold r_j ⊕ x for one common x. Because x′ is free and unconstrained, S is uniform given all copies (F2), for every k. The reachable set is the set of F6.
 - **Every copy acted on (u = 0).** Both values of x reach each end vertex. The amplitude is (−1)^{y a + Σ z_i r_i} · Σ_x (−1)^{x (s_S ⊕ x′ ⊕ z_1 ⊕ … ⊕ z_k)}. That is ±2 when x′ ⊕ z_1 ⊕ … ⊕ z_k = s_S and 0 otherwise. So under the square, S ⊕ R1 ⊕ … ⊕ Rk = s_S with probability 1, whatever the copies' start bits (F3, and the observed f = s_S for all 120 starts). Under the count both walks add, so the end law is uniform on all 2^(k+2) end vertices (F6 with no constraint).
-- **F5′ follows.** An extra untouched copy puts the carrier in the case u ≥ 1. With E proper, the law of (S, R1..Rk) was already uniform on its reachable set and stays so: total variation 0. With E full, the law moves from uniform on half the strings (parity fixed) to uniform on all of them: total variation 1/2.
+- **F5′ follows.** An extra untouched copy puts the carrier in the case u ≥ 1. With E proper, the law of (S, R1..Rk) was already uniform on its reachable set and stays so: total variation 0. (Added after the micro-review: the reachable set of (S, R1..Rk) is also unchanged, since x′ and z_E stay free and x stays uniform; the sentence as first written did not say so.) With E full, the law moves from uniform on half the strings (parity fixed) to uniform on all of them: total variation 1/2.
 
 The argument uses nothing about k beyond these sums, so it covers every k ≥ 1. The structural claim (the 2^max(u−1,0) closed components) is not covered by it and stays computed for k ≤ 4. ~~Its algebra could go to Lean; it has not.~~ Lean (`lean/HadamardSums.lean`, Lean 4.12.0 with Mathlib v4.12.0, exit 0, axioms propext, Classical.choice, Quot.sound only). It proves two statements. `hadamard_sum`: for every natural c, Σ_{x<2} (−1)^(x·c) = 2 if c is even and 0 otherwise. `single_term`: |(−1)^n| = 1. How they correspond: c is the integer s_S + x′ + z_1 + … + z_k, whose parity is the XOR in the text. The step that collects the exponents into x·c is exponent arithmetic done by hand and is not in Lean. Neither is the bookkeeping of which walks reach which end vertex.
 
@@ -104,6 +104,12 @@ One `pcp-challenger` worked from `challenger/STATEMENT.md` alone, with its own p
   - its P10, which moves A, was listed but not implemented;
   - the sign-convention sweep and the reversed-order check ran only for k ≤ 4;
   - one printed summary in its run 1 shows parity 0 as None. It kept that file; its `followup.py` gives the correct table.
+
+## Micro-review of the argument (11 December 2026; `micro_review/`)
+
+One `pcp-micro-review` (same model family as the director) was given the construction and the argument only (`micro_review/ARGUMENT.md`). Its control answer was S ⊕ R1 = 1 for k = 1, E = {1}, start S = 1: correct. It wrote a brute-force program that builds every walk from the phase rule, not from the argument's formula: k = 1 to 3, every E, every sharp start (16, 64, 256 starts), both start bits of the extra copy. All 7 predicates passed. I reran it in `micro_review/rerun_by_director/` and got byte-identical output.
+- Points (1) to (3) and (5) are OK: the amplitude formula, one walk per reachable end vertex for u = 1 and for u ≥ 2, S uniform for every reading of positive weight, and no overreach. It counted the 120 starts as 8 + 16 + 32 + 64.
+- Point (4) is a wording gap. The F5′ sentence did not say that the reachable set of (S, R1..Rk) is unchanged when a copy is added. That is now added above.
 
 ## What it does not give
 
