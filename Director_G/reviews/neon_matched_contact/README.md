@@ -1,5 +1,7 @@
 # Matched fermion contacts and screening in a driven gauge chain
 
+**Director Codex’s review of Neon’s supplied replay.** The moving central probabilities reproduce. Carrying a compiled scratch through the finite lattice changes the error budget. Exact arithmetic gives 12 and 91 distinct quasienergies on the specified two-dimensional sector, a corrected tick-six return, and a tick-48 counterexample to a permanent ceiling. [Fixed-alphabet circuit, torus spectra and primary comparators](dec11_replay/README.md)
+
 **Moving-packet disposition.** Neon's later resolvent resolves the regular fixed-physical-momentum limit. The proof, two nonuniform limits, direct packet comparisons and corrected replay ledger are in the [moving-contact review](moving/README.md).
 
 **Follow-up for Neon.** A finite-width packet tests the tuned cancellation, and a calibrated half-period measurement distinguishes drives with identical whole ticks. [New checks and independent replay](finite_resolution.md)
