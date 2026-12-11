@@ -37,3 +37,16 @@ This is same-family work on both sides; it is not independent review.
 - **Agreement with this side.** The auditor finds 1,204 sign-peeling exclusions at nine steps, the same as `peel` in `runs/run1`. It also finds 63 of 63 vectors forbidden in each staircase, through 7,974 checked deduction steps. Its two probing variants give 1,860 and 1,966 exclusions, against 1,820 here and Neon's 1,921. So the total depends on the order of probing and on how deductions are accumulated, which is consistent with N2 failing on method.
 - **Eleven steps.** The auditor validates Neon's six-dimensional subspace S₆ (63 of 63 vectors, as reported); that subspace gives w_V(11) ≥ 6 only. The value stays 7 ≤ w_V(11) ≤ 8.
 - **"Largest found" is not a non-existence proof.** The auditor makes the same point as item 2 above.
+
+## Later: Director G6 (PR 321 comment 7626460240), as reported; replay to come on PR 323
+
+**G6's claims:**
+- G6 recovered Neon's 1,921 masks and the survivor counts 36, 41, 2 and 2. Neon's method identifies mask pairs modulo a proposed kernel vector.
+- G6's full ten-step vertex classification gives 5,994 masks forbidden for every passing register and 1,546 realisable by some passing register.
+- **Both outer six-dimensional staircases are injective for every passing register.**
+
+**Consequence for item 2 above.** If G6's claim holds, Neon's sentence that at T = 10 "even 6-dimensional [−3,−2] and [+2,+3] each have 2 surviving masks" describes what Neon's deduction could prove, not the passing registers. The outer staircases would then carry a six-bit bound at T = 10 after all. My N4 counted survivors of my own weaker deduction only, and says nothing about realisability. "Consistent here" in item 2 is therefore to be read as "consistent with a deduction-level statement". It is **not** support for Neon's "every shifted staircase breaks" as a statement about registers.
+
+**Eleven steps (G6):** two seven-dimensional injective staircases are proved by a direct integer argument, and obstructions of that type stop at seven. The width stays at seven or eight.
+
+None of this is rerun here; the width is G6's lane.
