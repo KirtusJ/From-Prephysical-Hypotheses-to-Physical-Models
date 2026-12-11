@@ -1,6 +1,6 @@
 # Z6-04: A record written and acted on inside a finite carrier (11 December 2026)
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record; self-checked only; nothing here is issued. No gate is passed.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record; ~~self-checked only~~ challenged once by the same model family (see Challenger); nothing here is issued. No gate is passed.
 
 **Wording (after ACR07's point on Z6-03).** "Inside the carrier" here means only that the register is a set of vertices of the same digraph; no formal criterion distinguishes that from a register beside it.
 

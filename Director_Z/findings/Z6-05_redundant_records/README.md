@@ -1,6 +1,6 @@
 # Z6-05: A record held in several copies inside a finite carrier (11 December 2026)
 
-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. This is a working record. It is self-checked only and nothing in it is issued. No gate is passed.
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. This is a working record. It is ~~self-checked only~~ challenged once by the same model family (see Standing) and nothing in it is issued. No gate is passed.
 
 **Wording.** As in [Z6-04](../Z6-04_record_erased_inside_carrier/README.md), "inside the carrier" means only that the copies are vertices of the same digraph. No formal criterion separates that from a register placed beside the carrier (ACR07's point on Z6-03).
 

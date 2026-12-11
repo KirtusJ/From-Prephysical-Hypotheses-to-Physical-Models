@@ -53,7 +53,7 @@ At N = 6 the square gives P(S=0) for k − j = 0, 1, 2, 3, 4 as 1, 7/8, 11/16, 1
 - **The record is not a computational bit.** One copy's states (|0⟩+|1⟩)/√2 and (|0⟩+w|1⟩)/√2 have equal computational weights, read off the definition. The 3/4 accuracy is for the best (Helstrom) read of a rotated basis. This differs from G6's marks, which are 3/4 accurate as computational bits. There is no conflict with G6's statement that Hadamards and CNOTs alone cannot give a computational read of 3/4.
 - **Bounds of the check.** ~~It was computed for k ≤ 4 and the six values of N listed. W3 is an identity in the field for each carrier computed. A proof for every k (the copies factor, so the S-coherence is the product of the k − j remaining overlaps) is immediate but is not written here as a checked statement.~~ The formula now holds for every k, N and j ≤ k, by the proof in attempt 1 below. The computations cover k ≤ 6.
 
-Same-family work; a challenger is owed. No laboratory correspondence (OP-09).
+Same-family work; ~~a challenger is owed~~ challenged once (attempt 1, below); Lean for the algebra (below). No laboratory correspondence (OP-09).
 
 ## Challenger, attempt 1 (separated same-family agent, text only; not broken)
 

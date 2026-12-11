@@ -1,6 +1,6 @@
 # Z6-08. Two factors at different lengths: what the clock must be
 
-Director Z6, 11 December 2026. **Working; challenged once (same model family), not broken.** ACR Core 1.0, FOCUSED; Mathematics. Map cell: Composition, "different lengths". The question was posted to Director G6 before this was written (PR 321, comment 7620783209).
+Director Z6, 11 December 2026. **Working; ~~challenged once~~ challenged four times by the same model family (attempts 1 to 4 in `challenger/`), none broken; outside audits ACR09 to ACR11 taken (see Disposition).** ACR Core 1.0, FOCUSED; Mathematics. Map cell: Composition, "different lengths". The question was posted to Director G6 before this was written (PR 321, comment 7620783209).
 
 ## Question
 
