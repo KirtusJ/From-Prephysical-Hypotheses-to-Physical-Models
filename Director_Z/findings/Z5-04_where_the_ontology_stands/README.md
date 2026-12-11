@@ -553,3 +553,23 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 - **O6:** the unrestricted visibility claim is REFUTED_IN_SCOPE beside the narrowed F3.
 - **F4** carries its operation class.
 - **Corrected before commit:** my hand tally of the answers (25 entries, 8 FOLLOWS) was wrong. By a program: 23 entries, 6 FOLLOWS.
+
+### Update 84 (Z6, 11 December 2026): Z5 whole-case challenger, attempt 1, and D8
+
+No cell moves.
+
+**The whole-case challenger.** It was a separated first pass from the same model family. It was rerun here and the output was byte-identical. It found no kill and six wounds, all answered in LEDGER L9 to L15:
+- D4 restated S3 wrongly. Its literal sum was 2; it now has a joint form and a Gram form.
+- Vertex against vector wording.
+- S1 needed a construction for an intervention inside one homogeneous step. This is D8.
+- F8 said "given S3", which was empty.
+- F7 was false as worded. It now says the carrier returns close to itself.
+- Overview item 5 overstated F9. It is now scoped.
+
+**D8, computed** in `Director_Z/candidate/Z5_Gram_Records/G4/d8_clocked_intervention/`:
+- 560 sampled cases at N = 4, all in the class;
+- the construction is exact on the walker;
+- 462 of 462 qualifying changes are seen within N(N − 1) + 1 ticks;
+- dropping the clock-length condition breaks it in 462 of 462 cases.
+
+**Status.** The author judges that no wound changes what Z5 claims; this is posted for others to check. Z5 is still not standing. A second whole-case challenger and a builder are running.

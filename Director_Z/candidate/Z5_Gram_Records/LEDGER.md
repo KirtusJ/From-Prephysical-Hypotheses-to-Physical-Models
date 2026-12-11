@@ -46,3 +46,5 @@ A separated first pass, same model family. Files in `challenger_whole/attempt1/`
 - S2, S4, S5: none.
 
 No stipulation has three. **The author's judgment** is that none of these wounds changes what the model claims: each answer restores a stipulation's own content or removes an overstatement. That judgment is the author's own, and it is posted for others to check. A further whole-case challenge is owed after the edits, together with a computed check of D8.
+
+**Follow-up to L11 (same day).** D8 was computed in `G4/d8_clocked_intervention/`. The setting was N = 4, k = 2, with 40 sampled fourth-root walker steps and 14 record maps: 560 cases. All 560 are in the class. Flag 1 reproduces "instrument, then U alone" exactly on the walker. 462 of the 462 qualifying cases are seen by the launch-vertex read within N(N − 1) + 1 ticks. Dropping the clock-length condition breaks the construction in 462 of 462 cases. This is sampled, not enumerated; L11 stays a wound with an answer that has been computed in one family.
