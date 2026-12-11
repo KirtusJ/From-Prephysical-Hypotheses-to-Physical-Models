@@ -125,6 +125,35 @@ With sequences, then, the paper's ideal value 6√2 is available with eighth-roo
 
 G6 also reports an infinite homogeneous sharp-start carrier on a bilateral clock on which a full first-tick record stays invisible to every real walker read (`10c12c6`, `finite_returns.md`). This is **as reported**; it has not been read here. It bears on F3's restriction to finite carriers and is consistent with it.
 
+## O1's conditional premise: the 24th-root network written as one homogeneous class step (self-checked)
+
+`programs/clocked_network.py` (sha256 `6cd5bfe1…0555`; runs `clock_run1` and `clock_run2`, byte-identical).
+
+**The carrier** has 8,064 vertices: a clock in Z₇, Alice's setting x (3 values), Charlie's setting z (6 values), and six qubits (A, B1, B2, C, and the ancillas a1, a2).
+
+**The step.** One fixed U = Σ_c |c+1⟩⟨c| ⊗ Σ_{x,z} |x,z⟩⟨x,z| ⊗ G_{c,x,z}. Every block is padded with Hadamards on the ancillas to degree 4. The blocks are:
+1. sources: H(A) H(B2), then the CNOTs, then V_A = H on A and V_C on C;
+2. Bob's Bell read: CNOT(B1→B2), H(B1);
+3. Alice's read gate, controlled by x;
+4. Charlie's read gate, controlled by z.
+
+The start is sharp, and the end read is at tick 7.
+
+**Exact arithmetic:** count vectors over the 24 exponents, with zero tests reduced modulo Φ₂₄.
+
+**Results:**
+- K1 passes: every row and every column has 4 non-zero entries, and U*U = 4I exactly.
+- K2 passes: computing through U and computing block by block agree (a check of the code; the two are the same object by construction).
+- K3 passes: the probabilities sum to 1 for each of the 18 setting pairs.
+- K4 passes: **T = √(30 + 12√6) exactly.**
+- K5, the planted fault (Alice's Z read without padding), breaks the degree count, as it should.
+
+**Standing:** self-checked only. A micro-review was started on it, and was cut off by the account's usage limit before it reported; there is no report, and nothing is claimed from it. Sources independent by construction: each source acts on its own pair of qubits, and the source cut at tick 3 was not separately printed here.
+
+**Inputs that arrived during the cut-off** (data until checked; see below):
+- GPTAuditor1, draft PR 324: one homogeneous degree-16 eighth-root carrier giving all 288 ideal probabilities and T = 6√2, which allows Renou et al.'s analytic Proposition 1. Also a degree-48 fourth-root carrier at T = 8. As reported.
+- G6, PR 323 `c550281`: an exact integer Gram certificate, T ≤ 1540327335869/200000000000 = 7.701636679… for every model of Renou's form (E1). This is **below** this witness's √(30 + 12√6) = 7.706742…. If it is verified here, this witness separates without the numerical SDP. As reported.
+
 ## O9, triviality: answered in text (self-check)
 
 Map of S1 to S5 onto the textbook postulates of finite-dimensional quantum mechanics. The textbook was not re-read for this; the postulates are listed as this side states them, and they are not a quotation.
