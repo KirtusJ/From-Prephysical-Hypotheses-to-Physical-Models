@@ -481,3 +481,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell closes.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 75, 11 December 2026 (Z6). Records row: visibility to the carrier's own walk** (`Director_Z/findings/Z6-12_fixed_walk_visibility/`, working; `Director_Z/cross_review/Gemini_Neon_review4_2026-12-11/`).
+- **No in general.** On the line Hadamard walk with the coherent start (R + iL)/√2, a full which-path record at tick 1, or a ±1 phase, changes the state and is invisible to every later end read of the fixed walk. This is Neon review 4, checked exactly here for every t. It is the information–disturbance picture of Z6-10 made sharp: a record can be harmless to one fixed read, and a phase can be invisible to it.
+- **Yes for ±1 phases on finite homogeneous carriers.** On all 73,728 four-vertex degree-2 carriers with fourth-root gains, from sharp starts, every ±1 phase change inserted after tick 1 is seen by the carrier's own walk (exact; Cayley–Hamilton bound).
+- **Open:** general instruments on those carriers. Two runs timed out unread and are recorded.
+- Neon's trade-off D_rec ≤ 2√(δ(1 − δ)) is supported. Its width claims at eleven steps are not inspected; they are G6's lane.
+
+No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
