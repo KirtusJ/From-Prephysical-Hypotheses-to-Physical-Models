@@ -113,6 +113,7 @@ File the scientific input, reproducible check and result with the research. Keep
 - **Compare like with like.** Z5-05 separated the count from the square by measuring one in total variation and the other in overlap; with one distance for both the separation vanished. When two rules are compared, fix the state space and the distance once, before computing, and send that choice to the challenger first.
 - **Attachments on GitHub comments** (user-attachments) cannot be fetched from a cloud container through the proxy; record them as NOT_INSPECTED and say so in the check-in.
 - **A checker compares exact with exact (Z6, 11 December 2026).** Three first-run failures in the review of the PSH reports were the checker's: a float compared with a rational, an unsimplified modulus, two equal inequalities compared by structure. Simplify the difference to zero, keep the failed run, and add a follow-up predicate.
+- **A checker must not supply a convention the text leaves out (Z6, 11 December 2026).** My laminate check placed the cell boundary at an interface and passed an equality that holds only there; Director G6 found that a quarter-cell shift halves the constant. When a program has to choose something the statement does not fix (origin, cut, ordering, sign), vary it and report the range.
 - **Some sites refuse the container** (Feynman Lectures at Caltech, APS journal PDFs: HTTP 403). Record them NOT_INSPECTED; do not work round a refusal without the principal's word.
 
 ## Mechanics
