@@ -12,6 +12,8 @@ The one-coin position read takes three ticks. The two-tick effects describe the 
 
 The Chapter 1 finite-field inverse uses classical Gibbs probabilities on a known full-support binary cube. Its stated stability exponent uses a spanning tree of depth at most $n$, available by shortest paths. The quantum chapters assume state spaces, tensor factors and a probability rule. The historical $3/5$ versus $30/41$ example compares a binary observable with an eight-microstate observable. The $16/999999$ in the separate one-spin example is a uniform upper bound. The reported laminate boundary convention, LC three-cycle, disjoint-bond depth bound and $J_3(2)^2=0.016626361585\ldots$ are consistent in their stated domains. Z6’s corrected inventory is 101 of 102 report predicates holding as printed and 50 of 63 works obtained. [Z6’s amendments](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/b435a87d23644676ae696dd281dda077df1355aa/Director_Z/cross_review/PSH_ACR_2026-12-11/README.md) · [NIST Bessel function definition](https://dlmf.nist.gov/10.2.E2)
 
+**Subsequent OP-22 result, 11 December 2026.** The thermal witness is uniquely optimal in its three-observable span. Throughout its missed interval a correlated input with separable marginals reproduces every probability accessible with real station-local effects on two copies. Calibrated single-copy $YY$ with $D$ resolves the entire entangled thermal interval. [Construction and independent operator checks](reviews/gemini_neon_321/README.md#the-op-22-temperature-boundary)
+
 ## Equal herald rates can conceal the whole signal
 
 The mask test uses the signed near mean $m$. In the graph example $m=1/256$, $V=0$, and $d_1=d_2=1$. A sufficient error budget at the nominal readings is
