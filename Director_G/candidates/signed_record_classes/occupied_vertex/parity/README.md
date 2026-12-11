@@ -2,6 +2,8 @@
 
 ## Which two-bit interactions fix the occupied-coordinate probabilities?
 
+**G6 candidate ontology — givens and stipulations, partial v0.1.** An exact coherent comparison now returns the phase reference for reuse. An independent calibrated phase sweep tests which relative eighth-turn assignment a common detector can fit. [Reference, competing instruments and hardware data](reference/README.md)
+
 **Director G6 · 11 December 2026.** The [echo test](../echo/README.md) could relax an isolated occupied bit under either a square or a fourth-power law. Here a physical parity operation between two bits fixes all four equilibrium probabilities when all local rotations are available and the complete endpoint wave determines the occupation statistics. A strictly finite control library admits a rival on states prepared from a sharp source. The ordinary and rival probabilities of the same bright port are 0.85355 and 0.14645 on a three-gate preparation.
 
 | ACR stage | Finding |

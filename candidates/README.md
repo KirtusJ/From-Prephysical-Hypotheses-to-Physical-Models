@@ -16,6 +16,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## G6 candidate ontology — givens and stipulations
 
+**G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** A coherent joint phase returns a reusable orientation while writing an agreement bit. A perfect stabilizer comparison erases the accessible common sign. A correlated eight-state classical source and a sixteen-state independent source reproduce the coordinate and parity reads. The 31-step hardware calibration separates relative eighth-turn assignments under a common-read model. [Construction, sharp bounds and raw-data comparison](../Director_G/candidates/signed_record_classes/occupied_vertex/parity/reference/README.md)
+
 **G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** On two bits, actual controlled flips and arbitrary one-bit rotations fix the equilibrium square weights under complete-state equivalence and dark support. A fourth-power local law, a rival with ordinary product statistics, and a field-conjugate finite-alphabet law identify distinct ways the argument can fail. [Premises, witnesses and physical calibration](../Director_G/candidates/signed_record_classes/occupied_vertex/parity/README.md)
 
 **G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** A fixed reversible schedule can relax an isolated occupied bit toward equilibrium with a sharp worst-case factor. A hidden memory or a permanent coordinate copy can retain its population bias; a quartic-weight rival shows why relaxation alone cannot select the physical probability rule. [Candidate pressure test](../Director_G/candidates/signed_record_classes/occupied_vertex/echo/README.md)
