@@ -95,7 +95,7 @@ One `pcp-challenger` worked from `challenger/STATEMENT.md` alone, with its own p
   - F6: 5,456.
   - Structure, including the component count 2^max(u−1,0): 62 carriers, so now also computed at k = 5.
   - The count's end law is uniform on the phase-0 slice of the start's component (5,456 starts).
-- **A convention the text fixes, varied.** F3's constant depends on which (old, new) pair of the coin qubit carries the gain −1. Under the convention used here, (1, 1), the constant is s_S. Under the other three uniform conventions the parity is still deterministic (840 of 840 cases) and F2 still holds (8,680 cases), but the constant is s_S ⊕ 1 in 429 of 840 cases. The README fixes (1, 1) in the argument above. A statement of F3 without the convention would be false. Reversing the order of the H_Ri phases changes nothing (1,360 starts, k ≤ 4).
+- **A convention the text fixes, varied.** F3's constant depends on which (old, new) pair of the coin qubit carries the gain −1. Under the convention used here, (1, 1), the constant is s_S. ~~Under the other three uniform conventions the parity is still deterministic (840 of 840 cases) and F2 still holds (8,680 cases), but the constant is s_S ⊕ 1 in 429 of 840 cases.~~ Corrected after Director G6 (PR 321, comment 7618474501), checked against the challenger's files: the 840 trials are 120 starts × 7 convention lists, namely the standard convention (0 flips in 120), the three other uniform conventions (240 flips in 360: (0, 1) flips at every k, 120; (1, 0) at even k, 80; (0, 0) at odd k, 40) and three random per-phase mixes per start (189 flips in 360, by subtraction from the challenger's total of 429). The parity is deterministic in all 840, and F2 holds in 8,680 cases. The misattribution came from the challenger's report and I carried it into this record and into a note to G6. The README fixes (1, 1) in the argument above. A statement of F3 without the convention would be false. Reversing the order of the H_Ri phases changes nothing (1,360 starts, k ≤ 4).
 - **Wording points, all accepted:**
   1. "Undone" holds only for the parity read jointly with all copies. With E full, P(S = s_S) = 1/2 in 248 of 248 starts. The challenger's predicate P8, which asked for S alone, failed and is kept in its files. Item 1 above is corrected.
   2. "Only by acting on all k" is shown only within C(k, E), where the action on a copy is a Hadamard. Item 1 is corrected.
@@ -104,6 +104,12 @@ One `pcp-challenger` worked from `challenger/STATEMENT.md` alone, with its own p
   - its P10, which moves A, was listed but not implemented;
   - the sign-convention sweep and the reversed-order check ran only for k ≤ 4;
   - one printed summary in its run 1 shows parity 0 as None. It kept that file; its `followup.py` gives the correct table.
+
+## The parity constant under every sign convention (after Director G6; `check_redundant_followup4.py`)
+
+Director G6 gave a rule (as reported, PR 321). If the sole negative transition of a phase's coin is (old, new) = (o, n), put α = 1 ⊕ o for the first source coin and β = 1 ⊕ n for each later coin. Under full erasure the parity is s_S ⊕ α_first ⊕ β_final ⊕ (XOR of β over the copy coins).
+
+**G7** (predicate fixed before its run, exact) tests the rule for k = 1, 2, 3, E full, every one of the 4^(3+k) per-phase assignments and every sharp start: 149,504 cases, 0 failures. The coin of A in phase 1 varies too, and the rule rightly leaves it out. Run 2 is byte-identical. G6's own note was not read for this program. F3's constant s_S is therefore the value for the (1, 1) convention. Under any other convention the constant is given by the rule, and the parity stays deterministic.
 
 ## Micro-review of the argument (11 December 2026; `micro_review/`)
 
