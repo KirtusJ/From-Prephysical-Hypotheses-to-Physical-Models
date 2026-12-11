@@ -102,6 +102,18 @@ A challenger of this side (pcp-challenger, same model family; not independent re
 
 A challenger given STATEMENT.md and PROOF_AS_REPORTED.md only ran two programs (`proof_challenger/attempt1/check.py`, `check2.py`): 10 symbols (the example, 3 and 5 of the form S(k)C and S C S C₂; all tried qualified), Φ/Φ0 from 1 down to 1/128, every stated bound of steps 2 to 9 measured against its constant, no failed predicate; the two bounds at ratio 1 (|c| ≤ K1/g, |O_xy| ≤ K1Φ) are sharp. Worst |ρ|/(Cb Φ) = 1.5e-3. Its notes say the steps were checked by hand before the runs, but the session ended on the account's limit before a report was written, so that hand check is **not on file**. Readback: `check.py run1_seed1.txt 1` rerun here, byte-identical; `check2.py` not rerun. The disposition above is unchanged.
 
+## Re-derivation by the director (11 December 2026, later)
+
+Steps 2 to 8 of the builder's proof were re-derived by hand here for their structure (identities, the vanishing first-order term, the recursions); the numerical constants (C1, L_c, L_f, L_m, L_H, Cb) were **not** re-derived and rest on the builder's text and on the two programs that measured every bound against them.
+- Step 2: ⟨u|U = λ⟨u| gives ⟨u_x(k_s)|w_{s−1}⟩ = λ̄_x ξ_x(s); expanding ⟨w_{s−1}|V|w_{s−1}⟩ in that basis, the diagonal is |α|²v_a + |β|²v_b and, with |α|² + |β|² = 1, leaves |β|²(v_b − v_a) after v_a is subtracted; the (b, a) term is λ_bβ̄ λ̄_aα V_ba = f αβ̄ and the (a, b) term is its conjugate. (E1) holds.
+- Step 3: ⟨u_b|U′u_a⟩ = (λ_a − λ_b)⟨u_b|u_a′⟩ (differentiate U u_a = λ_a u_a and apply ⟨u_b|), so V_ba = iλ̄_b(λ_a − λ_b)M_ba and f = i(1 − λ̄_aλ_b)M_ba.
+- Steps 4, 5: with k_{s−1} = k_s + Φ, ξ_x(s) = λ_x Σ_y O_xy ξ_y(s−1). In γ_s = β_s − Φc_sα_s the coefficient of α_{s−1} at order Φ is Φ[λ_bM_ba − c(λ_a − λ_b)], zero for c = λ_bM_ba/(λ_a − λ_b). Since |λ_bO_bb| ≤ 1 the errors add: |γ_s| = O(Φ) for sΦ ≤ T.
+- Step 6: by hand and Lean (above).
+- Step 7: ζ_s = α_sγ̄_s = m_sζ_{s−1} + O(Φ²) with m = λ_aλ̄_bO_aaŌ_bb, and |1 − m| ≥ |λ_b − λ_a| − |1 − O_aaŌ_bb| ≥ g − 2K1Φ.
+- Step 8: f_{s−1}ζ_{s−1} = H_s(ζ_s − ζ_{s−1} − ε_s) with H_s = f_{s−1}/(m_s − 1); Abel summation leaves boundary terms O(Φ), a sum of |H_{s+1} − H_s||ζ_s| = O(Φ²) over t ≤ T/Φ terms, and Σ|H_sε_s| = O(Φ). The index shift between Σ f_sζ_s (s = 1..t) and Σ f_{s−1}ζ_{s−1} costs two boundary terms, which the builder's bound includes.
+
+**Disposition, updated:** SUPPORTED_IN_SCOPE as a theorem "sup_k|ρ^a_t(k)| ≤ C(T, U)Φ for tΦ ≤ T and Φ ≤ g/(4K1)" with the structure of the proof read twice (builder; director) and every bound measured by two programs of separate sub-agents; the explicit value of C is as reported. All readers are of one model family.
+
 ## Next
 
 A challenger on the builder's proof (steps 4 to 8), from PROOF_AS_REPORTED.md alone. Then a builder should attempt the second-order bookkeeping, that is, a bound C(T, U)Φ with its constant. A challenger should attempt a break from the statement alone. Both are queued in `REVIEW_QUEUE/QUEUE.md`.
