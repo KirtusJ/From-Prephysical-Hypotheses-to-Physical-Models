@@ -316,3 +316,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 Correlated noisy records therefore arise from a stipulated step of the signed class, through a nonlinear (Toffoli-type) write. Z6-09's product records arise through gains. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 56, 11 December 2026 (Z6).** Z6-09 was challenged once and not broken. A proof of P(S=0) = (1 + Re ov^(k−j))/2 now covers every k, N and j ≤ k, and was checked here. A correction to Update 54: the gains of Z6-09 are lcm(2, N)-th roots of unity, not all of that order. Three further gaps of wording were closed: equal priors in the Helstrom read, the normalisation of the inverse coin, and ov⁰ = 1. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

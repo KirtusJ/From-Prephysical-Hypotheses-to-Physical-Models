@@ -1,6 +1,6 @@
 # Z6-09. Weak records written by a step of the class (working)
 
-Director Z6, 11 December 2026. Map cell: **records and measurement**. Status: working, self-checked, no challenger yet. No cell moves.
+Director Z6, 11 December 2026. Map cell: **records and measurement**. Status: working; challenged once and not broken (attempt 1, below). No cell moves.
 
 ## Question
 
@@ -38,7 +38,7 @@ Program `programs/weak_records.py`, run `runs/run1/result.json`. It covers 84 ca
 Follow-up `programs/weak_records_followup.py` (`runs/followup_run1/result.json`), with its diagnosis written before the run:
 
 - **W1a, pass.** All three coins have unit gains, orthogonal columns and column norm² 2, for N ∈ {2,3,4,5,6,8,12}.
-- **W1b, pass.** The gains are roots of order lcm(2, N), and N-th roots exactly when N is even.
+- **W1b, pass.** The gains are ~~roots of order lcm(2, N)~~ lcm(2, N)-th roots of unity (what W1b tests is g^lcm(2,N) = 1), and N-th roots exactly when N is even.
 - **W8, pass.** At N = 6, ov² = (3/4)·w. The fringe is displaced as well as reduced, and a compensating phase would restore 7/8 at k − j = 2. A one-arc diagonal step is not a two-arc step, so W8 is tested as arithmetic only.
 
 Both programs were rerun in fresh directories, with byte-identical results.
@@ -47,10 +47,31 @@ At N = 6 the square gives P(S=0) for k − j = 0, 1, 2, 3, 4 as 1, 7/8, 11/16, 1
 
 ## What this shows, in scope
 
-- **A noisy record without putting in an overlap by hand.** A controlled coin of the class with gains of order lcm(2, N) writes, per copy, a record whose two states have overlap (1+w)/2. At N = 6 this is |ov|² = 3/4, the value of G6's product model (B = (√3/2)ⁿ per lost copy). The overlap comes from the gains of a class step and is not stipulated.
+- **A noisy record without putting in an overlap by hand.** A controlled coin of the class with gains ~~of order lcm(2, N)~~ that are lcm(2, N)-th roots of unity (attempt 1: not every gain has that order) writes, per copy, a record whose two states have overlap (1+w)/2. At N = 6 this is |ov|² = 3/4, the value of G6's product model (B = (√3/2)ⁿ per lost copy). The overlap comes from the gains of a class step and is not stipulated.
 - **The two reads differ at every carrier with k ≠ j.** The square fringe is (1 + Re ovⁿ)/2 with n = k − j copies left. The count is flat at 1/2. Undoing all copies restores P = 1 under the square only.
 - **The records are independent (a product over copies).** This reproduces G6's product case from a step of the class. It does not produce G6's correlated case, which its affine writer covers.
 - **The record is not a computational bit.** One copy's states (|0⟩+|1⟩)/√2 and (|0⟩+w|1⟩)/√2 have equal computational weights, read off the definition. The 3/4 accuracy is for the best (Helstrom) read of a rotated basis. This differs from G6's marks, which are 3/4 accurate as computational bits. There is no conflict with G6's statement that Hadamards and CNOTs alone cannot give a computational read of 3/4.
-- **Bounds of the check.** It was computed for k ≤ 4 and the six values of N listed. W3 is an identity in the field for each carrier computed. A proof for every k (the copies factor, so the S-coherence is the product of the k − j remaining overlaps) is immediate but is not written here as a checked statement.
+- **Bounds of the check.** ~~It was computed for k ≤ 4 and the six values of N listed. W3 is an identity in the field for each carrier computed. A proof for every k (the copies factor, so the S-coherence is the product of the k − j remaining overlaps) is immediate but is not written here as a checked statement.~~ The formula now holds for every k, N and j ≤ k, by the proof in attempt 1 below. The computations cover k ≤ 6.
 
 Same-family work; a challenger is owed. No laboratory correspondence (OP-09).
+
+## Challenger, attempt 1 (separated same-family agent, text only; not broken)
+
+The agent first answered a control (H|0⟩ read 0 with probability 1/2) and got it right. It then tested 168 carriers: N ∈ {2,…,7}, k = 0..6 and j = 0..k. Files are in `challenger/attempt1/`. Both of its programs were rerun here in fresh directories, with byte-identical results: `python3 -I chal.py result1.txt` and `python3 -I followup.py result2.txt`.
+
+**Proof of (a) for every k, N and j ≤ k (read and checked here).**
+1. After the writes, the state is (|0⟩|h⟩^k + |1⟩|u⟩^k)/√2, with h = (1,1)/√2 and u = (1,w)/√2.
+2. The undo coins are block-diagonal in S and act on different qubits, so they commute. On the S = 1 block, Wc*/√2 inverts Wc/√2, because Wc*Wc = 2I.
+3. After j undos, each undone copy is |0⟩ on both branches. The final H then gives P(S=0) = (1 + Re⟨h|u⟩^(k−j))/2, with ⟨h|u⟩ = (1+w)/2.
+
+The agent also checked two variants: undoing in reverse order (168/168) and undoing the last j copies instead of the first (126/126).
+
+**(b) The count rule always gives 1/2.** The last coin on S has every entry nonzero, so each path has one continuation to S = 0 and one to S = 1 (168/168).
+
+**Gaps found, all taken:**
+1. **Wording of (c).** "Gains of order lcm(2, N)" is false as worded: the gain 1 has order 1. Pc2 failed in 168/168 and is kept; Pc3 and Pc4 also failed and are kept (Pc4 was written after the run). Corrected to "lcm(2, N)-th roots of unity". They generate the group of those roots when k ≥ 1.
+2. **Equal priors.** The Helstrom accuracy in W6 assumes equal priors. They hold in the carrier, since S is split 1/2 and 1/2.
+3. **Normalisation.** The "inverse coin" means Wc*/√2, with every coin carrying a factor 1/√2. The programs use unnormalised coins and divide by the total.
+4. **Convention.** ov⁰ = 1, also at N = 2 where ov = 0.
+
+Same-family work: this reduces exposure but is not independent review.
