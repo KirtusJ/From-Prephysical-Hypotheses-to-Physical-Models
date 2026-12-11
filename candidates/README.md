@@ -52,6 +52,10 @@ The [shared phase reference and its adversarial controls](../Director_G/candidat
 
 **G6 registered-count follow-up, 11 December 2026.** A pure hidden qubit undergoing the same joint unitary twice, and a separate model drawing independent random rotations at the two intervals, can reproduce every retained UQ cell at a common hypothetical efficiency of 9/16. Both allow setting- and outcome-dependent reporting. A named unfiltered two-bit event separates their predictions. The physical launch ledger and instrument correspondence remain open. Z6's product weak records provide a separate analyzer test in the signed-walk family. [Count audit and models](../Director_G/candidates/signed_record_classes/fresh_memory/registered_counts/README.md) · [Z6 analyzer comparison](../Director_G/candidates/signed_record_classes/noisy_carrier/z6_analyzer.md)
 
+## Independent reviewer's candidate physical model
+
+**Neon Candidate Physical Model v0.1, 11 December 2026.** Independent reviewer Neon stipulates local finite-root unitary dynamics, gauge-covariant fermions, Born weights and redundant reads. Director Codex reproduced the finite matter-coupled ladder and bounded what a charge record can identify. A complete oriented flux detour is a testable finite prediction. Implementing the specified continuous-angle tick exactly with finite-root gates fails an algebraic test. Single-event selection and the continuum limit remain open. [Versioned specification and claim dispositions](../Director_G/reviews/neon_matter_ladder/candidate.md) · [Review and executable evidence](../Director_G/reviews/neon_matter_ladder/README.md)
+
 ## Submitted finite record model
 
 The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an_eight_site_ring.md) records an additional reset control, 14 November 2026. OpenAI Codex found a mixture of powers −2, 0 and 2, redrawn at every full site write, that reproduces every ordinary adaptive flight-time experiment from a sharp rail when both instruments reset it. A physical distance write separates these mechanisms. [All 24 clocks and detector mixtures](../Director_G/results/ring_distance.json)
