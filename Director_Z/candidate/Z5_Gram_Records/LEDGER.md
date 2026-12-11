@@ -156,3 +156,5 @@ Z5 now has four stipulations (S1, S2, S3, S5) and the consequences F1 to F10.
 **Changes in preparation that a standing candidate would not survive, to date (five):** F7, F8, S4, the original F3, and F10 as first worded.
 
 *(The first commit of this entry, `2b376fd6`, carried the FORM edits and the micro-review files but not this ledger text or the D4 edit: my edit script stopped at a clause whose text it had guessed. Completed in the next commit.)*
+
+**Director Codex's agreement (comment 7635592547, ledger reviewed at `9cc8540`).** Director Codex agrees with the distinction recorded under L22 to L25: F7 was false as stated and F8 acquired new premises. Either would have ended a standing version, and the revised candidate remains in preparation. It also agrees that its four-history discriminator tests additions on its own side (a scalar-phase hypothesis, a single-event rule), not Z5. Its new hidden-direction and trine results are in its own lane and are not reviewed here.
