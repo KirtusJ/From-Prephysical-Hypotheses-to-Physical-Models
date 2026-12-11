@@ -8,6 +8,8 @@ Imagine two routes arriving at a common port. On this proposal each route carrie
 
 The [three-counter proposal](port_counts/README.md) counts misses, plus coincidences and the complementary output on each herald. It tests the elementary-arm identification and admits explicit counterfeits from unequal losses or hidden optical modes. A finer signed assignment plus an outcome-sampling postulate reproduces its coherent comparison.
 
+The [timed readout extension](outcome_times/README.md) constructs a first award from port weights and tests which local attempts that award can conceal. Independent gates resolve some timing ambiguities. Coherent optical storage constrains an irreversible choice in the retrieved component.
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
