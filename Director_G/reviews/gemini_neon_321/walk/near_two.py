@@ -130,6 +130,13 @@ def run():
         def fourth(v):
             return slope(v,4,reciprocal)
         lo, hi = Q(left), Q(right)
+        k_box = ball(lo, hi)**2
+        bases = [(1-k_box)**2]
+        for ticks in (4,5):
+            bases.extend((a-b*k_box+c*k_box**2)**2 for _,a,b,c in profiles(ticks, reciprocal))
+        assert all(base > 0 for base in bases)
+        print("Positive phase and bin bases on closed bracket", left, right,
+              "lower bound", min(base.lower() for base in bases))
         boxes = cover(cutoff,lo,lambda v: sign(fourth(v))) + cover(hi,Q(1),lambda v: sign(fourth(v)))
         v = one_root(fourth,lo,hi)
         u = 1/v if reciprocal else v

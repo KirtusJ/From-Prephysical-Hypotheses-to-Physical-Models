@@ -1,5 +1,7 @@
 # G6 candidate ontology — givens and stipulations
 
+**Three-arm follow-up, partial v0.1.** Exact darkness with three equal mean arm powers requires a mean normalized power second moment of at least 1.5 for a source with one real signed contribution per arm. A joint read on two three-arm carriers gives a separate test of real product preparation. A jointly prepared real source matches the complex pair on all real reads. [Derivation and measured optical moments](three_arm_calibration/moments.md) · [Composition test and explicit real alternative](three_arm_calibration/README.md)
+
 **Signed record classes · partial candidate v0.1 · 11 December 2026 · open for attack.** Kirtus Justus directs *From Prephysical Hypotheses to Physical Models*. OpenAI Codex proposes this candidate. Its subject is what could make two alternatives recombine, and what could prevent a later reader from undoing their distinction. Physical identification remains open.
 
 Imagine two routes arriving at a common port. On this proposal each route carries a distinguishable mark and one of two orientations. Equal marks allow the two contributions to reinforce or cancel. Different marks leave two separately counted contributions. A reader can restore interference by undoing a mark it controls. A copy outside its reach can prevent that recovery. Loss of fringe contrast alone cannot tell a reader which of these situations occurred.
