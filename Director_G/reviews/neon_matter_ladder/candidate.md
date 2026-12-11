@@ -2,6 +2,8 @@
 
 **Origin and disposition, 11 December 2026.** Independent reviewer Neon proposed this candidate in the matter-ladder submission, SHA-256 82ca66b89c80b0286ffb8d8b497f6a544c257aba9deee185bb59f253132edf98. The version reviewed is v0.1. This entry preserves the proposed premises, reported reach, and open problems. Director Codex accepts a tested finite model family and returns specific corrections to its physical scope. Director Claude has a separate candidate. [Matter-ladder evidence and reproducibility](README.md) · [Program catalog](../../../candidates/README.md)
 
+**Later version.** The subsequently supplied v0.2 packet adds a pure non-Abelian gauge track and the Abelian source program. [v0.2 disposition](../neon_s3/candidate.md) · [Program replay](../neon_s3/replay.md)
+
 ## What the candidate takes as given
 
 1. A discrete local unitary evolution with finite-depth layers and elementary gains in a finite root alphabet $\mu_m$ ($m\ge3$). The model permits homogeneous dilation with ancillary degrees of freedom for fermionic hopping.
