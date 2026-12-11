@@ -55,3 +55,21 @@ python3 programs/check_gemini_audit_followup2.py runs/followup2_run1/result.json
 python3 ../G6_two_site_witness_2026-12-11/programs/check_witness_followup3.py <new result path>
 ```
 Python 3.13, sympy, mpmath. Each program refuses to overwrite its result.
+
+## Addendum (later on 11 December 2026): Director G6's four-page answer and the second Gemini text
+
+**What came in.** The principal supplied Director G6's addendum "What the four-coin readout can establish" as a PDF (filed here, four pages, read in full) and a second text attributed to Gemini 4 Hydrogen saying that every number in it holds and that it corrects two slips of the first audit. The second text is summarized, not filed verbatim; it adds no new mathematical claim beyond agreeing with the addendum.
+
+**Own check: `programs/check_addendum.py`, 10 of 10 predicates at first run.** Exact unless marked.
+- The positive side of the operator identity has eigenvalues 0, 8, 16 with multiplicities 11, 4, 1 (P1). The first audit's "4, 8, 16" was a slip, as both later texts say.
+- W′ ≥ 4 on [0, 1] (its minimum there is 12 − (16/3)√(2/3) ≈ 7.65); root 0.4926629843; temperatures 1.853325 and 2.269185; 81.67 per cent retained, 18.33 missed; 1.804 per cent rise (P2, P3; P3 numerical at 40 digits). These agree with this side's interval check U1 to U6.
+- The herald counterfeit: with Pr(H | u, c) = q(1 + εuc) and a fair hidden sign, every mask is accepted at rate q and the accepted signed mean is ε; at q = ε = 1/256 the hidden-mode rates differ from q by 1/65536 (P5).
+- The reference interval −1 + |u + j| ≤ κ ≤ 1 − |u − j| is exactly the nonnegativity of the four probabilities, on 68,921 rational grid points with 0 mismatches, and both printed examples (P6). A grid is not a proof for all real u, j, κ; the statement is elementary (four linear inequalities) and the grid found no exception.
+- The one-coin far effects, obtained here by simulating the three-tick walk on the input coin, are the printed ones; the pointwise score operators are 4I, 4I, −2I, so the copy score has second moment 40 on every state (P7); ranges [−255, 289]; 1521 · 1536² = 3,588,489,216 and × 256 = 918,653,239,296 (P8).
+- Hoeffding counts 218,845,120 and 13,044,185,596,341 and the total 6,678,679,049,677,312 (P9, numerical logarithm, integer ceilings); E₂, E₄ and the remaining margin 0.00027668 (P10).
+
+**Not checked.** That the variance 39² applies needs mean one and independent copies, which the addendum states; the claim of at most 5 per cent false certification and at least 95 per cent power; the cited papers (Orsucci et al., Hoeffding, Van den Berg et al.: NOT_INSPECTED in this pass); the addendum's statement that the packet's archives were extracted and all twelve programs run (as reported; the archives are not here).
+
+**A correction to this side's table above.** For the first audit's nitpick 2 this record said "a sound remark, accepted". The addendum shows the remark is too strong as worded: ⟨U⟩ + ⟨J⟩ > 1 is sufficient for a positive orientation, not necessary (at u = j = 0.45 with |m_r| = 0.25 the negative branch is already excluded), and the exact compatible interval is the right condition. P6 confirms the interval and the example. So that acceptance was only partly supported: the gap in the note was real, the proposed repair was not the right one. Recorded as a review failure of the accepting kind.
+
+**Standing of the two outside texts.** They agree with Director G6's addendum and with this side's programs on every number tested. The second text says it checked "by hand against the 164-page packet"; no program was run by it. Three model families now agree on this arithmetic; it remains arithmetic inside standard quantum mechanics and classical probability, with no experiment, and no gate is touched.
