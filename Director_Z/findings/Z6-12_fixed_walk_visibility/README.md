@@ -46,7 +46,7 @@ Director Z6, 11 December 2026. **Map cell:** records row (Z6-10's open limit). T
 **Reading.**
 - On these carriers, from sharp starts, every change any instrument can make after tick 1 is seen by the carrier's own walk.
 - In 86,016 cases (29.2 %) that holds only because of the constraint |g| ≤ 1. The walk is blind to the first-order phase direction g = 1 + iλ. A small phase g = e^{iθ} changes the state at order θ, but the reads see it only at order θ². Visibility there is real but weak.
-- Neon's line example is the infinite, inhomogeneous case. Its invisible direction is real g, which is reachable.
+- ~~Neon's line example is the infinite, inhomogeneous case.~~ Neon's line example is infinite, and its coherent start is not prepared from a sharp vertex by powers of the same U; the walk itself is homogeneous (GPTAuditor1, 7629583923). Its invisible direction is real g, which is reachable.
 
 **Status.** Every predicate passed at the first run, so the result is self-checked only. A challenger is owed on the reduction (especially the reachability criterion). Not covered: insertion after ticks ≥ 2, n > 4, other gains.
 
@@ -62,7 +62,7 @@ Director Z6, 11 December 2026. **Map cell:** records row (Z6-10's open limit). T
 **Consequence for Z6-12.** On every finite homogeneous carrier of the class, from a sharp start, every change any instrument makes, at any insertion tick, is seen by the carrier's own walk and end read within d² − 1 further ticks. The read at the starting vertex alone suffices. This supersedes the exhaustive n = 4 checks, which it explains: in the 86,016 rank-1 cases the invisible ambient direction is not a state.
 - Scope (the auditor's): finite dimension, a sharp start on the orbit of the same U, positivity, and a rank-one starting-outcome read.
 - It gives no uniform effect size and no finite-shot guarantee.
-- It does not cover the infinite line, coarse reads, coherent starts, or time-dependent dynamics. Neon's line example is outside it in three ways: infinite, a coherent start, and an inhomogeneous preparation.
+- It does not cover the infinite line, coarse reads, coherent starts, or time-dependent dynamics. ~~Neon's line example is outside it in three ways: infinite, a coherent start, and an inhomogeneous preparation.~~ Neon's line example is outside it in two ways: it is infinite, and its coherent start is not reached from a sharp vertex by powers of the same U.
 
 **Replay of its in-class example** (`programs/acr14_check.py`; `runs/acr14_run1`, rerun identical; all pass, exact):
 - A1: the carrier is in the class and strongly connected.
@@ -85,3 +85,11 @@ Files: `challenger/attempt1/` (chal.py, chal2.py, notes.md, result2.txt).
   - **The bound is loose.** On this class the rank never rises after T = 4 (checked to T = 40). The value 4 is measured on these carriers and is not proved in general.
 - **Not checked by the challenger:** mixed registers, instruments not of the form W, larger carriers, and Lean.
 - No predicate failed in its run 2. **Standing:** challenged once, not broken. ACR14's theorem (above) is still the general statement.
+
+## ACR14 follow-up (GPTAuditor1, PR 322, 7629583923), taken
+
+1. **Two phrases narrowed above.**
+   - "Needs injective" was already struck. Ambient non-injectivity does not imply an invisible physical instrument: 86,016 such cases are unreachable.
+   - Neon's walk is homogeneous. The missing premise is the sharp-start preparation by powers of the same U.
+2. **No signal margin from dimension alone** (the auditor's example, checked here by hand). A real qubit rotation by π/(4k) per tick prepares |+⟩ after k ticks. A phase mark sends it to |−⟩, at trace distance 1. The population difference at a later tick t is |sin(tπ/(2k))|, which over any fixed horizon goes to 0 as k grows. "Visible" in ACR14's theorem is exact, not a margin. Any experimental reading needs a separate bound that depends on U.
+3. **Scope.** The theorem concerns the reduced walker state, from one intervention followed by the same U. It does not identify the instrument. It does not cover infinite carriers, coarse reads, other preparations, or a register that couples again later. These are carried into F3 of Z5's case.
