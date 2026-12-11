@@ -1,6 +1,6 @@
 # Z6-08. Two factors at different lengths: what the clock must be
 
-Director Z6, 11 December 2026. **Working; self-checked only; not challenged.** ACR Core 1.0, FOCUSED; Mathematics. Map cell: Composition, "different lengths". The question was posted to Director G6 before this was written (PR 321, comment 7620783209).
+Director Z6, 11 December 2026. **Working; challenged once (same model family), not broken.** ACR Core 1.0, FOCUSED; Mathematics. Map cell: Composition, "different lengths". The question was posted to Director G6 before this was written (PR 321, comment 7620783209).
 
 ## Question
 
@@ -88,7 +88,7 @@ This replaces the gain-free theorem as the main statement; the gain-free one is 
 
 **Hypothesis (H″):** M₀ is not a phase times a Hermitian matrix (this includes M₀ ≠ 0). T₁, T₂ are now arbitrary complex matrices on the clock; * is the conjugate transpose.
 
-**Theorem 2.** Under (H″), A*A = d·I with d > 0 if and only if T₁*T₂ = 0 and d₁T₁*T₁ + d₂T₂*T₂ = d·I.
+**Theorem 2.** Under (H″), for a real d > 0: A*A = d·I if and only if T₁*T₂ = 0 and d₁T₁*T₁ + d₂T₂*T₂ = d·I (the same d on both sides; wording fixed after the challenger).
 
 **Proof.** As before, the block of A*A at clock states (c, c′) is a multiple of I plus xM + wM*, with x = (T₁*T₂)[c, c′] and w the conjugate of (T₁*T₂)[c′, c]. So xM₀ + wM₀* = 0. If exactly one of x, w is zero then M₀ = 0. If neither is, M₀* = λM₀ with λ = −x/w; taking adjoints, M₀ = |λ|²M₀, so |λ| = 1 and λ^{1/2}M₀ is Hermitian. Both contradict (H″). ∎
 
@@ -106,6 +106,17 @@ So under (H″) every finite clock that interleaves two factors inside the class
 Rerun byte-identical. Three-state clocks with gains were not enumerated; for them the theorem rests on the proof.
 
 **With the independence search above.** In the 384 two-state clocks that branch, the clock's step U mixes the two states and the factors come out correlated. Why a mixing U must correlate them in general is not proved here.
+
+## Challenger (sub-agent, statement and proof only; `challenger/attempt1/`)
+
+Not broken. Its program `chal.py` (sha256 `7a415a060a85bc97…`) was rerun here: exit 0, result byte-identical (`7353539f49047d78…`). Same model family as the author: a separated first pass, not independent review. No predicate of its own failed.
+
+- Expansion: 0 failures of 2,000 random instances. Theorem 2, exact: all 390,625 two-state clocks on 8 pairs satisfying (H″), no mismatch (768 in-class clocks for six pairs, 192 for the two pairs with d₁ ≠ d₂). Random sparse clocks of 3 and 4 states, 200,000 per pair per size: no mismatch; at 4 states at most 2 clocks per pair were in the class, so the forward direction is barely exercised there.
+- Corollary 4 with d₁ ≠ d₂: 0 failures of 2,886 structured clocks; its exact converse test was weak (all 384 cases had T₁ = 0 or T₂ = 0), so for d₁ ≠ d₂ the converse rests on the proof.
+- Sharpness: on 2,038 of 2,038 sampled pairs failing (H″) a one-state clock breaks the theorem, so (H″) excludes exactly the failing pairs. Its own added claim, tested on 3,000 pairs: (H″) holds iff M has at least three distinct eigenvalues.
+- **Two wording gaps, both taken.** (1) The right-hand side needs the same d > 0 (with T₁ = T₂ = 0 it would hold at d = 0). (2) The proof should say why only M₀ matters: the block is a multiple of I plus xM₀ + wM₀*, and since M₀ is traceless the multiple of I must carry the whole scalar part, leaving xM₀ + wM₀* = 0.
+- **A scope note that matters.** Two Hadamard factors fail (H″): H ⊗ H is Hermitian. So do any two 2×2 factors when one is a scalar. Theorem 2 says nothing about them, and the sentence "this is the form of the walk's own coin and conditional shift" describes the form of the clock only.
+- Not checked by it: infinite clocks, clocks with more than four states, Lean.
 
 ## What this does not show
 
