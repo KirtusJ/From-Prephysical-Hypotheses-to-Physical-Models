@@ -121,3 +121,25 @@ That is the "one-shot" the principal asked to prepare for. Recorded, with thanks
 **Builder 2 (same day).** Separated, same family; its input was the text before Director Codex's corrections. It proved S2 closure as an "if and only if" (SPECIFICATION, statement 1). Its proof was read here, and both programs were rerun in a fresh directory: `closure_iff.py` took 11 s, and the outputs are identical apart from the first line, which records the result path. Two predicates failed and are kept:
 - P4 (E2): a control that could not occur;
 - P3: its own extension guess, refuted by I ⊗ 2I.
+
+## Whole-case challenger, attempt 3 (11 December 2026)
+
+A separated first pass, same model family. Its input was the text before Director Codex's corrections. It answered its control first. Files are in `challenger_whole/attempt3/`. `chal3.py` was rerun here with its absolute paths rewritten to a fresh directory: 1.3 s, result byte-identical. Runs 1 and 2 timed out and are kept. **No kill reported.**
+
+| # | Target, quoted | Verdict | Answer |
+|---|---|---|---|
+| L26 | MAP "F8 (exponent restrictions, given S3)" | WOUND (stale wording) | aligned with FORM and ANSWERS |
+| L27 | S4 "carries no definite value … not assumed to come from one joint distribution" | **S4 shown to assert nothing.** By the letter of CANDIDATE_PROCESS an empty stipulation is a KILL on a standing candidate. Z5 is not standing | S4 withdrawn. Its content is the derived statement F10 (G4/f10_hidden_assignment; exact; n odd; F6's calibration) |
+| L28 | ANSWERS "every history at an end vertex leaves its own orthogonal record" | WOUND (wording) | "walker end vertex" |
+| L29 | the arrow-of-time row, SILENT, stating a consequence | WOUND (wording) | restated |
+| L30 | "W" used for two things | WOUND (notation) | the controlled step is renamed G |
+| L31 | F6's K undefined (challengers 2 and 3) | WOUND (definition missing) | K defined in FORM F6 |
+| L32 | S2 closure, F2 at odd N, F7's example, F9's numbers, F3 (105 qualifying, 0 unseen), the record-count reading (P6), tallies | HELD | — |
+
+**Changes in preparation that a standing candidate would not survive, to date:**
+- F7, refuted as worded (W5);
+- F8, a changed claim (L24);
+- S4, empty (L27);
+- the original F3, REFUTED_IN_SCOPE (O6).
+
+Z5 now has four stipulations (S1, S2, S3, S5) and the consequences F1 to F10.

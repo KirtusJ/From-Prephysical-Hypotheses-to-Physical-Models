@@ -17,4 +17,4 @@
 
 **What it does not do.** It does not say why adding comes before weighing, why one result happens rather than another, why positions are what we look at, or anything about space, time, gravity or matter. Each of those is written down as SILENT, so that no answer is invented later.
 
-**How it can fail.** Any of its five stipulations can be shown empty, contradictory or false inside the program, or any listed consequence can be refuted. Either way, the candidate is abandoned the same day.
+**How it can fail.** Any of its ~~five~~ four stipulations (the fourth, "no hidden assignment", turned out to assert nothing; it is now a consequence) can be shown empty, contradictory or false inside the program, or any listed consequence can be refuted. Either way, the candidate is abandoned the same day.

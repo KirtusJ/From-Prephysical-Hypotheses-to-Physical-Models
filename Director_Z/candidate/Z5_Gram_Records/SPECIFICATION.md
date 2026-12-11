@@ -36,11 +36,11 @@ Each statement is given with its hypotheses in the form its proof uses. Proofs a
 
 1. **Closure** (S2). If A is a class step of degree d_A and every C_x has degree d_C, then (A ⊗ I)·Σ_x |x⟩⟨x| ⊗ C_x is a class step of degree d_A·d_C. *Proof:* each entry is a single product; then X*X = d_A·d_C·I (G4 O5).
    *Strengthened by builder 2 (`builder_whole/attempt2/`; proof read here; both programs rerun, identical apart from their path line):* **if and only if.**
-   - (A ⊗ I)W, and likewise W(A ⊗ I), is a class step with gains in μ_M exactly when every C_x is a class step with gains in μ_M and all the C_x have one degree.
+   - (A ⊗ I)G, and likewise G(A ⊗ I), with G the controlled step of S2 (renamed from W, which names the walker factor in D3; challenger 3, wound 5), is a class step with gains in μ_M exactly when every C_x is a class step with gains in μ_M and all the C_x have one degree.
    - So S2's "one degree" clause is necessary, not only sufficient.
    - Lemma: a square matrix with entries 0 or of modulus 1 and Y*Y = DI already has D non-zero entries in every row and column. So D1's count clause follows from its other two clauses.
    - Corollary: a walker-controlled register permutation is always in the class.
-   - (A ⊗ B)W needs every B·C_x to be in the class with one degree. Common-degree C_x are not enough: A = I, B = C₀ = C₁ = H gives I ⊗ 2I.
+   - (A ⊗ B)G needs every B·C_x to be in the class with one degree. Common-degree C_x are not enough: A = I, B = C₀ = C₁ = H gives I ⊗ 2I.
    - Computed only at N = 2, |R| ≤ 3, M ∈ {2, 4}. The proof is general.
 2. **F1.** Z6-10 Theorem B.
 3. **F2.** Z6-10 Theorem C, on an even vertex set. Lean C1, C2, O1.

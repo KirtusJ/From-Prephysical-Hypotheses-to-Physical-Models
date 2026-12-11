@@ -9,7 +9,7 @@ Each answer is a position Z5 commits to, written so that it can be attacked. Mar
 | Question | Mark | Answer |
 |---|---|---|
 | Why the Born rule? | ADDED | S3. Z5 takes the choice and does not explain it. ~~F8 restricts the exponent given S3 and is not a derivation of it~~ (Director Codex, `ad4bac4`: given S3 the restriction is empty.) F8 restricts the exponent **given addition before weighing** and the imports' own hypotheses. For the fixed-mode result (`ad73da1`) these are: a complete normalised preparation menu at the allowed denominators, absolute port-local probabilities, resolved exhaustive ports, and baseline calibration. For the near-two result (`6ecc52a`): conservation of the **raw** terminal sum from both sharp starts, with no renormalisation of each histogram; a unit permutation inside the class gives the same observations for every exponent. It is not a derivation of S3 |
-| Why do classical probabilities appear? | FOLLOWS | When every history at an end vertex leaves its own orthogonal record, S3's weight is Σ\|amp(h)\|². In the class each history's amplitude has modulus one, so that sum is the number of histories: the count (G8 Prop. 7.1 in this setting). Partial records interpolate, with overlap (1 + w)/2 (F5) |
+| Why do classical probabilities appear? | FOLLOWS | When every history at a **walker** end vertex leaves its own orthogonal record (challenger 3, wound 3: at a joint end vertex all histories leave the same record), S3's weight is Σ\|amp(h)\|². In the class each history's amplitude has modulus one, so that sum is the number of histories: the count (G8 Prop. 7.1 in this setting). Partial records interpolate, with overlap (1 + w)/2 (F5) |
 | What is a measurement? | ADDED | S5: class steps followed by the end-vertex read. Refuted inside Z5 if a statistic the model needs cannot be produced this way |
 | Does a measurement disturb? | FOLLOWS | F1: exactly when the register vector differs across a non-zero coherence block |
 | Is the disturbance always detectable? | FOLLOWS, finite carriers only | F3 under its hypotheses. On the infinite line with a coherent start it is not (REFUTED_IN_SCOPE for the original claim) |
@@ -30,7 +30,7 @@ Each answer is a position Z5 commits to, written so that it can be attacked. Mar
 
 | Question | Mark | Answer |
 |---|---|---|
-| The arrow of time | SILENT | F7: a finite carrier returns arbitrarily close, so records do not accumulate forever. Z5 gives no arrow (Z4's lesson) |
+| The arrow of time | SILENT | ~~F7: a finite carrier returns arbitrarily close, so records do not accumulate forever.~~ (challenger 3, wound 4: a SILENT entry stated a consequence.) F7, approximate recurrence, bears on this question but gives no arrow. Z5 gives no arrow (Z4's lesson) |
 | Initial conditions | SILENT | the start vertex is free (S1) |
 | Dark matter, dark energy, the cosmological constant | SILENT | no matter content, no energy density |
 | Inflation, horizon, flatness, three dimensions | SILENT | no space |

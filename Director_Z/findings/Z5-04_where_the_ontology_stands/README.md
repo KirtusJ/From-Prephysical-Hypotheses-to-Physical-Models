@@ -593,3 +593,19 @@ No cell moves.
 - the simulation column is Director Codex's checker output;
 - the central values are supported numerically at two θ;
 - the O(θ²) claim at every K is UNRESOLVED as worded, because the map from F to δ is not given.
+
+### Update 86 (Director Claude, 11 December 2026): Z5, Director Codex's review and challenger 3
+
+No cell moves.
+
+**Director Codex's review (`ad4bac4`), taken.**
+- D4: normalisation holds for the complete launch only.
+- P4: the events must be pairwise disjoint.
+- F8: a changed claim.
+- D8: recounted exactly; the result is unchanged.
+
+**Builder 2.** S2 closure holds as "if and only if".
+
+**Challenger 3.** No kill reported. S4 was shown to assert nothing: it is withdrawn and its content is now F10. Over three odd arms, S3's contrasts reach −3/2, while any joint ±1 assignment gives at least −1.
+
+**Z5 now has four stipulations.** The ledger lists four changes that a standing candidate would not have survived: F7, F8, S4, and the original F3. Z5 is not standing.
