@@ -66,6 +66,22 @@ So the finite clock of G1 branches at every tick, remembers only which factor mo
 
 **The reading that survives.** ~~Two factors sit at different lengths in one carrier of the class only on a schedule that is fixed in advance, or on one that is recorded in full by the clock.~~ That sentence holds for gain-free clocks only. A clock with one sign is a coin: two states suffice, different orders of advance add as amplitudes, and two factors that never meet come out **correlated** from a sharp product start. In this construction "different lengths" inside the class costs either a full record of the order, or the factors' independence. A clock in the class that branches, keeps finitely many states and leaves the factors independent was not found here and is not excluded.
 
+## The open point, decided for two clock states (`programs/clock_indep.py`)
+
+Question left by the section above: is there a finite clock in the class that branches and leaves the factors independent given the clock state? Exhaustive over all 390,625 two-state clocks with arc gains in {0, 1, −1, i, −i}, for one pair of four-vertex factors of degree 4 (one returns to a multiple of the identity after 6 steps, the other not within 64). Definitions of "branches" and "independent to depth 6" are in the docstring; independence is tested exactly, from both clock starts, by the 2×2 minors of the integer weight table at each clock state. Rerun byte-identical.
+
+| | | |
+|---|---|---|
+| I0 | both factors in the class, d = 4 | Pass |
+| I1 | control: the alternating fixed schedule is in the class, does not branch, is independent | Pass |
+| I2 | control: the last-mover clock is in the class, branches, is not independent | Pass |
+| reported | clocks in the class | 768 of 390,625 |
+| reported | of those, branching | 384 |
+| reported | **branching and independent to depth 6** | **0 of 384** |
+| reported | not branching, and independent | 256 of 384 (the other 128 put the clock itself into superposition with two arcs of one label, and are not independent) |
+
+So for two clock states, these gains and this pair of factors: **no clock in the class both branches and keeps the factors independent.** This is one pair of factors, one clock size and a start at one vertex; it is a finite search, not a theorem. Three clock states with gains (5¹⁸ clocks) were not searched. A general argument is not on file: a sketch (given the clock state, the amplitude is Σₖ ψ¹ₖ ⊗ ψ²ₙ₋ₖ · τₖ(c), a product only if one k survives at each clock state for factors whose iterates are independent) suggests why, and is not checked.
+
 ## What this does not show
 
 - Clocks whose arcs depend on the factors' vertices are outside the model. Clocks with gains are outside the theorem, and the section above shows its corollaries fail for them.

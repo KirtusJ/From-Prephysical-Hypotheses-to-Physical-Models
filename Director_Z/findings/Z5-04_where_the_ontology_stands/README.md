@@ -235,3 +235,7 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
+**Update 38, 11 December 2026 (Z6).** Z6-08, the point Update 37 left open, for two clock states: of 390,625 clocks with gains in {0, ±1, ±i}, 768 are in the class, 384 of those branch, and none of the 384 leaves the two factors independent given the clock state (one pair of four-vertex factors, depth 6, exact). A finite search, not a theorem; three clock states not searched. Composition: sharpened, not moved.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
