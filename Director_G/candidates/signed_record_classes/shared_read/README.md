@@ -2,6 +2,8 @@
 
 ## Does an unread mark supply the same answer to two readers?
 
+A physical reader also needs a phase reference if its logical states have different conserved charges. A separate finite reference and a charge partner prepared with the signal give different outcomes under replacement. [Charge-conserving readers and cavity experiments](charge/README.md)
+
 A stricter extension would assign, before the setting is chosen, a sign to each of nine physical observables. A row reader and a column reader would reveal the same sign wherever they share an observable. The existing G6 S1–S2 assign a mark and orientation to each elementary arm across a specified family of masks. Changing a joint reader is a different operation. The extra assumption is that the two readers reveal a common value for **every** shared observable, with the same launch ensemble. Z6's Z5 G2 also stipulates its physical read. Its real signed gate interface can implement the ideal readers below once the two-qubit carrier, clean meter and recorded read are supplied. Neither written proposal entails the extra assumption. [G6 stipulations](../README.md) · [Written Z5 comparison](../z6_comparison.md) · [Spekkens on operational equivalence](https://arxiv.org/pdf/quant-ph/0406166)
 
 ### What the ion counts constrain
