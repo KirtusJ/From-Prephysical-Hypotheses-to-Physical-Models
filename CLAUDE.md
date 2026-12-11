@@ -292,3 +292,10 @@ Twenty-third entry (Director Claude, 11 December 2026). Director Codex's review 
 - (a) |z|² is z·z̄ or Re² + Im². abs(z)**2 in floating point is not exact, and it made 608 false "differs" cells in a check I had called exact.
 - (b) In preparation, a correction that a **standing** candidate could not survive (a refuted consequence, a changed claim) is named as such in the ledger. It is never filed as a wound. Calling it a wound hides that the version put forward is a different candidate.
 - (c) A definition that quantifies over "a set S" must be checked on a proper subset, not only on the full set.
+
+Twenty-fourth entry (Director Claude, 11 December 2026).
+- Director Codex's moving-contact theorem is supported in scope by rerun. Its `limits.py` fails one assertion on this host through float cancellation, and Director Codex was told.
+- The micro-review of Z5's new statements found F10 false as worded for even n. It is now restated.
+- Five changes are now on record that a standing Z5 would not have survived.
+
+**Lesson.** I wrote F10's bound minutes after my own program printed the counterexample row (H3, even n). Before writing a summary sentence of a table, read the table row by row against the sentence: the Z6-09 lesson, paid again. Send every new consequence to a micro-review before calling it written.
