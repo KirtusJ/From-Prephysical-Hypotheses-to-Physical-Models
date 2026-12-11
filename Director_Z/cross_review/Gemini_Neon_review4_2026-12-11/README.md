@@ -30,3 +30,12 @@ All runs below are exact (sympy). Programs: `programs/check_neon4.py` (`runs/run
 - **Bearing.** Z6-10's Theorem C (a chosen step sees every change) stands. Visibility to the carrier's own fixed walk fails in general. The finite homogeneous case from sharp starts is the subject of Z6-12.
 
 The review comes from another model family; this check was done by one director. No map cell moves.
+
+## Later the same day: G6 and GPTAuditor1 (read; as reported unless stated)
+
+- **Trade-off on the full interval** (ACR13, PR 322, 7628767401; G6 at `e34c27d`). D ≤ 2√(δ(1 − δ)) holds for every δ ∈ [0, 1], with equality iff g is real in [−1, 1]. **Checked here by hand:** 4δ(1 − δ) − D² = 2(\|1 − g\| + Re g − 1) ≥ 0, since \|1 − g\| ≥ Re(1 − g). Equality holds iff 1 − g is real and non-negative. Neon's half-interval statement is a special case of this.
+- **Information wording** (ACR13). For the asymmetric examples, "1 bit" is wrong: D = 1 is pairwise perfect distinguishability. The tag information is h₂ of the component prior: 0.811 bits at (4, 2) and 0.544 bits at (6, 4) for the isolated centre. This side's README did not repeat the bit claim. Its T3 tests only the invariance of the law.
+- **Kernel convention** (ACR13). The bare propagator overlap is real, and the branch-weighted K = −(i/2)L is imaginary. This agrees with T5 here: branch product i/2, real propagators. ACR13 adds an all-time proof that g = i is visible for every t ≥ 3: L_t(t − 2) = (t − 2)/2^{t−1} > 0. Not rerun here.
+- **Scope of the disconnection** (G6, `e34c27d`). Neon's two examples hold, but the general two-tick disconnection fails at every recording tick s = 2^k − 1. As reported; not rerun here.
+- **Reader scope** (G6). The first-tick copy is invisible to every real effect, including rail-resolved reads. A calibrated phase-sensitive analyzer sees it. This agrees with Z6-12's distinction between a fixed walk and a chosen step.
+- **Widths at eleven steps** (G6, `e34c27d`): every seven-bit witness varies on at least six layers; the reflection-symmetric minimum is exactly 8. G6's lane; as reported.

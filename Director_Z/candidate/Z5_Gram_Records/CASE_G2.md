@@ -65,6 +65,11 @@ Taking S1 to S5 as true, these follow. Each is a result already on file, not new
 - **The character class and the measure on classes (rule row, second and third choices):** not chosen by Z5. A later stipulation will be needed and must be marked.
 - **Correspondence (OP-09):** none. No prediction of Z5 bears on a laboratory without it.
 
+## 4a. Inputs received after draft 0 (to be carried into G3)
+
+- **Calibration scope of S4's test** (ACR13, PR 321 7628568207; G6 `e34c27d`). The real mixture ρ_R = (3I − J)/6 = Re(ρ_Q) matches every real symmetric effect of the cube-root state, so it matches every balanced-pair read. It is the fluctuating-strength source. S4's test therefore stands only with per-preparation strength calibration, as written. G6 adds that a real *joint* source matches every real measurement on the complex pair, which bears on composition. The G3 challenge map must list this as a first objection to S4: a real model with a richer source law can imitate every real read.
+- **F3** (Z6-12): its challenger has not reported yet.
+
 ## 5. Material changes from the starting position and from Z4
 
 - **From Z4:**
