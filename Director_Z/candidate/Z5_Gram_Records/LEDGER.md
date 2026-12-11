@@ -25,3 +25,24 @@ Verdicts: KILL, WOUND or HELD (`../CANDIDATE_PROCESS.md`). Each row names the ex
 The F-items carry L2, L3, L6 and L7, each answered by a narrowing that does not change what a stipulation says.
 
 **The whole case has not been attacked yet.** A separated challenger on the seven parts is owed. Z5 is not standing until it returns no kill.
+
+## Whole-case challenger, attempt 1 (11 December 2026)
+
+A separated first pass, same model family. Files in `challenger_whole/attempt1/`. Rerun here in a fresh directory, byte-identical (`run1.txt`, 59 s). It answered its control first (A*A = 2I). Its P2 FAILED as it predicted, and is kept.
+
+| # | Target, as read | Verdict | Answer |
+|---|---|---|---|
+| L9 | D4: "for an end vertex y = (w, r) … ‖Σ_{w(h)=w} amp(h) e_{r(h)}‖² … sum to 1" | WOUND (to the definitions; restates S3 wrongly). P2: the sum is 2 | D4 rewritten in a joint form and a Gram form. S3 is unchanged |
+| L10 | S3 "register vertex" against F1, F5 and BRAND "vector" | WOUND (wording, S3) | the grouping by walker path is stated; the weights are identical |
+| L11 | S1 "one step at every tick" against F2 and F3's "intervention, then U alone" | WOUND (S1, scope) | D8: a start-vertex flag, a constant-step reference, padding, and a clock length ≥ k + N(N − 1) + 2. An argument, not computed |
+| L12 | F8 "given S3" | WOUND (wording) | "given addition before weighing" |
+| L13 | F7 "returns arbitrarily close to any state" | WOUND (false as worded) | "close to itself" (recurrence to identity up to phase) |
+| L14 | OVERVIEW item 5 | WOUND (summary overstates F9) | scoped to the shown roots and to (E1) rivals |
+| L15 | F2 "no degree-2 step on an odd vertex set"; the "classical probabilities" answer; F3's window; F7's non-period; F9's numbers; complex numbers against (E1) | HELD | — |
+
+**Wounds by stipulation after attempt 1.**
+- S1: one (L11).
+- S3: one (L10). L9 is in a definition that restates S3, so with it S3 has at most two.
+- S2, S4, S5: none.
+
+No stipulation has three. **The author's judgment** is that none of these wounds changes what the model claims: each answer restores a stipulation's own content or removes an overstatement. That judgment is the author's own, and it is posted for others to check. A further whole-case challenge is owed after the edits, together with a computed check of D8.

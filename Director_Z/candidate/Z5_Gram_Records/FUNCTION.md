@@ -26,7 +26,7 @@ E8's first version was sized wrongly and stopped before it wrote a result. It is
 | P1 | Every class preparation compared in balanced pairs has Σ K ≥ −n/2 (F6) | one class instance below −n/2 |
 | P2 | A walker-controlled instrument is invisible iff its register vector is constant on every non-zero coherence block (F1) | a class instrument violating either direction |
 | P3 | On a finite homogeneous carrier with the stated start, the launch-vertex read sees every change within N(N − 1) + 1 ticks (F3) | a change that is invisible in that window |
-| P4 | No third-order interference (I₃ = 0) for any three events, with records (E8 for n ≤ 5; for all n by the quadratic identity) | a class event triple with I₃ ≠ 0 under S3, which would mean S3 was mis-stated |
+| P4 | No third-order interference (I₃ = 0) for any three events, with records (E8 for n ≤ 5; for all n by the quadratic identity) | ~~a class event triple with I₃ ≠ 0 under S3, which would mean S3 was mis-stated~~ (challenger: this cannot fail given S3.) P4 is a **check of the statement of S3**, not a prediction that could fail. It would fail only if the weight in use were not quadratic |
 | P5 | The class contains networks outside the reach of every (E1) real model (F9) | an error in E3, E4 or E5, or a flaw in the certificate's or Proposition 1's argument |
 | P6 | Records in k copies under the Hadamard family need action on all k (F4) | a recovery inside C(k, E) acting on fewer copies |
 
