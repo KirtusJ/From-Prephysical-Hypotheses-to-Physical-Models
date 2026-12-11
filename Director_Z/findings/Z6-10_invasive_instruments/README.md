@@ -103,7 +103,7 @@ The agent answered its control first and correctly (H*H = 2I). Its program `chal
 
 *Proof.*
 1. The diagonal blocks are unchanged: P_x ρ′ P_x = d_r P_x ρ P_x, because ⟨C_x r₀|C_x r₀⟩ = d_r. So some entry (u, v) with u and v at different positions changes, by Δ ≠ 0.
-2. After B, the unnormalised weight at u is ρ_uu + ρ_vv + 2 Re(g·ρ_{uv}′), with the sign convention fixed by B. The two diagonal terms scale by d_r, so the difference from d_r times the read without the instrument is 2 Re(g Δ).
+2. After B, the unnormalised weight at u is ~~ρ_uu + ρ_vv + 2 Re(g·ρ_{uv}′), with the sign convention fixed by B~~ ρ_uu + ρ_vv + 2 Re(g·ρ_{vu}) (row u of B is (1, g); corrected after challenger C1). The two diagonal terms scale by d_r, so the difference from d_r times the read without the instrument is 2 Re(g Δ_vu), and Δ_vu is the conjugate of Δ_uv.
 3. One of g = 1 and g = i makes this non-zero.
 4. The blocks on the other pairs do not touch u.
 5. B and H have two unit gains per column and orthogonal columns, so the step is in the class. ∎
@@ -124,4 +124,14 @@ The agent answered its control first and correctly (H*H = 2I). Its program `chal
 **Scope.**
 - The step that reveals the change is chosen after the instrument and depends on it. It is not the carrier's own fixed step: run1's P5 found one read of the fixed walk at which no instrument was visible.
 - For a vertex set of odd size, no degree-2 class step exists. Two columns of such a step share zero or two rows, so the vertices pair up. Theorem C does not cover that case.
-- Theorem C is proved by the director only. A challenger is owed.
+- ~~Theorem C is proved by the director only. A challenger is owed.~~ Challenged once (attempt C1, below); not broken.
+
+**Challenger C1 (separated same-family agent; text only; `challenger/attemptC1/`).** The agent answered its control first and correctly (|1+i|² = 2). Its program was rerun here in a fresh directory with `python3 -I chal.py`: exit 0 in 217 s, byte-identical result.
+
+- **Result.** No break.
+- **Step 2's index is ρ_vu, not ρ_uv.** P2b, the step as first written, failed 2,638 times and is kept. P2, with ρ_vu, has 0 failures. The conclusion is unaffected: over g ∈ {1, i} both forms reach a non-zero Re or Im of a non-zero Δ.
+- **Wording gap.** The statement should carry ‖C_x r₀‖² = d_r for every x, which step 1 uses. That condition is in the definitions but not in the statement; it is taken.
+- **Odd size, proved by hand.** Two columns with exactly one shared row have an inner product equal to one unit-modulus term, which is not zero. So no degree-2 step exists on an odd vertex set.
+- **Odd size, checked by enumeration.** 3×3: 0 of 1,953,125 matrices qualify. This used Python complex values, which are exact for these entries but are a float type. 5×5: 0 found by integer backtracking.
+- **Random instances.** 189 qualified; 0 failures of the conclusion.
+- **Not checked.** Registers of dimension above 2; n ≥ 8; Lean.

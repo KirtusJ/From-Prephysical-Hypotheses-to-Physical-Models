@@ -402,3 +402,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 The criterion is equality of the register *vectors* across every non-zero coherence block. For Theorem A: count instruments leave one another's marginals unchanged, but their outcomes can be correlated, so "independent" is narrowed to "non-disturbing in marginals". Both examples were checked by hand here. G6 records the exact controls on its side. The sentences in Updates 61 and 63 and in Z6-10 are struck and corrected. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 65, 11 December 2026 (Z6).** Z6-10 Theorem C was challenged once and not broken. One index in its proof was wrong: ρ_vu, not ρ_uv. The failing form is kept, and the conclusion is unaffected. A stated hypothesis was added: the register norm d_r at every x. The odd-size claim (no degree-2 class step exists on an odd vertex set) is proved by hand and confirmed by enumeration at 3×3 and 5×5. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
