@@ -7,10 +7,9 @@ prior = Path(__file__).resolve().parent.parent / "neon_gauge_contact"
 positive_modes = runpy.run_path(str(prior / "check_valley_scattering.py"))["positive_modes"]
 
 
-def run(theta, q0, width, center, steps, length, K=0.0, reverse=False):
+def run(theta, q0, width, center, steps, length, K=0.0, reverse=False, chi=np.pi/2):
     q = 2*np.pi*np.fft.fftfreq(length)
     c, s = np.cos(theta), np.sin(theta)
-    chi = np.pi/2
     a = positive_modes(K/2+q, theta)
     b = positive_modes(K/2-q, theta)
     seed = (np.exp(-((q-q0)/width)**2/4-1j*q*center)[:, None, None]

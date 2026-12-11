@@ -34,16 +34,21 @@ def main():
             if x == 0:
                 first_comm=max(abs((diags(omega**g[:,i])@w-w@diags(omega**g[:,i])).data)
                                .max(initial=0) for i in range(L))
+            if x == 2:
+                # The checker has now applied both disjoint even bonds.
+                even_comm=max(abs((diags(omega**g[:,i])@w-w@diags(omega**g[:,i])).data)
+                              .max(initial=0) for i in range(L))
         err=w.getH()@w-eye(len(configs))
         max_commutator=max((abs((diags(omega**g[:,x])@w-w@diags(omega**g[:,x])).data)
                             .max(initial=0)) for x in range(L))
         print('undressed bonds',undressed,'dimension',len(configs),'physical',physical.sum(),
               'unitary error',abs(err.data).max(initial=0),'1-bond commutator',first_comm,
-              'full-step max local commutator',max_commutator)
+              'full-even-layer commutator',even_comm,'full-step max local commutator',max_commutator)
         if not undressed:
-            assert max_commutator<1e-13
+            assert even_comm<1e-13 and max_commutator<1e-13
         else:
-            assert np.isclose(first_comm,np.sqrt(1.5)) and max_commutator > .1
+            assert np.isclose(first_comm,np.sqrt(1.5)) and np.isclose(even_comm,np.sqrt(1.5))
+            assert np.isclose(max_commutator,np.sqrt(3)/2)
 
 
 if __name__=='__main__':

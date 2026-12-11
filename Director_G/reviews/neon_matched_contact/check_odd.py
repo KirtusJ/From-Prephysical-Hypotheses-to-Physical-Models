@@ -17,7 +17,7 @@ def symbolic_resolvent():
     assert sp.factor(actual-expected)==0
 
 
-def spectrum(n,theta,chi,parity,reverse_bond=False):
+def spectrum(n,theta,chi,parity,reverse_bond=False,total_momentum=0.0):
     # Cell j is signed relative coordinate r=x1-x2=2j+parity on a 2n-site ring.
     c,s=np.cos(theta),np.sin(theta)
     C=np.array([[c,-1j*s],[-1j*s,c]])
@@ -34,6 +34,8 @@ def spectrum(n,theta,chi,parity,reverse_bond=False):
     basis=np.array(embedding).T
     columns=basis.reshape(n,4,-1)
     step=np.einsum("ij,njk->nik",np.kron(C,C),columns)
+    step[:,0] *= np.exp(1j*total_momentum)
+    step[:,3] *= np.exp(-1j*total_momentum)
     step[:,1]=np.roll(step[:,1],1,axis=0)
     step[:,2]=np.roll(step[:,2],-1,axis=0)
     seed=2 if reverse_bond else 1
