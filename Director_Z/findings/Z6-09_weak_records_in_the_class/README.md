@@ -112,3 +112,20 @@ Its replacement wording is adopted:
 > The count is flat, while the square follows the phase-sensitive expression. They differ at the stated port precisely when Re(ov^(k−j)) is nonzero.
 
 At N = 6, n = 3 the overlap is ov³ = 3√3 i/8, which is non-zero but has zero real part. This is coherence hidden from the stated port, not a lost record. A phase-sensitive read reveals it. G6 reports (comment 7625798514) that a two-successor analyzer gives 25/32 under the square. Checked by hand here: with sixth-root gains the best value of Re(g·ov³) is (3√3/8)(√3/2) = 9/16, and (1 + 9/16)/2 = 25/32. G6's 621-case replay is not run here.
+
+## Lean (formalizer, separated same-family agent; rerun here)
+
+`lean/Z609.lean` (SHA-256 d417cbc8…dbd6) was built with Lean 4.19.0 and the Mathlib of `/root/lean/mathlib_v419`. It has not been checked under the 4.12.0 edition toolchain. The parent rerun of `lake env lean Z609.lean` exits 0 in 11 s (`lean/rerun_parent.log`). Every declaration depends only on propext, Classical.choice and Quot.sound, and the file contains no `sorry`. The formalizer's first two runs failed on tactics only, never on statements; run 1 is kept as `lean/Z609_run1_failed.lean`.
+
+| Lean | Statement (exact text in the file) | Role in this note |
+|---|---|---|
+| L1 | ∑ over x : Fin n → Fin 2 of (∏ star h(xᵢ))(∏ u(xᵢ)) = (∑_b star h(b) u(b))ⁿ | product states have overlap ovⁿ |
+| L2 | with h = (1,1)/√2 and u = (1,w)/√2, ∑_b star h(b) u(b) = (1+w)/2 | one copy's overlap |
+| L3 | if ∑ normSq a = ∑ normSq b = 1, then ∑ normSq((a+b)/2) = (1 + Re ∑ star a·b)/2 | the fringe after the final coin on S |
+| L4_re | Re(((1 + e^{2πi/N})/2)ⁿ) = cos(π/N)ⁿ·cos(nπ/N), for every N | |
+| L4 | for 2 ≤ N, Re(ovⁿ) = 0 ↔ (N = 2 ∧ n > 0) ∨ (N even ∧ n mod N = N/2) | G6's and ACR11's correction, proved for every n |
+
+**Correspondence.**
+- These lemmas formalise the algebraic steps. The step that undone copies return to |0⟩ on both branches (Wc*Wc = 2I) is the challenger's argument (attempt 1); it is read here and not formalised.
+- L4 holds for all N ≥ 2 and every n, which strengthens the computed check G1 (N ≤ 12, n ≤ 2N).
+- L3 states the amplitude as (a+b)/2, which is H/√2 on an evenly split S, as the brief specifies.

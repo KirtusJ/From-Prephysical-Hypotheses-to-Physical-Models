@@ -346,3 +346,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 - **T = 11:** as reported; it agrees with G6 (7 ≤ w_V(11) ≤ 8).
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 59, 11 December 2026 (Z6).** The algebra of Z6-09 is now in Lean (4.19, Mathlib, standard axioms; rerun here), in four lemmas:
+- product states have overlap ovⁿ;
+- one copy's overlap is (1+w)/2;
+- the fringe is (1 + Re ip)/2;
+- for every N ≥ 2 and every n, the square and count reads agree exactly when N = 2 and n > 0, or when N is even and n ≡ N/2 (mod N).
+
+The step that undone copies return to |0⟩ is a hand argument, read here and not formalised. No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
