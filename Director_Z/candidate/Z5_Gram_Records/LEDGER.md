@@ -48,3 +48,16 @@ A separated first pass, same model family. Files in `challenger_whole/attempt1/`
 No stipulation has three. **The author's judgment** is that none of these wounds changes what the model claims: each answer restores a stipulation's own content or removes an overstatement. That judgment is the author's own, and it is posted for others to check. A further whole-case challenge is owed after the edits, together with a computed check of D8.
 
 **Follow-up to L11 (same day).** D8 was computed in `G4/d8_clocked_intervention/`. The setting was N = 4, k = 2, with 40 sampled fourth-root walker steps and 14 record maps: 560 cases. All 560 are in the class. Flag 1 reproduces "instrument, then U alone" exactly on the walker. 462 of the 462 qualifying cases are seen by the launch-vertex read within N(N − 1) + 1 ticks. Dropping the clock-length condition breaks the construction in 462 of 462 cases. This is sampled, not enumerated; L11 stays a wound with an answer that has been computed in one family.
+
+**Builder, whole case, attempt 1 (same day).** A separated positive arc from the same model family. Files are in `builder_whole/attempt1/`. It answered its control first.
+
+Rerun here in a fresh directory: `d8_check.py` took 4 min 4 s and `d8_followup.py` exited 0. Both are byte-identical to the builder's (`13f93aec…`, `8cc03951…`).
+
+It proves **D8′** (SPECIFICATION D8, follow-up). Its proof steps (a) to (e) were read here; no gap was found.
+
+Predicates:
+- P1, P2, P3: 63 of 63 qualifying cases out of 75; the hypothesis was tested first.
+- P4 FAILED as worded (it over-claimed to t = k+L+1) and is kept.
+- P6 FAILED as worded (a control that was not forced) and is kept; it was replaced by P6b, 10 of 16.
+
+Effect on L11: the wound's answer is now proved in general. The bound printed in D8 was stronger than needed, and that is recorded beside it.

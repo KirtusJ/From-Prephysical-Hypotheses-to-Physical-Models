@@ -17,6 +17,16 @@
   - **L ≥ k + N(N − 1) + 2**, so that the instrument block does not recur inside F3's window. Within the window, the walker's reduced state then evolves by U alone.
 
   F2's "step chosen after the instrument" is a setting-controlled block in the same way. This is an argument written after the challenge and not yet computed.
+
+  *Follow-ups, same day.*
+  - **Computed** (`G4/d8_clocked_intervention/`) in one sampled family.
+  - **Strengthened by the builder** (`builder_whole/attempt1/FINDINGS.md`, proof read here, both programs rerun byte-identical). This is **D8′**.
+    - It holds for general N, walk degree d, instrument degree d_C, register size and root-of-unity gains.
+    - The instrument block has two completions of degree d·d_C: (i) instrument then walk in one tick; (ii) instrument alone, with a padding copy of the walker carrying the walk's degree.
+    - The clocked step is in the class, of degree d·d_C.
+    - For k+1 ≤ t ≤ k+L the walker's state is U^{t−k} Φ_f(σ_k) U^{−(t−k)} under (i), and the same with one tick fewer under (ii).
+    - So **L ≥ max(k+1, N(N−1)+2) suffices** for F3's window. The bound L ≥ k + N(N−1) + 2 above is sufficient but not needed.
+    - Necessity of L ≥ k+1 is conjectured, with witnesses only.
 - **D7, Source cut.** In a network, a tick t_s at which the joint state factors as a product of source states and local auxiliaries, independently of the settings once the setting registers are factored out. It is printed for E5 (PR 324) and is by construction for E3. Product sources are a property of the run, not a stipulation.
 
 ## 2. Statements
