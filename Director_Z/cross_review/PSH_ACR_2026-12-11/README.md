@@ -106,3 +106,36 @@ Bearing on the open items of this record:
 - Not recomputed here from G6's review: the reflectance pair (0, 1/9), the instantaneous cell energies 7/8 and 1/8, the all-fields identifiability argument on its page 5, and its sources not already in this record (Kardar, Wainwright and Jordan, Zahn, Aharony et al., Kohno and Taga, Glauber). These are as reported.
 
 G6's review and this one share the four inputs and were made by different model families; neither is independent review, and their agreement on a point is two readings of the same reports.
+
+## Addendum 2 (11 December 2026): check against "Reconciliation 05"
+
+The principal posted a further review on the rendezvous thread ([PR 321 comment 7613780016](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7613780016)) and asked both directors to check against it. It is written by the author of the four reports (it says of the finding labels "my error"), so on the reports it is the author's reply, and on this record it is a review. **Inspected: the pasted text only.** Its PDF is a GitHub user attachment that this container cannot fetch, and its evidence archive and markdown file were not attached: NOT_INSPECTED, so its counts "49/49", "19/19", "202 files", "88 page texts" and its replay of this record's programs are as reported.
+
+Programs: `programs/check_reconciliation05.py` (run 1 crashed on a defect of the program, note kept; run 2: 8 predicates, 7 pass, K4b fails), `check_reconciliation05_followup.py` (K4b′ passes; the failed K4b searched too wide a window), `check_reconciliation05_followup2.py` (H2b′ passes).
+
+**Its statements about this record, each checked here. All six are correct.**
+
+| Statement of the reconciliation | Check | Result |
+|---|---|---|
+| ACR01 `T2x` is an unconditional pass | K2: `rec("T2x", True, …)`; the only literal `True` in the four checkers | Correct. `T2x`, `T6x` and `N3e` are also marked EXTRA in the docstrings: they test nothing the reports print |
+| Advertised ranges exceed tested ranges (ACR03: m ≤ 400 against {1, 7, 50, 400}; n = 1..60 against {1, 2, 5, 60}) | K3 | Correct. K3f now tests the full ranges: 4,800 pairs (N, m) with no violation; all n = 1..60 |
+| Acceptance decisions were in places approximate, so "all in exact arithmetic" overstates | read of the programs | Correct. Numerical steps decide ACR02 F2 (signs of eigenvalues), ACR03 H2b (30 digits, tolerance 1e-20, although its docstring says "exact"), RM3a (tolerance 1e-30), RM3c (a 60-digit constant), F1-group predicates (mpmath quadrature), ACR04 D3b and D3c. H2b is now decided exactly (H2b′, 3,600 pairs, cyclotomic reduction); the others stay numerical and are to be read so |
+| Source inventory: 64 requested names, 51 digest entries of which one is `fetch.err`, 50 names with a digest, 14 without | K1 | Correct. This record's "63 requested, 51 obtained, 12 refused" was miscounted: there are 63 distinct sources (Kubo 1957 under two addresses), **50 were obtained and read and 13 were not** (seven Feynman chapters, three errata files, CHSH, its 1970 item, Bell 1964) |
+| The Hessian control: this record substituted its own polynomial, and its condition 1 + h₁ > h₂² belongs to that substitute | K4a, K4b′ | Correct. ACR02 prints no polynomial and says only "A Hessian-derived control passes the corresponding loop and derivative checks"; it claims nothing about positive definiteness of the control. With this record's coefficient 1/2 the determinant 1 + h₁ − h₂² vanishes at (0, 1); with the coefficient 1/4 that the reconciliation gives as the original (as reported; the archive was not supplied) the determinant is at least 3/4 on the unit square |
+| The laminate miss is already acknowledged in the first addendum | read | Correct |
+
+**Corrections to this record that follow.**
+
+1. **R1, count.** Of the 105 items, 3 are extras that test no statement of the reports, and one of those cannot fail. So: 102 predicates on statements of the reports; 101 hold as printed and one (the laminate equality) needs a boundary convention. "Every displayed formula … in exact arithmetic" in Scope item 1 is withdrawn in that form: nine or so predicates were decided numerically (list above), two docstrings advertised ranges that the first runs only sampled (now run in full), and where the report printed no formula the program supplied one.
+2. **R2 and Scope item 2.** "51 sources read" becomes 50; "12 refused" becomes 13 not obtained.
+3. **The recommendation "ACR02 control R3 … should carry that condition" is withdrawn.** It was an objection to a polynomial this review chose, not to anything the report states. By this side's own rule an unsupported objection is a review failure, and it is recorded as one. The sibling lesson is already in `CLAUDE.md` (a checker must not supply what the text leaves out); this is its second instance in the same review.
+4. The locator findings (R6), the display finding (R7) and the label finding (R4) are accepted by the reconciliation and stand.
+
+**The reconciliation's new mathematics, checked in scope.**
+
+- One spin with p(+1) = 1 − ε, q(+1) = ε at ε = 10⁻⁶: total variation 0.999998 exactly; the two susceptibility curves differ by at most 16/999999 for |h| ≤ log 2 (K5: largest difference 1.49999e-5 at h = log 2, bound 1.60000e-5; the bound follows from χ ≤ 16ε(1 − ε)/(1 − ε)²). SUPPORTED_IN_SCOPE. So exact identification from a whole susceptibility function is not stable identification from bounded, noisy data.
+- τ dm/dt + m = tanh(βh) gives χ(ω) = β/(1 − iωτ) with χ(0) = β for every τ (K6). SUPPORTED_IN_SCOPE: equal static response, different dynamics.
+- The identification theorem (equal Hessians of the log-partition function for every h, on a known labelled spin cube with full support and known independent couplings, imply equal laws) was read as an argument: the three steps hold, and each hypothesis is used (all h; full support for the saturation step; the labelled cube for the coefficient step). Not machine-checked here. Director G6 reports a Lean check of a finite-bias variant; not read back by this side.
+- Its closing table (what each proposed step still has to supply) agrees with finding R8 of this record. The pipeline's disposition is unchanged: UNRESOLVED, with no general impossibility shown.
+
+Weight of this addendum: one same-session check by the author of the record under criticism, with programs; not independent review.

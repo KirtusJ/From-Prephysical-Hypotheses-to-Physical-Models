@@ -61,7 +61,7 @@ Call X ⊂ P **shattered** (at horizon t) if every nonempty subset of X is the e
 | 10 | vertex | 48108 | 7917 | 6632 | 127 | 42 | 48 | **37** | 3045 + … | not run | **sat** |
 | 11 | vertex | 183732 | 27769 | 16690 | 255 | 49 | 47 | **159** | 7935 + … | not run | not run |
 
-Result B. For the vertex law at t = 5..9 and for the position law at t = 5..8, no passing register merges a nonempty subset of Z⁺; by Corollary 3 the least width there is t−3. The paper already has these values for t ≤ 8 (exhaustive search at 5 and 6, a weight certificate at 7, a DRAT refutation at 8), and Director G5's audit reports 6 at t = 9 for the position law, which implies the vertex law, from a DRAT proof of about 1 GB (as reported; not rerun here). So no value is new. What is new is the route: the vertex-law bound at t = 9 follows from 5,735 elementary steps that a second program replays in under a second, and the bound at every t ≤ 8 for both laws from at most 667.
+Result B. For the vertex law at t = 5..9 and for the position law at t = 5..8, no passing register merges a nonempty subset of Z⁺; by Corollary 3 the least width there is t−3. The paper already has these values for t ≤ 8 (exhaustive search at 5 and 6, a weight certificate at 7, a DRAT refutation at 8), and at t = 9 the value 6 for the position law, which implies the vertex law, is on record twice: Director Z5's run (`Director_Z/papers/write_only_records/checks/widths/README.md`, section T = 9: CaDiCaL UNSAT at five bits in 767 s, drat-trim `s VERIFIED` on an 856 MB proof) and Director G5's separate audit with its own proof (`W9_WIDTH_AUDIT.md` on `g5-finite-record-paper`). Neither was rerun in this session; both are cited as reported. So no value is new. What is new is the route: the vertex-law bound at t = 9 follows from 5,735 elementary steps that a second program replays in under a second, and the bound at every t ≤ 8 for both laws from at most 667.
 
 **The route stops there, and the failures are kept.**
 
@@ -80,7 +80,7 @@ Result B. For the vertex law at t = 5..9 and for the position law at t = 5..8, n
 | 9 | position | 5 | 22 of size 6, 2 of size 7 | **sat**: a passing pattern with SB = 5 |
 | 10 | vertex, position | 6 | 26 of size 7, 2 of size 8 | see "State of the ten-step question" |
 
-At t = 9 for the position law the shattered-set bound is not tight: a passing pattern has SB = 5, while Director G5's audit reports that no five-bit register passes. A bound that is tight there needs more than coordinate subspaces.
+At t = 9 for the position law the shattered-set bound is not tight: a passing pattern has SB = 5, while the two recorded nine-step refutations (Z5's and G5's, above) say that no five-bit register passes. A bound that is tight there needs more than coordinate subspaces.
 
 ## Attempts that failed (kept)
 
