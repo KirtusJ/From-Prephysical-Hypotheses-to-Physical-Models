@@ -51,9 +51,24 @@ So within this model and under (H): two factors sit at different lengths in one 
 
 No predicate failed. That is nine first-run passes, which on this side's record is a reason for suspicion, not comfort: the theorem's proof is four lines and the program tests it only on clocks of two and three states and on ten small factors. Corollary 3 concerns infinite clocks and rests on the proof alone, with K7 as one instance.
 
+## Self-challenge the same hour: a sign on the clock removes the conclusion (`programs/clock_gain.py`)
+
+The theorem is not claimed for clocks with gains. This run shows that the restriction is essential, and it changes how the result should be read. Predicates were fixed before the run; rerun byte-identical.
+
+| | Statement | Outcome |
+|---|---|---|
+| G1 | Two clock states; factor 1 always sends the clock to state 0; factor 2 sends it to state 1, with a minus sign when it leaves state 1. For every ordered pair of the listed factors with d₁ = d₂, of any kind, the joint step is in the class with d = 2d₁ | Pass, 42 of 42 pairs |
+| G2 | With d₁ ≠ d₂ that clock is not in the class | Pass, 58 of 58 pairs |
+| G3 | Norm kept for n = 1 to 6 (predicate). Reported: is the end law over (x₁, x₂), given the clock state, a product? | Norm: pass. **Not a product**: at n = 2 and clock state 0 the table of weights is [[9, 1], [1, 1]] (of 16 in all, with [[1, 1], [1, 1]] at state 1); its determinant is 8. The same at n = 6. (The program printed determinants as floats; the entries are integers and 9·1 − 1·1 = 8 decides it) |
+| G4 | All 6,561 two-state clocks with entries 0, 1, −1, for the pair (H2, H2): how many are in the class, how many have a state with two arcs in, how many have X ≠ 0 | 128 in the class; 96 with two arcs into a state; 32 with X ≠ 0 (expected and flagged before the run: this pair has M₀ Hermitian, and with signs X = −Xᵀ is allowed) |
+
+So the finite clock of G1 branches at every tick, remembers only which factor moved last, and stays in the class. Corollaries 1 to 3 are **false for signed clocks**. With real or complex gains the case split of the proof gives a weaker first half only: X = 0 is forced when M₀ is not a phase times a Hermitian matrix, and nothing forces one arc in.
+
+**The reading that survives.** ~~Two factors sit at different lengths in one carrier of the class only on a schedule that is fixed in advance, or on one that is recorded in full by the clock.~~ That sentence holds for gain-free clocks only. A clock with one sign is a coin: two states suffice, different orders of advance add as amplitudes, and two factors that never meet come out **correlated** from a sharp product start. In this construction "different lengths" inside the class costs either a full record of the order, or the factors' independence. A clock in the class that branches, keeps finitely many states and leaves the factors independent was not found here and is not excluded.
+
 ## What this does not show
 
-- Clocks whose arcs depend on the factors' vertices, or carry gains, are outside the model. A gain on a clock arc multiplies T by a phase; the proof's sign argument (x, y ≥ 0) then fails, so the theorem is **not** claimed for them.
+- Clocks whose arcs depend on the factors' vertices are outside the model. Clocks with gains are outside the theorem, and the section above shows its corollaries fail for them.
 - More than two factors; factors that interact.
 - "Independent instruments" (the other half of the cell) is untouched.
 - Nothing here is a statement about a laboratory (OP-09).

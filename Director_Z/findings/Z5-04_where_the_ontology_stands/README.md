@@ -231,3 +231,7 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 
+**Update 37, 11 December 2026 (Z6). Correction to Update 36 within the hour.** A self-challenge of Z6-08 with a sign on the clock's arcs: a two-state clock that remembers only which factor moved last is in the class for every pair of listed factors of equal degree (42 of 42), branches at every tick, and gives a joint end law that is not a product (weights 9, 1, 1, 1 of 16 at two ticks from a sharp product start). Update 36's sentences about a fixed schedule or a full record hold for gain-free clocks only. Reading for the composition cell: in this construction, holding two factors at different lengths inside the class costs a full record of the order or the factors' independence; a finite branching clock that keeps them independent is neither found nor excluded. Composition: sharpened, not moved.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
