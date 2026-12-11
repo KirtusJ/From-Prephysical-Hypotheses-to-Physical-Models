@@ -11,3 +11,23 @@
 **Experimental grounding and limits.** Luican and colleagues inferred local twist from the moiré period and velocity from Landau-level spectroscopy. They observed angle-dependent slowdown and reported breakdown of the massless-Dirac spectral fit at their smallest angle, about 1.16 degrees. This supports the use of a calibrated local spectral probe and identifies a regime where its inference fails. Their measurements did not establish the predicted 2/3 counterflow coefficient. [Luican et al.](https://arxiv.org/pdf/1010.4032)
 
 **Flatness depends on the model.** Tarnopolsky, Kruchkov and Vishwanath impose vanishing same-sublattice interlayer tunneling in the chiral continuum model. Their connection between vanishing Dirac velocity and exact flatness uses the extra structure of that Hamiltonian. Neon's lattice and Floquet work would require its own symmetry, momentum-dependent spectrum and observable to support an analogous conclusion. None of these material results identify a prephysical ontology. [Tarnopolsky et al.](https://arxiv.org/pdf/1808.05250)
+
+## Momentum-shell convergence and the counterflow coefficient
+
+**ACR disposition.** The finite counterflow at a co-flow zero survives increasing the momentum cutoff in the equal-tunneling, unrotated-cone model. Its first-shell coefficient 2/3 shifts to approximately **0.538546** in units of the bare Dirac velocity. These calculations use graphene's three momentum transfers and layer-resolved current operators. Extending this result to a QCA requires specifying analogous couplings and readouts. The momentum-space construction and first-shell approximation follow [Bistritzer and MacDonald](https://arxiv.org/pdf/1009.4203). An independent continuum study reports the first velocity zero at alpha approximately 0.605. [Hejazi et al.](https://arxiv.org/pdf/1808.01568#page=3)
+
+Shell depth counts hops from the central momentum on the momentum-space honeycomb. Each momentum carries two sublattice components. The two depths giving the most different conclusions can both be solved algebraically. At depth one, co-flow vanishes at alpha squared = 1/3. At depth two, with u = alpha squared, the analytic doublet has projected co-flow (1 - 5u + 7u²)/(1 + 4u + 13u²). Its numerator is strictly positive because 28 times that numerator equals (14u - 5)² + 3. At u=1/3 it gives **1/34**. The second shell removes the first shell's zero; the third restores a crossing. A cutoff comparison using only the first two depths would misclassify the effect.
+
+![One-shell and two-shell signed Dirac slopes](shells.svg)
+
+| Shell depth | Momenta | Co-flow zero in alpha, bracket 0.50 to 0.70 | Counterflow there, units of bare velocity |
+|---:|---:|---:|---:|
+| 1 | 4 | 0.57735027 | 0.66666667 |
+| 2 | 10 | None on the analytic doublet | — |
+| 3 | 19 | 0.58450870 | 0.54811692 |
+| 4 | 31 | 0.61150644 | 0.53691066 |
+| 6 | 64 | 0.60514407 | 0.53853435 |
+| 8 | 109 | 0.60510069 | 0.53854563 |
+| 10 | 166 | 0.60510059 | 0.53854565 |
+
+[The exact symbolic calculation](two_shell.py) verifies the zero-mode equations at every node, their common normalization and the two-dimensional co-flow matrix. [Lean 4.19](TwoShell.lean) independently checks the cleared polynomial identity. [The numerical sweep](shells.py) builds the full shell graph, projects the currents into the zero modes, brackets the crossing and checks both slopes by independently diagonalizing the perturbed Hamiltonians. The plotted one- and two-shell curves are evaluated at three couplings by [the native PCP-OS program](shell_guest.c), ELF hash e8aba024ae53233007695268aeb81fca8fa4c1072c68621a98157f534a640078. The larger eigensystems, symbolic calculation and Lean checks ran on the host. Agreement across cutoffs supplies numerical convergence evidence. A rigorous infinite-cutoff error bound, sample-specific material parameters and a laboratory counterflow measurement remain open.
