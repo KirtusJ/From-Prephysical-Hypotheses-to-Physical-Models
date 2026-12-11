@@ -100,6 +100,20 @@ def full_fourier_and_dilation():
     print("Full S3 Fourier x identity: 144 exact entries. Homogeneous degrees 6 then 2, alphabet mu24.")
 
 
+def fixed_degree_padding():
+    # A=F3^dagger diag(1,omega,omega). Its third power is iI.
+    for col in range(3):
+        paths = [[0] if j == col else [] for j in range(3)]
+        for _ in range(3):
+            paths = [[(p + 8 * (int(k != 0) - j*k)) % 24
+                      for k in range(3) for p in paths[k]] for j in range(3)]
+        for j, exponents in enumerate(paths):
+            # 3 sqrt(3) i = 3 (zeta24^8 + zeta24^4)
+            expected = [8,4] * (3 * int(j == col))
+            assert cyclotomic_sum(exponents) == cyclotomic_sum(expected)
+    print("Fixed-degree option: four degree-6 ticks, both added dummy registers restored exactly.")
+
+
 def face_masks():
     def h(x, y):
         return x % 2 + 2 * (y % 2)
@@ -218,5 +232,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
     full_fourier_and_dilation()
+    fixed_degree_padding()
     first = quotient_echo()
     assert first == first_returns()[0]

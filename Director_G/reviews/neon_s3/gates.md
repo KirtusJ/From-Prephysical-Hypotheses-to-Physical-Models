@@ -12,7 +12,16 @@ A homogeneous tick of degree d has entries 0 or ζₘᵏ/√d, with the same d t
 
 In the r column, rows 0, 1 and 2 are 1/√6, ω/√3 and ω²/√3. Their ratios give both ω and √2 in K. For necessity take L = lcm(24,m). If 3 does not divide m, the Chinese remainder theorem gives an automorphism of ℚ(ζ_L) fixing ζₘ and conjugating ω. If 8 does not divide m, choose an exponent equal to 5 modulo 8 and 1 modulo the odd part of L. It fixes ζₘ and negates √2 = ζ₈ + ζ₈⁻¹. Both divisibilities are therefore necessary. The argument uses the complex ratios themselves. A ratio of absolute values alone would give a weaker condition. [Cyclotomic Galois group](https://math.stanford.edu/~conrad/121Page/handouts/cyclotomic.pdf)
 
-For sufficiency start from the submitted factorization with F₃ before the two binary mixers. Absorb diagonals and use U₁ = T D_end (I₂ ⊗ F₃ ⊗ I_scratch), U₂ = D_end T D_mid. Every column and row of U₁ has six distinct paths. F₃ chooses k and the binary router preserves k while splitting parity at k=0 or splitting the scratch at k≠0. U₁ has degree 6 with μ₂₄ phases. U₂ has degree 2 with μ₈ phases. Their product equals the full Fourier transform tensored with scratch identity on all 144 entries. Thus any multiple of 24 suffices. This is a two-layer time-dependent schedule. A time-independent repeated update or a rule requiring the same degree across ticks has extra conditions. Counting only the two binary mixers omits F₃. Indeed two degree-2 ticks have at most four input coordinates in each output row, while the trivial-irrep Fourier row has six.
+For sufficiency start from the submitted factorization with F₃ before the two binary mixers. Absorb diagonals and use U₁ = T D_end (I₂ ⊗ F₃ ⊗ I_scratch), U₂ = D_end T D_mid. Every column and row of U₁ has six distinct paths. F₃ chooses k and the binary router preserves k while splitting parity at k=0 or splitting the scratch at k≠0. U₁ has degree 6 with μ₂₄ phases. U₂ has degree 2 with μ₈ phases. Their product equals the full Fourier transform tensored with scratch identity on all 144 entries. Thus any multiple of 24 suffices. Counting only the two binary mixers omits F₃. Indeed two degree-2 ticks have at most four input coordinates in each output row, while the trivial-irrep Fourier row has six.
+
+**A common degree across time.** On an extra qubit and qutrit let A = F₃† diag(1,ω,ω). Direct multiplication gives A³ = iI. Apply four stages, with factors ordered as link plus original scratch, dummy qubit, dummy qutrit:
+
+1. U₁ ⊗ I ⊗ I
+2. U₂ ⊗ I ⊗ A
+3. I ⊗ H ⊗ A
+4. −i I ⊗ H ⊗ A
+
+Each stage has degree 6, the dummy registers return exactly, and every primitive phase is in μ₂₄. A four-position clock can cycle these four transformations in a single time-independent degree-6 unitary, returning a sharp initial clock value after four applications. This gives an upper bound with explicit extra registers. If only the logical unitary channel matters and discarding a fixed independent scratch output is allowed, the first two stages alone with a sharp dummy qutrit also give that channel at degree 6.
 
 ## Exact electric gates without the full Fourier transform
 
