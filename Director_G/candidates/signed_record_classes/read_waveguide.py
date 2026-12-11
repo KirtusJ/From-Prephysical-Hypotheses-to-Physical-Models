@@ -96,6 +96,24 @@ def common_shutter_bound(power, amplitude_cap=0.017):
             "grid_max_W": float(samples.max()), "upper_enclosure_W": float(upper.max())}
 
 
+def check_phase_table_23(cycles):
+    """Resolve the two beta entries in Table 1 using the zero-sum phase plane."""
+    cosines = np.array([contrasts(*differences(row)) for row in cycles])
+    if np.any(np.abs(cosines) > 1):
+        raise ValueError("Cannot take a real principal phase in a retained cycle")
+    angles = np.arccos(cosines)
+    signs = np.array([[1, b, c] for b in [1, -1] for c in [1, -1]])
+    totals = angles @ signs.T
+    branch = np.argmin(np.abs(totals.mean(axis=0)))
+    if not np.all(np.argmin(np.abs(totals), axis=1) == branch):
+        raise ValueError("The minimum-shift phase branch changes within this dataset")
+    signed = angles * signs[branch]
+    projected = np.cos(signed - signed.mean(axis=1, keepdims=True))
+    return {"branch_BC_CA_AB": signs[branch].tolist(), "n": len(cycles),
+            "beta_direct_mean_sd": [float(cosines[:, 1].mean()), float(cosines[:, 1].std(ddof=1))],
+            "beta_projected_mean_sd": [float(projected[:, 1].mean()), float(projected[:, 1].std(ddof=1))]}
+
+
 def check_shutter_inversion():
     true = np.array([[1.0, .4, -.2], [.4, 1.4, -.3], [-.2, -.3, .8]])
     for leak in [0, .013, -.012, .009 + .008j]:
@@ -156,6 +174,8 @@ def main():
             "pooled_common_shutter": common_shutter_bound(kept.mean(axis=0)),
             "pooled_unequal_shutter_control": unequal_shutter_control(raw[keep]),
         }
+        if temp == "23":
+            report["temperatures"][temp]["phase_table_crosscheck"] = check_phase_table_23(kept)
     print(json.dumps(report, indent=2, ensure_ascii=True))
 
 
