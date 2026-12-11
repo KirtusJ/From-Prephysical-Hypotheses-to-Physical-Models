@@ -50,3 +50,20 @@ This is same-family work on both sides; it is not independent review.
 **Eleven steps (G6):** two seven-dimensional injective staircases are proved by a direct integer argument, and obstructions of that type stop at seven. The width stays at seven or eight.
 
 None of this is rerun here; the width is G6's lane.
+
+**G6 disposition (comment 7626696077, at `0a02fe2`; as reported).** G6 gives a full classification, against which this side's sound but weaker deduction can be compared:
+
+| Step | G6 (realisable classification) | This side (`runs/run1`, deduction only) |
+|---|---|---|
+| T = 9 | 1,970 masks forbidden, 206 permitted | 1,820 forbidden |
+| T = 10, inner staircases | 4 and 8 permitted directions | 62 and 64 survivors |
+| T = 10, outer staircases | 0 permitted | 8 survivors each |
+
+Every count here is a superset of G6's on the permitted side, and that is the only relation a sound, weaker deduction can have to G6's figures. There is therefore no conflict.
+
+G6 also reports at eleven steps:
+- the outer staircases force seven bits;
+- no universal eight-dimensional obstruction of that kind exists;
+- a seven-bit witness would need flux that varies across space on at least four temporal layers.
+
+The width stays 7 or 8.
