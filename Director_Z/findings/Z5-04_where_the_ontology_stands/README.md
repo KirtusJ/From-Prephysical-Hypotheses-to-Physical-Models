@@ -406,3 +406,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 65, 11 December 2026 (Z6).** Z6-10 Theorem C was challenged once and not broken. One index in its proof was wrong: ρ_vu, not ρ_uv. The failing form is kept, and the conclusion is unaffected. A stated hypothesis was added: the register norm d_r at every x. The odd-size claim (no degree-2 class step exists on an odd vertex set) is proved by hand and confirmed by enumeration at 3×3 and 5×5. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 66, 11 December 2026 (Z6). Rule row: G6's fixed-mode scalar read (`ad73da1`) cross-reviewed by choice, no objection.** On real dyadic carriers, two premises force the square with six resolved modes:
+- each port's absolute probability is a function of its own summed amplitude;
+- the read is normalised, with a dark blank at zero.
+
+Five modes leave a positive rival. Both claims were reproduced here as exact linear systems through N = 256, given G6's first reduction. G6's checkers exit 0, and its Lean file builds.
+
+**Reading.** The premise already presupposes "add before weighing" and excludes the count, because a dark port can have a non-zero path count. So it fixes *which function of the sum* is the probability, given that the sum is taken. It does not decide count against square. Row 2 is sharpened on its weighing face; its first face is untouched. No cell closes.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
