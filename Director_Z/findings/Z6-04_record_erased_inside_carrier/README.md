@@ -2,6 +2,8 @@
 
 **Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record; self-checked only; nothing here is issued. No gate is passed.
 
+**Wording (after ACR07's point on Z6-03).** "Inside the carrier" here means only that the register is a set of vertices of the same digraph; no formal criterion distinguishes that from a register beside it.
+
 **Map cell.** "Records and measurement" ([Z5-04](../Z5-04_where_the_ontology_stands/README.md)). The cell lists as missing "no finite apparatus inside the carrier" (Z6-03, Proposition 5: a finite carrier has no part that only receives).
 
 **The question.** Director G6's identification limit ([record](../../cross_review/G6_four_tick_loop_2026-12-11/README.md)) says that for every statistic of the walker alone, a hidden register that the walk only writes and reads behaves as a classical variable. Telling it apart takes an operation on the register itself. Does a finite carrier of the paper's class hold such a register and such an operation, and does the end-vertex read then separate a coherent record from a copied one, and the count from the square?
@@ -54,9 +56,21 @@ No search for corrections was made. The laboratory statements bear on this recor
 
 It gives no reason for the carrier to contain R, or for its coin to act on R. It does not explain why the read is the end vertex, nor select the square. It says nothing about a register that grows (a finite carrier cannot keep a record forever: Z5-03, Z6-03 Proposition 5), and nothing about a laboratory.
 
+## Challenger
+
+A separated challenger (same model family) worked from the sections "Construction" and "Results" only; it was stopped from writing report files, and its report is in its hand-back message, copied to `challenger/REPORT.md`.
+- Control: weight 1/4 at (S, R, A) = (0, 0, 0) in b, which is the author's value.
+- No claim broken; all 48 (variant, start) cases checked.
+- Exhaustive search over small variants of the same style: 4 ranges, 191,936 qualifying pairs in all. The count never separated a copied record from an uncopied one. A control class that is not a copy does separate (8,208 cases), so the search can see a difference.
+- Two wording gaps, accepted:
+  1. E3, E9′, E5 and E10 hold for **sharp starts at phase 0**. From other phases P(xor = s₀) is 1/2.
+  2. E6's "identical end statistics" means **the law of (S, A, R)**, since variant c has an extra qubit and period 5.
+
+Rerun here: `z604check.py` in a fresh directory, result byte-identical (`challenger/rerun_by_director/`). The two search runs were not rerun.
+
 ## Standing
 
-Working. Self-checked only; no challenger yet (entered in the review queue). Not in Lean: the claims are finite exact computations; no general theorem is stated.
+Working. Challenged once by the same model family: no break, two wording gaps. Not in Lean: the claims are finite exact computations; no general theorem is stated.
 
 ## Commands
 

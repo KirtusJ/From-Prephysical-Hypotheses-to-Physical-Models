@@ -10,7 +10,7 @@
 
 The definitions and the five propositions are in [`challenger/STATEMENT.md`](challenger/STATEMENT.md), which is the text the challenger was given. In short: on the Hadamard half-line x ≥ 1, the arc that would lead to site 0 leads instead to the root of a binary tree with gains +1.
 
-1. The carrier is norm-preserving of degree two, with gains ±1 and out-degree two: it is in the class the paper treats, except that it is infinite.
+1. The carrier is norm-preserving of degree two, with gains ±1 and out-degree two: it is in the class the paper treats ~~, except that it is infinite~~ (G10's Setting allows a finite or countable vertex set; the qualifier was wrong, corrected after ACR07). The normalized step U = A/√2 is an isometry (U\*U = I) and not onto: (1, +) has no predecessor, so UU\* ≠ I. It is not a closed unitary dynamics on this vertex set.
 2. One read of the end vertex at time t gives the statistics of a measurement "at site 0?" repeated at every tick: the square weight at depth k of the tree is the probability that the measured walk stopped at tick t − k.
 3. Nothing merges below the root; at the root, histories of opposite sign arrive together (first at tick 5). The tree keeps the tick of arrival and forgets the path on the line.
 4. The two rules differ in the record: under the count the weight on the tree tends to 1; under the square it is non-decreasing and tends to 2/π (wording corrected after the challenger: "increases" was wrong).
@@ -36,9 +36,9 @@ Bach, Coppersmith, Goldschen, Joynt and Watrous, "One-dimensional quantum walks 
 
 ## What this does and does not give
 
-Gives: a carrier of the paper's class in which a record is a place and not a device beside the carrier, read by the same single end-vertex read as everything else; a statistic of that record on which count and square differ (1 against 2/π), so the row-2 choice shows up in a record and not only in an interference pattern.
+Gives: a carrier of the paper's class in which a record is ~~a place and not a device beside the carrier~~ a set of vertices of the same digraph (no formal criterion separates "made of the carrier" from "beside the carrier"; both enlarge the state graph; wording corrected after ACR07), read by the same single end-vertex read as everything else; a statistic of that record on which count and square differ (1 against 2/π), so the row-2 choice shows up in a record and not only in an interference pattern.
 
-Does not give: a reason for the tree (it is put there by hand, as every carrier is: stipulation S3 of Z6-02); a finite apparatus (Proposition 5, in line with Z5-03: a finite record forgets); a reason why end vertices are what is read; anything about a laboratory (OP-09). The "detector" answers only one question (has it left, and when) and never interacts again.
+Does not give: a reason for the tree (it is put there by hand, as every carrier is: stipulation S3 of Z6-02); ~~a finite apparatus (Proposition 5, in line with Z5-03: a finite record forgets);~~ a finite part that only receives (Proposition 5 excludes exactly a finite, closed, non-merging component with the stated in-degrees; it does not exclude a finite-horizon record or a finite register, and [Z6-04](../Z6-04_record_erased_inside_carrier/README.md) has one; corrected after ACR07); a reason why end vertices are what is read; anything about a laboratory (OP-09). The "detector" answers only one question (has it left, and when) and never interacts again.
 
 ## Challenger
 
@@ -70,3 +70,11 @@ Working. Challenged once, by the same model family: no break, two wording points
 python3 programs/check_leak.py runs/run1/result.json
 ```
 Python 3.13, mpmath. Result files are never overwritten. Digests: `MANIFEST.sha256`.
+
+## After ACR07 (11 December 2026)
+
+The outside audit ACR07 ([review here](../../cross_review/ACR07_audit_2026-12-11/README.md)) found this construction survives. It corrected three wording points above: the class, the finite apparatus, and "made of the carrier". It added three results, all checked here:
+- **Exact root amplitudes.** r₁ = 1, r_{4k−1} = (−1)^k C_{k−1} (Catalan numbers), zero otherwise. Hence a_T = 1/2 + Σ_{4k−1 ≤ T} C_{k−1}²/2^{4k−1}, exact through T = 200.
+- **The limit 2/π holds only for the sharp starts stated.** The two real equal-magnitude rail superpositions give eventual tree weight 1 and 4/π − 1.
+- **The step is an isometry and not onto**, as noted under Statements.
+

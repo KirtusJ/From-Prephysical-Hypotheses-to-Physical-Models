@@ -37,7 +37,7 @@ Its temperature figures exposed a wrong sentence of mine. In the cross-check of 
 
 ## Counts
 
-34 predicates in this folder's three programs (23 + 7 + 4): 29 pass and 5 fail. The 5 failures are C1 to C5 of the first program (this checker's convention), kept; the 7 predicates of the first follow-up restate them with the note's effects and all pass. 6 further predicates in the witness follow-up (first run crashed before any predicate; second run 6 of 6). Numerical decisions: E1 (30 digits) and the sign tests of C2′ (40 digits; the exact statement is the factorization in C1′). Everything else is exact.
+34 predicates in this folder's three programs (23 + 7 + 4): 29 pass and 5 fail. The 5 failures are C1 to C5 of the first program (this checker's convention), kept; the 7 predicates of the first follow-up restate them with the note's effects and all pass. 6 further predicates in the witness follow-up (first run crashed before any predicate; second run 6 of 6). Numerical decisions: E1 (30 digits) and the sign tests of C2′ (40 digits; the exact statement is the factorization in C1′). ~~Everything else is exact.~~ Also numerical: the positivity part of C0′ (40-digit eigenvalues above −10⁻³⁰; this gate accepts −10⁻⁴⁰ I, `../ACR07_audit_2026-12-11/` A8). The effects are built as sums v vᵀ and so are positive exactly, but the predicate did not decide it that way. Corrected after ACR07.
 
 ## Limits
 
