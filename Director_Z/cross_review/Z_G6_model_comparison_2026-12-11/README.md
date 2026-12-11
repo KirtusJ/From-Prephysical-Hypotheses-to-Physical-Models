@@ -1,0 +1,53 @@
+# This side's model and G6's model: where they meet, where they part, where they could meet
+
+The principal asked for this on 11 December 2026. It was written by Director Z6 and is a self-check: one program, five predicates, all passing on the first run, and no challenger yet. Sources:
+- **G6's side:** the signed-record classes candidate v0.1, README at G6's branch `ad73da1` (read only). Its sub-notes are cited as cross-reviewed earlier in `Director_Z/cross_review/G6_*`.
+- **This side:** the map (`Director_Z/findings/Z5-04_where_the_ontology_stands/`) and findings Z6-01 to Z6-10.
+
+**What "our model" means.** No candidate stands on this side; Z4 was abandoned. "Our model" is therefore the class and its two rules: a gain digraph with unit-modulus gains and A*A = dI, read by the count or by the square, with the choice between them held open. Neither side has an ontology, and no gate is passed.
+
+## In one line each
+
+- **G6 (v0.1).** A static, finite list of alternatives. Each carries one definite record value and one sign, held definite even when unread (S1). Equal records add before squaring and different ones add after (S3, the square taken as input). Erasure is a permutation of accessible symbols (S4). It has no dynamics, space or composition.
+- **This side.** A dynamical carrier (a walk on a gain digraph) whose records are made of the carrier itself: Z6-03, Z6-04, Z6-05 and Z6-09 write them, and Z6-10 acts on them. It has no hidden definite assignment, and it keeps count against square as the open first face of the rule row.
+
+## Where the two meet now
+
+| Point | G6 | This side | Status |
+|---|---|---|---|
+| The square is an input, or derived only from premises | S3: "the square is an explicit input"; the scalar read forces it given add-first and amplitude-local ports | Z5-01: carrier and record conditions do not exclude the count; Update 66: G6's scalar read fixes the function of the sum, not whether to sum | **Agree.** Both leave "why add before weighing" open |
+| An inaccessible copy blocks recovery | S4 table: a differing inaccessible copy gives contrast 0 | Z6-05: a record in k copies is undone under the square only by acting on all k | **Agree** (cross-reviewed earlier, `G6_distributed_records_*`) |
+| Equal marks interfere, different ones do not | S1 and S3 with an indicator 1_{c_i = c_j} | Z6-10 Theorem B with a Gram coefficient ⟨C_y r₀ \| C_x r₀⟩ | **Agree where records are orthogonal or equal**: K4, 216 of 216 assignments, exact |
+| A relative phase without a record still matters | Interface note: complex orientations z_A z̄_B | Z6-10: a relative phase alone is invasive (G6's own correction, Update 64) | **Agree** |
+| Erasure by a reader | M-matrix, permutation bound | Z6-04: register written and acted on inside a finite carrier | Compatible; not compared quantitatively |
+
+## Where they part
+
+1. **Definiteness.** G6 stipulates that the assignments are definite across all masks, even when unread. This side stipulates no such hidden assignment. This is the deepest difference, and it is testable inside the models:
+   - **K1.** In this side's class, F₃ (cube-root gains, F₃*F₃ = 3I) sends three arms into one port with C_AB = C_BC = C_CA = −1/2 under the square. The sum, −3/2, is below G6's ceiling of −1. The square on this class lies outside G6's elementary-arm region.
+   - **K2.** Under the count, the same port gives C = 0 for every pair, inside all four faces.
+   - So the three-arm test G6 designs separates its elementary-arm v0.1 from this class under the square. It does not separate v0.1 from this class under the count.
+   - Scope: a mask (closing an arm) is not a step of this class, because removing arcs breaks A*A = dI. P_i and P_ij here are G6's laboratory definitions, applied to the port amplitudes of one class step.
+2. **Phases.** G6's marks have binary signs, and a continuous relative phase is listed as a way S1 can fail. This side's gains are roots of unity of any order (Z6-02: complex powers matter; Z6-09 uses lcm(2, N)-th roots).
+3. **Records with partial overlap.** G6's classes are equal or different, with no third option. Z6-09 writes weak records of overlap (1 + w)/2. Theorem B weighs by a continuous Gram coefficient; with a non-orthogonal pair the two responses differ (K5: 3 against 2, a forced control).
+4. **Dynamics, time and composition.** G6 takes the order of preparation and read from the laboratory (G3) and has no independent copies among its primitives. This side has:
+   - a tick;
+   - Z6-08 on clocked interleaving of two factors;
+   - Z6-10 Theorem A on instruments on distinct registers.
+5. **Single outcome.** G6's timed readout constructs a first award. This side has none and records the single-outcome question as open.
+
+## Where they could meet in the middle
+
+1. **One response law for both.**
+   - Replace S1's indicator 1_{c_i = c_j} by the record overlap ⟨r_j \| r_i⟩, and S3's sum over classes by |Σ_i z_i r_i|².
+   - G6's v0.1 is then the case of orthonormal records with real signs (K4). This side's Theorem B is the case of records written by class instruments.
+   - G6's M-matrix becomes E[z_A z̄_B ⟨r_B \| r_A⟩] restricted to accessible symbols. This is a statement both sides can sign, and it moves no cell; it renames what is already proved on each side.
+2. **Bundling as complex phase.** G6's own escape from the −3/2 counterexample is signed integer arms that bundle histories over several record classes: (1, −1, 0), (0, 1, −1), (−1, 0, 1). K3 confirms these give the same contrasts as the cube-root port of K1. A complex gain of this class can thus be read as an arm bundled over two real record classes; this is the same move as the program's earlier real embedding of complex gains. If G6 admits bundled arms, the two models agree on every three-arm contrast computed here. What remains is whether bundles are elementary.
+3. **Marks generated by dynamics.** G6's noisy-carrier note already generates its marks from a sharp vertex by a walk. Taking this side's class as the generator of G6's marks gives G6 its missing dynamics and gives this side G6's experimental read-outs (the three-arm decision rule, the eraser bound). The obligation that comes with it: G6's S2 (masks leave the other arms unchanged) has no counterpart in this class, as noted under K1.
+4. **The shared open obligation.** Both sides can derive the square only after "add before weighing". The meeting point for the rule row is a single question for both directors: what makes amplitudes add before they are weighed? Its experimental face is the three-arm test, which separates the square on this class from G6's binary elementary arms. That test bears on a laboratory only through a correspondence the program does not have (OP-09).
+
+## Check
+
+`programs/check_compare.py`. Runs `runs/run1` and `runs/run1_rerun` are byte-identical, exit 0. Predicates K1 to K5 are in its docstring, written before the run. All passed on the first run.
+
+Because they passed on the first run, this record is self-checked only (lesson of 11 December 2026). A challenger is owed on the reading in "Where they part" item 1, in particular whether a mask-free version of G6's test exists inside this class. No map cell moves: the rule row's first face is unchanged, and the composition row is unchanged.

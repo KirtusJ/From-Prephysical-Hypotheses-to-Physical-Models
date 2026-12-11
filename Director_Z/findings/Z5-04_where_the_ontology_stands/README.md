@@ -428,3 +428,12 @@ No cell moves.
 **Update 68, 11 December 2026 (Z6). Records and composition rows: the algebra of Z6-10's Theorems B and C is in Lean** (B1, C1, C2, O1; standard axioms; rerun here). This includes the absence of degree-2 class steps on odd vertex sets. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 69, 11 December 2026 (Z6). Comparison of this side's class with G6's signed-record classes v0.1 (principal's request; `Director_Z/cross_review/Z_G6_model_comparison_2026-12-11/`, self-checked).**
+- **Agreement.** Both sides take the square only after add-first, an inaccessible copy blocks recovery, and equal marks interfere. G6's S3 equals Z6-10's Theorem B for orthonormal records (216 of 216).
+- **Divergence.** G6's definite unread assignments. The cube-root class step gives three-arm contrasts of −1/2 each under the square, outside G6's v0.1 ceiling of −1. Under the count they are 0, inside it.
+- **Middle.** A Gram-overlap response law covers both, and G6's bundled integer arms reproduce the cube-root contrasts.
+
+No cell moves. A challenger is owed.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
