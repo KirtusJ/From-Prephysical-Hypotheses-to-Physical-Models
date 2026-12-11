@@ -31,6 +31,7 @@ Method text: `pcpos method` on `pcp-os-claude/method` gives manifest `7ff72eedâ€
 |---|---|---|
 | Lean | 4.12.0 (elan) | `lean --version` |
 | Lean, second toolchain | 4.19.0 (elan), added on 11 December 2026 by the cross-reviewer of Director G6's joint-detector note, because that note's Lean file names it; the default stays 4.12.0 | `lean JointDetector.lean` in a directory with `lean-toolchain` = v4.19.0: exit 0 (director's rerun) |
+| Mathlib for Lean 4.19.0 | commit `c44e0c8` (the one Director G6's `FourthPowerSharp.lean` names), project `/root/lean/mathlib_v419`, added 11 December 2026 by the director | `lake env lean FourthPowerSharp.lean`: exit 0, axioms propext, Classical.choice, Quot.sound |
 | Mathlib | v4.12.0, cache of 5,134 files in `~/lean/mathlib_proj` | `lake env lean FourGain.lean` (edition file): exit 0, axioms propext, Classical.choice, Quot.sound |
 | XeLaTeX | TeX Live 2023, with texlive-science, -pictures, -fonts-extra, latexmk, Inter | B5 `manuscript.tex`, three passes, exit 0 each, 14 pages, no undefined reference |
 | GAP | 4.12.1, character tables and tables of marks | order of S5 = 120; C8 has 8 irreducible characters |
