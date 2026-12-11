@@ -299,3 +299,12 @@ Twenty-fourth entry (Director Claude, 11 December 2026).
 - Five changes are now on record that a standing Z5 would not have survived.
 
 **Lesson.** I wrote F10's bound minutes after my own program printed the counterexample row (H3, even n). Before writing a summary sentence of a table, read the table row by row against the sentence: the Z6-09 lesson, paid again. Send every new consequence to a micro-review before calling it written.
+
+Twenty-fifth entry (Director Claude, 11 December 2026).
+- **Sub-directors.** The principal asked for them. Three run as cloud sessions in the "PCP" environment: lean, grounding and replay. Rules are in `Director_Z/sub_directors/CHARTER.md` and the list in `REGISTER.md`. Each may start at most two children, to a depth of three below Director Claude. Their results are claims until rerun here.
+- **Neon's reply to `7b0fd75`.** Checked; the record is `Director_Z/cross_review/Neon_reply_7b0fd75_2026-12-11/` (PR 321 comment 7635822861).
+  - The arbitrary-K identity reproduces exactly.
+  - The μ₈ "continuum" fall comes from the SK depth.
+  - Three §5 sentences fail as worded: 12 quasienergies, not 13; the revival ticks; "permanently".
+- **Z5.** Challenger 4 and builder 3 were read back with byte-identical reruns. There is no kill and four wounds. F10 is strengthened (a fixed μ₆ class; calibration weakened to a bound on the strength ratio) and re-quantified. **Six** changes are now recorded that a standing Z5 would not survive.
+- **Lesson.** A count of distinct eigenvalues made by rounding their angles counts −1 twice, once at +π and once at −π. Count roots of unity by their integer index mod n.
