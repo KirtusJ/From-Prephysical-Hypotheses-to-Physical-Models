@@ -16,6 +16,8 @@ The [distributed-record extension](distributed_records/README.md) asks how joint
 
 The [finite noisy-record carrier](noisy_carrier/README.md) generates the marks from a sharp vertex. Reusing its memory or routing writes to fresh banks gives identical one-use calibrations and different third-step position probabilities. The two-probe control asks which memory operations a classical random phase can imitate.
 
+The [closed-memory test](fresh_memory/README.md) gives the exact pure-memory cost of reproducing fresh writes under coherent interventions. A mixed initial state changes the cost. A stationary three-bit rival reproduces every plus-input sign histogram and fails a two-output antisymmetric read. A superconducting experiment supplies a comparison with measured multitime data.
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
