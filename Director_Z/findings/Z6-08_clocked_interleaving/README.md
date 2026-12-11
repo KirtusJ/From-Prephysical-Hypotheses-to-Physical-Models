@@ -82,6 +82,17 @@ Question left by the section above: is there a finite clock in the class that br
 
 So for two clock states, these gains and this pair of factors: **no clock in the class both branches and keeps the factors independent.** This is one pair of factors, one clock size and a start at one vertex; it is a finite search, not a theorem. Three clock states with gains (5¹⁸ clocks) were not searched. A general argument is not on file: a sketch (given the clock state, the amplitude is Σₖ ψ¹ₖ ⊗ ψ²ₙ₋ₖ · τₖ(c), a product only if one k survives at each clock state for factors whose iterates are independent) suggests why, and is not checked.
 
+## Three clock states with fourth-root gains: no clock branches (`programs/clock_three.py`)
+
+All pairs (T₁, T₂) with entries in {0, ±1, ±i} satisfying the right-hand side of Theorem 2 (d₁ = d₂) were enumerated column by column. The program does not form the joint step; membership in the class is through Theorem 2. Rerun byte-identical.
+
+| | | Outcome |
+|---|---|---|
+| M2 | control, two states: 768 clocks, 384 branching (the counts found earlier by forming A*A) | Pass (κ = 1: 128, none branching; κ = 2: 384, 128 branching; κ = 4: 256, all branching) |
+| M3 | conjecture stated before the run: no three-state clock branches | Pass: 3,072 clocks, all with κ = 1, each a permutation of the clock states with a phase and a label on every arc (6 · 4³ · 2³); 0 branch |
+
+Reason, seen after the count: a branching clock needs a norm-preserving clock step that mixes states with entries of equal modulus, and with three states that needs cube roots of unity, which fourth-root gains do not contain. So the independence question of the earlier section is empty at three states for these gains, and open for gains that include cube roots and for four or more states (where products of two-state clocks branch).
+
 ## Structure theorem for clocks with any arc weights (`programs/clock_struct.py`)
 
 This replaces the gain-free theorem as the main statement; the gain-free one is its special case with non-negative entries.
