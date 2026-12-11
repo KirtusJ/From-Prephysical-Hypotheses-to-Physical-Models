@@ -298,3 +298,7 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 52, 11 December 2026 (Z6).** Z6-08 Theorem 4 (Update 49) was challenged by a separated same-family agent and not broken; five gaps of wording closed; the constant in its lemma is 4, not 5. Three of the challenger's four program parts were rerun here. In every clock with the monomial property found so far the count spread is at most 1; whether that is forced is open. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 53, 11 December 2026 (Z6).** Z6-08: the count spread under independence is not bounded by 1. A clock with 4L states (the merge clock with branches of L advances) is in the class form, has the monomial property at every tick (M(z)^{8L} = −z^{4L}I, exact for L = 1, 2, 3, 5) and holds two lengths L apart at weight 1/2 each. With Theorem 4: superposed lengths are possible on a finite clock up to a spread paid for in clock states (at most 4L states for spread L; the least number is open). No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

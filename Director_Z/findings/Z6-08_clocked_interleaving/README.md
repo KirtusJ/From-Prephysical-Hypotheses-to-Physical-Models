@@ -261,7 +261,23 @@ Gaps of wording, all taken (the statement file is kept as sent; this list is the
 4. For δ ≥ 1 the theorem is empty.
 5. W depends on the clock and the start state as well as on δ; "the same at every tick" is all that is claimed.
 
-**Standing of Theorem 4:** SUPPORTED_IN_SCOPE by a proof read by its author and one separated same-family challenger. An observation, not a claim: in every clock with (MP) found so far by anyone (this side's two, the challenger's searches) the count spread is at most 1. Whether (MP) forces a spread bounded by a small constant, which would be much stronger than Theorem 4, is open.
+**Standing of Theorem 4:** SUPPORTED_IN_SCOPE by a proof read by its author and one separated same-family challenger. An observation, not a claim: in every clock with (MP) found so far by anyone (this side's two, the challenger's searches) the count spread is at most 1. ~~Whether (MP) forces a spread bounded by a small constant, which would be much stronger than Theorem 4, is open.~~ Answered the same day, in the negative: the next section has clocks with (MP) and spread L for every L tried.
+
+## The spread is not bounded by 1: a clock with 4L states holds two counts L apart (`programs/clock_spread.py`)
+
+The observation at the end of the last section (every clock with (MP) found so far has count spread at most 1) is **not** a law. Lengthen each branch of the merge clock to L advances: states x, y and two chains a₁..a_{2L−1}, b₁..b_{2L−1}; U sends x ↦ (a₁ + b₁)/√2, y ↦ (a₁ − b₁)/√2, each chain state to the next, a_{2L−1} ↦ y, b_{2L−1} ↦ x; factor 1 advances on arcs into {a₁..a_L, b_{L+1}..b_{2L−1}, x} and factor 2 on the others. Branch a advances factor 1 L times and then factor 2 L times; branch b does the reverse; they meet at count L after 2L ticks. Worked by hand for L = 2 before the run.
+
+| | Predicate, for L = 1, 2, 3, 5 (exact) | Outcome |
+|---|---|---|
+| S1 | T₁*T₂ = 0, T₁*T₁ + T₂*T₂ = I | Pass |
+| S2 | (MP) from every basis start for n ≤ 8L + 4 | Pass |
+| S3 | from x the largest spread is exactly L, with weight 1/2 on each of the two counts | Pass (counts 0 and L at tick L) |
+| S4 | reported: least p with M(z)^p a monomial times I | M(z)^{8L} = −z^{4L}·I in all four cases, so (MP) holds at every tick |
+| S5 | control: for L = 2 with the labels of a₂ and b₂ exchanged, (MP) fails by tick 8 | Pass (fails at tick 5) |
+
+All passed at the first run; rerun byte-identical; the control is the only challenge made. By the easy direction of Theorem 3 these clocks keep any two factors independent given the clock state at every tick, with the two lengths L apart at weight 1/2 each, once in every 4L ticks.
+
+**What stands.** Under independence a clock with m states can hold lengths about m/4 apart (this family), and by Theorem 4 no finite clock can hold them arbitrarily far apart at fixed weight. The least number of clock states for a given spread is not determined: this family gives an upper bound 4L, and Theorem 4's width is a return time, not a function of m. The picture for the composition row is unchanged in kind: superposed lengths are paid for in clock states, here linearly.
 
 ## Challenger attempt 3 on Theorem 3, Corollary 5 and the merge clock (sub-agent, statement only; `challenger/attempt3/`)
 
