@@ -12,15 +12,15 @@ Plaquettes are the pairs (s, y) with 1 ≤ s ≤ t−2, |y| ≤ s−1, y ≡ s�
 
 A write-only XOR register of b bits (givens G2, S1 of the paper) assigns each history a tag τ(h) in F_2^b. By the paper's Theorem "Registers are fluxes": (a) for histories with a common end vertex, τ(h) + τ(h') = κ(E(h,h')) for a linear map κ: F_2^P → F_2^b (the flux of the register, extended linearly from its plaquette values); (b) every κ arises from some register. Write **L = ker κ**. Two histories with a common end vertex are in one class (are *merged*) iff E(h,h') ∈ L.
 
-By the paper's Theorem "Criterion", the register gives the binomial vertex law at every real static potential iff for every end vertex v and every integer vector d (including 0) the sum of σ(h)σ(h') over merged unordered pairs ending at v with n_h − n_h' ∈ {d, −d} is zero; the position law is the same with end sites in place of end vertices. A pair (v or x, {d, −d}) is called a **key** below; collecting pairs by enclosed set gives each key an integer coefficient per enclosed set, and the condition is that in every key the coefficients of the merged enclosed sets sum to zero. A register that satisfies it is called *passing* for that law.
+By the paper's Theorem "Criterion", the register gives the binomial vertex law at every real static potential iff for every end vertex v and every integer vector d (including 0) the sum of σ(h)σ(h') over merged unordered pairs ending at v with n_h − n_h' ∈ {d, −d} is zero; the position law is the same with end sites in place of end vertices (the pairs still have a common end vertex: two histories that end at one site on different rails do not interfere). A pair (v or x, {d, −d}) is called a **key** below; collecting pairs by enclosed set gives each key an integer coefficient per enclosed set, and the condition is that in every key the coefficients of the merged enclosed sets sum to zero. A register that satisfies it is called *passing* for that law.
 
 ## Theorem A (shattered sets)
 
-Call X ⊂ P **shattered** (at horizon t) if every nonempty subset of X is the enclosed set of some pair of histories with a common end vertex. Call two plaquettes (s, y), (s', y') with s < s' **compatible** if either s' = s+1 and |y' − y| = 1, or s' ≥ s+2 and |y' − y| ≤ s' − s − 2. Two plaquettes at the same time are not compatible.
+Throughout, t ≥ 2 (at t = 2 there are no plaquettes and no pairs). Call X ⊂ P **shattered** (at horizon t) if every nonempty subset of X is the enclosed set of some pair of histories with a common end vertex. Call two plaquettes (s, y), (s', y') with s < s' **compatible** if either s' = s+1 and |y' − y| = 1, or s' ≥ s+2 and |y' − y| ≤ s' − s − 2. Two plaquettes at the same time are not compatible.
 
 **(i)** X is shattered iff its plaquettes are pairwise compatible.
 
-**(ii)** A shattered set has at most t−2 plaquettes. For t ≥ 4 exactly two have t−2: the staircase Z = {(s, [s even]) : 1 ≤ s ≤ t−2} and its mirror image. For t ≥ 5 the set Z⁺ = {(s, 1 + [s odd]) : 2 ≤ s ≤ t−2} is shattered, with t−3 plaquettes.
+**(ii)** A shattered set has at most t−2 plaquettes. For t ≥ 4 exactly two have t−2: the staircase Z = {(s, [s even]) : 1 ≤ s ≤ t−2} and its mirror image (at t = 3 the two coincide, {(1,0)}). For t ≥ 4 the set Z⁺ = {(s, 1 + [s odd]) : 2 ≤ s ≤ t−2} is shattered, with t−3 plaquettes.
 
 **(iii)** For every register of width b with kernel L and every shattered X: b ≥ |X| − dim(L ∩ F_2^X), and every nonzero element of L ∩ F_2^X is the enclosed set of a pair that the register merges.
 
@@ -30,15 +30,15 @@ Call X ⊂ P **shattered** (at horizon t) if every nonempty subset of X is the e
 
 (i), if. Let X be pairwise compatible and S = {(s_1,y_1), …, (s_k,y_k)} ⊂ X, s_1 < … < s_k (the times are distinct). Build two paths: at each time s_i the upper one is at y_i + 1 and the lower one at y_i − 1; at all other times they coincide. Before s_1: a common path from 0 to y_1 at time s_1 − 1 exists because |y_1| ≤ s_1 − 1 and y_1 ≡ s_1 − 1. Between s_i and s_{i+1}: if s_{i+1} = s_i + 1, both paths take the step y_{i+1} − y_i = ±1; otherwise they meet at y_i at time s_i + 1, follow a common path to y_{i+1} at time s_{i+1} − 1 (possible because |y_{i+1} − y_i| ≤ s_{i+1} − s_i − 2, and the parities agree because y ≡ s − 1 for plaquettes), and split. After s_k they meet at y_k at time s_k + 1 ≤ t − 1 and take the same steps to time t, at least one, so the end vertex is common. The enclosed set is S.
 
-(ii). Compatible plaquettes are at distinct times, and there are t−2 times. If |X| = t−2, every time 1..t−2 occurs; consecutive times give y_{s+1} = y_s ± 1, times two apart give y_{s+2} = y_s, and y_1 = 0, so X is Z or its mirror image. In Z and in Z⁺ the values y alternate between two adjacent integers, so |y' − y| is 1 when s' − s is odd and 0 when it is even; both are pairwise compatible, and their members are plaquettes ((s,1) for even s ≥ 2 and (s,2) for odd s ≥ 3 satisfy |y| ≤ s−1, y ≡ s−1).
+(ii). Compatible plaquettes are at distinct times, and there are t−2 times. If |X| = t−2, every time 1..t−2 occurs; consecutive times give y_{s+1} = y_s ± 1, times two apart give y_{s+2} = y_s, and y_1 = 0, so X is Z or its mirror image. In Z and in Z⁺ the values y alternate between two adjacent integers, so |y' − y| is 1 when s' − s is odd and 0 when it is even; both are pairwise compatible, and their members are plaquettes ((s,0) for odd s ≥ 1, (s,1) for even s ≥ 2 and (s,2) for odd s ≥ 3 satisfy |y| ≤ s−1, y ≡ s−1).
 
 (iii). The restriction of κ to F_2^X has kernel L ∩ F_2^X, so b ≥ rank κ ≥ |X| − dim(L ∩ F_2^X). A nonzero element of F_2^X is a nonempty subset of X, hence an enclosed set E(h,h'), and it lies in L iff that pair is merged. ∎
 
-**Corollary 1 (full separation).** For t ≥ 2, a register that puts no two histories with the same end vertex in one class has width at least t−2, and t−2 is attained by writing the rail [a = −1] into a fresh bit after each of the ticks 1..t−2. (Lower bound: L ∩ F_2^Z = 0. Upper bound: the end vertex gives x_t and a_t, the bits give a_1..a_{t−2}, and a_{t−1} = x_t − a_t − Σ_{s ≤ t−2} a_s.) The paper's Proposition "Full rail record" uses t−1 rail bits; at t = 5 the paper reports least width 3 for full separation, which is t−2.
+**Corollary 1 (full separation).** For t ≥ 2, a register that puts no two histories with the same end vertex in one class has width at least t−2, and t−2 is attained by writing the rail [a = −1] into a fresh bit after each of the ticks 1..t−2. (Lower bound: L ∩ F_2^Z = 0. Upper bound: the end vertex gives x_t and a_t, the bits give a_1..a_{t−2}, and a_{t−1} = x_t − a_t − Σ_{s ≤ t−2} a_s.) The paper's Proposition "Full rail record" uses t−1 rail bits; at t = 5 the paper reports least width 3 for full separation, which is t−2. Scope: this is a statement about XOR registers, through part (a) of "Registers are fluxes". For arbitrary tag functions of the history the counting bound is only ⌈log₂ C(t−1, ⌊(t−1)/2⌋)⌉ bits, which equals t−2 for t ≤ 9 and is 7 < 8 at t = 10; whether a reversible register that is not an XOR register attains it is not examined here (the challenger's observation).
 
-**Corollary 2 (what a narrow register must merge).** A register of width b < t−2 merges at least 2^{t−2−b} − 1 distinct nonempty subsets of Z, and one of width b < t−3 merges at least 2^{t−3−b} − 1 distinct nonempty subsets of Z⁺.
+**Corollary 2 (what a narrow register must merge).** A register of width b < t−2 merges pairs whose enclosed sets include at least 2^{t−2−b} − 1 distinct nonempty subsets of Z, and one of width b < t−3 merges pairs whose enclosed sets include at least 2^{t−3−b} − 1 distinct nonempty subsets of Z⁺. (The count is of enclosed sets, not of pairs, and is attained.)
 
-**Corollary 3 (conditional).** If at horizon t no passing register (for a given law) merges a pair whose enclosed set is a nonempty subset of Z⁺, then every passing register has width at least t−3; with the paper's Proposition "every later horizon" (a passing register of t−3 bits for t ≥ 5), the least width is t−3 for that law at that t.
+**Corollary 3 (conditional).** If at horizon t no passing register (for a given law) merges a pair whose enclosed set is a nonempty subset of Z⁺, then every passing register has width at least t−3; for t ≥ 5, with the paper's Proposition "every later horizon" (a passing register of t−3 bits), the least width is t−3 for that law at that t. (At t = 3 and 4 the hypothesis holds and the bound is true but not attained: no register that merges a pair passes, so the least width is t−2.)
 
 ## Computations (every count with its denominator; commands at the end)
 
@@ -77,10 +77,62 @@ Result B. For the vertex law at t = 5..9 and for the position law at t = 5..8, n
 | 7 | both | 3 | 14 of size 4, 2 of size 5 | unsat: width ≥ 4 |
 | 8 | both | 4 | 18 of size 5, 2 of size 6 | unsat: width ≥ 5 |
 | 9 | vertex | 5 | 22 of size 6, 2 of size 7 | unsat: width ≥ 6 |
-| 9 | position | 5 | 22 of size 6, 2 of size 7 | **sat**: a passing pattern with SB = 5 |
-| 10 | vertex, position | 6 | 26 of size 7, 2 of size 8 | see "State of the ten-step question" |
+| 9 | position | 5 | 22 of size 6, 2 of size 7 | **sat**: a passing pattern Q9 (14 enclosed sets) with SB = 5 |
+| 10 | vertex | 6 | 26 of size 7, 2 of size 8 | **sat** (321 s): a passing pattern with SB = 6; its 14 enclosed sets are those of Q9 |
 
-At t = 9 for the position law the shattered-set bound is not tight: a passing pattern has SB = 5, while the two recorded nine-step refutations (Z5's and G5's, above) say that no five-bit register passes. A bound that is tight there needs more than coordinate subspaces.
+Q9 is a different pattern from P9 above (P9 has ten sets; the builder found SB(P9) = 6, see Review standing; an earlier draft of this file and the builder's brief wrongly attached "SB = 5" to P9). At t = 9 for the position law the shattered-set bound is not tight: the passing pattern Q9 has SB = 5, while the two recorded nine-step refutations (Z5's and G5's, above) say that no five-bit register passes. A bound that is tight there needs more than coordinate subspaces.
+
+## Theorem B (one more tick)
+
+Let κ be a flux map on the plaquettes of horizon t+1 (t ≥ 2) and κ_t its restriction to the plaquettes of horizon t (times 1 to t−2). For an end site x at time t and a class {d, −d} of visit differences (visits at times 0 to t−1), let S_same(x, d) be the sum of σ(h)σ(h′) over unordered pairs of t-step histories that end at x on the same rail and are merged by κ_t, and S_cross(x, d) the same sum over pairs that end at x on different rails and satisfy κ(E ∪ {(t−1, x)}) = 0, where E is the set of plaquettes of times ≤ t−2 between them.
+
+**(B1)** κ gives the binomial vertex law at every potential at horizon t+1 iff every S_same and every S_cross vanishes.
+**(B2)** In that case κ_t gives the binomial position law at every potential at horizon t.
+**(B3)** If a flux map on the plaquettes of horizon t gives the binomial position law at horizon t, then that map together with one more bit holding the rail a_t gives the binomial vertex law at horizon t+1.
+
+Hence, for the least widths w_P and w_V of the position and vertex laws: **w_P(t) ≤ w_V(t+1) ≤ w_P(t) + 1** (and w_P(t) ≤ w_V(t), from the paper).
+
+*Proof.* Two (t+1)-step histories with a common end vertex (x+a, a) are two t-step histories ending at the same site x, each followed by the step a. If the two prefixes end on the same rail, their enclosed set lies in times ≤ t−2 and σσ′ is unchanged by the last step. If they end on different rails, they are at x ± 1 at time t−1, so they enclose exactly one more plaquette, (t−1, x), and since exactly one of them has a_t = −1 the last step multiplies σσ′ by +1 for a = +1 and by −1 for a = −1. The visit at time t is at x for both, so the visit difference is that of the prefixes. The vertex key ((x+a, a), {d, −d}) at horizon t+1 is therefore S_same(x, d) + S_cross(x, d) for a = +1 and S_same(x, d) − S_cross(x, d) for a = −1; both end vertices exist for every x reached at time t. All keys vanish iff every S_same and S_cross does: (B1). S_same(x, d) is the position key (x, {d, −d}) of κ_t at horizon t: (B2). For (B3), the extra bit a_t separates every pair of prefixes on different rails, so no cross pair is merged and S_cross = 0, and it leaves the same-rail pairs as κ_t has them. ∎
+
+Check (`check_lift.py`, run 2; run 1 kept with a note on a mislabelled count): (B1) on every subspace at horizons 4 and 5 (16 and 2,825; among the 2,825, 396 pass, 52 of them merging a pair, 1,031 have S_same = 0 with some S_cross ≠ 0 and 360 the reverse) and on 404, 440, 440 maps at horizons 6, 7, 8 (400 random and up to 40 passing ones from z3 each; 8, 43, 41 passing and merging a pair); (B2) on every passing map; (B3) on 1, 1, 2, 5, 41 position-passing maps at t = 3..7. 3 of 3 predicates pass.
+
+What Theorem B gives and does not give. It explains the patterns the solver returned: the ten-step vertex pattern with SB = 6 is exactly the nine-step position pattern Q9 below, one tick later. With the recorded value w_P(9) = 6 it gives **6 ≤ w_V(10) ≤ 7**. It does not decide between 6 and 7: that needs a six-bit position-passing flux at t = 9 that extends to the eight plaquettes of time 8 inside the same six bits with every S_cross = 0, or a proof that none exists.
+
+## Theorem C (subspace and clique bounds; proved by the builder)
+
+For a register with flux κ, kernel L, merged enclosed sets M, unmerged enclosed sets U and V = span(M):
+
+**(i)** if S ⊂ F_2^P has s + s′ ∈ U + V for all distinct s, s′ ∈ S, then κ is injective on S and the width is at least ⌈log₂|S|⌉;
+**(ii)** if A is a subspace whose nonzero elements all lie in U + V, then A ∩ L = 0 and the width is at least dim A;
+**(iii)** Theorem A(iii) is the case A = a complement of L ∩ F_2^X in F_2^X for shattered X;
+**(iv)** a register with merged pattern exactly M exists iff span(M) meets the enclosed sets exactly in M, and its least width is |P| − max{dim L′ : V ⊂ L′, L′ ∩ U = ∅}.
+
+*Proof of (i), (ii).* If s + s′ = u + v with u ∈ U, v ∈ V, then κ(v) = 0 and κ(u) ≠ 0, so κ(s) ≠ κ(s′). A nonzero a ∈ A ∩ L would be u + v with κ(a) = κ(u) ≠ 0. ∎ (Full statement and proof, with (iii) to (vi): `builder/REPORT.md`. Read by the director; the two displayed arguments are complete as they stand.)
+
+A general remark that makes cuts available to a solver: for **any** subspace A, a register of width b is not injective on A when dim A > b. So "κ is not injective on A" may be imposed, for any A of dimension b+1, on a search for a register of width ≤ b.
+
+Computed with `subspace_bound.py` (own search; every certificate verified by the definition, without the quotient):
+
+| pattern | horizon | SB | certificate found | conclusion for registers with exactly this pattern |
+|---|---|---|---|---|
+| P9 (ten sets) | 9 | 6 (builder; `builder/sb_check_t9.json`) | dimension 7, F_2^Y with Y = {(1,0),(2,−1),(3,−2),(3,0),(4,−1),(5,−2),(5,0)}; none of dimension 8 (search complete, 233,812 nodes) | width exactly 7 (the builder exhibits a seven-row κ, `builder/verify_certs.json`) |
+| Q9 (fourteen sets) | 9 | 5 | dimension 7, same Y (7 nodes) | width ≥ 7 |
+| Q9 one tick later | 10 | 6 | dimension 7, same Y (7 nodes) | width ≥ 7 |
+
+So the two patterns that defeated the shattered-set bound each need more than t−3 bits at t = 9, and the ten-step pattern needs at least t−3. The builder also found that (ii) is not always tight: at t = 6 the pattern {{(2,1),(3,0)},{(3,0),(4,−1)}} (not passing) has largest certificate 3 and least width 4, where a clique of 9 gives 4.
+
+**G. Certificates first, solver second (`cegar.py`).** Search for a passing κ subject to cuts "κ is not injective on A" for subspaces A of dimension b+1; start from the shattered sets of size b+1; on each model, find a certificate for its merged pattern with `subspace_bound.find` and add it as a cut. UNSAT proves width ≥ b+1 for every passing register (at the solver's word: z3 gives no proof log).
+
+| t | law | b | starting cuts | rounds (cuts added) | ending | time |
+|---|---|---|---|---|---|---|
+| 5 | vertex | 1 | control | | UNSAT | |
+| 5 | vertex | 2 | control | | an explicit two-bit register (the paper's) | |
+| 7 | vertex | 3 | 14 | 0 | UNSAT: width ≥ 4 | 0.0 s |
+| 8 | position | 4 | 18 | 0 | UNSAT: width ≥ 5 | 0.1 s |
+| 9 | position | 5 | 22 | 1 | **UNSAT: width ≥ 6** | 115 s |
+| 10 | vertex | 6 | 26 | see "State of the ten-step question" | | |
+
+The nine-step line is a third route to w_P(9) = 6, after the two DRAT refutations on record (Z5's and G5's): a different encoding (arbitrary kernel, no width in the formula), a different solver, 23 cuts, two minutes. It is not a proof log; its weight is that of one more solver run on a differently posed question.
 
 ## Attempts that failed (kept)
 
@@ -101,7 +153,7 @@ Items 1 to 4 come from exploration scripts that were not run under fixed predica
 
 ## Review standing
 
-Checks are by the author's programs, an independent replay program by the same author, and z3. A separated challenger and a builder of the same model family were sent the text of this file (see `challenger/` and `builder/` when filed); same-family agreement reduces exposure and is not independent review. Director G6 has been asked for a readback. The reductions from the walk to these computations rest on the paper's Theorems "Registers are fluxes" and "Criterion", which are not formalized.
+Checks are by the author's programs, an independent replay program by the same author, and z3. A separated challenger of the same model family was given the Setting, Theorem A and the corollaries as text (`challenger/STATEMENT.md`, SHA-256 `154ed5f6…0951`), answered its control (12 pairs at t = 4) and wrote its own programs: no part of Theorem A or its proof was broken (part (i) on every subset of P for t ≤ 8, 2,097,152 subsets at t = 8, and by growth for t = 9 to 11; the construction of the proof on every compatible set for t ≤ 11; 2,512 registers and 95,360 register-set instances for part (iii) and Corollary 2 with no violation; a planted fault in the compatibility bound caught). It reported gaps of scope and wording, all taken into the text above: the range of t, the XOR scope of Corollary 1, "merges subsets" in Corollary 2, the t ≥ 5 clause of Corollary 3, Z⁺ shattered already at t = 4, the common end vertex for the position law, and the plaquette check for Z in the proof of (ii). Its failed predicates at t = 1 are kept in its outputs. The director reran its seven recorded commands in a fresh directory: outputs byte-identical (`extra.py`, 115 s, rerun separately; see `challenger/README.md`). Same-family agreement reduces exposure and is not independent review. Director G6 has been asked for a readback. The reductions from the walk to these computations rest on the paper's Theorems "Registers are fluxes" and "Criterion", which are not formalized.
 
 ## Commands
 
