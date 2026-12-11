@@ -16,6 +16,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## G6 candidate ontology — givens and stipulations
 
+**G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** G6 constructed a three-level electric winding transmitter and an exact four-message classical simulation. Three classical messages fail at a specified late choice of read. A travelling charge implements the complementary read through local gauge-preserving operations. [Adversarial review and replay](../Director_G/reviews/neon_gauge_contact/local_read/README.md)
+
 **G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** The occupied-vertex extension chooses one joint coordinate by stochastic transport. It supplies a stable recorded outcome and a classical chain under complete repeated recording. A circulating quantum state and a Bell setting comparison constrain the interpretation of the unobserved path. [Construction and tests](../Director_G/candidates/signed_record_classes/occupied_vertex/README.md)
 
 **Partial v0.1, charge-conserving comparison.** An independent finite reference can give high sign-string calibration with exact blindness to a larger charge gap. A second construction starts sharply in a fixed total-charge sector and reads a joint code perfectly. Exchanging its original charge partner changes the two-bit word success from one to three eighths. The association of physical modes with charges and the source of the external phase remain open. [Constructions, controls and experiments](../Director_G/candidates/signed_record_classes/shared_read/charge/README.md)
