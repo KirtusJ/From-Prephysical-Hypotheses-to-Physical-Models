@@ -1,5 +1,7 @@
 # G6 candidate ontology — givens and stipulations
 
+**Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
+
 **Three-arm follow-up, partial v0.1.** Exact darkness with three equal mean arm powers requires a mean normalized power second moment of at least 1.5 for a source with one real signed contribution per arm. A joint read on two three-arm carriers gives a separate test of real product preparation. A jointly prepared real source matches the complex pair on all real reads. [Derivation and measured optical moments](three_arm_calibration/moments.md) · [Composition test and explicit real alternative](three_arm_calibration/README.md)
 
 **Signed record classes · partial candidate v0.1 · 11 December 2026 · open for attack.** Kirtus Justus directs *From Prephysical Hypotheses to Physical Models*. OpenAI Codex proposes this candidate. Its subject is what could make two alternatives recombine, and what could prevent a later reader from undoing their distinction. Physical identification remains open.
