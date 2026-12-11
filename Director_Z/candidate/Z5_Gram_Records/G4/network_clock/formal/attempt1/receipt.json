@@ -1,0 +1,14 @@
+{
+  "returncode": 1,
+  "command": [
+    "/workspace/scratch/767552d83ae9/round6/toolchain/runtime/lean-4.19.0-linux/bin/lean",
+    "--root=/workspace/scratch/767552d83ae9/round15/formal",
+    "/workspace/scratch/767552d83ae9/round15/formal/ClockColumns.lean"
+  ],
+  "source_sha256": "e79ce5ee1507e4e9b8959c74b27d37838f63f0d5eb43801930d90793309fa94a",
+  "stdout": "/workspace/scratch/767552d83ae9/round15/formal/ClockColumns.lean:29:4: error: unsolved goals\ncase pos\nC : Type u_1\nV : Type u_2\ninst\u271d\u00b3 : Fintype C\ninst\u271d\u00b2 : Fintype V\ninst\u271d\u00b9 : DecidableEq C\ninst\u271d : DecidableEq V\ne : Equiv.Perm C\nA : C \u2192 Matrix V V \u2102\nhA : \u2200 (c : C) (j k : V), \u2211 i, star (A c i j) * A c i k = if j = k then 1 else 0\nc d : C\nj k : V\nh : \u00acc = d\nhe : e c \u2260 e d\nhp : (c, j) \u2260 (d, k)\nr : C \u00d7 V\nhr : r \u2208 Finset.univ\nhc : r.1 = e c\nhd : r.1 \u2260 e d\n\u22a2 c = d \u2192 A c r.2 j = 0 \u2228 A d r.2 k = 0\nClockColumns.column_orthogonality.{u_1, u_2} {C : Type u_1} {V : Type u_2} [Fintype C] [Fintype V] [DecidableEq C]\n  [DecidableEq V] (e : Equiv.Perm C) (A : C \u2192 Matrix V V \u2102)\n  (hA : \u2200 (c : C) (j k : V), \u2211 i, star (A c i j) * A c i k = if j = k then 1 else 0) (c d : C) (j k : V) :\n  \u2211 r, star (ClockColumns.entry e A r (c, j)) * ClockColumns.entry e A r (d, k) = if (c, j) = (d, k) then 1 else 0\n'ClockColumns.column_orthogonality' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "Clock block-column orthogonality, conditional on each clock layer having orthonormal columns."
+}

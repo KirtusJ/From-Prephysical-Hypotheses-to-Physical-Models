@@ -1,0 +1,5 @@
+ClockColumns.column_orthogonality.{u_1, u_2} {C : Type u_1} {V : Type u_2} [Fintype C] [Fintype V] [DecidableEq C]
+  [DecidableEq V] (e : Equiv.Perm C) (A : C → Matrix V V ℂ)
+  (hA : ∀ (c : C) (j k : V), ∑ i, star (A c i j) * A c i k = if j = k then 1 else 0) (c d : C) (j k : V) :
+  ∑ r, star (ClockColumns.entry e A r (c, j)) * ClockColumns.entry e A r (d, k) = if (c, j) = (d, k) then 1 else 0
+'ClockColumns.column_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
