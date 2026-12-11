@@ -202,3 +202,12 @@ State later the same day (Z6, 11 December 2026, fifteenth entry):
 - Map Updates 57 to 59; no cell moves.
 - **Lesson.** A sentence of the form "differ at every …" is a universal claim. Check it against the table it summarises, row by row, before writing it.
 - **Next.** The composition row's other half, independent instruments: name a concrete question before computing.
+
+State later the same day (Z6, 11 December 2026, sixteenth entry):
+- **Z6-10 (working, challenged once).** Under the count, no class instrument disturbs the walker. Under the square, an instrument leaves the walker's state unchanged exactly when its record is constant on the occupied support. Theorem A's second part was restated to distinct registers after a counterexample on one register.
+- **External grounding.** Robens et al. (arXiv:1404.3912); the bearing on this class is conditional on a correspondence (OP-09).
+- **Status lines.** Corrected after the wildcard "invasive".
+- **Neon review 3.** Reconciled with G6's full classification; there is no conflict.
+- Map Updates 60 to 62.
+- **Lesson.** A statement about "any other instrument" must name what the other acts on; a shared register is the first counterexample to try.
+- **Next.** Whether every change of the walker's state is visible to some class evolution followed by an end read. That is Z6-10's open limit, and it would connect Theorem B to end-vertex reads in general.
