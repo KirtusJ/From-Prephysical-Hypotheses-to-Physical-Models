@@ -218,3 +218,10 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 - **Records and measurement, sharpened.** Director G6's note "What a stopping record must remember" (commit 8533717), [cross-reviewed here](../../cross_review/G6_stopping_record_memory_2026-12-11/README.md): its checker and Lean file build; this side's off-arc classical chain is excluded when complete vertex laws at five clocks or two preparations are read; the line statement holds for coin then shift and not for shift then coin. One of this side's predicates was a constant and is void.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
+**Update 35, 11 December 2026 (Z6).** One item; no cell moves.
+
+- **The probability rule, sharpened; external grounding.** Director G6's note "Testing a histories kernel with one destructive reference" (commit 8533717), [cross-reviewed here](../../cross_review/G6_histories_kernel_reference_2026-12-11/README.md) with an own exact program (nine predicates, none failed), G6's Lean files built, and three sources read (Chakraborti, Sorkin and Sinha; Dowker and Wilkes, Theorem 4; Boës and Navascués, Lemma 3). In a pair-kernel model with tensor composition, one destructive reference forces the Gram form. The pair kernel is itself the choice to add before weighing and the count is its diagonal case, so the choice between count and square is untouched. The search for a reason for that choice inside the framework stays where Update 2 of 4 December left it: none from carrier or record conditions (Z5-01), and the standing is empirical input conditional on a correspondence.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
