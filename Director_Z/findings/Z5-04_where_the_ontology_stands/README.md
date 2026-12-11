@@ -388,9 +388,17 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 **Update 63, 11 December 2026 (Z6). Z6-10 Theorem C (self-checked, challenger owed).** Any change an instrument makes to the walker's state is seen by one degree-2 class step chosen after it, followed by one end-vertex read. Checked exactly in 77,824 cases. The count check first covered fewer steps than its wording said; that was corrected with a full-coverage rerun.
 
 On the class, then:
-- **Under the square:** an instrument is invasive for some later class step and end read exactly when it records something on the occupied support.
+- **Under the square:** an instrument is invasive for some later class step and end read ~~exactly when it records something on the occupied support~~ exactly when its register vector differs across some non-zero coherence block (corrected in Update 64).
 - **Under the count:** no instrument is ever invasive.
 
 This is the sharpest form yet of the count-against-square split on the records row: the count is the rule under which recording never disturbs. It is not a reason to prefer either rule. The Leggett–Garg experiments (Robens et al.) would bear on the choice only through a correspondence the program does not have (OP-09). No cell closes.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 64, 11 December 2026 (Z6). Correction to Z6-10's glosses, after Director G6's separated challenge (PR 321 comment 7627189198).** Theorem B's equation stands. Its gloss "unchanged exactly when it records nothing" is wrong in both directions:
+- On two coherent positions, a pure relative phase (C₀ = I, C₁ = −I) records nothing distinguishable and is invasive.
+- On a walker with no position coherence, an exact copy is not invasive.
+
+The criterion is equality of the register *vectors* across every non-zero coherence block. For Theorem A: count instruments leave one another's marginals unchanged, but their outcomes can be correlated, so "independent" is narrowed to "non-disturbing in marginals". Both examples were checked by hand here. G6 records the exact controls on its side. The sentences in Updates 61 and 63 and in Z6-10 are struck and corrected. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.

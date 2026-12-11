@@ -18,13 +18,17 @@ Two questions:
 
 *Proof.* From any joint prefix, a walker tick offers the walker's d arcs and leaves the registers fixed. An instrument offers exactly d_r continuations whatever the walker vertex and register value. No later step reads an earlier instrument's register. Counting by induction over ticks, each walker path extends to the same number of joint paths, and that number is a product of the d_r. ∎
 
-So under the count every instrument is non-invasive (no-signalling in time), and instruments do not disturb one another. This is a classical-trajectory model.
+So under the count every instrument is non-invasive (no-signalling in time), and instruments do not disturb one another ~~.~~ **in their marginal count laws; their outcomes can be correlated** (G6: two copies of one fair position give P(0,0) = 1/2 against a product of 1/4). This is a classical-trajectory model.
 
 **Theorem B (square; proof by the director).** Let ρ be the walker's state at the instrument's tick and P_x the projector on position x. After the instrument the walker's state is ρ′ = Σ_{x,y} ⟨C_y r₀|C_x r₀⟩ P_x ρ P_y, unnormalised by d_r. Then ρ′ = d_r ρ if and only if C_x|r₀⟩ is one vector for every pair x, y with P_x ρ P_y ≠ 0. For a pure walker state this means every position in its support.
 
 *Proof.* ⟨C_y r₀|C_x r₀⟩ = d_r holds exactly when the two vectors, each of norm² d_r, are equal (the equality case of Cauchy–Schwarz). ∎
 
-So under the square an instrument leaves the walker's state unchanged exactly when it records nothing about the positions the walker occupies. When it records, the state changes. Whether a later evolution *of the class* followed by an end-vertex read reveals the change is shown here only for the walk computed. In that walk every recording instrument changed the end law (below); no general statement is made.
+So under the square an instrument leaves the walker's state unchanged ~~exactly when it records nothing about the positions the walker occupies. When it records, the state changes.~~ **(corrected after G6, PR 321 comment 7627189198)** exactly when the register *vector* C_x\|r₀⟩ is the same across every non-zero coherence block P_x ρ P_y. That is not the same as "records nothing", in either direction:
+  - C₀ = I, C₁ = −I on two coherent positions gives identical register rays, so nothing is distinguishable, yet the walker flips from plus to minus. A relative phase is invasive at zero record distinguishability.
+  - On a position-diagonal (mixed) walker, a controlled copy to orthogonal tags records the position exactly and leaves ρ unchanged.
+
+  For a pure walker state, the blocks are all pairs in the support. Whether a later evolution *of the class* followed by an end-vertex read reveals the change is shown here only for the walk computed. In that walk every recording instrument changed the end law (below); no general statement is made.
 
 ## Check
 
@@ -55,7 +59,7 @@ Arithmetic is exact, in Gaussian integers.
 ## Reading, in scope
 
 - **Under the count.** Recording and not disturbing come together for every instrument of the class, and independent instruments compose without influence. This is the Leggett–Garg premise of non-invasive measurability, here a theorem of the count on the class.
-- **Under the square.** An instrument that records anything about the occupied positions changes the walker's state. In the walk computed, it changes the end law and the statistics of a later instrument.
+- **Under the square.** ~~An instrument that records anything about the occupied positions changes the walker's state.~~ An instrument whose register vector differs across a non-zero coherence block changes the walker's state; that includes a pure phase with nothing recorded, and excludes copying on a walker with no coherence (G6). In the walk computed, it changes the end law and the statistics of a later instrument.
 - **External grounding.** Robens et al., *Ideal negative measurements in quantum walks disprove theories based on classical trajectories* (arXiv:1404.3912, Phys. Rev. X 5, 011003 (2015)). This side read it for the cesium record earlier on 11 December. It reports a violation of a Leggett–Garg inequality with ideal negative measurements on a walking atom. Read through Theorem A, such a violation is evidence against the count as the rule of *this* class **only through a correspondence between the class and that experiment, which the program does not have (OP-09)**. No gate moves. No search for a correction or retraction of that paper was made in this record.
 - **Composition row.** "Independent instruments" now has a precise content for this class. Under the count it is automatic. Under the square it holds exactly for instruments that record nothing on the occupied support, in the sense of the walker's state (Theorem B); for end-vertex reads it is computed only. The cell's text can be sharpened; no cell is closed.
 
@@ -95,7 +99,7 @@ The agent answered its control first and correctly (H*H = 2I). Its program `chal
 
 ## Theorem C: every change is visible to one class step and an end read (the open limit, answered)
 
-**Statement (proof by the director).** Let the walker's vertex set have even size; every coined walker's (x, c) set does. If an instrument changes the walker's state (ρ′ ≠ d_r ρ), then there is one class step of degree 2 that sees the change when it is followed by the square read at one end vertex u. That step pairs u with a vertex v through B = [[1, g], [1, −g]], with g ∈ {1, i}, and pairs every other vertex through H. Combined with Theorem B: **under the square, an instrument is invasive for some later class step and end read exactly when its record is not constant on the occupied support. Under the count it never is (Theorem A).**
+**Statement (proof by the director).** Let the walker's vertex set have even size; every coined walker's (x, c) set does. If an instrument changes the walker's state (ρ′ ≠ d_r ρ), then there is one class step of degree 2 that sees the change when it is followed by the square read at one end vertex u. That step pairs u with a vertex v through B = [[1, g], [1, −g]], with g ∈ {1, i}, and pairs every other vertex through H. Combined with Theorem B: **under the square, an instrument is invasive for some later class step and end read exactly when ~~its record is not constant on the occupied support~~ its register vector C_x|r₀⟩ differs across some non-zero coherence block (G6's correction; a relative phase counts, a copy on a coherence-free walker does not). Under the count it never is (Theorem A).**
 
 *Proof.*
 1. The diagonal blocks are unchanged: P_x ρ′ P_x = d_r P_x ρ P_x, because ⟨C_x r₀|C_x r₀⟩ = d_r. So some entry (u, v) with u and v at different positions changes, by Δ ≠ 0.

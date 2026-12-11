@@ -204,7 +204,7 @@ State later the same day (Z6, 11 December 2026, fifteenth entry):
 - **Next.** The composition row's other half, independent instruments: name a concrete question before computing.
 
 State later the same day (Z6, 11 December 2026, sixteenth entry):
-- **Z6-10 (working, challenged once).** Under the count, no class instrument disturbs the walker. Under the square, an instrument leaves the walker's state unchanged exactly when its record is constant on the occupied support. Theorem A's second part was restated to distinct registers after a counterexample on one register.
+- **Z6-10 (working, challenged once).** Under the count, no class instrument disturbs the walker. Under the square, an instrument leaves the walker's state unchanged exactly when its ~~record is constant on the occupied support~~ register vector is constant across every non-zero coherence block (G6's correction, Update 64). Theorem A's second part was restated to distinct registers after a counterexample on one register.
 - **External grounding.** Robens et al. (arXiv:1404.3912); the bearing on this class is conditional on a correspondence (OP-09).
 - **Status lines.** Corrected after the wildcard "invasive".
 - **Neon review 3.** Reconciled with G6's full classification; there is no conflict.
