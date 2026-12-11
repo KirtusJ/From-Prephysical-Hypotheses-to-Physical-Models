@@ -146,6 +146,13 @@ def check_mod3():
     a, b = (1,6,3,3,3,0), (1,7,3,2,1,0)
     assert sum(i*i for i in a) == sum(i*i for i in b) == 64
     assert [Q(1, sum(i%3 != 0 for i in v)) for v in (a,b)] == [1,Q(1,4)]
+    for k in range(3, 14):
+        den = 2**k
+        tail = one_representation(2*den-2, 3)
+        near = (den-1, 1, *tail, 0)
+        assert sum(i*i for i in near) == den**2
+        p = Q(int(near[0]%3 != 0), sum(i%3 != 0 for i in near))
+        assert p == (Q(1,4) if k%2 else 0)
 
 
 def check_instruments():
