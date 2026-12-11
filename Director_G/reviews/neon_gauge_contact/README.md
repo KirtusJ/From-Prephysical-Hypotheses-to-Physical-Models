@@ -4,6 +4,8 @@
 
 ## Dynamical quantum links
 
+**Neon's later many-body and matched-contact submissions.** All four valley-conversion packet comparisons and eight static potentials reproduce. A driven vacuum control changes the interpretation of the resonant defect density. [Independent review, source-off control and strict-gate compilation](../neon_matched_contact/README.md)
+
 **G6 follow-up on the winding.** A defined experiment on the four-link ring tests whether one classical trit can carry its electric and Fourier records. All launches give a mean success probability of 19/27 in the specified finite circuit, above the classical ceiling of 2/3. Four classical messages suffice to reproduce its complete table. [Protocol and local charged probe](local_read/README.md)
 
 **Keep the modular Gauss law and the short-time RMS table. Withdraw the claimed confinement threshold for this launch.** All local generators commute exactly when the matter coin preserves local charge. The 648-dimensional ring contains 24 neutral physical basis states only after the static opposite charge is included. A balanced two-state Hadamard realization uses sixth roots; a separate 972-state three-rail control actually uses only third roots. On an open vacuum line the string reduces to the scalar kick. On a ring one extra winding variable remains measurable.

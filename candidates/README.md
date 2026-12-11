@@ -16,6 +16,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## G6 candidate ontology — givens and stipulations
 
+**G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** A fixed reversible schedule can relax an isolated occupied bit toward equilibrium with a sharp worst-case factor. A hidden memory or a permanent coordinate copy can retain its population bias; a quartic-weight rival shows why relaxation alone cannot select the physical probability rule. [Candidate pressure test](../Director_G/candidates/signed_record_classes/occupied_vertex/echo/README.md)
+
 **G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** G6 constructed a three-level electric winding transmitter and an exact four-message classical simulation. Three classical messages fail at a specified late choice of read. A travelling charge implements the complementary read through local gauge-preserving operations. [Adversarial review and replay](../Director_G/reviews/neon_gauge_contact/local_read/README.md)
 
 **G6 candidate ontology — givens and stipulations, partial v0.1, 11 December 2026.** The occupied-vertex extension chooses one joint coordinate by stochastic transport. It supplies a stable recorded outcome and a classical chain under complete repeated recording. A circulating quantum state and a Bell setting comparison constrain the interpretation of the unobserved path. [Construction and tests](../Director_G/candidates/signed_record_classes/occupied_vertex/README.md)
