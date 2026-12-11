@@ -69,6 +69,29 @@ Let Ω be the actual two-copy state, with identical one-copy marginals ρ, and l
 
 The bound is attained. Set B₀ = ρC⊗ρC and Ω = B₀(I+M/16). In the common graph basis these are ordinary probabilities. The eigenvalue multiplier is 1 ± 1/16 and ⟨YY⟩C = 0, so both marginals remain ρC. The parity mean is 1/16 since M² = I. The absolute value of Ω−B₀ is B₀/16, giving trace distance **exactly 1/32**. The checker also takes both partial traces and diagonalizes the difference. This yields a sharp resource requirement for this readout, fraction and distance measure. Finite uncertainties in the three measured inputs must enter the lower bound in their least favorable directions.
 
+## Removing the independence assumption with additional settings
+
+The 1/32 obstruction concerns the three original readings. A further observable gives a separability test for the one-copy marginals of an **arbitrarily correlated** two-copy state Ω. The model still supplies calibrated local operations, two identified sites per copy, and measurement settings chosen independently of the preparation. The two marginal states may differ.
+
+Within each copy set A = XZ, B = ZX, C = YY and D = A+B. A and B commute and AB = C. Let dᵢ be the mean of D on copy i. In addition to the measured parity K = ⟨C₁C₂⟩, measure V = ⟨(D₁−I)(D₂−I)⟩. V requires only ordinary real axes. Randomly select XZ or ZX on each copy, independently and with equal probabilities. If the two product outcomes are r₁,r₂ ∈ {−1,1}, the mean of (2r₁−1)(2r₂−1) is V. The same records give dᵢ = 2 E[rᵢ]. This uses four combinations of settings and keeps every outcome. For the separate parity setting, each site can obtain local Y⊗Y by a real Bell analysis on its two incoming qubits: apply CNOT, apply a Hadamard to its control, and negate the product of the two Z outcomes. The checker verifies this measurement identity. Physical availability of the cross-copy gate is an explicit requirement.
+
+**Claim.** If both one-copy marginals are separable over their two sites, the observable score
+
+```text
+W = K − V + 2(d₁+d₂) − 4
+```
+
+is at most zero. Write P = (I−D+C)/4, the rank-one projector onto the joint −1,−1 stabilizer eigenstate. For a separable marginal the Bloch-vector bound above gives ⟨C⟩ ≤ 1−d, hence 4⟨P⟩ ≤ 2(1−d). The following operator identity now holds before taking expectations. Subscripts refer to the two copies.
+
+```text
+4(P₁+P₂) − [C₁C₂ − (D₁−I)(D₂−I)]
+  = 4P₁(I−C₂) + 4(I−C₁)P₂ + 16P₁P₂  ≥ 0.
+```
+
+Each term on the right is a tensor product of positive operators. Combining the two marginal bounds gives W ≤ 0 with no factorization of Ω. For independent B preparations, d₁ = d₂ = 1, K = 1/16 and V = 0. The sharp correlated rival above has the same d₁,d₂,K but V = 1/16 and W = 0. A measured W > 0 therefore certifies entanglement of **at least one** one-copy marginal under the apparatus assumptions. Identical marginals permit the conclusion for both. A score at or below zero is inconclusive. The predicted margin 1/16 would require uncertainty bounds on this full score in a physical implementation.
+
+Three checks target different mistakes: the exact positive-operator identity holds on all 16 dimensions, the direct density matrices give the two competing scores, and a separate linear program in graph-basis probabilities gives maximum zero under the necessary separable-marginal fidelity bounds. The latter optimization alone is numerical. The displayed identity proves the bound. This test concerns a two-site physical observable; earlier bank-word results concerned extendibility and probabilities for classical display sequences. [Prior bank-word comparison](When_two_walk_records_determine_the_law_of_many_copies.md) · [Native joint-record and source premises](Local_contact_and_joint_sheet_records.md) · [Renou et al., operational role of independent sources](https://doi.org/10.1038/s41586-021-04160-4)
+
 ## Disposition and reproduction
 
 The finite classical reconstruction and the two-site indistinguishability claims are supported within their specified classes. The quantum construction grants the tensor factors, coherent controls and probability rule. The choice between ordinary real single-copy measurements, a calibrated out-of-plane measurement, and a trusted independent second copy changes the evidential conclusion. For OP-22, a prospective primitive must derive or identify which of those operations its two sites actually realize. The P2, P6 and P11 gates remain open. No new physical measurements were made. Experiments on optical two-rebit states give a relevant comparison for measurement access and the meaning of separability under different allowed operations. They used a different preparation. [Experimental two-rebit characterization](https://arxiv.org/abs/2102.01450)

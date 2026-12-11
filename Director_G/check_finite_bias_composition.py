@@ -9,6 +9,7 @@ from math import ceil, isqrt, log, prod
 import numpy as np
 import sympy as sp
 from scipy.linalg import expm
+from scipy.optimize import linprog
 
 
 def rational_sqrt(x):
@@ -196,12 +197,52 @@ def symbolic_pair():
     assert min(tight_pair.eigenvals())>=0 and tight_pair.trace()==1
     half_trace=sum(abs(v)*m for v,m in (tight_pair-base).eigenvals().items())/2
     assert half_trace==sp.Rational(1,32)
+    # Extra real measurements exclude separable marginals without a product-copy premise.
+    D=x1*z2+z1*x2
+    I4=sp.eye(4)
+    P=(I4-D+yy)/4
+    assert P*P==P and P.trace()==1
+    V=kron(D-I4,D-I4)
+    deficit=4*(kron(P,I4)+kron(I4,P))-(pair_read-V)
+    manifest_psd=4*(kron(P,I4-yy)+kron(I4-yy,P))+16*kron(P,P)
+    assert deficit==manifest_psd and min(deficit.eigenvals())>=0
+    W=pair_read-V+2*(kron(D,I4)+kron(I4,D))-4*sp.eye(16)
+    assert [(r*W).trace() for r in (kron(rb,rb),tight_pair,bad_pair,base)]==[sp.Rational(1,16),0,0,0]
+    assert (tight_pair*V).trace()==sp.Rational(1,16) and (kron(rb,rb)*V).trace()==0
+    # Assemble V from the actual randomized product-outcome effects.
+    assembled=sp.zeros(16)
+    normalization=sp.zeros(16)
+    for axis1,axis2 in product((x1*z2,z1*x2),repeat=2):
+        for r1,r2 in product((-1,1),repeat=2):
+            weighted_effect=kron(I4+r1*axis1,I4+r2*axis2)/16
+            normalization+=weighted_effect
+            assembled+=(2*r1-1)*(2*r2-1)*weighted_effect
+    assert assembled==V and normalization==sp.eye(16)
+    # Independent representation: signed graph labels and a linear optimization
+    # over all joint label laws with each marginal Bell fidelity at most 1/2.
+    labels=list(product((-1,1),repeat=2))
+    pairs=list(product(range(4),repeat=2))
+    scores=[]
+    for i,j in pairs:
+        a,b=labels[i]
+        c,d=labels[j]
+        scores.append(a*b*c*d-(a+b-1)*(c+d-1)+2*(a+b+c+d)-4)
+    bounds=[[int(pair[k]==i) for pair in pairs] for k in range(2) for i in range(4)]
+    lp=linprog(-np.array(scores),A_ub=bounds,b_ub=[.5]*8,A_eq=[[1]*16],b_eq=[1],bounds=(0,None),method="highs")
+    assert lp.success and abs(lp.fun)<1e-12
+    # A within-site real Bell analyzer can read local YY via the simultaneous ZZ and XX signs.
+    cnot=sp.Matrix([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]])
+    had=(X+Z)/sp.sqrt(2)
+    analyzer=kron(had,eye)*cnot
+    assert analyzer.T*(-kron(Z,Z))*analyzer==yy
     print("Quantum: symbolic all-field conjugacy and partial transpose; exact XZ + probabilities 1/2 and 3/4.")
     print("Min partial transpose eigenvalues +1/16, -1/16. Graph-state fidelity 9/16.")
     print("Separable rival matches both full XZ and ZX distributions. Three-setting scores: 1 and 5/4.")
     print("All real local one-copy effects coincide; iid two-copy parity separates 1/16 from 0.")
     print("Shared-label countercontrol recovers 1/16 with a separable single-copy marginal.")
     print("Minimum copy correlation in trace distance for that counterfeit: exactly 1/32.")
+    print("Extra real settings: independent graph source score 1/16; both correlated rivals score 0.")
+    print("Universal operator inequality and graph-label LP give separable-marginal ceiling 0; real Bell analyzer verified.")
 
 
 def numerical_checks():
