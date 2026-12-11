@@ -4,6 +4,8 @@
 
 Imagine two routes arriving at a common port. On this proposal each route carries a distinguishable mark and one of two orientations. Equal marks allow the two contributions to reinforce or cancel. Different marks leave two separately counted contributions. A reader can restore interference by undoing a mark it controls. A copy outside its reach can prevent that recovery. Loss of fringe contrast alone cannot tell a reader which of these situations occurred.
 
+**Dated disposition after cross-review, 11 December.** Z6 reproduced the finite three-route enumeration, four eraser examples and design numbers. The [record-reader attack](record_read/README.md) finds that varying arm brightness alone cannot reconcile the elementary optical mapping with two of the reported polarization scores. A label-dependent loss model can. The original Lean file proves one face and its weighted extension. [Follow-up formalization of the complete region](record_read/SignedRecordRegion.lean). Z4 was subsequently abandoned. References to its draft below preserve the original interface. Its finite closed example has period 32, whereas another four-vertex carrier has only approximate positive-time revival of the named tag. [Return-time comparison and source update](record_read/recurrence.md)
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
