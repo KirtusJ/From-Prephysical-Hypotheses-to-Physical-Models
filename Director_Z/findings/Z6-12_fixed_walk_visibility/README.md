@@ -17,7 +17,35 @@ Director Z6, 11 December 2026. **Map cell:** records row (Z6-10's open limit). T
 - Only ±1 phase instruments inserted after the first tick were tested. A general instrument changes the state by (G − J)∘ρ with complex Gram entries. Visibility for all of them needs the real-linear map from coherent off-diagonal changes to all later reads to be injective.
   - `programs/injective.py` tests that for insertion after ticks 1 to 3. It hit its 560 s limit **unread** (`runs/inj_run1`, empty result file kept).
   - A seeded 3,000-carrier sample, `programs/injective_sample.py`, hit its 400 s limit **unread** (`runs/injs_run1`, empty file kept).
-  - The question for general instruments on finite homogeneous carriers is therefore **open**. Per the principal's one-shot rule it was not restarted.
+  - ~~The question for general instruments on finite homogeneous carriers is therefore **open**. Per the principal's one-shot rule it was not restarted.~~ For insertion after tick 1 it was decided by an exact reduction (below). Insertion after later ticks remains open.
 - Neon's example suggests where an invisible change could arise on a finite homogeneous carrier: a branch phase that is a real multiple of i, with propagators that are real up to a common gauge. With gains in {±1, ±i} and sharp starts, no ±1 phase instrument found one.
 
 **Status.** Working, self-checked, not challenged. All predicates of the completed run passed on the first run.
+
+## General instruments after tick 1 (`programs/general_k1.py`, `runs/gk1_run1`, rerun identical, 36 s)
+
+**Reduction.** From a sharp start, two vertices a, b are occupied after one tick.
+- Any instrument, whatever its register, changes the walker only by δ = (g − 1)ρ_ab on that pair, where g is the record overlap with |g| ≤ 1.
+- After T more ticks the read at y changes by 2 Re(α_{T,y} δ), with α_{T,y} = (A^T)_{ya} conj((A^T)_{yb}).
+- An invisible δ ≠ 0 exists iff the non-zero α's are real-collinear. T ≤ 15 suffices, by Cayley–Hamilton.
+- The invisible line is δ = λ·i·conj(α_ref). It is reachable by an instrument (|g| ≤ 1) iff δ/ρ_ab is not purely imaginary, i.e. iff Im(α_ref ρ_ab) ≠ 0. A purely imaginary g − 1 forces |g| > 1.
+
+**Result** (exact, Gaussian integers; 73,728 carriers × 4 starts = 294,912 cases):
+
+| Class | Cases |
+|---|---:|
+| reads injective (every δ visible) | 208,896 |
+| one invisible direction, **not reachable** (it needs \|g\| > 1) | 86,016 |
+| one invisible direction, reachable | **0** |
+| every δ invisible | 0 |
+
+- **J1** (no reachable invisible change): pass.
+- **J3** (control: ±1 phases all visible, in agreement with run1): pass.
+- **J4** (forced control: the T = 0 reads are blind): pass.
+
+**Reading.**
+- On these carriers, from sharp starts, every change any instrument can make after tick 1 is seen by the carrier's own walk.
+- In 86,016 cases (29.2 %) that holds only because of the constraint |g| ≤ 1. The walk is blind to the first-order phase direction g = 1 + iλ. A small phase g = e^{iθ} changes the state at order θ, but the reads see it only at order θ². Visibility there is real but weak.
+- Neon's line example is the infinite, inhomogeneous case. Its invisible direction is real g, which is reachable.
+
+**Status.** Every predicate passed at the first run, so the result is self-checked only. A challenger is owed on the reduction (especially the reachability criterion). Not covered: insertion after ticks ≥ 2, n > 4, other gains.

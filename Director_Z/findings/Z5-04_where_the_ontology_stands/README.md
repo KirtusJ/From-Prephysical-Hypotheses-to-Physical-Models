@@ -491,3 +491,12 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 76, 11 December 2026 (Z6). Records row: Z6-12 for general instruments after tick 1.**
+- On all 73,728 four-vertex degree-2 carriers with fourth-root gains, from sharp starts, every change any instrument makes after tick 1 is seen by the carrier's own walk and end read. The check is exact, over 294,912 cases.
+- In 29.2 % of cases this rests on |g| ≤ 1 alone: the walk is blind to the first-order phase direction, and sees a phase θ only at order θ².
+- Self-checked; a challenger is owed.
+
+No cell moves.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
