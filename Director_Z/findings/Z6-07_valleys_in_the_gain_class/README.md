@@ -69,6 +69,20 @@ The gap is least at k* = θ/2, where cos ε_m = cos²(θ/4) and m = 2 sin ε_m (
 
 Compared with the seven computed pairs (table values rounded to three places): arcsin(m/2)/m gives 0.5029, 0.5065, 0.5115, 0.5259, 0.5463, 0.5588, 0.5726 (as printed by the check; my first transcription of four of these was off in the fourth place and is corrected here) against 0.503, 0.506, 0.511, 0.526, 0.546, 0.559, 0.573; worst difference 0.0005, within the rounding of m and P to three places. So the earlier description "about m²/48" is the leading term of this formula. **Scope:** the formula is derived for the one carrier above; that every rest-valley carrier has a dispersion of the form cos ε = [cos(k − k*) + b]/2 is supported only by the agreement of P at the seven masses, not proved. With that form, P → 1/2 as the mass goes to zero, so free fall from rest under the stipulated lapse is universal in the light limit within the rest valleys, with a correction m²/48. Ray level; stipulated lapse and zero; no claim about the world.
 
+## The form holds for every rest valley enumerated (`rest_form.py`, `rest_form_followup.py`, `rest_form_followup2.py`; N = 4, 8)
+
+Tested on all single-minimum massive carriers whose k* is a rest point: 512 at N = 4 and 12,288 at N = 8 (the moving ones, 256 and 6,144, are reported beside them).
+
+| | Predicate | Outcome |
+|---|---|---|
+| X1 | det U(k) does not depend on k | Pass on every rest carrier (largest deviation 8.0e-16). The moving carriers all fail it (deviation 2.0) |
+| X2 | 2 cos ε(k) − cos(k − k*) is constant to 1e-6 | **Failed, kept** (0.586, 1.235). My checker took ε = arcsin(gap/2), which folds ε above π/2 |
+| X2′ | the same with the signed value Re(e^{−iφ/2} tr U), to 1e-9 | **Failed, kept** (4.9e-8, 1.0e-7). The tolerance had no basis: k* came from a numerical minimisation accurate to about 1e-7 |
+| X2″ | g(k) = Re(e^{−iφ/2} tr U(k)) has only harmonics 0 and 1, with first-harmonic amplitude 1, to 1e-12 (k* not used) | Pass on every rest carrier (7.8e-16). The moving carriers do not have this form (0.29, 0.62) |
+| X3 | P = arcsin(m/2)/m to 1e-5 (central difference, h = 1e-3) | Pass on every rest carrier (largest difference 8.6e-7) |
+
+So for N = 4 and 8 the scope sentence of the previous section is sharpened: **every** rest-valley carrier of the class has constant determinant and 2 cos ε(k) = cos(k − k*) + b, and therefore P = arcsin(m/2)/m exactly (the derivation above uses only that form). For N = 12 and beyond this is not enumerated; the seven-pair agreement includes N = 12 values. `rest_form_followup2.py 4` rerun in a fresh directory: byte-identical; the N = 8 runs were not rerun.
+
 ## Not done
 
 Free fall at N = 12 for the whole class and at N beyond 12; a formula for P(m); a quantum-level lapse; d = 3, 5, 6; shifts beyond ±1; more than two internal labels; whether the massive valleys are lazy and strongly connected (counts by those properties were not separated).
