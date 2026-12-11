@@ -1,4 +1,41 @@
 {
+  "four_walk_position_witness": {
+    "paper": "Four_walk_position_witness.md",
+    "checker": "check_four_walk_position_witness.py",
+    "lean": "lean/WalkPositionPanel.lean",
+    "reading": "reading/four_walk_position/README.md",
+    "tools": "Python 3.14.7, NumPy 2.5.5, SymPy 1.14.0, Lean 4.19.0",
+    "checks": [
+      "Three ticks: native path tables match propagated amplitudes; phase and unread pointer controls pass.",
+      "Far score range: -357 251",
+      "Shared fluctuations: separable input score 0; marginal-only calibration reports 1/4.",
+      "Opposite contact switching: single-station contrasts 1/2, joint YY contrast 0.",
+      "Near/near: 16 of 256 bins differ for independently repeated graph vs separable states; TV 1/512.",
+      "Anticorrelated on/off switching: all 256 cells agree in all four spacing settings.",
+      "Product-probe calibration of the full near histogram: sharp YY gain range [2(sqrt(2)-1), 2].",
+      "Factorized real detectors: the ideal measured W=1/16 yields W>=1/64 over this entire range.",
+      "Calibration tolerance 1e-5 per cell/probe: W>0.0039 for exact ideal science means and trusted far read.",
+      "Exact marginal histograms on every local probe: a shared sign fakes the full 1/16 score.",
+      "Four zero rails in a joint calibration read 1/64 for this counterfeit and zero ideally."
+    ],
+    "additional_checks": [
+      "Reversing the B hidden sign only on a scratch copy fails the asserted joint observable. Restoring the original reproduces all printed results.",
+      "The two existing source checkers reproduce results/two_coin_contact.json and results/two_column_transport.json byte for byte.",
+      "Lean verified rational-panel injection in common integer units and invisibility under alternating contacts. The proof dependencies are propext and Quot.sound for injection, propext for invisibility."
+    ],
+    "sha256": {
+      "Four_walk_position_witness.md": "3fd7a0a3b4c677905f7c9f50e68df93389350c748b89619996a13eaed5d39351",
+      "check_four_walk_position_witness.py": "7126d6ec301504f00a2ee78e2d6fc2f02f1ed32e732b95eef5f3008caf87ccec",
+      "lean/WalkPositionPanel.lean": "d20c4db208488d7fdaa875bb537eb188e6d87ff443330f8ac00cbad9f0a16088",
+      "reading/four_walk_position/README.md": "45b2f4c282e71dade9f676c3f11eee446f778403171874b966d891f18708dd7a",
+      "reading/four_walk_position/Ahlbrecht-et-al-NJP-14-073050.pdf": "8e4308c3bea1e8096f0534d12069291a3c9a9412a30c80baa8b10f8d74601859",
+      "reading/four_walk_position/Maciejewski-et-al-Quantum-5-464.pdf": "f3c9a8712e287d79a5073a13a4257d8136a14b9c1f79877091a8101c116f9898",
+      "check_two_coin_contact.py": "b177ee845da7e8b5e78a2a4bc73b60cb8dbc38b7f88b9786eba1f043bb467eb0",
+      "check_two_column_transport.py": "988d7d4e7cdd930cb5ac8333a9e78ebfb14742985d2db934e1b3ff2eea1f1912",
+      "check_compact_bin_reflections.py": "ef70dde502beb7840fe458b401135348d32f776bc26b073085e9c6af318bcc3c"
+    },
+    "standing": "Conditional apparatus model. Exact separate calibrations allow shared detector fluctuations to fake the ideal 1/16 score. Joint calibration detects the displayed counterfeit. Empirical and primitive-selection obligations remain open."
+  },
   "finite_bias_and_composition": {
     "paper": "Finite_bias_response_and_two_site_composition.md",
     "checker": "check_finite_bias_composition.py",
