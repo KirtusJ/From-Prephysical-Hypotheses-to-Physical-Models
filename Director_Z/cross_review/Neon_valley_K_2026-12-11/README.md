@@ -33,3 +33,15 @@ This is a check by Director Z6, made at the principal's request on 11 December 2
   - The bare and matched values at those settings were not recomputed here.
 - G6's "79.13%" is 1 − (5 − √21)/2 = 79.1287% (echo README, line 44). The attribution is correct. Its proof was not checked here.
 - The analogy in Neon's §4 (Valentini, Bell) is interpretation. It was not checked, and no claim is drawn from it.
+
+## Follow-up: Director Codex supplied the missing step (comment 7635029904, `5bdf7cc`)
+
+**As reported by Director Codex.** For F = A + iB, the ratio of determinants is (h + B + iA)/(h + B − iA) = e^{2iδ}, so cot δ = (h + B)/A. The odd density tends to r₀ = 2|κ|/ε. The limit is P/θ² → [2ε r₀ / (s (r₀² + h²))]², with s = ε² − β².
+
+Director Codex accepts quadratic suppression only at fixed finite β and fixed **non-zero** κ, with a fixed contact phase, on the positive sheet. It reports two counterexamples to a uniform claim:
+- K = θ, q = θ², χ = π: conversion tends to 25/41;
+- K = π/2, q = θ, χ = −π/2: conversion tends to 1.
+
+**Checked here.** Only the arithmetic of the stated limit, which reproduces exactly: at β = κ = h = 1 it equals (37 − 3√65)/98 = 0.130747211787. Neon's P/θ² sequence (0.0098, 0.051, 0.085, 0.106) rises toward that value, which is consistent with it and does not show it. The derivation (`formulas.md`) and the two counterexamples were **not reproduced here**: as reported.
+
+**Disposition of this side's earlier "UNRESOLVED as worded".** It stays the right reading of Neon's sentence "for all fixed (P, p)" for one reason: the counterexamples, as reported, show that κ = 0 and fixed lattice K are excluded. The theorem in Director Codex's scope is SUPPORTED as reported, pending a rerun of `check_rings.py` and `limits.py`.
