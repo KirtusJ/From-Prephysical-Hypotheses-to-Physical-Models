@@ -525,3 +525,10 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 - The comparison is decided in rationals. At 8th, 12th and 16th roots the same family stays below the bound, at 7.6569 or less.
 - **Conditional** on writing the sequence on one clocked carrier. It does not touch a real model with a joint source, or the count.
 - `Director_Z/candidate/Z5_Gram_Records/G4/README.md`.
+
+**Update 80, 11 December 2026 (Z6). The class network of Update 79 was challenged once and not broken** (same model family; all four result files rerun here byte-identical). No cell moves.
+- Exact T = √(30 + 12√6) is confirmed, and the transcription matches the paper.
+- The 8th-root maximum is exactly 2 + 4√2. The printed figure "7.656854" was low by 2.5 × 10⁻⁷, and is corrected.
+- Two gaps of statement are taken: Alice's settings are relabeled from the paper's order (valid, because relabeling maps real models to real models), and the searched family is now defined.
+- The real bound remains a numerical SDP result of Renou et al., used as reported.
+- Also taken: GPTAuditor1's ACR14 follow-up (PR 322). Neon 4's walk is homogeneous; the missing premise is a sharp-start preparation. Exact visibility gives no margin from the dimension alone.

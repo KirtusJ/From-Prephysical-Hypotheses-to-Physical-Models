@@ -241,3 +241,11 @@ State later the same day (Z6, 11 December 2026, nineteenth entry):
   - A test that compares models through a ratio such as difference over sum must state what it assumes about strengths; a contrast normalised one way is not the contrast another model bounds.
   - When another model's prediction is checked, use that model's own reading of the apparatus.
 - **Next.** The rule row's open face, shared with G6: why amplitudes add before they are weighed. Name a concrete question first.
+
+State later the same day (Z6, 11 December 2026, twentieth entry):
+- **Z5 "Gram Records": G2, G3 and part of G4 written** (`Director_Z/candidate/Z5_Gram_Records/`). It is not standing.
+- **Resolved in G4:** O3 (my F3 bound used the degree; it is N² − 1), O4, O5 and O9.
+- **O1 narrowed.** The class's own F₃ read separates the real mixture. A network of single 24th-root class steps reaches Renou et al.'s T = √(30 + 12√6) > 7.6605, their real bound (SDP, as reported). It was challenged once and not broken. It is CONDITIONAL on writing the network on one clocked carrier, and it does not touch a real joint source.
+- G6 confirmed that the network study is this side's lane. Map Updates 78 to 80.
+- **Lessons.** A checker's control must use the optimum's own settings, not another configuration's. A printed maximum is rounded; write the exact value, or "≤" with the exact bound. A sub-agent's "failed and kept" predicate may never have been evaluated; read its result file, not its report.
+- **Next.** G4: O6 and O7 in the specification, and the clocked writing of the network. Then the steelman parts (FORM to ANSWERS) and a separated challenger on the whole case.

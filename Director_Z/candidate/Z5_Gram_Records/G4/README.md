@@ -65,7 +65,7 @@ State: **O1 narrowed, open.**
 | `network_T.py` | net_run1 | R1 FAILED, kept: the checker multiplied by p(b) twice. R2, R3 pass | not used |
 | `network_T_v2.py` | net2_run1 | R1 (the paper's ideal 6√2 is reproduced), R2, R3 | sources Φ⁺, two-vertex reads with no rotation: max T = 6, 6.5, 4 + 2√2, 6.732, 4 + 2√2, 4 + 2√2, 4 + 2√2 at M = 4, 6, 8, 12, 16, 24, 48 |
 | `network_rot.py` | rot_run1 | N1, N3 | over-approximation: a pole and a full great circle per party, any relative rotation. 400 Nelder–Mead starts give 7.7277; this is a sampled lower estimate of that supremum |
-| `network_class.py` | cls_run1 | C1 FAILED, kept: the checker required degree 4, and a degree-1 V gives a degree-2 source. C2 passes | M = 8, every pair of 80 rotations: 7.656854… |
+| `network_class.py` | cls_run1 | C1 FAILED, kept: the checker required degree 4, and a degree-1 V gives a degree-2 source. C2 passes | M = 8, every pair of 80 rotations: 7.656854… (exactly 2 + 4√2 = 7.65685424949…, by the challenger's exact recheck) |
 | `network_class2.py` | cls2_M{8,12,16,24}_run1 | C1 corrected, C2. The rotations are reduced exactly to distinct effective observable sets, and the reduction agrees with the full M = 8 search | max T = 7.656854 (M = 8), 7.562178 (M = 12), 7.656854 (M = 16), **7.706742 (M = 24)** |
 | `network_exact.py` | exact_run1 | E1 passes. E2 and E3 FAILED, kept: a checker interval filter, and a wrong control | exact T = **√(30 + 12√6)**, with minimal polynomial t⁴ − 60t² + 36 |
 | `network_exact_followup.py` | exactf_run1 | E2a, E3a, E5 | T > 7.6605 decided in rationals: c = 7.6605² − 30 = 114733041/4000000, and c² < 864 = (12√6)². Control E5: 4 + 2√2 is not above 7.6605 |
@@ -90,6 +90,26 @@ The value reached is T = √(30 + 12√6) ≈ 7.70674. That is above Renou et al
 7. This is a self-check of this side. No challenger has run.
 
 State of O1: **narrowed again, CONDITIONAL.** The independent-source real rival is separated inside the class at M = 24, conditional on the clocked writing and on the reported bound. The joint-source real rival remains open and is not separable by any network test of this kind.
+
+### Challenger, attempt 1 (separated first pass, same model family; read back here)
+
+The files are in `challenger/attempt1/`, with digests as reported and matched on copying. I reran them in a fresh directory: All four result files are **byte-identical**: `res_t24.txt`, `res_fam8.txt`, `res_ex8.txt` and `res_fam12.txt` (the last ran 2 minutes; my command's final `tail` call was malformed and gave exit 1 after every comparison had passed). The challenger answered its control first (12√6 = 29.3939).
+
+- **Exact value: HOLDS.**
+  - P0, a control: the paper's own setup gives exactly 6√2.
+  - P1: T² = 30 + 12√6.
+  - P2: T − 7.6605 > 0, decided exactly, with T² − 7.6605² = 0.7106.
+  - Charlie's six observables were found independently.
+- **Transcription: HOLDS.** (E3), Bob's labels (00, 01, 10, 11 = φ⁺, ψ⁺, φ⁻, ψ⁻), the ψ⁻ convention and the unnormalised T all match the PDF (v2, 27 December 2021). Theorem 3's wording is quoted in its report.
+- **One difference: GAP (wording).** The paper orders Alice's settings Z, X, Y, and the configuration here uses X, Z, Y. Relabeling Alice's settings or Bob's outcomes turns a real model into a real model, so the bound applies to T under these labels, but neither this record nor the paper had said so. With the paper's order and the same sources, T is only 2√2 (P4). The record now states the relabeling.
+- **The family was not defined in the brief: GAP.** The challenger took one matrix per source, acting on A or on C, required unitarity, and removed the global phase. That matches `network_class2.py`.
+- **The M = 8 sentence: BREAKS as worded.** I had written "7.656854", and the exact maximum is 2 + 4√2 = 7.6568542495, about 2.5 × 10⁻⁷ above the printed figure. The challenger's F1 FAILED and is kept. The sentence is corrected above. Its substance holds: 0 of 6,400 pairs exceed 7.6605.
+- **M = 12: HOLDS.** The challenger found 7.562178 (float) over 28,224 pairs, the same value as here.
+- **M = 16:** not checked by the challenger.
+- **Source bound: GAP in the source, not in the claim.** 7.6605 is a numerical SDP bound, and the paper writes "T ≲ 7.66". The margin of 0.046 is large against solver error, but it is still a bound **as reported**.
+- **A remark of the challenger's.** In the maximizing configuration only Source 2 (V_C) and the observables are complex; V_A = H is real. Its bearing is not assessed.
+- **Correction to the challenger's own report.** It says its P3 "FAILED and is kept". In fact P3 is never written to its result file: the only check is `assert … or True`, which is vacuous. So P3 was **not evaluated**. Which option is best for each z was decided at 60 digits. That does not affect P1, which checks the maximum exactly.
+- **Standing:** challenged once, not broken. One wording correction and two gaps of statement are taken. This is a same-family check, not an independent review.
 
 ### Sequenced steps (G6's route, PR 321, 7629635761 and `285e129`; reproduced here)
 
