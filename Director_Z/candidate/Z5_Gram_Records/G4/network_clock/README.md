@@ -52,3 +52,39 @@ Kirtus Justus directs the research program and commissioned this continuation. G
 Prepared by OpenAI ChatGPT, GPT-6 Astra Pro, under the operational review label **GPTAuditor1**, with separate tasks in the same model family. The checks are source-aware; they are not blinded, independent-family or human replication. No novelty claim or laboratory result is made. This work does not merge, amend or issue the seven-part candidate.
 
 Initial Z source: `18400a70b5c2f58aa58d236be4c0bb00deb5e8ef`. Branch base: `308fe42657fea2ace420e4bbbfb11b2e6face479`, which already contains Z6's separated challenge of the 24th-root witness. That prior challenge is credited and is not replaced by a claim that it never occurred.
+
+
+## Incoming fourth-root construction: verified addition and limits
+
+The user-relayed Neon matrices also give an exact **T=8** network. A separate
+full homogeneous implementation is now supplied: fourth-root gains, degree 48,
+eight ticks and 241,864,704 vertices defined by a sparse arc rule. Its 288 rational
+probabilities match a separate five-qubit calculation. The twelve-vertex,
+two-tick degree-three clock in the incoming note implements only the local read.
+Neither implementation is claimed minimal. See the [complete additional proof](fourth_root_math/scope.md)
+and [separate construction challenge](fourth_root_literature/challenge.md).
+
+This achieved score does not replace the ideal witness above: separation at
+eight uses the reported numerical real-model bound, which these computations
+do not independently certify. The finite fourth-root sharp-start score is
+necessarily rational, so exact six-times-square-root-two is unattainable at a
+finite terminal vertex read; universality supports a supremum instead.
+
+An exact adverse control realifies the local clock to a signed-real carrier of
+the same degree and twice the dimension. The network distinction therefore
+depends on the conjunction of local measurements and the specified product-source
+preparation, as well as the real state/effect and tensor-composition rules.
+The March operational-independence model keeps the ordinary Kronecker product
+while enlarging allowed source states. The [primary literature audit](fourth_root_literature/memo.md)
+records this distinction and checks the recent flag-state comment.
+
+For both carrier constructions, setting independence concerns the prepared
+source systems and private auxiliaries after factoring out the exogenous,
+conserved setting registers. Those labels themselves differ between runs.
+
+The additional executions passed 140 local/full-circuit predicates, 78 carrier
+predicates, 12 literature-algebra controls and 6 source/flag challenge controls.
+These are source-aware same-family checks. The additions grant no candidate
+standing or physical identification and do not classify all root alphabets.
+
+The current REPLAY.py runs all ten computations and checks all four probability-table hashes. The copied-package execution receipt and logs are in `portable_replay_fourth/`; the initial six-script receipt remains preserved separately.

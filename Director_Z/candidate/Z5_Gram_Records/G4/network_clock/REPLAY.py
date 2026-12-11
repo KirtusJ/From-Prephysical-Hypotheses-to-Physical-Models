@@ -16,11 +16,14 @@ def main():
     out=Path(sys.argv[1]).resolve()
     out.mkdir(parents=True,exist_ok=False)
     work=out/'work'; work.mkdir()
-    for folder in ('network_builder','network_challenge','recurrence'):
+    for folder in ('network_builder','network_challenge','recurrence',
+                   'fourth_root_math','fourth_root_literature'):
         shutil.copytree(source/folder,work/folder)
     prior={name:sha(source/name) for name in (
         'network_builder/all_288_probabilities.json',
-        'network_challenge/ideal_joint_probabilities.json')}
+        'network_challenge/ideal_joint_probabilities.json',
+        'fourth_root_math/all_288_probabilities.json',
+        'fourth_root_math/carrier_probabilities.json')}
     commands=[
         ['network_builder/check_network_carrier.py'],
         ['network_challenge/check_network.py'],
@@ -28,6 +31,10 @@ def main():
         ['network_challenge/check_real_flag.py'],
         ['network_challenge/compare_builder.py'],
         ['recurrence/check_recurrence.py','recurrence/replayed_result.json'],
+        ['fourth_root_math/check_fourth_roots.py'],
+        ['fourth_root_math/check_fourth_root_carrier.py'],
+        ['fourth_root_literature/check_algebra.py'],
+        ['fourth_root_literature/check_carrier_challenge.py'],
     ]
     receipt={'python':sys.version,'source':str(source),'output':str(out),'commands':[]}
     for i,args in enumerate(commands,1):
@@ -47,6 +54,6 @@ def main():
     receipt['status']='PASS'
     receipt['scope']='Portable exact computations; mathematical generality rests on the included proofs. Formal Lean checks have separate receipts.'
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
-    print('PASS: six computations and both probability tables reproduced.')
+    print('PASS: ten computations and four probability tables reproduced.')
 
 if __name__=='__main__': main()

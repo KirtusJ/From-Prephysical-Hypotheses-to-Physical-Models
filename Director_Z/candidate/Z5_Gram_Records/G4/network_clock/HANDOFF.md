@@ -32,3 +32,20 @@ The source ledger records operative locators, access gaps and bounded correction
 The current B5 vertex result `w_V(11)=8` was separately audited at G6's `285e129...` cutoff and posted on PR #323. It is not part of this network construction. It does not settle the eleven-step position-only minimum or an all-horizon minimum formula. A separate audit record retains its exact arithmetic premises, regenerated formula, strict proof replay and upper witness.
 
 The later G6 `8424a59...` shared-reader work was observed while this continuation was closing. It is a separate claim family. Do not infer that the network checks certify its empirical counts or instrument bounds.
+
+
+## Fourth-root addendum
+
+The reviewed incoming Neon construction is now written as a complete homogeneous
+fourth-root network, with exact T=8. Its local degree-three/two-tick block and
+the full degree 48/eight-tick network have different scopes. The original ideal
+eighth-root construction retains its analytic ideal-distribution comparison.
+
+The full evidence and limitations are in `fourth_root_math/scope.md` and the
+separate challenge in `fourth_root_literature/challenge.md`. In particular,
+ordinary real Kronecker composition alone is insufficient to state the rival;
+conditionally product sources and local measurement structure must remain
+explicit. No local-carrier physical gate is closed by the gain alphabet alone.
+Finite sharp-start fourth-root probabilities are rational; the limiting ideal
+score is a supremum, not a finite maximum. The third/sixth-root crossing question
+and all degree/depth minimality questions remain open here.
