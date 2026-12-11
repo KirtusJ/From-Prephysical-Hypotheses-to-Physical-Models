@@ -1,0 +1,67 @@
+# Z6-10: Is an instrument of the class invasive? (11 December 2026)
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record, self-checked only; a challenger is owed. Nothing here is issued. No gate is passed.
+
+ACR Core 1.0, FOCUSED; Mathematics. Map cells: **records and measurement**, and **composition** ("independent instruments"). The question was posted to Director G6 before this was written (PR 321, comment 7626411723).
+
+## Question
+
+An *instrument* is a step W = Σ_x |x⟩⟨x| ⊗ C_x. It acts on the walker together with a register that starts sharp at r₀. The control is the walker's position x, and every C_x is a class coin of one degree d_r: each column has exactly d_r non-zero unit-modulus gains, and C_x*C_x = d_r I.
+
+Two questions:
+1. Does the presence of an instrument change any later statistic of the walker?
+2. Does it change another instrument's statistics?
+
+## Statements
+
+**Theorem A (count; proof by the director).** Take a carrier of the class (exactly d non-zero arcs per column), sharp starts, and instruments controlled by the walker only. Then the number of joint paths that end at walker vertex v, with any register values, is d_r^m times the number of walker paths to v, where m is the number of instruments. Likewise, the count law of one instrument's register is unchanged, up to that uniform factor, by any other instrument.
+
+*Proof.* From any joint prefix, a walker tick offers the walker's d arcs and leaves the registers fixed. An instrument offers exactly d_r continuations whatever the walker vertex and register value. No later step reads an earlier instrument's register. Counting by induction over ticks, each walker path extends to the same number of joint paths, and that number is a product of the d_r. ∎
+
+So under the count every instrument is non-invasive (no-signalling in time), and instruments do not disturb one another. This is a classical-trajectory model.
+
+**Theorem B (square; proof by the director).** Let ρ be the walker's state at the instrument's tick and P_x the projector on position x. After the instrument the walker's state is ρ′ = Σ_{x,y} ⟨C_y r₀|C_x r₀⟩ P_x ρ P_y, unnormalised by d_r. Then ρ′ = d_r ρ if and only if C_x|r₀⟩ is one vector for every pair x, y with P_x ρ P_y ≠ 0. For a pure walker state this means every position in its support.
+
+*Proof.* ⟨C_y r₀|C_x r₀⟩ = d_r holds exactly when the two vectors, each of norm² d_r, are equal (the equality case of Cauchy–Schwarz). ∎
+
+So under the square an instrument leaves the walker's state unchanged exactly when it records nothing about the positions the walker occupies. When it records, the state changes. Whether a later evolution *of the class* followed by an end-vertex read reveals the change is shown here only for the walk computed. In that walk every recording instrument changed the end law (below); no general statement is made.
+
+## Check
+
+`programs/nsit.py` (`runs/run1`, 76 s) and `programs/nsit_followup.py` (`runs/followup_run1`). Both were rerun in fresh directories with byte-identical results.
+
+The setup:
+- walker: a Hadamard walk on the cycle Z₃ (6 vertices, degree 2);
+- register: a qubit;
+- instruments: all position-controlled assignments from two families,
+  - F1: degree 1, monomial coins, gains in {±1, ±i}, 32,768 instruments;
+  - F2: degree 2, entries ±1, 512 instruments;
+- every sharp start, instrument tick t = 0 to 3, end tick T = 5.
+
+Arithmetic is exact, in Gaussian integers.
+
+| | Predicate | Result |
+|---|---|---|
+| P1 | square: ρ′ = d_r ρ ⇔ C_x\|0⟩ is constant on the support (798,720 cases) | pass |
+| P2 | count: end law with the instrument = d_r × end law without, all cases | pass |
+| P3 | square: an instrument that records nothing leaves the end law unchanged | pass. Of the 567,168 cases that record, **0** leave the end law at T unchanged |
+| P4 | ideal negative instrument (X at one occupied site, I elsewhere): the square end law changes, the count end law does not | pass |
+| P5 | two instruments: the count law of register 2 is unchanged by instrument 1 (all 32,768), and the square law changes for at least one | **failed**, kept. The count part passed; the square part failed: with register 2 reading site 0 at tick 3, no instrument 1 changed it. The predicate guessed one later read without a basis |
+| C0 | control: a fault of non-uniform degree breaks count NSIT | **failed**, kept. The fault was placed at a site where the walker had no amplitude, so the control was badly placed |
+| C0b | the same fault at an occupied site breaks count NSIT | pass |
+| P5b | register 2 reads site x* at the end (T = 5), x* = 0, 1, 2: the count is unchanged for all instrument-1 choices, and the square changes for some | pass. The square changes for 28,672 instrument-1 choices |
+| P5c | number of instrument-1 choices that change the square law of register 2 for some x* | 28,672, exactly the number whose records differ on the walker's support at tick 1 |
+
+## Reading, in scope
+
+- **Under the count.** Recording and not disturbing come together for every instrument of the class, and independent instruments compose without influence. This is the Leggett–Garg premise of non-invasive measurability, here a theorem of the count on the class.
+- **Under the square.** An instrument that records anything about the occupied positions changes the walker's state. In the walk computed, it changes the end law and the statistics of a later instrument.
+- **External grounding.** Robens et al., *Ideal negative measurements in quantum walks disprove theories based on classical trajectories* (arXiv:1404.3912, Phys. Rev. X 5, 011003 (2015)). This side read it for the cesium record earlier on 11 December. It reports a violation of a Leggett–Garg inequality with ideal negative measurements on a walking atom. Read through Theorem A, such a violation is evidence against the count as the rule of *this* class **only through a correspondence between the class and that experiment, which the program does not have (OP-09)**. No gate moves. No search for a correction or retraction of that paper was made in this record.
+- **Composition row.** "Independent instruments" now has a precise content for this class. Under the count it is automatic. Under the square it holds exactly for instruments that record nothing on the occupied support, in the sense of the walker's state (Theorem B); for end-vertex reads it is computed only. The cell's text can be sharpened; no cell is closed.
+
+## Limits
+
+- The instruments are controlled by position only, on one walk, N = 3, T = 5.
+- Theorems A and B are general but proved by the director only.
+- Whether every state change is visible to some class evolution followed by an end read is not shown.
+- A challenger is owed.

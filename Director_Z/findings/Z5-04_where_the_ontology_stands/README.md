@@ -365,3 +365,13 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 All are struck and corrected. Nothing was overclaimed. The wildcard also reworked Z6-09's figures by hand and found no error. No cell moves.
 
 Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
+
+**Update 61, 11 December 2026 (Z6). Records row and composition row: Z6-10 (working, self-checked, challenger owed).** It asks whether an instrument of the class is invasive.
+- **Under the count (Theorem A):** no class instrument is ever invasive, and instruments never disturb one another. This is a classical-trajectory model, proved for the class.
+- **Under the square (Theorem B):** an instrument leaves the walker's state unchanged exactly when its record is the same vector at every occupied position.
+- **Computed:** exactly on a Hadamard walk on Z₃ over 798,720 cases. Two predicates failed and are kept: a guessed later read, and a badly placed control.
+- **External grounding:** Robens et al. (arXiv:1404.3912) report a Leggett–Garg violation with ideal negative measurements on a quantum walk. Through Theorem A that would bear against the count, but only via a correspondence the program does not have (OP-09).
+
+No cell is closed.
+
+Standing. Eight rows, none closed; no candidate stands on this side; no gate is passed.
