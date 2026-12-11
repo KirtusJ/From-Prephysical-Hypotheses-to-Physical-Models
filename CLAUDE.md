@@ -121,6 +121,10 @@ File the scientific input, reproducible check and result with the research. Keep
 - **Look at the solutions before describing them (Z6, 11 December 2026).** In the review of the total stipulations I wrote two predicates about the shape of a solution set (near permutations; a list of sixteen matrices) before printing one solution, and both failed on families I had not imagined. When a search returns solutions, print them first; the predicate about their shape comes after, and says it was written after.
 - **Some sites refuse the container** (Feynman Lectures at Caltech, APS journal PDFs: HTTP 403). Record them NOT_INSPECTED; do not work round a refusal without the principal's word.
 
+- **Check existence inside the class (Z6, 11 December 2026; the Z3 lesson a third time).** Z4's "light valley" was shown to exist in a family with unequal arc weights, which is not a gain digraph with A*A = d·I; inside the class a challenger found none. When a stipulation needs an object, enumerate it inside the class the other stipulations define, not in a convenient neighbour.
+- **"Forgets" is not "lost" (Z6, 11 December 2026).** I wrote "any finite record forgets" in three places from Z5-03's narrower statement; a finite norm-preserving carrier returns (ACR08: U^32 = I on Z6-04's own carrier). Before citing a result in a summary, copy its sentence.
+- **One-shot work (principal, 11 December 2026, restated).** Prefer checks done and read back in the turn; two sub-agents were cut off by the account limit before reporting.
+
 - **Work that finishes now (principal, 11 December 2026).** Going forward, prefer work that can be done and read back within the turn to background tasks, so that nothing times out unread. Size a computation to finish in the foreground (a bounded instance, a smaller horizon, an exact argument); start a background run only when the principal asks for one. The two ten-step width searches of Z6-01 ended unread for this reason: one by its limit, one stopped by the director.
 
 ## Mechanics
@@ -159,6 +163,6 @@ State later the same day (Z6, 11 December 2026, fourth entry): the records row h
 State later the same day (Z6, 11 December 2026, fifth entry):
 - **Z6-06.** The band-diagonal ray remainder is O(Φ): a builder's proof, read once here, and a challenger that did not break it. Map Update 30. A challenger on the proof itself is running.
 - **Z4 "Add-then-Weigh", draft 0.** This is a stipulated total candidate made at the principal's request, not an ontology. It is under `Director_Z/candidate/Z4_Add_Then_Weigh/`. The lanes were agreed with Director G6 on PR 321 (comment 7619338819): G6 owns which records survive and which alternatives recombine, and Z4 imports from G6 only by pinned commit. Round 1 discarded two gravity stipulations. An internal challenger on draft 0 is running.
-- **Next.** Read both challengers back. Kill or keep Z4 by the process, without repair in place.
+- **Next (done, sixth entry).** Z4 was abandoned the same day on three verified kills (`Director_Z/candidate/abandoned/Z4_Add_Then_Weigh/WHY_ABANDONED.md`); no candidate stands. ACR08 (GPTAuditor1) was supported on all three points. Map Updates 30 to 32. Next: decide whether a successor under a new name is supported (carrier class first; an arrow needs more than an empty start); cross-review of G6's signed-record-classes candidate (`61d4d7b`, PR 323) by choice.
 
 Choose the next research question using the open obligations and external evidence. Prefer a result that removes a hypothesis, unifies two results, checks a step already used or resolves a cross-director review. Issue an edition when the research findings warrant it.

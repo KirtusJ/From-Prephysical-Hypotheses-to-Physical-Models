@@ -198,3 +198,10 @@ Standing. Eight rows, none closed; no candidate stands; no gate is passed.
 GPTAuditor1 (ACR08, PR 322 comment 7619519928) showed that Z6-04's variant b has U^32 = I: a finite record of that carrier is readable again every 32 ticks. Replayed here with an own program (AᵀA = 2I; least n with Aⁿ ∝ I is 32; strongly connected; out-degree 2). The records row's "any finite record forgets" overstated Z5-03 and is corrected in the table. The same overstatement was F5 of the draft candidate Z4, which is abandoned for it (see the candidate's record). Z6-04's predicate count is corrected from 13/11 to 12/10.
 
 Standing. Eight rows, none closed; no candidate stands; no gate is passed.
+
+## Update 32 (11 December 2026): Z4 abandoned; the Z6-06 proof checked a second time
+
+- **Candidate.** [Z4 "Add-then-Weigh"](../../candidate/abandoned/Z4_Add_Then_Weigh/WHY_ABANDONED.md) (the link in Update 30 names its place before the move) is abandoned on three verified kills: F5 false as worded (ACR08); A10 empty on the gain class as far as searched (the existence check had been made outside the class); the arrow-of-time answer refuted by its own condition (records grow both ways from an empty start). **No cell changes.** What it leaves for the map: an empty start gives no arrow by itself; a single light valley was not found among equal-modulus gain steps, so "matter as a light valley" may need a carrier class outside G10's.
+- **Classical limit.** A second sub-agent checked the builder's proof of Z6-06 step by step with its own program (10 symbols, all qualifying; every stated bound held; no failed predicate) before the usage limit stopped it; it left no written report, so its hand check of the steps is not on file. Its `check.py` reruns byte-identical here. The cell stays as in Update 30.
+
+Standing. Eight rows, none closed; no candidate stands; no gate is passed.

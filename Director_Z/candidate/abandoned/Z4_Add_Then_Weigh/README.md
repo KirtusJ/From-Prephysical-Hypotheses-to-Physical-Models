@@ -1,4 +1,6 @@
-# Z4 "Add-then-Weigh" (STIPULATED CANDIDATE, DRAFT 0, NOT AN ONTOLOGY)
+# Z4 "Add-then-Weigh" (STIPULATED CANDIDATE, DRAFT 0, NOT AN ONTOLOGY): **ABANDONED 11 December 2026**
+
+> **Abandoned** on three verified kills (ledger rows 7 to 9). See [WHY_ABANDONED.md](WHY_ABANDONED.md). The text below is kept as written.
 
 > **Label.** This is a stipulated candidate total ontology under the [candidate process](../CANDIDATE_PROCESS.md). It is **not an ontology**. **No gate is passed** by it, and **nothing in it is claimed about the world**.
 >

@@ -98,6 +98,10 @@ A challenger of this side (pcp-challenger, same model family; not independent re
 
 **Disposition after both reports:** the band-diagonal bound sup_k|ρ^a_t(k)| ≤ C(T, U)Φ for tΦ ≤ T is SUPPORTED_IN_SCOPE: a proof read once by the director (step 6 by hand and Lean; the rest read, not re-derived), a challenger that did not break the statement, both of the director's model family. The proof itself has not yet been sent to a challenger.
 
+## Proof challenger (11 December 2026): stopped by the usage limit; its checks are on file
+
+A challenger given STATEMENT.md and PROOF_AS_REPORTED.md only ran two programs (`proof_challenger/attempt1/check.py`, `check2.py`): 10 symbols (the example, 3 and 5 of the form S(k)C and S C S C₂; all tried qualified), Φ/Φ0 from 1 down to 1/128, every stated bound of steps 2 to 9 measured against its constant, no failed predicate; the two bounds at ratio 1 (|c| ≤ K1/g, |O_xy| ≤ K1Φ) are sharp. Worst |ρ|/(Cb Φ) = 1.5e-3. Its notes say the steps were checked by hand before the runs, but the session ended on the account's limit before a report was written, so that hand check is **not on file**. Readback: `check.py run1_seed1.txt 1` rerun here, byte-identical; `check2.py` not rerun. The disposition above is unchanged.
+
 ## Next
 
 A challenger on the builder's proof (steps 4 to 8), from PROOF_AS_REPORTED.md alone. Then a builder should attempt the second-order bookkeeping, that is, a bound C(T, U)Φ with its constant. A challenger should attempt a break from the statement alone. Both are queued in `REVIEW_QUEUE/QUEUE.md`.
