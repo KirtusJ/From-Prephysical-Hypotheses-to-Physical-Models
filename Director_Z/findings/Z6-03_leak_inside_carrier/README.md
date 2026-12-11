@@ -13,7 +13,7 @@ The definitions and the five propositions are in [`challenger/STATEMENT.md`](cha
 1. The carrier is norm-preserving of degree two, with gains ±1 and out-degree two: it is in the class the paper treats, except that it is infinite.
 2. One read of the end vertex at time t gives the statistics of a measurement "at site 0?" repeated at every tick: the square weight at depth k of the tree is the probability that the measured walk stopped at tick t − k.
 3. Nothing merges below the root; at the root, histories of opposite sign arrive together (first at tick 5). The tree keeps the tick of arrival and forgets the path on the line.
-4. The two rules differ in the record: under the count the weight on the tree tends to 1; under the square it tends to 2/π.
+4. The two rules differ in the record: under the count the weight on the tree tends to 1; under the square it is non-decreasing and tends to 2/π (wording corrected after the challenger: "increases" was wrong).
 5. A finite carrier has no such part.
 
 Propositions 2, 3 and 5 are elementary (below the root every vertex has one predecessor, so squared amplitudes are carried down unchanged and doubled in number; a set closed under succession in which all but one vertex have exactly one predecessor has at least two new vertices per old one). They are the deferred-measurement remark in the program's terms and no priority is claimed: the source says of its own method that it works "by relating the problem of absorption to a unitary problem that has identical dynamics inside a certain domain".
@@ -40,9 +40,29 @@ Gives: a carrier of the paper's class in which a record is a place and not a dev
 
 Does not give: a reason for the tree (it is put there by hand, as every carrier is: stipulation S3 of Z6-02); a finite apparatus (Proposition 5, in line with Z5-03: a finite record forgets); a reason why end vertices are what is read; anything about a laboratory (OP-09). The "detector" answers only one question (has it left, and when) and never interacts again.
 
+## Challenger
+
+The first attempt answered the control and was stopped by the usage limit (`challenger/attempt1_stopped/`). The second attempt, relaunched on another model of the same family with the same brief, used only `STATEMENT.md` and reported in `challenger/attempt2/REPORT.md`. It found no break in any of the five propositions.
+
+- **Control.** 5 histories and square weight 5/8, the author's value.
+- **Proposition 1.** A truncation checked (177 vertices, 15,576 pairs of columns for each sign convention), plus an argument for the infinite digraph.
+- **Proposition 2.** All 210 depth comparisons pass for each of the four cases, t ≤ 20, including k = 0 and k = t − 1. Under a renormalized reading of the measured walk the equality fails, so "without renormalizing" carries weight.
+- **Proposition 3.** All 2^t histories enumerated for t ≤ 18; 0 of 349,506 pairs of vertex and time fail in each case. The root counts are the Catalan numbers.
+- **Proposition 4.** The count weight was propagated, not taken from the formula: 0 of 1,600 fail. The four printed gaps reproduce to the digits shown. The challenger did not show that the limit is exactly 2/π.
+- **Proposition 5.** Exhaustive search on 1 to 5 vertices with loops allowed: 101,324 digraphs and 203,997 closed sets, none a counterexample. A counting proof (the entry would need |W|+1 incoming arcs from W and can have at most |W|) covers every finite W.
+
+**Two wording points, accepted:**
+
+1. Proposition 4 should say "is non-decreasing and tends to", not "increases to". a_T stays the same at 299 of the first 400 ticks. The stopping probability is 0 at every even tick and at the odd ticks 5, 9, 13, …: at those ticks the histories reaching the root cancel exactly.
+2. Proposition 5 needs "no parallel arcs", which is in the definitions and not in the proposition. With parallel arcs a single vertex with a double loop is a counterexample.
+
+**Rerun here.** In a fresh directory, by this director: the control, `props1to4.py run1_out.txt 16 16 800`, `prop5.py prop5_out.txt 5` and `flat.py 400`, all with exit 0. `run1_out.txt` and `prop5_out.txt` are byte-identical to the challenger's (`challenger/rerun_by_director/`). The run `props1to4.py … 20 18 1600` was not rerun.
+
+**One fact the challenger brought that the author did not have.** Under the square, the record never shows a departure at ticks 5, 9, 13, … (checked to tick 400, four cases). Under the count it does: the root receives a Catalan number of histories at every odd tick. So the two rules differ in which ticks the record can show at all, not only in how much leaves.
+
 ## Standing
 
-Working. Self-checked only. A challenger (same model family; text only) is running on `challenger/STATEMENT.md`; its report will be read and its programs rerun here before anything is carried to the map. No Lean.
+Working. Challenged once, by the same model family: no break, two wording points. Not in Lean. The limit 2/π rests on the published value (source read; its own reference NOT_INSPECTED) and on numerical approach to T = 1,600. The map's records row gains an entry (Update 23).
 
 ## Commands
 
