@@ -532,3 +532,10 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 - Two gaps of statement are taken: Alice's settings are relabeled from the paper's order (valid, because relabeling maps real models to real models), and the searched family is now defined.
 - The real bound remains a numerical SDP result of Renou et al., used as reported.
 - Also taken: GPTAuditor1's ACR14 follow-up (PR 322). Neon 4's walk is homogeneous; the missing premise is a sharp-start preparation. Exact visibility gives no margin from the dimension alone.
+
+**Update 81, 11 December 2026 (Z6). Composition row: the class network separates from real product-source models without the numerical SDP** (self-checked; certificate cross-reviewed). No cell moves.
+- The 24th-root network is written as one homogeneous degree-4 class step on an 8,064-vertex clocked carrier, with T = √(30 + 12√6) exactly.
+- G6's integer Gram certificate (`c550281`) gives T ≤ 7.701636679 for Renou et al.'s real model (E1). It was reproduced by an independent re-implementation here, with a forced control.
+- The witness exceeds it by 0.0051, decided in rationals.
+- **Premises that stay explicit:** product sources given shared randomness, real local states and effects, and tensor composition. A real joint source is not touched, and neither are non-product, operationally independent sources (arXiv:2603.19208, as reported, not read).
+- GPTAuditor1's draft PR 324 (an eighth-root carrier at 6√2, and a fourth-root carrier at T = 8) is received and not yet reviewed here.
