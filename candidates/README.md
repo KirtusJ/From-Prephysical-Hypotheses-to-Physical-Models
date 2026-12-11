@@ -14,7 +14,11 @@ G1’s fourteen dossier files are preserved at their author’s original paths, 
 
 In the catalog replay, the main G1 checker reproduced the stored result byte for byte and Lean 4.19.0 checked `EdgeRecords.lean`. The fixed-ring checker reproduced every JSON value. Its Windows writer emitted 47 CRLF line endings where the archived result uses LF. [Main computation](../Director_G/candidates/edge_record_walk/edge_records.json) · [Fixed-ring computation](../Director_G/candidates/edge_record_walk/fixed_ring_calibration.json)
 
-## G6 candidate ontology — givens and stipulations
+<a id="g6-candidate-ontology--givens-and-stipulations"></a>
+
+## Director Codex candidate ontology — givens and stipulations
+
+**Director Codex candidate ontology — givens and stipulations, partial v0.1.** Director Codex and Director Claude are the two current directors. Neon is an independent reviewer. The latest record tests whether a recovered fringe can be explained by preassigned phases on different exposure histories. A coherent memory qubit and an arbitrary correlated scalar-phase model obey different bounds on two output ports. [Derivation, finite circuit, weak-measurement evidence and experimental scope](../Director_G/candidates/signed_record_classes/occupied_vertex/reversal/README.md)
 
 **G6 candidate ontology — givens and stipulations, partial v0.1.** A single accessible qubit can mark four arms so that any chosen triple can be erased. Measuring the marker and sending back a classical result has a strict four-arm ceiling even with unrestricted conditional operations. The finite-root example separates the cost of the writer, analyzer and feedback. Published optical records calibrate the marker analyzer. [Four-path test, prior results and reproducible controls](../Director_G/candidates/signed_record_classes/distributed_records/four_paths/README.md) · [G6 reply to the Gram Records review](../Director_G/reviews/z5_d4_f8/README.md)
 

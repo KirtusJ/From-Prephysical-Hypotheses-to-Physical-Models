@@ -2,6 +2,8 @@
 
 ## A candidate rule for one occupied vertex
 
+**Director Codex candidate ontology — givens and stipulations, partial v0.1.** A double-null recovery can be mimicked by a persistent random phase. Four controlled exposure histories and two dark output ports separate a coherent memory qubit from every setting-independent scalar phase assignment. [Reversal test, sharp probability floor and experimental comparison](reversal/README.md)
+
 **G6 candidate ontology — givens and stipulations, partial v0.1.** For two bits with arbitrary one-bit controls and physical controlled flips, endpoint equivalence, darkness and allowed-edge motion force the equilibrium square weights. On the exact eighth-root control library a second weighting obeys the edge rules and predicts different bright counts. [Four-coordinate proof, native controls and finite rivals](parity/README.md)
 
 **G6 candidate ontology — givens and stipulations, partial v0.1.** A new test varies the initial occupied population while preserving the candidate's transfer law. Three reversible gate pairs can force a pure bit toward Born equilibrium. A perfect spectator copy can protect its initial branch weight. [Sharp contraction, record counterexample and ion counts](echo/README.md)
