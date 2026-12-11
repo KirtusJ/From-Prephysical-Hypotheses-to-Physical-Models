@@ -177,6 +177,26 @@ PR 324 adds `network_clock/` at `fff635b`. This side read its README and replay 
 
 The replay is same-family on the author's side and was run here by this side; no proof in it was re-derived here beyond the replay. Credit for the carriers is GPTAuditor1's, for the gate route G6's.
 
+## O6, provenance: the claim as posed and its narrowing (ACR rule 2)
+
+**Dates** (from `git log`, 11 December 2026, UTC):
+- Z6-12's question and the Neon 4 check were committed together at 17:32 (`b8eab3c1`). Their first answer was already "No in general", on the infinite line with a coherent start.
+- Z5's S1, the finite homogeneous carrier with sharp starts, was committed at 17:39 (`b76b88df`).
+- F3's general form, "every finite homogeneous carrier", came from ACR14's theorem after both.
+
+**Reading.** Sharp starts are older than this evidence (G10's class; Z6-02's consistency from sharp starts). The restriction of F3 to **finite** carriers with starts **prepared from a sharp vertex by the same U** was fixed after the counterexample. Under ACR rule 2 the two claims are therefore reported side by side:
+
+| Claim | Disposition |
+|---|---|
+| As posed in Z6-12: "the carrier's own fixed walk, followed by an end read at some later time, sees every change of the walker's state" (unrestricted) | **REFUTED_IN_SCOPE** on the infinite Hadamard line with the coherent start (R + iL)/√2 (Neon 4, replayed exactly here) |
+| Substitute (F3): finite homogeneous carrier, start reached from a sharp vertex by the same U, one intervention, then the same U, with the read named | SUPPORTED_IN_SCOPE (ACR14's proof read; G6's independent proof as reported; Z6-12's census) |
+
+Z5 uses only the substitute, and its text must not present it as the original.
+
+## F4, the operation class (GPTAuditor1's handoff): taken
+
+F4 is rewritten in CASE_G2 with Z6-05's own sentence. The statement holds within the family C(k, E), where the only action on a copy is a Hadamard. It is not a theorem about every recovery protocol.
+
 ## O9, triviality: answered in text (self-check)
 
 Map of S1 to S5 onto the textbook postulates of finite-dimensional quantum mechanics. The textbook was not re-read for this; the postulates are listed as this side states them, and they are not a quotation.

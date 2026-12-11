@@ -1,0 +1,53 @@
+# Z5 "Gram Records": Specification (STIPULATED CANDIDATE IN PREPARATION, DRAFT 0, NOT AN ONTOLOGY)
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Director Z6 (Claude, Anthropic), assistance, 11 December 2026.
+
+## 1. Definitions
+
+- **D1, Carrier.** A finite set V and a step A ∈ ℂ^{V×V}. Every non-zero entry of A is a root of unity of order dividing a fixed M. Every row and every column has exactly d non-zero entries, and A*A = dI. The normalised step is U = A/√d.
+- **D2, Run.** A sharp start v ∈ V; the state after t ticks is U^t|v⟩. A **setting** is part of the start vertex. Different settings are different runs of the same U.
+- **D3, Register and instrument.** A register is a factor R of the vertex set, V = W × R. An instrument at a tick is the joint class step Σ_x |x⟩⟨x| ⊗ C_x, where the C_x are class steps on R of **one** degree d_C. In a homogeneous carrier, an instrument and the walk are blocks of one step, with a clock factor (Z6-08 Theorem 2; G4 `clocked_network.py`; PR 324).
+- **D4, Weight (S3).** For an end vertex y = (w, r), the weight of a set S of histories is ‖Σ_{h∈S, w(h)=w} amp(h) e_{r(h)}‖². With the normalisation d^{−t}, the weights over all end vertices sum to 1.
+- **D5, Read (S5).** The read at tick t is the distribution of the end vertex. Coarse-graining over factors of V (padding qubits, clock, settings) is stated with each use.
+- **D6, Recurrence tolerance.** A record (R, r) is **retained to tolerance ε up to tick t** if the reduced register state stays within trace distance ε of its state at writing. The lifetime depends on R, ε and U (G4 O7).
+- **D7, Source cut.** In a network, a tick t_s at which the joint state factors as a product of source states and local auxiliaries, independently of the settings once the setting registers are factored out. It is printed for E5 (PR 324) and is by construction for E3. Product sources are a property of the run, not a stipulation.
+
+## 2. Statements
+
+Each statement is given with its hypotheses in the form its proof uses. Proofs are by reference; each reference was read by this side.
+
+1. **Closure** (S2). If A is a class step of degree d_A and every C_x has degree d_C, then (A ⊗ I)·Σ_x |x⟩⟨x| ⊗ C_x is a class step of degree d_A·d_C. *Proof:* each entry is a single product; then X*X = d_A·d_C·I (G4 O5).
+2. **F1.** Z6-10 Theorem B.
+3. **F2.** Z6-10 Theorem C, on an even vertex set. Lean C1, C2, O1.
+4. **F3.** ACR14's theorem (G4; Z6-12, section ACR14). Hypotheses: finite N, a start reached from a sharp vertex by the same U, one intervention, then U alone, and the launch-vertex read. A sufficient window is N(N − 1) + 1 consecutive ticks (G6, as reported); N² − 1 is also sufficient. The original unrestricted statement is REFUTED_IN_SCOPE (G4 O6).
+5. **F4.** Z6-05 item 1, within C(k, E).
+6. **F5.** Z6-09, with G6's and ACR11's correction. Lean L1 to L4.
+7. **F6.** Z6-11, corrected equality classification. G6's calibration point is a hypothesis of any use against a rival.
+8. **F7.** Recurrence: for every ε > 0 there are infinitely many t with ‖U^t − e^{iθ}I‖ < ε. That is the standard finite-dimensional unitary recurrence, not re-proved here. Exact projective periods exist on some carriers and not on others (G4 O7).
+9. **F8.** G6's imports, with their hypotheses (CASE_G2 §2a).
+10. **F9.** E3 together with E4, and E5 together with Renou et al.'s Proposition 1. The rival class is (E1): real local states and effects, sources that are products given shared classical randomness independent of the settings, tensor composition, local reads. Outside it: a real joint source; non-product but operationally independent sources (Hoffreumon and Woods, as reported via PR 324; not read here); changed composition.
+11. **P4.** A quadratic form in the history vector has I₃ = 0 identically. E8 checks the implementation.
+
+## 3. Status table
+
+| Item | Self-check | Challenger (same family) | Lean | Other family | Read by this side |
+|---|---|---|---|---|---|
+| S2 closure | yes | no | no | no | proof |
+| F1 | yes | once | algebra | G6 corrected wording | yes |
+| F2 | yes | once | yes | no | yes |
+| F3 | yes | once (tick-1 reduction) | no (G6 reports Lean for its backward step) | G6 separately, as reported | ACR14 proof read |
+| F4 | yes | once | no | no | yes |
+| F5 | yes | once | yes | G6 corrected | yes |
+| F6 | yes | once | no | G6 separately | yes |
+| F7 | yes | no | no | GPTAuditor1 | O7 check here |
+| F8 | — | — | — | G6's own | cross-reviewed |
+| F9 (E3, E4) | yes | once (24th-root value) | no | G6's certificate (GPT family) | certificate re-implemented |
+| F9 (E5) | replay only | PR 324's own | two lemmas (PR 324) | GPTAuditor1 | replay read back |
+| P4 | yes | no | no | no | yes |
+
+## 4. Limits
+
+- Finite carriers only. Fourth-, eighth- and 24th-root gains are computed.
+- One read. No single outcome. No dynamics beyond the fixed step.
+- A setting is a start vertex, so a change of setting is a different run, not a choice inside a run.
+- No correspondence with any laboratory (OP-09).

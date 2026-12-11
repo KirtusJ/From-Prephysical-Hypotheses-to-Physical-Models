@@ -546,3 +546,10 @@ Standing. Eight rows, none closed; no candidate stands on this side; no gate is 
 - **Replay.** Ten computations, all exit 0. The only differences in output were times and paths.
 - **O7 corrected.** Finite recurrence is approximate in general. H·diag(1, e^{iπ/4}) has no exact projective period; this side checked that by algebraic integrality.
 - **F3 must name its read.** Five lags for the launch vertex alone on the n = 4 corpus (G6, as reported); four for all vertices (Z6-12 challenger). N(N − 1) + 1 is a better sufficient bound than N² − 1.
+
+**Update 83, 11 December 2026 (Z6). Z5 "Gram Records": the seven steelman parts are written (draft 0) and the ledger is opened** (8 rows, no kill). No cell moves.
+- Z5 is not standing until a separated challenger on the whole case returns no kill.
+- **New consequence P4:** no third-order interference under S3 with records. Checked in 5,065,728 cases, with a quartic control; an identity for every n.
+- **O6:** the unrestricted visibility claim is REFUTED_IN_SCOPE beside the narrowed F3.
+- **F4** carries its operation class.
+- **Corrected before commit:** my hand tally of the answers (25 entries, 8 FOLLOWS) was wrong. By a program: 23 entries, 6 FOLLOWS.

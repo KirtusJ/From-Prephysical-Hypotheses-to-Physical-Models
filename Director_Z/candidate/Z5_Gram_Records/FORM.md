@@ -1,0 +1,38 @@
+# Z5 "Gram Records": Form (STIPULATED CANDIDATE IN PREPARATION, DRAFT 0, NOT AN ONTOLOGY)
+
+**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Director Z6 (Claude, Anthropic), assistance, 11 December 2026.
+
+Every stipulation below is numbered and can be broken on its own. "Proved" means proved in this program's working findings, under their stated hypotheses. Each finding was challenged once by the same model family unless marked otherwise. None is issued, and none is independent review.
+
+## Stipulations
+
+| ID | Stipulation | Kind |
+|---|---|---|
+| **S1** Carrier | The configuration space is the vertex set V of one finite gain digraph of the G10 class: one step A, the same at every tick, with every non-zero entry a root of unity, exactly d non-zero entries in each row and column, and A*A = dI. A run starts at one vertex (a sharp start). Settings of an experiment are vertices, chosen by the start. | ADDED |
+| **S2** Records are carrier | A record is a register made of vertices of the same carrier. It is written by a vertex-controlled step W = Σ_x \|x⟩⟨x\| ⊗ C_x, where all the C_x are class steps of **one** degree. W, and the walk step composed with it, are then class steps of the joint carrier (G4 O5, proved). | ADDED (form); closure FOLLOWS |
+| **S3** Add before weighing | For an end vertex y of the joint carrier, the weight of an event S is ‖Σ_{h∈S, h→y} amp(h) r(h)‖², where r(h) is the register vertex left by the history h. | **ADDED: the rule row's open choice, taken, not explained** |
+| **S4** No hidden assignment | An unread record carries no definite value beyond its vector r(h). Pair contrasts are not assumed to come from one joint distribution of ±1 values. | ADDED |
+| **S5** One read | The only read is the end-vertex read of the joint carrier at a chosen tick. "Measurement" means class steps, then that read. | ADDED |
+
+## Consequences (statements as their sources word them; scope included)
+
+| ID | Statement | Source and standing |
+|---|---|---|
+| F1 | An instrument leaves the walker's state unchanged if and only if its register vector C_x\|r₀⟩ is one vector for every pair x, y with P_x ρ P_y ≠ 0 | Z6-10 Theorem B; challenged once; Lean (algebra) |
+| F2 | Every change of the walker's state is seen by some degree-2 class step chosen after the instrument, followed by the end read, on an even vertex set. No degree-2 step exists on an odd vertex set | Z6-10 Theorem C; Lean C1, C2, O1 |
+| F3 | On a finite homogeneous carrier, from a start reached from a sharp vertex by the same U, with one intervention and then the same U: every changed reduced walker state is seen by the **read of the launch vertex** within N(N − 1) + 1 consecutive ticks (N² − 1 also suffices). "Seen" is exact; there is no margin from the dimension alone. **The original unrestricted claim is REFUTED_IN_SCOPE** (Neon 4; G4 O6) | ACR14 proof read; G6 separately, as reported; Z6-12 challenged once |
+| F4 | Under the square, a record in k copies is made readable again (in the joint parity, read with every copy) only by acting on all k, within the family C(k, E), where the only action on a copy is a Hadamard | Z6-05; challenged once |
+| F5 | A controlled coin of the class writes weak records: one bit per copy, a product over copies, overlap (1 + w)/2. The two reads (count, square) agree exactly when Re ovⁿ = 0 | Z6-09; Lean L1 to L4 |
+| F6 | For n arms compared in balanced pairs, Σ_{i<j} K_ij ≥ −n/2, with equality iff the unit vectors sum to 0 within every class of equal norms. Separating S3 with S4 from G6's v0.1 by this test needs per-preparation strength calibration | Z6-11; challenged once; G6 separately |
+| F7 | A finite carrier returns **arbitrarily close** to any state. An exact return holds on some carriers (U³² = I on Z6-04's) and not on others: H·diag(1, e^{iπ/4}) has no exact projective period | ACR08; G4 O7 (checked here) |
+| F8 | Restrictions on the read exponent, given S3 and each import's own hypotheses (CASE_G2 §2a). Not a derivation of S3 | G6 `ad73da1`, `6ecc52a`, cross-reviewed |
+| F9 | The class contains networks whose read statistics no real model of Renou et al.'s form (E1) gives. That form is: real states and effects, sources that are products given shared randomness, tensor composition, local reads. Witnesses: (a) one homogeneous degree-4 step with 24th-root gains, T = √(30 + 12√6) > 7.701636679, G6's exact integer bound; (b) one homogeneous degree-16 step with eighth-root gains giving the whole ideal distribution (Renou et al., Proposition 1) | G4: self-checked and challenged once (a); PR 324 replayed (b); G6's certificate reproduced |
+
+## What is not in the form
+
+- A reason for S3. The rule row's first face is taken as a choice (G3 O2, O8).
+- A single outcome. S5 gives weights (G3 O11).
+- Why vertices are what is read, why roots of unity, and why norm preservation.
+- Space, time, gravity, matter.
+
+Z5 makes no claim on any of these.

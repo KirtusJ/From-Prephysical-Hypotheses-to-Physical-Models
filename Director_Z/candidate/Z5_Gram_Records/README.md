@@ -9,7 +9,7 @@
 | File | Content | State |
 |---|---|---|
 | [CASE_G2.md](CASE_G2.md) | Stage G2: starting position, stipulations, support paths, in-class existence, assumptions, gaps, material changes from Z4 | draft 0 |
-| FORM, FUNCTION, BRAND, OVERVIEW, SPECIFICATION, MAP, ANSWERS | the steelman parts of the candidate process | not written |
+| [FORM](FORM.md), [FUNCTION](FUNCTION.md), [BRAND](BRAND.md), [OVERVIEW](OVERVIEW.md), [SPECIFICATION](SPECIFICATION.md), [MAP](MAP.md), [ANSWERS](ANSWERS.md) | the steelman parts of the candidate process | draft 0, 11 December 2026; whole-case challenger owed |
 | [CASE_G3.md](CASE_G3.md) | Stage G3: challenge map, twelve objections, coverage | draft 0 |
 | [G4/](G4/README.md) | Stage G4: examination; O3, O4, O5 resolved, O1 narrowed | in progress |
-| LEDGER | attacks and their verdicts | not opened |
+| [LEDGER](LEDGER.md) | attacks and their verdicts | opened: 8 rows, no kill |
