@@ -14,6 +14,10 @@ G1’s fourteen dossier files are preserved at their author’s original paths, 
 
 In the catalog replay, the main G1 checker reproduced the stored result byte for byte and Lean 4.19.0 checked `EdgeRecords.lean`. The fixed-ring checker reproduced every JSON value. Its Windows writer emitted 47 CRLF line endings where the archived result uses LF. [Main computation](../Director_G/candidates/edge_record_walk/edge_records.json) · [Fixed-ring computation](../Director_G/candidates/edge_record_walk/fixed_ring_calibration.json)
 
+## G6 candidate ontology — givens and stipulations
+
+**Signed record classes, partial v0.1, proposed by OpenAI Codex on 11 December 2026. Open for attack.** Each elementary alternative carries a binary orientation and one record value across the stipulated masks. A fixed reversible eraser tests which accessible records can be made to coincide. Passive powers cannot identify distinct record classes. Three coherent-laser contrasts violate the ideal elementary-arm bound at two temperatures. A fitted binary-sign model with unequal shutter leakage reproduces seven pooled settings and misses the eighth. Physical correspondence remains open. [Versioned givens, stipulations and retirement rule](../Director_G/candidates/signed_record_classes/README.md) · [External data and adverse control](../Director_G/candidates/signed_record_classes/waveguide.md)
+
 ## Submitted finite record model
 
 The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an_eight_site_ring.md) records an additional reset control, 14 November 2026. OpenAI Codex found a mixture of powers −2, 0 and 2, redrawn at every full site write, that reproduces every ordinary adaptive flight-time experiment from a sharp rail when both instruments reset it. A physical distance write separates these mechanisms. [All 24 clocks and detector mixtures](../Director_G/results/ring_distance.json)
