@@ -164,6 +164,7 @@ def counterfeit():
         if (sa, sb) == ("N", "F"):
             assert R(int(16 * signs @ delta @ signs), norm) == -R(1, 2)
         if (sa, sb) == ("F", "N"):
+            assert int(signs @ delta @ signs) == 0
             assert R(int(4 * xs @ delta @ signs), norm) == -R(1, 2)
     print("Shared real detectors: all 81 x 256 joint product calibration bins pass.")
     print("Separable marginals reproduce the ideal 1/16 score and every far/far science bin.")
@@ -183,7 +184,6 @@ def frame_projection():
     for _ in range(3):
         table = np.kron(table, chars)
     assert np.array_equal(table.T @ table, 256 * np.eye(256, dtype=int))
-    assert chars[:, 2].sum() == 0 and sum(chars[:, 2] ** 4) == 4
     # Check the actual conjugated matrix entries, including imaginary coherences,
     # independently of the 256-word character table.
     frames = [np.array(kron(*ops), dtype=np.int64) for ops in product(FRAMES, repeat=4)]
@@ -197,7 +197,12 @@ def frame_projection():
         assert np.array_equal(filtered, np.trace(matrix @ axis) * axis / 16)
     # Incomplete averaging with a common frame preserves an identity offset.
     # Frame leakage can let a coin-independent detector output the chosen character.
-    assert np.mean(table[:, 170] ** 2) == 1 and np.mean(table[:, 170]) == 0
+    common_rows = [np.ravel_multi_index((g,)*4, (4,)*4) for g in range(4)]
+    yyyy = table[:, np.ravel_multi_index((2,)*4, (4,)*4)]
+    assert np.all(yyyy[common_rows] == 1) and yyyy.sum() == 0
+    # On a maximally mixed input a detector informed of the mask always
+    # reports its character. The unmasked four-Y moment of the state is zero.
+    assert expect(IDENT/16, K) == 0 and int(yyyy @ yyyy) == 256
     near = propagated(2, -1)
     cells = [expect(kron(a, b), K) / 16 for a, b in product(near.values(), repeat=2)]
     assert sum(map(abs, cells)) == R(1, 16)
@@ -229,16 +234,16 @@ def real_standards():
     assert (phase.H * phase).applyfunc(sp.expand) == IDENT
 
     def frame_means(state):
-        rho = np.array(state.tolist(), dtype=complex)
+        rho = as_int(state, 256)
         return frames @ rho @ frames.transpose(0, 2, 1)
 
     sci_states, cal_states = frame_means(expected), frame_means(standard)
 
     def signed_mean(signs, states, detector):
-        entries = np.array(detector.tolist(), dtype=complex)
-        values = np.einsum("fij,ji->f", states, entries)
-        assert np.all(values.imag == 0)
-        return R(float(np.mean(signs * values.real)))
+        real, imaginary = detector.as_real_imag()
+        scores = np.einsum("fij,ji->f", states, as_int(real, 4))
+        assert not np.any(np.einsum("fij,ji->f", states, as_int(imaginary, 4)))
+        return R(int(signs @ scores), len(states) * 256 * 4)
 
     outcomes = {}
     for word in words:

@@ -1,4 +1,42 @@
 {
+  "paired_masked_witness": {
+    "paper": "Pairing_science_and_calibration_records.md",
+    "checker": "check_paired_mask_budget.py",
+    "checks": [
+      "With |W-1| <= r, pooled bias is at most r. A single mask can attain (r^2-delta^2)/(r(1+delta)).",
+      "Masked nominal scores have science and calibration second moment 32. Independent pairing gives variance 18354 for either signed contrast.",
+      "A 37-statistic design at 95% simultaneous coverage and at least 95% nominal power has positive margin 0.000199644504 and 46,464,000,000,000 expected launches at ideal yield."
+    ],
+    "sha256": {
+      "Pairing_science_and_calibration_records.md": "f39952d70975a1b924cf64aaf74d511dec8fd2b4ffa325e56147f13b88f203a2",
+      "check_paired_mask_budget.py": "2a369840ef18eeac9b957a2d01ef2955593864c1f06c5d0c2ab9512f24c5caa7"
+    }
+  },
+  "event_ready_spin_reanalysis": {
+    "paper": "Two_event_ready_spin_records.md",
+    "checker": "check_delft_heralds.py",
+    "checks": [
+      "Two original 4TU archives reproduce 196/245 and 237/300. Combining the two herald types with a common scoring rule changes the second count to 213/300.",
+      "The local win probability under the counterfactual pointwise selection model is bounded sharply by (3+r)/4. With ideal inputs the first-run 5% crossing lies between 0.01315680 and 0.01315681."
+    ],
+    "sha256": {
+      "Two_event_ready_spin_records.md": "98a2bc64eeca9e5a0e083a75baeb9fb12e42da6cbecb234c1da15a8301bfe446",
+      "check_delft_heralds.py": "0293bb6657d1f344aa1332639214b3c545900f76a5314aab998e18c804166564"
+    }
+  },
+  "two_adaptive_radial_analyzers": {
+    "paper": "Two_adaptive_radial_analyzers.md",
+    "checker": "check_radial_restart.py",
+    "checks": [
+      "At the same 25-tick analyzer deadline the exact CHSH value is 2382468848750913/1125899906842624. At 15 ticks it is 1084772987/536870912.",
+      "The independent matrix calculation sums 88574 first-meeting and 177147 timeout words. Contact-off and single-sided orientation changes give scores below two.",
+      "After a shared random sign flip, a local setting-dependent selector at sharp r=(S-2)/2 reproduces all sixteen predicted cells and all four acceptance rates."
+    ],
+    "sha256": {
+      "Two_adaptive_radial_analyzers.md": "2fd9165718d15886f5368c2a01556f876ac8d64c5b05740877f78481dbd52948",
+      "check_radial_restart.py": "ceafad1482ce35219f9262a5ff6079e2041aee18b25d33360f897447ac43c75a"
+    }
+  },
   "masked_readout_external_audit": {
     "paper": "What_the_four_coin_readout_can_establish.md",
     "checker": "check_masked_readout_audit.py",
@@ -47,8 +85,8 @@
       "Two-tick local collision/return standard: YY=-1, success 1/4; two ideal pairs give K=1."
     ],
     "sha256": {
-      "Joint_detector_test_on_four_coins.md": "752c0b80d0ec388e6a919e77955615ea54f27e6d7c06845fe1635f4f961455d7",
-      "check_joint_detector_test.py": "86b01106e4745028a47961e6d53da50bc82603cb6740d27bd369b2d7b2f81272",
+      "Joint_detector_test_on_four_coins.md": "f80ab77e30f662ad131d052ac9ea3d616c9d4f047fa4aa2c1a27ed246c3a291b",
+      "check_joint_detector_test.py": "56f9ecf8832350b59f05bcc8ba3c599117d6882644b24f1a2a91e2be4b5f4b97",
       "lean/JointDetector.lean": "21458493dde15ee6312d88d824b6bfceb80b9331e90742e522377b9e13c9abe3",
       "check_four_walk_position_witness.py": "7126d6ec301504f00a2ee78e2d6fc2f02f1ed32e732b95eef5f3008caf87ccec",
       "check_two_coin_contact.py": "b177ee845da7e8b5e78a2a4bc73b60cb8dbc38b7f88b9786eba1f043bb467eb0",
