@@ -45,6 +45,8 @@ For $0<p<1$ the stated strict inequality is valid for the fully populated homoge
 
 At $p=1$, equality at the nontrivial merge requires $ad$ and $bc$ to have the same phase, so a fully populated passing coin is phase-equivalent to a nonnegative column-stochastic one. Phases in a given bin then align at all ticks. At $p=2$ the full passing coins are unitary under the two sharp-start tests and the column normalizations. A diagonal phase coin gives a simple deficient-support control for every $p>0$. For $p>1,\ p\ne2$ the program has exact proofs at $5/4,3/2,7/4,5/2,3,4,6,8$. Uniqueness there means one reduced pair $(u,\cos\theta)$; the two conjugate phases can be distinct. A finite sweep establishes neither uniqueness nor a positive tick-five excess for every real exponent. The proposed complete classification remains open in that range. [Eight exact finite-clock proofs](../gemini_neon_321/walk/README.md) · [All-input hypothesis in Aaronson, §2](https://arxiv.org/pdf/quant-ph/0401062#page=4)
 
+**Continuous-exponent follow-up.** For every real $p$ in $[5/4,7/4]$ there is exactly one reduced fourth-tick solution, and its fifth-tick excess exceeds $1/256$. The new enclosure covers both magnitude tails and the entire parameter interval. The universal claim for all $p>1$ with $p\ne2$ remains unresolved. [Uniform proof, scope and replay](../gemini_neon_321/walk/exponent_band.md)
+
 ## Replay
 
 With standard Python, run the first two checks from this directory. The CP-SAT runs below also require ortools 9.15.6755. The separate certificate instructions include the exact DIMACS regeneration dependency and the checker.
