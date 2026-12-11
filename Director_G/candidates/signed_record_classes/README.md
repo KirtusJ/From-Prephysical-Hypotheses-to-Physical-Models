@@ -12,6 +12,8 @@ The [timed readout extension](outcome_times/README.md) constructs a first award 
 
 The [shared phase reference](phase_reference/README.md) uses two coherent signed paths and a local parity pointer. Reading only the coarse sign preserves it for a later comparison. Recording both fine Bell bits erases it on the retained reference. Optical reference checks and exact matched-pair thresholds test separate parts of the construction.
 
+The [distributed-record extension](distributed_records/README.md) asks how joint read errors and the physical location of the records bound the phase an observer can recover. A finite family with independent pairs retains polynomial overlap although every pair calibration agrees with the exponential product model. The four-photon comparison uses the published joint counts.
+
 ## What the candidate takes as given
 
 | ID | Given to the description | Question it leaves open |
