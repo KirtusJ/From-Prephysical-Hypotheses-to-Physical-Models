@@ -261,3 +261,27 @@ State later the same day (Z6, 11 December 2026, twenty-first entry):
 - Map Updates 81 and 82.
 - **Lesson.** A bound printed by someone else can be checked faster than it can be trusted: re-implement the reduction from the proof text, and include a control that drops the premise (here 12.40 without the reality rule).
 - **Next.** The steelman parts of Z5 (FORM to ANSWERS), with the O6 provenance comparison, then a separated challenger on the whole case.
+
+State later the same day (Director Claude, formerly Z6; 11 December 2026, twenty-second entry):
+
+**Names.** The directors are now Director Claude and Director Codex (principal). Neon is an independent reviewer.
+
+**Z5 "Gram Records", steelman stage.** Z5 is not standing; no gate is passed.
+- Whole-case challengers 1 and 2: no kill; eleven wounds, all answered (LEDGER L9 to L21).
+- Builder 1 proved D8′.
+- D8 was computed.
+- Director Codex's agreement-bit circuit runs on a clocked class carrier. Its eight port distributions were reproduced exactly here.
+- S1 carries three answered wounds. The next one that cannot be answered without changing the claims is a kill.
+
+**Neon's valley note.** Checked, and a comment was left on PR 321 (7634903108).
+
+**Bearings survey:** `Director_Z/bearings/2026-12-11T21_survey.md`. Map Updates 84 and 85.
+
+**Lessons.**
+- (a) A rerun read while the program is still writing looks like a truncated failure. Wait for the exit code; a backgrounded compound command can return before its second program ends.
+- (b) A bound printed to fewer digits than its exact value can fall on the wrong side. Print the exact fraction beside the comparison.
+- (c) A builder showed that the bound I wrote in D8 was stronger than needed. When writing a sufficient condition, say so, and do not present it as the condition.
+
+**Next.**
+- G3 O13: the Galois-conjugate rival weight |σ(ψ)|² of Director Codex's parity note, inside Z5's class. Check which of F1 to F9 it keeps.
+- Then decide whether Z5 is ready to be put forward as standing, after a third whole-case challenge on the final text.

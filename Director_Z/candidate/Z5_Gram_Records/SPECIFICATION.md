@@ -18,6 +18,7 @@
 
   F2's "step chosen after the instrument" is a setting-controlled block in the same way. This is an argument written after the challenge and not yet computed.
 
+  **Odd joint degree (challenger 2, W8).** When the walk's degree and a setting block's degree differ (e.g. a degree-3 walk and the degree-2 step of F2), "in the same way" fails as written. Answer: pad each block with a private factor of the other's degree, so every block has degree 6 = 3·2. This is an argument and was not computed; D8′ (ii) is the same device.
   *Follow-ups, same day.*
   - **Computed** (`G4/d8_clocked_intervention/`) in one sampled family.
   - **Strengthened by the builder** (`builder_whole/attempt1/FINDINGS.md`, proof read here, both programs rerun byte-identical). This is **D8′**.

@@ -61,3 +61,33 @@ Predicates:
 - P6 FAILED as worded (a control that was not forced) and is kept; it was replaced by P6b, 10 of 16.
 
 Effect on L11: the wound's answer is now proved in general. The bound printed in D8 was stronger than needed, and that is recorded beside it.
+
+## Whole-case challenger, attempt 2 (11 December 2026)
+
+A separated first pass, same model family. Its input was the post-edit text. It answered its control first. Files in `challenger_whole/attempt2/`. **No kill.** Five wounds, all of scope or wording:
+
+| # | Target, quoted | Verdict | Answer |
+|---|---|---|---|
+| L16 (W7) | F2 "seen by some degree-2 class step" with D1's fixed M | WOUND (S1/D1 scope). Checked here by the argument in FORM F2 and by exhaustion of 2×2 cube-root blocks (0 orthogonal pairs) | F2 scoped to even M |
+| L17 (W8) | D8 "a setting-controlled block in the same way" at odd joint degree | WOUND (S1) | pad each block with the other's degree (SPECIFICATION D8) |
+| L18 (W9) | F9 "> 7.701636679, G6's exact integer bound" | WOUND (wording): the truncation lies below the bound | exact fraction printed |
+| L19 (W10) | OVERVIEW 5 "Real models with a shared source … are not ruled out" | WOUND (wording): (E1) includes shared randomness | "joint real source" |
+| L20 (W11) | ANSWERS "Refuted inside Z5 by any class event triple with I₃ ≠ 0", against FUNCTION P4 | WOUND (the two files disagree) | ANSWERS aligned with P4 |
+| L21 | D4 (P6), F1 (P7b: 25,680 of 25,680), F3 (P9: 11,880 qualifying, 0 unseen), F7 (P3), tallies (P1, P2), closure (P5: 327,680), D8 for F3 (P10: 216 carriers) | HELD | — |
+
+**Predicates that failed and are kept.**
+- P7 (run 2) is the checker's: it tested the negation of F1. It was replaced by P7b.
+- P8a (run 2) is the checker's: it used only part of the set of degree-2 steps. It was replaced by P8c.
+- Run 1 timed out at 500 s and is kept.
+
+**Not checked by it:** F4, F5, F6 (its own reading of K only), E3, E5, F8.
+
+**Wounds by stipulation after attempt 2.**
+- S1 (with D1, D8): three (L11, L16, L17).
+- S3: one, or two with D4.
+
+**S1 now has three wounds.** By the candidate process, three unanswered wounds to one stipulation count as a kill. All three are answered: L11 by D8′, proved; L16 by scoping F2; L17 by padding, an argument not computed. So by the rule as written this is not a kill. But S1 is the stipulation under the most pressure, and the next wound to S1 that cannot be answered without changing what Z5 claims will be treated as a kill. This judgment is the author's and is posted for others to check.
+
+**Readback of attempt 2.** Rerun here in fresh copies of its tree (its programs write beside themselves). `prog/attack.py` took 1 min 16 s; `prog/followup.py` took 4 min 23 s and exited 0. Both results are byte-identical to the challenger's.
+
+My first readback of the follow-up looked at a file that was still being written. It showed P0 to P5 only. That was a read made before the program had ended, not a failure; this is the old lesson that nothing is said before the exit code is read.

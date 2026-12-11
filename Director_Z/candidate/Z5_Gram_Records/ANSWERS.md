@@ -13,7 +13,7 @@ Each answer is a position Z5 commits to, written so that it can be attacked. Mar
 | What is a measurement? | ADDED | S5: class steps followed by the end-vertex read. Refuted inside Z5 if a statistic the model needs cannot be produced this way |
 | Does a measurement disturb? | FOLLOWS | F1: exactly when the register vector differs across a non-zero coherence block |
 | Is the disturbance always detectable? | FOLLOWS, finite carriers only | F3 under its hypotheses. On the infinite line with a coherent start it is not (REFUTED_IN_SCOPE for the original claim) |
-| Is there interference beyond second order? | FOLLOWS | P4: none. S3's weight is quadratic. Refuted inside Z5 by any class event triple with I₃ ≠ 0 |
+| Is there interference beyond second order? | FOLLOWS | P4: none. S3's weight is quadratic. ~~Refuted inside Z5 by any class event triple with I₃ ≠ 0~~ (W11: this cannot happen given S3; FUNCTION P4.) A check of S3's statement, not a refutable prediction; it would be refuted only by a weight in use that is not quadratic |
 | Are complex numbers needed? | FOLLOWS, against (E1) real models only | F9. Not against a real joint source, operationally independent non-product sources, or changed composition |
 | Is there a preferred basis? | SILENT | S5 fixes the vertex read; why vertices is not answered |
 | Why one outcome? | SILENT | S5 gives weights. G6's occupied-vertex construction is in G6's lane, and Z5 adds no hidden transition |

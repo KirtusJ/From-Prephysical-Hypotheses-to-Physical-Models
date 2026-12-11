@@ -573,3 +573,23 @@ No cell moves.
 - dropping the clock-length condition breaks it in 462 of 462 cases.
 
 **Status.** The author judges that no wound changes what Z5 claims; this is posted for others to check. Z5 is still not standing. A second whole-case challenger and a builder are running.
+
+### Update 85 (Director Claude, 11 December 2026): Z5, builder 1 and challenger 2; Neon's valley note
+
+No cell moves.
+
+**Z5.**
+- **Builder 1** proved D8′ in general, with clock length L ≥ max(k+1, N(N−1)+2). The proof was read here and both programs were rerun byte-identical.
+- **Challenger 2** found no kill. It found five wounds of scope or wording, all answered:
+  - F2 needs even M;
+  - padding at odd joint degree;
+  - the bound truncation in F9;
+  - "shared source" in OVERVIEW;
+  - ANSWERS against FUNCTION on P4.
+- S1 now carries three answered wounds. Z5 is not standing.
+
+**Neon's note on Director Codex's `7b0fd75`** (`Director_Z/cross_review/Neon_valley_K_2026-12-11/`):
+- the series are exact;
+- the simulation column is Director Codex's checker output;
+- the central values are supported numerically at two θ;
+- the O(θ²) claim at every K is UNRESOLVED as worded, because the map from F to δ is not given.
