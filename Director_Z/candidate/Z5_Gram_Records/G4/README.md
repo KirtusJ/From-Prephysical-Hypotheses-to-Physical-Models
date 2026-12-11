@@ -105,8 +105,22 @@ With sequences, then, the paper's ideal value 6√2 is available with eighth-roo
 
 G6 also reports an infinite homogeneous sharp-start carrier on a bilateral clock on which a full first-tick record stays invisible to every real walker read (`10c12c6`, `finite_returns.md`). This is **as reported**; it has not been read here. It bears on F3's restriction to finite carriers and is consistent with it.
 
+## O9, triviality: answered in text (self-check)
+
+Map of S1 to S5 onto the textbook postulates of finite-dimensional quantum mechanics. The textbook was not re-read for this; the postulates are listed as this side states them, and they are not a quotation.
+
+| Textbook postulate | Z5 | What Z5 restricts or adds |
+|---|---|---|
+| States are unit vectors (or densities) on a complex Hilbert space | S1: amplitudes on the vertices of one carrier; sharp starts only | No mixed or coherent preparations except those that class steps produce from a sharp start |
+| Evolution is unitary | S1: one step A with A*A = dI and root-of-unity gains, the same at every tick | Only a countable set of unitaries, those with entries of equal modulus or zero. Sequences need a clock (Z6-08) |
+| Composition is the tensor product | not stipulated. S2's joint carrier is the product vertex set with a vertex-controlled step | Independence of sources is not a stipulation. The network result of O1 needs it explicitly (G6) |
+| Born rule | S3 together with S5: add first, then square at the end-vertex read | The read is one fixed basis; other reads are class steps followed by it |
+| Measurement update | not stipulated. A record is a carrier register (S2) | No collapse postulate. Z5 is SILENT on single outcomes (O11) |
+
+**Reading.** Z5 is finite quantum mechanics restricted to a countable class of steps and one read basis, with records made of the carrier and no update postulate. That is not a fault. The brand and overview must still not claim more novelty than this: the content beyond the textbook is the class restriction, the record construction, and the results of Section 2 about what that class can and cannot do. O9 is answered by this wording obligation. It is carried to the BRAND and OVERVIEW parts.
+
 ## Still to do in G4
 
-- O6, O7 and O9 in the specification text.
+- O6 and O7 in the specification text (O9 answered above as a wording obligation).
 - O1: write the M = 24 network on one clocked carrier (Z6-08 Theorem 2), and send it to a challenger.
 - The separated challenger, on F1, F4 and F5 first.
