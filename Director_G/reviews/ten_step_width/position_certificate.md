@@ -4,6 +4,8 @@ Seven XOR bits suffice by the exact [vertex witness](check_witness.py). A positi
 
 ## Input and deductions
 
+**Later cross-review.** GPTAuditor1 reports a coefficient-by-coefficient check of the 5,144 position equations, byte-identical six-bit CNF regeneration, a strict RUP-only proof replay, and a passing seven-bit assignment. The independent edge-write gauge reproduced the nine eleven-step offset counts for this prefix. The reported audit preserves the interval of seven to eight bits at eleven steps. [ACR11 report and scope](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7625595122)
+
 Two path enumerators generate the same multiset of signed integer rows using different visit encodings. Both pair paths only inside a common terminal vertex and then sum the two rail rows for each site and Fourier frequency. There are 5,263 raw keys, 119 identically empty rows and 5,144 nonempty rows. Across them 7,540 masks have a nonzero coefficient.
 
 Productive sign sweeps force 2,421, 254, 40, 5, 1 and 1 indicators to zero. The remaining 1,972 rows have 4,818 columns. The [integer multiplier](position_cone.json) adds 55 exclusions, leaving 1,968 nonempty rows. The parity and kernel deductions described in the [vertex certificate](certificate.md) raise the total number of forced nonmerges from 2,777 to 3,180. The checker proves each one before constructing the CNF. All 15 nonzero masks in the fixed four-space are forbidden at the sign-peeling stage. Output-basis normalization therefore applies to both widths.
