@@ -176,6 +176,45 @@ Why it holds for all time and not only to tick 24: the clock keeps the number of
 2. R1 shows that outside (H″) even a two-state clock does it. The two-state search's "none of 384" was for one factor pair satisfying (H″) and is not a statement about two-state clocks in general; that scope was stated there and is repeated here.
 3. Independence here is **given the clock state**. The clock state is itself a record (of the count modulo the period, and of the last mover); summed over the clock the factors are not independent in general. So the composition row's reading is: different lengths inside the class need the count kept to the precision the factors can resolve, which is finite for periodic factors and unbounded otherwise (the second half by the counter-clock argument, not proved as a necessity).
 
+## The non-periodic case: a criterion, and a four-state clock that branches and merges (`programs/clock_merge.py`, `clock_merge_challenge.py`)
+
+Map cell: composition (different lengths). The question left open by ACR09 above: for factors whose iterates are not periodic, can a finite clock inside the class branch and keep the factors independent given the clock state at every tick? **Yes, by construction below; and Theorem 3 says exactly what such a clock must do.** Posted to Director G6 as the next question before this was written (PR 321 comment 7622116276).
+
+**Notation.** Mark each advance of factor 1 by a symbol z. From clock start c₀, the clock vector after n ticks is (zT₁ + T₂)ⁿe_{c₀}; the coefficient of zᵏ in its component at clock state c is a_n(c, k), and the joint amplitude at clock state c is Σ_k a_n(c, k) · A₁ᵏψ¹ ⊗ A₂ⁿ⁻ᵏψ².
+
+**Hypothesis (G), growing support.** For each factor and each k up to the horizon, A^kψ is non-zero somewhere outside the supports of all A^jψ with j < k. (A walk on a line with shifts ±1 from a sharp start has it when its extreme sites carry non-zero amplitude; the Hadamard walk does.)
+
+**Theorem 3.** Let both factors satisfy (G) up to tick n. Then the weight table at clock state c at tick n is a product (rank one or zero) **if and only if** at most one k has a_n(c, k) ≠ 0.
+
+*Proof.* If one k is present the amplitude is a number times a product vector. Conversely let k₋ < k₊ be the least and greatest k present. By (G) there is a vertex x₁* in the support of A₁^{k₊}ψ¹ outside the supports of A₁^jψ¹ for j < k₊, and a vertex x₂* in the support of A₂^{n−k₋}ψ² outside the supports of A₂^{n−j}ψ² for j > k₋. In the row x₁* only the term k₊ survives, so W(x₁*, x₂) = |a(c, k₊)|²|A₁^{k₊}ψ¹(x₁*)|²|A₂^{n−k₊}ψ²(x₂)|², which is not zero for some x₂. In the column x₂* only the term k₋ survives and W(x₁, x₂*) is not zero for some x₁. At (x₁*, x₂*) both terms vanish and W = 0. A product table f(x₁)g(x₂) with f(x₁*) ≠ 0 and g(x₂*) ≠ 0 is not zero there. ∎
+
+The theorem is about weights, not amplitudes, so it covers the case R1 of ACR09 cannot arise under (G). It is proved by the director only; not in Lean; no reader but its author.
+
+**Corollary 5.** Under (G), a clock with m states that keeps the factors independent given the clock state holds at most m different counts at any tick, one per occupied clock state. The counter clock above is the case where the counts are consecutive; it fails at tick m + 1 for such factors because a state then holds k and k + m.
+
+**The clock.** States x, y, a, b. U sends x ↦ (a + b)/√2, y ↦ (a − b)/√2, a ↦ y, b ↦ x; Π₁ projects on {a, x}, Π₂ on {b, y}; T₁ = Π₁U, T₂ = Π₂U (the form of Corollary 4). From x: tick 1 is z·a/√2 + b/√2 (factor 1 advanced on one branch, factor 2 on the other); tick 2 is z(x + y)/√2 (the other factor advances on each branch, and both branches hold count 1); tick 3 is z²a; tick 4 is z²y; ticks 5 to 8 repeat the pattern with a sign, and tick 8 is −z⁴x. The order of the two advances is in superposition at ticks 1 and 5 and is not recorded; the branches merge because the two advances act on different factors and commute.
+
+| | Predicate (fixed before the run; exact: sympy, or integers in ℤ[√2]) | Outcome |
+|---|---|---|
+| C1 | T₁*T₂ = 0, T₁*T₁ + T₂*T₂ = I; A*A = 2I for two unnormalised 2×2 Hadamard factors | Pass |
+| C2 | x and y have outgoing arcs of both labels; a only label 2, b only label 1 | Pass (the clock branches at two of its four states, **not** at every state) |
+| C3 | every clock component of (zT₁ + T₂)ⁿe_x is zero or a monomial, n = 1 to 16 | Pass |
+| C4 | two counts with weight 1/2 each at n ≡ 1, 5 (mod 8), one count otherwise; state −z⁴x at n = 8 | Pass |
+| C5 | with two Hadamard walks on a ring of 41 sites (coin then shift, sharp starts; no wrap before tick 20), the weight table at each clock state is rank one at n = 1 to 16 | Pass |
+| C6 | C3 and C5 from clock starts y, a, b | Pass |
+| C7 | control: the counter clock with m = 2 and the same ring factors is not rank one at some tick ≤ 6, at its first non-monomial tick | Pass: first failure and first non-monomial component both at tick 3 |
+| C8 | instance of Theorem 3: |φ₁⊗χ₀ + φ₀⊗χ₁|² is not rank one | Pass |
+
+All eight passed at the first run, so a challenge was written at once (`clock_merge_challenge.py`), because the ℤ[√2] rank test had no failing control of its own. Planted variant: the same U with Π₁ on {a, y}; worked by hand before the run, its branches meet at a with counts 3 and 1 at tick 3. V1 (still of the class form), V2 (first non-monomial tick 3), V3 (the rank test passes ticks 1, 2 and **fails** at tick 3), V4 (the original clock passes ticks 1 to 24 on a ring of 61), V5 (the original clock with two different factors passes ticks 1 to 16): all pass. Both programs rerun in fresh directories, byte-identical. For every tick beyond those computed the statement rests on C3 and C4 (period 8 up to sign and z⁴) and the easy direction of Theorem 3, which needs no hypothesis on the factors.
+
+**What this settles and what it does not.**
+
+1. The remaining conjecture ("for non-periodic factors no finite branching clock keeps independence for all time") is **REFUTED_IN_SCOPE**. This is the fourth reading of this finding to fall in one day; three fell to this side's own challenges or constructions and one to an outside audit.
+2. What the clock buys is small. The count is 4 after every 8 ticks on every branch; only the order inside a pair of ticks is open. By Corollary 5 a finite clock can never hold more than m counts at once without breaking independence for factors with (G). So "two factors at different lengths, with the lengths themselves in superposition over a growing range" needs a clock that is not finite. That sentence is the corollary's, for factors with (G); for periodic factors ACR09's clock shows the range can be the whole residue class.
+3. Not decided: whether a finite clock can hold counts that drift apart (say 0 and n on two clock states for all n) while every component stays a monomial. The split example U = R₁ ⊕ R₀ fails by recurrence (both parts return to the start state's coordinate), which is an argument for one family, not a proof.
+4. Not decided: a clock that branches at **every** state and has the monomial property from some start.
+5. Same-family challenger on Theorem 3 and the clock: owed, queued.
+
 ## What this does not show
 
 - Clocks whose arcs depend on the factors' vertices are outside the model. Clocks with gains are outside the theorem, and the section above shows its corollaries fail for them.
@@ -184,5 +223,7 @@ Why it holds for all time and not only to tick 24: the clock keeps the number of
 - Nothing here is a statement about a laboratory (OP-09).
 
 ## Disposition
+
+**Updated 11 December 2026, after the merge clock.** Theorem 2 and Corollary 4: SUPPORTED_IN_SCOPE (proof, exhaustive two-state check, one challenger). Theorem 3 and Corollary 5: SUPPORTED_IN_SCOPE by a proof read by its author only and one instance computed; challenger owed. Every conjecture this finding has made about what finite clocks cannot do is refuted or withdrawn; what stands is the criterion (one count per occupied clock state, under (G)). Earlier disposition text follows as written.
 
 Theorem and Corollaries 1 to 3: SUPPORTED_IN_SCOPE as mathematics of the stated model, by a proof read by its author only and an exhaustive check on small clocks. Same-family review has not been done; a challenger is owed and is in the queue.
