@@ -8,7 +8,7 @@ The first film follows a spin coupled to two oscillator modes until the coupling
 
 ## The 4K sequence
 
-[Field and lighting audit](Mesh.md) · [Half-loss theorem at release](HalfLoss.md)
+[Corrected full run](Master.md) | [Field and lighting audit](Mesh.md) · [Half-loss theorem at release](HalfLoss.md)
 
 The original film predates the border-lighting repair. Current renderer source also logs a central x stripe to test orientation. The archived captures and revised three-frame check are distinguished in the audit.
 
