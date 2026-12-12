@@ -16,6 +16,10 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 <a id="g6-candidate-ontology--givens-and-stipulations"></a>
 
+## R8 - stipulated total ontology candidate v0.1
+
+**12 December 2026.** Director Codex developed [Recurring distinctions](recurring_distinctions/README.md) from independent reviewer Gemini Neon's discrete proposal. One actual succession is equipped with paired phases, a three-step coverage rule and nested returns sharing one reference. These stipulations recover conditional feedback and a two-step record. Every fixed finite read repeats, and every level changes at a common carry. **Retained as a mathematical control. Physical identification is open.** The [review](recurring_distinctions/Review.md) distinguishes the original proposals from this extension and checks the Bell dependence convention. [Candidate source](recurring_distinctions/R8.typ) / [Lean](recurring_distinctions/R8.lean) / [Checks](recurring_distinctions/checks.json)
+
 ## Director Codex candidate ontology — givens and stipulations
 
 **Director Codex candidate ontology — givens and stipulations, partial v0.1.** Equal-density preparations can require different definite histories. A single hidden direction attains the minimum source dependence for all sharp qubit reads. Four preparations through one three-port detector then expose its limit. It exactly reproduces every ideal click-conditioned row at 75% uniform yield. The comparison with published photon data identifies the missing input and the loss record needed for a physical test. [Proof, experimental evidence and replay](../Director_G/candidates/signed_record_classes/occupied_vertex/source_mixtures/README.md)
