@@ -29,6 +29,8 @@ The ramp review uses attained and limiting spectral witnesses, a two-sided trunc
 
 The two-launch transfer review compares a causal classical mediator with unrestricted pre-setting memory against a calibrated coherent bus. Number-sector fallbacks preserve the denominator, randomizing the relative phase tests the coherence assumption, and independent erasure gives an exact efficiency threshold. The sector proof, Lean threshold algebra, full 16-dimensional matrices and guest output have distinct scopes. [Two-probe review](susceptibility/bus/README.md)
 
+The shared-mode check varies the directions of two calibrated probe couplings while fixing the entire local spectra. Independent exchange matrices and guest sector calculations test the operational consequence. Lean verifies the strict overlap threshold for the stated detectors. Stable and independently redrawn signs with the same mean provide the adverse phase control. [Two-port review](susceptibility/bus/modes/README.md)
+
 The Track 20 reconstruction was made from the inline text. The full ring enumeration, partial traces and supplied table arithmetic were checked independently of its missing simulation script. System–reference recovery and a witness on all fragments give different conclusions. A partially observed, uncontrolled source cannot inherit the biseparable threshold from an implicit tensor factorization. [Entanglement and access review](track20/README.md)
 
 ## Source identities and exposure
