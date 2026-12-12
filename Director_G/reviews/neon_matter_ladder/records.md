@@ -1,0 +1,26 @@
+# Boundary charge on an open two-plaquette ladder
+
+The reported numbers reproduce for a sharp zero-flux launch versus two positive bottom links, with equal positive and negative external charges at the lower corners. They describe minima and means over ticks 1–20. The submitted note names its original program without supplying its source. The independent replay adopts the electric layer and magnetic angle conventions of the earlier torus program. Run `python -B check_records.py` from this directory. It uses standard Python and exact arithmetic in the Eisenstein integers.
+
+| Lower-left bottom link, ticks 1–20 | Minimum | Mean | Tick 20 |
+|---|---:|---:|---:|
+| Clifford signed-mean gap | 0 | 0.150000 | 0 |
+| Clifford total variation | 0 | 0.150000 | 0 |
+| Non-Clifford signed-mean gap | 0.017496 (tick 19) | 0.263188 | 0.199942 |
+| Non-Clifford total variation | 0.082305 (tick 3) | 0.274398 | 0.122195 |
+
+At tick 19 the non-Clifford link has total variation 0.312768 and equal-prior source guessing succeeds with probability 0.656384. At tick 20 the vacuum and string probabilities, ordered by electric field `−1,0,+1`, are respectively (0.364879, 0.270241, 0.364879) and (0.442626, 0.314689, 0.242684). The signed mean can conceal redistribution between positive and negative fields. Holding charge fixed makes the single-link reduced matrix diagonal, since changing one edge alone changes endpoint divergences. The classical total variation here also gives the single-link quantum trace distance.
+
+**Preparation and evolution.** Number sites left to right in the bottom row, then the top. Edges 0,1 run along the bottom, 2,3 along the top, and rungs 4,5,6 run upward. Two height variables `a,b` run independently over the residues modulo three. Every allowed field in source sector `s=0,1` occurs once as
+$$
+(s+a,s+b,-a,-b,-a,a-b,b)\pmod 3 .
+$$
+Both launches have `a=b=0`. The electric layer multiplies by `ω^(−number of nonzero links)`. Each magnetic layer is `exp[iφ(X+X†)]` with one height shift. The two angles are `2π/9` and `π/3`. A common phase per tick drops out of every reported statistic.
+
+**Which record survives.** The lower-left vertex reads `(E0+E4) mod 3 = s`. The lower-right vertex independently reads `(−E1+E6) mod 3 = −s`. The distinguishing distributions are disjoint at launch and at every later tick. The equal-prior probability of a correct guess is 1. The two stars share no link, so erasing any one link globally preserves a full readable star. A reader confined to one star and deprived of one of its two links can lose all information. For the two uniform mixtures on the nine-state sectors, every single link has identical statistics in the two cases. Both mixtures are stationary, even under the identity evolution.
+
+Full enumeration of the 128 electric fragments gives 0, 0, 4, 22, 30, 20, 7 and 1 perfectly distinguishing subsets of sizes 0 through 7 for those mixtures. A measured subset distinguishes them exactly when removing it disconnects the two source vertices. Whenever the erased complement connects them, adding an oriented string on that path pairs the two sector configurations without changing any measured value. The straight two-edge bottom path meets every separating cut, so at most two disjoint fragments guarantee recovery. The result describes a pre-existing charge label. Record formation, durable copies of an unknown state, and agreement of macroscopically many independent observers each require additional evidence. The gauge-algebra and redundant-record literature gives separate definitions of these observables. [Casini, Huerta and Rosabal](https://arxiv.org/abs/1312.1183) · [Riedel, Zurek and Zwolak](https://arxiv.org/abs/1312.0331) · [Zhu et al., superconducting-circuit experiment](https://arxiv.org/abs/2504.00781)
+
+**Adverse controls.** Two orthogonal loop launches, heights `(0,0)` and `(1,0)` in the vacuum sector, have the same vertex divergence forever. The full wavefunctions remain orthogonal. In either source sector the Clifford walk first returns the specified sharp electric state at tick 6 and first becomes scalar on the whole sector at tick 12. The non-Clifford vacuum sector has `|tr W|²=1/3`; the string sector has `|tr W⁶|²=25/9`. An exactly projectively periodic operator would give algebraic-integer squared trace at every power, since all eigenvalue ratios would be roots of unity. These noninteger rational values exclude an exact full-sector projective period. Finite-dimensional unitary dynamics still admits arbitrarily accurate recurrences, and an inverse circuit restores its input.
+
+**Matter ambiguity.** At half filling, vacuum occupations `(1,0,0,1,0,1)` and source-sector occupations `(0,0,1,1,0,1)` admit the same complete electric field `(1,0,0,0,0,0,0)`. The external charge pair is `(+1,0,−1,0,0,0)` in the second case. Divergence reads total staggered matter plus external charge. Interpreting the result as an external-source label requires a known matter charge or an additional matter measurement. An independent experimental interpretation of electric and matter profiles requires a correspondence to the chosen device and gauge theory. [Recent two-dimensional Rydberg string-breaking experiment](https://doi.org/10.1038/s41586-025-09051-6)

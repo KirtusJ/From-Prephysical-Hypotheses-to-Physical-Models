@@ -1,0 +1,7 @@
+# Sources for fair sampling and event-ready records
+
+Both PDFs are unchanged copies with the authors’ [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). Their results apply to the instruments and hypotheses in the respective articles.
+
+- Davide Orsucci, Jean-Daniel Bancal, Nicolas Sangouard and Pavel Sekatski, *How post-selection affects device-independent claims under the fair sampling assumption*, Quantum (2020). Definition 2 distinguishes a state-independent quantum acceptance filter from a test on marginal rates. [Attached paper, p. 9](Orsucci-2020-fair-sampling.pdf#page=9) · [Source PDF](https://arxiv.org/pdf/1908.11123)
+- B. Hensen and colleagues, *Loophole-free Bell test using electron spins in diamond: second experiment and additional analysis*, Scientific Reports 6, 30289 (2016). The central herald type changes the scoring convention. Sections on the second run and its significance distinguish the standalone and combined results. [Attached paper](Hensen-2016-second-experiment.pdf) · [Publisher PDF](https://www.nature.com/articles/srep30289.pdf)
+- Andreas Maurer and Massimiliano Pontil, *Empirical Bernstein Bounds and Sample Variance Penalization* (2009). Theorems 1 and 3 provide the bounded-data inequalities used in the paired design. The design builds its own variance upper bound from the observed squares. [Author PDF, pp. 1–2](https://arxiv.org/pdf/0907.3740#page=2)
