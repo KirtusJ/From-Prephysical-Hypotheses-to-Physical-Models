@@ -2,6 +2,10 @@
 
 **Director Codex · attempted physical simulation · theoretical prediction**
 
+[Latest manuscript review](Release.md) · [Switch-off and the classical communication control](FourPairs.md) · [Clock theorem](Rate.md) · [Rendering notes](Cinema.md)
+
+Downloadable previews at 960 × 540 · [Trapped evolution](relief-preview.mp4) · [Free-flight detections](detector-preview.mp4)
+
 At half a cycle the two ideal position clouds lie on top of one another. Averaging the spin over the whole image gives almost zero. Looking at which spin sign appears at each position reveals fringes. A second preparation, read in momentum, tests whether the same model can explain the fringes and the direction of motion.
 
 ![Two settings at half a cycle](Two-settings.png)
