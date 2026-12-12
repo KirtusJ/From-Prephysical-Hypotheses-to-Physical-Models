@@ -60,6 +60,8 @@ The gradient of $3E$ at an interior table is $G_{ji}=1-\overline{\sqrt{Z_i}}/\sq
 
 The real optimal event weights come directly from this tangent. Take the common off-diagonal slope as the reward in each row, and subtract the diagonal slope from that reward to obtain the matching penalty. Then $\sum_j(1-G_{ji})^{-1}=3$ for every column. The integer version above fixes nearby rewards and rounds each recomputed penalty upward. The certified loss in probability is below $10^{-11}$. Neither the integer test nor its null validity depends on finding the optimum numerically.
 
+For a prespecified alternative with false failures, see [selector noise and the revised trial budget](SelectorNoise.md).
+
 ## Prospective trial plan
 
 Use a fresh audit flag with probability $1/4$. Start a running product at one. On each trial multiply it by the following factor, using the science cost event $C$ defined in [Choice.md](Choice.md).

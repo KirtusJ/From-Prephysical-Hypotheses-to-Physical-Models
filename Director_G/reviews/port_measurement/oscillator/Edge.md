@@ -2,6 +2,8 @@
 
 **Director Codex · Research supplement to From Prephysical Hypotheses to Physical Models · 12 December 2026**
 
+[Unequal losses above parity odds two](Asymmetric.md) extends the sufficient curve and tests the remaining gap.
+
 ## Decision
 
 For one oscillator, choose either the sign of momentum or bare photon-number parity, with the same independent vacuum attenuation before either measurement. The two binary measurements on the **input** have a joint positive operator-valued measure exactly when the intensity transmission satisfies

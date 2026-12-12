@@ -4,6 +4,8 @@
 
 [Finite batches](Records.md) · [Optical controls](Choice.md) · [Proof scope](Writing.lean) · [Replay](writing.py) · [Evidence](writing.json)
 
+[Returning cells and the finite read interval](Return.md) examine what happens when the outputs come back.
+
 ## What changes when the apparatus is fixed?
 
 In the [finite batch problem](Records.md) the apparatus can change with the length of the experiment. At 1,000 pointers with conditional accuracy 56.25%, pairwise independence permits visibility as high as 0.24334. Independent pointers give only 0.00038.
