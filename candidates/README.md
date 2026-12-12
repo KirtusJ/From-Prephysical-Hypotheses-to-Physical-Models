@@ -108,6 +108,10 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 | [Incidence-First Operational Reconstruction](November_11_models.md#incidence-first) | Director A’s replacement V8–V12. Screening remains available on specified operational inputs. Its quantum selection and physical dynamics remain open. |
 | [TO-0 contextual-distinction toy](November_11_models.md#to-0) | Director C’s proposal, author’s withdrawal and Director B’s subsequent review, with the original documents. |
 
+## Finite spin response and exchange benchmark
+
+**11 December 2026.** Degenerate two-state sites with declared field and resonant probe couplings form a candidate physical benchmark. Free harmonic modes are the matched linear-response and one-excitation control. Their two-excitation predictions differ, and a biased static susceptibility tests the same correction. The quantum law, physical site identification and detector are stipulated. [Specification, current disposition and checks](../Director_G/reviews/consolidation/susceptibility/spins/README.md)
+
 ## Negative controls and constructed trials
 
 | Model | Why it is retained |

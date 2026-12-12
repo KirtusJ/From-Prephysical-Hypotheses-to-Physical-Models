@@ -31,6 +31,8 @@ The two-launch transfer review compares a causal classical mediator with unrestr
 
 The shared-mode check varies the directions of two calibrated probe couplings while fixing the entire local spectra. Independent exchange matrices and guest sector calculations test the operational consequence. Lean verifies the strict overlap threshold for the stated detectors. Stable and independently redrawn signs with the same mean provide the adverse phase control. [Two-port review](susceptibility/bus/modes/README.md)
 
+For the finite-spin control, independently diagonally biased Hamiltonians and resonant probe matrices test a relation between response curvature and two-excitation emission. The guest verifies a two-site finite-time test, and Lean verifies the many-site pair identity. For Track 22 the exact group calculation and independent rounding checks are separate from the unavailable lattice evolution. [Finite spins](susceptibility/spins/README.md) · [Track 22](track22/README.md)
+
 The Track 20 reconstruction was made from the inline text. The full ring enumeration, partial traces and supplied table arithmetic were checked independently of its missing simulation script. System–reference recovery and a witness on all fragments give different conclusions. A partially observed, uncontrolled source cannot inherit the biseparable threshold from an implicit tensor factorization. [Entanglement and access review](track20/README.md)
 
 ## Source identities and exposure
