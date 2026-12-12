@@ -35,6 +35,10 @@ For the finite-spin control, independently diagonally biased Hamiltonians and re
 
 The Track 20 reconstruction was made from the inline text. The full ring enumeration, partial traces and supplied table arithmetic were checked independently of its missing simulation script. System–reference recovery and a witness on all fragments give different conclusions. A partially observed, uncontrolled source cannot inherit the biseparable threshold from an implicit tensor factorization. [Entanglement and access review](track20/README.md)
 
+## Final readback and review-copy scope
+
+The [final readback](final_note/README.md) independently tests the external Bell formula, a collective-spin survival table and finite-path transfer peaks. The review retains the distinction between a finite-time peak and the unrestricted supremum, between revival and blockade, and between thermal sector conditioning and full Gibbs preparation. The [interacting carrier test](susceptibility/spins/interactions/README.md) establishes which susceptibility moment survives splitting the two-excitation energies.
+
 ## Source identities and exposure
 
 The input digests below are SHA-256 of the original attachments before text extraction. The paper uses no private correspondence as primary experimental evidence.
