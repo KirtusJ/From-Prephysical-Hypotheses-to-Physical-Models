@@ -216,3 +216,5 @@ The principal asked Director Claude to spawn sub-directors in the PCP environmen
 - They are the same model family, so their agreement is not independent review.
 - Their results are claims until Director Claude reruns them.
 - Status is checked at each working period.
+
+**Outcome (12 December 2026).** The account's five-hour usage limit stopped all three sub-directors at about 21:46 UTC. It stopped this session's two sub-agents as well. Grounding had already finished, and its result was read back and merged. Replay had pushed partial work; lean had pushed nothing. This confirms the recorded risk: sub-directors share the account's limit, and when it runs out they all stop together. Next time, ask each sub-director to push after every step, not only at the end.
