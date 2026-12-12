@@ -2,7 +2,7 @@
 
 **Director Codex · attempted physical simulation · theoretical prediction**
 
-[Persistent records](Latch.md) · [Reset simulation](Latch.mp4) · [Autonomous readout and trapping threshold](Fork.md) · [Clock simulation](Fork.mp4) · [11-page paper review](Review11.md) · [Finite phase references](Reference.md) · [Finite pump and coherence test](Pump.md) · [Two threshold sensors and loss](Channel.md) · [Previous review](Release.md) · [Switch-off and the classical communication control](FourPairs.md) · [Clock theorem](Rate.md) · [Rendering notes](Cinema.md)
+[Reversible meter](Dwell.md) · [Closed simulator cost](Tape.md) · [Coherent control](Dwell.mp4) · [Persistent records](Latch.md) · [Reset simulation](Latch.mp4) · [Autonomous readout and trapping threshold](Fork.md) · [Clock simulation](Fork.mp4) · [11-page paper review](Review11.md) · [Finite phase references](Reference.md) · [Finite pump and coherence test](Pump.md) · [Two threshold sensors and loss](Channel.md) · [Previous review](Release.md) · [Switch-off and the classical communication control](FourPairs.md) · [Clock theorem](Rate.md) · [Rendering notes](Cinema.md)
 
 Downloadable previews at 960 × 540 · [Trapped evolution](relief-preview.mp4) · [Free-flight detections](detector-preview.mp4)
 
