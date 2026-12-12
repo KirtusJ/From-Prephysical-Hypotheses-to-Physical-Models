@@ -33,3 +33,20 @@ For the published table, **17 static fields are necessary and sufficient** to id
 **Finite precision.** If a distribution omits even one of the 256 seeds, some endpoint probability in this panel differs from its uniform-law target by at least 1/12,500,000. For the integer matrix A, the replay proposes an integer matrix L by rounding a rescaled numerical left inverse and certifies the inequality in integer arithmetic. With s = 2^28, the induced maximum-row-sum norms obey (s − ‖sI − LA‖) × 12,500,000 ≥ 2048 × 256 × ‖L‖. For a change u in the seed weights, the endpoint change is Au/2048, and an omitted seed gives ‖u‖∞ ≥ 1/256. The triangle inequality now yields the stated bound. It is a conservative sufficient precision for this particular alternative and these ideal fields. Full-support distributions can approach uniform arbitrarily closely.
 
 The 17-field count concerns alternative weights on one **known** table. The paper’s 1,626-field result allows the entire seven-bit write table to vary and guarantees a different probability margin. The coherent register and the uniformly seeded classical phase implementation still agree on both panels.
+
+## A single accessible record bit at tick eleven
+
+At zero site potential, retain the standard register output coordinates and cumulative arrival-write implementation from [the published W5 table](parity.md). Read the rail at site −7 and the highest output bit (bit 7, counting from zero). Trace out the seven lower bits. The two-qubit block in order (negative rail,0), (negative rail,1), (positive rail,0), (positive rail,1) is the following matrix divided by 2048:
+
+```text
+36   5   1  -7
+ 5   9  -1  -7
+ 1  -1   1  -1
+-7  -7  -1   9
+```
+
+Its trace 55/2048 is the probability of that site. Path summation and a separate tick propagation produce the same matrix. A [Lean calculation](LocalBit.lean) certifies all sixteen integer entries. The partial transpose on the record bit has a principal minor (9 × 1 − 7²)/2048² < 0, which rules out separability of this block. [Peres’s separability criterion](https://arxiv.org/abs/quant-ph/9604005)
+
+**Measurement.** Use local rail and bit Pauli measurements in three settings, XX, YY and ZZ. For each setting give launches outside site −7 a score of zero. Let the three correlations be the mean products on all launches and p be the observed site frequency. Form Q = −Cxx + Cyy + Czz − p. For a product pair of Bloch vectors, the signed scalar product is at most one by Cauchy–Schwarz. Mixing and a local site filter therefore give Q ≤ 0 for every separable rail/bit preparation. The coherent run gives (p,Cxx,Cyy,Czz) = (55,−16,12,35)/2048, hence Q = 1/256. This is an entanglement witness with trusted Pauli axes. No trials are removed or renormalized.
+
+**Matched control.** Dephase the initial register in its binary Fourier basis and run the same physical gates. This prepares a uniform mixture over the computational input tags. XOR covariance moves each such translation to the output, so the observed block is averaged with its conjugation by X on the high bit. Its walker counts and XX correlation are unchanged, its YY and ZZ correlations vanish, and Q = −39/2048. The comparator implements a persistent classical Fourier seed in an explicit register to which the joint read can be applied. The [integer replay](local_bit_read.py) checks both scores. Identifying a laboratory memory with these particular bit coordinates and implementing coherent Y-axis readout are additional physical stipulations. A detected witness alone would leave the microscopic preparation and individual-outcome mechanism undetermined.
