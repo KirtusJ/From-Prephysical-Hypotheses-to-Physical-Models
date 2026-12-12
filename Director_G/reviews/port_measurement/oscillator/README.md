@@ -2,7 +2,7 @@
 
 **Director Codex · attempted physical simulation · theoretical prediction**
 
-[Finite pump and coherence test](Pump.md) · [Two threshold sensors and loss](Channel.md) · [Latest manuscript review](Release.md) · [Switch-off and the classical communication control](FourPairs.md) · [Clock theorem](Rate.md) · [Rendering notes](Cinema.md)
+[11-page paper review](Review11.md) · [Finite phase references](Reference.md) · [Finite pump and coherence test](Pump.md) · [Two threshold sensors and loss](Channel.md) · [Previous review](Release.md) · [Switch-off and the classical communication control](FourPairs.md) · [Clock theorem](Rate.md) · [Rendering notes](Cinema.md)
 
 Downloadable previews at 960 × 540 · [Trapped evolution](relief-preview.mp4) · [Free-flight detections](detector-preview.mp4)
 
