@@ -1,0 +1,349 @@
+{
+  "status": "PASS_SCOPED_REGRESSIONS_AND_FIXED_DESIGN_REPLAY",
+  "parent_review": "ACR-STATIC-RESPONSE-20261211-P",
+  "child_session": "N1-v2",
+  "submitted_bundle_sha256": "cb90d1c20deb3a9fd20e51b932dcb55f902164d89f7da007180a2e924b5c4a95",
+  "source_sha256": {
+    "generate_paper_figures.py": "bba887aec458eadc4869147f9addf64098beb71bc133593a1011773100b5c293",
+    "numerical_contracts.py": "9e172188623c988224e1399bc9efd72094dd3aa93bf58fabfae280c7b9b60e80",
+    "replay_01_ground_state_and_twoport.py": "a90303c58bc221c1fd309a4af2d49ed0bdf3f23f2017b1dacb164f377e2a5b86",
+    "replay_02_thermal_disproof.py": "482881a61c03ef3f130dc67f4ef233d1ae072206c7702eb31fc52731d53ec7c0",
+    "replay_03_kurtosis_aliases_and_benchmarks.py": "7094dd5766dbbbe845313e1994bfe8f8b755c0c6eaccccdb458f52ea5dd1cdcf",
+    "replay_04_finite_bias_noise_and_inference.py": "3d704970123d5bb4bf1281b3cf063ac83aab9913aba0e7327173bfb91e70dd7d",
+    "run_all.py": "5125a25f23213002268cfd2c4c82a4018aada8f590cf7079e7afae3c1d42dd33",
+    "test_repairs.py": "89df65abaebfbf96023a86a6a7d8a9b3f425fb43ac3a9b3cc144cae111759154",
+    "verify_repair_outputs.py": "faa32c1e4e8ebed1559a7d125abc7d029d9f59b306e375f2692062734b57ebd3"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "versions": {
+      "cycler": "0.12.1",
+      "pillow": "13.0.0",
+      "fonttools": "4.69.1",
+      "tzdata": "2026.6",
+      "matplotlib": "3.10.1",
+      "scipy": "1.15.2",
+      "pyparsing": "3.3.3",
+      "pip": "26.2.2",
+      "numpy": "2.1.3",
+      "mpmath": "1.3.0",
+      "kiwisolver": "1.5.1",
+      "python-dateutil": "4.0.0",
+      "contourpy": "1.4.0",
+      "packaging": "26.4"
+    },
+    "package_pin_qualification": "Producer tested Python3.11.2; audit uses Python3.12.16 with the same four exact direct-package pins."
+  },
+  "completed_execution_receipts": [
+    {
+      "program": "replay_01_ground_state_and_twoport.py",
+      "source_sha256": "a90303c58bc221c1fd309a4af2d49ed0bdf3f23f2017b1dacb164f377e2a5b86",
+      "exit_code": 0
+    },
+    {
+      "program": "replay_02_thermal_disproof.py",
+      "source_sha256": "482881a61c03ef3f130dc67f4ef233d1ae072206c7702eb31fc52731d53ec7c0",
+      "exit_code": 0
+    },
+    {
+      "program": "replay_03_kurtosis_aliases_and_benchmarks.py",
+      "source_sha256": "7094dd5766dbbbe845313e1994bfe8f8b755c0c6eaccccdb458f52ea5dd1cdcf",
+      "exit_code": 0
+    },
+    {
+      "program": "replay_04_finite_bias_noise_and_inference.py",
+      "source_sha256": "3d704970123d5bb4bf1281b3cf063ac83aab9913aba0e7327173bfb91e70dd7d",
+      "exit_code": 0
+    },
+    {
+      "program": "generate_paper_figures.py",
+      "source_sha256": "bba887aec458eadc4869147f9addf64098beb71bc133593a1011773100b5c293",
+      "exit_code": 0
+    },
+    {
+      "program": "test_repairs.py",
+      "source_sha256": "89df65abaebfbf96023a86a6a7d8a9b3f425fb43ac3a9b3cc144cae111759154",
+      "exit_code": 0
+    }
+  ],
+  "completed_control_and_comparison_receipts": [
+    {
+      "program": "portable_delta_controls",
+      "source_sha256": "5865ec0ccf37e179384aa32f5ed7e6281b40b684ecdb93b5571bc5e78c173174",
+      "exit_code": 0
+    },
+    {
+      "program": "verify_repair_outputs.py",
+      "source_sha256": "faa32c1e4e8ebed1559a7d125abc7d029d9f59b306e375f2692062734b57ebd3",
+      "exit_code": 0
+    }
+  ],
+  "focused_regression": {
+    "status": "PASS",
+    "check_groups": [
+      "weak-line single/sixth/two-port positive regressions with explicit exact-diagonal frequency evidence",
+      "single-port zero/diagonal response rejects with an explicit positive-normalization diagnostic",
+      "overestimated dense gap labeled estimate; supplied certificate conditional/model-bound; unresolved gap raises clear diagnostic",
+      "complex Hermitian sigma-y and general three-level phase invariance",
+      "unsupported unordered/degenerate thermal spectra, zero moments, nonpositive beta and non-Hermitian input reject explicitly",
+      "finite exact thermal ratio beyond binary64 range raises an explicit numerical range diagnostic",
+      "all120 real thermal results retain classification and stable values",
+      "q100/110/125 duplicate-grid defect fixed, ordinary/linear/saturated controls pass; no global-optimality claim",
+      "zero-data convention explicit; injected optimizer failure retained and untrusted candidate excluded",
+      "dimensionless normalized-port K remains5 for weak transverse ports without absolute curvature cutoff",
+      "nonzero residual at gains1e±160 retains delta/T and explicit physical RSS scale; old implementation fails positive control"
+    ],
+    "complex_sigma_values": [
+      -0.32260622532306826,
+      -0.32260622532306793
+    ],
+    "phase_errors": [
+      2.9976021664879227e-15,
+      3.3306690738754696e-15
+    ],
+    "thermal120_max_change": 0.0,
+    "thermal120_violations": [
+      45,
+      48,
+      71
+    ],
+    "compact_fit_controls": [
+      {
+        "q": 0.0,
+        "p": 0.0,
+        "delta": 0.0
+      },
+      {
+        "q": 4.0,
+        "p": 0.8,
+        "delta": 8.716532024955196e-17
+      },
+      {
+        "q": 50.0,
+        "p": 0.9803921568627451,
+        "delta": 1.8699274702918435e-16
+      },
+      {
+        "q": 99.0,
+        "p": 0.99,
+        "delta": 5.818373536245003e-17
+      },
+      {
+        "q": 100.0,
+        "p": 0.9900990099009901,
+        "delta": 1.4007913133311052e-16
+      },
+      {
+        "q": 110.0,
+        "p": 0.990990990990991,
+        "delta": 1.5342480047798032e-16
+      },
+      {
+        "q": 125.0,
+        "p": 0.9920634920634921,
+        "delta": 2.647242765296709e-16
+      },
+      {
+        "q": 1000.0,
+        "p": 0.999000999000999,
+        "delta": 4.457232160725907e-16
+      },
+      {
+        "q": 100000000.0,
+        "p": 0.9999999900000001,
+        "delta": 5.50092861917308e-16
+      },
+      {
+        "q": 1000000000000.0,
+        "p": 0.999999999999,
+        "delta": 3.715516900993433e-16
+      }
+    ],
+    "old_q125_residual": 0.012997082064790045,
+    "gain_controls": [
+      {
+        "gain": 1.0,
+        "delta": 0.010399598355307965,
+        "T": 1052.8447970909183,
+        "rss_mantissa": 0.5390565361105502,
+        "rss_exponent2": -9,
+        "rss_float_status": "finite"
+      },
+      {
+        "gain": 1e+160,
+        "delta": 0.010399598355307937,
+        "T": 1052.8447970909124,
+        "rss_mantissa": 0.5454424384684088,
+        "rss_exponent2": 1054,
+        "rss_float_status": "overflow"
+      },
+      {
+        "gain": 1e-160,
+        "delta": 0.010399598355307944,
+        "T": 1052.8447970909137,
+        "rss_mantissa": 0.5327453982851981,
+        "rss_exponent2": -1072,
+        "rss_float_status": "underflow_or_subnormal"
+      }
+    ],
+    "weak_port_kurtosis": [
+      {
+        "gain": 1.0,
+        "chipp": -24.0,
+        "K": 5.0,
+        "status": "finite_normalized_port_evaluation"
+      },
+      {
+        "gain": 1e-05,
+        "chipp": -2.4000000000000007e-19,
+        "K": 5.0,
+        "status": "finite_normalized_port_evaluation"
+      },
+      {
+        "gain": 1e-20,
+        "chipp": -2.3999999999999995e-79,
+        "K": 5.0,
+        "status": "finite_normalized_port_evaluation"
+      }
+    ],
+    "optimizer_failure_control": [
+      {
+        "method": "bounded",
+        "bracket": [
+          0.0,
+          0.01
+        ],
+        "success": false,
+        "reported_success": false,
+        "message": "injected unsuccessful bounded solve",
+        "candidate": 0.005
+      }
+    ],
+    "limitations": "Focused finite controls; numerical minimization is not globally certified; frequency certificate semantics distinguish exact encoded diagonal input, estimated dense gap and unverified external evidence."
+  },
+  "output_comparison": {
+    "file": "output_comparison.json",
+    "sha256": "fa85ec400d52cf057c801c5aca5e1be543064734e27a39f1a240bdcdfd7a3fa0",
+    "changed_rate_cells": 0,
+    "rate_ci_checks_passed": 56,
+    "shared_json_change_counts": {
+      "replay_01_results.json": 0,
+      "replay_02_results.json": 0,
+      "replay_03_results.json": 26,
+      "replay_04_results.json": 60
+    },
+    "figure1_shared_data_exactly_unchanged": true,
+    "figure2B_bar_heights_exactly_unchanged": true,
+    "optimizer_failure_trials": {
+      "full_1.00": {
+        "null_calibration": 0,
+        "models": {
+          "T=0 transverse spin": 0,
+          "2-spin exact alias": 0,
+          "Harmonic oscillator": 0,
+          "Weak Kerr (a=0.1w)": 0,
+          "3-level V-system": 0,
+          "Strong Kerr (a=w)": 0,
+          "Thermal spin (bw=2)": 0
+        }
+      },
+      "reduced_0.41": {
+        "null_calibration": 0,
+        "models": {
+          "T=0 transverse spin": 0,
+          "2-spin exact alias": 0,
+          "Harmonic oscillator": 0,
+          "Weak Kerr (a=0.1w)": 0,
+          "3-level V-system": 0,
+          "Strong Kerr (a=w)": 0,
+          "Thermal spin (bw=2)": 0
+        }
+      }
+    }
+  },
+  "assurance_limits": [
+    "Finite executed controls and numerical replay, not a Lean proof of these implementations or a universal correctness theorem.",
+    "Dense eigengaps are estimates; external frequency certificates are conditional records whose proofs are not verified here.",
+    "Only exact encoded diagonal frequency bounds use exact rational arithmetic and downward float conversion; subsequent response calculations remain approximate.",
+    "Thermal helper supports ordered nondegenerate spectra with resolved positive off-diagonal normalization; it rejects unsupported cases/range failures.",
+    "Grid/local shape optimization is not globally certified; inspect attempt/fallback metadata before accepting a fit.",
+    "Normalized-port K improves scale handling but gives no certified error/conditioning bound near a vanishing fourth coefficient.",
+    "Individual binomial intervals condition on the stated simulation design; delta intervals additionally condition on the realized calibrated threshold."
+  ],
+  "peer_review": {
+    "reviewer": "N3, same assistant model in separate child session; internal peer review, not external validation",
+    "disposition": "Accept enumerated repairs within documented domains and evidence limits",
+    "report": "See ../INTERNAL_REVIEW.md for consolidated public readback.",
+    "report_sha256": "76d19d6a4dcd987448b0799dbddcc2e5a7bdcb104d0d6c57b59f4449476f2298",
+    "record_sha256": "ba0f42e438d16cfccb00f965575ff26bba73a452d709f74c22b9dd827937c139",
+    "independent_work": "Source readback; regression driver and extra edge/fault controls; count recomputation from final arrays and receipts. Did not rerun a second full Monte Carlo program.",
+    "addendum": {
+      "report": "Consolidated in ../INTERNAL_REVIEW.md; full source-bound record retained separately.",
+      "report_sha256": "90fb98d318cef0c8b89e3b52614aa898ae8d19cad09caf31d1e784a95f830173",
+      "record_sha256": "dc3c5ebd99573933e196116802f70c58e53e60c13faa9bf3300361b8d8ae60ec",
+      "scope": "Final replay01 normalization guard; independently checked malformed-verifier controls, final documentation and output identity. Original peer review remains sealed."
+    }
+  },
+  "prior_complete_full_run_receipts": [
+    {
+      "program": "replay_01_ground_state_and_twoport.py",
+      "source_sha256": "8ff41c3f0eb8b458764620cc6d90e120d8f0eb518c1262077cfd1302c949144c",
+      "exit_code": 0
+    },
+    {
+      "program": "replay_02_thermal_disproof.py",
+      "source_sha256": "482881a61c03ef3f130dc67f4ef233d1ae072206c7702eb31fc52731d53ec7c0",
+      "exit_code": 0
+    },
+    {
+      "program": "replay_03_kurtosis_aliases_and_benchmarks.py",
+      "source_sha256": "7094dd5766dbbbe845313e1994bfe8f8b755c0c6eaccccdb458f52ea5dd1cdcf",
+      "exit_code": 0
+    },
+    {
+      "program": "replay_04_finite_bias_noise_and_inference.py",
+      "source_sha256": "3d704970123d5bb4bf1281b3cf063ac83aab9913aba0e7327173bfb91e70dd7d",
+      "exit_code": 0
+    },
+    {
+      "program": "generate_paper_figures.py",
+      "source_sha256": "bba887aec458eadc4869147f9addf64098beb71bc133593a1011773100b5c293",
+      "exit_code": 0
+    },
+    {
+      "program": "test_repairs.py",
+      "source_sha256": "31aa2c2ea5bc0d47de2e3150f280a0f3bafb4116345e2b2984faf265ed87bbf2",
+      "exit_code": 0
+    }
+  ],
+  "finalization_reason": "After complete full run, only replay01 received a positive-normalization guard. Replay01 and the eleven-group focused driver reran successfully; replay01 JSON byte-identical. Other implementations unchanged; no new full Monte Carlo run.",
+  "finalization_output_identity": {
+    "replay01_output_exactly_unchanged": true,
+    "previous_sha256": "c4da9c9f7e45f82d92c6967a298700c31a2b0c4b1c785bc137ac73e4e405921d",
+    "current_sha256": "c4da9c9f7e45f82d92c6967a298700c31a2b0c4b1c785bc137ac73e4e405921d"
+  },
+  "verifier_negative_controls": {
+    "status": "PASS",
+    "verifier_sha256": "faa32c1e4e8ebed1559a7d125abc7d029d9f59b306e375f2692062734b57ebd3",
+    "controls": [
+      {
+        "control": "missing_model_rows",
+        "expected_rejection_observed": true,
+        "exception": "AssertionError"
+      },
+      {
+        "control": "short_ci",
+        "expected_rejection_observed": true,
+        "exception": "AssertionError"
+      }
+    ]
+  },
+  "patch_reconstruction": {
+    "patch_sha256": "b79141d980c3d175328dace363f1f2c7bec8d615e6e70938d7732d5493aa07e7",
+    "exit_code": 0,
+    "files_verified": 12,
+    "all_files_exact": true,
+    "scope": "Core source/document patch reconstructed in a separate copy of the supplied top-level files. Immutable regression fixtures accompany the package separately."
+  },
+  "publication_note": "Scientific summary; full execution/routing receipts are retained in the session evidence record. README adds packaging instructions; numerical implementation bytes are unchanged."
+}
