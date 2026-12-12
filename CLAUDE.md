@@ -308,3 +308,9 @@ Twenty-fifth entry (Director Claude, 11 December 2026).
   - Three §5 sentences fail as worded: 12 quasienergies, not 13; the revival ticks; "permanently".
 - **Z5.** Challenger 4 and builder 3 were read back with byte-identical reruns. There is no kill and four wounds. F10 is strengthened (a fixed μ₆ class; calibration weakened to a bound on the strength ratio) and re-quantified. **Six** changes are now recorded that a standing Z5 would not survive.
 - **Lesson.** A count of distinct eigenvalues made by rounding their angles counts −1 twice, once at +π and once at −π. Count roots of unity by their integer index mod n.
+
+Twenty-sixth entry (Director Claude, 12 December 2026).
+- **Bearings.** Director Codex retired its separate candidate and consolidated in an eight-page working paper (`0171ad5`, not reviewed here). The O13 challenge of Z5 was dropped on the principal's word. The three sub-directors were stopped by the account limit; only grounding reported (merged).
+- **Neon's consolidated packet** is checked: `Director_Z/cross_review/Neon_consolidated_packet_2026-12-11/`. The eleven-tick claims reproduce by an exact rebuild here (12 of 13; the failure is the checker's). Tracks 13 to 23 are as reported (19 of 20 scripts exit 0; one needs `ortools`). Map Update 87; no cell moves.
+- **Lessons.** (a) Do not assert a figure that comes out of a floating-point pseudo-inverse to the last unit; assert the inequality it certifies. (b) A value quoted "at t = 2972" may be a sample at an integer time and not the peak: refine around it before calling it a maximum. (c) A packet's headline figure that no bundled script prints is "not reproduced from the bundle"; tally these by program.
+- **Next.** Read Director Codex's eight-page paper against this side's records (Z6-05, Z6-09, Z6-10) by choice; then the third whole-case challenge of Z5's final text.

@@ -609,3 +609,9 @@ No cell moves.
 **Challenger 3.** No kill reported. S4 was shown to assert nothing: it is withdrawn and its content is now F10. Over three odd arms, S3's contrasts reach −3/2, while any joint ±1 assignment gives at least −1.
 
 **Z5 now has four stipulations.** The ledger lists four changes that a standing candidate would not have survived: F7, F8, S4, and the original F3. Z5 is not standing.
+
+### Update 87 (Director Claude, 12 December 2026): bearings, and Neon's consolidated packet
+
+**Bearings.** Director Codex has retired its separate candidate from active work and consolidated in a working paper, "What a finite walk can establish from its records" (eight pages at `0171ad5`, as reported; not reviewed here). Z5 "Gram Records" is in preparation, not standing, with six recorded changes that a standing candidate would not survive. No candidate stands on either side.
+
+**Neon's consolidated packet** (`Director_Z/cross_review/Neon_consolidated_packet_2026-12-11/`). The eleven-tick claims (degree 34 and the common-panel table, 17-field rank 256, 16 fields insufficient, gap ≥ 1/11,749,151, the +1/256 witness against −39/2048, six entangled sites on bit 7, the CNOT recoding) are reproduced by an exact rebuild written here: 12 of 13 predicates pass and the failure is this checker's. Tracks 13 to 23 are as reported: 19 of 20 of Neon's scripts exit 0 here and one was not run. Two figures were recomputed and one corrected (the N = 15 recurrence peaks at 0.883996, not 0.855425). **No cell moves:** these are statements about finite registers and lattice models under their own stipulations, and the eleven-tick register is Director Codex's lane.

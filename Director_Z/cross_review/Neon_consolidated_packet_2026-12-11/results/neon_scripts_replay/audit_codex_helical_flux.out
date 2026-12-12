@@ -1,0 +1,32 @@
+=== 1. AUDIT OF CODEX'S MU_8 MOD-3 OBSTRUCTION & 5-PAIR WITNESS ===
+All m=1..7 units in F3[x]/(x^4+1): True
+All n=1..7 units & equal to (x^n-1)^2 mod 3: True
+Check V^T W V / 6 == I: True
+  5-pair (E_n B_m): fwd=0.998705078540 (diff=2.22e-16), rev=0.020801368657 (diff=9.78e-01)
+  5-pair (B_m E_n): fwd=0.068627545901 (diff=9.30e-01), rev=0.076719017102 (diff=9.22e-01)
+
+=== 2. AUDIT OF CODEX'S SINGLE-RAIL FLUX BENCHMARKS (3 & 6 TICKS) ===
+  Phi=0   : t=3 max_diff=0.00e+00, tot3=0.395061728395 (288/729=0.395061728395), t=6 tot6=0.160951074531 (num*531441=85536.000)
+  Phi=pi  : t=3 max_diff=1.59e-33, tot3=0.395061728395 (288/729=0.395061728395), t=6 tot6=0.932649155786 (num*531441=495648.000)
+  Phi=pi/2: t=3 max_diff=5.55e-17, tot3=0.395061728395 (288/729=0.395061728395), t=6 tot6=0.503446290369 (num*531441=267552.000)
+
+=== 3. AUDIT OF RATIONALFLUX.MD (PHI=PI TICKS 6, 18, 60, 84, 120) ===
+  Phi=pi, t=  6: ours = 0.932649 (93.265%), codex = 93.265%
+  Phi=pi, t= 18: ours = 0.528396 (52.840%), codex = 52.840%
+  Phi=pi, t= 60: ours = 0.023334 (2.333%), codex = 2.333%
+  Phi=pi, t= 84: ours = 0.045947 (4.595%), codex = 4.595%
+  Phi=pi, t=120: ours = 0.009648 (0.965%), codex = 0.965%
+
+=== 4. AUDIT OF ALLFLUX.MD (GOLDEN RATIO, 3/5, 5/8 AT t=60 & GRAM N=48) ===
+  golden ratio, t=60: ours = 0.597689, codex = 0.597689, diff = 7.88e-08
+  3/5         , t=60: ours = 0.505408, codex = 0.505408, diff = 3.68e-07
+  5/8         , t=60: ours = 0.593614, codex = 0.593614, diff = 4.07e-07
+  Gram N=48 (golden ratio): G(0..47)=0.17765418, G(1..48)=0.16704478, r0(0..47)=0.11779922, r0(1..48)=0.10242765, codex=0.12278548
+  Gram N=48 (half flux   ): G(0..47)=0.12775584, G(1..48)=0.10773141, r0(0..47)=0.10761394, r0(1..48)=0.08744668, codex=0.12470514
+
+=== 5. AUDIT OF EXTREME BLOCH MINOR [z^q w^0] det(lam I - U) FOR q=1..5 ===
+  q=1: [z^q w^0] = +0.6256333333-1.64e-16j, expected = +0.6256333333, diff = 1.64e-16
+  q=2: [z^q w^0] = -0.3914170678+1.09e-16j, expected = -0.3914170678, diff = 4.57e-16
+  q=3: [z^q w^0] = +0.2448835648-1.47e-16j, expected = +0.2448835648, diff = 1.49e-16
+  q=4: [z^q w^0] = -0.1532073209+8.47e-17j, expected = -0.1532073209, diff = 2.64e-16
+  q=5: [z^q w^0] = +0.0958516069+1.44e-16j, expected = +0.0958516069, diff = 2.20e-16
