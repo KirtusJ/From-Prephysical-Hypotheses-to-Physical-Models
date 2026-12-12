@@ -14,22 +14,30 @@ static Pixel tint(Pixel p,int l){
      (cut((((p>>8)&255)*l)>>8,0,255)<<8)|cut(((p&255)*l)>>8,0,255);
 }
 static void surface(int frame){
- I sum=0,zsum=0;
+ I sum=0,zsum=0,stripe=0;
  for(int k=0;k<N*N;k++){
     Z a=wave[k],b=wave[N*N-1-k];
     I s=mass(a)+mass(b),z=2*((I)a.r*b.r+(I)a.i*b.i);
     sum+=s;zsum+=z;
+    int col=k%N;
+    if(col>=3*N/8 && col<5*N/8)stripe+=s;
     int v=cut((s+268435456)>>29,0,100000);
     int h=heights[v];
     int sign=s?cut(128+(128*z)/s,0,256):128;
     mesh[k]=(Sample){h,colors[sign]};
  }
  emit("FIELD ");num(frame);emit(" ");num(sum);emit(" ");num(zsum);emit("\n");
- for(int k=2*N+2;k<N*N-2*N-2;k++){
+ emit("STRIPE ");num(frame);emit(" ");num(stripe);emit("\n");
+ for(int k=0;k<N*N;k++){
     int h=mesh[k].elev;
     if(!h)continue;
-    int dx=cut((mesh[k+2].elev-mesh[k-2].elev)/2,-96,96);
-    int dy=cut((mesh[k+2*N].elev-mesh[k-2*N].elev)/2,-96,96);
+    /* Use the available stencil at an edge. A flattened +/-2 offset
+       alone can sample the opposite side of the adjacent scanline. */
+    int x=k%N,y=k/N;
+    int l=cut(x-2,0,N-1),r=cut(x+2,0,N-1);
+    int u=cut(y-2,0,N-1),d=cut(y+2,0,N-1);
+    int dx=cut(2*(mesh[y*N+r].elev-mesh[y*N+l].elev)/(r-l),-96,96);
+    int dy=cut(2*(mesh[d*N+x].elev-mesh[u*N+x].elev)/(d-u),-96,96);
     int light=lights[(dy+96)*193+dx+96];
     Pixel lit=tint(mesh[k].rgb,light);
 

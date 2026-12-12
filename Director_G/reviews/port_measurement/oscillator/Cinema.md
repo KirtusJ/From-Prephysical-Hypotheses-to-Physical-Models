@@ -8,6 +8,10 @@ The first film follows a spin coupled to two oscillator modes until the coupling
 
 ## The 4K sequence
 
+[Field and lighting audit](Mesh.md) · [Half-loss theorem at release](HalfLoss.md)
+
+The original film predates the border-lighting repair. Current renderer source also logs a central x stripe to test orientation. The archived captures and revised three-frame check are distinguished in the audit.
+
 The [controlled simulation](FourPairs.md) is completed on the host before native rendering. [relief.py](relief.py) checks the trajectory identity, residual record and independent grid result. The PCP-OS guest receives spectral amplitudes and Hermite basis values. It reconstructs a 512 by 512 spinor field, uses the joint parity symmetry to recover both spin components, then produces a shaded relief in [relief.c](relief.c). Height scales with the square root of the total position density. Hue encodes the local sign balance along Z. Illumination, the grid and the apparent height are display choices. The relief can obscure parts of the surface and has no physical third coordinate.
 
 An even-frame guest and an odd-frame guest each process 1920 × 1080 viewports of a 3840 × 2160 scene on the [PCP-OS framebuffer](https://github.com/KirtusJ/pcp-os/blob/fd42b4f0397e70f0843c48524ac9488fded702f2/store/engines/heliograph/src/main.rs). Each instant requires four viewports. Their runs took 769 and 760 seconds in parallel, including boot and capture, apart from compilation and final video encoding. The viewing copy holds the first and last frames to give 240 displayed frames at 24 fps. There are **193 distinct simulated times**.
