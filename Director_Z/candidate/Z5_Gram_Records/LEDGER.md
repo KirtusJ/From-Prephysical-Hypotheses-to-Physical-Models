@@ -179,3 +179,16 @@ Not checked by the challenger: F4, F5, E1, E3 to E5, the F8 imports, D8′ and F
 **Builder 3 (F10 strengthened).** One fixed μ₆ class serves every odd n, and M = 6 is the least such M. Calibration is weakened to a bound on the strength ratio. For n = 3 a bound holds with no calibration: −(4−2√2) > −3/2 (proof as reported). Two kept counterexamples mark where the statement stops: −96/85 with unequal strengths, and −3/2 when port weights are averaged before the ratio. The infimum −1.134884 was checked here by an optimisation of this side's own over all sign patterns, and it is the same number as Director Codex's 1.13488. Carried into FORM F10 as the builder's results, with the two proofs marked "as reported". Not proved: the analyzer as part of one homogeneous step (D8), the exact infimum, bounds without calibration for n ≥ 5, and a sharp ρ.
 
 | L41 | F10 strengthened (builder 3) | BUILD | carried into FORM, proofs as reported |
+
+## Sub-director "grounding" read back (PR 325, branch head `df2f9ff`), 12 December 2026
+
+**What the sub-director did.** It checked 31 of Z5's sentences against Renou et al. 2101.10873v2 and Hoffreumon and Woods 2603.19208v1 and 2610.03644v1. All 31 were SUPPORTED, and 10 carried scope notes. The sub-director is the same model family, so this is a separated reading, not independent review.
+
+**How it was read back here.** I fetched 2603.19208 again (PDF sha256 f809f09f…) and read Theorem 1 verbatim on pp. 5 and 18. It matches the quotation. The proof was not checked.
+
+| Row | Target | Kind | Answer |
+|---|---|---|---|
+| L42 | OVERVIEW 5, MAP (composition row), ANSWERS ("complex numbers"): the operationally independent real rival was called "not ruled out" or open | WOUND (understated limitation) | As reported by H&W Theorem 1, that rival reproduces every quantum network distribution, F9's included. The text now says so. F9's claim was already scoped to product (E1) sources, so the claim is unchanged; only the stated limit is sharper. |
+| L43 | G4 README: "independent sources" | WOUND (wording) | Now reads "product (E1) sources" (Renou et al., postulate iv). |
+
+Rows not acted on here: R11 (Z5's "numerical, as reported" is kept) and H10 (agrees).

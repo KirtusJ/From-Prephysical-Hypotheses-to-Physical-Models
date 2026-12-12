@@ -78,7 +78,7 @@ State: **O1 narrowed, open.**
 
 The value reached is T = √(30 + 12√6) ≈ 7.70674. That is above Renou et al.'s real bound by about 0.046, and below the complex maximum 6√2 ≈ 8.485.
 
-**What this gives the case (CONDITIONAL).** Inside the class, under S3 (the square), there is a network of single class steps whose statistics no real quantum model with **independent** sources can give. This holds if Theorem 3's numerical bound holds as reported. So S4's separation from *real* rivals needs no per-preparation strength calibration, provided the sources are independent.
+**What this gives the case (CONDITIONAL).** Inside the class, under S3 (the square), there is a network of single class steps whose statistics no real quantum model with **independent** ~~sources~~ **product (E1) sources** (Renou et al.'s postulate (iv); sub-director grounding R13) can give. This holds if Theorem 3's numerical bound holds as reported. So S4's separation from *real* rivals needs no per-preparation strength calibration, provided the sources are independent.
 
 **What it does not give.**
 1. It says nothing against a real model with a **joint** source (G6's point; Renou et al. themselves say such models reproduce any multipartite experiment).

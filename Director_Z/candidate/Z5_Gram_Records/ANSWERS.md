@@ -14,7 +14,7 @@ Each answer is a position Z5 commits to, written so that it can be attacked. Mar
 | Does a measurement disturb? | FOLLOWS | F1: exactly when the register vector differs across a non-zero coherence block |
 | Is the disturbance always detectable? | FOLLOWS, finite carriers only | F3 under its hypotheses. On the infinite line with a coherent start it is not (REFUTED_IN_SCOPE for the original claim) |
 | Is there interference beyond second order? | FOLLOWS | P4: none. S3's weight is quadratic. ~~Refuted inside Z5 by any class event triple with I₃ ≠ 0~~ (W11: this cannot happen given S3; FUNCTION P4.) A check of S3's statement, not a refutable prediction; it would be refuted only by a weight in use that is not quadratic |
-| Are complex numbers needed? | FOLLOWS, against (E1) real models only | F9. Not against a real joint source, operationally independent non-product sources, or changed composition |
+| Are complex numbers needed? | FOLLOWS, against (E1) real models only | F9. Not against a real joint source, operationally independent non-product sources (these reproduce every quantum network distribution: Hoffreumon and Woods, arXiv 2603.19208v1, Theorem 1 (pp. 5, 18; preprint; the theorem's text was read here, its proof was not checked)), or changed composition |
 | Is there a preferred basis? | SILENT | S5 fixes the vertex read; why vertices is not answered |
 | Why one outcome? | SILENT | S5 gives weights. G6's occupied-vertex construction is in G6's lane, and Z5 adds no hidden transition |
 | Are facts robust? | FOLLOWS, within the Hadamard family | F4 |
