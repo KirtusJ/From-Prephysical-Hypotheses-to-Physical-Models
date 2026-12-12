@@ -21,6 +21,12 @@ $$B_{hi}=\min(1,p_{hi}+\sqrt{\max(0,t_{hi}-p_{lo}^2)/p_{lo}}).$$
 
 For a nonpositive lower purity bound use the trivial cap 1. Claim single-copy genuine multipartite entanglement only if P_lo exceeds the maximum over cuts of the smaller of the two caps. If the moment intervals cannot contain any physical state, investigate calibration before applying the rule. Use disjoint independently prepared blocks with stable local frames, a predeclared trial count and complete reporting of all measurements. Loss or repeated optional looks require a new protocol. No observations or experimental significance are reported in this paper. For the filtered two-copy test, report the successes over *all* launches and the conditional witness on the heralded population separately.
 
+## Additional claims adjudicated during consolidation
+
+The susceptibility construction answers an inverse problem under a stated Lorentz law and a calibrated field. Lean verifies a continuum of lossless witnesses, a fresh PCP-OS rational sum checks 93 plotted readings, and an independent symbolic finite-damping example preserves the complex probe readings. The all-finite-probe damped assertion has a written residue proof. The gap bound is a positive control. [Susceptibility review](susceptibility/README.md)
+
+The Track 20 reconstruction was made from the inline text. The full ring enumeration, partial traces and supplied table arithmetic were checked independently of its missing simulation script. System–reference recovery and a witness on all fragments give different conclusions. A partially observed, uncontrolled source cannot inherit the biseparable threshold from an implicit tensor factorization. [Entanglement and access review](track20/README.md)
+
 ## Source identities and exposure
 
 The input digests below are SHA-256 of the original attachments before text extraction. The paper uses no private correspondence as primary experimental evidence.
