@@ -1,0 +1,1066 @@
+--- a/CLAIM_CROSSWALK.md
++++ b/CLAIM_CROSSWALK.md
+@@ -1,45 +1,30 @@
+-# Claim-to-Output Crosswalk
++# Executed output crosswalk for the numerical repairs
+ 
+-This crosswalk maps every numerical claim, theorem regression check, table entry, and figure panel in *What does static response curvature establish about a quantum system?* to its exact generating script and saved JSON/NPZ output under `results/`.
++This is a mapping of computational artifacts, not a claim that numerical checks prove every theorem. Keys below are actual top-level JSON keys unless a deeper path is shown. Replays create the corresponding files under `results/`.
+ 
+-## 1. Ground-State Single-Port & Two-Port Verification (`replay_01_ground_state_and_twoport.py` -> `results/replay_01_results.json`)
+-
+-| Manuscript Location | Claim / Check | JSON Key / Output | Verified Value |
+-|---|---|---|---|
+-| Sec. 3, Prop. 2(a) | 3-level V-system exact saturation | `v_system` | `S = -1.000000`, `S_floor = -0.90167224` |
+-| Sec. 3, Remark 4 | Weak-line regression ($H_0=\mathrm{diag}(0,10^{-28},1)$, $g=(10^{-13},1)$) | `weak_line_regression` | `S_floor(Delta) = -0.990099` (certified full gap $\Delta$, no `1e-24` cutoff) |
+-| Sec. 4, Eq. (14) | Pauli unsymmetrized $\langle 0\|\sigma_x R \sigma_y\|0\rangle$ sign check | `pauli_sign_check` | `+i / omega` (symmetrized $m_{k,AB} = 0$, $\chi''_{BB}(0) = -8/\omega^3$) |
+-| Sec. 4, Thm. 5 | 500 complex Hermitian two-port systems vs. independent state-vector RS recursion | `complex_twoport_500` | `max_norm_diff = 2.087e-15`, `violations = 0` |
+-| Sec. 4, Prop. 6 | Matrix resonance floor optimality across $r \in \{0, (\sqrt{3}-1)/2, 0.5, 0.75, 1\}$ | `matrix_floor_optimality` | Max improvement $2 - \sqrt{3} = 26.7949\%$ at $r = (\sqrt{3}-1)/2 \approx 0.366025$ |
+-| Sec. 4, Prop. 6 | 5,000 random two-port spectra audit | `matrix_floor_5000` | `violations = 0`, `max_ratio = 0.999962` |
+-
+-## 2. Thermal Disproof & Curie-Weight Survey (`replay_02_thermal_disproof.py` -> `results/replay_02_results.json`)
+-
+-| Manuscript Location | Claim / Check | JSON Key / Output | Verified Value |
+-|---|---|---|---|
+-| Sec. 6, Thm. 10(c) & Remark 11 | 65-digit dual-route 4-level zero-Curie disproof ($E=(0,0.2,1,10), \beta=10$) | `four_level_65digit` | `S_Kubo = -1.002088873820523`, `max_method_diff <= 1.9e-65` |
+-| Sec. 6, Remark 11 | 65-digit 4-level points ($E=(0,1,2,10)$ at $\beta=5,10$; $E=(0,1,1.5,10)$ at $\beta=20$) | `four_level_65digit` | `-1.000285646430835`, `-1.000009029052933`, `-1.000000001029396` |
+-| Sec. 6, Remark 11 | Tilted 2-level spin two-sign divergence ($\beta\omega = 2\operatorname{arctanh}(1/\sqrt{3}) \approx 1.3170$) | `tilted_spin_divergence` | $\beta\omega=1, \varepsilon=0.02 \to -6.90\times 10^5$; $\beta\omega=2, \varepsilon=0.02 \to +2.23\times 10^6$ |
+-| Sec. 6, Remark 11 | 120-trial random $Q_{nn}\neq 0$ survey (exact full-cumulant block-matrix expm) | `random_curie_120` | `3/120` violations; min (trial 48) = `-6.255995038338907` (`-6.2560`, verified to 65 digits) |
+-| Fig. 1 (Panels A & B) | Thermal disproof curves & tilted-port sign-change data | `figure1_data` | Plotted directly by `generate_paper_figures.py` |
+-
+-## 3. Kurtosis, Aliases, Near-Saturation Instability & Physical Benchmarks (`replay_03_kurtosis_aliases_and_benchmarks.py` -> `results/replay_03_results.json`)
+-
+-| Manuscript Location | Claim / Check | JSON Key / Output | Verified Value |
+-|---|---|---|---|
+-| Sec. 5, Thm. 8(b) | 100 dense complex $W_2=0$ systems kurtosis identity | `dense_complex_w2_zero_100` | `max_K_err = 6.217e-15` |
+-| Sec. 5, Prop. 9(a) | 3-level hidden-gap chain ($\epsilon=0.01, b=10^{-5}$) | `near_saturation_hidden_gap` | `S = -0.99`, `K = -2545.7349` ($\mathcal{K}\to -\infty$) |
+-| Sec. 5, Prop. 9(b) | 4-level fixed-gap ($\Delta=1$) chain ($\epsilon=0.01, L=1000$) | `near_saturation_fixed_gap` | `S = -0.99`, `K = +25512.6010` ($\mathcal{K}\to +\infty$) |
+-| Sec. 3, Prop. 2(b) | Exact 2-spin multilevel response alias ($\omega=(1,2.5), c=1$) | `two_spin_alias` | `max_curve_diff = 2.665e-15`, `S = -0.50000`, `K = 5.00000` |
+-| Sec. 6, Thm. 10(b) | 50-digit $\mathcal{K}_{\text{spin}}(\beta)$ monotonicity check | `spin_thermometer_50digit` | `max_err = 1.35e-46`, image $(4, 5)$ |
+-| Sec. 7, Prop. 12 | 20-point positive Kerr sweep ($\alpha/\omega \in [0.05, 5.0]$) | `positive_kerr_sweep` | `max_err = 1.144e-12` |
+-| Sec. 7, Table 1 | Certified-gap open 4-site XXZ & truncated neg. Kerr | `benchmarks` | XXZ `S_floor(Delta) = -0.62680` (active `-0.85629`); neg. Kerr `+0.02564, K = +10.26316` |
+-| Sec. 7, Table 1 & Remark 13 | Cosine transmon basis convergence ($N=11, 15, 25, 31, 41$) | `transmon_convergence` | $N=11$: $\chi''=-0.05230$; $N\ge 25$: $\chi''=+0.00059325, \mathcal{K}=-1.04\times 10^6, \mathcal{K}_{\sin\phi}=+5.13550022$ |
+-
+-## 4. Operational Inference, Compact $p \in [0, 1]$ Fit & Table 2 (`replay_04_finite_bias_noise_and_inference.py` -> `results/replay_04_results.json`, `results/table2_raw_trials.npz`)
+-
+-| Manuscript Location | Claim / Check | JSON Key / Output | Verified Value |
+-|---|---|---|---|
+-| Sec. 8, Prop. 16 | Compact $p\in[0,1]$ regression at $q\in\{0,4,10^8,10^{12}\}$ & $\alpha=10^{\pm 160}$ | `compact_p_regressions` | `max_delta <= 2.2e-15` (extreme $q$), `<= 1.3e-16` (extreme $\alpha$) |
+-| Sec. 8, Table 2 & Fig. 2(B) | 2,000-trial rejection rates (`delta_spin` & `T_res` with exact Clopper–Pearson 95% CIs) | `table2` & `table2_raw_trials.npz` | Full drive: $T=0$ spin `4.9% [4.0, 5.9]`, 2-spin alias `4.3% [3.5, 5.3]`, Harmonic ($p=0$) `6.9% [5.8, 8.1]` (raw `49.2%`), Weak Kerr `5.3% [4.4, 6.4]`, V-system `99.8% [99.5, 99.9]`, Strong Kerr `99.9% [99.6, 100.0]`, Thermal spin `100.0% [99.8, 100.0]`; Reduced drive (0.41): `4.8%–7.0%` |
+-| Fig. 2 (Panels A & B) | Uncalibrated kurtosis regimes & lack-of-fit power | `figure2_data` & `table2` | Plotted directly by `generate_paper_figures.py` |
++| Artifact | Actual location | Meaning and limit |
++|---|---|---|
++| V system | `replay_01_results.json`: `v_system` | Floating coefficient calculation and frequency evidence. |
++| Weak-line regression | `replay_01_results.json`: `weak_line_regression` | The formerly omitted tiny line is retained; the exact decimal floor has an additional 10⁻²⁸/101 term beyond −100/101. |
++| Degenerate excited star | `replay_01_results.json`: `krylov_star_leakage` | One finite invariant-sector fixture. |
++| Pauli two-port result | `replay_01_results.json`: `pauli_twoport` | Symmetrized moments and mixed curvature. The unsymmetrized +i assertion is in replay 01 source/stdout, not a separate JSON sign key. |
++| Negative denominator and spin examples | `replay_01_results.json`: `negative_DAB_example`, `remark7_free`, `remark7_int` | Explicit finite fixtures. |
++| Independent two-port comparison | `replay_01_results.json`: `complex_500_max_diff` | Maximum numerical discrepancy across 500 seeded cases; not a universal proof. |
++| Matrix-floor examples and survey | `replay_01_results.json`: `matrix_optimality_table`, `spectra_5000` | Finite constructions and 5,000 random spectra. Sharpness beyond those points needs the analytical argument. |
++| Four-level thermal examples | `replay_02_results.json`: `four_level_benchmarks` | Arbitrary-precision dual-route observations, not certified intervals. |
++| Tilted-spin examples | `replay_02_results.json`: `tilted_two_level` | Both signs at the tested temperatures. |
++| Random thermal survey | `replay_02_results.json`: `random_curie_120` | Minimum/index/count for the fixed real seeded batch. The regression checks all 120 values. |
++| Figure 1 four-level curves | `replay_02_results.json`: `fig1_data` | Shared saved simulation data. The transverse-spin curve is plotted analytically by the figure script. |
++| Table 1 benchmarks | `replay_03_results.json`: `table1_benchmarks` | Each entry includes frequency evidence and a normalized-port K evaluation status. A dense computed gap is an estimate. |
++| Dense zero-W2 and Kerr tests | `replay_03_results.json`: `dense_W2_zero_100`, `positive_kerr_20pt_max_err` | Finite numerical identity comparisons. |
++| Thermal spin formula checks | `replay_03_results.json`: `thermal_spin_K_50digit_max_err` | Taylor-versus-closed-form agreement at six points. This key does not certify strict monotonicity on an interval. |
++| Hidden/fixed-gap families | `replay_03_results.json`: `hidden_gap_3level`, `fixed_gap_4level` | Tested family members; exact formula arguments establish the corresponding limits. |
++| Alias, mimic and convergence | `replay_03_results.json`: `alias_2spin_max_diff`, `zero_T_thermal_mimic`, `transmon_convergence` | Finite checks and numerical convergence evidence. |
++| Random kurtosis range | `replay_03_results.json`: `random_1000_K_range` | Sample extrema; not a proof of unboundedness. |
++| Polynomial bias and Monte Carlo | `replay_04_results.json`: `truncation_bias`, `mc_kurtosis` | Results under the specified finite design. |
++| Table 2 | `replay_04_results.json`: `power_audit` | Drive/model-specific rates and individual confidence intervals. |
++| Table 2 trial statistics | `table2_raw_trials.npz` | Delta and T arrays with 2,000 entries each; not every noisy observation or calibration trial. |
++| Compact/gain repair controls | `validation_summary.json`: `focused_regression` | Additional q values, complex phases and nonzero-residual gain controls; not a global optimizer certificate. |
++| Repaired output comparison | `output_comparison.json`: `rate_comparisons`, `shared_json_comparisons` | All 28 counts and their intervals unchanged; every shared numerical change retained. |
++| Figure 2B | `replay_04_results.json`: `power_audit` | Bars read the exact saved 2,000-trial rejection rates. |
++| Figure 2A | `generate_paper_figures.py`: `make_fig2` | Analytically plotted Kerr curve and a displayed mimic reference; it does not read a nonexistent `figure2_data` key. |
+--- a/README.md
++++ b/README.md
+@@ -1,41 +1,59 @@
+-# Static Response Curvature — Reproducibility & LaTeX Source Bundle
++# Audited numerical repairs for static-response curvature
+ 
+-This bundle accompanies the manuscript **"What does static response curvature establish about a quantum system?"**. Every numerical table entry, theorem verification, regression check, and figure panel in the paper is reproduced from the five standalone Python scripts below, with saved JSON/NPZ outputs, a claim-to-output crosswalk, pinned dependencies, and the complete LaTeX source.
++This directory contains isolated repairs to the supplied December 2026 replay bundle. The supplied scripts/results are retained separately as evidence. These files address five defect classes and explicit numerical input/range boundaries; they do not establish that every manuscript claim has been proved or that every possible numerical input has been covered.
+ 
+-## Contents
++## Changes and evidence
+ 
+-- `replay_01_ground_state_and_twoport.py` — Ground-state single-port V-system, certified-gap weak-line regression (no uncertified `1e-24` cutoff), Pauli unsymmetrized sign check, 500 complex Hermitian two-port systems verified against independent state-vector Rayleigh–Schrödinger recursion, and sharp matrix resonance-floor optimality and 5,000-spectra audit.
+-- `replay_02_thermal_disproof.py` — 65-digit dual-route four-level zero-Curie disproof, two-sign tilted two-level divergence at $\beta\omega = 2\operatorname{arctanh}(1/\sqrt{3}) \approx 1.3170$, and 120-trial random $Q_{nn}\neq 0$ survey via exact full-cumulant $5d\times 5d$ block-matrix exponentiation.
+-- `replay_03_kurtosis_aliases_and_benchmarks.py` — 100 dense complex $W_2=0$ kurtosis systems, two-sided near-saturation instability (3-level hidden-gap $\mathcal{K}\to -\infty$ and 4-level fixed-gap $\mathcal{K}\to +\infty$), exact 2-spin multilevel alias, 50-digit transverse-spin thermometer monotonicity, 20-point positive Kerr sweep, certified-gap open 4-site XXZ, truncated negative Kerr, and cosine transmon basis convergence ($N=11\dots 41$).
+-- `replay_04_finite_bias_noise_and_inference.py` — Compact $p\in[0,1]$ transverse-spin shape family with overflow-safe $y$-normalization, extreme $q$ and $\alpha=10^{\pm 160}$ regressions, harmonic oscillator ($p=0$) permanent negative control, and 2,000-trial Table 2 rejection rates with exact Clopper–Pearson 95% confidence intervals (raw trials saved to `results/table2_raw_trials.npz`).
+-- `generate_paper_figures.py` — Generates `fig1_thermal_disproof.pdf` and `fig2_diagnostics_and_aliases.pdf` directly from `results/replay_02_results.json` and `results/replay_04_results.json` with zero duplicated simulation logic.
+-- `results/` — Pre-generated JSON outputs (`replay_01_results.json` through `replay_04_results.json`) and raw 2,000-trial arrays (`table2_raw_trials.npz`).
+-- `latex_source/` — Complete LaTeX manuscript source (`paper_draft_static_response_curvature.tex`) and vector PDF figures (`fig1_thermal_disproof.pdf`, `fig2_diagnostics_and_aliases.pdf`).
+-- `CLAIM_CROSSWALK.md` — Line-by-line mapping from every manuscript theorem, remark, table entry, and figure panel to its script and JSON/NPZ key.
+-- `requirements.txt` — Exact Python package version pins (`numpy`, `scipy`, `mpmath`, `matplotlib`).
+-- `SHA256SUMS.txt` — SHA-256 integrity manifest covering all scripts, data artifacts, documentation, and LaTeX sources.
++| Change | Executed failure in supplied v2 | Repaired behavior |
++|---|---|---|
++| Complex thermal coefficients | A Hermitian Pauli-y port returned 0 while the phase-equivalent Pauli-x port returned about −0.3226062253. | Preserve complex matrix dtype and use squared moduli in spectral moments. Pauli and three-level phase controls pass; all 120 real survey values are unchanged. |
++| Compact spin fitting | The duplicated grid point p=0.99 excluded the correct side of the search bracket. Exact spins at q=100, 110, 125 acquired residuals 0.000585, 0.00602, 0.0130. | Use a unique sorted grid and local derivative-root refinement, retaining boundaries and local fallback. Those residuals fall to about 10⁻¹⁶. The numerical search does not certify a global minimum. |
++| Large/small readout gain | A finite noisy readout multiplied by 10¹⁶⁰ raised `OverflowError` when the dimensionful residual was squared. | Retain normalized residuals and an RSS mantissa/exponent. Compute T directly from normalized quantities. Delta and T agree across gains 1, 10¹⁶⁰ and 10⁻¹⁶⁰. |
++| Frequency evidence | A floating eigengap was called certified even when it exceeded an exactly known true gap by factors 4/3 or 8/5. | Distinguish exact encoded diagonal bounds, estimated dense eigengaps, and conditional externally supplied certificate records. Unresolved positive gaps raise a diagnostic. |
++| Weak-port kurtosis | An absolute curvature cutoff returned no K for a transverse port scaled by 10⁻⁵, although K=5. | Compute K from a separately normalized-port recurrence and report explicit unresolved statuses when normalized curvature or numerical range prevents evaluation. |
+ 
+-## Quick Start
++All five repaired replay/figure programs completed. The focused regression driver also completed. Repeating the affected Monte Carlo calculation changed **none of the 28 rejection counts** (two statistics × seven models × two drives), and therefore changed none of their reported confidence intervals. Small fit/array values can change with improved optimization; unchanged counts are a finding for this fixed seeded design, not a general robustness theorem. `validation_summary.json` contains the bounded results and source hashes.
++
++The final regression run passed eleven focused groups. All 38,000 fits used for Table 2 and its null calibration reported no unsuccessful local optimizer attempts. Normalizing the port changes some sixth-order floating results: the largest absolute change among saved kurtosis values is approximately 0.0001063 for the charge-port transmon value near −1.04 million, or about 1.02×10⁻¹⁰ relative. This is evidence of numerical conditioning, not a certified error estimate. `output_comparison.json` retains every changed saved value and all 28 count comparisons. Figure 1 shared data and Figure 2B bar heights are unchanged.
++
++## Reproduce
++
++The four direct dependencies retain the producer's exact package pins. Validation used Python 3.12.16; the producer reported Python 3.11.2. A full transitive environment record accompanies the audit evidence.
+ 
+ ```bash
+-pip install -r requirements.txt
+-python3 replay_01_ground_state_and_twoport.py
+-python3 replay_02_thermal_disproof.py
+-python3 replay_03_kurtosis_aliases_and_benchmarks.py
+-python3 replay_04_finite_bias_noise_and_inference.py
+-python3 generate_paper_figures.py
++python -m pip install -r requirements.txt
++python test_repairs.py
++python run_all.py --outdir replay-output
+ ```
+ 
+-To verify file integrity:
++`run_all.py` executes the four replay scripts, generates both figures from their outputs, and runs the regression driver. Commands, source hashes, dependency versions, raw output and exit receipts are written to the chosen output directory. Individual programs retain the producer's default `results/` convention when run directly.
+ 
+-```bash
+-sha256sum -c SHA256SUMS.txt
+-```
++To compare completed runs, use `python verify_repair_outputs.py --original-results ORIGINAL_RESULTS --repaired-results REPAIRED_RESULTS --output comparison.json`. This verifies integer rejection counts and confidence intervals from the saved statistic arrays, and records numerical changes. It does not rerun the simulations.
+ 
+-To recompile the manuscript PDF from `latex_source/`:
++`numerical_contracts.py` must accompany replay 01 and replay 03. `fixtures/` contains immutable copies of all four supplied v2 replay programs and the exact seeded thermal inputs for regression comparisons. The original programs in that directory intentionally retain known defects as negative controls; they are not replacement entry points. Their hashes are checked by `test_repairs.py`.
+ 
+-```bash
+-cd latex_source
+-pdflatex paper_draft_static_response_curvature.tex
+-pdflatex paper_draft_static_response_curvature.tex
+-```
++## Frequency contract
++
++The routines evaluate response coefficients in floating-point arithmetic. The legacy function names containing `exact` refer to perturbative coefficient formulas; they do not promise exact arithmetic or a rigorous enclosure of numerical results.
++
++For a complete exactly diagonal encoded matrix, its binary64 entries are interpreted as exact rationals, the positive full gap is computed rationally, and the numerical frequency bound is rounded downward. This certificate concerns that finite encoded input. It says nothing about omitted physical levels, uncertain measurements, or the error in the subsequent approximate response calculation.
++
++For a dense matrix, the eigensolver gap is labeled `estimated_full_gap`. It is not silently promoted to a lower bound. `FrequencyCertificate` can carry an externally asserted bound with a model fingerprint and evidence source. The helper checks identity and numeric shape; it does not authenticate or verify the external proof. Such a result is labeled `conditional_external_bound`. A bare float is no longer accepted through `certified_w_min`.
++
++## Fit and residual contract
++
++`spin_shape_fit_details` returns normalized residuals, the data scale, a numerical p estimate, the regime, and an RSS mantissa/exponent. `global_optimality_certified` is false. A compact mathematical family does not turn finite grid/local optimization into an exact global solver.
++
++Local optimizer attempts retain success/failure and messages. Failed candidates are excluded, and grid/boundary or other successful candidates remain available. Table 2 outputs include counts of trials with an unsuccessful local solve, including calibration trials. Regime labels use a numerical 10⁻⁹ distance from the endpoints; `saturated_boundary` may therefore describe a point strictly inside the mathematical interval.
++
++Callers needing optimizer diagnostics must inspect `spin_shape_fit_details`. The compatibility tuple omits those details. In the peer's fault-injection control, disabling both local refinement methods left a grid fallback with a residual about 0.001345 for an exact spin; the detailed result correctly reported partial optimizer failure. A fallback result must not be treated as an accurately solved minimum merely because it is finite.
++
++`spin_shape_fit_compact` retains the four-item tuple interface. The dimensionful RSS component may be infinite or subnormal when physical units exceed binary64 range. This no longer aborts the normalized fit; use the detailed scale representation when that component matters. Use `noise_standardized_rss(details, sigma)` for the test statistic, with sigma transformed consistently with readout gain. A zero readout has a `zero_data` regime and a documented zero-residual convention; it does not identify a spin parameter.
++
++Confidence intervals remain individual binomial intervals under the stated simulation model. Delta intervals condition on the realized estimated calibration threshold. Neither those intervals nor the chi-square reference provide a uniform false-positive guarantee over all boundary shapes or arbitrary noise laws.
++
++## Scope and limitations
++
++The repairs are internal, source-bound computational work. They are not an external professional validation, a Lean proof of these numerical implementations, or certification of the scientific model. The earlier exact finite-support calculation and Arb thermal enclosures remain separate evidence. The float thermal helper requires strictly increasing finite real energies, a matching finite Hermitian port, positive finite inverse temperature and resolved positive off-diagonal normalization. It rejects unordered/degenerate spectra and zero/diagonal normalizations rather than claiming support for them. An out-of-range final ratio raises an explicit numerical range error, without interpreting that failure as a divergence of the exact thermal response. Hermiticity and imaginary trace residue use stated numerical tolerances; these are not error enclosures. The fit search is numerical and may need additional global optimization evidence for a use that requires a certified minimum. Normalized-port kurtosis improves scale handling but does not supply a certified error or conditioning bound near a zero fourth-order coefficient.
++
++`CLAIM_CROSSWALK.md` names actual output keys and distinguishes simulations, analytical plotting and checks that exist only in scripts/regression results. It replaces the producer's inaccurate key map without implying complete theorem coverage.
+--- /dev/null
++++ b/numerical_contracts.py
+@@ -0,0 +1,75 @@
++"""Frequency evidence for finite encoded matrices; no floating eigengap certification.
++
++An exact diagonal matrix of binary64 entries admits an exact rational gap
++calculation. A dense floating eigensolver gap is only an estimate. An external
++certificate is caller-supplied evidence, conditional until its proof is checked
++by the consuming workflow; this module checks identity and numeric shape only.
++All response/moment computations in the calling replay remain approximate.
++"""
++from dataclasses import dataclass
++from fractions import Fraction
++import hashlib, math
++import numpy as np
++
++def model_fingerprint(H, ports):
++    digest=hashlib.sha256()
++    for matrix in [H,*ports]:
++        a=np.ascontiguousarray(matrix,dtype=np.complex128)
++        digest.update(str(a.shape).encode('ascii'));digest.update(a.tobytes())
++    return digest.hexdigest()
++
++@dataclass(frozen=True)
++class FrequencyCertificate:
++    """An externally asserted bound tied to canonical contiguous complex128 bytes.
++
++    The fingerprint is of the encoded mathematical arrays, not raw caller bytes
++    or serialization layout. This record is not a checked proof or authenticated attestation.
++    A bare float is deliberately not accepted as a certificate.
++    """
++    lower_bound: Fraction
++    model_sha256: str
++    source: str
++
++def positive_gap_check(eigenvalues):
++    differences=np.asarray(eigenvalues)-eigenvalues[0]
++    if len(differences)<2 or not np.isfinite(differences).all() or np.any(differences[1:]<=0):
++        raise FloatingPointError('Ground/excited gaps are not resolved as positive. Increase precision or provide an appropriate verified calculation; do not infer degeneracy or a certified floor from this failure.')
++
++def downward_float(value):
++    """Round a positive exact rational downward to a finite positive binary64."""
++    value=Fraction(value)
++    if value<=0:raise ValueError('Frequency lower bound must be positive.')
++    number=float(value)
++    if not math.isfinite(number) or number<=0:
++        raise FloatingPointError('Frequency bound is outside the supported positive finite binary64 range.')
++    if Fraction.from_float(number)>value:number=math.nextafter(number,0.)
++    if number<=0:raise FloatingPointError('No positive binary64 lower bound is available.')
++    assert Fraction.from_float(number)<=value
++    return number
++
++def select_frequency(H,eigenvalues,ports,certificate=None):
++    positive_gap_check(eigenvalues)
++    estimated_gap=float(eigenvalues[1]-eigenvalues[0])
++    fingerprint=model_fingerprint(H,ports)
++    common={'model_sha256':fingerprint,'eigensolver_gap_estimate':estimated_gap,
++        'response_evaluation':'floating-point approximation; frequency evidence does not enclose the response/moments'}
++    if certificate is not None:
++        if not isinstance(certificate,FrequencyCertificate):
++            raise TypeError('certified_w_min now requires FrequencyCertificate, not a bare numerical value.')
++        if not isinstance(certificate.lower_bound,(int,Fraction)) or isinstance(certificate.lower_bound,bool):
++            raise TypeError('Certificate bound must be an exact int/Fraction.')
++        if certificate.model_sha256!=fingerprint:raise ValueError('Certificate does not match this Hamiltonian and port input.')
++        if not isinstance(certificate.source,str) or not certificate.source.strip():raise ValueError('Certificate evidence source is required.')
++        bound=Fraction(certificate.lower_bound);number=downward_float(bound)
++        return number,{**common,'kind':'conditional_external_bound','exact_asserted_bound':str(bound),
++            'certificate_source':certificate.source,'verification':'identity and numeric shape checked; external proof NOT verified by this module'}
++    array=np.asarray(H)
++    if np.isfinite(array).all() and np.count_nonzero(array-np.diag(np.diag(array)))==0 and np.count_nonzero(np.imag(np.diag(array)))==0:
++        levels=sorted(Fraction.from_float(float(x.real)) for x in np.diag(array))
++        gap=levels[1]-levels[0]
++        if gap<=0:raise ValueError('The exact diagonal input does not have a unique ground state.')
++        number=downward_float(gap)
++        return number,{**common,'kind':'exact_encoded_diagonal_bound','exact_full_gap':str(gap),
++            'verification':'complete finite diagonal input checked with exact rational arithmetic',
++            'scope':'the finite encoded matrix; no claim about unknown physical inputs or omitted levels'}
++    return estimated_gap,{**common,'kind':'estimated_full_gap','verification':'no certified enclosure supplied or computed'}
+--- a/replay_01_ground_state_and_twoport.py
++++ b/replay_01_ground_state_and_twoport.py
+@@ -10,6 +10,7 @@
+ import json
+ import os
+ import numpy as np
++from numerical_contracts import positive_gap_check, select_frequency
+ 
+ 
+ def rs4_state_vector(H0, Q_in):
+@@ -19,6 +20,7 @@
+     evs, vecs = np.linalg.eigh(H)
+     g0 = vecs[:, 0]
+     dE = evs - evs[0]
++    positive_gap_check(evs)
+     Qc = Q - np.real(np.vdot(g0, Q @ g0)) * np.eye(H.shape[0])
+     V_mat = -(vecs.conj().T @ Qc @ vecs)
+     e = [0.0] * 5
+@@ -39,16 +41,18 @@
+ 
+ def exact_single_port_rs4(H0, Q_in, certified_w_min=None):
+     """
+-    Exact 2nd and 4th-order Rayleigh-Schrodinger invariants for Hermitian (H0, Q).
+-    Never applies an uncertified amplitude cutoff to infer w_min:
+-      - w_gap = E_1 - E_0 is always a mathematically certified lower bound on w_min.
+-      - If certified_w_min is supplied, S_floor_certified is also reported.
++    Float64 evaluation of second/fourth-order invariants for a finite Hermitian model.
++    No spectral-weight cutoff is used. Frequency evidence distinguishes an exact
++    encoded diagonal gap, an estimated dense eigengap, and a conditional external
++    FrequencyCertificate. The numerical response itself is not an enclosure.
++    Requires a resolved positive ground-state response normalization.
+     """
+     H = 0.5 * (H0 + H0.conj().T)
+     Q = 0.5 * (Q_in + Q_in.conj().T)
+     evs, vecs = np.linalg.eigh(H)
+     g0 = vecs[:, 0]
+     dE = evs - evs[0]
++    positive_gap_check(evs)
+     Qc = Q - np.real(np.vdot(g0, Q @ g0)) * np.eye(H.shape[0])
+     R = np.zeros_like(H, dtype=complex)
+     for n in range(1, len(evs)):
+@@ -56,17 +60,21 @@
+     q0 = Qc @ g0
+     M1 = float(np.real(np.vdot(q0, R @ q0)))
+     M2 = float(np.real(np.vdot(q0, R @ R @ q0)))
++    normalization = M1 * M2
++    if not np.isfinite(normalization) or M1 <= 0 or M2 <= 0 or normalization <= 0:
++        raise ValueError("Positive ground-state response normalization is not resolved; a zero/diagonal port does not define these normalized ratios.")
+     psi = Qc @ (R @ q0)
+     W2 = float(np.real(np.vdot(psi, R @ psi)))
+     chi0 = 2.0 * M1
+     chi_pp = 24.0 * (W2 - M1 * M2)
+     S = chi_pp / (24.0 * M1 * M2)
+     w_gap = float(dE[1])
+-    w_use = w_gap if certified_w_min is None else float(certified_w_min)
++    w_use, frequency_evidence = select_frequency(H, evs, [Q], certified_w_min)
+     S_floor = (w_use * chi_pp) / (6.0 * chi0 ** 2)
+     return {
+         "M1": M1, "M2": M2, "W2": W2, "chi0": chi0, "chi_pp": chi_pp,
+         "S": S, "w_gap": w_gap, "w_used": w_use, "S_floor": S_floor,
++        "frequency_evidence": frequency_evidence,
+     }
+ 
+ 
+@@ -81,6 +89,7 @@
+     evs, vecs = np.linalg.eigh(H)
+     g0 = vecs[:, 0]
+     dE = evs - evs[0]
++    positive_gap_check(evs)
+     QA = 0.5 * (QA_in + QA_in.conj().T)
+     QB = 0.5 * (QB_in + QB_in.conj().T)
+     QA = QA - np.real(np.vdot(g0, QA @ g0)) * np.eye(H.shape[0])
+@@ -119,8 +128,8 @@
+     c22 = 0.5 * (e4_pp + e4_pm - 2.0 * e4_10 - 2.0 * e4_01)
+     chi_BB_pp_indep = -4.0 * c22
+ 
+-    # Conservative certified lower bound: full Hamiltonian gap dE[1] unless certified_w_min given
+-    w_use = float(dE[1]) if certified_w_min is None else float(certified_w_min)
++    # A computed eigengap is only an estimate unless separate evidence is checked.
++    w_use, frequency_evidence = select_frequency(H, evs, [QA_in, QB_in], certified_w_min)
+     D_cs = (8.0 / w_use) * (m1_AA * m1_BB + 2.0 * abs(m1_AB) * np.sqrt(m1_AA * m1_BB))
+     lam_p = m1_AA * m1_BB + 2.0 * m1_AB ** 2 + 3.0 * abs(m1_AB) * np.sqrt(m1_AA * m1_BB)
+     lam_m = m1_AA * m1_BB + 2.0 * m1_AB ** 2 - 3.0 * abs(m1_AB) * np.sqrt(m1_AA * m1_BB)
+@@ -135,6 +144,7 @@
+         "unnorm_lhs": unnorm_lhs,
+         "D_cs": D_cs,
+         "D_mat": D_mat,
++        "frequency_evidence": frequency_evidence,
+         "Delta_dark": unnorm_lhs / D_AB if D_AB > 0 else None,
+         "S_AB": chi_BB_pp / D_AB if D_AB > 0 else None,
+     }
+@@ -157,8 +167,8 @@
+     Q_weak = np.array([[0.0, 1e-13, 1.0], [1e-13, 0.0, 0.0], [1.0, 0.0, 0.0]])
+     rW = exact_single_port_rs4(H_weak, Q_weak)
+     assert rW["S_floor"] >= -1.0 - 1e-12, f"False violation on weak line: {rW['S_floor']}"
+-    assert abs(rW["S_floor"] - (-100.0 / 101.0)) < 1e-6
+-    print(f"Weak-line regression (w1=1e-28, g1=1e-13): S_floor={rW['S_floor']:+.6f} (exact -100/101={-100/101:+.6f})")
++    assert abs(rW["S_floor"] - (-100.0 / 101.0)) < 1e-12
++    print(f"Weak-line regression (w1=1e-28, g1=1e-13): S_floor={rW['S_floor']:+.6f} (approximately -100/101={-100/101:+.6f})")
+ 
+     # Degenerate star Krylov invariant-sector check
+     H_star = np.diag([0.0, 1.0, 1.0])
+--- a/replay_02_thermal_disproof.py
++++ b/replay_02_thermal_disproof.py
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+ """
+ Replay 02: Finite-temperature Kubo curvature decomposition (finite-dimensional),
+-55-digit zero-Curie 4-level disproof, exact full-cumulant block-matrix
+-exponential for general (Q_nn != 0) ports, 65-digit verification of the
++55-digit zero-Curie 4-level disproof, full-cumulant block-matrix
++coefficient evaluation for general (Q_nn != 0) ports, 65-digit verification of the
+ 120-trial random Curie minimum, degenerate-subspace Curie check, and
+ two-sign tilted-port divergence (beta*w < and > 2 arctanh(1/sqrt(3))).
+ 
+@@ -36,13 +36,30 @@
+ 
+ def block_expm_thermal_general_np(E_arr, Q_mat, beta):
+     """
+-    Exact 5d x 5d block-matrix exponential for general Hermitian Q (including Q_nn != 0).
++    Floating-point block coefficient calculation for Hermitian Q (including Q_nn != 0).
++    The coefficient identity is exact; scipy_expm and the resulting value are approximate.
++    Requires strictly increasing finite real energies, finite Hermitian Q of matching
++    size, beta>0, and resolved positive off-diagonal moments. Degenerate spectra
++    and zero-normalization ratios are outside this helper's supported domain.
+     Retains all odd and even Taylor coefficients a_1..a_4 of Z(E)/Z(0):
+       chi_T''(0) / 24 = (1/beta) * (a4 - a1*a3 - a2^2/2 + a1^2*a2 - a1^4/4).
+     """
++    E_raw = np.asarray(E_arr)
++    if E_raw.ndim != 1 or len(E_raw) < 2 or not np.isrealobj(E_raw) or not np.isfinite(E_raw).all():
++        raise ValueError("E_arr must be a finite one-dimensional real array with at least two energies.")
++    E_arr = E_raw.astype(float)
++    if not np.all(np.diff(E_arr) > 0):
++        raise ValueError("Energies must be strictly increasing; degeneracy and unordered inputs are not supported by this spectral-moment helper.")
+     d = len(E_arr)
++    Q_mat = np.asarray(Q_mat)
++    if Q_mat.shape != (d, d) or not np.isfinite(Q_mat).all():
++        raise ValueError("Q_mat must be finite and match the energy-array dimensions.")
++    if not np.allclose(Q_mat, Q_mat.conj().T, rtol=1e-12, atol=1e-14):
++        raise ValueError("Q_mat must be Hermitian to numerical input tolerance.")
++    if not np.isrealobj(beta) or not np.isfinite(beta) or beta <= 0:
++        raise ValueError("beta must be a positive finite real scalar.")
+     E_shift = E_arr - np.min(E_arr)
+-    A = np.zeros((5 * d, 5 * d), dtype=float)
++    A = np.zeros((5 * d, 5 * d), dtype=np.result_type(E_arr, Q_mat, np.float64))
+     for blk in range(5):
+         for n in range(d):
+             A[blk * d + n, blk * d + n] = -beta * E_shift[n]
+@@ -50,14 +67,26 @@
+             A[blk * d:(blk + 1) * d, (blk + 1) * d:(blk + 2) * d] = beta * Q_mat
+     B = scipy_expm(A)
+     Z0 = float(np.sum(np.exp(-beta * E_shift)))
+-    a = [float(np.trace(B[0:d, k * d:(k + 1) * d])) / Z0 for k in range(5)]
++    traces = [np.trace(B[0:d, k * d:(k + 1) * d]) for k in range(5)]
++    if any(abs(np.imag(z)) > 1e-10 * max(1.0, abs(np.real(z))) for z in traces):
++        raise FloatingPointError("Hermitian thermal trace has an unresolved imaginary residue.")
++    a = [float(np.real(z)) / Z0 for z in traces]
+     chipp_over_24 = (a[4] - a[1] * a[3] - 0.5 * a[2] ** 2 + a[1] ** 2 * a[2] - 0.25 * a[1] ** 4) / beta
+     weights = np.exp(-beta * E_shift) / Z0
+-    M1 = sum((weights[n] - weights[m]) * Q_mat[n, m] ** 2 / (E_arr[m] - E_arr[n])
+-             for n in range(d) for m in range(n + 1, d))
+-    M2 = sum((weights[n] - weights[m]) * Q_mat[n, m] ** 2 / (E_arr[m] - E_arr[n]) ** 2
+-             for n in range(d) for m in range(n + 1, d))
+-    return chipp_over_24 / (M1 * M2)
++    M1 = sum((weights[n] - weights[m]) * abs(Q_mat[n, m]) ** 2 / (E_arr[m] - E_arr[n])
++             for n in range(d) for m in range(n + 1, d))
++    M2 = sum((weights[n] - weights[m]) * abs(Q_mat[n, m]) ** 2 / (E_arr[m] - E_arr[n]) ** 2
++             for n in range(d) for m in range(n + 1, d))
++    normalization = M1 * M2
++    if not np.isfinite(normalization) or M1 <= 0 or M2 <= 0 or normalization <= 0:
++        raise ValueError("Positive off-diagonal thermal normalization is not resolved; a zero/diagonal port does not define this ratio.")
++    if not np.isfinite(chipp_over_24):
++        raise FloatingPointError("The thermal coefficient is outside the resolved finite floating-point range.")
++    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
++        ratio = chipp_over_24 / normalization
++    if not np.isfinite(ratio):
++        raise FloatingPointError("The thermal ratio is outside the resolved finite floating-point range; this is a numerical range failure, not evidence of a divergent exact ratio.")
++    return ratio
+ 
+ 
+ def block_expm_thermal_general_mp(E_vals, Q_mat, beta):
+@@ -163,7 +192,7 @@
+             print(f"  beta*w={bw}, eps={eps}: S_Kubo = {mp.nstr(S_t, 10)}")
+     assert tilted_rows[0]["S_Kubo"] < -1e5 and tilted_rows[2]["S_Kubo"] > 1e6
+ 
+-    print("\n=== 3. Exact 120-trial random Curie-weight (Q_nn != 0) survey (block expm + 65-digit check) ===")
++    print("\n=== 3. Full-cumulant 120-trial random Curie-weight (Q_nn != 0) survey (block expm + 65-digit check) ===")
+     rng = np.random.default_rng(2703)
+     min_S = 1e9
+     min_trial = -1
+@@ -191,7 +220,7 @@
+     print(f"  120 random Q_nn!=0 trials: violations={viol_cnt}/120, min trial={min_trial}, "
+           f"S_min(float64)={min_S:.7f}, S_min(65-digit)={mp.nstr(S_min_mp, 16)}")
+ 
+-    print("\n=== 4. Generate exact Figure 1 curve data (50+ digit) ===")
++    print("\n=== 4. Generate high-precision Figure 1 curve data (50+ digit) ===")
+     E_fig, Q_fig, C_fig = four_level_family_mp("1", "2", "10")
+     betas_A = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0, 7.0, 8.0, 10.0]
+     S_4lvl_A = [float(block_expm_thermal_general_mp(E_fig, Q_fig, b)) for b in betas_A]
+--- a/replay_03_kurtosis_aliases_and_benchmarks.py
++++ b/replay_03_kurtosis_aliases_and_benchmarks.py
+@@ -6,26 +6,74 @@
+ (3-level hidden-gap K -> -inf AND 4-level fixed-gap K -> +inf), exact N-spin
+ multilevel response alias, transmon basis convergence, and Table 1 benchmarks.
+ 
+-Never uses an uncertified amplitude cutoff to infer w_min: uses the certified
+-full Hamiltonian gap dE[1] (or an explicitly supplied certified_w_min).
++Never uses a spectral-weight cutoff. Distinguishes exact encoded diagonal gaps,
++uncertified dense eigengap estimates, and conditional external certificates.
+ 
+ Saves structured outputs to results/replay_03_results.json.
+ """
+ import json
++import math
+ import os
+ import numpy as np
+ import mpmath as mp
++from numerical_contracts import positive_gap_check, select_frequency
+ 
+ mp.mp.dps = 50
+ 
+ 
++def normalized_port_kurtosis(V_mat, dE):
++    """Dimensionless K from a unit-scale port recurrence, with explicit failure status.
++
++    No absolute physical-curvature threshold is used. A zero or unresolved
++    normalized fourth coefficient does not establish a mathematically undefined
++    ratio; it is reported as unresolved by this numerical procedure.
++
++    Preconditions: V_mat is the finite centered Hermitian perturbation in a
++    ground-first energy eigenbasis (V_mat[0,0]=0 up to input roundoff). dE is
++    the matching vector of excitation energies, with dE[0]=0 and every
++    dE[1:] finite and resolved positive. This is not a drop-in (H,Q) API;
++    exact_rs_orders_2_4_6 constructs these arguments before calling it.
++    """
++    scale = float(np.max(np.abs(V_mat)))
++    if not np.isfinite(scale) or scale <= 0:
++        return None, {"status": "unresolved_zero_or_nonfinite_port", "port_scale": scale}
++    V = V_mat / scale
++    d = len(dE)
++    coeff = [0.0] * 7
++    vectors = [np.zeros(d, dtype=complex) for _ in range(7)]
++    vectors[0][0] = 1.0
++    for k in range(1, 7):
++        action = V @ vectors[k - 1]
++        coeff[k] = float(np.real(action[0]))
++        rhs = action.copy()
++        for j in range(1, k):
++            rhs -= coeff[j] * vectors[k - j]
++        vectors[k][1:] = -rhs[1:] / dE[1:]
++    chi0, chipp, chi4 = -2 * coeff[2], -24 * coeff[4], -720 * coeff[6]
++    meta = {"port_scale": scale, "normalized_chi_pp": chipp,
++        "assurance": "floating normalized-port recurrence; no certified conditioning/error bound"}
++    if not all(np.isfinite(x) for x in [chi0, chipp, chi4]) or chipp == 0:
++        return None, {**meta, "status": "unresolved_zero_or_nonfinite_normalized_curvature"}
++    a, ea = math.frexp(chi0)
++    b, eb = math.frexp(chi4)
++    c, ec = math.frexp(chipp)
++    try:
++        result = math.ldexp(a * b / (c * c), ea + eb - 2 * ec)
++    except OverflowError:
++        return None, {**meta, "status": "unresolved_ratio_outside_float_range"}
++    if not np.isfinite(result):
++        return None, {**meta, "status": "unresolved_ratio_outside_float_range"}
++    return result, {**meta, "status": "finite_normalized_port_evaluation"}
++
++
+ def exact_rs_orders_2_4_6(H0, Q_in, certified_w_min=None):
+-    """Exact 2nd, 4th, and 6th-order RS perturbation invariants for Hermitian (H0, Q)."""
++    """Float64 second-, fourth-, sixth-order coefficients; no numerical enclosure claim."""
+     H = 0.5 * (H0 + H0.conj().T)
+     Q = 0.5 * (Q_in + Q_in.conj().T)
+     evs, vecs = np.linalg.eigh(H)
+     g0 = vecs[:, 0]
+     dE = evs - evs[0]
++    positive_gap_check(evs)
+     Qc = Q - np.real(np.vdot(g0, Q @ g0)) * np.eye(H.shape[0])
+     V_mat = -(vecs.conj().T @ Qc @ vecs)
+ 
+@@ -47,19 +95,24 @@
+     M1 = float(np.sum(np.abs(q_eig[1:]) ** 2 / dE[1:]))
+     M2 = float(np.sum(np.abs(q_eig[1:]) ** 2 / dE[1:] ** 2))
+     M3 = float(np.sum(np.abs(q_eig[1:]) ** 2 / dE[1:] ** 3))
++    if M1 <= 0 or M2 <= 0:
++        raise ValueError("A resolved nonzero ground-state port is required for these normalized ratios.")
++    if not np.isfinite(M1 * M2) or M1 * M2 == 0:
++        raise FloatingPointError("Physical-scale moments are outside the resolved floating-point range; use normalized_port_kurtosis separately for its dimensionless calculation.")
+ 
+     chi0 = -2.0 * e[2]
+     chipp = -24.0 * e[4]
+     chi4 = -720.0 * e[6]
+     S = chipp / (24.0 * M1 * M2)
+-    # Certified conservative lower bound: full Hamiltonian gap dE[1] unless certified_w_min given
+-    w_use = float(dE[1]) if certified_w_min is None else float(certified_w_min)
++    w_use, frequency_evidence = select_frequency(H, evs, [Q], certified_w_min)
+     S_floor = (w_use * chipp) / (6.0 * chi0 ** 2)
+-    K = (chi0 * chi4) / (chipp ** 2) if abs(chipp) > 1e-18 else None
++    K, K_evaluation = normalized_port_kurtosis(V_mat, dE)
+     return {
+         "M1": M1, "M2": M2, "M3": M3,
+         "chi0": chi0, "chipp": chipp, "chi4": chi4,
+         "S": S, "w_used": w_use, "S_floor": S_floor, "K": K,
++        "frequency_evidence": frequency_evidence,
++        "K_evaluation": K_evaluation,
+     }
+ 
+ 
+@@ -109,7 +162,7 @@
+ 
+ def main():
+     os.makedirs("results", exist_ok=True)
+-    print("=== 1. Table 1 Physical Benchmarks (Exact RS 2/4/6, certified full gap) ===")
++    print("=== 1. Table 1 Physical Benchmarks (float64 RS 2/4/6; frequency evidence recorded) ===")
+     H_spin = np.diag([0.0, 1.0])
+     Q_spin = np.array([[0.0, 1.0], [1.0, 0.0]])
+     H_V = np.diag([0.0, 1.0, 2.5])
+--- a/replay_04_finite_bias_noise_and_inference.py
++++ b/replay_04_finite_bias_noise_and_inference.py
+@@ -11,10 +11,11 @@
+   - results/table2_raw_trials.npz
+ """
+ import json
++import math
+ import os
+ import numpy as np
+ from scipy.linalg import eigh
+-from scipy.optimize import minimize_scalar
++from scipy.optimize import minimize_scalar, brentq
+ from scipy.stats import chi2, beta as beta_dist
+ 
+ 
+@@ -79,20 +80,49 @@
+     return u / np.sqrt((1.0 - p) + p * (u * u))
+ 
+ 
+-def spin_shape_fit_compact(E_app, y_meas):
++def _scaled_square_ratio(error, scale, divisor=1.0):
++    """Represent (error*scale/divisor)^2 without intermediate overflow.
++
++    The mantissa/exponent remain usable if the physical float is infinite or
++    subnormal. This is a representation of an approximate numerical residual,
++    not an exact arithmetic or uncertainty certificate.
+     """
+-    Strictly (alpha, beta)-invariant compact spin-shape fit over p in [0, 1].
+-    Normalizes BOTH u = E_app / max(|E_app|) AND y_normed = y_meas / max(|y_meas|)
+-    to prevent overflow at arbitrary readout gain (e.g. alpha = 1e160) and attain
+-    exact minima on the compact closure [0, 1] (p=0 linear, p=1 saturated).
+-    Returns (delta_spin, rss, p_hat, regime).
++    if divisor<=0 or not math.isfinite(divisor):raise ValueError('Positive finite divisor required.')
++    if error==0 or scale==0:return {'value':0.0,'mantissa':0.0,'exponent2':0,'float_status':'zero'}
++    if not all(math.isfinite(x) and x>0 for x in [error,scale]):raise ValueError('Positive finite residual and scale required.')
++    a,ea=math.frexp(error);b,eb=math.frexp(scale);c,ec=math.frexp(divisor)
++    mantissa,extra=math.frexp((a*b/c)**2)
++    exponent=2*(ea+eb-ec)+extra
++    try:value=math.ldexp(mantissa,exponent)
++    except OverflowError:value=math.inf
++    status='overflow' if math.isinf(value) else 'underflow_or_subnormal' if exponent<=-1022 else 'finite'
++    return {'value':value,'mantissa':mantissa,'exponent2':exponent,'float_status':status}
++
++
++def spin_shape_fit_details(E_app,y_meas):
++    """Numerical search of the compact spin family, retaining normalized residuals.
++
++    The mathematical family is compact; this finite grid/local search is not a
++    global optimality certificate. A unique sorted grid prevents the duplicated
++    p=.99 point from excluding the correct side of its refinement bracket.
+     """
++    E_app=np.asarray(E_app,dtype=float);y_meas=np.asarray(y_meas,dtype=float)
++    if E_app.ndim!=1 or y_meas.shape!=E_app.shape or len(E_app)<2:
++        raise ValueError('Matching one-dimensional field/readout arrays are required.')
++    if not np.isfinite(E_app).all() or not np.isfinite(y_meas).all():
++        raise ValueError('Finite input arrays are required.')
+     E_scale = float(np.max(np.abs(E_app)))
++    if E_scale<=0:raise ValueError('At least one field value must be nonzero.')
+     u = np.asarray(E_app, dtype=float) / E_scale
+     y_raw = np.asarray(y_meas, dtype=float)
+     y_scale = float(np.max(np.abs(y_raw)))
+     if y_scale == 0.0:
+-        return 0.0, 0.0, 0.0, "linear_boundary"
++        return {'delta':0.0,'rss':0.0,'rss_normalized':0.0,'error_normalized':0.0,
++            'y_scale':0.0,'rss_scaled':_scaled_square_ratio(0.,0.),'p':0.0,
++            'regime':'zero_data','global_optimality_certified':False,
++            'delta_definition':'zero_data_extension_convention','parameter_identified':False,
++            'optimizer_attempts':[],'optimization_status':'not_run_zero_data',
++            'regime_tolerance':1e-9}
+     y = y_raw / y_scale
+     y_l2 = float(np.linalg.norm(y))
+ 
+@@ -101,29 +131,80 @@
+         a = float(np.dot(v, y) / np.dot(v, v))
+         return float(np.linalg.norm(y - a * v))
+ 
+-    # Coarse grid covering linear boundary, interior, and extreme saturation (1 - p down to 1e-14)
+-    grid = np.concatenate([
++    def derivative(p):
++        v=_basis_fp(u,p)
++        dv=np.zeros_like(u);mask=u!=0
++        denominator=(1.0-p)+p*u[mask]**2
++        dv[mask]=0.5*u[mask]*(1.0-u[mask]**2)/(denominator**1.5)
++        amplitude=float(np.dot(v,y)/np.dot(v,v))
++        residual=y-amplitude*v
++        return -2.0*amplitude*float(np.dot(residual,dv))
++
++    grid = np.unique(np.concatenate([
+         np.linspace(0.0, 0.99, 100),
+         1.0 - np.geomspace(1e-2, 1e-14, 25),
+         [1.0],
+-    ])
++    ]))
+     vals = [obj(p) for p in grid]
+     idx_best = int(np.argmin(vals))
+-    lo = float(grid[max(0, idx_best - 1)])
+-    hi = float(grid[min(len(grid) - 1, idx_best + 1)])
+-    res = minimize_scalar(obj, bounds=(lo, hi), method="bounded", options={"xatol": 1e-13})
+-    p_cand = [0.0, 1.0, float(grid[idx_best]), float(res.x)]
++    local_indices=[i for i in range(len(grid)) if
++        (i==0 or vals[i]<=vals[i-1]) and (i==len(grid)-1 or vals[i]<=vals[i+1])]
++    p_cand = [0.0, 1.0, float(grid[idx_best])]
++    attempts=[]
++    for i in local_indices:
++        lo=float(grid[max(0,i-1)]);hi=float(grid[min(len(grid)-1,i+1)])
++        if lo==hi:continue
++        dlo=derivative(lo);dhi=derivative(hi)
++        root_accepted=False
++        if np.isfinite(dlo) and np.isfinite(dhi) and dlo<0<dhi:
++            try:
++                root,info=brentq(derivative,lo,hi,xtol=np.nextafter(0.,1.),
++                    rtol=4*np.finfo(float).eps,maxiter=100,full_output=True,disp=False)
++                root_accepted=bool(info.converged and np.isfinite(root) and lo<=root<=hi)
++                attempts.append({'method':'brentq','bracket':[lo,hi],
++                    'success':root_accepted,'message':str(info.flag),'candidate':float(root)})
++                if root_accepted:p_cand.append(float(root))
++            except (RuntimeError,ValueError) as exc:
++                attempts.append({'method':'brentq','bracket':[lo,hi],
++                    'success':False,'message':str(exc),'candidate':None})
++        if not root_accepted:
++            res=minimize_scalar(obj,bounds=(lo,hi),method='bounded',options={'xatol':1e-13})
++            accepted=bool(res.success and np.isfinite(res.x) and lo<=res.x<=hi)
++            attempts.append({'method':'bounded','bracket':[lo,hi],'success':accepted,
++                'reported_success':bool(res.success),'message':str(res.message),'candidate':float(res.x)})
++            if accepted:p_cand.append(float(res.x))
+     p_opt = min(p_cand, key=obj)
+     err_normed = obj(p_opt)
+     delta = err_normed / y_l2
+-    rss = (err_normed * y_scale) ** 2
++    rss_scaled=_scaled_square_ratio(err_normed,y_scale)
+     if p_opt <= 1e-9:
+         regime = "linear_boundary"
+     elif p_opt >= 1.0 - 1e-9:
+         regime = "saturated_boundary"
+     else:
+         regime = "interior_spin"
+-    return delta, rss, p_opt, regime
++    return {'delta':delta,'rss':rss_scaled['value'],'rss_normalized':err_normed**2,
++        'error_normalized':err_normed,'y_scale':y_scale,'rss_scaled':rss_scaled,
++        'p':p_opt,'regime':regime,'global_optimality_certified':False,
++        'delta_definition':'relative_residual_for_nonzero_data','parameter_identified':None,
++        'optimizer_attempts':attempts,
++        'optimization_status':'partial_optimizer_failure_fallback_used' if any(not a['success'] for a in attempts) else 'numerical_search_completed',
++        'regime_tolerance':1e-9}
++
++
++def spin_shape_fit_compact(E_app,y_meas):
++    """Compatibility tuple; use details for scale-aware RSS and normalized inference.
++
++    RSS may be infinite/subnormal if its physical units exceed binary64 range;
++    the normalized fit still returns and details preserve its scale explicitly.
++    """
++    result=spin_shape_fit_details(E_app,y_meas)
++    return result['delta'],result['rss'],result['p'],result['regime']
++
++
++def noise_standardized_rss(result,sigma):
++    """Compute RSS/sigma^2 from normalized residuals, without squaring units first."""
++    return _scaled_square_ratio(result['error_normalized'],result['y_scale'],float(sigma))['value']
+ 
+ 
+ def clopper_pearson_95(k, n):
+@@ -211,10 +292,14 @@
+         y_null = mods["T=0 transverse spin"]
+         sig_null = 1e-3 * np.max(np.abs(y_null))
+         null_deltas = np.empty(5000)
++        null_optimizer_failure_trials = 0
+         for i in range(5000):
+-            null_deltas[i], *_ = spin_shape_fit_compact(E_phys, y_null + rng.normal(0.0, sig_null, len(y_null)))
++            fitted = spin_shape_fit_details(E_phys, y_null + rng.normal(0.0, sig_null, len(y_null)))
++            null_deltas[i] = fitted['delta']
++            null_optimizer_failure_trials += int(any(not a['success'] for a in fitted['optimizer_attempts']))
+         delta_crit = float(np.quantile(null_deltas, 0.95))
+-        power_out[dkey] = {"drive": drive, "delta_crit": delta_crit, "T_crit": T_crit, "models": {}}
++        power_out[dkey] = {"drive": drive, "delta_crit": delta_crit, "T_crit": T_crit,
++            "null_optimizer_failure_trials": null_optimizer_failure_trials, "models": {}}
+ 
+         n_test = 2000
+         for name, y0 in mods.items():
+@@ -222,10 +307,12 @@
+             sig = 1e-3 * np.max(np.abs(y0))
+             ds = np.empty(n_test)
+             Ts = np.empty(n_test)
++            optimizer_failure_trials = 0
+             for i in range(n_test):
+-                d_val, rss, *_ = spin_shape_fit_compact(E_phys, y0 + rng.normal(0.0, sig, len(y0)))
+-                ds[i] = d_val
+-                Ts[i] = rss / (sig ** 2)
++                fitted = spin_shape_fit_details(E_phys, y0 + rng.normal(0.0, sig, len(y0)))
++                ds[i] = fitted['delta']
++                Ts[i] = noise_standardized_rss(fitted,sig)
++                optimizer_failure_trials += int(any(not a['success'] for a in fitted['optimizer_attempts']))
+             k_d = int(np.sum(ds > delta_crit))
+             k_T = int(np.sum(Ts > T_crit))
+             ci_d = clopper_pearson_95(k_d, n_test)
+@@ -241,6 +328,7 @@
+                 "rej_delta_ci95": list(ci_d),
+                 "rej_T_pct": 100.0 * k_T / n_test,
+                 "rej_T_ci95": list(ci_T),
++                "optimizer_failure_trials": optimizer_failure_trials,
+             }
+             safe_k = f"{dkey}__{name.replace(' ', '_').replace('=', '').replace('(', '').replace(')', '').replace('.', 'p')}"
+             raw_npz[safe_k + "__delta"] = ds
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,4 +1,4 @@
+-# Tested with Python 3.11.2
++# Repair validation: Python 3.12.16. Producer bundle reported Python 3.11.2.
+ numpy==2.1.3
+ scipy==1.15.2
+ mpmath==1.3.0
+--- /dev/null
++++ b/run_all.py
+@@ -0,0 +1,34 @@
++"""Run repaired copies in an output directory, retaining commands/hashes/exits."""
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++import argparse, datetime, hashlib, importlib.metadata, json, os, subprocess, sys, time
++
++SOURCE=Path(__file__).resolve().parent
++parser=argparse.ArgumentParser();parser.add_argument('--outdir',default=str(SOURCE.parent/'repaired-replay'))
++OUT=Path(parser.parse_args().outdir).resolve();OUT.mkdir(parents=True,exist_ok=True)
++env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',PYTHONUNBUFFERED='1')
++names=['replay_01_ground_state_and_twoport.py','replay_02_thermal_disproof.py',
++       'replay_03_kurtosis_aliases_and_benchmarks.py','replay_04_finite_bias_noise_and_inference.py']
++metadata={'python':sys.version,'executable':sys.executable,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
++    'versions':{d.metadata['Name']:d.version for d in importlib.metadata.distributions()},
++    'inputs_sha256':{n:hashlib.sha256((SOURCE/n).read_bytes()).hexdigest() for n in names+['generate_paper_figures.py','numerical_contracts.py','test_repairs.py']},
++    'scope':'New repair copies, separate from unmodified submitted v2 replay.'}
++(OUT/'environment.json').write_text(json.dumps(metadata,indent=2)+'\n')
++
++def run(name):
++    command=[sys.executable,str(SOURCE/name)]
++    if name=='generate_paper_figures.py':command+=['--results',str(OUT/'results'),'--outdir',str(OUT/'figures')]
++    start=time.monotonic()
++    with (OUT/(name+'.stdout.log')).open('w') as stdout,(OUT/(name+'.stderr.log')).open('w') as stderr:
++        result=subprocess.run(command,cwd=OUT,env=env,stdout=stdout,stderr=stderr)
++    record={'program':name,'source_sha256':hashlib.sha256((SOURCE/name).read_bytes()).hexdigest(),
++        'command':command,'cwd':str(OUT),'exit_code':result.returncode,'wall_seconds':time.monotonic()-start,
++        'stdout':name+'.stdout.log','stderr':name+'.stderr.log'}
++    (OUT/(name+'.execution.json')).write_text(json.dumps(record,indent=2)+'\n')
++    print(json.dumps(record),flush=True);return record
++
++with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(run,names))
++if all(r['exit_code']==0 for r in results):results.append(run('generate_paper_figures.py'))
++results.append(run('test_repairs.py'))
++(OUT/'execution_results.json').write_text(json.dumps(results,indent=2)+'\n')
++sys.exit(0 if len(results)==6 and all(r['exit_code']==0 for r in results) else 1)
+--- /dev/null
++++ b/test_repairs.py
+@@ -0,0 +1,136 @@
++"""Targeted regressions for the v2 repairs; no modification of supplied files."""
++from pathlib import Path
++from fractions import Fraction
++import hashlib, importlib.util, json, math, sys
++sys.dont_write_bytecode=True
++import numpy as np
++from types import SimpleNamespace
++import replay_01_ground_state_and_twoport as r1
++import replay_02_thermal_disproof as r2
++import replay_03_kurtosis_aliases_and_benchmarks as r3
++import replay_04_finite_bias_noise_and_inference as r4
++from numerical_contracts import FrequencyCertificate, model_fingerprint
++
++HERE=Path(__file__).resolve().parent
++FIXTURES=HERE/'fixtures'
++for relative,expected_hash in json.loads((FIXTURES/'fixture_hashes.json').read_text()).items():
++    assert hashlib.sha256((HERE/relative).read_bytes()).hexdigest()==expected_hash
++def original(name):
++    spec=importlib.util.spec_from_file_location('unmodified_'+name,FIXTURES/'original-v2'/(name+'.py'))
++    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
++o2=original('replay_02_thermal_disproof');o4=original('replay_04_finite_bias_noise_and_inference')
++
++def must_raise(cls,fn):
++    try:fn()
++    except cls:return
++    raise AssertionError('Expected '+cls.__name__)
++
++checks=[]
++H=np.diag([0.,1e-28,1.]);Q=np.array([[0.,1e-13,1.],[1e-13,0.,0.],[1.,0.,0.]])
++a=r1.exact_single_port_rs4(H,Q);b=r3.exact_rs_orders_2_4_6(H,Q)
++expected=-Fraction(1,10**28)*(10**30+1)/101
++assert a['frequency_evidence']['kind']==b['frequency_evidence']['kind']=='exact_encoded_diagonal_bound'
++assert abs(a['S_floor']-float(expected))<2e-15 and abs(b['S_floor']-float(expected))<2e-15
++two=r1.two_port_exact_corrected(H,Q,Q);assert two['D_AB']<=two['D_mat']
++checks.append('weak-line single/sixth/two-port positive regressions with explicit exact-diagonal frequency evidence')
++for zero_response_port in [np.zeros((2,2)),np.diag([1.,-1.])]:
++    must_raise(ValueError,lambda:r1.exact_single_port_rs4(np.diag([0.,1.]),zero_response_port))
++checks.append('single-port zero/diagonal response rejects with an explicit positive-normalization diagnostic')
++
++eps=float(Fraction(3,2**54));Hc=np.array([[1.,eps],[eps,1.]]);Qc=np.diag([1.,-1.])
++c=r1.exact_single_port_rs4(Hc,Qc)
++assert c['frequency_evidence']['kind']=='estimated_full_gap'
++assert Fraction.from_float(c['w_gap'])>2*Fraction.from_float(eps)
++cert=FrequencyCertificate(2*Fraction.from_float(eps),model_fingerprint(Hc,[Qc]),'Analytic eigenvalues1±epsilon; externally supplied to this driver')
++cc=r1.exact_single_port_rs4(Hc,Qc,certified_w_min=cert)
++assert cc['frequency_evidence']['kind']=='conditional_external_bound'
++assert Fraction.from_float(cc['w_used'])<=cert.lower_bound
++must_raise(TypeError,lambda:r1.exact_single_port_rs4(Hc,Qc,certified_w_min=1.))
++bad=FrequencyCertificate(Fraction(1),'not-this-model','fixture mismatch')
++must_raise(ValueError,lambda:r1.exact_single_port_rs4(Hc,Qc,certified_w_min=bad))
++must_raise(FloatingPointError,lambda:r1.exact_single_port_rs4(np.array([[1.,1e-20],[1e-20,1.]]),Qc))
++checks.append('overestimated dense gap labeled estimate; supplied certificate conditional/model-bound; unresolved gap raises clear diagnostic')
++
++E=np.array([0.,1.]);sx=np.array([[0.,1.],[1.,0.]]);sy=np.array([[0.,-1j],[1j,0.]])
++sxval=r2.block_expm_thermal_general_np(E,sx,1.);syval=r2.block_expm_thermal_general_np(E,sy,1.)
++expected_spin=(.5/(math.cosh(.5)**2)-math.tanh(.5))/math.tanh(.5)**2
++assert abs(sxval-syval)<1e-14 and abs(syval-expected_spin)<1e-14
++phase_errors=[]
++E3=np.array([0.,1.5,3.]);Q3=np.array([[-1.,.3,-.5],[.3,.2,.4],[-.5,.4,.8]])
++base=r2.block_expm_thermal_general_np(E3,Q3,1.2)
++for angles in [[0.,.3,.7],[.4,-1.,2.]]:
++    U=np.diag(np.exp(1j*np.array(angles)));phased=U.conj().T@Q3@U
++    value=r2.block_expm_thermal_general_np(E3,phased,1.2);phase_errors.append(abs(value-base))
++    assert abs(value-base)<1e-10*max(1,abs(base))
++checks.append('complex Hermitian sigma-y and general three-level phase invariance')
++for energies,port,beta in [
++    (np.array([1.,0.]),sx,1.),
++    (np.array([0.,1.,1.]),np.array([[0.,1.,1.],[1.,0.,0.],[1.,0.,0.]]),1.),
++    (np.array([0.,1.]),np.zeros((2,2)),1.),
++    (np.array([0.,1.]),np.diag([1.,-1.]),1.),
++    (np.array([0.,1.]),sx,0.),
++    (np.array([0.,1.]),np.array([[0.,1.],[0.,0.]]),1.),
++]:
++    must_raise(ValueError,lambda:r2.block_expm_thermal_general_np(energies,port,beta))
++checks.append('unsupported unordered/degenerate thermal spectra, zero moments, nonpositive beta and non-Hermitian input reject explicitly')
++must_raise(FloatingPointError,lambda:r2.block_expm_thermal_general_np(np.array([0.,1.]),np.array([[1.,1e-80],[1e-80,-1.]]),1.))
++checks.append('finite exact thermal ratio beyond binary64 range raises an explicit numerical range diagnostic')
++
++inputs=json.loads((FIXTURES/'thermal_120_inputs.json').read_text())
++diffs=[];viol=[]
++for item in inputs:
++    E=np.array(item['E']);Q=np.array(item['Q']);b=item['beta']
++    old=o2.block_expm_thermal_general_np(E,Q,b);new=r2.block_expm_thermal_general_np(E,Q,b)
++    diffs.append(abs(new-old))
++    if new < -1:viol.append(item['trial_zero_based'])
++assert max(diffs)<1e-10 and viol==[45,48,71]
++checks.append('all120 real thermal results retain classification and stable values')
++
++u=np.linspace(-1.,1.,21);fits=[]
++for q in [0.,4.,50.,99.,100.,110.,125.,1000.,1e8,1e12]:
++    y=u/np.sqrt(1+q*u*u);fit=r4.spin_shape_fit_details(u,y)
++    assert fit['delta']<1e-11
++    assert fit['global_optimality_certified'] is False
++    fits.append({'q':q,'p':fit['p'],'delta':fit['delta']})
++old_bad=o4.spin_shape_fit_compact(u,u/np.sqrt(1+125*u*u))[0]
++assert old_bad>1e-3
++checks.append('q100/110/125 duplicate-grid defect fixed, ordinary/linear/saturated controls pass; no global-optimality claim')
++zero=r4.spin_shape_fit_details(u,np.zeros_like(u))
++assert zero['delta_definition']=='zero_data_extension_convention' and zero['parameter_identified'] is False
++saved_minimize=r4.minimize_scalar
++try:
++    r4.minimize_scalar=lambda *args,**kwargs:SimpleNamespace(x=.005,success=False,message='injected unsuccessful bounded solve')
++    failed=r4.spin_shape_fit_details(u,u)
++finally:r4.minimize_scalar=saved_minimize
++assert failed['delta']==0 and failed['p']==0
++assert failed['optimization_status']=='partial_optimizer_failure_fallback_used'
++assert any(not a['success'] and 'injected' in a['message'] for a in failed['optimizer_attempts'])
++checks.append('zero-data convention explicit; injected optimizer failure retained and untrusted candidate excluded')
++
++weak_k=[]
++for gain in [1.,1e-5,1e-20]:
++    row=r3.exact_rs_orders_2_4_6(np.diag([0.,1.]),gain*sx)
++    assert abs(row['K']-5.)<1e-13
++    assert row['K_evaluation']['status']=='finite_normalized_port_evaluation'
++    weak_k.append({'gain':gain,'chipp':row['chipp'],'K':row['K'],'status':row['K_evaluation']['status']})
++checks.append('dimensionless normalized-port K remains5 for weak transverse ports without absolute curvature cutoff')
++
++y0=2*u/np.sqrt(1+4*u*u)+.01*np.cos(3*u)
++gain_rows=[]
++for gain in [1.,1e160,1e-160]:
++    f=r4.spin_shape_fit_details(u,gain*y0)
++    T=r4.noise_standardized_rss(f,gain*.001)
++    gain_rows.append({'gain':gain,'delta':f['delta'],'T':T,'rss_mantissa':f['rss_scaled']['mantissa'],
++        'rss_exponent2':f['rss_scaled']['exponent2'],'rss_float_status':f['rss_scaled']['float_status']})
++assert max(x['delta'] for x in gain_rows)-min(x['delta'] for x in gain_rows)<1e-13
++assert max(x['T'] for x in gain_rows)-min(x['T'] for x in gain_rows)<1e-9
++assert gain_rows[1]['rss_float_status']=='overflow'
++must_raise(OverflowError,lambda:o4.spin_shape_fit_compact(u,1e160*y0))
++checks.append('nonzero residual at gains1e±160 retains delta/T and explicit physical RSS scale; old implementation fails positive control')
++
++result={'status':'PASS','check_groups':checks,'complex_sigma_values':[float(sxval),float(syval)],
++    'phase_errors':phase_errors,'thermal120_max_change':float(max(diffs)),'thermal120_violations':viol,
++    'compact_fit_controls':fits,'old_q125_residual':old_bad,'gain_controls':gain_rows,
++    'weak_port_kurtosis':weak_k,'optimizer_failure_control':failed['optimizer_attempts'],
++    'limitations':'Focused finite controls; numerical minimization is not globally certified; frequency certificate semantics distinguish exact encoded diagonal input, estimated dense gap and unverified external evidence.'}
++print(json.dumps(result,indent=2))
+--- /dev/null
++++ b/verify_repair_outputs.py
+@@ -0,0 +1,114 @@
++"""Compare supplied-v2 and repaired outputs, including integer counts and exact CIs.
++
++No new simulation is performed. Provide results directories from completed runs.
++This checker treats changed values as observations, while invalid counts/CIs
++raise an assertion. Its CI check uses scipy.stats.binomtest, separately from
++the replay's direct beta-quantile construction; both share the SciPy TCB.
++"""
++from pathlib import Path
++import argparse
++import hashlib
++import json
++import numpy as np
++from scipy.stats import binomtest
++
++
++def differences(old, new, path=""):
++    changes, added, removed = [], [], []
++    if isinstance(old, dict) and isinstance(new, dict):
++        for key in old.keys() - new.keys():
++            removed.append(path + "/" + key)
++        for key in new.keys() - old.keys():
++            added.append(path + "/" + key)
++        for key in old.keys() & new.keys():
++            c, a, r = differences(old[key], new[key], path + "/" + key)
++            changes += c
++            added += a
++            removed += r
++    elif isinstance(old, list) and isinstance(new, list) and len(old) == len(new):
++        for i, (a, b) in enumerate(zip(old, new)):
++            c, aa, r = differences(a, b, path + "/" + str(i))
++            changes += c
++            added += aa
++            removed += r
++    elif old != new:
++        changes.append({"path": path, "old": old, "new": new})
++    return sorted(changes, key=lambda x: x["path"]), sorted(added), sorted(removed)
++
++
++def compare(original_dir, repaired_dir):
++    names = [f"replay_0{i}_results.json" for i in range(1, 5)]
++    originals = {n: json.loads((original_dir / n).read_text()) for n in names}
++    repaired = {n: json.loads((repaired_dir / n).read_text()) for n in names}
++    result = {"shared_json_comparisons": {}, "rate_comparisons": []}
++    checked_cis = 0
++    for n in names:
++        changed, added, removed = differences(originals[n], repaired[n])
++        result["shared_json_comparisons"][n] = {
++            "added_paths": added, "removed_paths": removed, "shared_value_changes": changed}
++    old4, new4 = originals[names[3]]["power_audit"], repaired[names[3]]["power_audit"]
++    with np.load(original_dir / "table2_raw_trials.npz", allow_pickle=False) as old_npz, \
++         np.load(repaired_dir / "table2_raw_trials.npz", allow_pickle=False) as new_npz:
++        assert set(old_npz.files) == set(new_npz.files) and len(old_npz.files) == 28
++        arrays = []
++        for key in old_npz.files:
++            a, b = old_npz[key], new_npz[key]
++            assert a.shape == b.shape == (2000,)
++            assert np.isfinite(a).all() and np.isfinite(b).all()
++            arrays.append({"key": key, "exact_equal": bool(np.array_equal(a, b)),
++                "max_absolute_difference": float(np.max(np.abs(a - b))), "all_finite": True})
++        result["raw_statistic_array_comparisons"] = arrays
++        for drive, entry in old4.items():
++            for model, old_model in entry["models"].items():
++                new_model = new4[drive]["models"][model]
++                safe = f"{drive}__{model.replace(' ', '_').replace('=', '').replace('(', '').replace(')', '').replace('.', 'p')}"
++                for metric, suffix, threshold_key in [("delta", "delta", "delta_crit"), ("T", "Tres", "T_crit")]:
++                    counts = []
++                    for data, json_entry, model_entry in [(old_npz, entry, old_model), (new_npz, new4[drive], new_model)]:
++                        a = data[safe + "__" + suffix]
++                        k = int(np.count_nonzero(a > json_entry[threshold_key]))
++                        assert abs(model_entry["rej_" + metric + "_pct"] - 100 * k / len(a)) < 1e-12
++                        ci = binomtest(k, len(a)).proportion_ci(.95, method="exact")
++                        expected = [100 * ci.low, 100 * ci.high]
++                        reported = model_entry["rej_" + metric + "_ci95"]
++                        assert len(reported) == 2
++                        assert max(abs(a - b) for a, b in zip(expected, reported)) < 1e-8
++                        checked_cis += 1
++                        counts.append(k)
++                    result["rate_comparisons"].append({"drive": drive, "model": model, "metric": metric,
++                        "n": 2000, "old_count": counts[0], "new_count": counts[1],
++                        "changed": counts[0] != counts[1],
++                        "old_rate_pct": old_model["rej_" + metric + "_pct"],
++                        "new_rate_pct": new_model["rej_" + metric + "_pct"],
++                        "old_ci_pct": old_model["rej_" + metric + "_ci95"],
++                        "new_ci_pct": new_model["rej_" + metric + "_ci95"]})
++    assert len(result["rate_comparisons"]) == 28 and checked_cis == 56
++    result["changed_rate_cells"] = sum(row["changed"] for row in result["rate_comparisons"])
++    result["rate_ci_checks_passed"] = checked_cis
++    result["figure1_shared_data_exactly_unchanged"] = originals[names[1]]["fig1_data"] == repaired[names[1]]["fig1_data"]
++    result["figure2B_bar_heights_exactly_unchanged"] = all(
++        row["old_rate_pct"] == row["new_rate_pct"] for row in result["rate_comparisons"] if row["metric"] == "T")
++    result["optimizer_failure_trials"] = {
++        drive: {"null_calibration": entry.get("null_optimizer_failure_trials"),
++                "models": {name: model.get("optimizer_failure_trials") for name, model in entry["models"].items()}}
++        for drive, entry in new4.items()}
++    result["input_sha256"] = {label: {name: hashlib.sha256((directory / name).read_bytes()).hexdigest()
++        for name in names + ["table2_raw_trials.npz"]}
++        for label, directory in [("original", original_dir), ("repaired", repaired_dir)]}
++    result["scope"] = "Fixed seeded finite design. Individual binomial CIs; delta CIs condition on the realized calibrated threshold. No global optimization, uniform-size, or simultaneous-CI certificate."
++    return result
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--original-results", type=Path, required=True)
++    parser.add_argument("--repaired-results", type=Path, required=True)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    result = compare(args.original_results, args.repaired_results)
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
++    print(json.dumps({"status": "PASS", "rate_ci_checks_passed": result["rate_ci_checks_passed"],
++        "changed_rate_cells": result["changed_rate_cells"],
++        "shared_json_change_counts": {n: len(v["shared_value_changes"]) for n, v in result["shared_json_comparisons"].items()},
++        "optimizer_failure_trials": result["optimizer_failure_trials"]}, indent=2))

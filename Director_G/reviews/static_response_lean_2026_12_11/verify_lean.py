@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the five pinned Lean developments and two deliberate rejection controls.
+"""Replay six pinned Lean developments and three deliberate rejection controls.
 
 This is a source-specific verification driver, not a general Lean parser or a
 replacement for Lean's kernel. It appends axiom queries for every theorem in
@@ -35,6 +35,9 @@ SOURCES = {
     "FixedGapKurtosis.lean": (
         "StaticResponse.FixedGap", 11,
         "e95a0c6e1300d7df0cd946194d5a88334e097b3598e794fbc56fc4ef048e0ed1"),
+    "TailThresholdCertificate.lean": (
+        "StaticResponse.Threshold", 14,
+        "4d5ac5c073151bec7d9e8a5003e92ecfca84203aa5e8c879e750ab1033a53ba4"),
 }
 CONTROLS = {
     "UncertifiedFloorMustFail": (
@@ -51,6 +54,15 @@ example : (-1 : ℝ) ≤ StaticResponse.floorRatio Finset.univ
 example : StaticResponse.TwoPort.sharpBound 0 <
     StaticResponse.TwoPort.csBound 0 := by
   norm_num [StaticResponse.TwoPort.sharpBound, StaticResponse.TwoPort.csBound]
+"""),
+    "RoundedThresholdMustFail": (
+        "TailThresholdCertificate.lean",
+        """
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+example : StaticResponse.Threshold.roundedRatio < (1 / 20 : ℝ) := by
+  norm_num [StaticResponse.Threshold.roundedRatio, StaticResponse.Threshold.taylor,
+    Finset.sum_range_succ, Nat.factorial]
 """),
 }
 
@@ -85,7 +97,7 @@ def main() -> int:
     OUT.mkdir(exist_ok=True)
     summary = {
         "observed_utc": datetime.now(timezone.utc).isoformat(),
-        "scope": "Five exact finite Lean developments; no physical or analytic bridge certification",
+        "scope": "Six exact Lean developments: finite spectral/matrix results and a real-exponential threshold bound; no physical, thermal, Gaussian-regression or global-fit certification",
         "driver_sha256": digest(Path(__file__).read_bytes()),
         "accepted": [], "expected_rejections": [], "status": "IN_PROGRESS",
     }

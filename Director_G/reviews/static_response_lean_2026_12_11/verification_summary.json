@@ -1,7 +1,7 @@
 {
-  "observed_utc": "2026-12-12T04:25:29.706410+00:00",
-  "scope": "Five exact finite Lean developments; no physical or analytic bridge certification",
-  "driver_sha256": "5ba6324b7bb3f087212c2904e4937f99e909ede7fb607f0cdd0df020eca764c6",
+  "observed_utc": "2026-12-12T04:43:35.344979+00:00",
+  "scope": "Six exact Lean developments: finite spectral/matrix results and a real-exponential threshold bound; no physical, thermal, Gaussian-regression or global-fit certification",
+  "driver_sha256": "737303fb8b8931887c39a43465075334295afca147233a7644d7cb0f93d7d45a",
   "accepted": [
     {
       "source": "FiniteSpectralBounds.lean",
@@ -537,6 +537,85 @@
         ]
       },
       "verification_log": ".verification/FixedGapKurtosis.log"
+    },
+    {
+      "source": "TailThresholdCertificate.lean",
+      "source_sha256": "4d5ac5c073151bec7d9e8a5003e92ecfca84203aa5e8c879e750ab1033a53ba4",
+      "theorem_count": 14,
+      "exit_code": 0,
+      "axioms": {
+        "StaticResponse.Threshold.half_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.x_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.term_nonnegative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.taylor_nonnegative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.one_le_taylor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.taylor_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.taylor_monotone_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.taylor_le_exp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.partial28_suffices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.finite_numerator_margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.finite_certificate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.e100_le_exp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.exponential_tail_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "StaticResponse.Threshold.rounded_threshold_finite_above": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "verification_log": ".verification/TailThresholdCertificate.log"
     }
   ],
   "expected_rejections": [
@@ -553,11 +632,18 @@
       "exit_code": 1,
       "result": "Rejected with an unsolved False goal",
       "verification_log": ".verification/StrictEndpointMustFail.log"
+    },
+    {
+      "control": "RoundedThresholdMustFail",
+      "source": "TailThresholdCertificate.lean",
+      "exit_code": 1,
+      "result": "Rejected with an unsolved False goal",
+      "verification_log": ".verification/RoundedThresholdMustFail.log"
     }
   ],
   "status": "PASS",
   "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
   "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
   "manifest_sha256": "cbb1b52d5d2e270d3789f91fb668e42f19594c07bca51d3c193ae7e2df173e7c",
-  "accepted_theorem_count": 98
+  "accepted_theorem_count": 112
 }

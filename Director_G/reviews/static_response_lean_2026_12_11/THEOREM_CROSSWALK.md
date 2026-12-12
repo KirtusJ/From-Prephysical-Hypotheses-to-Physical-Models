@@ -1,6 +1,6 @@
 # Exact statements, manuscript correspondence, and unproved bridges
 
-The five Lean sources contain 98 theorem declarations, including auxiliaries. The following is a semantic crosswalk, not a claim that the entire manuscript has been formalized.
+The five main static-response Lean sources contain 98 theorem declarations, including auxiliaries. A sixth source adds 14 declarations for the separate [threshold follow-up](THRESHOLD_FOLLOWUP.md), giving 112 in the integrated check. The following is a semantic crosswalk, not a claim that the entire manuscript has been formalized.
 
 ## 1. Finite spectral moments and curvature
 
