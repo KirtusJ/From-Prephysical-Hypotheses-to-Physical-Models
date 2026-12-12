@@ -4,7 +4,7 @@ from pathlib import Path
 from shutil import copyfile
 def require(ok,label):
     if not ok:raise RuntimeError(label)
-def run(ml):
+def run(ml, binary=False):
     home=Path(__file__).resolve().parent
     ml=Path(ml).resolve()
     rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ml,text=True).strip()
@@ -20,7 +20,7 @@ def run(ml):
             return r.stdout.strip()
         result['lean']=lean(['--version'])
         require('4.19.0' in result['lean'],'Lean pin')
-        for name,n in [('HalfLoss',6),('OddRead',16)]:
+        for name,n in [('HalfLoss',6),('BinaryPointer',12) if binary else ('OddRead',16)]:
             src=tmp/(name+'.lean')
             copyfile(home/src.name,src)
             args=['--root='+td]
@@ -32,5 +32,5 @@ def run(ml):
             result[name]=dict(sha256=hashlib.sha256(src.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
                               axioms={k:v.split(', ') for k,v in rows})
             print(name,n,'ok',flush=True)
-    Path('check_odd.json').write_text(json.dumps(result,indent=2)+'\n')
-if __name__=='__main__':run(sys.argv[1])
+    Path('check_binary.json' if binary else 'check_odd.json').write_text(json.dumps(result,indent=2)+'\n')
+if __name__=='__main__':run(sys.argv[1], '--binary' in sys.argv[2:])
