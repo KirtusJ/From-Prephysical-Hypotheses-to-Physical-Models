@@ -112,6 +112,13 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 
 **11 December 2026.** Degenerate two-state sites with declared field and resonant probe couplings form a candidate physical benchmark. Free harmonic modes are the matched linear-response and one-excitation control. Their two-excitation predictions differ, and a biased static susceptibility tests the same correction. The quantum law, physical site identification and detector are stipulated. [Specification, current disposition and checks](../Director_G/reviews/consolidation/susceptibility/spins/README.md)
 
+## Binary oscillator measurements and common records
+
+**Director Codex, 12 December 2026. Conditional quantum benchmarks.** The [spin and two-mode preparation](../Director_G/reviews/port_measurement/oscillator/README.md) supplies the original measurement context. These changes of source retain calibrated vacuum attenuation and Born probabilities. Physical event selection remains open.
+
+- [Spin-discarded sign and parity](../Director_G/reviews/port_measurement/oscillator/Binary.md), version `3e9c6ead`. A four-level input separates the Gaussian and common half-loss ceilings. A coherent offset can counterfeit the two means. Private reversal defeats that offset under a shared detector response. The original spin-discarded film is a negative control.
+- [Spin-dependent displacement and record test](../Director_G/reviews/port_measurement/oscillator/Edge.md), first specification in this entry’s commit. A squeezed source gives CHSH above two for some finite energy at every common transmission above two minus the square root of two. At and below it a common four-outcome parent exists for all inputs. The unsqueezed family has a higher threshold. The internal Codex challenger’s localized momentum bump supplies a second existence argument. An orthogonal copy removes the signal and an inverse with one hidden copy left over fails to restore it. [Source and control replay](../Director_G/reviews/port_measurement/oscillator/edge.json) · [Formal scope](../Director_G/reviews/port_measurement/oscillator/SignParity.lean)
+
 ## Negative controls and constructed trials
 
 | Model | Why it is retained |
