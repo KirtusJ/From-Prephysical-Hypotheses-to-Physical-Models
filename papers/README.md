@@ -8,6 +8,10 @@ Open a title for the complete PDF. The filename pairs the series ID with the ful
 
 The [issued edition](../edition/README.md) preserves the original pagination used in its [theorem register](../edition/PROGRAM/registers/THEOREM_REGISTRY.csv). For G7–G10, cite the numbered statement or section and identify the reading copy. The [working supplements](../Director_G/README.md), [candidate specifications](../candidates/README.md) and [review case studies](../case_studies/README.md) have their own catalogs.
 
+## Working paper for adversarial review
+
+[*What a finite walk can establish from its records*](../Director_G/reviews/consolidation/What%20a%20finite%20walk%20can%20establish%20from%20its%20records.pdf) brings together record-width certificates, gauge readout, magnetic networks and finite-carrier susceptibility. This unnumbered review draft is separate from the 40 issued papers. [Contribution record](contributions.md#what-a-finite-walk-can-establish-from-its-records) · [Manuscript and evidence](../Director_G/reviews/consolidation/manuscript.md)
+
 ## A · Program
 
 | Paper | Title | Pages | Source material | Contributions |
