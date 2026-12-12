@@ -25,6 +25,8 @@ For a nonpositive lower purity bound use the trivial cap 1. Claim single-copy ge
 
 The susceptibility construction answers an inverse problem under a stated Lorentz law and a calibrated field. Lean verifies a continuum of lossless witnesses, a fresh PCP-OS rational sum checks 93 plotted readings, and an independent symbolic finite-damping example preserves the complex probe readings. The all-finite-probe damped assertion has a written residue proof. The gap bound is a positive control. [Susceptibility review](susceptibility/README.md)
 
+The ramp review uses attained and limiting spectral witnesses, a two-sided truncation bound, guest time integration at three resolutions, and a separate analytic readout. The reciprocal classical swap control reproduces the one-pulse energy counts and fails the two-pulse comparison without memory. Numerical discrepancies refer to model replay. [Protocol and controls](susceptibility/ramp/README.md)
+
 The Track 20 reconstruction was made from the inline text. The full ring enumeration, partial traces and supplied table arithmetic were checked independently of its missing simulation script. System–reference recovery and a witness on all fragments give different conclusions. A partially observed, uncontrolled source cannot inherit the biseparable threshold from an implicit tensor factorization. [Entanglement and access review](track20/README.md)
 
 ## Source identities and exposure
