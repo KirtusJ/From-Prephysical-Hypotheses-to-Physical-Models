@@ -1,0 +1,17 @@
+NOTES chal_z610_1 (2026-12-11)
+CONTROL: H=[[1,1],[1,-1]]; H*H = [[2,0],[0,2]] = 2I (checked in program as P0).
+Pen analysis before running:
+- Column count d follows from A*A=dI: diag entry = number of unit-modulus nonzeros in the column. Square matrix => AA*=dI too.
+- Thm B: ||C_x r0||^2 = d_r; Cauchy-Schwarz equality <=> equal vectors; blocks P_x rho P_y disjoint. Looks right.
+- Thm A part 2 needs distinct registers (a second instrument on the same register moves its law). Expect P3 to fail.
+- d_r^m needs all instruments of one degree (else product of degrees).
+- Needs walker steps not to read registers (A tensor I).
+run1 (python3 chal.py) killed after ~6 min: sympy enumeration of 5^9 3x3 matrices in P6 too slow; no result file written. Rewriting P6 with Python complex-int pairs (Gaussian ints as integer tuples).
+run2: timeout 500 python3 -u chal.py > run2.log ; exit 0. result_chal.txt written (open mode 'x').
+- hyp walker d3Z4 FAIL: checker failure (isclass uses expand, not simplify; omega powers unsimplified). Follow-up check with simplify: see below. Kept.
+- P3 FAIL as expected: a second walker-controlled instrument on the SAME register moves its count law [1,1,0,0] -> [0,0,2,2]. Theorem A part 2 needs distinct registers. Random 2-state probe found no change (0/8): degree-2 coin on 2 states is full support, so law always uniform - weak probe.
+- P8 FAIL as expected: (x,c)-controlled instrument is not given by the x-only formula. Out of scope of statement (control on x only), but the statement's P_x must become P_{(x,c)}.
+- P7 PASS: superposed normalised r0 also works (outside stated sharp start).
+- P9 PASS: formula holds for reduced rho with walker entangled with earlier register.
+True
+(above: d=3 Fourier coin F*F=3I with rewrite(cos); hypothesis of d3Z4 walker holds; the run2 FAIL is the checker's)

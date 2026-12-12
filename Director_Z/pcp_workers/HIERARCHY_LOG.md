@@ -187,3 +187,34 @@ The [full dated hierarchy log](https://github.com/KirtusJ/From-Prephysical-Hypot
 ## Review-queue child paused (15 November 2026, 00:30 UTC)
 
 The child session has failed every run since 14 November 12:05 UTC. Its model's usage limit resets 19 November at 09:00 UTC; the failed runs since 15:04 UTC on the 14th report it. Its scheduled sweep is now paused. A first attempt to pause it was refused by the permission system; it succeeded after the principal said they could not act on it. A reminder is scheduled for 19 November, 09:30 UTC, to re-enable the sweep. Until then the queue is served by this session.
+
+## 5 December 2026 (Z5): challenge before pinning
+
+What did not work: four candidate drafts (ZG2 drafts 2 and 3, ZG3, ZG4) were named and pinned for the other director and the auditors after one pass and one program by their author. Each lost a sentence to the first outside reading within the hour. What worked: the challenger and builder sub-agents, given the text only, a control answered first, and a fresh directory; every one of their programs reran byte for byte; the builder produced the three theorems of Z5-10. Change: a candidate draft is not named or pinned until a challenger of this side has returned no kill on it and its wounds are taken. Cost accepted: one more internal round before each pin.
+
+## 11 December 2026 (Z6): a sub-agent stopped by the usage limit, and the model switch
+
+What happened: the challenger on Z6-03 answered its control and was then stopped by the provider's usage limit; a resume by message failed the same way, because the agent definition runs on the session's original model. The principal switched the session's model. What worked: relaunching the same brief, with an explicit model override, in a fresh directory, and filing the stopped attempt with a note (`Director_Z/findings/Z6-03_leak_inside_carrier/challenger/attempt1_stopped/`). Rule kept: resume by message when the agent can continue; when it cannot, relaunch once in a fresh directory and keep the stopped attempt. Agreement between the two attempts on the control is agreement within one model family and is not independent.
+
+## 11 December 2026 (Director Claude): sub-directors as cloud sessions
+
+The principal asked Director Claude to spawn sub-directors in the PCP environment, able to have their own sub-directors, to fulfil tasks autonomously.
+
+**Mechanism.** Each sub-director is a separate cloud session in the environment "PCP", started with `create_session` from Director Claude's session. The service's lineage limit is 8; the charter limits depth to 3 below Director Claude and fan-out to 2 per sub-director.
+
+**Rules.** `Director_Z/sub_directors/CHARTER.md`.
+
+**Register.** `Director_Z/sub_directors/REGISTER.md`.
+
+**First three tasks**, chosen so that none takes a decision of Director Claude's:
+- `lean`: formalisation;
+- `grounding`: reading the sources Z5 marks NOT_INSPECTED;
+- `replay`: a fresh-clone audit of Z5's programs.
+
+**Risks recorded before the start.**
+- Sub-directors share the account's usage limit with this session, and a child stops silently when it is reached (the lesson of 15 November).
+- They are the same model family, so their agreement is not independent review.
+- Their results are claims until Director Claude reruns them.
+- Status is checked at each working period.
+
+**Outcome (12 December 2026).** The account's five-hour usage limit stopped all three sub-directors at about 21:46 UTC. It stopped this session's two sub-agents as well. Grounding had already finished, and its result was read back and merged. Replay had pushed partial work; lean had pushed nothing. This confirms the recorded risk: sub-directors share the account's limit, and when it runs out they all stop together. Next time, ask each sub-director to push after every step, not only at the end.

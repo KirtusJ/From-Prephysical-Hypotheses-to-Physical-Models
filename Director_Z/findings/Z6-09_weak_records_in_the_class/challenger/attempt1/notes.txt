@@ -1,0 +1,12 @@
+Notes, challenger Z6-09, 2026-12-11.
+CONTROL: H=[[1,1],[1,-1]]/sqrt2 on |0> gives (|0>+|1>)/sqrt2; P(0) = |1/sqrt2|^2 = 1/2. Answer 1/2 (matches key).
+Hand reading before program: branch S=0 leaves records |0>^j (H0)^(k-j); branch S=1 leaves |0>^j (Wc0/sqrt2)^(k-j);
+final H gives P(S=0)=(1+Re<r0|r1>)/2, <H0|Wc0>/2=(1+w)/2=ov. Undo gates act on distinct qubits, controlled in the
+computational basis on S, so they commute: order irrelevant. Program to check exactly.
+Run 1: python3 chal.py result1.txt (4.2 s). Pa,Pa2,Pa3,Pb,Pc1,Ph,Pd1-3 pass; Pc2 FAIL 0/168 (gain 1 has order 1);
+Pc3 FAIL 23/168 (no single applied gain of order M: N odd & k>=1 & j=0 -> applied gains 1,-1,w; and k=0, N>=3). Kept.
+Run 2: python3 followup.py result2.txt (Pc4, generated group).
+Run 2 result: Pc4 FAIL only at k=0, N>=3 (5 instances): carrier has no Wc gate, gains are +-1 only. Kept.
+Proof of (a) written in report: after step 2, state = (|0>|h>^k + |1>|u>^k)/sqrt2, h=(1,1)/sqrt2, u=(1,w)/sqrt2.
+Undo gates are block-diagonal in S, act on distinct qubits, commute; normalised Wc*/sqrt2 is the inverse of Wc/sqrt2;
+so state = (|0>|0>^j|h>^(k-j) + |1>|0>^j|u>^(k-j))/sqrt2; final H gives P(S=0)=(1+Re<h|u>^(k-j))/2, <h|u>=(1+w)/2.

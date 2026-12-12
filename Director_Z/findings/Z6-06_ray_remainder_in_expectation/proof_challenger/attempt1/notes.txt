@@ -1,0 +1,10 @@
+notes Z6-06 proof challenger attempt1, 2026-12-11
+step0: control answered by hand: f conj(c) = -i |M_ba|^2. Hand check of steps 0-10 done before any run (see report).
+step1: run: cd /home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/Z6-06_ray_remainder_in_expectation/proof_challenger/attempt1 && timeout 175 python3 check.py run1_seed1.txt 1
+step2: check2.py = check.py with smaller Phi and family S C S C2 (diff printed in session). run: cd /home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/Z6-06_ray_remainder_in_expectation/proof_challenger/attempt1 && timeout 175 python3 check2.py run2_seed2.txt 2
+step3: inspect exact values of near-1 ratios: grep -E 'Oxy|c\|/|Q1 ' run*.txt
+step3 result: ratios printed as 1 are |c|/(K1/g) and |O_xy|/(K1 Phi); they pass at tol 1e-3. Both bounds are sharp because |M_ba| reaches K1. Q1 K1 = sup||U'||/g holds to 1e-5 for every symbol tested.
+run1 (seed 1): 4 symbols (the example plus 3 diag C; 3 tried, 3 qualified), Phi/Phi0 in {1, 1/2, 1/4}; 24 predicates, all PASS; 7.4 s.
+run2 (seed 2): 6 symbols (the example plus 5; 5 tried, 5 qualified), Phi/Phi0 in {1/8, 1/32, 1/128}, stopped at t <= 1500; all PASS; 49 s.
+No failed predicates. Worst |rho|/(Cb Phi) = 1.5e-3, so Cb is about 700 times too large.
+sha256: check.py 751074935d5b..., check2.py d645d9d0add7..., run1_seed1.txt 53382e3dc0ea..., run2_seed2.txt 056325d65402...

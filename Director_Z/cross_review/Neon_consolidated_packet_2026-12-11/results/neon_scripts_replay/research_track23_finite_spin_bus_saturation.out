@@ -1,0 +1,31 @@
+=== PART 1: EXACT INDEPENDENT CROSS-CHECK OF CODEX'S BELL-EXCHANGE EQUATIONS ===
+  k=1.0, p=0.5  : S = 2.414214 (1+sqrt(2) = 2.414214)
+  k=0.8, p=0.5  : S = 1.971371 (codex: 1.971371)
+  k=0.8, p*=opt : p* = 0.225436 (codex: 0.225436), S* = 2.059231 (codex: 2.059231)
+  Per-launch independent erasure threshold: eta_c = 4/(3+sqrt(2)) = 0.90616368, S(eta_c) = 2.000000000000 (EXACT!)
+
+=== PART 2: TRACK 23 — FINITE N-SITE TWO-STATE BUS vs HARMONIC OSCILLATOR ===
+
+--- A. Collective Dicke N-Qubit Bus: 1-Exc Agreement vs 2-Exc & Thermal Saturation ---
+  N= 1: g1=1.0000, g2/sqrt(2)=0.000000 | 1-exc k_vac=1.000000 | 2-exc |<110|U|110>|^2=1.000000 (osc=1.000000)
+  N= 2: g1=1.0000, g2/sqrt(2)=0.707107 | 1-exc k_vac=1.000000 | 2-exc |<110|U|110>|^2=0.134595 (osc=1.000000)
+  N= 4: g1=1.0000, g2/sqrt(2)=0.866025 | 1-exc k_vac=1.000000 | 2-exc |<110|U|110>|^2=0.491207 (osc=1.000000)
+  N= 8: g1=1.0000, g2/sqrt(2)=0.935414 | 1-exc k_vac=1.000000 | 2-exc |<110|U|110>|^2=0.655865 (osc=1.000000)
+  N=16: g1=1.0000, g2/sqrt(2)=0.968246 | 1-exc k_vac=1.000000 | 2-exc |<110|U|110>|^2=0.727091 (osc=1.000000)
+
+--- B. Thermal Saturation (N=1, 2, 4, 8 Dicke Bus vs Harmonic Oscillator, t_swap=pi/sqrt(2)) ---
+  beta=10.0 (T/w0=0.10): | N=1: chi=1.000, k_01=1.000 | N=2: chi=1.000, k_01=1.000 | N=4: chi=1.000, k_01=1.000 | N=8: chi=1.000, k_01=1.000
+  beta= 2.0 (T/w0=0.50): | N=1: chi=0.762, k_01=1.000 | N=2: chi=0.851, k_01=0.930 | N=4: chi=0.922, k_01=0.882 | N=8: chi=0.961, k_01=0.873
+  beta= 1.0 (T/w0=1.00): | N=1: chi=0.462, k_01=1.000 | N=2: chi=0.575, k_01=0.853 | N=4: chi=0.726, k_01=0.688 | N=8: chi=0.855, k_01=0.649
+  beta= 0.5 (T/w0=2.00): | N=1: chi=0.245, k_01=1.000 | N=2: chi=0.320, k_01=0.816 | N=4: chi=0.453, k_01=0.541 | N=8: chi=0.640, k_01=0.424
+
+--- C. 1D Uniform Local N-Site XX Spin-Chain Bus at T=0 (1-Excitation Dispersion vs Codex k > 1/sqrt(2) Bound) ---
+  N= 2 sites: k_max=1.000000 (at t= 7.85) | S(p=0.5)=2.4142 | opt p*=0.5000 -> S*=2.414214 [VIOLATES (>2)]
+  N= 3 sites: k_max=1.000000 (at t= 6.66) | S(p=0.5)=2.4142 | opt p*=0.5000 -> S*=2.414213 [VIOLATES (>2)]
+  N= 4 sites: k_max=0.972749 (at t= 2.81) | S(p=0.5)=2.3492 | opt p*=0.4670 -> S*=2.350914 [VIOLATES (>2)]
+  N= 5 sites: k_max=0.942387 (at t= 3.38) | S(p=0.5)=2.2784 | opt p*=0.4299 -> S*=2.286059 [VIOLATES (>2)]
+  N= 6 sites: k_max=0.911587 (at t= 3.94) | S(p=0.5)=2.2086 | opt p*=0.3910 -> S*=2.226149 [VIOLATES (>2)]
+  N= 7 sites: k_max=0.882017 (at t= 4.50) | S(p=0.5)=2.1433 | opt p*=0.3519 -> S*=2.174112 [VIOLATES (>2)]
+  N= 8 sites: k_max=0.854156 (at t= 5.04) | S(p=0.5)=2.0834 | opt p*=0.3127 -> S*=2.130054 [VIOLATES (>2)]
+  N= 9 sites: k_max=0.828113 (at t= 5.58) | S(p=0.5)=2.0288 | opt p*=0.2730 -> S*=2.093422 [VIOLATES (>2)]
+  N=10 sites: k_max=0.803840 (at t= 6.12) | S(p=0.5)=1.9791 | opt p*=0.2323 -> S*=2.063551 [VIOLATES (>2)]

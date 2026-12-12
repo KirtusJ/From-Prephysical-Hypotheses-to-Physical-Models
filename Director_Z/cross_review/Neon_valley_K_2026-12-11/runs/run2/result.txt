@@ -1,0 +1,11 @@
+N1 shift series residual 0; ratio series residual 0: PASS
+N2 P/theta^2 column from Neon's own P column: PASS
+  G6 checker K=q=theta=0.40, width 0.04 theta: 0.00156756151; Neon printed 0.001567562
+  G6 checker K=q=theta=0.20, width 0.04 theta: 0.00203871591; Neon printed 0.002038716
+  G6 checker K=q=theta=0.10, width 0.04 theta: 0.000851384631; Neon printed 0.000851385
+  G6 checker K=q=theta=0.05, width 0.04 theta: 0.000265830063; Neon printed 0.000265830
+N3 Neon's sim column = G6's checker output: PASS
+  theta=0.40: width .04t 0.00156756151, .02t 0.00156725076, extrapolated 0.00156714718, Neon central 0.001567133, |diff| 1.42e-08, width change 3.11e-07
+  theta=0.20: width .04t 0.00203871591, .02t 0.0020401349, extrapolated 0.00204060789, Neon central 0.002040601, |diff| 6.89e-09, width change 1.42e-06
+N4 zero-width extrapolation agrees with Neon's central values within the width change: PASS
+N5 G6's K=0 relation residual 0 (expected 0); Neon's identity read with F = cot delta, residual (-h*sin(omega) + (h*sin(omega)*cos(theta) + sin(theta)**2*cos(q))*cos(theta)**3 - I*sin(q)*sin(theta)**2*cos(theta)/tan(omega))/(sin(q)*cos(theta)**3) (non-zero => F is not cot delta; the F -> delta map is needed)

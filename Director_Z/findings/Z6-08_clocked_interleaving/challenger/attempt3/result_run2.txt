@@ -1,0 +1,34 @@
+argv: ['challenge.py', '/tmp/claude-0/s/848288062034/scratchpad/z608_thm3_challenge/result_run2.txt'] seed 20261211
+PRED C-i      PASS 
+EDGE T1*T1 diagonal (order x,y,a,b): ["K('1/2', '0', '0', '0')", "K('1/2', '0', '0', '0')", "K('0', '0', '0', '0')", "K('1', '0', '0', '0')"] offdiag zero: False -> for d1 != d2, A*A = d1 T1*T1 + d2 T2*T2 on the clock, scalar only if T1*T1 scalar
+  start x ticks 0..8: [[('x', 0)], [('a', 1), ('b', 0)], [('x', 1), ('y', 1)], [('a', 2)], [('y', 2)], [('a', 3), ('b', 2)], [('x', 3), ('y', 3)], [('b', 3)], [('x', 4)]]
+  start y ticks 0..8: [[('y', 0)], [('a', 1), ('b', 0)], [('x', 1), ('y', 1)], [('b', 1)], [('x', 2)], [('a', 3), ('b', 2)], [('x', 3), ('y', 3)], [('a', 4)], [('y', 4)]]
+  start a ticks 0..8: [[('a', 0)], [('y', 0)], [('a', 1), ('b', 0)], [('x', 1), ('y', 1)], [('b', 1)], [('x', 2)], [('a', 3), ('b', 2)], [('x', 3), ('y', 3)], [('a', 4)]]
+  start b ticks 0..8: [[('b', 0)], [('x', 1)], [('a', 2), ('b', 1)], [('x', 2), ('y', 2)], [('a', 3)], [('y', 3)], [('a', 4), ('b', 3)], [('x', 4), ('y', 4)], [('b', 4)]]
+PRED C-ii     PASS starts 4, n 0..48
+PRED C-per    PASS 
+PRED C-iii    PASS n 0..48
+PRED Cor5     PASS 4 starts, n 0..48
+  C-iv pair done: Hline x Hline (non-periodic, normalized) n 0..9
+  C-iv pair done: Ciline(d=2,complex) x Hring3 n 0..9
+  C-iv pair done: C5line(d=5,complex) x Hline(d=2), d1!=d2 n 0..8
+  C-iv pair done: random 3x3 x random 4x4 Gaussian-integer (no A*A=dI) n 0..12
+  C-iv pair done: nilpotent 3x3 x shift*(1+i) n 0..12
+  C-iv pair done: Hline x Ciline, NON-sharp starts n 0..7
+PRED C-form   PASS 
+PRED C-iv     PASS tables 1008 kinds {'zero': 685, 'rank1': 323, 'higher': 0}
+PRED K-ctl    PASS one-state clock n=1 kind=higher
+EDGE superposed clock start (x+a)/sqrt2, Hline x Hline, n 0..6: tables of higher rank at []
+PRED D        PASS k 0..32, G=True extreme=True
+EDGE (not claimed) start rail 1: G up to 32 = True, extreme (-k, rail1) non-zero and new = True
+  T3 n=0  G-qualifying factors: ['C25line', 'C5line', 'Ciline', 'H2x2', 'Hline', 'Hline_r1', 'Hring3', 'Hring4', 'Hring5', 'Hring7', 'ident', 'shift', 'shift_x(1+i)', 'swap']
+  T3 n=1  G-qualifying factors: ['C25line', 'C5line', 'Ciline', 'H2x2', 'Hline', 'Hline_r1', 'Hring3', 'Hring4', 'Hring5', 'Hring7', 'shift', 'shift_x(1+i)', 'swap']
+  T3 n=2  G-qualifying factors: ['C25line', 'C5line', 'Ciline', 'Hline', 'Hline_r1', 'Hring3', 'Hring4', 'Hring5', 'Hring7', 'shift', 'shift_x(1+i)']
+  T3 n=3  G-qualifying factors: ['C25line', 'C5line', 'Ciline', 'Hline', 'Hline_r1', 'Hring4', 'Hring5', 'Hring7', 'shift', 'shift_x(1+i)']
+  T3 n=4  G-qualifying factors: ['C25line', 'C5line', 'Ciline', 'Hline', 'Hline_r1', 'Hring7', 'shift', 'shift_x(1+i)']
+T3 instances (n, factor1, factor2): total 980, (G)-qualifying 650; coefficient vectors tested on qualifying 13668 (of which >=3 counts: 6580)
+PRED T3-fwd   PASS failures 0 []
+PRED T3-conv  PASS failures 0 []
+PRED T3-step  PASS failures 0
+T3-info non-qualifying: 6123 of 19260 vectors with >=2 counts gave zero/rank-one W
+SUMMARY {'C-i': True, 'C-ii': True, 'C-per': True, 'C-iii': True, 'Cor5': True, 'C-form': True, 'C-iv': True, 'K-ctl': True, 'D': True, 'T3-fwd': True, 'T3-conv': True, 'T3-step': True}

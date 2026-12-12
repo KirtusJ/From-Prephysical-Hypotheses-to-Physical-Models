@@ -1,0 +1,43 @@
+==============================================================================
+PART 1: SINGLE-VALLEY TRIANGULAR HELICAL NETWORK QCA (3x3)
+        Universal Dirac Speed v_D = 1/2 & Pure Chiral Flat-Band Caging
+==============================================================================
+            Coin / gamma |    P_fwd |    P_def |  v_D (Gamma) |   v_D (K-pt) | err vs 1/2
+--------------------------------------------------------------------------------------
+      mu_3 equal (2pi/3) |  0.33333 |  0.33333 |   0.50000007 |          nan |   7.22e-08
+        mu_2 Grover (pi) |  0.11111 |  0.44444 |   0.50000000 |          nan |   1.27e-11
+             mu_4 (pi/2) |  0.55556 |  0.22222 |   0.50000013 |          nan |   1.25e-07
+             mu_6 (pi/3) |  0.77778 |  0.11111 |   0.50000022 |          nan |   2.16e-07
+          generic (1.23) |  0.70411 |  0.14795 |   0.50000018 |          nan |   1.77e-07
+
+Pure chiral-deflection flat-band limit (S_chiral: 0->1->2->0):
+  Max ||W_K(k)^3 - I_3|| over 25x25 BZ grid: 1.431e-15 (3 exact flat bands at 0, +-2pi/3!)
+
+==============================================================================
+PART 2: TWO-VALLEY HELICAL NETWORK (6x6) — CO-FLOW VS. VALLEY-COUNTERFLOW
+        Exact Magic Intervalley Angle eta* = pi/4 (mu_8 / 50:50 Valley Mixer)
+==============================================================================
+ delta_v |      eta |  v_charge (FD) | v_charge (exact) |  v_valley (FD) |       diff
+----------------------------------------------------------------------------------
+  0.4000 |   0.0000 |   0.5000000722 |     0.5000000000 |   0.4999999277 |   7.22e-08
+  0.4000 |   0.2000 |   0.4472136442 |     0.4472135955 |   0.4999999407 |   4.87e-08
+  0.4000 |   0.4000 |   0.3535533882 |     0.3535533906 |   0.4999999667 |   2.36e-09
+  0.2000 |   0.4000 |   0.2236067752 |     0.2236067977 |   0.4999999863 |   2.26e-08
+  0.0000 |   0.4000 |   0.0000000528 |     0.0000000000 |   0.5000000177 |   5.28e-08
+  0.0000 |   0.7854 |   0.0000001251 |     0.0000000000 |   0.5000000417 |   1.25e-07
+
+==============================================================================
+PART 3: REAL-SPACE 2D LATTICE (L=24 -> 1,728 / 3,456 STATES) VERIFICATION
+==============================================================================
+Real-space 2D unitarity check (L=24, dim=1728): |norm - 1| = 2.220e-16
+Chiral flat-band caging (30 ticks = 10 periods):
+  Max probability outside 3-node AB triangle: 8.882e-15
+  Exact 30-tick revival ||psi(30) - psi(0)||: 9.805e-15
+
+Real-time 2D band-projected Dirac wavepacket (L=96, k0=(0.35,0), sigma_k=0.09, T=15):
+  Measured velocity (v_x, v_y) = (+0.57655949, -0.00000018)
+  Exact Bloch v_g(k0)          = (+0.58559809, +0.00000000) | diff = 9.039e-03
+  Exact k-averaged <v_g(k)>    = (+0.57663676, +0.00000000) | diff = 7.728e-05
+Adverse control (C_3-broken coin): (v_x, v_y) = (+0.264857, -0.193241) (isotropy/Dirac speed broken!)
+
+ALL TRACK 14 CHECKS PASSED.

@@ -1,0 +1,15 @@
+ZG4 draft 0 challenger notes (zg4_chal1). Inputs read: FORM.md, README.md only.
+STEP 0 (control, answered before any run, by reading G2/Y1 of the text): site-0 weight after TICK^8 from (0,+1), V=pi x/4, is stated as 226/256; to be recomputed exactly by my own program (predicate C0).
+STEP 1 (hand analysis before program):
+- Y4 iff: t=1 gives weights B1*q + [r(y-1)-r(y+1)]/2; equality with count forces r 2-periodic; |r_x|<=q_x summable => r=0. Per-t reading: B_{t-1}*r 2-periodic and summable => 0 => cos^{t-1}(k) rhat(k)=0, rhat continuous => r=0. Holds under both readings on the line.
+- Y5: after each S the bit equals parity of number of minus-steps = function of x - x0 alone, so no which-path info beyond x; holds for all V, any rail state on a single site.
+- Sign of r-term in Y4 depends on rail ordering of H (not stated in section 1).
+- Y7 "a bit" does not say record bit; candidate counterexample: ACT(1), WRITE(1,[a=-1]) with bit 1 in |+>.
+STEP 2 run 1: python3 chal.py 20261205 result_run1.txt (exit 0). C0 control 226/256 PASS exact. Y1,Y2,Y3,Y4(std),Y5,Y6 all pass.
+ Y4 with H in rail order (-1,+1): formula fails 240/240, opposite sign passes 240/240 -> convention gap (section 1 does not fix order). 226/256, 118/256, Y6 insensitive.
+ Y7a2: non-record bit at 1: Y2a holds UNflipped 50/50; flipped 0/50 -> "a bit" must mean a record bit.
+ Y7b2: non-record bit in |+>: WRITE changes position weights ({1:1} vs {-1:.5,1:.5}) -> "a WRITE into it changes nothing" false unless the WRITE is a record.
+ Y7b3: instance with record bit in |+> where Y2a and Y2b both hold -> "Y2 fails" true only as "can fail".
+ Y7b line: Y2b held in 52/60 with |+> record bit: suspicious -> step 3.
+STEP 3 run 2: python3 chal2.py 20261205 result_run2.txt (exit 0). N op validated (118/256). In my random generator the read is position-visible in only 14/60 cases; Y2b holds exactly when not visible (60/60). So my random Y2b tests discriminate in roughly a quarter of cases only. FAILED EXPECTATION KEPT: I expected Y2b to fail in most |+> cases.
+STEP 4 rerun in fresh dir rerun/: both result files byte-identical; overwrite refused (FileExistsError).

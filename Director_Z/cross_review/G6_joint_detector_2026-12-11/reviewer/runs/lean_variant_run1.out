@@ -1,0 +1,8 @@
+'JointDetector.mask_orthogonality' depends on axioms: [propext]
+'JointDetector.graph_cell' does not depend on any axioms
+'JointDetector.one_axis' does not depend on any axioms
+mask_orthogonality : ∀ (s t : List Axis), maskWeight s t = if s = t then 4 ^ s.length else 0
+graph_cell : ∀ (a b c d : Bool),
+  let defect := sgn a * sgn b * sgn c * sgn d - (sgn a + sgn b - 1) * (sgn c + sgn d - 1);
+  defect.natAbs = (4 * (bad a b + bad c d)).natAbs
+exit 0

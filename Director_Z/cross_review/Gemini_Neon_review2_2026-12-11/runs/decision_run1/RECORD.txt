@@ -1,0 +1,11 @@
+Decision of the six-bit CNF (T = 10, vertex law), read back 11 December 2026 after every process had exited.
+CNF: written by programs/check_width10.py (441,785 variables, 1,702,807 clauses); regenerated in a fresh directory byte-identical.
+  sha256 w10b6.cnf       47b33d066fd3295c470b073da07206fc2a1d80ae74228bb835ecfb6db5449e20   (34,659,004 bytes; not filed, regenerate)
+kissat 4.0.4:   kissat -q --time=540 w10b6.cnf                 exit 20, "s UNSATISFIABLE", about 1 minute
+kissat 4.0.4:   kissat -q w10b6.cnf kissat_b6.drat             exit 20, "s UNSATISFIABLE", 51 s wall
+  sha256 kissat_b6.drat  d4018fe7d1e738f815fbde69ce16d57fa774b89cc7a106cd0f4d355d21106b6f   (103,147,282 bytes; not filed)
+drat-trim:      drat-trim w10b6.cnf kissat_b6.drat -t 480      exit 0, "s VERIFIED", 176 s
+                154829 of 1702807 clauses in core; 319517 of 3979637 lemmas in core; 4589 RAT lemmas in core
+CaDiCaL 1.7.3 (/usr/bin/cadical): cadical -t 540 -q w10b6.cnf w10b6.drat   exit 20 (UNSATISFIABLE); its proof was not checked
+Control (same program with B = 7): kissat exit 10, "s SATISFIABLE"; model rebuilt and tested by programs/model_check.py:
+  all 6,632 equations hold in integer sums; fixing present (runs/control_b7_run1/).

@@ -1,0 +1,26 @@
+# Z4 "Add-then-Weigh": Ledger (STIPULATED CANDIDATE, NOT AN ONTOLOGY)
+
+Each row is an attack, its target, who made it, its files and its verdict:
+- **KILL**: ends the candidate.
+- **WOUND**: recorded against the candidate.
+- **HELD**: the attack was carried out and failed.
+- **DISCARDED AT CONSTRUCTION**: a proposed stipulation broken before it entered a draft.
+
+| Row | Date | Target | Attack | By | Files | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | 11 Dec 2026 | proposed G-a: gravity is a linear gain, the same for every walker | Universality of free fall. Two coins (θ = π/4, π/3) from rest give x(50) = 11.60 and 6.93, differing by 40 per cent. The gain shifts quasi-momentum universally (like charge), not acceleration | director | `attacks/D1_free_fall/free_fall.py`, `run1/` (F1) | DISCARDED AT CONSTRUCTION |
+| 2 | 11 Dec 2026 | proposed G-b: gravity is a lapse on quasi-energy, any two-band step | The lapse works in the valley where the zero is set: fall ratio 0.9992 and 0.9967 for θ = 0.05, 0.1. The doubler valley falls the wrong way, 60 and 30 times harder. Quasi-energy is defined only modulo 2π, and the non-lazy steps scanned (0 of 32,761) have no single light valley | director | `free_fall_followup.py` (FF2 to FF4), `one_valley_scan.py` | DISCARDED AT CONSTRUCTION |
+| 3 | 11 Dec 2026 | proposed G-c (A10 + A12): lazy step with one light valley | Existence: 864 of 32,761 lazy pairs. Universality: P = 0.9632 and 0.9567, ray ratios 0.99999. Heavy states fall up (P ≈ −7) | director | `lazy_valley_scan.py`, `lazy_free_fall.py` | HELD at ray level. The prediction "heavy states fall up" is a consequence that could be refuted |
+| 4 | 11 Dec 2026 | run 1 of `free_fall.py`, F3 | My second band was the first band reflected in k | director | `run1/FAILURE_NOTE.txt` | failed predicate kept; the follow-up corrects it |
+| 5 | 11 Dec 2026 | proposed "three dimensions" for A9 | No lazy single-valley step has been constructed or checked in three dimensions. Stipulating one would repeat Z3's empty stipulation | director | none: a decision not to stipulate | DISCARDED AT CONSTRUCTION; draft 0 is one-dimensional |
+| 6 | 11 Dec 2026 | F1 on the recorded world | A register written per tick breaks the strong connectivity that G10 Theorem 5.26 needs. F1's restriction does not cover the recorded world, and A3 is purely stipulated there | director | FORM.md "Not claimed" | WOUND, accepted in draft 0's own text |
+| 7 | 11 Dec 2026 | F5: "A record held in a finite register forgets" | A finite carrier returns: on Z6-04's variant b, U^32 = I, so a finite record is exactly readable again every 32 ticks | GPTAuditor1 (ACR08, PR 322 comment 7619519928); replayed by the director with an own program | Z5-04 Update 31; Z6-04 README | **KILL** (a derived statement refuted as worded) |
+| 8 | 11 Dec 2026 | A10 with A1 and A4: a lazy step with one light valley | The director's existence check used U = diag(e^{-ik},1)R(a)diag(1,e^{ik})R(b) with arbitrary angles, whose arc weights have unequal moduli; that family is outside A1 (unit gains, A*A = d·I). Inside the class (translation-invariant, shifts −1, 0, +1, d = 2 to 6, gains in the 4th, 6th and 8th roots of unity): 0 light valleys among all qualifying carriers (0 of 160 and 256 at N = 4; 0 of 640 and 2,048 at N = 8). Also the literal wording ("small at exactly one k*, at least 0.8 everywhere else") is impossible for a continuous gap | internal challenger (same model family; stopped by the usage limit before its report; its files read by the director; `r2_lazy_carriers.py 4` rerun byte-identical) | `attacks/R2_internal_challenger/r2_*`, `r2b_*` | **KILL** (a stipulation empty on the class the others define, as far as searched; the Z3 lesson a third time) |
+| 9 | 11 Dec 2026 | ANSWERS, arrow of time (ADDED), with its own refutation condition | On a closed board (Hadamard walk on Z_7, four fresh bits) the register entropy grows from the empty start in both time directions: forward 0, 1, 2, 2.5, 2.81; backward 0, 0, 1, 2, 2.5 | internal challenger; `r4_arrow.py` rerun by the director, byte-identical | `attacks/R2_internal_challenger/r4_*` | **KILL** (an ADDED answer refuted by the condition it named) |
+| 10 | 11 Dec 2026 | A8 (joint gains and entanglement), F2, F3 | Joint non-product gain produces Schmidt rank 6 in 3 ticks with the light cone kept; no third-order term (max 4e-15 over 200 triples); full vertex record gives the count (0 of 8 mismatches), while a one-bit record of a predicate does not (expected) | internal challenger; not rerun by the director (as reported from its result files) | `r1_*`, `r3_*` | HELD. Citation note: G8 Proposition 7.1 is stated for undirected simple gain graphs, not A1's digraphs |
+
+All five programs of `attacks/D1_free_fall/` were rerun in fresh directories with byte-identical results (sha256 prefixes 19b66dbf, 0727a69a, de9c2733, 5580d0f7, 1a00895b).
+
+**Closing entry (11 December 2026).** Draft 0 is abandoned by the director on rows 7, 8 and 9, each verified. No repair in place; the name Z4 "Add-then-Weigh" is not reused. See WHY_ABANDONED.md.
+
+**Correction to row 8 (11 December 2026, later).** Downgraded from KILL to WOUND after Z6-07: single valleys exist in the gain class at d = 4 (the searches behind row 8 used thresholds without a basis). Rows 7 and 9 stand.

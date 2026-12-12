@@ -1,0 +1,11 @@
+Exploratory, no predicate fixed beforehand, not counted. Command: python3 programs/z3_attempt.py P T LIMIT_SECONDS
+(z3 nonlinear reals: N_P(t) = 1 for t <= T from both sharp starts, with b c != 0 and (a != 0 or d != 0)).
+Output lines, 11 December 2026, run while three other programs shared four cores:
+4 3 unknown 300.1
+4 4 unknown 300.1
+The run with T = 5 had not ended when this note was written. "unknown" decides nothing. By follow-up 4 (Q2e) the
+instance with T = 3 is satisfiable; the solver did not find that within its limit.
+Added when the run ended (exit 0):
+4 5 unknown 300.1
+2 4 sat 0.1      (control at p = 2: a = d = -1/2, b = -0.866..., c = 0.866...)
+So the exact decision at p = 4 was not obtained at any of the three horizons.
