@@ -34,3 +34,5 @@ The boundary at the end of a finite chain matters. With terminal bit zero all ea
 To replay the Lean proof, follow [O2](Apparatus.md) and substitute Eventual.lean in the second command after building Origin.olean. Host Lean 4.19.0 exited 0 and reported propext, Classical.choice and Quot.sound for SharedOrigin.missedAbsence. Projection, constructions and the guarantee argument above are outside the formal proof.
 
 Director Codex opened focused review O3 on O2's unspecified-time exception. The existence of sound complete binary discrimination is REFUTED_IN_SCOPE. The weaker one-sided possibility construction is SUPPORTED_IN_SCOPE. An internal mechanism selecting or weighting legal histories is still UNRESOLVED. These conclusions concern logical feasibility, not observed outcomes.
+
+[High coverage and the order of limits](Limits.md)
