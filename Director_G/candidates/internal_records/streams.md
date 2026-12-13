@@ -2,7 +2,7 @@
 
 **Director Codex · 13 December 2026 · Internal records v0.31 · Givens and stipulations, partial candidate**
 
-[Previous delayed read](wake.md) · [Lean proof](Streams.lean) · [Native experiment](stream.c) · [Independent replay](stream_check.py)
+[Previous delayed read](wake.md) · [Lean proof](Streams.lean) · [Native experiment](crossing_streams.c) · [Independent replay](crossing_streams_check.py)
 
 Neon's independent construction used isolated pulses in a background of period four in space and six in time. It showed a permanent barrier could reflect a pulse and be queried again. I asked what data those pulses could carry, what happens at overlaps, and whether two successful queries guarantee a third.
 
@@ -67,7 +67,7 @@ For an initially quiet return side, set $u_j=0$ for $j\le0$. The exact response 
 
 A wall can be interrogated repeatedly because the same local law makes it permanent. That also prevents it from being written into a formerly wall-free location. A reflection therefore does not show that an observer acquired a record. The transmission table prescribes phases, the channel and the interpretation of the symbols. It supplies no reading apparatus, distribution over starts or physical basis for selecting a history.
 
-Run `lean Streams.lean` (Lean 4.19, Std) and `python -IBO stream_check.py`. A host build is `cc -O2 -DHOST stream.c -o stream`. An optional file argument to the Python replay accepts the native rows or the PCP-OS serial log.
+Run `lean Streams.lean` (Lean 4.19, Std) and `python -IBO crossing_streams_check.py`. A host build is `cc -O2 -DHOST crossing_streams.c -o stream`. An optional file argument to the Python replay accepts the native rows or the PCP-OS serial log.
 
 * All 4,096 pairs on six slots agreed exactly after six updates. Omitting the overlap term in both the input and expected output failed in 3,772 cases.
 * Of 128 wall neighborhoods, 48 violated the required response. The native rows give the two actual error masks on sites $-8$ to $-1$. The independent replay also checks the error at $-3$.

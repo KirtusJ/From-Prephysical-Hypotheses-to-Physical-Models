@@ -27,68 +27,60 @@ static void field(int v){
     number((unsigned)v);
 }
 
-/* Orbit tests use actual binary rows. One step retrieves both new time slices. */
-enum { N=48 };
-static int rows[2][N];
-static int bit(int n,int i){return (n>>i)&1;}
-static void six(int n){
-    for(int t=0;t<6;++t){
-        int *old=rows[t&1],*now=rows[1-(t&1)];
-        for(int j=0;j<n;++j)old[j]^=now[j]^(now[(j+n-1)%n]|now[(j+1)%n]);
-    }
+static unsigned par(unsigned x){
+    unsigned p=0; while(x){p^=1;x&=x-1;} return p;
 }
-static int code(int r,int l,int j,int t,int naive){
-    int a=bit(r,j/4),b=bit(l,j/4);
-    if(!t)return j%4==0&&a==b;
-    switch(j%4){
-    case 0:return !naive&&a&&b;
-    case 1:return a;
-    case 2:return 1;
-    default:return bit(l,(j/4+1)%6);
-    }
-}
-/* Window centered on the left edge of the actual wall. Zero far extension. */
-static int bank(int w,int j,int t){
-    if(j>=0)return 1;
-    if(j==-1)return 0;
-    if(j==-2)return t?1:bit(w,3);
-    if(j< -14)return 0;
-    if(j== -14)return t;
-    if(j== -13)return t&&bit(w,0);
-    int k=(3-j)/4;
-    int a=bit(w,3+k),b=bit(w,3-k);
-    if(!t)return j%4==0&&a==b;
-    switch((j+16)%4){
-    case 0:return a&&b;
-    case 1:return a;
-    case 2:return 1;
-    default:return bit(w,4-k);
-    }
-}
+static unsigned seen[4096];
 static int run(void){
-    for(int r=0;r<64;++r){
-        int good=0,drift=0;
-        for(int l=0;l<64;++l)for(int naive=0;naive<2;++naive){
-            int rr=(2*r)%64+r/32,ll=l/2+32*(l&1);
-            for(int j=0;j<24;++j)for(int t=0;t<2;++t)rows[t][j]=code(r,l,j,t,naive);
-            six(24);
-            int err=0;
-            for(int j=0;j<24;++j)for(int t=0;t<2;++t)
-                err+=rows[t][j]!=code(rr,ll,j,t,naive);
-            if(!naive)good+=err==0;
-            else drift+=err!=0;
+    for(int d=3;d<=12;++d){
+        unsigned h=1u<<(d-1), n=2*h;
+        for(unsigned tap=0;tap<h;++tap){
+            unsigned x=1,len=0;
+            do{
+                x=((x&(h-1))<<1)|((x>=h)^par(x&tap));
+                ++len;
+            }while(x!=1 && len<n);
+            if(len>=n) return 2;
+            if(len!=n-1)continue;
+            out("STREAM");field(1);field((int)(d));field((int)(tap));
+            for(unsigned join=0;join<2;++join){
+                for(unsigned i=0;i<n;i++)seen[i]=0;
+                x=1;len=0;
+                while(!seen[x]){
+                    seen[x]=1;
+                    unsigned y=x&(h-1);
+                    unsigned z=(y<<1)|((x>=h)^par(y&tap)^(join && !y));
+                    if((z>>1)!=y) return 3;
+                    x=z;++len;
+                }
+                unsigned miss=0;
+                for(unsigned i=0;i<n;i++)if(seen[i]&&!seen[i^1])++miss;
+                if(x!=1 || len!=n-1+join || miss+join!=1) return 4;
+                field((int)(len));field((int)(miss));
+            }
+            out("\n");
         }
-        out("STREAM");field(0);field(r);field(good);field(drift);out("\n");
     }
-    for(int w=0;w<128;++w){
-        for(int j=0;j<N;++j)for(int t=0;t<2;++t)rows[t][j]=bank(w,j-24,t);
-        six(N);
-        int diff0=0,diff1=0;
-        for(int j=-8;j<0;++j){
-            diff0|=(rows[0][24+j]^bank(w/2,j,0))<<(8+j);
-            diff1|=(rows[1][24+j]^bank(w/2,j,1))<<(8+j);
+    for(int d=3;d<=5;++d){
+        unsigned h=1u<<(d-1),n=2*h,cycles=0,exact=0,near=0,linearSize=0;
+        for(unsigned table=0;table<(1u<<h);++table){
+            for(unsigned i=0;i<n;i++)seen[i]=0;
+            for(unsigned a=0;a<n;a++){
+                if(seen[a])continue;
+                unsigned x=a,len=0,missing=0,tag=a+1;
+                do{
+                    if(seen[x])return 5;
+                    seen[x]=tag;++len;
+                    unsigned y=x&(h-1);
+                    x=(y<<1)|((x>=h)^((table>>y)&1));
+                }while(x!=a);
+                for(unsigned i=0;i<n;i++)if(seen[i]==tag && seen[i^1]!=tag)++missing;
+                if((!missing)!=(len==n) || (len==n && !par(table)))return 6;
+                ++cycles; exact+=len==n; near+=missing==1; linearSize+=len==n-1;
+            }
         }
-        out("STREAM");field(1);field(w);field(diff0);field(diff1);out("\n");
+        out("STREAM");field(2);field((int)(d));field((int)(1u<<h));field((int)(cycles));field((int)(exact));
+        field((int)(near));field((int)(linearSize));out("\n");
     }
     return 0;
 }

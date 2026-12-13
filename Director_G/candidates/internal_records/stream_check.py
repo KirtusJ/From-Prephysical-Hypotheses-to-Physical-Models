@@ -1,101 +1,102 @@
-"""Compare complete two-row evolutions. Only standard-library integers are used."""
-from pathlib import Path
-from functools import cache
+"""Finite history tests. Python 3.10+, no modules outside the standard library."""
 import sys
+from pathlib import Path
+from functools import lru_cache
 
 
-def need(ok, msg):
-    if not ok:
+def need(cond, msg):
+    if not cond:
         raise ValueError(msg)
 
 
-def six(u, n):
-    mask = (1 << n)-1
-    a,b = u
-    for _ in range(6):
-        left = ((b<<1)&mask) | (b>>(n-1))
-        right = (b>>1) | ((b&1)<<(n-1))
-        a,b = b, a^b^(left|right)
-    return a,b
+def primitive(d, mask):
+    # x^d = 1 + sum tap_i x^(d-1-i). Test x in the quotient
+    # independently of the state walk. Maximal order exhausts nonzero residues.
+    poly = 1 + (1 << d) + sum(1 << (d - i - 1) for i in range(d-1) if mask >> i & 1)
+    q = 1
+    for k in range(1, 1 << d):
+        q <<= 1
+        if q >> d:
+            q ^= poly
+        if q == 1:
+            return k == (1 << d)-1
+    return False
 
 
-def encode(r,l,n,naive=False):
-    a,b = 0,0
-    for j in range(n):
-        x,y = (r>>j)&1,(l>>j)&1
-        i = 4*j
-        a |= int(x==y)<<i
-        b |= (1<<(i+2)) | (x<<(i+1)) | (y<<((i-1)%(4*n)))
-        if x and y and not naive:
-            b |= 1<<i
-    return a,b
+def cycles(d, f):
+    n = 1 << d
+    trans = [2*y + bit for y, bit in enumerate(f)]
+    trans += [z ^ 1 for z in trans]
+    left = set(range(n))
+    while left:
+        x = x0 = min(left)
+        orbit = []
+        while x in left:
+            left.remove(x)
+            orbit.append(x)
+            x = trans[x]
+        need(x == x0, 'permutation')
+        yield orbit
 
 
-def narrow(w):
-    # u(-3)..u(3) in bits 0..6. Encode the two streams to the left.
-    r = sum(((w>>(3+j))&1)<<(6-j) for j in range(1,4))
-    l = sum(((w>>(3-j))&1)<<(6-j) for j in range(1,4))
-    a,b = encode(r,l,12)
-    right = ((1<<24)-1)<<24
-    return (a&((1<<24)-1)) | right | (((w>>3)&1)<<22), (b&((1<<24)-1)) | right
+def missing(s):
+    points = set(s)
+    return sum((x ^ 1) not in points for x in points)
 
 
-@cache
+def check_tap(d, mask):
+    n = 1 << d
+    f = [(mask & y).bit_count() % 2 for y in range(n//2)]
+    zero, a = cycles(d, f)
+    need(zero == [0] and len(a) == n-1 and missing(a) == 1, 'nonzero')
+    for width in range(1, d+1):
+        cells = 1 << width
+        hist = [0]*cells
+        for x in a:
+            hist[x % cells] += 1
+        need(sum(abs(cells*c-(n-1)) for c in hist) == 2*(cells-1), 'TV')
+    f[0] ^= 1
+    b, = cycles(d, f)
+    need(b == [0] + a and missing(b) == 0, 'splice')
+    if (d, mask) == (3, 2):
+        need(b == [0, 1, 2, 5, 3, 7, 6, 4], 'R8 low factor')
+    return [1, d, mask, len(a), missing(a), len(b), missing(b)]
+
+
+@lru_cache(None)
+def test_rows():
+    rows = []
+    for d in range(3, 13):
+        for mask in range(1 << (d-1)):
+            if primitive(d, mask):
+                rows.append(check_tap(d, mask))
+    need([1, 3, 2, 7, 1, 8, 0] in rows, 'low factor row')
+    for d in (3, 4, 5):
+        n = 2**d
+        h = n//2
+        total = exact = near = longest_proper = 0
+        for table in range(1 << h):
+            f = [table >> i & 1 for i in range(h)]
+            for s in cycles(d, f):
+                fail = missing(s)
+                need((fail == 0) == (len(s) == n), 'closure')
+                if not fail:
+                    need(sum(f) % 2 == 1, 'degree')
+                total += 1
+                exact += not fail
+                near += fail == 1
+                longest_proper += len(s) == n-1
+        rows.append([2, d, 1 << h, total, exact, near, longest_proper])
+    return rows
+
+
 def raw():
-    result = []
-    for r in range(64):
-        counts = [0,0]
-        for l in range(64):
-            x,y = ((r<<1)&63)|(r>>5),(l>>1)|((l&1)<<5)
-            for naive in (False,True):
-                test = six(encode(r,l,6,naive),24) == encode(x,y,6,naive)
-                counts[naive] += test != naive
-        need(counts[0]==64, 'free field')
-        result.append([0,r,*counts])
-    for w in range(128):
-        got, target = six(narrow(w),48), narrow(w>>1)
-        err = [((a^b)>>16)&255 for a,b in zip(got,target)]
-        bad = bool((w&16) and (w&40))
-        need(bool(any(err))==bad and bool(err[0]&32)==bad,'sharp gap')
-        result.append([1,w,*err])
-    return result
-
-
-def long_read():
-    n = 256
-    c = n//2
-    bg = encode(0,0,n//4)
-    # Actual three-site insertions, with the original background to the right.
-    y = bg[0]^(6<<c), bg[1]^(3<<c)
-    need(all((b>>c)&7==7 for b in y),'wall length')
-    need(six(y,n)==y,'stationary mirror')
-    for pattern in range(1<<10):
-        if pattern&(pattern>>1):
-            continue
-        times = [i+3 for i in range(10) if pattern>>i&1]
-        v = y
-        for t in times:
-            v = v[0]^(1<<(c-4*t)), v[1]^(1<<(c-4*t+1))
-        for t in range(21):
-            a,b = y
-            for arrival in times:
-                dt = arrival-t
-                if dt:
-                    pos = c-4*abs(dt)
-                    a ^= 1<<pos
-                    b ^= 1<<(pos+(1 if dt>0 else -1))
-                else:
-                    a ^= 1<<(c-2)
-            for d in range(1,13):
-                if t-d in times and t+d in times:
-                    b ^= 1<<(c-4*d)   # Two streams crossing in one slot.
-            need(v==(a,b),'finite mirror full state')
-            v = six(v,n)
+    return iter(test_rows())
 
 
 def verify(lines):
     rows=[[int(x) for x in line.split()[1:]] for line in lines if line.startswith('STREAM ')]
-    need(rows==list(raw()) and len(rows)==192,'guest rows')
+    need(rows==list(raw()) and len(rows)==481,'guest rows')
 
 
 def replay():
@@ -111,10 +112,8 @@ def replay():
         raise ValueError('bad fixture accepted')
     if len(sys.argv)==2:
         verify(Path(sys.argv[1]).read_text(errors='replace').splitlines())
-        print('guest 192 exact rows')
+        print('guest 481 exact rows')
 
 if __name__ == '__main__':
     replay()
-    long_read()
-    print('PASS 4096 free cases; naive errors',sum(row[3] for row in raw()[:64]),
-          'bad boundaries',sum(bool(row[2]) for row in raw()[64:]),'of 128; repeated pulses OK')
+    print('PASS 478 primitive taps + 3 complete censuses', test_rows()[-3:])
