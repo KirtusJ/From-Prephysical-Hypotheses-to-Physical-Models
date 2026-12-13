@@ -23,6 +23,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [The cost of reading the last station](echo.md) distinguishes two fully repeatable instruments through their effects on a returning clock.
 
+[Keeping the joint table](arrivals.md) raises the worst-case cost of simulating the clock data from three to six independent arrival indicators. The setting must be hidden.
+
 ## What is given and what has to be built
 
 | Item | Role |

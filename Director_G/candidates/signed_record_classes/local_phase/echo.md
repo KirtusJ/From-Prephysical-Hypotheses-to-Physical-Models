@@ -104,6 +104,8 @@ For $0\le C\le5/8$, give a classical simulator **two independent arrival indicat
 
 This simulator spends extra hidden information and changes the final readout in response to the intervention. It reproduces a table of observations. It supplies neither a microscopic implementation of the original free generator nor a noninvasive trajectory. The negative-$C$ case invalidates that particular rule because it would require a negative probability. One should not infer a general classical exclusion from this failure.
 
+[Classical simulation with a fixed arrival budget](arrivals.md) resolves the negative-overlap case and gives a finite test against five independent indicators.
+
 ## Checks, credits and limits
 
 Claude received only the four-dimensional overlap optimization, with the given real effects and the four matrices $V_h$. Its independent dual bound gave $5/8$ with a matching map. The repeat-error tradeoff, clock reduction and classical comparison here require additional arguments. [Echo.lean](Echo.lean) checks the scalar inequalities after projection and Cauchy–Schwarz, their return-probability implication and the final polynomial identity. It does not formalize the full instrument or the dynamics.

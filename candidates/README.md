@@ -50,6 +50,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 **Partial v0.1, shared readers, 11 December 2026.** A universal nine-sign extension admits an exact common component of at most 266/1,100 in the published two-ion tables. Context-indexed signs sampled at launch or at read time reproduce the same single-read data. A repeatable joint reader and a reader that resets the measured system also agree on first-read effects. The returned system distinguishes their mechanisms. [Source counts and timing alternatives](../Director_G/candidates/signed_record_classes/shared_read/README.md) · [Reader constructions and tests](../Director_G/candidates/signed_record_classes/shared_read/reader_bounds.md)
 
+**13 December 2026. Signed record classes, partial v0.1.** [The answer and the return](../Director_G/candidates/signed_record_classes/local_phase/echo.md) obey a sharp disturbance bound. [Classical simulation](../Director_G/candidates/signed_record_classes/local_phase/arrivals.md) quantifies the information lost by keeping only the return rate.
+
 **13 December 2026. Signed record classes, partial v0.1.** [A moving cursor](../Director_G/candidates/signed_record_classes/local_phase/cursor.md) makes an initial distinction readable at every station. Counting the clock and testing a classical competitor limits the interpretation.
 
 **13 December 2026. Signed record classes, partial v0.1.** [A fixed local interaction](../Director_G/candidates/signed_record_classes/local_phase/chain.md) transports prepared order. Two motions with identical endpoint agreement at every time become distinguishable by one shifted joint read.
