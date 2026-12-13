@@ -7,6 +7,8 @@ A terminal pair can agree at least 95% of the time over arbitrarily large graph 
 
 The [two-component pulse construction](../three_arm_calibration/temporal_mode/sharing.md) raises a separate question about how orientations might agree between places. Here the two-dimensional plane, the operations on it and the probability law are stipulated afresh. A successful pulse fit supplies none of those premises.
 
+## Preparing and comparing a reference
+
 [Many readers](readers.md) compares the agreement of a group with its accuracy about one retained phase reference. They can favor different local operations even when every pair calibration is correct.
 
 [Public parity messages](message.md) gives an attainable way to preserve one retained hub reference through many noisy contacts and [the limiting cost](scaling.md) when the number of preparations may vary.
@@ -19,6 +21,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [A fixed local interaction](chain.md) sends the prepared coordinates to link comparisons. Two devices that agree at every endpoint test can disagree almost perfectly on a single shifted group read.
 
+## What the recorder can establish
+
 [Local readable records](cursor.md) A moving cursor writes a relative bit to each pair of planes. Chance accuracy, full delivery and time-window reliability have distinct bounds.
 
 [The cost of reading the last station](echo.md) distinguishes two fully repeatable instruments through their effects on a returning clock.
@@ -27,7 +31,11 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Noisy readers](noisy.md) can match every sign history and still give clock returns between 46.875% and 82% at one calibration.
 
+## Before assuming that a sign was selected
+
 [What a missing record can hide](records.md) drops the assigned source label. Two preparations with the same unanimous sign reports remain distinguishable on an intact rail. A coherent clock can partly restore access after losses.
+
+[What had to be present before writing?](source.md) Three real planes can hide a maximal contrast from every proper subset. A pure preparation cannot. Two ordered recorder contacts attain the bound starting from independent inputs at maximum contrast.
 
 ## What is given and what has to be built
 

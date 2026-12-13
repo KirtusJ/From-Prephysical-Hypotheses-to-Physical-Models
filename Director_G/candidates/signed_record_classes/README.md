@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Prior correlations, partial v0.1.** Three real planes in a rank-two state can hide the full dephasing contrast from every proper part. The same cannot happen for a pure input even with a finite auxiliary system. [Sharp bound, construction and conserved read](local_phase/source.md).
+
 **Unassigned source, partial v0.1.** Unanimous records do not imply that the source sign had been dephased. Which planes are inaccessible and whether the clock stays coherent matter. [Distance formulas, decoder and exact checks](local_phase/records.md).
 
 **Noisy readers, partial v0.1.** Even all immediate sign histories can leave a sharp interval of clock returns. The endpoints differ by more than 35 percentage points at 2% error and half delivery. [Construction, proof and replay](local_phase/noisy.md).

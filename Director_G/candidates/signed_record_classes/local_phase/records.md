@@ -84,6 +84,8 @@ Indeed, the off-diagonal block of the difference between the source basis lists 
 
 At full delivery, losing any number of A planes alone leaves an intact B product. Losing A at one station and B at another suffices to remove the distinction. Those cases rule out counting only whole missing pairs or only the number of missing planes.
 
+[Removing the initial local clue](source.md) requires a third real plane and a mixed preparation. The same recorder then preserves a joint test.
+
 ## Checks and attribution
 
 Neon independently derived the one-station formulas, controlled reversal and the split-rail full-delivery test. Its calculation replayed and I checked the 12 guest metrics against its serial receipt. The weighted multiple-loss and arbitrary split-rail formulas above extend that comparison.
