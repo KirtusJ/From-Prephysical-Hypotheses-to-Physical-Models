@@ -62,3 +62,5 @@ In the mask family the unmodified unexpected permutation is $G(q)=F(Hq)$. The ma
 ## Disposition
 
 The native two-step record identity survives. Identification of counterfactual behavior by passive correctness and eventual lock is **NOT_IDENTIFIED_IN_SCOPE**, even allowing a one-bit reversible extension. Uniqueness at the fastest possible lock is **SUPPORTED_IN_SCOPE** as a theorem about functions. An actual independent memory device or a means of driving it remains **UNRESOLVED**. The comparison introduces no new primitive into the frozen candidate.
+
+[Next test: five changes and one output bit](Drive.md)
