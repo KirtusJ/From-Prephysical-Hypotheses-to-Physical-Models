@@ -43,6 +43,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [How many planes must one term touch?](arity.md) Attaining the long-time limit requires at least half the planes, rounded up. With genuine pair terms alone the maximum requires exactly four planes.
 
+[A finite clock as a rival](phase.md) ties a stipulated R8 phase read to the common-time experiment. A regular octagon and a circle give identical states on three synchronized preparations. The fourth exposes the first difference.
+
 ## What is given and what has to be built
 
 | Item | Role |

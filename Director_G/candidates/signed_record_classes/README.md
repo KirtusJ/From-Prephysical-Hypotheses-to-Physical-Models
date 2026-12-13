@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Finite time reference, partial v0.1.** A regular eight-phase rule matches the circle exactly through three synchronized preparations. [First separating test and calibration cost](local_phase/phase.md).
+
 **Interaction order, partial v0.1.** The sharp order for maximal contrast hidden from every proper subset grows as half the number of planes, rounded up. [Construction, quantitative bound and pair obstruction](local_phase/arity.md).
 
 **Untimed preparation, partial v0.1.** A shared unknown time can generate a contrast hidden from all proper parts even across a disconnected cut. [Uniform limit, sampling and detuning](local_phase/mean.md).

@@ -50,6 +50,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 **Partial v0.1, shared readers, 11 December 2026.** A universal nine-sign extension admits an exact common component of at most 266/1,100 in the published two-ion tables. Context-indexed signs sampled at launch or at read time reproduce the same single-read data. A repeatable joint reader and a reader that resets the measured system also agree on first-read effects. The returned system distinguishes their mechanisms. [Source counts and timing alternatives](../Director_G/candidates/signed_record_classes/shared_read/README.md) · [Reader constructions and tests](../Director_G/candidates/signed_record_classes/shared_read/reader_bounds.md)
 
+**13 December 2026. Signed record classes, partial v0.1.** [Finite clock comparison](../Director_G/candidates/signed_record_classes/local_phase/phase.md). An added angle read on the eight-phase factor of [R8](recurring_distinctions/README.md) matches the circle through three synchronized preparations. R8 remains an adverse reference.
+
 **13 December 2026. Signed record classes, partial v0.1.** [How many planes must interact?](../Director_G/candidates/signed_record_classes/local_phase/arity.md) Two disjoint groups attain the long-time maximum. Genuine pair terms suffice only on four planes under the stated hiding condition.
 
 **13 December 2026. Signed record classes, partial v0.1.** [A common elapsed time](../Director_G/candidates/signed_record_classes/local_phase/mean.md) lets a disconnected system attain the same optimal hidden contrast as one with extra pair coupling under uniform long-time averaging.

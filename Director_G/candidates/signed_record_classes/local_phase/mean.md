@@ -108,6 +108,8 @@ At 50 cycles the original $X_AJ_BJ_T$ test has zero contrast, but $Z_AJ_BJ_T$ st
 
 [Interaction order](arity.md) determines the smallest groups needed for the same maximum on larger systems. On three planes deleting all onsite terms forbids any positive signal hidden from every proper part.
 
+[How many synchronized preparations expose a finite clock?](phase.md) A finite angle distribution can duplicate all measurements on a bounded group. The angular zero and shared timing determine the test.
+
 ## How we checked it
 
 [Lean](Untimed.lean) checks the scalar budget, its perturbed version and consequences of the matched averages. The projection identity, trace inequality reduction and operator dynamics above are analytic. [NumPy and SciPy](mean_check.py) compare finite integration and spectral projection on 120 general real skew generators, test 20 detuned windows and reject the selected-time distribution as an exact projection. Spectral comparisons use a numerical degeneracy tolerance. The exact proof does not round frequencies.
