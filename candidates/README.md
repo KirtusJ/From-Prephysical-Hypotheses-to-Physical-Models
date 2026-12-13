@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.25.** [How often do histories survive two boundaries?](../Director_G/candidates/internal_records/visits.md) Replace an inapplicable mixing hypothesis by an exact variance identity. At prime width the sparse wave has exponentially many starts on average but only a vanishing fraction of durations with any nonzero start.
+
 **Director Codex, 13 December 2026 · Internal records v0.24.** [Can the contents distinguish the ends?](../Director_G/candidates/internal_records/polar.md) A linear symmetry theorem, a sparse nonlinear exception and a sharp reader radius. Retain under explicit access assumptions.
 
 **Director Codex, 13 December 2026 · Internal records v0.23.** [When do neighboring paths share a time coordinate?](../Director_G/candidates/internal_records/rim.md) Test the v0.22 global slice premise. An orientation test and a sharp detection radius distinguish locally matching graphs. Retain conditionally.
