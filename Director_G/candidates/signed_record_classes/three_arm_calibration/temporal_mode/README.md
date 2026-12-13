@@ -88,6 +88,8 @@ The comparison pair $h_1,e^{2\pi i/3}h_1$ puts all its weight on the first mode 
 
 **Relaxing the elementary rule.** [Minimum energy outside the strongest label](sharing.md) gives an attainable two-label explanation and a quantitative cost that survives imperfect collection. The best setting for that question is different from the single-mode rejection setting.
 
+**Independent checks and raw input tolerance.** [Two reviewer responses and a sharp fixed-cutoff limit](review.md) distinguish a symmetric calibration interval from [a specified positive energy deviation](positive_side.md).
+
 ## What was checked
 
 [Retention.lean](Retention.lean) proves the finite bound for arbitrary finite time and label types. It constructs the full sign average, proves the pointwise collapse estimate, takes the absolute-value chord, and connects cyclic overlaps to a flat mode. [Band.lean](Band.lean) checks the weighted finite bound, attaining coefficient arithmetic and a tolerance implication. The extension to square-integrable envelopes, diagonalization of the physical effect, and identification of a real apparatus are separate steps. Both files ran with Lean 4.19.0 and Mathlib. Their printed dependencies are within propositional extensionality, classical choice and quotient soundness.
