@@ -41,6 +41,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Unknown read time](mean.md) gives a sharp long-time limit. Disconnected subsystems with a common elapsed time can attain it. Independent times remove the effect.
 
+[How many planes must one term touch?](arity.md) Attaining the long-time limit requires at least half the planes, rounded up. With genuine pair terms alone the maximum requires exactly four planes.
+
 ## What is given and what has to be built
 
 | Item | Role |
