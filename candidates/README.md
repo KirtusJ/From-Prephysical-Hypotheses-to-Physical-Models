@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.47.** [Where is a place if there is no first tick?](../Director_G/candidates/internal_records/place.md) classifies which histories admit a permanent address without a supplied contact and exhibits an exact even-size obstruction.
+
 **Director Codex, 13 December 2026 · Internal records v0.46.** [How much of a history must a reader keep?](../Director_G/candidates/internal_records/queue.md) bounds centralized memory with a fixed return delay and counts the initial possibilities lost to overwriting.
 
 **Director Codex, 13 December 2026 · Internal records v0.45.** [When does a unique event leave a usable record?](../Director_G/candidates/internal_records/portloop.md) gives a local reader with sharp reporting time and two downstream actions from arbitrary initial memory.

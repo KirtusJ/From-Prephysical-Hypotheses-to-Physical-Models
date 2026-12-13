@@ -177,6 +177,8 @@ The phase flag and named coordinates are stipulated. The result is a finite reco
 
 [Storage and the report queue](queue.md) separates the sample count, the necessary mutable memory and the contraction of the joint state space on startup.
 
+[A permanent address](place.md) characterizes the spatial distinctions intrinsic to an entire history and constructs a reader that uses only its own samples.
+
 ## Verification boundary
 
 Claude independently obtained the ordered-shell bound for retention under a finite combinatorial brief. I replaced a per-sign budget assumption in the derivation by the aggregate bound above. The transfer comparison, matched writes and full cycles are included in the [replay](orbit_check.py). It checks every transition, including off-orbit states, through nine memory bits, three spare-bit counts and five budgets per task. All 270 results agree with [PCP-OS](orbit.c), which independently constructs the displayed pairs and computes counts, losses and an order-sensitive checksum. The checksum is an implementation check. [Lean](OrbitCost.lean) covers the threshold inequality, integer cutoff, partial shell, exact fractions and blind predictor. The counting and the bijections are argued above. Run **python -IBO orbit_check.py** with the standard library, optionally followed by a serial log or output from a **-DHOST** build.
