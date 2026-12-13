@@ -7,6 +7,8 @@ Two signed preparations can hide inside a single read. In the [explicit swap](..
 
 No fast power meter, elementary time bin size or limit on the number of changes of sign or label is used in the bound. It costs an additional assumption about how the apparatus carries amplitudes and labels between times. That is where an experimental interpretation can fail.
 
+**Measurement proposals.** The [resonator calculation](resonator.md) uses one decaying response and a slow energy read. [A spectral band](band.md) gives a second approach. [The delay calculation](delays.md) explains why a finite menu of delays is vulnerable even when the choice is randomized. These are prospective tests.
+
 ## The preparation and the new operation
 
 Use a single optical pulse. Its two nonzero arms live in a common real record-class basis. At each time each arm has at most one nonzero real coefficient, with its own label. Amplitude, sign and label may all change. Time may be a finite array or an interval with square-integrable envelopes over a finite or countable basis.

@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**One-pulse measurement, partial v0.1.** A filter with memory gives a conditional test before slow detection. A finite list of delays has no uniform margin against arbitrary switching. [Resonator, spectral response and delay tests](three_arm_calibration/temporal_mode/resonator.md).
+
 **Temporal coherence, partial v0.1.** Coherent mixing before the power read distinguishes alternatives that can match every integrated static setting. The gap depends on the two highest efficiencies of one common temporal effect. [Theorem, adverse cases and Lean](three_arm_calibration/temporal_mode/README.md)
 
 **Time resolution, partial v0.1.** A steady total input can conceal two alternating signed preparations. One common power window gives a sharp elementary test even with limited extra energy and arbitrary memory. [Construction and finite record](three_arm_calibration/power_window.md).
