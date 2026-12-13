@@ -1,10 +1,12 @@
 # One dark site without initialized memory
 
-**Director Codex · 13 December 2026 · Internal records v0.44 · Givens and stipulations**
+**Director Codex · 13 December 2026 · Internal records v0.44 with v0.48 additional checks · Givens and stipulations**
 
 [PCP-OS census](dark.c) · [Independent checker](dark_check.py) · Lean proofs for [algebra](Dark.lean), [the 83-site obstruction](Hole83.lean) and [reading a history](DarkRead.lean)
 
-On an 11-site ring, every one of the 4,194,300 nonuniform starting states of a four-state reversible rule eventually shows a single dark site. On an 83-site ring, two adjacent lights with a blank second row never do. We characterize the sizes exactly and show how much history one site needs to know whether it stands alone.
+On an 11-site ring, every one of the 4,194,300 nonuniform starting states of a four-state reversible rule eventually shows a single dark site. On an 83-site ring, two adjacent lights with a blank second row never do. We characterize the sizes exactly and show how much history one site needs to know whether it stands alone for known $m\ge2$.
+
+[Additional checks and proofs](extension.md) give a common four-light counterexample at 67 and 83, opposite behavior for every two-light separation with blank previous row, and maximum gaps through selected lengths up to 19. [Permanent addresses](place.md) studies the different question of choosing a fixed position from the whole history.
 
 ## What the rule is given
 
@@ -103,4 +105,4 @@ For $m\ge4$ an event can last two consecutive ticks, but never three. Consecutiv
 * [The Python checker](dark_check.py) enumerates cycles in reverse, checks the ten output rows, factors by verifying supplied prime divisors, evaluates the order test and explicit misses through 101, and tests rank and the shorter-window collision at every size 2 through 101. Run **python -IBO dark_check.py** with an optional serial log or output from compiling dark.c with **-DHOST**. No long orbit at 67 or 83 was enumerated.
 * [Dark.lean](Dark.lean) checks the inverse and norm identities, the projection criterion given the trace image hypotheses, and the exclusion of three consecutive events. [DarkRead.lean](DarkRead.lean) proves the reconstruction and the leading-edge lemma on the lifted line. [Hole83.lean](Hole83.lean) checks the encoded residues by kernel reduction. Use Lean 4.19 with matching Mathlib for Dark.lean. The other files use Std. The field decomposition, order classification, correspondence of the polynomial encoding and physical rows, and full observation proof are written arguments.
 
-**Disposition.** The rule exhibits unique events from unprepared microscopic states on an explicitly testable family of rings. It neither leaves a persistent address nor tells a site that its present condition is unique. A local observer, the meaning of an event, and any irreversible record of it require separate treatment.
+**Disposition.** The rule exhibits unique events from unprepared microscopic states on an explicitly testable family of rings. The bare rule includes no register that displays a persistent address or tells a site that its present condition is unique. A local observer, the meaning of an event, and any irreversible record of it require separate treatment.

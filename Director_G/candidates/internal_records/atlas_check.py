@@ -224,8 +224,12 @@ def replay():
         raise ValueError('accepted mutation')
     if len(sys.argv)>1:
         rows=Path(sys.argv[1]).read_text(errors='replace').splitlines()
-        compare([r for r in rows if r.startswith(('ATLAS','CENSUS'))],ans)
-        print('259 guest or host rows matched')
+        if any(r.startswith(('WORDS ','EXTRA ','CENSUS 4 ')) for r in rows):
+            import timing_check
+            timing_check.audit(sys.argv[1])
+        else:
+            compare([r for r in rows if r.startswith(('ATLAS','CENSUS'))],ans)
+            print('259 legacy guest or host rows matched')
     print('PASS all graph symmetry, word and timing checks')
 
 if __name__=='__main__':replay()

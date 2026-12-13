@@ -297,7 +297,7 @@ static int experiment(int m,int frame,int *mask,int *last){
     }
     if(c>count||c<n/p)return 36;
     if(c<count){count=c;*last=t;}
-    if(c==n/p&&t>=*last+14*p+4){
+    if(c==n/p&&t>=*last+5*p-2){
       int selected=0;
       for(int h=0;h<4;h++){
         int z=0;
@@ -306,7 +306,7 @@ static int experiment(int m,int frame,int *mask,int *last){
           if(b[x].lane[I].live){int rc=check(b,x,p,t);if(rc)return rc;}
           if(chosen(&b[x])){z+=1<<(j%16);selected++;}
         }
-        if(t==*last+14*p+4)mask[h]=z;
+        if(t==*last+5*p-2)mask[h]=z;
         if(mask[h]!=z)return 37;
       }
       if(!selected)return 38;
@@ -314,6 +314,16 @@ static int experiment(int m,int frame,int *mask,int *last){
     }
   }
   return 39;
+}
+/* Retain each result. Groups of 16 words in increasing order.
+   Each 8-hex-digit entry consists of last removal time then mask. */
+static void detail(int word,int last,int mask){
+  static char line[136];
+  const char *digits="0123456789abcdef";
+  if(!(word%16))out("WORDS ");
+  unsigned z=((unsigned)last<<16)|(unsigned)mask;
+  for(int i=0;i<8;i++)line[8*(word%16)+i]=digits[(z>>(28-4*i))&15];
+  if(word%16==15){line[128]='\n';line[129]=0;out(line);}
 }
 static int run(void){
   for(int m=1;m<=M;m++){
@@ -329,37 +339,41 @@ static int run(void){
     for(int c=0;c<3;c++)for(int j=0;j<n;j++)if(g[0][c][j]!=g[16][c][j])return 19;
     for(int t=0;t<16;t++){
       int rc=chart(t,m);if(rc)return rc;
-      if(!t&&m<=3){
+      if(!t&&m<=4){
         int total=1<<(4*m),uniq=0,mix=1,peak=0;
         for(int word=0;word<total;word++){
           for(int j=0;j<n;j++)input[j]=0;
           for(int j=0;j<4*m;j++)input[anchors[j]]=(word>>j)&1;
           int masks[4],last;
           rc=experiment(m,t,masks,&last);if(rc)return rc;
+          if(last>65535)return 42;
+          detail(word,last,masks[0]);
           if(last>peak)peak=last;
           uniq+=(masks[0]&(masks[0]-1))==0;
           mix=(131*mix+last*17+masks[0])%65521;
         }
         out("CENSUS");field(m);field(total);field(uniq);field(peak);field(mix);out("\n");
       }
-      unsigned seed=1234u+(unsigned)(m*17+t);
+      for(int sample=0;sample<7;sample++){
+      unsigned seed=1234u+(unsigned)sample*2654435761u+(unsigned)(m*17+t);
       for(int j=0;j<n;j++){
         seed=1664525u*seed+1013904223u;
         input[j]=(int)(seed>>31);
-        if(t<5)input[j]=0;
-        if(t==5)input[j]=(j/16+j%16)%2;
+        if(!sample&&t<5)input[j]=0;
+        if(!sample&&t==5)input[j]=(j/16+j%16)%2;
       }
-      if(t==1)input[slot[anchors[0]][2]]=1;
-      if(t>=2&&t<=4){
+      if(!sample&&t==1)input[slot[anchors[0]][2]]=1;
+      if(!sample&&t>=2&&t<=4){
         int x=anchors[0],y=facing(x,t-1,m/2+1);
         input[slot[x][1]]=input[slot[y][1]]=1;
       }
-      if(t==6)for(int j=16;j<n;j++)input[j]=input[j%16];
+      if(!sample&&t==6)for(int j=16;j<n;j++)input[j]=input[j%16];
       int masks[4],last;
       rc=experiment(m,t,masks,&last);if(rc)return rc;
-      out("ATLAS");field(m);field(t);field(last);
+      out(sample?"EXTRA":"ATLAS");field(m);field(t);field(last);
       for(int j=0;j<4;j++)field(masks[j]);
       out("\n");
+      }
     }
   }
   return 0;
