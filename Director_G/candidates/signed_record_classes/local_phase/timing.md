@@ -109,6 +109,8 @@ $$
 
 The first inequality follows by contraction under partial trace and the triangle inequality for half the difference from conjugation. Since $12\ell\le e$, $L\ge1$ and $1+\pi/2<18/7$, this is impossible under $L^2e<1/49$.
 
+[Testing reuse without dephasing](copies.md) asks what two readers can learn if the same time is supplied twice.
+
 ## Verification and limits
 
 [Lean](Timing.lean) checks the signed integer obstruction, area and scalar estimates, odd indices and recurrence identities. The frame construction, trace distances and averaging are analytic. [PCP-OS](timing.c) propagated both real columns with a 30-bit fractional scale, twelve Taylor corrections per $\pi/16$ step and no renormalization. Across 127 rational ratios the 254 rows matched a second integer recurrence. Compared with direct matrix exponentials the largest coordinate discrepancy was below $1.15\times10^{-7}$ and half the trace norm of the density error below $6.22\times10^{-8}$.

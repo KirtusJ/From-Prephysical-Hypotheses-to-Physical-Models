@@ -51,6 +51,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [One fixed interaction, two unreported read times](timing.md). Exact maximal hiding is impossible. The optimal order of the error is inverse square in available duration times angular speed.
 
+[Reused or freshly drawn?](copies.md) Two settings on one proper pair distinguish two copies of a maximally hidden source with guaranteed equal-prior success of 62.5%.
+
 ## What is given and what has to be built
 
 | Item | Role |

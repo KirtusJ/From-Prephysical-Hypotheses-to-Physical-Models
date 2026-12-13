@@ -50,6 +50,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 **Partial v0.1, shared readers, 11 December 2026.** A universal nine-sign extension admits an exact common component of at most 266/1,100 in the published two-ion tables. Context-indexed signs sampled at launch or at read time reproduce the same single-read data. A repeatable joint reader and a reader that resets the measured system also agree on first-read effects. The returned system distinguishes their mechanisms. [Source counts and timing alternatives](../Director_G/candidates/signed_record_classes/shared_read/README.md) · [Reader constructions and tests](../Director_G/candidates/signed_record_classes/shared_read/reader_bounds.md)
 
+**13 December 2026. Signed record classes, partial v0.1.** [Reused or freshly drawn?](../Director_G/candidates/signed_record_classes/local_phase/copies.md) A measurement on two proper parts compares actual preparations without implementing the sign dephasing.
+
 **13 December 2026. Signed record classes, partial v0.1.** [Unknown read time](../Director_G/candidates/signed_record_classes/local_phase/timing.md). One fixed mediated interaction can approach full hiding at inverse-square cost in the scaled duration. Exact alignment is impossible.
 
 **13 December 2026. Signed record classes, partial v0.1.** [Hidden histories](../Director_G/candidates/signed_record_classes/local_phase/history.md). An explicit two-level trigger on [R8](recurring_distinctions/README.md) reproduces the required label frequencies for three or six trials depending on access. The trigger and physical map are stipulated.

@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Reused conditions, partial v0.1.** [A proper-part test for reuse](local_phase/copies.md) reaches the two-trial guarantee with separate measurements. The multi-copy bound is sharp.
+
 **Timing cost, partial v0.1.** [Approaching the hidden endpoint](local_phase/timing.md) with one fixed interaction and a forgotten choice of two times. The inverse-square order is sharp.
 
 **Repeated trials, partial v0.1.** [Sharp label cost and a finite R8 trigger](local_phase/history.md). One unknown choice can serve two trials if the missing plane stays fixed.
