@@ -17,6 +17,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Continuous closed readers](connected.md) Three planes cannot outperform keeping one. A fourth plane enables the vote and comes back intact.
 
+[A fixed local interaction](chain.md) sends the prepared coordinates to link comparisons. Two devices that agree at every endpoint test can disagree almost perfectly on a single shifted group read.
+
 ## What is given and what has to be built
 
 | Item | Role |

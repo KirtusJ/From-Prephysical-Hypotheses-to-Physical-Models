@@ -82,6 +82,8 @@ For any fixed success target strictly between zero and one, independent errors o
 
 The [18-bit public message](message.md) for a million readers assumed 19 already-prepared independent launches, local processing and a retained reference, with no subsequent joint operation. The 288,540 bits here initialize a reversible processor for **one** noisy launch with joint access. Neither number pays the other's bill. In particular the earlier feedback preparation assumed writable records. The distinction matters when proposing a closed dynamics that might supply them.
 
+[A chain that spends this budget](chain.md) aligns the leaves at a specific time with a fixed generator, then loses the alignment.
+
 ## Checks and limits
 
 [Capacity.lean](Capacity.lean) checks the weighted maximum inequality, cancellation of the common rank and the counting bound on reversible label assignments. The real spectral pairing, contact construction, entropy argument and asymptotics are analytic. No numerical table is being used to prove those steps.

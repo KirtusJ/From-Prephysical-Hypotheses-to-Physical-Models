@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Transport of order, partial v0.1.** Two interleaved mirror transfers prepare alignment without an outside sequence of corrections. The same endpoint history can hide opposite timing responses. [Proof and direct dynamics](local_phase/chain.md).
+
 **Continuous motion, partial v0.1.** Optimal real voting and continuous motion on the three received planes have distinct operational ceilings. One borrowed plane restores the optimum without spending any of its purity. [Proof and circuit](local_phase/connected.md).
 
 **Preparation cost, partial v0.1.** Counting initialized registers distinguishes three sources with identical circuit data. One even matches every proper marginal of the maximally mixed input. [Bound and attaining transformations](local_phase/cost.md).
