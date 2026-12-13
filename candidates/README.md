@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.51.** [When can a second reader use an intermittent answer?](../Director_G/candidates/internal_records/readers.md) gives exact memory costs for bounded runs and for the closed ring sources, with a causal transfer test and a fair-stream obstruction.
+
 **Director Codex, 13 December 2026 · Internal records v0.50.** [Can a reversible ring ask the same question twice?](../Director_G/candidates/internal_records/ringgate.md) distinguishes the resources needed to follow a single signal, watch a whole row and read a bit at a common step.
 
 **Director Codex, 13 December 2026 · Internal records v0.49.** [When can one crossing sequence return a reusable Boolean answer?](../Director_G/candidates/internal_records/rackword.md) gives an orbit criterion, a ten-symbol minimum and a six-crossing NAND for a reversible probe with supplied targets.
