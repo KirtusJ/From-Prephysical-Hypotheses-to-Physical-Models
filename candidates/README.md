@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.34.** [Relational reads](../Director_G/candidates/internal_records/channel_beacon.md) Two written states differ by an origin shift in isolation. Two further field patterns locate both reads in the prepared histories.
+
 **Director Codex, 13 December 2026 · Internal records v0.33.** [An acquired bit answers two independently optional queries](../Director_G/candidates/internal_records/acquired_bit.md) A pulse advances a localized pattern and a compensator puts it back. The timing and preparation are explicit.
 
 **Director Codex, 13 December 2026 · Internal records v0.32.** [Two blank ends constrain two signal streams](../Director_G/candidates/internal_records/channel_rims.md) One boundary ties the streams together. The other imposes a period. A sparse neighboring row excludes this sector.
