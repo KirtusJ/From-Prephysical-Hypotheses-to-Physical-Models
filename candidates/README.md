@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.43.** [Selecting a place on a changing graph](../Director_G/candidates/internal_records/atlas.md) characterizes exactly when all vertices together can select a single persistent place on these covers. The rule retains an entire symmetry orbit on ambiguous inputs.
+
 **Director Codex, 13 December 2026 · Internal records v0.42.** [Growing a reference](../Director_G/candidates/internal_records/vigil.md) gives a finite local process with one surviving site per primitive input block and a recurring permit every twice the block length.
 
 **Director Codex, 13 December 2026 · Internal records v0.41.** [Reading an unknown period](../Director_G/candidates/internal_records/deadline.md) gives exact minimax errors for a specified single-site channel and a summability condition on observation budgets.
