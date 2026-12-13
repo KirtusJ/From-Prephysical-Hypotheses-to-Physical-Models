@@ -53,6 +53,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Reused or freshly drawn?](copies.md) Two settings on one proper pair distinguish two copies of a maximally hidden source with guaranteed equal-prior success of 62.5%.
 
+[Continuous rational ceilings](ratio.md) replace grid estimates. [Timing audit](limits.md) recovers two sharp leading constants and gives counterexamples for averaging and calibration.
+
 ## What is given and what has to be built
 
 | Item | Role |
