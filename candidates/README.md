@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.30.** [A blank interval acquires a bit that changes a later answer](../Director_G/candidates/internal_records/wake.md) The same reversible field retains a local distinction and uses it after an arbitrarily scalable delay. Four comparisons exclude a bypass at the decisive rows.
+
 **Director Codex, 13 December 2026 · Internal records v0.29.** [A local direction and a bit in a world with two identical ends](../Director_G/candidates/internal_records/blocks.md) Two blocks join in any order. They carry a conditional site readout and a controlled change, with exact loss of directional reliability on doubling the duration.
 
 **Director Codex, 13 December 2026 · Internal records v0.28.** [How long can an anonymous reader point toward a rim?](../Director_G/candidates/internal_records/views.md) Five exact early pattern classes, sharp minimum coverage and a Lean certificate forcing complete abstention by layer 13 for a fixed three-by-three view.
