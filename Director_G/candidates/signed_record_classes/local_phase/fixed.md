@@ -75,6 +75,8 @@ This contradicts pair support. The lower bound concerns **exact logarithms**. It
 
 [Unknown elapsed time](mean.md) removes the calibrated instant and exposes the role of sharing a time reference.
 
+[What if only contacts through the mediator are allowed?](star.md) This gives the sharp clue bound for arbitrary schedules, a classification of the fifteen constant pairs, and the price of discarding the schedule.
+
 ## Checks
 
 Claude independently derived the logarithm obstruction including all branches and both signs, given only the two abstract skew matrices. [Lean](FixedContacts.lean) checks the visibility inequality, its saturating case, both equal-rate limits, the integer branch gap and a trigonometric reduction after substitution. The real matrix derivations remain analytic.
