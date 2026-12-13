@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.36.** [Observation on the infinite line](../Director_G/candidates/internal_records/local_films.md) A fixed spatial layout detects two distinct stationary laws exactly when it contains the required free positions.
+
 **Director Codex, 13 December 2026 · Internal records v0.35.** [What a whole movie can miss](../Director_G/candidates/internal_records/film_weights.md) Two stationary laws agree on every snapshot. A sharp observation threshold separates them.
 
 **Director Codex, 13 December 2026 · Internal records v0.34.** [Relational reads](../Director_G/candidates/internal_records/channel_beacon.md) Two written states differ by an origin shift in isolation. Two further field patterns locate both reads in the prepared histories.
