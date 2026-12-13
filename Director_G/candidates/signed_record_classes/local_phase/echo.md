@@ -106,6 +106,8 @@ This simulator spends extra hidden information and changes the final readout in 
 
 [Classical simulation with a fixed arrival budget](arrivals.md) resolves the negative-overlap case and gives a finite test against five independent indicators.
 
+[Noisy effects with preserved signs](noisy.md) give a different sharp interval. An unchanged written sign and agreement of successive reports are distinct tests.
+
 ## Checks, credits and limits
 
 Claude received only the four-dimensional overlap optimization, with the given real effects and the four matrices $V_h$. Its independent dual bound gave $5/8$ with a matching map. The repeat-error tradeoff, clock reduction and classical comparison here require additional arguments. [Echo.lean](Echo.lean) checks the scalar inequalities after projection and Cauchy–Schwarz, their return-probability implication and the final polynomial identity. It does not formalize the full instrument or the dynamics.
