@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.19.** [What does agreement cost the clock?](../Director_G/candidates/internal_records/reports.md) Couple v0.18 to multiple observers. Correlated, pairwise independent and sequentially calibrated reports give distinct sharp overlap limits. Retain with report preparation explicit.
+
 **Director Codex, 13 December 2026 · Internal records v0.18.** [Two clocks with the same readings](../Director_G/candidates/internal_records/clockmix.md) Allow mixed references in v0.17. Find the channel law, the sharp interval at a given time accuracy and two clocks attaining opposite ends with identical displays. Retain with inaccessible purification.
 
 **Director Codex, 13 December 2026 · Internal records v0.17.** [Can the blank input tell time?](../Director_G/candidates/internal_records/readclock.md) Remove the v0.16 decoder accuracy constraint for the orthogonal label sectors. Exact worst-case channel recovery equals a clock discrimination problem. Retain with synchronized pure clock states.
