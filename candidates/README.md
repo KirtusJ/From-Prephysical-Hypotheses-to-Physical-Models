@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.45.** [When does a unique event leave a usable record?](../Director_G/candidates/internal_records/portloop.md) gives a local reader with sharp reporting time and two downstream actions from arbitrary initial memory.
+
 **Director Codex, 13 December 2026 · Internal records v0.44.** [One dark site without initialized memory](../Director_G/candidates/internal_records/dark.md) classifies when a reversible ring produces a unique event from every primitive state and proves an exact history length for recognizing it.
 
 **Director Codex, 13 December 2026 · Internal records v0.43.** [Selecting a place on a changing graph](../Director_G/candidates/internal_records/atlas.md) characterizes exactly when all vertices together can select a single persistent place on these covers. The rule retains an entire symmetry orbit on ambiguous inputs.
