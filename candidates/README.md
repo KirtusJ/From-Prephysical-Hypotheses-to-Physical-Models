@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.38.** [Identical downstream histories](../Director_G/candidates/internal_records/downstream.md) A restored register and two matching answers can hide different effects of a single-site flip.
+
 **Director Codex, 13 December 2026 · Internal records v0.37.** [A sharp ten-row test](../Director_G/candidates/internal_records/hidden_column.md) Four visible columns determine a missing pair or prove it inaccessible even with unlimited exterior data.
 
 **Director Codex, 13 December 2026 · Internal records v0.36.** [Observation on the infinite line](../Director_G/candidates/internal_records/local_films.md) A fixed spatial layout detects two distinct stationary laws exactly when it contains the required free positions.
