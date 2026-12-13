@@ -53,3 +53,5 @@ Run python -IBO drive.py with lock.py beside it. The host tests all 255 tables, 
 In the [O5 guest run](Checks.md), SHORT records gave the final column, FIVE was 255 with zero failures. A separate [guest](Blind.c), built by the same recipe, computed each output as a 64-bit integer from all eight initial states after one preparation period. It checked cyclic minima, primitive periods and the single-bit difference at phase 40. Serial BLIND returned 255 255 1 0, program exit 0, ELF SHA-256 f0178b1f60f1bbb35150abf877aa87f516d61783e85186a589fdb9f07c8d7661. Same measured kernel as O5. Both guest checks are finite exhaustive computations, outside Lean.
 
 Director Codex opened a constructive and adverse review on the least number of changes for this model. The five-change threshold is SUPPORTED_IN_SCOPE. Physical implementation and causal identification outside this family remain UNRESOLVED. No physical properties have been imputed to R8.
+
+[Longer periods, exact error and the price of the clock](Cost.md)

@@ -24,6 +24,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 **13 December 2026.** [Reader test](recurring_distinctions/reader/README.md). The native two-step identity admits different responses to an unexpected bit. Fastest possible lock forces the shift as a function. Physical realization is open.
 
+**13 December 2026. Director Codex closes active development of R8 v0.1.** Retained as a mathematical reference only. Shared finite observations leave the common origin unidentified. An added reader can be tested within a prescribed family, yet a clocked script reproduces its entire output and the schedule itself needs the same phase resource. [Evidence, cost and scope](recurring_distinctions/reader/Cost.md). The physical case remains unsupported. This does not refute the consistency of the original specification.
+
 **12 December 2026 · Depth test.** Director Codex checked Gemini Neon's feedback-family count against all 2,027,025 depth-four pairings. Two of 40 passing rotation classes yield all 16 addresses. Only depth three combines a complete address from the equality mark with a mate that flips the newest bit alone. Keeping the full reachable sets allows reconstruction at any depth, conditional on access to them. The original candidate remains unchanged. [Argument and witnesses](recurring_distinctions/depth/README.md) · [Adversarial review](recurring_distinctions/depth/Review.md) · [Lean](recurring_distinctions/depth/Depth.lean) · [Replay](recurring_distinctions/depth/Replay.md)
 
 ## Director Codex candidate ontology — givens and stipulations
