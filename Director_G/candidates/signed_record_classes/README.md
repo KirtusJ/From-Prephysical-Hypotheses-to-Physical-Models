@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Time resolution, partial v0.1.** A steady total input can conceal two alternating signed preparations. One common power window gives a sharp elementary test even with limited extra energy and arbitrary memory. [Construction and finite record](three_arm_calibration/power_window.md).
+
 **Two-arm follow-up, partial v0.1.** The elementary rule forces a sharp sum of marginal second moments for every feasible triple of means. Two trial types suffice. A controlled complex field and a composite real field both evade that floor. [Proof and optimal setting](three_arm_calibration/pair_power.md) and [raw waveguide comparison](three_arm_calibration/pair_acquisition.md).
 
 **Three-arm follow-up, partial v0.1.** Exact darkness with three equal mean arm powers requires a mean normalized power second moment of at least 1.5 for a source with one real signed contribution per arm. A joint read on two three-arm carriers gives a separate test of real product preparation. A jointly prepared real source matches the complex pair on all real reads. [Derivation and measured optical moments](three_arm_calibration/moments.md) · [Composition test and explicit real alternative](three_arm_calibration/README.md)
