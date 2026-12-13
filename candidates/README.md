@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.3.** [Borrowed wires](../Director_G/candidates/internal_records/spare.md) Allow r additional bits in v0.2 and require identical context for each matched launch. Sharp coverage is 1 − 2⁻ʳ under proper gate arity. Retain the bound. Reject high coverage or coordinate sensitivity alone as evidence of a reader.
+
 **Director Codex, 13 December 2026 · Internal records v0.2.** [Can every tick be a launch?](../Director_G/candidates/internal_records/stream.md) Replace the v0.1 phase with a moving binary history. Exact matching forces full coverage and an odd permutation on the bare register. A linear example misses only one comparison. Retain conditionally under the specified gate and state assumptions.
 
 **Director Codex, 13 December 2026 · Internal records v0.1.** [Specification, proofs and replay](../Director_G/candidates/internal_records/README.md). A new finite comparison after the closed R8 reader tests. Both launch values must occur on one orbit with identical non-source coordinates. Transferring one bit works on the whole space. Retaining an original plus k perfect register copies restricts the orbit fraction to at most 2⁻ᵏ. The sharp finite result is retained conditionally. The state decomposition, clock and occupied orbit remain stipulated.
