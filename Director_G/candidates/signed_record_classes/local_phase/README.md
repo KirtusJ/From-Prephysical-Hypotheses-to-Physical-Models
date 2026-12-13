@@ -9,6 +9,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Many readers](readers.md) compares the agreement of a group with its accuracy about one retained phase reference. They can favor different local operations even when every pair calibration is correct.
 
+[Public parity messages](message.md) gives an attainable way to preserve one retained hub reference through many noisy contacts and [the limiting cost](scaling.md) when the number of preparations may vary.
+
 ## What is given and what has to be built
 
 | Item | Role |

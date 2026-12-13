@@ -7,6 +7,8 @@ At 25 separated readers, keeping the first of three independently prepared phase
 
 The number 26 is for a particular calibration and conditional independence rule. Two explicit preparations below agree on every joint state of up to two readers and the hub, yet reverse the ranking of the protocols at 26. Everything here is a conditional model prediction.
 
+[Further comparison](message.md) changes the task to preserving the first original and permits a single public message of relative signs. This makes the communication cost explicit.
+
 ## How the readers get their planes
 
 Use the real planes, parity $Q_{ij}=-J_iJ_j$, reflections and sign-diagonal states of the [noisy contact model](README.md). Each site begins with three input planes. A single real plane has no readable absolute orientation. In the complexified calculation its sign is the eigenvalue of $J$ divided by $\mathrm i$.

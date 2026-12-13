@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Public message, partial v0.1.** With independent noisy branches, the hub can compare its planes and announce a mask index. The required number of additional public bits for every reader to match a designated original grows logarithmically with group size. [Finite designs](local_phase/message.md) · [Asymptotic coefficient](local_phase/scaling.md).
+
 **Separated readers, partial v0.1.** With three preparations and independent 5% terminal errors the local rule giving the best unanimity changes at 26 readers. It then preserves a named original reference less well. [Exact comparison, competing preparations and real-plane implementation](local_phase/readers.md).
 
 **Local preparation, partial v0.1.** A network with at most four neighbors per site can establish reliable endpoint agreement through noisy contacts. At every finite bond strength, perfect agreement everywhere becomes unlikely with increasing size. [Construction, threshold, preparation time and replay](local_phase/README.md).
