@@ -19,6 +19,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [A fixed local interaction](chain.md) sends the prepared coordinates to link comparisons. Two devices that agree at every endpoint test can disagree almost perfectly on a single shifted group read.
 
+[Local readable records](cursor.md) A moving cursor writes a relative bit to each pair of planes. Chance accuracy, full delivery and time-window reliability have distinct bounds.
+
 ## What is given and what has to be built
 
 | Item | Role |

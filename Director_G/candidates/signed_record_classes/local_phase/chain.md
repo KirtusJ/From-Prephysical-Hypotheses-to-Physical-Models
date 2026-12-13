@@ -135,6 +135,8 @@ $$
 
 Indeed the integrand differs from $M-N$ by at most $[2(\Delta-s)+2s]\|M-N\|_F$ in Frobenius norm. This yields an upper bound $\exp[-\Delta^2(1-2\Delta)^2\widetilde V_k]$ tending to zero. The original lower bound $1-\Delta^2 V_k$ tends to one. The offset can itself vanish. For example any positive offset tending to zero with $k\Delta^2\to\infty$ works along the odd subsequence.
 
+[From alignment to a readable bit](cursor.md) uses a second rail and a moving cursor to open a broad read interval and account for its cost.
+
 ## Checks and limits
 
 The [Lean lemmas](Mirror.lean) cover the incident and disjoint commutators, staggered signs, the edge rate inequality and the square-root bound. The transport through the symmetric subspace, return determinant and separation argument are analytic.
