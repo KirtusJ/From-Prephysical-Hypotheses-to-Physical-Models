@@ -15,6 +15,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [What does preparation cost?](cost.md) A reversible controller needs a place for the old disagreements. Joint order invisible to every earlier circuit can lower that cost.
 
+[Continuous closed readers](connected.md) Three planes cannot outperform keeping one. A fourth plane enables the vote and comes back intact.
+
 ## What is given and what has to be built
 
 | Item | Role |
