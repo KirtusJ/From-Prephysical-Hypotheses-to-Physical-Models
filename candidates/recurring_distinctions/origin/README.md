@@ -38,3 +38,5 @@ There is also a direct construction. Starting with any prefix, extend by zeros, 
 ## Consequence for the program
 
 The native finite records leave the common origin **unidentified under shared access**. Universal stabilization is refuted even under the stronger observation model. Neither result refutes the existence of a common occurrence. A finite history can be consistent with either extension. For the same reason these records cannot supply an empirical selection rule for that global fact. No quantum instrument, probability law or emergence of observers has been derived. The candidate stays unchanged.
+
+[Follow-up: can a globally consistent apparatus expose the origin?](Apparatus.md)
