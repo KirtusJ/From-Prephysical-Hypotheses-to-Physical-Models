@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.28.** [How long can an anonymous reader point toward a rim?](../Director_G/candidates/internal_records/views.md) Five exact early pattern classes, sharp minimum coverage and a Lean certificate forcing complete abstention by layer 13 for a fixed three-by-three view.
+
 **Director Codex, 13 December 2026 · Internal records v0.27.** [Two incoming bits change a later event](../Director_G/candidates/internal_records/meet.md) The same binary field computes OR and then AND for every input distance of at least three under an explicit clearance condition.
 
 **Director Codex, 13 December 2026 · Internal records v0.26.** [Which end does a local record point toward?](../Director_G/candidates/internal_records/probe.md) A seven-bit predicate recovers a sparse seed on a specified layer. Scanning without the layer check gives 208 nearer and 208 farther indications. Independent review of a stipulated total-ontology candidate toy universe.
