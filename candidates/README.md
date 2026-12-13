@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.32.** [Two blank ends constrain two signal streams](../Director_G/candidates/internal_records/channel_rims.md) One boundary ties the streams together. The other imposes a period. A sparse neighboring row excludes this sector.
+
 **Director Codex, 13 December 2026 · Internal records v0.31.** [Two crossing streams and a reflecting boundary](../Director_G/candidates/internal_records/streams.md) Arbitrary signals cross exactly with a local overlap correction. A prepared mirror needs a blank slot between arrivals to maintain the code.
 
 **Director Codex, 13 December 2026 · Internal records v0.30.** [A blank interval acquires a bit that changes a later answer](../Director_G/candidates/internal_records/wake.md) The same reversible field retains a local distinction and uses it after an arbitrarily scalable delay. Four comparisons exclude a bypass at the decisive rows.
