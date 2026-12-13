@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Unassigned source, partial v0.1.** Unanimous records do not imply that the source sign had been dephased. Which planes are inaccessible and whether the clock stays coherent matter. [Distance formulas, decoder and exact checks](local_phase/records.md).
+
 **Noisy readers, partial v0.1.** Even all immediate sign histories can leave a sharp interval of clock returns. The endpoints differ by more than 35 percentage points at 2% error and half delivery. [Construction, proof and replay](local_phase/noisy.md).
 
 **Arrival budget, partial v0.1.** Keep the intervention answer paired with the clock return. That joint table can need six independent arrival indicators where the return alone needs three. [Sharp comparison and finite test](local_phase/arrivals.md).

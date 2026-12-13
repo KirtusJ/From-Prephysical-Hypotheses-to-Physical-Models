@@ -27,6 +27,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Noisy readers](noisy.md) can match every sign history and still give clock returns between 46.875% and 82% at one calibration.
 
+[What a missing record can hide](records.md) drops the assigned source label. Two preparations with the same unanimous sign reports remain distinguishable on an intact rail. A coherent clock can partly restore access after losses.
+
 ## What is given and what has to be built
 
 | Item | Role |
