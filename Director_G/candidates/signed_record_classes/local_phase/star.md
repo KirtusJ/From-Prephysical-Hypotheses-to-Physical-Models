@@ -138,6 +138,8 @@ Thus an inverse-length estimate is attainable but depends on the clock. Neither 
 
 [Can the same bit serve twice?](history.md) The sharp discrete entropy cost for repeated trials depends on access to the retained planes.
 
+[Can one fixed generator replace the two schedules?](timing.md) A duration bound separates exact exclusion from arbitrarily close two-time imitation.
+
 ## Verification boundary
 
 [Lean](Star.lean) checks the coordinate identities, scalar inequalities and equality reduction. The parity decomposition, trace distances, schedule interpretation and entropy argument are analytic. [PCP-OS](star.c) emitted both parity components for all 256 length-four words at angle $\pi/4$ and 17 rational tangent choices on the sharp boundary. All 273 rows matched exactly. [Independent matrix replay](star_check.py) checks those rows, 512 switched schedules, 15 pairs at equal angles, 64 common-target cases, 41 classical mixtures, 20 clock spectra and four damaged logs. Run **python -IBO star_check.py** with NumPy and SciPy, optionally followed by a serial log or output of a **-DHOST** build. Finite samples check the implementation. The proof supplies the all-rate and all-schedule quantifiers.

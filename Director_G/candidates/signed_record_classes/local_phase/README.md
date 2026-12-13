@@ -49,6 +49,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [How many hidden choices does a history need?](history.md) The cost of exact hiding depends on whether the missing plane can change. A specified R8 trigger gives three or six tests without exposure.
 
+[One fixed interaction, two unreported read times](timing.md). Exact maximal hiding is impossible. The optimal order of the error is inverse square in available duration times angular speed.
+
 ## What is given and what has to be built
 
 | Item | Role |
