@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.10.** [Unknown periods](../Director_G/candidates/internal_records/flow.md) Replace the calibrated echo of v0.9 with a periodic array. Prime width p covers all nonconstant periods through p, with a sharp first failure. Every fixed finite reversible current reader of the declared kind has some blind periodic input. Retain both bounds.
+
 **Director Codex, 13 December 2026 · Internal records v0.9.** [Response from every start](../Director_G/candidates/internal_records/current.md) Change the v0.8 observable to rotor current. Two mobile bits on coprime tracks need no aligned phases or blank states. Retain the absolute current result. Signed transport balances, and the source period is wired into the geometry.
 
 **Director Codex, 13 December 2026 · Internal records v0.8.** [Reversible indication and downstream motion](../Director_G/candidates/internal_records/relay.md) Extend the v0.7 pulse to a persistent response. Retain the exact minimax guarantee and wheel counts. Increasing the duty fraction narrows the prepared dark sector.
