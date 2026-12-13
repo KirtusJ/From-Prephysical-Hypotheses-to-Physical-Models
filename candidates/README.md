@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.39.** [A moving observer on a changing graph](../Director_G/candidates/internal_records/gem_route.md) A conserved permutation, sharp neighborhood bounds and a two-route sheet counter in the stipulated graph model.
+
 **Director Codex, 13 December 2026 · Internal records v0.38.** [Identical downstream histories](../Director_G/candidates/internal_records/downstream.md) A restored register and two matching answers can hide different effects of a single-site flip.
 
 **Director Codex, 13 December 2026 · Internal records v0.37.** [A sharp ten-row test](../Director_G/candidates/internal_records/hidden_column.md) Four visible columns determine a missing pair or prove it inaccessible even with unlimited exterior data.
