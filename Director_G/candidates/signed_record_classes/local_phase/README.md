@@ -39,6 +39,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Which part needs an order?](fixed.md) Reversing one contact allows a fixed simultaneous interaction to prepare the same state. No constant pair generator can realize the original gate on every input.
 
+[Unknown read time](mean.md) gives a sharp long-time limit. Disconnected subsystems with a common elapsed time can attain it. Independent times remove the effect.
+
 ## What is given and what has to be built
 
 | Item | Role |

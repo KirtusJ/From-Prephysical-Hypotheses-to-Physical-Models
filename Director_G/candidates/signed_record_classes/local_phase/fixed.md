@@ -73,6 +73,8 @@ $$
 
 This contradicts pair support. The lower bound concerns **exact logarithms**. It does not give a positive error floor for approximating the gate by unbounded generators. There is no obstruction here to using a three-plane term, extra degrees of freedom, or the original sequence.
 
+[Unknown elapsed time](mean.md) removes the calibrated instant and exposes the role of sharing a time reference.
+
 ## Checks
 
 Claude independently derived the logarithm obstruction including all branches and both signs, given only the two abstract skew matrices. [Lean](FixedContacts.lean) checks the visibility inequality, its saturating case, both equal-rate limits, the integer branch gap and a trigonometric reduction after substitution. The real matrix derivations remain analytic.

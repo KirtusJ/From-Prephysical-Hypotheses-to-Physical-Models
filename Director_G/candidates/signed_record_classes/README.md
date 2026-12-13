@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Untimed preparation, partial v0.1.** A shared unknown time can generate a contrast hidden from all proper parts even across a disconnected cut. [Uniform limit, sampling and detuning](local_phase/mean.md).
+
 **Fixed contacts, partial v0.1.** Ordering is dispensable for one prepared state once a control direction changes. The ordered gate itself has an exact obstruction. [Assumptions, proof and replay](local_phase/fixed.md).
 
 **Prior correlations, partial v0.1.** Three real planes in a rank-two state can hide the full dephasing contrast from every proper part. The same cannot happen for a pure input even with a finite auxiliary system. [Sharp bound, construction and conserved read](local_phase/source.md).
