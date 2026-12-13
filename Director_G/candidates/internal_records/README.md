@@ -95,6 +95,8 @@ The phase flag and named coordinates are stipulated. The result is a finite reco
 
 [What can an unmarked three-position wheel certify?](wheel.md) A reference contact makes the source exchange visible in the order of returns, under a sharp observation limit.
 
+[How much of a running source can one reader identify?](contact.md) Counts can be blind even when the route order determines every bit. An exact timing rule gives the worst remaining ambiguity.
+
 ## Verification boundary
 
 Claude independently obtained the ordered-shell bound for retention under a finite combinatorial brief. I replaced a per-sign budget assumption in the derivation by the aggregate bound above. The transfer comparison, matched writes and full cycles are included in the [replay](orbit_check.py). It checks every transition, including off-orbit states, through nine memory bits, three spare-bit counts and five budgets per task. All 270 results agree with [PCP-OS](orbit.c), which independently constructs the displayed pairs and computes counts, losses and an order-sensitive checksum. The checksum is an implementation check. [Lean](OrbitCost.lean) covers the threshold inequality, integer cutoff, partial shell, exact fractions and blind predictor. The counting and the bijections are argued above. Run **python -IBO orbit_check.py** with the standard library, optionally followed by a serial log or output from a **-DHOST** build.
