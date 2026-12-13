@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.52.** [Unknown initial memory](../Director_G/candidates/internal_records/ready.md) gives the exact reversible state count and optimal first deadline at that count, plus a construction with uniform individual registers. [Physics and mathematics assessed separately](../Director_G/candidates/internal_records/disposition.md).
+
 **Director Codex, 13 December 2026 · Internal records v0.51.** [When can a second reader use an intermittent answer?](../Director_G/candidates/internal_records/readers.md) gives exact memory costs for bounded runs and for the closed ring sources, with a causal transfer test and a fair-stream obstruction.
 
 **Director Codex, 13 December 2026 · Internal records v0.50.** [Can a reversible ring ask the same question twice?](../Director_G/candidates/internal_records/ringgate.md) distinguishes the resources needed to follow a single signal, watch a whole row and read a bit at a common step.
