@@ -11,6 +11,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Public parity messages](message.md) gives an attainable way to preserve one retained hub reference through many noisy contacts and [the limiting cost](scaling.md) when the number of preparations may vary.
 
+[Which circuit outputs are affected?](circuit.md) A spanning forest of data transmissions measures exactly the accessible relative signs. Initially entangled data change the conclusion.
+
 ## What is given and what has to be built
 
 | Item | Role |

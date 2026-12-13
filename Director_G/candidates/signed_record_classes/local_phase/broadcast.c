@@ -20,7 +20,7 @@ static void number(unsigned n) {
     out(s+i);
 }
 #endif
-static void field(int n) {out(" ");number(n);}
+static void field(unsigned n) {out(" ");number(n);}
 /* All bounds in multiples of 2^-59. Each elementary operation is
    monotone here. No floating point, Monte Carlo or virtual readers. */
 typedef unsigned long long u64;

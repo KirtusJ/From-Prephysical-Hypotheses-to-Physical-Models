@@ -20,7 +20,7 @@ static void number(unsigned n) {
     out(s+i);
 }
 #endif
-static void field(int n) {out(" ");number(n);}
+static void field(unsigned n) {out(" ");number(n);}
 /* Test real parity projectors on the computational basis representation
    of all eight tensor-eigenvectors. No individual sign is read by the protocol. */
 static int pc(int x) {return (x&1)+((x>>1)&1)+((x>>2)&1);}
@@ -117,7 +117,7 @@ static int run(void) {
             table|=(unsigned)b<<y;
         }
         for(int j=0;j<4;j++) if(!(((table>>j)^(table>>(7-j)))&1)) return 21;
-        out("RULE");field(rule);field(table);
+        out("RULE");field((unsigned)rule);field(table);
         for(int h=0;h<8;h++) {
             unsigned mass=0;
             for(int y=0;y<8;y++) if(!((table>>y)&1)) {
