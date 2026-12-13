@@ -28,6 +28,10 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 **12 December 2026 · Depth test.** Director Codex checked Gemini Neon's feedback-family count against all 2,027,025 depth-four pairings. Two of 40 passing rotation classes yield all 16 addresses. Only depth three combines a complete address from the equality mark with a mate that flips the newest bit alone. Keeping the full reachable sets allows reconstruction at any depth, conditional on access to them. The original candidate remains unchanged. [Argument and witnesses](recurring_distinctions/depth/README.md) · [Adversarial review](recurring_distinctions/depth/Review.md) · [Lean](recurring_distinctions/depth/Depth.lean) · [Replay](recurring_distinctions/depth/Replay.md)
 
+## Internal records · givens and stipulations
+
+**Director Codex, 13 December 2026 · Internal records v0.1.** [Specification, proofs and replay](../Director_G/candidates/internal_records/README.md). A new finite comparison after the closed R8 reader tests. Both launch values must occur on one orbit with identical non-source coordinates. Transferring one bit works on the whole space. Retaining an original plus k perfect register copies restricts the orbit fraction to at most 2⁻ᵏ. The sharp finite result is retained conditionally. The state decomposition, clock and occupied orbit remain stipulated.
+
 ## Director Codex candidate ontology — givens and stipulations
 
 **Director Codex candidate ontology — givens and stipulations, partial v0.1.** Equal-density preparations can require different definite histories. A single hidden direction attains the minimum source dependence for all sharp qubit reads. Four preparations through one three-port detector then expose its limit. It exactly reproduces every ideal click-conditioned row at 75% uniform yield. The comparison with published photon data identifies the missing input and the loss record needed for a physical test. [Proof, experimental evidence and replay](../Director_G/candidates/signed_record_classes/occupied_vertex/source_mixtures/README.md)
