@@ -1,5 +1,7 @@
 # What the sign port can establish
 
+**13 December 2026 · P82.** [How much memory must cross the gap between two pulse sequences?](Crossed.md) The nominal four-level port table requires exactly three quantum levels or four classical symbols across a specified interface with shared randomness. At 1% setting leakage a trit reaches the proposed decision threshold. [Settings](cross_schedule.csv) · [Guest and interval checks](cross_check.py) · [Lean](Crossed.lean)
+
 **13 December 2026 · P81.** [Equal-duration echoes](Echo.md) compare the four-state port with an unknown constant transverse spin. Three six-pulse schedules give return, an intermediate check and reversal. A fixed, nonstationary two-level rival can fit every triple. [Pulse table](echo_schedule.csv) · [Guest and interval checks](echo_check.py) · [Lean](Echo.lean)
 
 [Delay protocol](Delay.md) · [Control construction](Port_only.md) · [Energy test](Energy.md) · [Curvature review](Neon_audit.md)
