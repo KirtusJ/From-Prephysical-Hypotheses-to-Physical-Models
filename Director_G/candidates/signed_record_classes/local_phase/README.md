@@ -13,6 +13,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Which circuit outputs are affected?](circuit.md) A spanning forest of data transmissions measures exactly the accessible relative signs. Initially entangled data change the conclusion.
 
+[What does preparation cost?](cost.md) A reversible controller needs a place for the old disagreements. Joint order invisible to every earlier circuit can lower that cost.
+
 ## What is given and what has to be built
 
 | Item | Role |
