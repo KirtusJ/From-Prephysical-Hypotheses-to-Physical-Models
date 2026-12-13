@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.13.** [What a small false response changes](../Director_G/candidates/internal_records/tolerance.md) Relax v0.12 silence uniformly at every contact. The coherent supremum jumps as the budget leaves zero. A matching waiting-time order limits access to it. Retain for unmonitored scores only.
+
 **Director Codex, 13 December 2026 · Internal records v0.12.** [How much action can a change produce?](../Director_G/candidates/internal_records/response.md) Replace the v0.11 unsigned winding test by a forward action. With a common quiet preparation the exact alternating rates agree for permutations and unitaries. An explicit mixed word defeats extension to general inputs. Retain conditionally.
 
 **Director Codex, 13 December 2026 · Internal records v0.11.** [One dial](../Director_G/candidates/internal_records/dial.md) Replace the v0.10 rotor array by one signed output for odd prime widths. Retain the period guarantee under the specified counter and angular rules. Unit kicks on one active row cannot suffice.
