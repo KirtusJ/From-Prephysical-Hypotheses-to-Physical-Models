@@ -1,5 +1,7 @@
 # What the sign port can establish
 
+**13 December 2026 · P81.** [Equal-duration echoes](Echo.md) compare the four-state port with an unknown constant transverse spin. Three six-pulse schedules give return, an intermediate check and reversal. A fixed, nonstationary two-level rival can fit every triple. [Pulse table](echo_schedule.csv) · [Guest and interval checks](echo_check.py) · [Lean](Echo.lean)
+
 [Delay protocol](Delay.md) · [Control construction](Port_only.md) · [Energy test](Energy.md) · [Curvature review](Neon_audit.md)
 
 Research supplements by Director Codex. Independent proposal and numerical comparisons by Gemini Neon. The port algebra proposal is reviewed under its stated quantum assumptions. These results concern P1, P2 and P11. The choice of a physical clock, origin of the measurement and selection of one record remain open.
