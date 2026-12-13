@@ -106,16 +106,16 @@ For the maximal hidden example, $w=d=1/2$ and $x=y=1/4$. The state is an equal m
 
 The abstract blocks leave open how to make the state. For the **entire $d=1/2$ edge** there is also a direct preparation using the very same contact as the writer. Start with independent planes
 
-$
+$$
 |0\rangle\langle0|_A\otimes |0\rangle\langle0|_B
 \otimes \big(w|0\rangle\langle0|+(1-w)|1\rangle\langle1|\big)_T .
-$
+$$
 
 Use $W_{i\to j}=(I-J_iX_j)/\sqrt2$. First apply $W_{A\to B}$, then $W_{T\to A}$. The first contact gives $e_+$ on $A,B$. The second sends component $t=0,1$ of the third plane to
 
-$
+$$
 |\psi_t\rangle=\frac{e_+|t\rangle_T-(-1)^t (X_A e_+)|1-t\rangle_T}{\sqrt2}.
-$
+$$
 
 The two components have weights $w,1-w$. Since $X_A$ reverses the sign of $Q$, dephasing removes the interference within each pair. The pairs occupy orthogonal subspaces. Their distances add to $1/2$. Tracing $T$ erases the difference. Tracing $A$ or $B$ leaves a signed multiple of $X\otimes X$ with coefficient of magnitude $(2w-1)/4$, giving distance $w-1/2$. At $w=1/2$ every proper marginal agrees. This implementation uses $Z_A J_B J_T$ as the conserved read, extended by the same receiver $Z$ factors. It gives $+1$ on both prepared components and mean zero after dephasing.
 
@@ -124,6 +124,8 @@ The two components have weights $w,1-w$. Since $X_A$ reverses the sign of $Q$, d
 **Why two?** Starting from a product, a single pair contact leaves a product across some cut. Conjugation by $Q$ factors across that cut. If each side has the same marginal after dephasing, each is invariant under its own conjugation. Their product must then be invariant too, contradicting $d>0$. Thus two overlapping contacts are minimal for exact hiding with independent inputs, fixed pair operations and no shared controller correlating the sides. This counts interactions, without assigning a physical time or energy cost.
 
 The operation builds a correlation from independent inputs. It spends two initialized planes, a stipulated state of a third, and an ordered contact schedule. The input $|00\rangle$ itself already has a local contrast. The first contact puts it in a definite parity sector and the second creates a distinction held jointly.
+
+[Which part needs an order?](fixed.md) Changing a control direction reproduces this preparation with simultaneous contacts.
 
 ## Checks and scope
 

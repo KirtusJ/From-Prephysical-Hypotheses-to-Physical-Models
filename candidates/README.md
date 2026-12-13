@@ -50,6 +50,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 **Partial v0.1, shared readers, 11 December 2026.** A universal nine-sign extension admits an exact common component of at most 266/1,100 in the published two-ion tables. Context-indexed signs sampled at launch or at read time reproduce the same single-read data. A repeatable joint reader and a reader that resets the measured system also agree on first-read effects. The returned system distinguishes their mechanisms. [Source counts and timing alternatives](../Director_G/candidates/signed_record_classes/shared_read/README.md) · [Reader constructions and tests](../Director_G/candidates/signed_record_classes/shared_read/reader_bounds.md)
 
+**13 December 2026. Signed record classes, partial v0.1.** [Fixed contacts](../Director_G/candidates/signed_record_classes/local_phase/fixed.md) can prepare a hidden source at a calibrated instant. An odd input exposes the difference between that preparation and the ordered gate.
+
 **13 December 2026. Signed record classes, partial v0.1.** [How much must be in the source?](../Director_G/candidates/signed_record_classes/local_phase/source.md) A sharp bound quantifies what every proper part can miss about a real preparation. The recording network can preserve a joint test without settling the origin of the prior correlation.
 
 **13 December 2026. Signed record classes, partial v0.1.** [Unanimous records](../Director_G/candidates/signed_record_classes/local_phase/records.md) can conceal a difference that an intact rail reveals. [Noisy readers](../Director_G/candidates/signed_record_classes/local_phase/noisy.md) can match sign histories with different clock returns.

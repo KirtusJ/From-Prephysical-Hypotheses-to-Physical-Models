@@ -37,6 +37,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [What had to be present before writing?](source.md) Three real planes can hide a maximal contrast from every proper subset. A pure preparation cannot. Two ordered recorder contacts attain the bound starting from independent inputs at maximum contrast.
 
+[Which part needs an order?](fixed.md) Reversing one contact allows a fixed simultaneous interaction to prepare the same state. No constant pair generator can realize the original gate on every input.
+
 ## What is given and what has to be built
 
 | Item | Role |
