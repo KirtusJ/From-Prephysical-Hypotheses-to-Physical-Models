@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.21.** [Five live readings](../Director_G/candidates/internal_records/projective.md) Remove the v0.20 fresh tape and replace persistent records by repeated access on one closed orbit. Five readings suffice and four can fail. The display polarity still costs a preparation.
+
 **Director Codex, 13 December 2026 · Internal records v0.20.** [A fixed finite producer](../Director_G/candidates/internal_records/factory.md) Replace the v0.19 joint preparation by one finite instrument with fresh report sites. Pair calibration now implies an exponential upper bound on residual overlap. Charge the fresh sites.
 
 **Director Codex, 13 December 2026 · Internal records v0.19.** [What does agreement cost the clock?](../Director_G/candidates/internal_records/reports.md) Couple v0.18 to multiple observers. Correlated, pairwise independent and sequentially calibrated reports give distinct sharp overlap limits. Retain with report preparation explicit.
