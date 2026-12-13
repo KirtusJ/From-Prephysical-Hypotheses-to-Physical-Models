@@ -8,6 +8,8 @@
 
 **Partial v0.1, shared-reader test.** At most 266/1,100 of each of six reported two-ion frequency tables fits a common assignment of all nine observable signs. The candidate stipulates common arm marks across masks. Extending those marks to every joint-reader choice requires an additional assumption. Returning the measured system to a fresh probe tests what either reader preserved. [Original counts, exact certificates and comparison with Z5](shared_read/README.md) · [Sharp and imperfect reader bounds](shared_read/reader_bounds.md)
 
+**Measurement and return, partial v0.1.** A sharp repeat-error tradeoff links a last-station update to a later clock return. Two hidden arrival indicators can reproduce many of the same observations. [Model, limits and checks](local_phase/echo.md).
+
 **Local readable records, partial v0.1.** A fixed real interaction can distribute a relative bit and sustain high success in a specified time window. The same data admit a classical description. [Locality and timing guarantees](local_phase/cursor.md).
 
 **Transport of order, partial v0.1.** Two interleaved mirror transfers prepare alignment without an outside sequence of corrections. The same endpoint history can hide opposite timing responses. [Proof and direct dynamics](local_phase/chain.md).

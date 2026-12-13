@@ -21,6 +21,8 @@ The [two-component pulse construction](../three_arm_calibration/temporal_mode/sh
 
 [Local readable records](cursor.md) A moving cursor writes a relative bit to each pair of planes. Chance accuracy, full delivery and time-window reliability have distinct bounds.
 
+[The cost of reading the last station](echo.md) distinguishes two fully repeatable instruments through their effects on a returning clock.
+
 ## What is given and what has to be built
 
 | Item | Role |

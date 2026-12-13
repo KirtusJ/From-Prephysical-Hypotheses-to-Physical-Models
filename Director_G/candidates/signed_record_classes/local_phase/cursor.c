@@ -26,7 +26,7 @@ typedef long long I;
 #define S (1LL<<27)
 #define N 1792
 static I psi[N],term[N],tmp[N],h[7];
-static int k,m,d,n,s;
+static int k,m,d,n;
 static int z(int r,int b) {return r&b?-1:1;}
 static I near(I x,I y) {return (x+(x>=0?y/2:-y/2))/y;}
 static void field(I x){
@@ -71,6 +71,8 @@ static void advance(void) {
         }
     }
 }
+#ifndef CURSOR_LIBRARY
+static int s;
 static I prob(int pos){
     I p=0;
     for(int r=0;r<n;r++) {
@@ -118,4 +120,5 @@ int main(void) { return run(); }
 #else
 void test(void) {int status=run(); syscall3(60,status,0,0);for(;;){}}
 __asm__(".global _start\n_start:\n andq $-16,%rsp\n call test\n ud2\n");
+#endif
 #endif

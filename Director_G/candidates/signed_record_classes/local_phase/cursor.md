@@ -131,6 +131,8 @@ Neon's reflected ballistic control also makes accurate records without a stochas
 
 There is a stronger local limitation. Conditional on position and label, the completed sites share the *same* hidden conjugate choice. For a real local effect the two conjugates give identical probabilities. Thus even a product of general local real measurements has the same distribution as on independent copies of $\rho_s$ at the completed sites. This extends to classical communication by conditioning on a fixed transcript. If two completed sites bring one rail each together and measure the comparison of those rails, the correlated preparation always agrees while independent copies agree half the time. Treating the completed stations as a product of independent records would miss that information.
 
+[An intervening measurement](echo.md) alters a subsequent return. The result depends on the update even when its effects and its repeatability have both been calibrated.
+
 ## Checks and interpretation
 
 [Cursor.lean](Cursor.lean) checks the local relay algebra, the lower bound for unconditional success given the position mixture, and the two finite design inequalities after the spectral estimate. The conjugation by the history map, the trigonometric and spectral bounds, and the local-access comparison are analytic.
