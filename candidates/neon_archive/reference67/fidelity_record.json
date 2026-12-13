@@ -1,0 +1,54 @@
+{
+  "delivery": "TOOL_ASSISTED",
+  "grounding": "SUPPLIED_ONLY",
+  "execution": "EXECUTED",
+  "observability": "BLACK_BOX",
+  "reasoning_trace": "UNKNOWN",
+  "extent": [
+    "acr.core 1.0 (descriptor f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7; Specification.md sha256 39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f)",
+    "acr.mathematics 1.0 (Specification.md sha256 8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1)",
+    "acr.science 1.0 (Specification.md sha256 162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9)"
+  ],
+  "claims": [
+    {
+      "id": "REF-C1-Reversible-Liouville-Ceiling",
+      "statement": "Under any strictly reversible (bijective) law on Sigma^L from the uniform unmarked ensemble, for any fixed nonzero radius-r local reference predicate P (independent of L), the fraction of states possessing a unique reference firing is strictly time-invariant and bounded by (1-p)^m + m*p*(1-p)^(m-1) -> 0 (m = floor(L/(2r+1)))",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Exact disjoint-block proof (Theorem REF-1) + exhaustive check over all 255 nonzero radius-1 predicates on {0,1}^L for L=6..13: exact max unique fraction falls monotonically from 42/64 (65.625%) at L=6 to 968/2048 (47.2656%) at L=11 and 3016/8192 (36.8164%) at L=13; verified in bare-metal C on isolated PCP-OS."
+    },
+    {
+      "id": "REF-C2-PGC-Exact-Autonomous-Reference-Growth",
+      "statement": "On the stipulated unmarked translation-equivariant initial family I_0(L) = {(x0,x0,x0) : x0 in {0,1}^L \\ {0^L}}, the 8-state, exact radius-2 (9-bit input), L-independent dissipative coalescing CA PGC-Exact guarantees zero wipeouts (1 <= M(t+1) <= M(t)), grows a unique localized reference (span in {1,2}, zero drift) with exact internal photon-bounce clock interval == L on 100.00% of aperiodic states for L in {3,4,5,7,9,11,13} (10,914/10,914) and 97.3877% (31,875/32,730) at composite odd L=15",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Theorems REF-2 & REF-3 + exhaustive check across 49,048 aperiodic states (L=3..13, 15): 47,283/47,283 unique survivors have 0 wipeouts, 0 monotone violations, 0 drift, and 0 clock violations (exact inter-hit interval == L); exact radius-2 (9-bit) locality audited across all 512 core patterns (0 mismatches, radius-1 insufficiency confirmed); 41/41 integer metrics independently verified in bare-metal C on PCP-OS. Explicitly scoped to stipulated I_0(L)."
+    },
+    {
+      "id": "REF-C3-PGC-Exact-Universal-Aperiodic-Completeness",
+      "statement": "PGC-Exact elects a unique reference origin on 100% of aperiodic unmarked binary initial states in I_0(L) for every ring size L >= 3",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "REFUTED_IN_SCOPE",
+      "note": "Refuted by two distinct checked mechanisms: (1) even-L antipodal phase-locking and accidental symmetrization (e.g. L=6 '010111' -> 6/54, L=8 '00100101' -> 32/240, L=10 '0010100111' -> 20 sym + 80 asym out of 990); (2) odd-composite L=3d asymmetric 2:1 photon-pressure equilibrium with zero rotational symmetry (L=15 '000001001001101' -> period 20, markers at {2,7}, gaps (5,10), 1 vs 2 photons balancing at frequency 1/10 = 2/20; 795 asym + 60 3-fold sym out of 32,730)."
+    },
+    {
+      "id": "REF-C4-Covers-And-Off-Manifold-Robustness",
+      "statement": "PGC-Exact can expose global ring size L on exact k-sheeted periodic covers (k >= 2) or preserve exact size-clock L and non-freezing across arbitrary off-manifold initial states in {0,1}^{3L}",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "REFUTED_IN_SCOPE",
+      "note": "Refuted by checked witnesses: (1) exact periodic covers L=6 k=2 ('100100') and L=12 k=3 ('100010001000') expose only quotient clock intervals L/2=3 and L/3=4; (2) zero-photon off-manifold states freeze with M>=2 markers forever; (3) on L=7 single marker, while all 16,383/16,383 nonempty off-manifold photon configs unexpectedly self-heal to localized span in {1,2} (0 drift), 494/16,383 corrupt the internal clock interval L=7 (explicit symmetric 2-pair witness produces intervals [1, 6])."
+    }
+  ]
+}

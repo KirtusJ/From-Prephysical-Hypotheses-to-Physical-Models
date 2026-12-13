@@ -1,0 +1,33 @@
+# An opposite-corner measurement and an exact finite-alphabet control
+
+Let \(G=g^2\), \(J=t_h\), \(m\) the mass, and \(t\) elapsed time. We hold fixed the ring, the odd-site determinant twists and the minus sign on the wrap hop.
+
+## A one-site read distinguishes the ordered step from the Hamiltonian
+
+Prepare the normalized physical one-fermion state at vertex 0. The gauge-invariant read is the fermion number at the opposite vertex, 2. The [exact gauge reduction](gauss.md) gives a four-site Hamiltonian
+\[
+H=(4G+2/G)I+mZ+JA,\qquad Z=\mathrm{diag}(1,-1,1,-1).
+\]
+Here \(A\) is the nearest-neighbor adjacency with unit couplings and one negative wrap bond. Direct multiplication gives \(A^2=2I\) and \(AZ+ZA=0\). Thus \((H-(4G+2/G)I)^2=\Omega^2I\) with \(\Omega^2=m^2+2J^2\). Matrix exponentiation yields exactly zero probability at vertex 2 for every \(t\). At each neighboring vertex the probability is \(J^2\sin^2(\Omega t)/\Omega^2\), independent of \(G\). Removing the wrap flux restores perfect transfer to vertex 2 at \(m=0,\ t=\pi/(2|J|)\). The phase cancellation is an instance of Aharonov–Bohm caging. [Vidal, Mosseri and Douçot](https://doi.org/10.1103/PhysRevLett.81.5888) · [Experimental observation with photonic lattices](https://doi.org/10.1103/PhysRevLett.121.075502)
+
+For the submitted ordered update, the four bonds act once each in order \(01,12,23,30\). Only the route \(0\to1\to2\) can reach vertex 2 within that tick. The third bond retains its amplitude by a factor \(\cos(J\Delta t)\). The final mass is diagonal and the two gauge factors are scalar here. Therefore
+\[
+P^{\rm ordered}_{0\to2}(1)=\sin^4(J\Delta t)\cos^2(J\Delta t).
+\]
+At the submitted Gauss-audit values \(J=1,\Delta t=1/4\), this is **0.0035171883763**. Gauge invariance holds for both evolutions. The half-filled convergence benchmark instead uses a symmetric product with the full hopping exponential, \(m=1,J=1/2\), and compares state vectors. It addresses a different protocol. The one-particle read above can detect the scheduling difference with no access to color or link labels. The external caging experiment supplies a phase/flux control; it did not simulate the \(S_3\) matter-plus-gauge packet. [Independent checker](check_probe.py)
+
+## A sharp obstruction to compiling the submitted clock
+
+In the empty-matter sector the two odd sites still carry background sign charges. In the group basis let \(f_C=\mathrm{sgn}(g_1g_2)\mathbf1\{g_0g_1g_2g_3\in C\}\), one vector for each conjugacy class \(C\). Normalize by the square roots of \(216,648,432\) for identity, transpositions, rotations respectively. The sign string transforms precisely at vertices 1 and 3. Averaging an elementary transposition on any link averages the holonomy over the same conjugacy-translated class of transpositions. It acquires a minus on the two links in the sign string. Hence all translated terms cancel in the sum, \(H_E=4I\), while \(H_B\) has eigenvalues \(0,2,3\). Hopping and mass vanish. **check_probe.py** checks these identities directly over every link configuration with integer coefficients.
+
+On these algebraic physical vectors the ordered unitary at \(G=3/2,\Delta t=1/4\) has a relative eigenvalue \(e^{-i/3}\), comparing classes of magnetic energies 2 and 0. It is transcendental by Hermite–Lindemann. Any finite circuit composed of entries that are roots of unity divided by square roots of branching degrees has algebraic matrix entries. Its matrix elements between algebraic vectors are algebraic; their nonzero ratios are algebraic as well. The contradiction survives a common global phase. It also applies to a sharp ancillary register returned cleanly, or to any nonzero refined Kraus branch implementing the exact unitary channel on this physical subspace. Thus **no finite alphabet of such native phases exactly realizes the submitted sampled step**, even when only its action on physical inputs is required. The \(\mu_3\) statement for the two-dimensional group matrices \(D(g)\) itself is correct. [Formalized Hermite–Lindemann theorem](https://isa-afp.org/entries/Hermite_Lindemann.html) · [Earlier local electric-gate test](../neon_s3/gates.md)
+
+## Positive control at a changed time step
+
+Keep \(J=1,m=4/5,G=3/2\) and choose \(\Delta t=\pi/12\). The four gate angles for a hopping channel, mass, electric and magnetic factors become \(\pi/12,\pi/15,\pi/8,\pi/18\). An exact scheduled implementation now exists over \(\mu_{720}\). This is a sufficiency bound. The changed step is about 4.72 percent longer than the submitted one.
+
+Each monomial \(D(g)\) pairs the two colors at one endpoint bijectively with those at the other. The two distinct even fermion bilinears for a dressed bond act on disjoint mode pairs and commute. In a fixed spectator-occupation sector, each pair couples \(|01\rangle\) and \(|10\rangle\) with modulus one; the phase includes the Jordan–Wigner sign and the wrap sign. Use a two-way mixer on this active pair to diagonalize the hop, then assign eigenphases \(e^{\mp i\pi/12}\). On the inactive pair \(|00\rangle,|11\rangle\) apply an ordinary Hadamard with eigenphases \(1,1\), so the return mixer undoes it. Each mixer and inverse with folded phases has exactly two equal-magnitude entries in every row and column. The matrices are conditioned on the link coordinate. Completing the two channels gives exactly the gauge-covariant bond exponential, including the appropriate spectator parity. Conservation laws are asserted at completed physical gates.
+
+For each electric gate use \(H_2\otimes F_3\) on the parity and rotation indices of a link. In this basis \(H_E^{\rm link}\) has diagonal \(0,1,1,2,1,1\); fold the corresponding phases into the six-way inverse transform. Mass and magnetic factors are diagonal finite roots. All primitive phases divide 720, including signs and Fourier phases. **check_clock.py** tests all twelve conditioned bond blocks (six group elements, either parity sign) against direct matrix exponentiation, and checks the electric factor independently. The algebraic gate identities give the exact construction; the matrix replay is a numerical check on signs and ordering. [Native gate check](check_clock.py)
+
+If a single branching degree is required throughout, pad each consecutive pair of two-way mixers by \(F_3,F_3^\dagger\) on an auxiliary qutrit. Fold the mass and magnetic diagonals into adjacent gates or implement them as two cancelling six-way transforms with the diagonal on the outside. All native ticks can then have degree six. This statement concerns the scheduled four-site circuit with allowed scratch registers. One plaquette alone supplies no volume scaling or continuum limit.

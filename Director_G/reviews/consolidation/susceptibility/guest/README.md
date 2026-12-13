@@ -1,0 +1,7 @@
+# Three-mode susceptibility replay
+
+The measured PCP-OS payload sums A/(a−s) + B/(2−s) + C/(8−s) using reduced signed rational numbers. For a=1/n it constructs A=(n−1)(4n−1)/[(2n−1)(8n−1)], B=n/[3(2n−1)] and C=14n/[3(8n−1)]. These are positive for the tested range. Each value in observations.csv was emitted by the guest. The guest also rendered susceptibility.svg from its computed modal sums.
+
+The independent standard-library check evaluates (1−s)(4−s)/[(a−s)(2−s)(8−s)]. Its partial fraction coefficients are obtained by multiplying by each pole factor and taking the corresponding limit. Both expressions tend to zero at infinity, so agreement of all three pole residues gives the exact rational identity. Running python check.py checks all 93 guest observations for n=2,…,32 and s=0,1,4, including uniqueness and grid coverage. Both positive-frequency-squared probes vanish exactly, while the static response is n/4 and ranges from 1/2 to 8. The divergence as n grows follows algebraically; the plotted points cover only the finite grid.
+
+The calculation assumes a lossless three-pole response and probes away from every pole. The construction allows the smallest squared resonance to approach zero. It establishes a finite-probe nonidentification example in this response class. The receipt records the measured kernel, payload and transcript hashes. The image is the SVG emitted by the guest.

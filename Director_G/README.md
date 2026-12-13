@@ -1,5 +1,7 @@
 # Director G research supplements
 
+**13 December 2026** · [Consolidation through P82](Consolidation.md) · [Study index](Study_index.md). Start here for the corrected papers, the separate physical and mathematical assessments, and the final dispositions of the candidate models.
+
 **Kirtus Justus**, Theoretical Physicist  
 Port Coquitlam, British Columbia, Canada
 

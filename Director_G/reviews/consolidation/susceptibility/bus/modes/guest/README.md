@@ -1,0 +1,9 @@
+# Mode mismatch with two stable-phase launches
+
+One excitation per launch occupies A, bright B or an unobserved orthogonal mode with probabilities p=1−u, q=ku and z=(1−k)u. Here k is a squared mode overlap. The two launches use distinguishable temporal modes and share the calibrated phase. Both local analyzers return +1 outside the local one-excitation sector. In that sector they act as A₀=Z, A₁=X and B₀,₁=(−Z±X)/√2. Every launched pair is included.
+
+The same-destination branches have total weight p²+q²+z² and produce deterministic ++. The two one-A/one-B alternatives retain mutual coherence and together have weight 2pq. Their conditional CHSH score is 2√2. Mixed detected/lost branches occur in both time orders; tracing loss makes the surviving local logical state maximally mixed, giving zero mean correlator. The resulting score is S=2(p²+q²+z²)+4√2pq.
+
+Writing c=√2(1−u)−u gives S−2=4u[uk²+ck−(1−u)]. For u=1/2 and 1/8 the unique thresholds for S>2 are k>0.814114654 and k>0.727148564, respectively. The weak send tolerates more mismatch here but gives a smaller ideal margin at perfect overlap (0.181218434 versus 0.414213562). These are fixed-analyzer results under perfect extraction of the bright modes. Model mismatch, dark-mode monitoring and detector failures require separate assumptions.
+
+The guest enumerated the nine ordered destination sectors and accumulated all four correlators before forming S, using 1/√2 rounded to eight decimal places. The independent NumPy reference instead constructs the six-mode amplitude tensor, traces the inaccessible modes, applies four-dimensional local occupation operators and checks its traces against the closed formula. Run python check.py to compare all 82 guest scores against that calculation. The guest plot shows S−2; observations.csv retains the raw scores, scaled to parts per million. The receipt binds the measured kernel, program and transcript hashes.

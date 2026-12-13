@@ -1,0 +1,7 @@
+# Exponential ramp from rest
+
+For t from −T to 0 the unit-strength oscillator follows x'' + x' + b x = exp(t/4), with x(−T)=x'(−T)=0. The field is off before the switch. Reading at t=0 gives the same value for x and y=exp(−t/4)x. The transformed equation is y''+(3/2)y'+(b+5/16)y=1, with zero initial displacement and velocity. The measured guest integrates this equivalent initial-value problem in elapsed time with classical fourth-order Runge–Kutta, 10^15-scaled integer arithmetic and rounded stage updates. Three step sizes test numerical sensitivity; the plotted points use 256 steps per unit time.
+
+With Ω=√(b−1/4), the independent analytic readout is [1−exp(−3T/4)(cos(ΩT)+3 sin(ΩT)/(4Ω))]/(b+5/16). Hence the infinite ramp approaches 16/21 for b=1 and 16/69 for b=4. The decaying transient can change sign. A finite-ramp readout need not approach its limiting value monotonically. The stated times and rates are dimensionless model units. The values are deterministic predictions for this specified experiment.
+
+Run python check.py for the maximum absolute numerical discrepancy by step size. observations.csv records all 24 emitted values before conversion from fixed point. The receipt retains the measured PCP-OS kernel and payload digests, transcript hash, and comparison errors. The guest generated ramp.svg using its computed readouts. Its dashed lines show the infinite-ramp limits, and each panel has its own vertical scale.

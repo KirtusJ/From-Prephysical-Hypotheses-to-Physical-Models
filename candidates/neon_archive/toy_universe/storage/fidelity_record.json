@@ -1,0 +1,51 @@
+{
+  "delivery": "TOOL_ASSISTED",
+  "grounding": "SUPPLIED_ONLY",
+  "execution": "EXECUTED",
+  "observability": "BLACK_BOX",
+  "reasoning_trace": "UNKNOWN",
+  "extent": [
+    "acr.core 1.0 (descriptor f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7; Specification.md sha256 39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f)",
+    "acr.mathematics 1.0 (Specification.md sha256 8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1)",
+    "acr.science 1.0 (Specification.md sha256 162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9)"
+  ],
+  "claims": [
+    {
+      "id": "S1-Vacuum-NoGo",
+      "statement": "No stationary localized stored distinction exists on the all-zero vacuum B_0 of 54R",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE"
+    },
+    {
+      "id": "S2-AllOnes-and-ROM-Immutability",
+      "statement": "No incident disturbance can propagate in B_1, and no incident signal can create or erase a permanent 11-wall bit (Corollary S-2b: acquisition of a 11-wall bit is impossible)",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE"
+    },
+    {
+      "id": "S3-Delayed-Query-ROM",
+      "statement": "In spatially/temporally periodic background B_(4,6)=(0001,0100), 54R sustains a localized stationary stored distinction (M_0 vs 11-wall M_1) that an independent incident probe GR0 (v=+2/3) queries non-destructively after arbitrary delay and repeatedly",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE"
+    },
+    {
+      "id": "S4-Acquisition",
+      "statement": "A previously identical local receiver in B_(4,6) can cleanly acquire a stationary stored distinction from a localized incident write signal",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "UNRESOLVED",
+      "note": "REFUTED_IN_SCOPE for all permanent 11-wall ROM bits (Theorem S-2 backward in time); UNRESOLVED for wall-free stationary defects beyond our tested 6-bit P=6 / 1- and 2-glider scope (0/62 clean single-glider switches, 0/8 clean 2-glider creations; time-reversed write requires a 33-site, 20-bit converging ballistic implosion)."
+    }
+  ]
+}

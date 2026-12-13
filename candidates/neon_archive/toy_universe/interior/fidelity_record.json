@@ -1,0 +1,43 @@
+{
+  "delivery": "TOOL_ASSISTED",
+  "grounding": "SUPPLIED_ONLY",
+  "execution": "EXECUTED",
+  "observability": "BLACK_BOX",
+  "reasoning_trace": "UNKNOWN",
+  "extent": [
+    "acr.core 1.0 (descriptor f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7; Specification.md sha256 39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f)",
+    "acr.mathematics 1.0 (Specification.md sha256 8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1)",
+    "acr.science 1.0 (Specification.md sha256 162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9)"
+  ],
+  "claims": [
+    {
+      "id": "Tier-1",
+      "statement": "A fixed finite-radius equivariant rim-blind local reader maintains nonzero coverage and >=90% (or 100%) nearer-rim accuracy across all cylinder depths T at fixed finite width L",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "REFUTED_IN_SCOPE",
+      "note": "Refuted universally by Theorems I-1 and I-2 (exact 50.0% accuracy over complete period P_all; verified to exact integer equality 5520/5520 for M_0 and 71968/71968 for Codex over P_all=3360 at L=8)."
+    },
+    {
+      "id": "Tier-2",
+      "statement": "A fixed 3x3 equivariant rim-blind reader M_0 = (101/001/111) achieves 100.0% accuracy and >=1% coverage across all eligible rim-blind Wing-0 sites, all admissible sparse starts, and all widths L=8..15 within a bounded pre-recurrence depth",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "CONDITIONAL",
+      "note": "Holds strictly conditional on: (a) pre-recurrence depth T <= 20 (sharp breakdown at t=10 via glide-reflection palindrome witness s=5 at L=8, confirmed at all 6 widths), (b) blank+sparse rim family PH-sub (collapses to ~50% on non-blank PH-S / Janus-S), and (c) orientable cylinder geometry (balances 8/8 on active Mobius n=13 D=58)."
+    },
+    {
+      "id": "Rivals",
+      "statement": "M_0 cleanly inverts 100% under time-reversed PH-sub (R1) and yields exact 50.0% on unconstrained equilibrium bulk (R2)",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "guest_uuid": "9d545cde-2323-4665-9a49-9aa920c41d9f",
+  "elf_sha256": "3bf7af3ca90a3cd84c3065c35916f4fb00cf94ce24626ceb4a5d1ac60c772532",
+  "kernel_sha256": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "disk_base_sha256": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "serial_log_sha256": "3de3cd6f2e8f5718c47fa7f8eeb121c6907f20bb513ab361916d7da2f63cedfa",
+  "elapsed_seconds": 27.738,
+  "termination": "CONFIRMED (exit_code=1)",
+  "python_optimize_active": true,
+  "metrics_verified_count": 41,
+  "expected_metrics_count": 41,
+  "mismatches_vs_python_reference": 0,
+  "fail_closed_negative_controls_passed": 7,
+  "fail_closed_audit": {
+    "missing_elf": {
+      "rejected": true,
+      "reason": "Missing measured Research ELF SHA-256 3bf7af3ca90a3cd84c3065c35916f4fb00cf94ce24626ceb4a5d1ac60c772532"
+    },
+    "missing_kernel": {
+      "rejected": true,
+      "reason": "Missing measured kernel attestation 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550"
+    },
+    "fault_injected": {
+      "rejected": true,
+      "reason": "Fault marker in serial log"
+    },
+    "missing_done": {
+      "rejected": true,
+      "reason": "Missing REF_GUEST_ALL_DONE"
+    },
+    "duplicate_key": {
+      "rejected": true,
+      "reason": "Duplicate keys: ['ref2_L13_unique']"
+    },
+    "extra_key": {
+      "rejected": true,
+      "reason": "Key mismatch: missing=[], extra=['rogue']"
+    },
+    "tampered_metric": {
+      "rejected": true,
+      "reason": "Mismatches vs Python reference: {'ref2_L15_unique': {'expected': 31875, 'actual': 31874}}"
+    }
+  },
+  "guest_metrics": {
+    "ref1_L6_max_unique": 42,
+    "ref1_L9_max_unique": 297,
+    "ref1_L11_max_unique": 968,
+    "ref1_L13_max_unique": 3016,
+    "ref2_locality_9bit_mismatches": 0,
+    "ref2_radius1_insufficient": 1,
+    "ref2_L7_unique": 126,
+    "ref2_L8_unique": 208,
+    "ref2_L9_unique": 504,
+    "ref2_L10_unique": 890,
+    "ref2_L10_multi_sym": 20,
+    "ref2_L10_multi_asym": 80,
+    "ref2_L11_unique": 2046,
+    "ref2_L13_unique": 8190,
+    "ref2_L15_aperiodic": 32730,
+    "ref2_L15_unique": 31875,
+    "ref2_L15_multi_sym": 60,
+    "ref2_L15_multi_asym": 795,
+    "ref2_total_wipeouts": 0,
+    "ref2_total_mono_violations": 0,
+    "ref2_total_drifting": 0,
+    "ref2_total_clock_violations": 0,
+    "ref3_L15_res_transient": 11,
+    "ref3_L15_res_period": 20,
+    "ref3_L15_res_markers": 2,
+    "ref3_L15_res_gap0": 5,
+    "ref3_L15_res_gap1": 10,
+    "ref3_L15_res_photons": 3,
+    "ref3_L15_res_rot_period": 15,
+    "ref3_L8_antip_period": 8,
+    "ref3_L8_antip_markers": 2,
+    "ref3_L8_antip_rot_period": 8,
+    "ref4_L6_2cover_clock": 3,
+    "ref4_L12_3cover_clock": 4,
+    "ref4_zero_photon_frozen": 1,
+    "ref4_off_L7_span1": 127,
+    "ref4_off_L7_span2": 16256,
+    "ref4_off_L7_drifting": 0,
+    "ref4_off_L7_clock_corrupted": 494,
+    "ref4_sym2_min_interval": 1,
+    "ref4_sym2_max_interval": 6
+  }
+}

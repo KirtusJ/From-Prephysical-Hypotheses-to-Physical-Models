@@ -1,0 +1,74 @@
+{
+  "guest_uuid": "052359bb-9b93-434a-87da-4fd0c0379235",
+  "elf_sha256": "146cd26234c93f94b3822a437dc7f4d4f51dea9bde70376d61555f38f0c23cb0",
+  "kernel_sha256": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "disk_base_sha256": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "serial_log_sha256": "76fbcf0caff6a9dff55051d0d3e50415e83ff6150a35c02981f74ece23896587",
+  "elapsed_seconds": 18.758,
+  "termination": "CONFIRMED (exit_code=1)",
+  "python_optimize_active": true,
+  "metrics_verified_count": 28,
+  "expected_metrics_count": 28,
+  "mismatches_vs_python_reference": 0,
+  "fail_closed_negative_controls_passed": 7,
+  "fail_closed_audit": {
+    "missing_elf": {
+      "rejected": true,
+      "reason": "Missing measured Research ELF SHA-256 146cd26234c93f94b3822a437dc7f4d4f51dea9bde70376d61555f38f0c23cb0"
+    },
+    "missing_kernel": {
+      "rejected": true,
+      "reason": "Missing measured kernel attestation 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550"
+    },
+    "fault_injected": {
+      "rejected": true,
+      "reason": "Fault marker in serial log"
+    },
+    "missing_done": {
+      "rejected": true,
+      "reason": "Missing SEL_GUEST_ALL_DONE"
+    },
+    "duplicate_key": {
+      "rejected": true,
+      "reason": "Duplicate keys: ['sel1_classes_T6']"
+    },
+    "extra_key": {
+      "rejected": true,
+      "reason": "Key mismatch: missing=[], extra=['rogue']"
+    },
+    "tampered_metric": {
+      "rejected": true,
+      "reason": "Mismatches vs Python reference: {'sel2_janus_classes': {'expected': 176, 'actual': 175}}"
+    }
+  },
+  "guest_metrics": {
+    "sel1_classes_T6": 237,
+    "sel1_classes_T7": 240,
+    "sel1_proj_tv_num": 39,
+    "sel1_proj_tv_den": 395,
+    "sel1_proj_diff_histories": 4096,
+    "sel1_mu_iso_p00_num": 56,
+    "sel1_mu_iso_p00_den": 711,
+    "sel1_phi_orbits": 268,
+    "sel1_projective_orbit_families": 47,
+    "sel2_janus_labeled": 3965,
+    "sel2_janus_classes": 176,
+    "sel2_mulab_bp_num": 182,
+    "sel2_mulab_bp_den": 305,
+    "sel2_mulab_bf_num": 2349,
+    "sel2_mulab_bf_den": 3965,
+    "sel2_muiso_bp_num": 1651,
+    "sel2_muiso_bp_den": 2816,
+    "sel2_muiso_bf_num": 421,
+    "sel2_muiso_bf_den": 704,
+    "sel2_natural_bayes_sign_flip": 1,
+    "sel3_phsub_D8_classes": 7,
+    "sel3_T20_measure_free_ok": 1,
+    "sel3_T20_firing_classes": 2,
+    "sel3_P3360_measure_free_ok": 1,
+    "sel3_T30_low_num": 695,
+    "sel3_T30_low_den": 1389,
+    "sel3_T30_high_num": 695,
+    "sel3_T30_high_den": 696
+  }
+}

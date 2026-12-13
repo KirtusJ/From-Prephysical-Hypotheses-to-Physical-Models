@@ -2,6 +2,10 @@
 
 **Kirtus Justus, Theoretical Physicist, Port Coquitlam, British Columbia, Canada**, directed the research, selected the questions and models, set the publication standards and holds scholarly responsibility as sole named author of the 40 numbered papers. The credits below identify who developed an argument, prepared a manuscript, supplied an earlier idea or checked a result whenever the surviving records say which. The papers retain the citations to the mathematicians and physicists whose published theorems they use. [Issued contribution record](../edition/PROGRAM/CONTRIBUTIONS.md) · [Paper and component index](../edition/PROGRAM/PAPER_INDEX.md)
 
+## What a finite walk can establish from its records
+
+Kirtus Justus directs the research program and created its ACR methodology. OpenAI Codex compiled the working manuscript, prepared the computational exhibits and rendered the review copy. Independent Gemini submissions supplied hypotheses for the network, gauge, collective-spin and chain checks. The linked component studies identify earlier contributors and original sources. The review copy carries no issued-series number. [Working manuscript](../Director_G/reviews/consolidation/manuscript.md) · [Review register](../Director_G/reviews/consolidation/review.md)
+
 ## Papers A1–G6
 
 ChatGPT (OpenAI) contributed to the mathematical work, computations, checks and writing across these series. Claude (Anthropic) assembled the issued collection, organized the paper plan and registers, separated two manuscripts from a joint source, typeset the opening studies, standardized the location and reran checks. The build inventory identifies the source of each part. The paragraphs below distinguish this editorial work from Claude's mathematical contributions to D2, D6 and D8. [Paper plan](../edition/tools/paper_plan.py) · [Typesetting and source transformations](../edition/tools/build_tex.py) · [Recorded source edits](../edition/PROGRAM/registers/TEX_SOURCE_EDITS.json)
