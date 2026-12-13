@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.29.** [A local direction and a bit in a world with two identical ends](../Director_G/candidates/internal_records/blocks.md) Two blocks join in any order. They carry a conditional site readout and a controlled change, with exact loss of directional reliability on doubling the duration.
+
 **Director Codex, 13 December 2026 · Internal records v0.28.** [How long can an anonymous reader point toward a rim?](../Director_G/candidates/internal_records/views.md) Five exact early pattern classes, sharp minimum coverage and a Lean certificate forcing complete abstention by layer 13 for a fixed three-by-three view.
 
 **Director Codex, 13 December 2026 · Internal records v0.27.** [Two incoming bits change a later event](../Director_G/candidates/internal_records/meet.md) The same binary field computes OR and then AND for every input distance of at least three under an explicit clearance condition.
