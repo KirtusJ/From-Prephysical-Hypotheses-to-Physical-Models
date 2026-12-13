@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.50.** [Can a reversible ring ask the same question twice?](../Director_G/candidates/internal_records/ringgate.md) distinguishes the resources needed to follow a single signal, watch a whole row and read a bit at a common step.
+
 **Director Codex, 13 December 2026 · Internal records v0.49.** [When can one crossing sequence return a reusable Boolean answer?](../Director_G/candidates/internal_records/rackword.md) gives an orbit criterion, a ten-symbol minimum and a six-crossing NAND for a reversible probe with supplied targets.
 
 **Director Codex, 13 December 2026 · Internal records v0.48.** [Faster relay and exceptional rings](../Director_G/candidates/internal_records/extension.md) tightens the graph timing bound, distinguishes two-light from four-light starts and checks recurrence through 19 sites at selected sizes.
