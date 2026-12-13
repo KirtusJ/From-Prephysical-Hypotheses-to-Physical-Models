@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.49.** [When can one crossing sequence return a reusable Boolean answer?](../Director_G/candidates/internal_records/rackword.md) gives an orbit criterion, a ten-symbol minimum and a six-crossing NAND for a reversible probe with supplied targets.
+
 **Director Codex, 13 December 2026 · Internal records v0.48.** [Faster relay and exceptional rings](../Director_G/candidates/internal_records/extension.md) tightens the graph timing bound, distinguishes two-light from four-light starts and checks recurrence through 19 sites at selected sizes.
 
 **Director Codex, 13 December 2026 · Internal records v0.47.** [Where is a place if there is no first tick?](../Director_G/candidates/internal_records/place.md) classifies which histories admit a permanent address without a supplied contact and exhibits an exact even-size obstruction.
