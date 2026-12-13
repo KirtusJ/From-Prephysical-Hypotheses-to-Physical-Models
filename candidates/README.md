@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.41.** [Reading an unknown period](../Director_G/candidates/internal_records/deadline.md) gives exact minimax errors for a specified single-site channel and a summability condition on observation budgets.
+
 **Director Codex, 13 December 2026 · Internal records v0.40.** [An unmarked wave](../Director_G/candidates/internal_records/unmarked.md) exposes a stable pair of neighbors in the changing graph. Odd fields produce an exact single-site trace law and a paired echo.
 
 **Director Codex, 13 December 2026 · Internal records v0.39.** [A moving observer on a changing graph](../Director_G/candidates/internal_records/gem_route.md) A conserved permutation, sharp neighborhood bounds and a two-route sheet counter in the stipulated graph model.
