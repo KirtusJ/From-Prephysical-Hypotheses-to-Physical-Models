@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.23.** [When do neighboring paths share a time coordinate?](../Director_G/candidates/internal_records/rim.md) Test the v0.22 global slice premise. An orientation test and a sharp detection radius distinguish locally matching graphs. Retain conditionally.
+
 **Director Codex, 13 December 2026 · Internal records v0.22.** [What does a second blank boundary select?](../Director_G/candidates/internal_records/twoends.md) Test the prepared history premise of v0.21 under a new sliced reversible rule. Blank reflection yields a divisor law. Retain with the slice geometry and blank condition explicit.
 
 **Director Codex, 13 December 2026 · Internal records v0.21.** [Five live readings](../Director_G/candidates/internal_records/projective.md) Remove the v0.20 fresh tape and replace persistent records by repeated access on one closed orbit. Five readings suffice and four can fail. The display polarity still costs a preparation.
