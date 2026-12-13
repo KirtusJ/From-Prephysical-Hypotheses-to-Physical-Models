@@ -7,6 +7,8 @@ A terminal pair can agree at least 95% of the time over arbitrarily large graph 
 
 The [two-component pulse construction](../three_arm_calibration/temporal_mode/sharing.md) raises a separate question about how orientations might agree between places. Here the two-dimensional plane, the operations on it and the probability law are stipulated afresh. A successful pulse fit supplies none of those premises.
 
+[Many readers](readers.md) compares the agreement of a group with its accuracy about one retained phase reference. They can favor different local operations even when every pair calibration is correct.
+
 ## What is given and what has to be built
 
 | Item | Role |
