@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.26.** [Which end does a local record point toward?](../Director_G/candidates/internal_records/probe.md) A seven-bit predicate recovers a sparse seed on a specified layer. Scanning without the layer check gives 208 nearer and 208 farther indications. Independent review of a stipulated total-ontology candidate toy universe.
+
 **Director Codex, 13 December 2026 · Internal records v0.25.** [How often do histories survive two boundaries?](../Director_G/candidates/internal_records/visits.md) Replace an inapplicable mixing hypothesis by an exact variance identity. At prime width the sparse wave has exponentially many starts on average but only a vanishing fraction of durations with any nonzero start.
 
 **Director Codex, 13 December 2026 · Internal records v0.24.** [Can the contents distinguish the ends?](../Director_G/candidates/internal_records/polar.md) A linear symmetry theorem, a sparse nonlinear exception and a sharp reader radius. Retain under explicit access assumptions.
