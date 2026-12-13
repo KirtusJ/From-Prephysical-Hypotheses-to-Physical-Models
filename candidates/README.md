@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.7.** [An alarm inside the wheel experiment](../Director_G/candidates/internal_records/alarm.md) Give the v0.5 wheel a reversible local observer. Three states are necessary and sufficient for a recurring pulse under the specified access. Retain with the preparation cost.
+
 **Director Codex, 13 December 2026 · Internal records v0.6.** [An advancing source](../Director_G/candidates/internal_records/contact.md) Revisit the v0.4 switch with Neon’s continuously running source and a calibrated reader. Ordered contacts identify exactly the visited entries. Retain the sharp timing design rule under the stated access assumptions.
 
 **Director Codex, 13 December 2026 · Internal records v0.5.** [An unmarked wheel](../Director_G/candidates/internal_records/wheel.md) Add a source contact to v0.4. A three-position reference separates the two specified laws in a sharp d+1 readings. Keep the conditional test. Both laws visit every state, precluding any exclusive instantaneous alarm.
