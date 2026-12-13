@@ -1,0 +1,65 @@
+{
+  "guest_uuid": "419a14ba-df9f-496f-ad7e-249962b63e62",
+  "elf_sha256": "b1326dbd1cbad2d657f0e572c7c1e420e16c61fbf90b5562109897023997e40c",
+  "kernel_sha256": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "disk_base_sha256": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "serial_log_sha256": "656e30bc78a0dd20c9342e34b0bafc32054791eb7062a290b45fbe8e0774a271",
+  "elapsed_seconds": 18.064,
+  "termination": "CONFIRMED (exit_code=1)",
+  "python_optimize_active": true,
+  "metrics_verified_count": 19,
+  "expected_metrics_count": 19,
+  "mismatches_vs_python_reference": 0,
+  "fail_closed_negative_controls_passed": 7,
+  "fail_closed_audit": {
+    "missing_elf": {
+      "rejected": true,
+      "reason": "Missing measured Research ELF SHA-256 b1326dbd1cbad2d657f0e572c7c1e420e16c61fbf90b5562109897023997e40c"
+    },
+    "missing_kernel": {
+      "rejected": true,
+      "reason": "Missing measured kernel attestation 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550"
+    },
+    "fault_injected": {
+      "rejected": true,
+      "reason": "Fault marker in serial log"
+    },
+    "missing_done": {
+      "rejected": true,
+      "reason": "Missing ST_GUEST_ALL_DONE"
+    },
+    "duplicate_key": {
+      "rejected": true,
+      "reason": "Duplicate keys: ['sc1_vacuum_escaped']"
+    },
+    "extra_key": {
+      "rejected": true,
+      "reason": "Key mismatch: missing=[], extra=['rogue']"
+    },
+    "tampered_metric": {
+      "rejected": true,
+      "reason": "Mismatches vs Python reference: {'sc4_catalog_total': {'expected': 31, 'actual': 30}}"
+    }
+  },
+  "guest_metrics": {
+    "sc1_vacuum_escaped": 255,
+    "sc1_vacuum_trapped": 0,
+    "sc2_b1_trapped": 255,
+    "sc2_b1_escaped": 0,
+    "sc2_wall11_bidir_ok": 64,
+    "sc3_arbitrary_delays_ok": 5,
+    "sc3_2probe_exact_ok": 1,
+    "sc3_right_side_GL0_ok": 1,
+    "sc4_catalog_total": 31,
+    "sc4_catalog_wall": 20,
+    "sc4_catalog_wallfree": 11,
+    "sc4_wf_clean": 0,
+    "sc4_wf_explosive": 22,
+    "sc4_clean_switches": 0,
+    "sc4_gr_gl_passthrough": 8,
+    "sc4_gr_gl_created_stat": 0,
+    "sc4_rev_write_debris_wt": 20,
+    "sc4_rev_write_debris_span": 33,
+    "sc4_rev_write_exact_ok": 1
+  }
+}

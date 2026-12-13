@@ -1,0 +1,65 @@
+{
+  "delivery": "TOOL_ASSISTED",
+  "grounding": "SUPPLIED_ONLY",
+  "execution": "EXECUTED",
+  "observability": "BLACK_BOX",
+  "reasoning_trace": "UNKNOWN",
+  "extent": [
+    "acr.core 1.0 (descriptor f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7; Specification.md sha256 39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f)",
+    "acr.mathematics 1.0 (Specification.md sha256 8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1)",
+    "acr.science 1.0 (Specification.md sha256 162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9)",
+    "acr.quality_assurance 1.0 (Specification.md sha256 a039818b002cc014dff23e297211692296c7f534f5503f319fdd293af9864f8c)"
+  ],
+  "claims": [
+    {
+      "id": "CLO-1-Retirement-TLRU-And-RGD",
+      "statement": "Neither TLRU (54R) nor RGD (R_{>=8}) survives as a viable total-ontology candidate; both are retired and retained strictly as diagnostic toy models separated from PGC-Exact",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Supported by archived refutations across toy_universe/ (4 PCP-OS runs, 253 C metrics, 2 corrigenda) and after_tlru/ (1 PCP-OS run, 52 C metrics) plus peer-confirmed qualifications (P50 Mobius, t0*t1*t2 conjugacy, r=6 RGD update, G16 covering tower)."
+    },
+    {
+      "id": "CLO-2-PGC-Exact-Scoped-Positive-Mechanism",
+      "statement": "Within the stipulated matched unmarked family I_0(L), PGC-Exact (8-state, exact radius-2, 9-bit input) guarantees zero wipeouts and grows a unique localized reference (span in {1,2}, zero drift) with exact local photon inter-arrival clock interval L on 100.00% of aperiodic states for L in {3,4,5,7,9,11,13} and 97.3877% at L=15",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Theorems REF-2 & REF-3 + reference67/checks_output.json (48,948 aperiodic states across 12 sizes; 47,283/47,283 unique survivors with 0 drift and exact local recurrence interval L; 10,914/10,914 on the 7 perfect sizes; 512/512 9-bit locality audit) + archived PCP-OS ref_guest.c receipt (44,826 guest-subset aperiodic, 43,839 guest-subset unique, 41/41 exact metrics, 7/7 negative controls)."
+    },
+    {
+      "id": "CLO-3-PGC-Exact-Non-Universality-And-Scope-Bounds",
+      "statement": "PGC-Exact is neither universally complete on composite rings nor a total ontology; Theorem REF-1 bounds fixed-time full-uniform density on Sigma^L (without proving local reversible existence, a dissipativity/cold-bath dichotomy, or ruling out state-dependent transient visits or nonuniform full-support reweighting), Proposition REF-4 is a heuristic stationary-boundary approximation, periodic k-covers expose only L/k, and off-manifold states exhibit zero-photon freeze and clock corruption (494/16,383 at L=7)",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Checked counterexamples CE-7..CE-10 (L=15 2:1 pressure resonance '000001001001101', L=10 accidental symmetry '0010100111', L=6/12 periodic covers, L=7 off-manifold sym-2 intervals [1,6]) + exact slice-density identity (2^L-1)/8^L = 4^(-L) - 8^(-L) (verified in audit_output.json), periodic-symmetry constraint, and explicit moving-boundary recoil analysis."
+    },
+    {
+      "id": "CLO-4-Archive-Integrity-And-Traceability",
+      "statement": "All 6 archived PCP-OS passes (346 metrics, 42 negative controls), 2 corrigenda, 7 ACR fidelity records, recomputed numerical totals, portable relative links, and 3 reproducible closeout SVG figures are intact, unmodified in prior directories, and cryptographically traceable",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Freshly executed python -O candidate_closeout/verify_closeout_evidence.py (104/104 QA checks passed) -> audit_output.json after incorporating Director Codex's external QA corrections (48,948 total, 4^(-L) - 8^(-L) identity, narrowed REF-1/Janus/recurrence scope)."
+    },
+    {
+      "id": "CLO-5-Prime-L17-And-General-Off-Manifold-Open",
+      "statement": "PGC-Exact achieves 100% unique reference growth on all primes L >= 17 and 100% off-manifold single-marker localization self-healing for all L >= 3",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "REASONED",
+      "satisfied": false,
+      "disposition": "UNRESOLVED",
+      "note": "Finite exhaustive checks cover only L in {3..13, 15} (and L=7 single-marker off-manifold); no general analytical proof or counterexample for primes L >= 17 or general-L off-manifold self-healing exists in this archive."
+    }
+  ]
+}

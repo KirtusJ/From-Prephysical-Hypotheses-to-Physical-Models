@@ -1,0 +1,98 @@
+{
+  "guest_uuid": "7f3624db-8a58-43c2-9d46-92e9a954fa5e",
+  "elf_sha256": "078daf09cbf0609e849c0c9e85687f4bbc6de2b7ba1848ee0d9efc135e7dd121",
+  "kernel_sha256": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "disk_base_sha256": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "serial_log_sha256": "bee5fb649190b45eaf2f8d68a4417139b3ce932fe75b1b1daca0fa79f2877241",
+  "elapsed_seconds": 19.254,
+  "termination": "CONFIRMED (exit_code=1)",
+  "python_optimize_active": true,
+  "metrics_verified_count": 52,
+  "expected_metrics_count": 52,
+  "mismatches_vs_python_reference": 0,
+  "fail_closed_negative_controls_passed": 7,
+  "fail_closed_audit": {
+    "missing_elf": {
+      "rejected": true,
+      "reason": "Missing measured Research ELF SHA-256 078daf09cbf0609e849c0c9e85687f4bbc6de2b7ba1848ee0d9efc135e7dd121"
+    },
+    "missing_kernel": {
+      "rejected": true,
+      "reason": "Missing measured kernel attestation 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550"
+    },
+    "fault_injected": {
+      "rejected": true,
+      "reason": "Fault marker in serial log"
+    },
+    "missing_done": {
+      "rejected": true,
+      "reason": "Missing RGD_GUEST_ALL_DONE"
+    },
+    "duplicate_key": {
+      "rejected": true,
+      "reason": "Duplicate keys: ['rgd1_connected_2N8']"
+    },
+    "extra_key": {
+      "rejected": true,
+      "reason": "Key mismatch: missing=[], extra=['rogue']"
+    },
+    "tampered_metric": {
+      "rejected": true,
+      "reason": "Mismatches vs Python reference: {'rgd3_ge8_detonated_by_t5': {'expected': 108, 'actual': 107}}"
+    }
+  },
+  "guest_metrics": {
+    "rgd1_total_bipartite_2N8": 13824,
+    "rgd1_connected_2N8": 10224,
+    "rgd1_disconn_comp_viol": 0,
+    "rgd1_ge8_sym_violations": 0,
+    "rgd1_ge8_orbits": 5472,
+    "rgd1_ge8_fixed": 4176,
+    "rgd1_ge8_active_orbits": 1296,
+    "rgd1_ge8_max_period": 6,
+    "rgd1_ge8_chi_changing_orbits": 864,
+    "rgd1_sector_000": 2448,
+    "rgd1_sector_011": 2592,
+    "rgd1_sector_101": 2592,
+    "rgd1_sector_110": 2592,
+    "rgd1_eq6_sym_violations": 0,
+    "rgd1_eq6_orbits": 4752,
+    "rgd1_eq6_chi_changing_orbits": 1728,
+    "rgd2_adv12_iso_period2": 1,
+    "rgd2_adv12_iso_frozen": 4,
+    "rgd2_adv12_shattered_1step": 1,
+    "rgd2_color1_only_breached_1step": 1,
+    "rgd3_vac_ge8_fixed": 1,
+    "rgd3_vac_eq6_chi_step1": -60,
+    "rgd3_total_swaps": 108,
+    "rgd3_chi0_swaps": 12,
+    "rgd3_chi_neg2_swaps": 96,
+    "rgd3_ge8_detonated_by_t5": 108,
+    "rgd3_ge8_chi_t10_min": -212,
+    "rgd3_ge8_chi_t10_max": -190,
+    "rgd3_eq8_frozen": 108,
+    "rgd3_canon_t1_diff": 22,
+    "rgd3_canon_t1_rad": 6,
+    "rgd3_canon_t1_chi": -8,
+    "rgd3_canon_t4_diff": 414,
+    "rgd3_canon_t4_rad": 19,
+    "rgd3_canon_t4_chi": -178,
+    "rgd4_base_period": 8,
+    "rgd4_m9_conn_bip": 1,
+    "rgd4_m9_period": 16,
+    "rgd4_m9_comm_viol": 0,
+    "rgd4_m9_chi_even": 0,
+    "rgd4_m9_chi_odd": -18,
+    "rgd4_m9_parity_mask": 6,
+    "rgd4_m10_conn_bip": 1,
+    "rgd4_m10_period": 16,
+    "rgd4_m10_comm_viol": 0,
+    "rgd4_m10_chi_even": 0,
+    "rgd4_m10_chi_odd": -20,
+    "rgd4_m10_parity_mask": 0,
+    "rgd4_joint_iso_r1": 1,
+    "rgd4_joint_iso_r2": 1,
+    "rgd4_joint_iso_r3": 1,
+    "rgd4_joint_iso_r4": 1
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "delivery": "TOOL_ASSISTED",
+  "grounding": "SUPPLIED_ONLY",
+  "execution": "EXECUTED",
+  "observability": "BLACK_BOX",
+  "reasoning_trace": "UNKNOWN",
+  "extent": [
+    "acr.core 1.0 (descriptor f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7; Specification.md sha256 39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f)",
+    "acr.mathematics 1.0 (Specification.md sha256 8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1)",
+    "acr.science 1.0 (Specification.md sha256 162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9)"
+  ],
+  "claims": [
+    {
+      "id": "RGD-C1-Topological-Closure-Reversibility",
+      "statement": "Under R_{>=8}, the radius-3 local combinatorial Dehn-twist law on finite 3-edge-colored cubic graphs (gems) is a label-equivariant bijection with exact time-reversal involution Theta = R_{2,0->1} o Pi_{(02)} that strictly conserves connected components and 2D orientability (bipartiteness) while dynamically changing Euler characteristic (genus) inside a finite emergent causal cone",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Theorems RGD-1 & RGD-2 + exhaustive 2N=8 bipartite check (13,824 gems; 10,224 connected, 3,600 disconnected): 0 invertibility, Theta^2, Theta R Theta = R^{-1}, connectedness, or bipartiteness violations; 864 chi-changing orbits at 2N=8; 52/52 exact integer metrics independently verified in bare-metal C on isolated offline PCP-OS."
+    },
+    {
+      "id": "RGD-C2-No-Permanent-Causal-Firewalls",
+      "statement": "Unlike 54R's immutable 11-walls, R_{>=8} admits no permanent finite causal firewall: every finite bipartite open gadget W with at least one dangling boundary half-edge has a finite connected bipartite exterior completion E that strictly alters a color-2 edge incident to W in Substep 1 (and hence in Full Step 1)",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE",
+      "note": "Exact universal proof (Theorem RGD-4, covering color-2, color-0, and color-1-only boundary cases) + 5/5 constructive 1-step breaching checks + adversarial 2N=12 isolated partial-frozen witness (period 2, 4 frozen verts {0,2,10,11}) immediately shattered in Substep 1 and Full Step 1 when coupled to an active exterior."
+    },
+    {
+      "id": "RGD-C3a-Single-Sector-Global-Mixing",
+      "statement": "Eliminating permanent causal walls yields single-sector mixing across the active connected orientable state space G^{conn,bip}_{2N}",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "REFUTED_IN_SCOPE",
+      "note": "Theorem RGD-3 proves sgn(M_c) is strictly invariant at every substep for any active predicate P, splitting G^{conn,bip}_{2N} into 4 dynamically disconnected Z_2^2 face-parity sectors (F01%2, F12%2, F20%2); exhaustively verified at 2N=8 (sector sizes 2448, 2592, 2592, 2592; 0 cross-sector transitions)."
+    },
+    {
+      "id": "RGD-C3b-Localized-Single-Swap-Vacuum-Storage",
+      "statement": "A single local 2-edge swap defect on the 5x5 flat hexagonal torus (2N=450, chi=0) can persist as a localized stationary or propagating excitation under R_{>=8}",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "REFUTED_IN_SCOPE",
+      "note": "Exhaustive scan of all 108 local 2-edge swaps within graph distance 6 (12 preserving chi=0, 96 with chi=-2): 108/108 fully detonate the flat vacuum (450/450 vertices altered by t=5, chi(t=10) in [-212, -190]). By contrast, Rival R_{=8} freezes 108/108 swaps (period 1), and Rival R_{=6} destroys the flat vacuum itself in 1 step (chi: 0 -> -60)."
+    },
+    {
+      "id": "RGD-C4-Wall-Free-Local-Film-Topology-Identification",
+      "statement": "In the wall-free R_{>=8} bulk, an infinite-duration (t in Z) tracked radius-r local spacetime film around a vertex in an actively evolving, genus-oscillating connected orientable universe identifies the universe's global topology (size 2N, odd-step genus, and Z_2^2 face-parity sector)",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "NOT_IDENTIFIED_IN_SCOPE",
+      "note": "Theorem RGD-5 + explicit period-16 Z-voltage covering tower G16^(m) (max_raw_vol=3, 0 holonomy violations across 48 substeps): G16^(9) (144 verts, genus 1<->10, parity (0,1,1)) and G16^(10) (160 verts, genus 1<->11, parity (0,0,0)) have 0 commutation violations and 100% identical joint time-tracked spacetime films at radii r=1..4 (and identical anonymous rooted balls at r=1..5) across all 48 substeps (hence all t in Z)."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "delivery": "TOOL_ASSISTED",
+  "grounding": "SUPPLIED_ONLY",
+  "execution": "EXECUTED",
+  "observability": "BLACK_BOX",
+  "reasoning_trace": "UNKNOWN",
+  "extent": [
+    "acr.core 1.0 (descriptor f15686b385002bf597c2625bc18e98a390531a21ce91f64bdb249f2fe04a86a7; Specification.md sha256 39efd83b4122545455124f20420f212590a06064f391b259e93ea968449e6b7f)",
+    "acr.mathematics 1.0 (Specification.md sha256 8c5009a8b6a610fb03ae4fe1e25d4674e0d256c9593885fb03b8159e580463f1)",
+    "acr.science 1.0 (Specification.md sha256 162e664eeedd605250c5edfaa4f1eb1550020b1bd21f5e6ce384a47c1a9783e9)"
+  ],
+  "claims": [
+    {
+      "id": "SEL-Measure-Justification",
+      "statement": "A unique sampling measure over admissible TLRU histories can be justified from TLRU's unlabeled primitives, symmetries, and projective consistency (Axiom P) alone",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "REFUTED_IN_SCOPE",
+      "note": "Theorem SEL-1 + SEL-1 check: even imposing full D_6 x Z_2 symmetry AND exact Projective Consistency (Axiom P) on L=6 TLRU-bulk leaves a 46-dimensional simplex over 47 projective orbit families; meanwhile unlabeled isomorphism-class uniformity mu_iso violates Axiom P (TV = 39/395) and introduces spurious bulk spatial correlation (MI_blk2 = 0.009033)."
+    },
+    {
+      "id": "SEL-Janus-Arrow-Identification",
+      "statement": "The sign of the Wing-0 record arrow (U_asym and Bayes accuracy contrast) in Janus-S (54R, L=8, T=10) is identified by TLRU primitives and D_8 x Z_2 symmetry alone",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "NOT_IDENTIFIED_IN_SCOPE",
+      "note": "Checked ambiguity witnesses inside M_sym (175-dim simplex): mu_iso naturally flips Bayes accuracy sign vs mu_lab (past 58.63% < fut 59.80% vs 59.67% > 59.24%), 74/176 symmetry classes have U_asym < 0, and explicit strictly positive D_8 x Z_2-invariant mu_adv reverses U_asym from +0.0221 to -0.7855."
+    },
+    {
+      "id": "SEL-Measure-Free-Core",
+      "statement": "Support-determined per-history invariants (M_0 100% accuracy on PH-sub for T<=21 and 50% balance over P_all=3360) remain invariant across every strictly positive measure",
+      "kind": "MECHANICAL_CHECK",
+      "grounding": "SUPPLIED_ONLY",
+      "execution": "EXECUTED",
+      "satisfied": true,
+      "disposition": "SUPPORTED_IN_SCOPE"
+    }
+  ]
+}
