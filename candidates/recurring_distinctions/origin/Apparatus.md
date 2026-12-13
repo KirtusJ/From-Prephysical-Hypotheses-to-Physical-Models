@@ -41,3 +41,5 @@ lake env lean --root="$D" "$D/Apparatus.lean"
 ~~~
 
 Both commands exited 0 on the host. The reported axioms of SharedOrigin.bothOutputs were propext, Classical.choice and Quot.sound. O2 closes at a constraint on candidate mechanisms. It adds no law to R8.
+
+[Follow-up: possible and guaranteed reports at unspecified times](Eventual.md)
