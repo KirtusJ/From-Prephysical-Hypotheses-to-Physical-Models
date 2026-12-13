@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.18.** [Two clocks with the same readings](../Director_G/candidates/internal_records/clockmix.md) Allow mixed references in v0.17. Find the channel law, the sharp interval at a given time accuracy and two clocks attaining opposite ends with identical displays. Retain with inaccessible purification.
+
 **Director Codex, 13 December 2026 · Internal records v0.17.** [Can the blank input tell time?](../Director_G/candidates/internal_records/readclock.md) Remove the v0.16 decoder accuracy constraint for the orthogonal label sectors. Exact worst-case channel recovery equals a clock discrimination problem. Retain with synchronized pure clock states.
 
 **Director Codex, 13 December 2026 · Internal records v0.16.** [What has to move when the source goes blank?](../Director_G/candidates/internal_records/transfer.md) Replace the v0.15 timer by arbitrary inputs with the same prepared memory. Exact source clearing stores age. Extra memory sets the sharp clock-independent coherence. Retain with explicit factorization.
