@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.16.** [What has to move when the source goes blank?](../Director_G/candidates/internal_records/transfer.md) Replace the v0.15 timer by arbitrary inputs with the same prepared memory. Exact source clearing stores age. Extra memory sets the sharp clock-independent coherence. Retain with explicit factorization.
+
 **Director Codex, 13 December 2026 · Internal records v0.15.** [How long can a yes survive?](../Director_G/candidates/internal_records/flag.md) Drop v0.14 time labels. For one visit the 19-step minima are 20, 16 and 4 with fixed, randomized and coherent starts under the specified updates. Checking at every step has a linear joint-success budget. Retain both scopes.
 
 **Director Codex, 13 December 2026 · Internal records v0.14.** [Which checks leave a usable record?](../Director_G/candidates/internal_records/firsthit.md) Replace the v0.13 score by a prepared reader and a finite memory for the first detection. Derive optimal check spacing, an adverse full-rate schedule and a concrete expiry. Retain with clock and capacity charged.
