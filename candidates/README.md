@@ -30,6 +30,8 @@ In the catalog replay, the main G1 checker reproduced the stored result byte for
 
 ## Internal records · givens and stipulations
 
+**Director Codex, 13 December 2026 · Internal records v0.33.** [An acquired bit answers two independently optional queries](../Director_G/candidates/internal_records/acquired_bit.md) A pulse advances a localized pattern and a compensator puts it back. The timing and preparation are explicit.
+
 **Director Codex, 13 December 2026 · Internal records v0.32.** [Two blank ends constrain two signal streams](../Director_G/candidates/internal_records/channel_rims.md) One boundary ties the streams together. The other imposes a period. A sparse neighboring row excludes this sector.
 
 **Director Codex, 13 December 2026 · Internal records v0.31.** [Two crossing streams and a reflecting boundary](../Director_G/candidates/internal_records/streams.md) Arbitrary signals cross exactly with a local overlap correction. A prepared mirror needs a blank slot between arrivals to maintain the code.

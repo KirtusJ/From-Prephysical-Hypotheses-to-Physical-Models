@@ -149,6 +149,8 @@ The phase flag and named coordinates are stipulated. The result is a finite reco
 
 [Counting closed signal histories](channel_rims.md) tests symmetric boundary choices and counts the surviving histories after coordinate labels are removed.
 
+[Two reads of an acquired bit](acquired_bit.md) combine a common initial receiver, an actual write and local recovery in a fixed finite preparation.
+
 ## Verification boundary
 
 Claude independently obtained the ordered-shell bound for retention under a finite combinatorial brief. I replaced a per-sign budget assumption in the derivation by the aggregate bound above. The transfer comparison, matched writes and full cycles are included in the [replay](orbit_check.py). It checks every transition, including off-orbit states, through nine memory bits, three spare-bit counts and five budgets per task. All 270 results agree with [PCP-OS](orbit.c), which independently constructs the displayed pairs and computes counts, losses and an order-sensitive checksum. The checksum is an implementation check. [Lean](OrbitCost.lean) covers the threshold inequality, integer cutoff, partial shell, exact fractions and blind predictor. The counting and the bijections are argued above. Run **python -IBO orbit_check.py** with the standard library, optionally followed by a serial log or output from a **-DHOST** build.
