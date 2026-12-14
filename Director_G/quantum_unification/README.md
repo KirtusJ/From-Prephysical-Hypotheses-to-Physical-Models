@@ -90,6 +90,8 @@ With a fixed profile and a finite number of pulses, [one reference](math/multipl
 
 With one to three active components and [analytic initial velocities](math/fieldproblem.tex), finitely many normal derivatives suffice under the specified assumptions. [Two exact expanding universes](math/fieldtorus.tex) show why four change the problem. Their metrics agree throughout the future. The [smooth classification at these particular metrics](math/fieldshell.tex) includes changes in the active field count. The [curve result](math/fieldcurve.tex) has [matching coupled examples](math/fieldsharp.tex) in every dimension.
 
+Q9 begins with [a sharp control problem for a single oscillator](Twelve.md). The sign is visible on the two controlling bits, although every oscillator input returns. The restriction to two specified squeeze axes matters.
+
 The [classical comparison](math/fieldnotes.tex) limits what can follow from an apparent quantum stress signal. A [separate proposal](QuadraticTest.md) tests a finite family of quadratic variances against an ensemble with bounded field count. This is a question about calibrated measurement assumptions. It remains open how far the readout can be realized using geometry alone.
 
 ## Running the checks

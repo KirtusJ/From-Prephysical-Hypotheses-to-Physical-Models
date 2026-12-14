@@ -73,6 +73,7 @@ def main():
     run(['guest/check_jets.py'])
     run(['checks/shells.py'],'shells')
     run(['checks/variance.py'],'variance')
+    run(['checks/phase.py'],'phase')
     if a.delft:run(['checks/delft.py',str(a.delft.resolve())],'delft')
     else:print('SKIP Delft raw rows. Pass --delft for that comparison.')
     print('PASS selected checks, including serial interpretation. No fresh guest in this step.')
