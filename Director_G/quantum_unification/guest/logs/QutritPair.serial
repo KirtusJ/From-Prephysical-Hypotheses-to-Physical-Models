@@ -1,0 +1,507 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (245744 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x29a2000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 322 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 27 timer periods; the timer took the processor back 27 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 53 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (245744 bytes, SHA-256 ac46ff83ab5cd43c349e3cce9c88bd9db06e1e1624314a08d70c6fa7c5beb1e9)
+Q4 case 0
+Q4 paths 120
+Q4 bins AAggwAgAAHg0gAAf-AKoQgEAgAAHMlgGAf6ANIcgAAfwAIIUgAAf8AKogf4AgAA
+Q4 bins IIkgAAgUADIcgAAgEAKowgEAgAAH0Vf8Af8AVQgfwAgAAKUhgIAgIADIsgAAf8A
+Q4 bins LQQgCAgAAH0lgEAgEALQgfMAgAAGQYgIAgAAYYcgAAf4ALQwgCAgAAJsTgEAgEA
+Q4 bins TYUgAAf-AGQogIAgAAJsjf8Af8ATYkgAAgCAEsbf6Af6AOYcgAAf0AJYUgAAgGA
+Q4 bins gggf8AgAAR0XgEAf8AEsrf-Af-AOYsgAAgEAJYkgAAgKAEYcf4AgAAR0nf8AgEA
+Q4 bins WggfwAgAAH0XgIAf4AEYsgIAgAAMggf0AgAAJsVgEAf8ANIQgCAgAAJslf8AgEA
+Q4 bins EsdgGAf6ANIggEAgAAR0Zf8Af8AEstgCAf-ANIwgCAgAAR0pgEAgEADIgf4AgAA
+Q4 bins VQkgAAf8ALQUgAAf8AH0pgIAgIAQQsgAAgEALQkgAAgIAGQcgAAf8AOsfgIAgIA
+Q4 bins EsPgCAgCAHMbgGAgGAEsff0Af0AHMrgCAgCAEsvgCAgCAKUXf8AgEAH0bgEAf8A
+Q4 bins KUnf8AgEAHgMgAAgCAH0rf8AgEAKAYgAAf4AHgcgAAf8AKAogAAgIAFAgggAgAA
+Q4 bins OshgIAf4AHgsgAAgCAEsRgCAf-AHMdf6AgGAEshf0AgMAHMtf-AgCANIkgAAgQA
+Q4 bins IIcgAAfsAEsxgCAf-ADIUgAAgEAIIsgAAgEAKUZf8Af8ADIkgAAf8AH0df8Af8A
+Q4 bins KUpf8Af8AQQgfwAgAAH0tgEAgEAGQQf-AgAARMfgIAgIAGQggEAgAAYYkgAAgIA
+Q4 bins Jsbf8Af8ATYcgAAf-AGQwf-AgAAEsTgCAgCAOYUgAAf8AHMff4Af4AJsrgEAgEA
+Q4 bins TYsgAAgCAEsjgGAgGAOYkgAAgMAJYcgAAf2AEYUgIAgAAWgYf8AgAAJYsgAAf6A
+Q4 bins EYkf4AgAAWgof8AgAAH0ff4AgIAMgYgEAgAAMgogEAgAARMhgIAf4AJsdf8AgEA
+Q4 bins EsVf-AgCASIggIAgAAHMhf4AgIAJstgEAf8AIIQgCAgAAEslf6AgGAIIgf0AgAA
+Q4 bins VQcgAAgEAIIwgCAgAAQQUgAAf8AH0hf4Af4ALQcgAAf4AdYggEAgAALQsgAAgEA
+Q4 bins GQkgAAgEAHMTf-Af-ATYggIAgAAHMjf6Af6AJYgf0AgAAH0TgEAf8AKUfgIAf4A
+Q4 bins H0jf8AgEAHgUgAAf-AKAggQAgAAFAYgAAf4AHgkgAAgEAFAogAAgIAHMVgCAf-A
+Q4 terms 140
+Q4 mass 78336
+Q4 shifted 956781399
+Q4 case 1
+Q4 paths 120
+Q4 bins AAggwAgAAfQggEAgAASwUgAAf8AVQggIAgAASwkgAAgEANwcgAAfsAJYTgEAf8A
+Q4 bins IwUgAAf6AIIVgCAf-AL4fgIAf4ALQgf0AgAAGQYgAAf4ANwsgAAgEAJYjf8AgEA
+Q4 bins IwkgAAgYAIIlgGAf6ADwcgAAgEAGQogAAgIAIw0gAAf-ADwsgAAf8AWggfwAgAA
+Q4 bins MgQgGAgAAKoTgEAgEAJYVf8Af8AMggfEAgAAL4hgIAgIAHgYgIAgAAKojf8Af8A
+Q4 bins Fobf6Af6AJYlgEAgEAFAcf4AgAAMgwgGAgAAHgogIAgAAForf-Af-AFAsgIAgAA
+Q4 bins aQcgAAf4AVQUgAAf-ATYXgEAf8AVQkgAAgCAQQcgAAf0ATYnf8AgEALQUgAAgGA
+Q4 bins KoVgEAf8ANwggIAgAAJYXgIAf4AQQsgAAgEALQkgAAgKAKolf8AgEAFodgGAf6A
+Q4 bins Dwgf4AgAAFotgCAf-AjAgf8AgAAZAgfwAgAATYZf8Af8APAQgCAgAAWgkgAAf8A
+Q4 bins RgcgAAgEAPofgIAgIATYpgEAgEAPAgfwAgAAFoPgCAgCAMgkgAAgEAIIbgGAgGA
+Q4 bins HgcgAAf8APAwgCAgAAFoff0Af0AJYpgIAgIAFAgggAgAAIIrgCAgCAFovgCAgCA
+Q4 bins SwcgAAf8ANwUgAAf8AIwMgAAgCAL4Xf8AgEAPohgIAf4ALQYgAAf4ASwsgAAgEA
+Q4 bins NwkgAAgUAFoRgCAf-AJYbgEAf8AIwcgAAfoAIIdf6AgGAL4nf8AgEADwUgAAgEA
+Q4 bins LQogAAgIAFohf0AgMAJYrf8AgEAIwsgAAgGAIItf-AgCADwkgAAf8AFoxgCAf-A
+Q4 bins SIfgIAgIARggfwAgAAL4Zf8Af8AHgQf-AgAAKobf8Af8AFoTgCAgCAJYdf8Af8A
+Q4 bins FAUgIAgAAIIff4Af4AL4pf8Af8AHgggEAgAAKorgEAgEAFojgGAgGAJYtgEAgEA
+Q4 bins FAkf4AgAAHgwf-AgAAaQkgAAgIAVQcgAAf-AQQUgAAf8ASwggIAgAASIhgIAf4A
+Q4 bins VQsgAAgCAQQkgAAgMALQcgAAf2AKodf8AgEAFoVf-AgCAJYff4AgIAIwgf4AgAA
+Q4 bins IIhf4AgIALQsgAAf6AKotgEAf8AFolf6AgGAZAYf8AgAAWgcgAAgEAZAof8AgAA
+Q4 bins PAYgEAgAAKAQgCAgAARgkgAAf8AMgcgAAf8AIITf-Af-APAogEAgAAKAggMAgAA
+Q4 bins JYhf4Af4AIIjf6Af6AHgkgAAgEAKAwgCAgAA
+Q4 terms 137
+Q4 mass 79360
+Q4 shifted 1013650965
+Q4 case 2
+Q4 paths 560
+Q4 bins AAguAAgAAHIoigAgAAEungQAgQAI4cfwAfQAJQogwAggAD6igAAiAADSjgQAgQA
+Q4 bins LAcgAAhgANwbggAfgANgofgAgAAGwsgQAgAAIgggQAgAALQffgAfgAMwgfgAgAA
+Q4 bins IYXggAggAHwYggAgAADwbeAAiAAK4jfAAhAAFQcgAAegAIAbggAfgAIYnggAggA
+Q4 bins HYcgAAfAAHwoggAgAADYfeAAeAACwgfgAgAAKeZfwAgQAFgffgAfgAM-lfgAfgA
+Q4 bins HAgfgAgAALihggAggAJwfgQAfwAJClgQAfwAF0fhAAhAAS4eggAgAAEuZgQAfwA
+Q4 bins QYigAAfwAHOlggAggAFyhfgAfgAEAffwAgQANgagAAggAaIgfwAgAAMcifAAgAA
+Q4 bins DSlfwAgQALAejgAgAANwdfgAfgAIgigAAfgALQhfgAggAUwcgAAfQAIYZggAfgA
+Q4 bins SQgfgAgAAHwagAAfgAK4lhAAhAADwdiAAiAAUYgfQAgAAGsihAAgAAPYYgwAgAA
+Q4 bins FQecgAgAAIAdfgAfgAIYpggAfgAHYefgAgAADYheAAiAAM4cgAAfAACwigAAggA
+Q4 bins KebgQAgQAMQdfgAggAFghfgAggAPAcgAAegAPYogwAgAAE4igAAgQAKAUgAAgQA
+Q4 bins KYghAAgAALijhAAfAAJwhgQAgQAMggfAAgAAOogfQAgAAHgYggAgAAJCnfwAfwA
+Q4 bins JoYgwAgAAKAkgAAgwAF0hhAAfAAFAcgAAjAAHIcgAAfAAHgoggAgAAEubfwAfwA
+Q4 bins GgdggAfgAJQcgAAfQACggeAAgAAJoogwAgAAEoghAAgAAFyjfAAhAAEAhfwAfwA
+Q4 bins GwgfgAgAAI4gfwAgAADSngQAgQAKMbhAAfAAJkcgAAhAAHUTfwAgQAHsffAAfAA
+Q4 bins HEghAAgAAJ0ffAAfAAE0XggAggAEMYggAgAAG8XggAggAHUjdQAiwAGskgAAhAA
+Q4 bins EcbhwAeQAE0nggAggAEMoggAgAAG8nggAggAKedfwAgQAMQfggAggAJCZfwAgQA
+Q4 bins EcrgQAfwALilfgAfgAJwjgQAfwAF0jfAAfAAS4iggAgAAEudgQAfwAGgffgAfgA
+Q4 bins QYmgAAfwADSZgQAfwAFylggAggAEAjfwAgQANgegAAggALAijgAgAAKMdfAAfAA
+Q4 bins JkefAAgAAIgmgAAfgAHUVgQAgQAHshfAAhAAUwgfAAgAASWfggAggAJ0hfAAhAA
+Q4 bins E0ZggAfgAR4YgAAf4ASQkgAAgQAHwegAAfgAG8ZggAfgAHUliwAiwAUYkfwAgwA
+Q4 bins PYcfgAeAAFQicgAgAAM-bfgAggAEcdeQAeQAE0pggAfgAR4ogAAgIAHYifgAgAA
+Q4 bins D0ehAAgAAG8pggAfgAMgUgQAgAAM4gaAAgAALGegAAiAACwmgAAggAKefgQAgQA
+Q4 bins MQhggAfgAPAgYgAgAAE4mgAAgQAJCbgQAgQAEctfwAfwAKAYhAAfQAKYkgAAhAA
+Q4 bins JwlfwAfwAMIYgAAfwAMgkfQAigAHIQgAAgIAOokfgAhgAHgchwAdQAJocgQAZQA
+Q4 bins KAohAAgwAHObggAfgAS4kgAAfAAFAgrAAgAAMIogAAgQAGwUgQAgAAHIgQAAgAA
+Q4 bins FWegAAeAAHgsgQAfwAEuffwAfwAC8dhAAfAAGghfgAggAJQgZgAgAACIYgAAggA
+Q4 bins CgkfAAdAAJosgQAfwAG2ffgAfgADSbfwAfwAEQYgAAfwAEokhAAkAAEAlgQAgQA
+Q4 bins NggjAAgAAGYYgAAf4AGwkfQAiQAHIwgAAf4AIgYfwAgAAI4kfwAgwACIogAAfgA
+Q4 bins LQXgQAgQALAkgAAegAEQogAAgQANwjfgAggAGYogAAgIAIgofwAgAAK4bhAAfAA
+Q4 bins LQngQAgQASWhggAfgAIYffAAfAAHwgdAAgAADYXhAAhAADwjiAAeAACwYgQAgAA
+Q4 bins FgXgQAgQAFQkgAAhgAM-dhAAhAAIAjfgAggAHYkgAAhAADYnhAAhAALGgkAAgAA
+Q4 bins CwogQAgAAKehgQAfwAMQjfgAfgAFgngQAgQAJCdfwAgQAJwnfwAgQAQYagAAgQA
+Q4 bins HOdfAAfAAFWgcAAgAAEuhfwAgQAC8ffAAfAAGgjggAggAG2hfgAggADSdgQAfwA
+Q4 bins LAWfwAgAAEAngQAfwANgigAAfgAIgagAAggALQZgQAfwALAmfwAgAANwlggAggA
+Q4 bins JkifAAgAAK4dfAAfAALQpgQAfwAUwkgAAgwAFQWgQAgAAQ6fggAggAIYhfAAhAA
+Q4 bins HwigAAggADYZhAAfAADwleAAeAACwagAAfgAFgZgQAfwAPYgegAgAAE4agAAfwA
+Q4 bins FQmgQAgAAM-fggAfgAIAlggAggAD0ihAAgAALibfgAggAJwZfwAfwADYphAAfAA
+Q4 bins M4kgAAhAALGigAAeAAKejfwAfwAFgpgQAfwAPAkgAAhgAJqegAAiAAJCfgQAgQA
+Q4 bins KAcgAAfQAHggjAAgAAJogegAgAAKAsgAAfwAHOffgAggAFAkgAAdAAFybggAfgA
+Q4 bins EAZgQAgQAHIkgAAhAAFWigAAiAAEujgQAgQAC8hfAAhAAJQkgAAgwAD6egAAeAA
+Q4 bins DSffwAfwAFaffgAfgAHsXggAggAHEYfgAgAAJ0XggAggAKMjfAAhAAJkkgAAfAA
+Q4 bins HUbiwAdQAHsnggAggAGscgAAfAAHEofgAgAAJ0nggAggAQ6hggAfgAEcTfwAgQA
+Q4 bins E0ffAAfAAEMgfAAgAAG8ffAAfAAHUrgQAfwAM-hggAggAEcjeQAhwALidhAAhAA
+Q4 bins JwbfwAgQAKelgQAfwAJqgkAAgAAJChgQAfwAQYegAAgQAHOhfgAfgAFydfAAfAA
+Q4 bins EAbgQAfwAEulfwAgQAC8jhAAhAAMcefAAgAAD6gcAAgAADShfwAgQALAafwAgAA
+Q4 bins FahfgAggANgmgAAfgAZwgfwAgAAIgegAAggAHsZggAfgALAqfwAgAAJ0ZggAfgA
+Q4 bins KMlhAAhAASQcgAAfwAHUddQAdQAHspggAfgAUYcfwAfQAGsehAAgAAJ0pggAfgA
+Q4 bins FQagQAgAAEcVgQAgQAE0hfAAhAAHwmgAAggAG8hfAAhAAHUtfwAfwAUAgfQAgAA
+Q4 bins M4YggAfwACwegAAfgAPAYgwAfgAPYkfgAiAAE4egAAfwAFQqgQAgAAM-jhAAfAA
+Q4 bins EclhwAhwAYQgggAgAAKYcgAAfAALifggAfgAJwdgQAgQAMgcfQAdgAM4oggAgQA
+Q4 bins KenfwAfwAOocfgAegAHgUgQAgQAPAogwAggAJqigAAeAAJCjfwAfwAJoUgQAgQA
+Q4 bins KAgiAAgAAF0dfAAhAAS4cgAAhAAFAYggAhAAMgsgQAgAAOQgfQAgAAHIYigAgAA
+Q4 bins HgkhwAiwAJQYgwAfgAJokgQAmwACgcfAAjAAHOjfAAhAASggggAgAAEochAAcAA
+Q4 bins FAoggAfAAFyffgAggAEAdfwAfwANgYfgAgAAGwcfQAdwA
+Q4 terms 376
+Q4 mass 2147328
+Q4 shifted 968299831
+Q4 case 3
+Q4 paths 560
+Q4 bins AAgsAAgAAHIohAAgAADSjfAAhAALihiAAeAAJClfAAfAAFyheAAiAADSlhAAhAA
+Q4 bins UYgfAAgAAR4kgAAggAM4cgAAfAAKebfAAhAAPAcgAAeAAMggcAAgAAOogeAAgAA
+Q4 bins HgYhAAgAAJoYhAAgAAKAkgAAjAAS4giAAgAAMIkgAAhAAHIcgAAXgAHgohAAgAA
+Q4 bins EubhAAfAAJQcgAAeAAQYkgAAfAACggkAAgAAJoohAAgAAEogYAAgAANgcgAAiAA
+Q4 bins GwgcAAgAAHIsgAAfgAI4gfAAgAACIkgAAiAALAgmAAgAAEQkgAAhAAGYkgAAggA
+Q4 bins IgkgAAeAAHwcgAAeAAFQgaAAgAAHYgeAAgAACwkgAAiAAKedhAAhAAE4kgAAhAA
+Q4 bins EudfAAfAAUwgfAAgAASQkgAAggAPYcgAAeAAM4gaAAgAAPAgeAAgAAJCbfAAhAA
+Q4 bins KAYhAAgAAKYkgAAiAAMgkgAAhAAHgcgAAegAJocgAAeAAKAohAAgAAFAgqAAgAA
+Q4 bins HIgaAAgAAHgsgAAfgAJQgfAAgAACgkgAAaAADSbhAAfAAEokgAAiAAGwkgAAggA
+Q4 bins JCdhAAhAADSdfAAfAAR4cgAAfgAPYgeAAgAAM-fiAAiAAMgYhAAgAAM4kgAAhAA
+Q4 bins KejhAAfAAPAkgAAiAAKAcgAAdAAMIcgAAfAAMgohAAgAAHIUgAAggAHggeAAgAA
+Q4 bins QYcgAAhAAJogYAAgAAHOfeAAeAAEoYiAAgAAGwYhAAgAAHIkgAAogAEujfAAhAA
+Q4 bins JQkgAAiAACIcgAAeAALAYfAAgAAEQcgAAfAAEooiAAgAANgkgAAeAAGYcgAAfgA
+Q4 bins GwohAAgAAIgcgAAiAALAofAAgAAFQYhAAgAAHwkgAAiAACwcgAAeAAE4cgAAfAA
+Q4 bins FQohAAgAAM-hiAAeAAKelfAAfAAHOheAAiAAEulhAAhAASQcgAAfgAM4YhAAgAA
+Q4 bins PYkgAAiAAKYcgAAeAALifiAAiAAMgcgAAfAAM4ohAAgAAHgUgAAggAJCjhAAfAA
+Q4 bins KAgiAAgAAFAYhAAgAAHIYhAAgAAHgkgAAhgAJokgAAiAACgcgAAmAAEocgAAeAA
+Q4 bins FAohAAgAAFyfeAAeAAGwcgAAfgA
+Q4 terms 122
+Q4 mass 1146880
+Q4 shifted 1036434991
+Q4 case 4
+Q4 paths 560
+Q4 bins AAguAAgAAHIohgAfAAL0hfAAfAAEosfwAgAAFoYiAAgAAHwYiAAgAAIIkgAAkAA
+Q4 bins DIcgAAkAAGEhhAAhAAFQcgAAdAAFooiAAgAAHwoiAAgAACwgcAAgAAFQsgAAfAA
+Q4 bins LAegAAggAKYfiAAeAAIgihAAgAAUYgfgAgAAFQegAAfgAEofeAAiAACwifAAgAA
+Q4 bins PAcfgAfAAMggfAAgAAOogfAAgAAHgYgAAfgAHsehAAgAAJoYggAfgAKAkegAhAA
+Q4 bins S4ghAAgAAFAchAAgAAFMigAAeAAHIcfwAfAAHUigAAiAAHgogAAggAJQcfgAfAA
+Q4 bins JooggAggAE0mhAAgAANgcgAAhAAGwgfAAgAAHIsgQAgAAI4gfgAgAALAgiAAgAA
+Q4 bins EQkfgAgAAKYhiAAiAALscgAAeAAJMgeAAgAAHwcgAAfAAGUYhAAgAAGskgAAiAA
+Q4 bins I0kgAAiAAFQgeAAgAAEoheAAeAAHYgfAAgAAD0cgAAeAAGUohAAgAANgehAAgAA
+Q4 bins LAigAAfgAI8ffAAhAAUwgfgAgAAHwefAAgAAPYcgAAfAAFQigAAggADMfhAAfAA
+Q4 bins M4gbAAgAAKefiAAiAAPAgcAAgAAKAYggAgAAKMegAAiAAMgkgAAhgAHgchAAdAA
+Q4 bins HsihAAgAAJochAAcAAKAoggAgAAEoUfwAgAAE0ahAAgAAFAgtAAgAAHIgSAAgAA
+Q4 bins EufeAAeAAJQgcgAgAACIYgAAggACUegAAeAACgkfAAeAAEokhQAjAAGwkgAAhgA
+Q4 bins CIogAAfgAI8hfAAfAAIIcgAAcAAFQUgAAhAAFogcAAgAAHwgcAAgAACwYiAAgAA
+Q4 bins DIkgAAcAAFQkgAAjAADMhhAAhAACwoiAAgAAKehiAAeAAEuheAAiAANgihAAgAA
+Q4 bins LAmgAAfgAHwifAAgAAPYgfAAgAAFQmgAAggAMgYgAAfwAPAkfgAhAAJCfiAAiAA
+Q4 bins KAcegAfAAKMigAAeAAMgogAAgQAHIUgQAgAAHggiAAgAAHsmfAAgAAJogeAAgAA
+Q4 bins EoYgAAfgAE0efAAgAAFAkhAAgAAGwYgAAfwAHIkfwAhAAJQkfgAhAACUigAAiAA
+Q4 bins DSfeAAeAAEQcfgAgAAEoogAAggANgkgAAfAAGwogAAgQAJMYhAAgAALskgAAiAA
+Q4 bins GscgAAeAAI0cgAAeAAJMohAAgAAHwkgAAhAAGUgeAAgAAD0kgAAiAAJChiAAeAA
+Q4 bins L0ffAAhAADSheAAiAALAagAAggAIgehAAgAAGEfhAAfAAFQagAAfgACwefAAgAA
+Q4 bins PYkgAAhAAMgcgAAegAHsafAAgAAKAghAAgAAFAYfgAggAFMegAAiAAHIYhgAhAA
+Q4 bins HUegAAeAAHgkhAAjAAJokhAAkAACgcfAAiAAEochQAdAAE0ifAAgAAFAofgAfgA
+Q4 bins GwcgAAegA
+Q4 terms 155
+Q4 mass 1302528
+Q4 shifted 1038224394
+Q4 case 5
+Q4 paths 560
+Q4 bins AAguAAgAAHIohwAfAAEungQAgQADSjgQAgQAEQgfgAgAAEosfwAgAAJqjfAAfAA
+Q4 bins IOfhAAhAAHKnfgAggAFujggAfgADIcgAAkAAESffgAggAFQcgAAcAAC2bggAfgA
+Q4 bins CwgcAAgAAKeZfwAgQAM-lfgAfgALihggAggAJwfkAAkAAJClgQAfwAEuZgQAfwA
+Q4 bins HOlggAggAFyhfgAfgAEAfcAAcAADSlfwAgQAHKZfgAfgAIOhhAAfAAGydhAAfAA
+Q4 bins SQgfgAgAAFulfgAfgAUYgfgAgAAEShfgAfgAC2dfgAfgAR4kgAAgQAM4cfgAfAA
+Q4 bins KebgQAgQAPAcfgAfgAKAUgIAgAAKYgfgAgAALijhAAfAAJwhkAAcAAMggegAgAA
+Q4 bins OogfAAgAAHgYfgAgAAH4kgAAggAJCnfwAfwAKAkf4AfAAFAchAAhAAMIkgAAggA
+Q4 bins HIcegAeAAHgofgAgAAEubfwAfwAJQcfgAfgAEQUgIAgAAEogfgAgAAFyjfAAhAA
+Q4 bins EAhcAAkAAGwgfAAgAAI4gfgAgAACIkgAAggADSngQAgQAEQkf4AgAAJkcgAAeAA
+Q4 bins GYkgAAgQAHKbfgAggALscgAAeAAGsUgAAggAHEgeAAgAAIOjfAAfAAJMgcAAgAA
+Q4 bins GyffAAfAAEMYhAAgAAFunfgAggAGUYiAAgAAGskgAAjgAESjfgAggAI0kgAAiAA
+Q4 bins C2ffgAggAD0cgAAegAEMohAAgAAGUoiAAgAAKedfwAgQAJCZfwAgQAD0sgAAfgA
+Q4 bins LilfgAfgAEudgQAfwADSZgQAfwAFylggAggAHKdggAggAFuZfgAfgAUwgfgAgAA
+Q4 bins SWfggAggAGyhfAAhAASQkgAAgQAFWdhAAfAAESlggAggAPYcgAAfgAM-bfgAggA
+Q4 bins C2hfgAfgAM4gcgAgAAKefgQAgQAPAgcAAgAAJCbgQAgQAKYkgAAggAMgkgAAiAA
+Q4 bins HgchAAeAAJochAAcgAHObggAfgAEoUfwAgAAFAgtAAgAAHIgTgAgAAEuffwAfwA
+Q4 bins JQgcgAgAACIYgAAggACgkfAAeAAG2ffgAfgADSbfwAfwAEokhQAjgAGwkgAAhwA
+Q4 bins CIogAAfgAHKfggAfgAFubfgAggASWhggAfgAGyjhAAhAAFWffAAfAACwYiAAgAA
+Q4 bins DIkgAAcAAESnggAfgAFQkgAAkAAM-dhAAhAAC2jfgAggACwoiAAgAAKehgQAfwA
+Q4 bins JCdfwAgQAHOdfAAfAAEuhfwAgQAG2hfgAggADSdgQAfwAJqdfAAhAAHKhggAggA
+Q4 bins FudggAggAESZggAggAQ6fggAggAR4cgAAfwAFWhfAAhAAM-fggAfgAC2lggAggA
+Q4 bins KYYgQAfwALibfgAggAMgYgQAfgAM4kfgAhAAKejfwAfwAH4cgAAfgAPAkfgAggA
+Q4 bins JCfgQAgQAKAcf4AhAAKYogQAgQAMIcgAAfgAMgogQAggAHggjAAgAAJogeAAgAA
+Q4 bins KAsgIAgAAHOffgAggAEoYgQAfQAFAkhAAfAAFybggAfgAGwYgQAfgAHIkegAiAA
+Q4 bins EujgQAgQAJQkfgAggACIcgAAfgADSffwAfwAEQcf4AgAAEoogQAgwAFaffgAfgA
+Q4 bins GYcgAAfwAGwogQAggAJqfhAAhAAHEYhAAgAAEQsgIAgAAJMYiAAgAAJkkgAAiAA
+Q4 bins HKjggAfgALskgAAiAAFufggAfgAGscgAAcgAHEohAAgAAESbggAfgAI0cgAAeAA
+Q4 bins JMoiAAgAAQ6hggAfgAD0UgAAggAEMgeAAgAAFWjhAAhAAGUgcAAgAAGssgAAfgA
+Q4 bins M-hggAggAC2nggAfgAD0kgAAhgALidhAAhAAKelgQAfwAJChgQAfwAHOhfgAfgA
+Q4 bins FydfAAfAAEulfwAgQADShfwAgQAFahfgAggAJqhhAAfAAIOdfAAhAAHKlfgAfgA
+Q4 bins SQcgAAfwAFuhggAggAESdfgAfgAPwgfgAgAAC2ZggAggAM4YgQAgAAPYkgAAggA
+Q4 bins M-jhAAfAAKYcgAAfgALifggAfgAMgcgAAeAAM4ogQAgAAKenfwAfwAJCjfwAfwA
+Q4 bins KAgfAAgAAFAYfgAggAHIYhwAhAAHgkhAAiAAJokhAAjgACgcfAAiAAHOjfAAhAA
+Q4 bins EochQAcgAFAofgAfgAFyffgAggAGwcgAAeQA
+Q4 terms 235
+Q4 mass 1515520
+Q4 shifted 1034790588
+Q4 case 6
+Q4 paths 560
+Q4 bins AAgsAAgAAHIohgAgAAD6igAAiAALobfAAhAAGYgfgAgAAF4bhAAfAAFgffAAfAA
+Q4 bins RAhhAAfAAaIgfgAgAALodhAAhAAUwcgAAegAUYgegAgAAF4dfAAfAAPYYhgAgAA
+Q4 bins PwkgAAfgAM4cgAAdAAFghfAAhAAPAcgAAdAAPYohgAgAAKAUgAAggAKYghAAgAA
+Q4 bins MggeAAgAAOogegAgAAHgYjAAgAAH4kgAAfAAJoYhgAgAAKAkgAAlgAFAcgAAeAA
+Q4 bins HIcgAAbAAHgojAAgAAJQcgAAegACggkAAgAAJoohgAgAAEogbAAgAAGwgeAAgAA
+Q4 bins I4gfgAgAACIkgAAhAALofiAAiAAEQkgAAggAJIjhAAfAAF4feAAeAADYjfAAhAA
+Q4 bins LohiAAeAAJIlfAAfAAUwgfAAgAASQkgAAfgAF4heAAiAAPYcgAAeAADYlhAAhAA
+Q4 bins M4gdAAgAALGegAAiAAPAgeAAgAAKAYhAAgAAKYkgAAhAAMgkgAAhAAHgcgAAegA
+Q4 bins JocgAAeAAKAohAAgAAFAgqAAgAAHIgXAAgAAFWegAAeAAHgsgAAfgAJQgfAAgAA
+Q4 bins CgkgAAaAAEokgAAjAAGwkgAAhgALojhAAfAAF4jfAAhAALGgkAAgAAFWgcAAgAA
+Q4 bins LolfAAfAAUwkgAAhgAPwcgAAggAF4lhAAhAAPYgZAAgAAKYYfgAgAAM4kgAAjAA
+Q4 bins LGigAAeAAPAkgAAjAAH4cgAAhAAJqegAAiAAKAcgAAagAKYofgAgAAHggaAAgAA
+Q4 bins JogZAAgAAKAsgAAfgAEoYggAgAAFAkgAAiAAHIkgAAlAAFWigAAiAAJQkgAAhgA
+Q4 bins CIcgAAfAAD6egAAeAAEQcgAAfgAEooggAgAAJIbfAAhAADYbhAAfAAJqgkAAgAA
+Q4 bins D6gcAAgAAXogggAgAAJIdhAAhAASQcgAAggAR4gggAgAADYdfAAfAAM4YggAgAA
+Q4 bins PYkgAAiAAKYcgAAfAAMgcgAAfAAM4oggAgAAHgUgAAggAJqigAAeAAKAgiAAgAA
+Q4 bins MIgfgAgAAFAYhAAgAAHIYhgAgAAHgkgAAhgARAfhAAhAAJokgAAiAACgcgAAmAA
+Q4 bins EocgAAdAAFAohAAgAAGwcgAAegA
+Q4 terms 122
+Q4 mass 1138688
+Q4 shifted 1038832644
+Q4 case 7
+Q4 paths 560
+Q4 bins AAguAAgAAHIoggAggADSjfgAggALAcgAAhAAEosgQAgAAHsbhAAfAAHEcgAAhAA
+Q4 bins HUffAAfAADwbeAAiAAFQcgAAfAAEcXggAggAE0jfAAhAAEMkgAAhAADYfeAAeAA
+Q4 bins EcnggAggALihhAAfAAJwfggAggAF0fhAAhAAQYiggAgAAFyhfAAhAAEAffgAfgA
+Q4 bins LAehAAggAIgigAAfgAHsdfAAfAASQgfgAgAAHUhfAAhAADwdiAAiAAUYgfgAgAA
+Q4 bins FQefAAfgAEcZggAfgAE0lhAAhAAR4kfwAgAADYheAAiAAM4cfgAegACwigAAggA
+Q4 bins PAcgAAfAAE4ifgAgAAEcpggAfgAKYgfAAgAAJwhggAfgAMggfAAgAAOogfAAgAA
+Q4 bins HgYhAAfgAJoYggAgAAKAkgAAiAAF0hhAAfAAS4ghAAgAAMIkfgAgAAFAchAAiAA
+Q4 bins HIcgQAbgAHgohAAggAJQcgAAfAAJooggAgAAEogfAAgAAEAhfgAggANgcgAAhAA
+Q4 bins GwgfgAgAAHIsgQAgAAI4gfgAgAAGYkfwAgAAIgkgAAfgALQjfgAggAIYbhAAfAA
+Q4 bins HwcgAAfAAHUjfAAhAAEcbhAAfAAHYgfAAgAACwkgAAggAKedggAggAFgjfgAggA
+Q4 bins JwjfgAfgAF0jfAAfAAEudfgAfgAEAjggAggALAihAAfgAIgmgAAfgALQlggAggA
+Q4 bins UwgfgAgAAIYdfAAfAAHUlhAAhAAPYcgAAfAAFQifAAggAEcdfAAfAAM4geAAgAA
+Q4 bins CwmgAAggAKefggAfgAFglggAggAPAgeAAgAAKAYggAfwAKYkgAAggAMgkfgAggA
+Q4 bins HgchAAgAAJocgAAeAAKAoggAgQAEoUgQAgAAFAgrAAgAAHIgXAAgAAEuffgAggA
+Q4 bins C8dhAAfAAJQgegAgAACIYgAAggACgkfAAeAAEQYgAAfwAEokgwAjgANggiAAgAA
+Q4 bins GwkfgAggACIogAAfgALAkgAAfAAEQogAAgQAHUXggAggAHsjfAAhAAHEkgAAfAA
+Q4 bins E0bhAAfAAHwgeAAgAAEMcgAAfAADYXhAAhAADwjiAAeAAHUnggAggAFQkgAAhAA
+Q4 bins EcffAAfAADYnhAAhAAKehggAggAJCdggAggAEuhfgAfgAC8ffAAfAADSdfgAfgA
+Q4 bins IgagAAggALAmgAAfgAHUZggAfgAHslhAAhAAE0dfAAfAAR4cfwAgAADYZhAAfAA
+Q4 bins DwleAAeAAHUpggAfgACwagAAfgAPYgeAAgAAFQmgAAggAM-fhAAhAAEchfAAhAA
+Q4 bins DYphAAfAAMgYgAAfgAM4kfgAhgAKejggAfgAPAkgAAhAAJCfggAfgAKAcgAAeAA
+Q4 bins MIcfgAgAAMgogAAggAHIUgQAgAAHggeAAgAAJogXAAgAAHOffAAfAAEoYgAAggA
+Q4 bins FAkhAAeAAGwYgAAfgAHIkgQAkgAEujfgAggAC8hfAAhAAJQkgAAhAADSffgAggA
+Q4 bins EoogAAfgANgkgAAfAAGYcfwAgAAGwogAAggAIgcgAAggALQbggAfgAHUbhAAfAA
+Q4 bins IYjfAAhAAHwkgAAhAACwcgAAfgAFgbggAfgAM-hhAAfAAEcjfAAhAAJChggAggA
+Q4 bins QYeggAgAAHOhfAAhAAC8jhAAhAADShfgAfgALAagAAggAIgegAAggALQdfgAfgA
+Q4 bins HUdfAAfAAFQagAAfgAIYlhAAhAACwegAAfgAFgdfgAfgAPYkgAAhAAE4efgAgAA
+Q4 bins EclhAAhAAKYcgAAfgALifhAAhAAJwdfgAggAMgcfgAfgAJCjggAfgAKAgjAAgAA
+Q4 bins F0dfAAhAAFAYggAggAHIYggAfgAHgkhAAgAAJokgAAiAACgcfAAiAAEocgwAcgA
+Q4 bins FAoggAfgAFyffAAfAAEAdggAfgAGwcfgAfgA
+Q4 terms 207
+Q4 mass 1310720
+Q4 shifted 1039679404
+Q4 case 8
+Q4 paths 560
+Q4 bins AAguAAgAAHIogwAggACIghAAgAAD6igAAiAALAcgAAhAAEosgQAgAAJ0bhAAfAA
+Q4 bins DwbeAAiAAFQcgAAfAADYfeAAeAAG8jfAAhAAF0fhAAhAAFcjhAAhAAMcifAAgAA
+Q4 bins LAejAAggAIgigAAfgAJ0dfAAfAADwdiAAiAAUYgfgAgAAGsihAAgAAFQedAAfgA
+Q4 bins R4kgAAgQAG8lhAAhAADYheAAiAAM4cgAAegACwigAAggAPAcfgAfgAKYgdAAgAA
+Q4 bins MggcgAgAAIUdfAAhAAOogfAAgAAHgYhAAfgAJoYgAAfgAKAkfAAjgAF0hhAAfAA
+Q4 bins S4ghAAgAAMIkgAAggAFAchAAiAAHIcgwAegAHgohAAggAJQcfgAfgAQYkgAAfgA
+Q4 bins JoogAAggAEogdAAgAAGwgcgAgAAHIsgQAgAAI4gfgAgAAEQkgAAhgAGYkgAAgQA
+Q4 bins GQbiAAeAAHUjfAAhAAF4feAAeAAEcbhAAfAAHYgfAAgAAE4kgAAggAIUfhAAhAA
+Q4 bins F0jfAAfAANgehAAgAALAijAAfgAJkefAAgAAIgmgAAfgAUwgfgAgAAGQdeAAeAA
+Q4 bins SQkgAAgQAHwefAAgAAHUlhAAhAAF4heAAiAAPYcgAAfgAFQidAAggAEcdfAAfAA
+Q4 bins D0ehAAgAAM4gegAgAALGegAAiAACwmgAAggAPAgeAAgAAKAYgAAfwAKYkgAAggA
+Q4 bins MgkfgAhAAIUhhAAfAAHgchAAgAAJocgAAegAKAogAAgQAEoUgQAgAAFAgpAAgAA
+Q4 bins HIgXgAgAAFWegAAeAAC8dhAAfAAJQgegAgAACIYgAAggACgkfAAeAAEQYgAAfwA
+Q4 bins EokgwAjgANggiAAgAAGwkfgAgwACIogAAfgALAkgAAfAAEQogAAgQAJ0jfAAhAA
+Q4 bins HwgeAAgAADYXhAAhAAG8bhAAfAADwjiAAeAAFQkgAAhAADYnhAAhAALGgkAAgAA
+Q4 bins IUjfAAfAAFWgcAAgAAC8ffAAfAANgihAAgAAIgagAAggALAmgAAfgAJkifAAgAA
+Q4 bins J0lhAAhAAR4cgAAfwAHwifAAgAADYZhAAfAAG8dfAAfAADwleAAeAACwagAAfgA
+Q4 bins PYgdAAgAAFQmgAAggAD0ihAAgAADYphAAfAAMgYgQAfwAM4kgAAhgALGigAAeAA
+Q4 bins PAkfgAggAJqegAAiAAKAcfAAcgAMIcgAAfgAMgogQAgQAHIUgQAgAAHggiAAgAA
+Q4 bins QYcgAAggAJogdAAgAAFcdhAAfAAEoYgAAggAFAkhAAeAAGwYgQAfwAHIkgwAhgA
+Q4 bins FWigAAiAAC8hfAAhAAJQkfgAggAD6egAAeAAEQcgAAegAEoogAAfgAGYcgAAfwA
+Q4 bins GwogQAgQAHUbhAAfAAF4XhAAhAAGQjeAAiAAF4nhAAhAAE4cgAAfgAEcjfAAhAA
+Q4 bins JqgkAAgAAFcffAAfAAC8jhAAhAAMcefAAgAAD6gcAAgAALAagAAggAIgegAAggA
+Q4 bins SQcgAAfwAHUdfAAfAAGsehAAgAAF4ZhAAfAAGQliAAiAAFQagAAfgAM4YgQAgAA
+Q4 bins CwegAAfgAF4phAAfAAPYkgAAggAEclhAAhAAKYcgAAfgAMgcfgAfAAM4ogQAgAA
+Q4 bins H4ghAAgAAJqigAAeAAKAgiAAgAAF0dfAAhAAFAYggAggAHIYgwAfgAHgkhAAgAA
+Q4 bins JokgAAhgACgcfAAiAAFchfAAhAAEocgwAcgAFAoggAfgAGwcfgAfQA
+Q4 terms 188
+Q4 mass 1400832
+Q4 shifted 1037596106
+Q4 case 9
+Q4 paths 560
+Q4 bins AAguAAgAAHIogAAgQAJqjhAAfAAJ0bhAAfAAIOffAAhAAHKnfgAfgAHUffAAfAA
+Q4 bins DwbeAAiAAFujggAggAESffgAfgAEcXggAggAC2bggAggAG8jfAAhAAJ2agAAggA
+Q4 bins EcnggAggAJwfkAAkAAK6ihAAgAAIamgAAfgAEGagAAfgAEAfcAAcAAFKifAAgAA
+Q4 bins CqmgAAggAHKZfgAggAJ0dfAAfAAIOhfAAfAAGydfAAfAASQgfgAgAAHUhfAAhAA
+Q4 bins DwdiAAiAAFulfgAggAUYgfgAgAAEShfgAggAEcZggAfgAC2dfgAggAG8lhAAhAA
+Q4 bins M4cgAAegAPAcfgAfAAEcpggAfgAKYghAAgAAJwhkAAcAAMggcAAgAAK6kgAAfAA
+Q4 bins OogfAAgAAHgYhAAgAAJoYggAfgAKAkgAAhAAFAcgAAiAAHIcfwAagAHgohAAgAA
+Q4 bins JQcfgAfAAJooggAggAEogbAAgAAEAhcAAkAAGwgcgAgAAFKkgAAhAAHIsgQAgAA
+Q4 bins I4gfgAgAACIkhAAgAAKMbhAAfAAHKbfgAfgAHsffAAfAAIOjhAAfAAE0XggAggA
+Q4 bins GyfhAAfAAHUjfAAhAAFunfgAfgAESjfgAfgAC2ffgAfgAE0nggAggADYjeAAiAA
+Q4 bins J2egAAggAIaagAAggAEGegAAfgACqagAAfgAKMdfAAfAAHKdggAfgAFuZfgAggA
+Q4 bins HshfAAhAAUwgfAAgAARughAAgAAE0ZggAfgAGyhhAAhAAFWdfAAfAAHUlhAAhAA
+Q4 bins ESlggAfgAPYcfgAeAAC2hfgAggAE0pggAfgAMWcgAAhAADYliAAiAAM4gdAAgAA
+Q4 bins PAgeAAgAAKAYhAAfgAKYkgAAggAHgchwAdAAJocfgAeAAKAohAAggAGmcgAAfAA
+Q4 bins FAgrAAgAAHIgdAAgAAHgsgQAgAAJQgfAAgAACgkfAAeAAGOgfAAgAAEokgAAggA
+Q4 bins HKfggAggAHUXggAggAFubfgAfgAJ0jfAAhAAGyjfAAhAAG8bhAAfAAFWfhAAfAA
+Q4 bins DwjiAAeAAHUnggAggAESnggAggAEcffAAfAAC2jfgAfgAMWehAAgAAJ2igAAfgA
+Q4 bins IaegAAggAGmefAAgAAEGigAAggACqegAAfgAJqdhAAhAAHKhggAfgAHUZggAfgA
+Q4 bins FudggAfgAESZggAfgAJ0lhAAhAAQSghAAgAAG8dfAAfAAFWhhAAhAADwleAAeAA
+Q4 bins HUpggAfgAPYgfAAgAAEchfAAhAAC2lggAfgAMgYgAAfwAK6cgAAhAAM4kgAAhgA
+Q4 bins PAkfgAhAAKAcgAAfAAMgogAAgQAHIUgQAgAAJogcAAgAAFAkgAAeAAGwYgAAfwA
+Q4 bins FKcgAAfAAHIkfwAlgAJQkfgAhAACIchAAgAAEygfAAgAAGwogAAgQAHsXggAggA
+Q4 bins JqffAAhAAKMjfAAhAAHKjggAggAHUbhAAfAAFufggAggAHsnggAggAESbggAggA
+Q4 bins E0ffAAfAADYbiAAeAAFWjfAAhAAC2nggAggAMWihAAgAAK6ehAAgAAJ2mgAAfgA
+Q4 bins IaigAAfgAGmifAAgAAFKefAAgAAEGmgAAggACqigAAggAHsZggAfgAJqhfAAfAA
+Q4 bins IOdhAAhAAKMlhAAhAAHKlfgAggAHUdfAAfAAFuhggAfgAHspggAfgAESdfgAggA
+Q4 bins C2ZggAfgAE0hfAAhAADYdeAAeAAM4YgAAfwAPYkfgAiAAKYcgAAfgAMWkgAAfAA
+Q4 bins M4ogAAgQAHgUgQAgAAKAgeAAgAAFAYggAhAAHIYgAAfwAHgkhwAjAAJokfgAiAA
+Q4 bins CgcfAAiAAEocgAAfgAGmkgAAhAAFAoggAfAA
+Q4 terms 200
+Q4 mass 1421312
+Q4 shifted 1036526390
+Q4 case 10
+Q4 paths 560
+Q4 bins AAguAAgAAHIogQAgQALAcgAAhAAGYgfwAgAANgofgAgAAHsbhAAfAAJqjhAAfAA
+Q4 bins IOffAAhAAMwgfgAgAAHKnfgAfgAHwYggAgAADwbeAAiAAFujggAggARAgiAAgAA
+Q4 bins ESffgAfgAFQcgAAfAAC2bggAggAE0jfAAhAAHYcgAAfAAHwoggAgAALocgAAiAA
+Q4 bins HAgfgAgAAJwfgQAfwAF0fhAAhAAS4eggAgAAQYigAAfwAF4cgAAeAAEAffwAgQA
+Q4 bins NgagAAggAaIgfwAgAAFggeAAgAALAehgAgAAHKZfgAggAIgigAAfgAHsdfAAfAA
+Q4 bins UwcfwAfgAIOhfAAfAAGydfAAfAASQgfAAgAAHwagAAfgADwdiAAiAAFulfgAggA
+Q4 bins UYgfQAgAAEShfgAggAPYYgQAfwAPwkgAAgQAFQeegAgAAC2dfgAggAE0lhAAhAA
+Q4 bins HYefgAgAAM4cfYAeAACwigAAggAMQdfgAggAPAcfgAfAALoeiAAgAAPYogQAgQA
+Q4 bins E4igAAgQAKYgfgAgAAJwhgQAgQAMggeAAgAAJIigAAfAAM4sgIAgAAOogfQAgAA
+Q4 bins HgYggAggAH4kgAAggAJoYgQAfwAKAkhAAjgAF0hhAAfAAFAchAAjAAHIcfYAeAA
+Q4 bins HgoggAfgAGgdggAfgAJQcfwAfgAF4eeAAgAAJoogQAgQAEogfgAgAAOIbggAfgA
+Q4 bins EAhfwAfwAGwgfAAgAADYigAAhAAHIsgIAgAAI4gfwAgAACIkgAAggALoffgAfgA
+Q4 bins EQkgAAgQAKMbhAAfAAIwXggAggAHKbfgAfgAHsffAAfAALQjfAAhAAIOjhAAfAA
+Q4 bins IYbggAfgAE0XggAggAGyfhAAfAAIwnggAggAHUjfAAhAAFunfgAfgAF4ffgAfgA
+Q4 bins ESjfgAfgAC2ffgAfgAE0nggAggAMQfggAggAJwjgQAfwAF0jfAAfAAS4iggAgAA
+Q4 bins GgffgAfgAQYmgAAfwAOIdfgAfgAEAjfwAgQANgegAAggALohfgAggALAihgAgAA
+Q4 bins KMdfAAfAAIwZggAfgAHKdggAfgAIgmgAAfgAFuZfgAggAHshfAAhAALQlhAAhAA
+Q4 bins UwgfgAgAAIYdfgAfgAE0ZggAfgAGyhhAAhAAIwpggAfgASQkgAAggAHwegAAfgA
+Q4 bins FWdfAAfAAHUlhAAhAAF4hfgAggAESlggAfgAPYcfgAfAAFQiegAgAAC2hfgAggA
+Q4 bins E0pggAfgAHYifgAgAAM4gbgAgAACwmgAAggAKefiAAiAAMQhggAfgAPAgfAAgAA
+Q4 bins LoiiAAgAAE4mgAAgQAKAYggAfgAKYkgAAhAAJwlfwAfwAMgkgAAhAAJImgAAfAA
+Q4 bins HgchwAeAAJocfgAfAAKAoggAggAS4kgAAfAAFAgrAAgAAHIgbgAgAAHgsgQAgAA
+Q4 bins EufeAAeAAC8dhAAfAAGghfgAggAJQgfgAgAAF4ieAAgAACgkfAAeAAEokgAAhAA
+Q4 bins EAlgQAgQANggjAAgAAGwkgAAggADYmgAAhAALAkgAAfAAHKfggAggAFubfgAfgA
+Q4 bins HsjfAAhAAE0bhAAfAAGyjfAAhAAHwgdAAgAAFWfhAAfAADwjiAAeAAESnggAggA
+Q4 bins FQkgAAhAAC2jfgAfgAHYkgAAhAAKehiAAeAAMQjfgAfgALokgAAeAAJwnfwAgQA
+Q4 bins QYagAAgQAEuheAAiAAC8ffAAfAAGgjggAggAF4kgAAiAALAWfwAgAAEAngQAfwA
+Q4 bins NgigAAfgAIgagAAggAJqdhAAhAALAmfwAgAAHKhggAfgASQYgAAf4AFudggAfgA
+Q4 bins HslhAAhAAUwkfwAggAESZggAfgAPwcgAAfwAFQWgQAgAAE0dfAAfAASQogAAgIA
+Q4 bins HwigAAggAFWhhAAhAADwleAAeAAM4UgIAgAACwagAAfgAPYgbgAgAAE4agAAfwA
+Q4 bins FQmgQAgAAC2lggAfgAKYYgQAfwAJwZfwAfwAMgYgAAfwAJIagAAhAAM4kfYAiAA
+Q4 bins PAkfgAhAAH4cgAAfgAJCfiAAiAAKAchAAcgAKYogQAgQAMgogAAgQAHIUgIAgAA
+Q4 bins HggdAAgAAJogbgAgAAEoYgQAfwAFAkhAAdAAEAZgQAgQAGwYgAAf4ADYagAAfAA
+Q4 bins HIkfYAiAAC8hfAAhAAJQkfwAggACIcgAAfgALoXgQAgQADSfeAAeAAEQcgAAfwA
+Q4 bins EoogQAgQAOIjfgAggAGwogAAgIALQbhAAfAAHsXggAggAJqffAAhAALongQAgQA
+Q4 bins KMjfAAhAAIwffAAfAAHKjggAggAHUbhAAfAAFufggAggAHsnggAggAF4XgQAgQA
+Q4 bins ESbggAggAE0ffAAfAAIYjfgAggAFWjfAAhAAF4ngQAgQAC2nggAggAJwbfwAgQA
+Q4 bins JChiAAeAAQYegAAgQAEAbgQAfwAC8jhAAhAALoZgQAfwADSheAAiAALAafwAgAA
+Q4 bins OIlggAggAXogfwAgAANgmgAAfgAIgegAAggALQdfAAfAAHsZggAfgAJqhfAAfAA
+Q4 bins LopgQAfwALAqfwAgAAIOdhAAhAAKMlhAAhAAIwhfAAhAAHKlfgAggASQcgAAfgA
+Q4 bins HUdfAAfAAFuhggAfgAHspggAfgAF4ZgQAfwAESdfgAggAFQagQAgAAC2ZggAfgA
+Q4 bins E0hfAAhAAIYlggAggAR4gfQAgAAHwmgAAggAM4YgQAfwACwegAAfgAF4pgQAfwA
+Q4 bins PYkfgAhAAE4egAAfwAFQqgQAgAAYQgggAgAAKYcgAAfAAJwdgQAgQAMgcgAAfAA
+Q4 bins JIegAAhAAM4ogQAgQAHgUgQAgAAKAghAAgAAF0dfAAhAAS4cgAAhAAMIgfQAgAA
+Q4 bins FAYggAhAAHIYgQAfwAHgkhwAiAAJokfgAhAACgcfAAiAASggggAgAAEocgAAfAA
+Q4 bins FAoggAfAAEAdfwAfwANgYfgAgAAGwcgAAfgADYegAAfAA
+Q4 terms 320
+Q4 mass 1748992
+Q4 shifted 1036719717
+Q4 fail 0
+Research ended DONE: exit 0 after 0 s; 1238 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 315 pages at the end, 0 of them the display's, 0 both writable and executable; 321 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

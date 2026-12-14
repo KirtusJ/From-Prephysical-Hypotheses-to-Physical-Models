@@ -40,7 +40,11 @@ modules={
 'TidalWindow':'timing tail harmonic angular monopole hexadecapole',
 'TidalMoment':'shifted plateau',
 'WeightedTail':'fill order',
-'Visibility':'spin_squares crossed low_bound witness_bound filter loop'}
+'Visibility':'spin_squares crossed low_bound witness_bound filter loop',
+'ProbeWitness':'complement scalar product ensemble conjugate_norm four five_settings score_mean mean_bounds calibration',
+'CommonPlanes':'negative_block symm orth restrict_eigen small',
+'PhaseTest':'interval coarse affine angle_real plane',
+'SineProbe':'basis_cover amplitude terms uniform_error partition sine_error choices transfer coherent_cost'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

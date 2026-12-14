@@ -1,0 +1,126 @@
+\section{A finite protocol uniform in the tails}\label{sec:qecho}
+
+Keep the same real directions and detector frames \(T,U\). We now assume the stated commutation forms and two raw moment bounds,
+\begin{equation}\label{eq:qpromise}
+ E_A+E_B\le E,\qquad \sum_i\br{(A_i+B_i)^2}\le C-\delta,\quad
+ C=\br{J,F}_{\HS}+\br{K,G}_{\HS},\qquad \delta>0 ,
+\end{equation}
+where \(E_A=\sum_i\br{A_i^2}\) and similarly for \(E_B\). A known displacement to center the means is allowed. By the local Gram positivity used in Section~\ref{sec:qstate}, \(0<\delta\le C\le E\). The input need not be Gaussian. It may depend on the control design.
+
+\turn{Theorem 6. Uniform transfer}
+Let \(x=t^2=\delta/(8E^2)\) and \(h^2=\delta/(1728E)\). A fixed sequence of three controlled displacements per direction, interleaved with local rotations, gives
+\begin{equation}\label{eq:uniform}
+ \br{\Wm}_{\rm out}\le-\frac{\delta x h^2}{2}
+     =-\frac{\delta^3}{27648 E^3}.
+\end{equation}
+There is one qubit or qutrit at each site as before, with all field modes discarded. The constants are conservative. This theorem uses no upper moment above order two.
+
+\subsection{A quadrature inside a sine}
+
+Let \(g_i\) be the transition ket of Section~\ref{sec:qstate}. In the plane \((\ket0,g_i)\), put
+\[
+ D(u)=\operatorname{diag}(1,\ee^{-\im u A_i}),\quad
+ R_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix},
+ \quad \sin(2\theta)=h,\quad 0<\theta<\pi/4 .
+\]
+Extend each by identity off this plane. Replace the original pulse by
+\begin{align}
+ &D(t) R_\theta D(-2t) R_\theta^{-1} D(t)\notag\\[-2pt]
+ &\hspace{7mm}=
+ \begin{pmatrix}
+ 1+p(\ee^{2\im tA_i}-1)&\im h\sin(tA_i)\\
+ \im h\sin(tA_i)&1+p(\ee^{-2\im tA_i}-1)
+ \end{pmatrix},\quad p=\sin^2\theta .\label{eq:echo}
+\end{align}
+These are exact identities. Repeat on the second side with \(B_i\) and its transition ket. The first small parameter \(t\) controls how fast the phase winds. The second \(h\) controls the maximum transition amplitude even on an arbitrarily large displacement.
+
+\clearpage
+\subsection{The effective sine witness}
+
+Put \(S_i=\sin(t A_i)\), \(T_i'=\sin(t B_i)\) and let \(F^s_{ij}=\br{[S_i,S_j]}/(2\im)\), with \(G^s\) defined on the other side. The term of order \(h^2\) at fixed \(t\) is \(h^2 L_s\), where
+\[
+ L_s=\sum_i\br{(S_i+T_i')^2}
+       -\br{J,F^s}_{\HS}-\br{K,G^s}_{\HS}.
+\]
+This is the calculation of Section~\ref{sec:qstate} with bounded sine operators. We first bound \(L_s\) without interchanging a limit and a state-dependent tail.
+
+Each \(A_i,B_i\) is a commuting pair with joint spectral calculus. Oddness and the unit Lipschitz constant of sine give
+\[
+ \br{(S_i+T_i')^2}\le x\br{(A_i+B_i)^2}.
+\]
+On one side the exact Weyl commutator gives
+\begin{align*}
+ F^s_{ij}&=\sin(x F_{ij})\,m_{ij},\\
+ m_{ij}&=\tfrac14\sum_{\alpha,\beta=\pm1}
+ \br{\exp\!\left(\im t(\alpha A_i+\beta A_j)\right)} .
+\end{align*}
+The mean \(m_{ij}\) is real and has modulus at most one. Averaging \(1-\cos v\le v^2/2\) cancels the mixed moment. Thus for \(i\ne j\),
+\[
+ 0\le1-m_{ij}\le \tfrac x2\br{A_i^2+A_j^2}\le xE/2 .
+\]
+Gram positivity gives \(|F_{ij}|\le E/2\), so
+\[
+ |F^s_{ij}-x F_{ij}|\le
+ x |F_{ij}|\left(xE/2+(xE)^2/24\right).
+\]
+The sum of \(|J_{ij} F_{ij}|\) over all entries is at most \(2\norm F_1\), by Frobenius Cauchy--Schwarz and \(r\le4\). Also \(\norm F_1\le E_A\) by the diagonal argument of \eqref{eq:tracecost}. Add the second side. Since \(xE\le1\), the total commutator error is at most \(2x^2E^2\). Therefore
+\begin{equation}\label{eq:sinelimit}
+ L_s\le-x\delta+2x^2E^2 .
+\end{equation}
+The cancellation in the first inequality uses the variance of the \emph{sum}. Approximating each local sine by its argument in mean square would require a tail estimate unavailable here.
+
+\clearpage
+\subsection{A uniform remainder for the detector product}
+
+Write each factor \eqref{eq:echo} as \(I+h P_i+h^2 Q_i\). Relative to ground and excited sectors \(P_i\) is off diagonal and \(Q_i\) is block diagonal. Both are contractions, since \(2p/h^2=1/(2(1-p))\le1\). On any detector unit vector tensored with \(\psi\), either nonidentity block operator has norm of its action bounded by \(t\norm{A_i\psi}\). This uses
+\(|\ee^{2\im u}-1|=2|\sin u|\).
+The same is true for adjoints. In a word of factors the rightmost nonidentity factor supplies this bound. All factors farther left can be bounded in operator norm.
+
+Let \(X\psi\) be the vector of excited detector amplitudes on the first side. Its leading term is \(hX^{(1)}\psi\), of norm at most \(\sqrt2 h t\sqrt{E_A}\) by the frame identity. Only odd powers from the choice of off-diagonal factors contribute. We can count terms by the coefficients of \((1+z+z^2)^4\), padding with identities when needed. For \(h\le1/10\),
+\begin{align*}
+ \norm{(X-hX^{(1)})\psi}
+ &\le(16+16h^2+4h^4)\, h^3 t\sqrt{E_A}
+ \le17 h^3t\sqrt{E_A}.
+\end{align*}
+The coefficients of the diagonal factors can depend on \(h\). The count groups products by the displayed explicit powers and only bounds the remaining factors. The two single-excitation population terms are bounded above using the two local excitation probabilities, replacing the opposite ground projector by identity. Their total excess over the leading populations is at most
+\[
+ \big(3\cdot17+17^2h^2\big)h^4 x E .
+\]
+
+For the local pullback of \(D_j(T)\) there are at most eight factors around an insertion of norm \(1/2\) which exchanges ground and excitation. The input and output detector are both ground. Again only odd powers contribute. If the insertion occurs before the first nonidentity factor acts, it changes only the initial detector vector. The same vector estimate holds, with a factor \(1/2\) for the insertion.
+\[
+ \left(\sum_j\norm{(\widehat D_j-h S_j)\psi}^2\right)^{1/2}
+ \le118 h^3 t\sqrt{E_A}.
+\]
+Indeed \(\sqrt r/2\le1\), and the odd terms of \((1+z+z^2)^8\) after the linear term, divided by \(z^3\), are
+\[
+ 112+504z^2+1016z^4+1016z^6+504z^8+112z^{10}+8z^{12},
+\]
+less than \(118\) on the required interval.
+
+\clearpage
+\subsection{Closing the error budget}
+
+The leading local vector of pulled-back observables has norm at most \(h t\sqrt{E_A}\), with the analogous bound at the other site. Apply Cauchy--Schwarz to the sum of cross terms in \eqref{eq:detW}. The absolute error in those terms is bounded by
+\begin{align*}
+ 2(2\cdot118+118^2h^2)h^4 x\sqrt{E_AE_B}
+ &\le (2\cdot118+118^2h^2)h^4 xE .
+\end{align*}
+Together with the populations the upper error is at most \(432 h^4 x E\). Combining with \eqref{eq:sinelimit},
+\[
+ \br{\Wm}_{\rm out}
+ \le h^2 x\left[-\delta+2xE^2+432h^2 E\right].
+\]
+Our choices give \(xE\le1/8\), \(h^2\le1/1728\), and each positive correction in brackets equals \(\delta/4\). This proves \eqref{eq:uniform}.
+
+\paragraph{What has been removed.}
+The promise refers to the selected quadratures with a known assignment and commutator normalization. No Gaussian form, purity, independence among modes, or fixed pattern of rare events was required. The sign is uniform over every state satisfying the promise. The direction selection still requires a suitable covariance witness, and an unknown non-Gaussian entangled state can have the very same covariance as a separable state.
+
+\paragraph{What the apparatus must do.}
+The second and third displacements must address the same interaction-picture quadrature as the first, with the stated strengths and rotations. A propagating mode that has gone out of reach may not be available for this sequence. The amplitude \(h\) for a transition must stay small while \(tA_i\) can be large. A demonstration that works on the vacuum alone would leave this calibration open.
+
+\paragraph{Distinguishing two costs.}
+The uniform signal bound scales cubically in \(\delta/E\). We give no optimality theorem for this exponent. Even the guaranteed sign can have a margin far below experimental readout noise. Theorem 5 concerns the unshaped pulse family, with only a single traversal per direction. Its coefficient \(6/5\) does not constrain all other protocols.
+
+The use of different pulses matters for inference. Knowing the covariance of a source and a uniform energy bound can justify one fixed extraction protocol. Substituting a convenient bare detector based on a Gaussian calculation can invalidate that conclusion without changing any entry of the covariance.
+\clearpage

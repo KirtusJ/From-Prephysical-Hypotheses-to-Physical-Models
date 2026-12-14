@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162F3C}
+\definecolor{jade}{HTML}{006959}
+\definecolor{quiet}{HTML}{465D69}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Can two qutrits capture Gaussian entanglement?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}READOUT\enspace / \enspace Q4}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}A covariance test and its two local detectors}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sine}{\operatorname{sin}}
+\newcommand{\sthat}{\widehat{\sigma}}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\Wm}{\mathcal W}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries What can survive in a three-level record?\par}
+A light field can contain more modes than an apparatus has memory. Imagine two laboratories, each with one three-level system, called a qutrit. Can they move any entanglement of an incoming Gaussian state onto the two qutrits, throw away the light and keep every trial?
+
+\textbf{Yes, given control of the required modes.} The controls depend on the state. Four local quadrature directions per laboratory suffice for any finite number of modes. This includes entangled states whose partial transpose is positive (PPT). Four directions can be necessary on each side. Two directions and qubits suffice when the partial transpose is negative.
+
+\medskip
+\parttitle{THE MATHEMATICAL STEP}
+Two familiar matrix inequalities check physicality and partial transpose. We fill in a circle between them. Positivity around the whole circle is equivalent to Gaussian separability. A single failing angle gives the pulse directions, the detector rotations and the joint observable. The corresponding channel test needs at most two sender pulses and four receiver pulses. For a two-mode side, one can decide the entire circle by minimizing scalar quadratics.
+
+\medskip
+\parttitle{WHY THE PULSE SHAPE MATTERS}
+The detector also works for each fixed state whose moments witness entanglement, including non-Gaussian states. But changing the tails while holding the covariance fixed can leave the two detectors \emph{separable} at arbitrarily small chosen pulse strengths. We give the sharp leading contamination cost for one example. A sequence of three displacements per direction restores a uniform guarantee with only second moments.
+
+\medskip
+\parttitle{WHAT THE NUMBERS MEAN}
+A reported optical covariance passes three natural angles. An intermediate angle fails even allowing for rounding. This is a calculation on published estimates. The proposed qutrit readings are predictions. We analyze neither the original sample uncertainty nor a new run of the apparatus.
+
+\textbf{Physical boundary.} The calculation assumes quantum systems, specified linear observables, coherent controls, a division into laboratories and the Born rule. It supplies a test within those assumptions. It leaves their physical origin open.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\medskip
+\parttitle{ROUTES THROUGH THE ARGUMENT}
+For the matrix result alone, read Sections~\ref{sec:qsplit}--\ref{sec:qangle}. The optical example in Section~\ref{sec:optics} gives a small rational certificate that can be checked without a numerical optimizer.
+
+For a pulse recipe, follow Sections~\ref{sec:qstate}--\ref{sec:qchannel}. The apparatus has two versions. In one, both parties receive a field. In the other, one party sends a field to the other, keeping its detector. Section~\ref{sec:qcases} gives concrete controls for both.
+
+If the input distribution is uncertain, start with the failure in Section~\ref{sec:qtail}. Section~\ref{sec:qecho} gives an alternative. The final sections distinguish trust in the controls, error in the estimates, and verification of the calculations.
+\clearpage
+\input{math/splitcone}
+\input{math/angle}
+\input{math/localtest}
+\input{math/send}
+\input{math/weakexamples}
+\input{math/rare}
+\input{math/echo}
+\input{math/optics}
+\input{math/readoutlimits}
+\input{math/capturechecks}
+\input{math/capturerefs}
+\end{document}

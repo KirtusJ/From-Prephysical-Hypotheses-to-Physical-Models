@@ -1,0 +1,45 @@
+\section{What a negative readout could certify}\label{sec:qlimits}
+
+A mathematical separation can leave ample room for an experimental alternative. We separate errors in the state preparation, transfer dynamics, detector observable and finite-sample decision. We also separate the mathematical claim that the tested state is entangled from a physical claim about which carrier supplied it.
+
+\subsection{A prospective decision using five settings}
+
+Each term in
+\[
+ \Wm=\tfrac12\left[I-Z\ot Z+
+   \sum_{i=1}^4(2D_i(T))\ot(2D_i(U))\right]
+\]
+uses one product setting or the identity. Each local outcome belongs to \(\{-1,0,1\}\). Suppose that on each trial the joint detector state is ready before a fresh independent uniform choice among the five settings. This condition also applies given all previous trials. All data are retained. Use a fixed convention for assigning any missing detection to a score component, included in the calibration of the local mean observables. Assume the actual joint measurement of a setting is local with the product of those observables giving the product expectation.
+
+Let \(q\) be the product of the two readings with sign reversed for \(ZZ\). Record \(S=(1+5q)/2\), in \([-2,3]\). Its conditional expectation is the witness for ideal measurements. If each site's actual mean observable, still a contraction, differs in operator norm by at most \(\varepsilon\) from the specified one, telescoping gives a \(2\varepsilon\) bound per product. Thus
+\[
+ |\E(S\mid\text{past})-\br{\Wm}_{\rm ideal}|\le5\varepsilon .
+\]
+Hidden detector memory requires this bound on the relevant enlarged local spaces or an independently justified reduction to the calibrated system. Controlling a few reference states alone need not provide such an operator bound.
+
+\paragraph{Finite counts.}
+If the conditional mean is always at least \(a\), then
+\begin{equation}\label{eq:tail}
+ \Pr\left(\overline S_N\le a-d\right)\le
+          \exp(-2Nd^2/25)\qquad(d>0).
+\end{equation}
+There is an analogous upper tail. Indeed the conditional log moment generating function of a centered score has second derivative equal to its variance under exponential tilting. This is at most \(25/4\) by the range, so the log moment is at most \(25u^2/8\). Iterate conditional expectation and optimize the exponential bound. This uses no independent, identical state preparation. Related experimental witness methods explicitly model correlated noise \cite{dirkse}.
+
+\clearpage
+\subsection{A large signal and a very small one}
+
+For a specified illustration take the channel with \(y=3/2\) at \(t=1/5\). Suppose \(\varepsilon=0.002\) throughout and the only two hypotheses being compared are the following.
+\begin{itemize}
+ \item Every conditional detector state is separable. The mean score is then at least \(-0.0100\).
+ \item Every conditional detector state has ideal witness at most \(-0.0432\). The mean score is then at most \(-0.0332\).
+\end{itemize}
+Fix \(N=650\,000\) and reject the first hypothesis for average score below \(-0.0216\). Both error probabilities are below \(0.001\) under their respective conditions, since \(2N(0.0116)^2/25>6.99\). This is a design calculation. There is no actual count, estimated significance or rule for optional stopping. Error in preparing the state or applying the pulses affects whether the second hypothesis is true.
+
+For the printed optical model at \(t=2/25\), a symmetric guarantee using this calibration bound would need \(\varepsilon<|\br{\Wm}|/10\), about one part per million. Even with zero measurement error the midpoint rule and \eqref{eq:tail} give a sufficient trial count of order \(10^{12}\) for the same tails. This does not rule out more efficient tests. A signal at the level of the uniform guarantee in Section~\ref{sec:optics} would be much more demanding.
+
+\paragraph{An adverse implementation.}
+If the common setting is available before preparation, a source can send local eigenstates with signs that minimize the selected product. For each of the five choices, \(q=-1\) is attainable on a product state. The nominal score is then always \(-2\). Even setting-independent but uncalibrated response tables can assign a minimizing pair separately to each choice when each local setting occurs in just one pair. There is no Bell claim from this test.
+
+\paragraph{The link to physical identification.}
+For initially independent laboratories, a link that measures and sends only classical information cannot implement the negative readout through local operations. A hidden direct interaction between detectors, prior shared entanglement, a second quantum link or a failure of the measurement assumptions can explain it. Extra assumptions isolating the carrier remain necessary. Failure to obtain a negative value also has alternatives, including the wrong angle, wrong strength, a missed direction or the tails of Section~\ref{sec:qtail}. The sign is a one-sided decision.
+\clearpage

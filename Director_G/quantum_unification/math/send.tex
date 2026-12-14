@@ -1,0 +1,65 @@
+\section{One use of a Gaussian channel}\label{sec:qchannel}
+
+The two detectors can also test a carrier that travels from the first laboratory to the second. They begin uncorrelated. The sender introduces a vacuum input, keeps the first detector and transmits all the input modes through \(\Phi\) once. The receiver uses the output to drive the second detector and discards the modes. There is no supplied entangled ancilla or extra link.
+
+\turn{Theorem 4. A finite test for entanglement breaking}
+For a non-entanglement-breaking Gaussian channel, two sender pulses and four receiver pulses suffice to leave two qutrits entangled. One sender pulse and two receiver pulses suffice with qubits when the channel is not PPT. The controls can depend on \(X,Y\). A negative value certifies survival of entanglement with the retained reference. This experiment makes no claim of positive quantum capacity.
+
+\subsection{Representing the carrier with vacuum vectors}
+
+Take the columns \(b_i\) of the output matrix \(R\) in \eqref{eq:signal} and let \(f_i=Xb_i\) in complex vacuum coordinates. Let \(F_0\) be their column matrix and \(C=F_0^\dagger F_0\). Thus \(\ii C=R^\tpose A R\). Choose additional vectors \(e_i\) of Gram matrix \(R^\tpose(Y+\im(B-A))R\), possible by complete positivity. Then the combined vectors \(d_i=f_i\oplus e_i\) satisfy
+\[
+ \br{d_i,d_j}=\re C_{ij}+(R^\tpose YR)_{ij}
+                      +\im(R^\tpose B R)_{ij}.
+\]
+Vacuum expectation over the extra modes at any combination of the \(b_i\) implements the scalar attenuation in \eqref{eq:gausschan}. The phases of products of output Weyl operators are correct because the imaginary parts agree. By linearity this computes every entry of the finite-detector circuit, including off-diagonal input histories. No assumption about the inaccessible output of a dilation is needed.
+
+\subsection{The two pulse lists}
+
+Select \(T\) as in \eqref{eq:frames}, now for \(-J\), and \(U\) for \(K\), where \(J,K\) are the matrices used in \eqref{eq:signal}. This change of sign at the sender is consequential. For \(m=r/2\), define \(m\) input directions by their complex coordinates
+\begin{equation}\label{eq:sender}
+ a_p=-\sum_{i=1}^r\bar T_{ip} f_i,\qquad p=1,\dots,m .
+\end{equation}
+Every complex input vector denotes one real quadrature, including combinations of positions and momenta. Use \(\ket p\bra0+\ket0\bra p\) as its control generator. At the receiver apply \eqref{eq:simplepulse} with \(U,b_i\). Measure \(\Wm\) with these same \(T,U\).
+\clearpage
+
+\subsection{Checking the direction of transmission}
+
+Write \(\psi\) for the joint vacuum of the representation. First-order single excitations on the sender have field vectors \(\im R(a_p)\psi\) after dividing by \(t\). On the receiver the corresponding vectors are
+\(\im\sum_j\bar U_{jq} R(d_j)\psi\).
+The two population contributions, divided by \(x=t^2\), tend to
+\[
+ \sum_p\norm{a_p}^2,\qquad
+ \tr(\re C+R^\tpose YR)-\br{K,R^\tpose B R}_{\HS}.
+\]
+What changes from the state test is the coherently ordered cross term. Put \(Z_{pj}=\br{a_p,f_j}\). The overlaps from the two single excitations are \(\sum_j Z_{pj}\bar U_{jq}\). The amplitude of the double excitation against the vacuum comes from the receiver acting \emph{after} the sender. It equals
+\(-\sum_j\bar U_{jq}\bar Z_{pj}\) at this order, since the receiver operator is on the left. Expanding the two imaginary parts in \eqref{eq:detW} gives the cross term
+\begin{align*}
+ &\re\sum_{i,p,q,j}
+  \big(\bar T_{ip} Z_{pj}+T_{ip}\bar Z_{pj}\big)U_{iq}\bar U_{jq}
+   =2\re\sum_{i,p}\bar T_{ip} Z_{pi}.
+\end{align*}
+The first factor is real. Only the real part of \(UU^\dagger\) contributes. The sender contribution plus this term is minimized by \eqref{eq:sender} and becomes
+\[
+ -\sum_p\norm{a_p}^2=-\tr((I+\im J) C)
+ =-\tr(\re C)-\br{J,R^\tpose A R}_{\HS}.
+\]
+This leaves exactly \(x\mathcal L+O(x^2)\) in the witness. Section~\ref{sec:smallt} gives an explicit finite choice, with \(L=\sum_p\norm{a_p}+\sum_i\norm{d_i}\). Conversely an entanglement-breaking channel cannot create this output by definition and local processing. This proves Theorem 4.
+
+\paragraph{Physical cost.}
+The input to the channel need not have high mean energy. For finitely many fixed input frequencies a finite superposition of these coherent displacements from the vacuum has mean excitation \(O(t^2)\) by the coherent-state matrix elements of number. The witness tends to zero at the same order. This observation gives no free increase in information per trial.
+
+\clearpage
+\subsection{Which resource is counted?}\label{sec:qpaths}
+
+\paragraph{Receiver.}
+For a PPT channel, restricting the output list to at most three independent real quadratures gives a split by Corollary 2.1. Even if the restricted commutation form is singular, the restricted map can be implemented by measuring, communicating and preparing. To see this, let \(M,N\) be the split in those coordinates. Add vacuum modes with vectors of Gram \(M-\im A\) to the input vectors \(Xb_i\). The sums commute because their imaginary Gram parts cancel. Measure them jointly, prepare local output vectors of Gram \(N+\im B\) and translate their means by the classical results. The characteristic function and all multiplication phases agree. There can be no entanglement transfer using only that list.
+
+\paragraph{Sender.}
+Starting from the vacuum, access to a single complex input mode means the other modes remain in independent vacuum. Project \(X\) onto that mode by a complex orthogonal projector \(P\). The effective map has \(X'=PX\) and extra noise \(\re[X^\dagger(I-P)X]\) in complex column notation. Prepending this preparation preserves PPT. Now the input contribution has skew rank at most two. Corollary 2.1 makes the effective channel entanglement breaking. This rules out a single input displacement direction in the worst case. An externally supplied non-Gaussian resource in other modes is outside this lower bound.
+
+\paragraph{Coherently labelled alternatives.}
+A different implementation permits just one layer per side, with a detector in a superposition of \(k+1\) orthogonal labels selecting displacements \(0,tv_1,\ldots,tv_k\). No intervening detector rotation is available within a layer. A common displacement can be removed by changing the reference and absorbing known phases. In the channel case the common input displacement is carried to a common output mean. For the vacuum sender of a PPT channel at least three labels are necessary to access two complex modes. Five receiver labels are necessary to access four real directions. For a PPT state the analogous requirement is five labels on each side.
+
+These counts suffice to obtain entangled labelled outputs. Use one label per direction in the construction, plus the zero label, all with equal nonzero amplitudes. Apply a fixed local linear map to the label space for the \emph{test}. Select the vacuum arm as the ground amplitude and combine each difference from that arm with the coefficients of the excited amplitudes in the pulse recipe. Multiply the map by a small common constant if a contraction is desired. The resulting witness pulled back by the two maps is nonnegative on separable states. Its leading expectation on the labels is a positive multiple of \(x\mathcal L\), by the same first-order vectors and ordered cross terms. Thus the unfiltered label state is entangled. This argument certifies a property of the larger detectors. The earlier sequential construction actually outputs two qutrits with unit probability.
+\clearpage

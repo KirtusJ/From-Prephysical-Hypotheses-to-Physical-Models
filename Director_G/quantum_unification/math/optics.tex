@@ -1,0 +1,132 @@
+\section{An optical covariance that passes three angles}\label{sec:optics}
+
+James DiGuglielmo \cite[Sec.~8.2.1, p.~92]{thesis} reports an eight-by-eight matrix from homodyne measurements. We take the numbers printed immediately before Eq.~(8.8) as the input to a reproducible algebraic problem. The ordering is interleaved, with the first two modes against the last two. Multiplying by \(10^4\), the data are
+\begingroup\setlength{\arraycolsep}{2.8pt}\scriptsize
+\[
+ \begin{pmatrix}
+ 15905&1034&10342&-3472&3327&-235&-5476&-4164\\
+1034&19752&2119&-8267&-3137&-1324&1041&-507\\
+10342&2119&19359&-4295&3175&-1596&-4034&-5643\\
+-3472&-8267&-4295&28163&-1010&5862&-3493&-3483\\
+3327&-3137&3175&-1010&11656&-2195&-3070&-4764\\
+-235&-1324&-1596&5862&-2195&24249&-10790&6791\\
+-5476&1041&-4034&-3493&-3070&-10790&19172&-5221\\
+-4164&-507&-5643&-3483&-4764&6791&-5221&21324
+ \end{pmatrix}\!.
+\]
+\endgroup
+For this display set \(A=\Omega_2\oplus0\), \(B=0\oplus\Omega_2\), where \(\Omega_2\) denotes two canonical pairs. The polynomial of Section~\ref{sec:qangle} has degree at most two in \(c\). In particular,
+\begin{align*}
+ p_8(c) &\simeq 0.004999315516
+            +0.084677584959\,c+0.117082023450\,c^2.
+\end{align*}
+The coefficients here are rounded. The exact polynomial multiplied by \(4\cdot10^{30}\) has coefficients in increasing order
+\[
+\begin{array}{r}
+ 19997262064637619359735382073\\
+ 338710339835428851728888000000\\
+ 468328093801838400000000000000
+\end{array}
+\]
+All the other coefficient polynomials are strictly positive on the entire interval. At \(c=-1,0,1\), even \(p_8\) is positive. Yet \(p_8(-5/13)<0\). An exact three-point interpolation decides the problem. Three checks of positivity alone would miss the signal. The minimum of this polynomial is near \(-0.36162\). The location minimizing the smallest eigenvalue need not coincide with it.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower bound & Upper bound\\
+\midrule
+Physicality margin & 0.01532254 & 0.01532255\\
+PPT margin & 0.00212807 & 0.00212808\\
+Isotropic noise to a split & 0.000599109282 & 0.000599109283\\
+Largest common scale of \(A,B\) & 0.999292535776 & 0.999292535777\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two are minimum eigenvalues of \(V+\im(A+B)\) and \(V+\im(A-B)\). The last row gives the largest \(\alpha\) admitting the split with \(\alpha A,\alpha B\). It reproduces the thesis value \(0.9993\) to its reported precision.
+
+\clearpage
+\subsection{A short rational certificate}
+
+For the third row of the table add \(\nu I\) to \(V\). Then \(H(z)\) shifts by precisely \(\nu I\) for every \(z\). The required \(\nu\) is the negative of the worst eigenvalue. Perturbing each printed covariance entry by at most \(0.00005\) gives \(\norm{\Delta V}_{\op}\le8\cdot0.00005=0.0004\). This covers ordinary rounding to nearest at four decimal places. All three strict sign conclusions survive.
+
+One can check the entanglement decision without computing a polynomial. Use \(z=(-5+12\im)/13\) and the directions
+\[
+ R=\frac1{200}
+ \begin{pmatrix}
+ 200&0&0&0\\
+ 27&7&-145&9\\
+ -6&-27&83&32\\
+ 84&21&-27&31\\
+ 25&-15&-152&-11\\
+ 69&-90&-22&-41\\
+ 191&-56&-24&-40\\
+ 104&5&40&87
+ \end{pmatrix}.
+\]
+The columns were chosen by rounding a numerical negative direction. Rational matrix multiplication gives
+\begin{align*}
+ \tr(R^\tpose V R)&=\frac{1525200601}{400000000},&
+ \norm R_{\HS}^2&=\frac{180653}{40000},\\
+ \br{J,R^\tpose A R}_{\HS}+\br{K,R^\tpose B R}_{\HS}
+   &=\frac{496027}{130000},&
+ -\mathcal L&=\frac{13472187}{5200000000}.
+\end{align*}
+Here \(J,K\) are given by \eqref{eq:jk}. The rounding allowance on the gap is \(0.0004\norm R_{\HS}^2\). The remaining margin exceeds \(0.0007\). The sum of local variances is \(2483310317/400000000\), below \(6.3\) even with this rounding allowance. Thus if the actual, centered moments obey these bounds, Theorem 6 applies with \(\delta=7/10000,\ E=63/10\). The guaranteed negative magnitude is only
+\[
+ \frac1{20155392000000000}.
+\]
+This small guarantee quantifies the cost of our uniform estimates. It neither estimates a typical signal nor offers a practical claim for an apparatus.
+
+\clearpage
+\subsection{What a Gaussian fit would predict}
+
+If one instead specifies a centered Gaussian \emph{exactly} at the printed values, the bare four pulses per party have a calculable response. Use \eqref{eq:jk} and \eqref{eq:frames} with the rational \(R\) above. The first two transition kets on each side are \(f_1,f_2\). The final two on the first side are \(-\im f_1,-\im f_2\). On the second side they are
+\[
+ -\im(-5f_1+12 f_2)/13,\qquad
+ -\im(-12 f_1-5 f_2)/13 .
+\]
+The field directions are the corresponding local halves of the columns of \(R\), in order. The readout uses the frames for these kets. Using \eqref{eq:five} unchanged here would test a different observable.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Strength \(t\) & Lower bound on \(\br{\Wm}\) & Upper bound\\
+\midrule
+\(1/20\) & \(-0.00000604412100\) & \(-0.00000604412099\)\\
+\(2/25\) & \(-0.00001025601208\) & \(-0.00001025601207\)\\
+\(1/10\) & \(-0.00000299035122\) & \(-0.00000299035121\)\\
+\(3/25\) & \(+0.00002816991610\) & \(+0.00002816991611\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The stronger last pulse setting loses certification. No separability conclusion follows at that setting. The arithmetic used 2,112 ket paths and 272,807 nonzero terms after collecting the five signed settings with the constant. The simulation has no oscillator-level cutoff.
+
+\paragraph{Limits of this comparison.}
+These are predictions for a model specified using reported estimates. We did not have the raw data for this matrix or a measurement of these qutrits. Uncertainty due to sampling, drift, vacuum calibration, dephasing or phase assignment can be larger than printing uncertainty. The thesis itself discusses other binned estimates and the sensitivity of physical reconstructions to the choice of norm \cite[Secs.~8.2.2--8.3]{thesis}. We do not identify this table with the data analysis in \cite{digi}. The latter discusses the additional issue of establishing Gaussianity.
+
+For an unknown non-Gaussian input the covariance violation would still imply entanglement if the true moments were bounded as stated. Positivity of the partially transposed \emph{covariance test} would no longer establish positivity of the partially transposed density operator. The distinction matters to any claim of bound entanglement in a laboratory.
+\clearpage
+\subsection{Two strengths with different rounding sensitivity}
+
+Keep the Gaussian assumption and hold all detector settings fixed. Let the true covariance be \(V+\Delta\), with \(\Delta\) symmetric and each entry at most \(5\cdot10^{-5}\) in absolute value. This is a sensitivity calculation at the resolution of the table. Such a box is \emph{not} a confidence region for the experiment.
+
+\begin{itemize}
+\item At \(t=2/25\) the expectation remains below \(-4.40\cdot10^{-6}\) throughout the box.
+\item At \(t=1/10\) take
+\[
+ \Delta_{ij}=0.000049\,\operatorname{sign}((R R^\tpose)_{ij})
+\]
+with zero sign at zero. All entries still round to the printed numbers. This physical PPT covariance still fails the split, yet the same readout is now above \(+5.22\cdot10^{-6}\). The nominal readout was negative.
+\end{itemize}
+
+\paragraph{Certificate.}
+Write \(\mathcal R\) for the block diagonal matrix of the two \(4\times4\) halves of \(R\). Keep the displacement difference \(f\in\{-2,-1,0,1,2\}^8\) in each exponential term, putting \(w=\mathcal R f\). A change of covariance changes the exponent \(z\) by the real number
+\[
+ d=-\tfrac{x}{2}w^\tpose\Delta w,\qquad
+ |d|\le u=\tfrac{x}{2}\cdot 0.00005\cdot(16.71)^2,
+\]
+since \(\norm w_1\le 2\sum_{ij}|R_{ij}|=16.71\). Along the segment of covariances the exponent has nonpositive real part. Hence \(|\ee^{z+d}-\ee^z-d\ee^z|\le u^2/2\).
+
+For the linear term we sum the signed matrices multiplying \(\Delta\) \emph{before} taking absolute values. Approximate \(\ee^z\) in that derivative to degree five. If \(M\) bounds the absolute coefficient mass and \(L\) bounds \(|z|\), the total error including the nonlinear remainder is at most \(M(uL^6/6!+u^2/2)\). The replay gives \(M<161\) and \(L<0.167\) or \(0.261\), respectively. At \(2/25\) the full upward change is below \(5.855\cdot10^{-6}\). At \(1/10\) the signed linear increase for the specified perturbation exceeds \(8.614\cdot10^{-6}\) before subtracting less than \(0.397\cdot10^{-6}\) of error. Exact endpoints are in \texttt{checks/optical.json}.
+\clearpage

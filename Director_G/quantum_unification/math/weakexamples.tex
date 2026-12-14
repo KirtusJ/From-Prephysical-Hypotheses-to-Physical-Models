@@ -1,0 +1,81 @@
+\section{Two examples with positive partial transpose}\label{sec:qcases}
+
+A common pair of frames lets the state and channel examples use the same detector observable. Let \(K_0\) be the standard two-mode symplectic matrix in interleaved order. The columns of \(C_0\) are the complex coordinates of a real orthogonal transformation \(X_0\):
+\[
+ X_0 b=(-b_1,b_4,b_3,b_2)^\tpose,\qquad
+ C_0=\begin{pmatrix}-1&0&0&\im\\0&\im&1&0\end{pmatrix}.
+\]
+Set \(J_0=X_0^\tpose K_0 X_0=\ii(C_0^\dagger C_0)\). Both \(J_0,K_0\) square to \(-I\) and \(J_0 K_0=-K_0 J_0\), as direct multiplication verifies. Take
+\[
+ T=C_0^\tpose,\qquad
+ U=\begin{pmatrix}1&0\\-\im&0\\0&1\\0&-\im\end{pmatrix}.
+\]
+Their skew forms are \(-J_0,K_0\), respectively. For \(j=1,2\) use the usual Pauli \(X_j,Y_j\) on levels \(0,j\), extended by zero on the remaining level. Throughout this example, juxtaposition of detector observables denotes a tensor product. Then
+\begin{equation}\label{eq:five}
+ \Wm=\tfrac12(I-ZZ-Y_1 Y_1-X_1 X_2-X_2 X_1+Y_2 Y_2).
+\end{equation}
+
+\subsection{An optical state family}
+
+Use local commutation matrices \(-J_0,K_0\) and the covariance
+\begin{equation}\label{eq:corestate}
+ V=\begin{pmatrix}aI&-bI\\-bI&aI\end{pmatrix},
+ \qquad a=2,\quad b=23/20 .
+\end{equation}
+The first commutation matrix just chooses different coordinates. In grouped positions and momenta this is the family in Gao and Adesso \cite[Eq.~73]{gao}. To check, set \(Z_2=\operatorname{diag}(1,-1)\), \(X_2^{\rm swap}=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). In their expression multiply the first laboratory's position and momentum vectors by \(-Z_2,-X_2^{\rm swap}\), respectively. Both correlation blocks become \(-bI\) and the position--momentum block of the first commutation form becomes \(Z_2 X_2^{\rm swap}\). Return to interleaved order. We will use this covariance directly, without any entanglement-cost theorem.
+
+\clearpage
+\paragraph{State checks.}
+For either sign in partial transposition, eliminate \(aI-\im J_0\) in the physicality inequality. With \(h=b^2/(a^2-1)\) the remaining block is
+\[
+ a(1-h)I +\im(\pm K_0-hJ_0).
+\]
+The skew part squares to \(-(1+h^2)I\). Here \(h=529/1200\) and \(a(1-h)>\sqrt{1+h^2}\), so both endpoint tests pass strictly. Take the four columns of \(\binom I I\) and the orthogonal skews \(-J_0,K_0\). The variance sum is \(8(a-b)\). The cost is eight. Thus the slope is \(-6/5\), strictly negative. Adding \((3/20)I\) to \(V\) produces a separable Gaussian state since the new covariance dominates the product vacuum \(I\).
+
+\paragraph{Controls.}
+Write \(f_1,f_2\) for the two excited detector kets. In \eqref{eq:simplepulse} the ordered transition vectors are
+\[
+ (-f_1,-\im f_2,f_2,-\im f_1),\qquad
+ ( f_1,\im f_1,f_2,\im f_2)
+\]
+on the first and second sides. Each pulse uses the correspondingly indexed local quadrature. Removing any single pulse leaves at most three directions on one side. The restricted state is then separable for all remaining Weyl programs by Section~\ref{sec:qangle}. This separability conclusion is stronger than a witness sign check at one strength.
+
+\subsection{A channel family}
+
+Use \(X=X_0,\ Y=yI\). Smith, Smolin and Yard \cite[Eq.~1]{ssy} give the case \(y=\sqrt2\) in a covariance convention with the transpose on the other side. Here \(X_0=X_0^\tpose\). Both physicality and PPT hold exactly for \(y\ge\sqrt2\), since \((K_0\pm J_0)^2=-2I\). The channel is entanglement breaking exactly for \(y\ge2\). The real split \(I+(y-1)I\) works there. Below two, \(R=I\) in \eqref{eq:trace} gives \(4y<8\).
+
+Choose \(J_0,K_0\) in \eqref{eq:signal}. The sender sign change in Theorem 4 gives exactly the frames above. In complex input coordinates the sender pulses have directions \(-2(1,0)\) and \(-2(0,1)\) by \eqref{eq:sender}. The receiver list stays the same. The predicted slope is \(4(y-2)\). The example concerns one ordinary use of this channel, with no second channel and no capacity assertion.
+
+\clearpage
+\subsection{Finite pulse check at strength one fifth}
+
+The table gives expectations of \eqref{eq:five} at \(t=1/5\). Rounding in the table is for readability. Each entry has a rational enclosure of width at most \(10^{-14}\) in \texttt{checks/probes.json}. The last column is the coefficient of \(x=t^2\) at zero.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Source & Control & Witness & Slope\\
+\midrule
+Channel & \(y=3/2\) & \(-0.04321860\) & \(-2\)\\
+Channel & \(y=2\) & \(+0.01365097\) & \(0\)\\
+State & All eight pulses & \(-0.03170017\) & \(-6/5\)\\
+\midrule
+State & Omit first side 1 & \(+0.03643499\) & \(11/10\)\\
+ & Omit first side 2 & \(+0.03822439\) & \(11/10\)\\
+ & Omit first side 3 & \(+0.03479059\) & \(11/10\)\\
+ & Omit first side 4 & \(+0.03883264\) & \(11/10\)\\
+State & Omit second side 1 & \(+0.03967940\) & \(11/10\)\\
+ & Omit second side 2 & \(+0.03759611\) & \(11/10\)\\
+ & Omit second side 3 & \(+0.03652639\) & \(11/10\)\\
+ & Omit second side 4 & \(+0.03671972\) & \(11/10\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(y=2\) the zero slope alone would not decide the sign. At every strength the split rules out entanglement. For the state, the loss of one matched quadrature costs \(2b=23/10\) in the linear coefficient since its local variance equals its contracted cost. This gives the same new slope for all eight omissions. The finite values differ because the order of the other rotations matters.
+
+\paragraph{Why the negative entries are stronger than a change of correlations.}
+Both sources preserve positivity under the appropriate partial transpose. For the state, apply local channels, conjugating the Kraus operators on the transposed side. For the channel, transpose the field output immediately after transmission and use the conjugated receiver operation. In both cases the final detector state is PPT. By \eqref{eq:sepbound} the two negative entries are therefore explicit finite-dimensional PPT entangled outputs. Their existence does not imply that a maximally entangled pair can be distilled. PPT is preserved across tensor powers and local protocols.
+
+\paragraph{What to try to falsify.}
+Incorrect receiver order, a missing sender sign, and a polarity change in a transition can change this table. The full ordered-pair and operator calculations are compared in Section~\ref{sec:qchecks}. The following section changes the source itself while keeping every second moment fixed along the adverse family.
+\clearpage

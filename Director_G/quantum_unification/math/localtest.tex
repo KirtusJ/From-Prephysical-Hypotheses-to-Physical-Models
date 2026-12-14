@@ -1,0 +1,104 @@
+\section{Moving state entanglement onto two detectors}\label{sec:qstate}
+
+Take \(r=2\) or \(4\) paired directions and put \(m=r/2\) in this section. Use orthogonal skew \(J,K\) on the column space. The choice \eqref{eq:jk} is enough. More generally, an orthogonal skew matrix \(J\) has eigenvalues \(\pm\im\) with equal multiplicities. Choose a complex \(r\times m\) frame \(T\) and similarly a frame \(U\) for \(K\) such that
+\begin{equation}\label{eq:frames}
+ TT^\dagger=I+\im J,\qquad T^\dagger T=2I,\qquad T^\tpose T=0 .
+\end{equation}
+Use \(\sqrt2\) times an orthonormal basis of the \(-\im\) eigenspace. For \eqref{eq:jk} take \(T=(I,\im I)^\tpose\) in vertical blocks and \(U=\binom{I}{\im O^\tpose}\). Each row has norm one. The map \(v\mapsto\ii(Tv)\) from \(\CC^m\) to \(\RR^r\) preserves real Euclidean norm, since real and imaginary parts have equal norm by \(T^\tpose T=0\).
+
+\subsection{One ground level and two possible excitations}
+
+Give each detector basis \(\ket0,\ket1,\ldots,\ket m\). Write \(P_0=\ket0\bra0\), \(P_e=I-P_0\), \(Z=P_0-P_e\), and define
+\begin{align}
+ D_i(T)&=\frac{L_i(T)-L_i(T)^\dagger}{2\im},
+ & L_i(T)&=\sum_{p=1}^m T_{ip}\ket0\bra p,\\
+ \Wm&=P_e\ot P_0+P_0\ot P_e+
+        2\sum_{i=1}^r D_i(T)\ot D_i(U).\label{eq:detW}
+\end{align}
+Each \(2D_i\) is a signed two-level observable and is zero on the remaining levels. On a normalized pure product with amplitudes \((a,x),(b,y)\) the expectation is
+\[
+ |b|^2\norm{x}^2+|a|^2\norm{y}^2+
+       2\,\ii(Tx\bar a)\cdot\ii(Uy\bar b).
+\]
+It lies between \((|b|\norm x-|a|\norm y)^2\) and \((|b|\norm x+|a|\norm y)^2\). The upper bound is at most one by Cauchy--Schwarz. Hence
+\begin{equation}\label{eq:sepbound}
+ 0\le\br{\Wm}_{\rm sep}\le1 .
+\end{equation}
+This is a witness with trusted local observables. Its sign has no separability converse.
+
+\clearpage
+\turn{Theorem 3. Deterministic transfer from a state}
+
+Write the \(i\)-th real column of \(R\) as a pair of test vectors. Denote their local quadratures by \(A_i,B_i\), so \(F_{ij}=[A_i,A_j]/(2\im)\) and \(G_{ij}=[B_i,B_j]/(2\im)\) are the two compressed forms. Center any known means. The following argument also works with raw moments. Suppose
+\begin{equation}\label{eq:rawgap}
+ \mathcal L=\sum_i\br{(A_i+B_i)^2}
+       -\br{J,F}_{\HS}-\br{K,G}_{\HS}<0 .
+\end{equation}
+This is exactly \eqref{eq:signal} for the state. Assume finite local second moments.
+
+Start both detectors in the ground level. On the first side set \(g_i=\sum_p\bar T_{ip}\ket p\) and \(H_i=\ket{g_i}\bra0+\ket0\bra{g_i}\). Apply the \(r\) pulses
+\begin{equation}\label{eq:simplepulse}
+ \exp(\im t H_i\ot A_i),\qquad i=1,\ldots,r,
+\end{equation}
+in that order. Use \(U,B_i\) on the second side. A pulse is implementable by changing detector basis and controlling the displacement by the eigenvalues \(+1,-1,0\) of \(H_i\), dropping zero for qubits. Discard the fields without conditioning. Then
+\[
+ \br{\Wm}_{\rm out}=t^2\mathcal L+o(t^2).
+\]
+Thus each such input transfers entanglement for all sufficiently small positive \(t\). For Gaussian inputs this proves the claim for every entangled state by Theorem 1. It also proves transfer for any other state with the indicated moment violation. It makes no assertion that all non-Gaussian entanglement has such a witness.
+
+\paragraph{Proof.}
+Purify the fields with inaccessible spectator degrees of freedom and write the vector as \(\psi\). In the ground column of the first unitary product let \(C\) denote the ground amplitude operator, and \(X_p\) its excited amplitudes. All blocks are contractions. Differentiability on \(\psi\) gives
+\[
+ C\psi=\psi+o(t),\qquad
+ X_p\psi=\im t\sum_j\bar T_{jp} A_j\psi+o(t).
+\]
+For the product rule, telescope the product minus the identity with each difference acting directly on \(\psi\) and earlier factors in the formula converging strongly. Apply the same argument to the adjoint product. This requires no bound on fourth moments. The operators extend to any initial detector basis vector with this same field vector.
+
+\clearpage
+\subsection{Checking the quantum sign}
+
+The probability of a local excitation, divided by \(t^2\), tends to
+\begin{align*}
+ \sum_{ij}(I+\im J)_{ij}\br{A_i A_j}
+   &=\sum_i\br{A_i^2}-\br{J,F}_{\HS}.
+\end{align*}
+When products might be unbounded the notation means the inner product of the two quadrature vectors. The imaginary part of this Gram matrix equals \(F\), by the Weyl relations. For example, differentiate the two ordered Weyl inner products once in each variable using first-order vector differences and the scalar Weyl phase. The real symmetric contribution contracted against \(J\) vanishes.
+
+For the single-excitation terms in \eqref{eq:detW}, replacing the opposite ground projector by identity changes the expectation by \(o(t^2)\). Indeed the probability of exciting both sides has that order. The second side's excited operator converges strongly to zero and acts on a first-side excited vector whose quotient by \(t\) converges.
+
+The local pullback of \(D_i(T)\) onto the fields is
+\[
+ \widehat D_i(T)=
+ \operatorname{Im}_{\rm op}\left(C^\dagger\sum_p T_{ip}X_p\right),\qquad
+ \operatorname{Im}_{\rm op}(D)=\frac{D-D^\dagger}{2\im}.
+\]
+Its first-order action on \(\psi\) is \(t A_i\psi\). This follows by differentiating the unitary sandwich, or by using
+\(\operatorname{Im}_{\rm op}\sum_j\im(I+\im J)_{ij} A_j=A_i\).
+The second laboratory gives \(t B_i\psi\). The expectation of their product is the inner product of these local vectors. Its contribution is \(2t^2\sum_i\br{A_i B_i}+o(t^2)\). Adding the terms proves \eqref{eq:rawgap} as the coefficient.
+
+\paragraph{A check on the interpretation.}
+A classical Gaussian random variable with the same real covariance can produce the variance term. It cannot supply the local commutators when the pulses are treated as rotations driven by that variable. With shared random phases and only local rotations the detector output is separable at every strength. A negative measurement in this scheme excludes that mechanism under the stated isolation and calibration conditions. It does not discriminate among all possible microscopic explanations of a joint quantum operation.
+
+\clearpage
+\subsection{A finite choice of strength for Gaussian inputs}\label{sec:smallt}
+
+For a Gaussian state replace each quadrature by a vacuum vector with the same Gram matrix, as in Section~\ref{sec:qangle}. Denote the ordered list of vectors by \(f_j\), including both parties. Put \(L=\sum_j\norm{f_j}\) and suppose each detector generator has norm at most one. Different amplitudes can be folded into the vectors. We allow the two lists to overlap in a carrier here, provided the actual order is used. This also covers the channel construction below.
+
+Put \(x=t^2\). A controlled Weyl history is a product of Weyl operators for fixed detector eigenvalues along a path. A ket and a bra history together give a trace of the form \(\exp(x q)\). For the ordered list of signed vectors \(w_\ell\) in this word, its exponent is
+\begin{equation}\label{eq:gaussword}
+ q=-\tfrac12\sum_\ell\norm{w_\ell}^2-\sum_{\ell<k}\br{w_\ell,w_k}.
+\end{equation}
+In the last sum the brackets denote the complex one-particle inner product. Its order is the order of writing the Weyl product from left to right. The display follows by multiplying Weyl phases and using the vacuum characteristic function.
+
+For any detector observable \(D\), the absolute value of the coefficient of \(x^n\) in the output expectation is at most
+\begin{equation}\label{eq:wordbound}
+ \norm{D}_{\op}\,(2L^2)^n/n! .
+\end{equation}
+To see this, keep the eigenvalues as formal variables, one per occurrence on each branch. The sum of absolute coefficients of the quadratic \(q\) is at most \((2L)^2/2\) by Cauchy--Schwarz. The same sum for \(q^n\) is bounded by the \(n\)-th power. Summing a monomial over the histories restores the corresponding power of the detector generator at each slot, in its original position. Each such word has expectation bounded by \(\norm{D}_{\op}\). There is no factor counting all histories in \eqref{eq:wordbound}.
+
+For \(\Wm\) use \(\norm{\Wm}_{\op}\le 1+r/2\le3\) by \eqref{eq:detW}. If \(2xL^2\le1\), the remainder after the linear term in \(x\) is bounded by \(6\ee x^2L^4\). With \(\mathcal L=-\delta<0\), a sufficient choice is
+\[
+ 0<x\le\min\left\{\frac{1}{2L^2},\frac{\delta}{12\ee L^4}\right\}.
+\]
+Then \(\br{\Wm}\le-\delta x/2\). Direct evaluation can certify much larger strengths. No small pulse is effective independently of state and signal.
+\clearpage

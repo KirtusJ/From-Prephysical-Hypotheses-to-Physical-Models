@@ -1,0 +1,58 @@
+\section{An exact test without an angle grid}\label{sec:qangle}
+
+The circle condition looks like infinitely many tests. For two modes on one side it requires only scalar quadratic minima, even if there are many modes on the other side. It is essential to check between the sampled angles.
+
+\turn{Theorem 2. The degree of the phase test}
+Let \(c=\re z\) and \(m=\min(\operatorname{rank} A,\operatorname{rank} B)/2\). There is a real polynomial
+\[
+ p(u,c)=u^d+p_1(c)u^{d-1}+\cdots+p_d(c),\qquad
+ \det(uI+H(z))=p(u,c)^2 ,
+\]
+with each \(p_j\) of degree at most \(m\). The split exists exactly when all \(p_j(c)\) are nonnegative on \([-1,1]\). Rational input gives rational coefficients. The assertion includes persistent zero eigenvalues.
+
+\paragraph{Pairing.}
+The antiunitary map \((x,y)\mapsto(-\bar y,\bar x)\) commutes with \(H(z)\), since the off-diagonal block is skew under ordinary transposition. Its square is \(-I\). Each vector is orthogonal to its image and the orthogonal complement of such a pair is invariant. Applying this within each eigenspace gives even multiplicities. Define \(p\) with one copy from each pair.
+
+\paragraph{Polynomial dependence.}
+The power sums for the retained eigenvalues are \(\tr(H^j)/2\). These are Laurent polynomials in \(z\), real and unchanged by conjugation of \(z\). Hence each is a real polynomial in \(c\), using the recurrence for \(z^k+z^{-k}\). Newton's identities give the coefficients of \(p\) by rational operations.
+
+Only the upper right block has positive powers of \(z\). In expanding the determinant, using more than \(\operatorname{rank}B\) columns of its \(z\) coefficient gives zero by dependence. Therefore the largest exponent of \(z\) is at most \(\operatorname{rank}B\). Squaring a polynomial of degree \(k\) in \(c\) produces a nonzero Laurent coefficient of order \(2k\), also when its leading coefficient is a polynomial in \(u\). Interchanging \(A,B\) gives the other bound since \(A+zB=z(B+\bar zA)\).
+
+\paragraph{Signs.}
+If all eigenvalues are nonnegative the coefficients are nonnegative. Conversely a negative eigenvalue would give a positive real root in \(u\), impossible for that monic polynomial with nonnegative coefficients. For larger \(m\), standard exact univariate root isolation on a closed interval suffices. The low-degree case needs no root finder.
+
+\clearpage
+\subsection{What the endpoints miss}
+
+For \(m\le1\), the endpoint checks decide everything. For \(m\le2\), evaluate the coefficients at \(z=1,\im,-1\) and interpolate in \(c\). A quadratic \(a+bc+ec^2\) passes exactly when
+\[
+  a-b+e\ge0,\qquad a+b+e\ge0,\qquad
+  \bigl(e>0\ \text{and}\ |b|\le2e\bigr)\ \Longrightarrow\ b^2\le4ae .
+\]
+The last condition checks the interior minimum. Section~\ref{sec:optics} gives a case where \emph{all three} interpolation values pass yet this last condition fails. Testing every coefficient avoids special rules for a determinant that is identically zero.
+
+\turn{Corollary 2.1. Minimum number of directions}
+Suppose the endpoints pass but a split fails. In every negative test \eqref{eq:signal}, both compressed skew forms \(F=R^\tpose A R\), \(G=R^\tpose B R\) have rank at least four. Indeed the endpoints pass after any real congruence. If one form had rank at most two, the affine test would give a split for the compressed data, contradicting \eqref{eq:signal}. In particular a three-column test cannot improve on two.
+
+For a Gaussian state the failing four directions on each side then span a nondegenerate local symplectic subspace. A symplectic basis extension identifies each with two local modes. Discarding all other modes retains a violation. In the non-PPT case two columns suffice. Their local planes are also nondegenerate, since otherwise changing the relative sign could not turn positivity into negativity. Thus the largest local subsystem needed to retain entanglement is two modes, or one for non-PPT. This is a statement about a chosen subsystem after local canonical changes of variables. It need not be a pair of the original optical modes. The changes may require active optics.
+
+\paragraph{Tightness beyond linear tests.}
+Select any collection of local quadratures in the two laboratories, including dependent or mutually commuting ones. Restrict \(V,A,B\) to their real coordinates, keeping the two lists separate. If the original Gaussian state is PPT and either local list spans at most three real directions, a split exists for this restriction. The Schur argument after \eqref{eq:split} still supplies local covariances for its possibly singular commutation forms.
+
+\clearpage
+\subsection{Why a split blocks every finite local pulse sequence}
+
+For a local real covariance \(D\) with possibly degenerate skew form \(F\), \(D+\im F\succeq0\) is a Gram matrix. Real linear combinations of its complex Gram vectors give vacuum Weyl operators in an auxiliary Fock space with those commutators and covariance. A zero norm vector maps to zero. This construction includes shared commuting coordinates within a laboratory.
+
+Use the two local Gram constructions independently and add shared classical Gaussian displacements with covariance equal to the positive residual in \eqref{eq:ww}. In each sector a product of local Weyl operators has the correct phase from the commutation forms. Averaging the local means produces the correct characteristic function for every real linear combination. These data reproduce all finite products, including products with adjoints.
+
+Each controlled displacement has a finite spectral expansion on its detector. Interspersed finite detector operations therefore use only those same expectation values. The construction reproduces the final detector density matrix as a mixture of local preparations. In particular, extra rotations and repeated uses of the available directions cannot generate detector entanglement in this situation. The same argument permits multiple successive local instruments and classical messages if all operations on the fields are built from those local Weyl words. It does not cover a new interaction that accesses other field operators.
+
+\paragraph{One direction.}
+If one local list has rank zero as a skew form, one endpoint alone implies the other after restriction. This covers a single quadrature per party even when the incoming state is non-PPT. More generally, a single controlled interaction on the final receiver followed by loss of the carrier can act as a measurement of the carrier with corresponding detector preparation. This last observation does not require Gaussianity \cite{simple}.
+
+\paragraph{Why use qutrits?}
+Local quantum channels preserve positivity under partial transposition. In dimensions \(2\times2\) and \(2\times3\), PPT already implies separability \cite{peres,horodecki}. Two qutrits therefore realize the smallest \emph{common} detector dimension capable of working on every input if the construction below succeeds. No lower bound of three on an individual system paired with an arbitrarily large one follows from this fact.
+
+\textbf{Accounting.} One direction means a real linear generator in a common interaction picture. Free rotation of a measured coordinate can make its later value a second direction. The number of different directions, the number of pulses and the number of persistent detector levels are separate resources.
+\clearpage

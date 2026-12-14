@@ -1,0 +1,68 @@
+\section{What was checked}\label{sec:qchecks}
+
+\subsection{The two small experiments}
+
+The host code \texttt{checks/probes.py} pulls each of the five product settings backwards through the ordered pulses. For each eigenvalue in the bra and ket it uses the spectral projector times two, so the matrix coefficients remain Gaussian integers. The zero eigenspace also has this factor. A common divisor \(2\cdot4^n\) includes the \(n\) pulses and the scale of the witness.
+
+The resulting functions have the form
+\[
+ \br{\Wm}(x)=\frac{1}{2\cdot4^n}
+ \sum_{D,k}(a_{Dk}+\im b_{Dk})\,\exp[(-D/40+\im k)x].
+\]
+All displayed enclosures for these examples evaluate at \(x=1/25\). The numerators of the Taylor polynomial through degree 42 are accumulated with exact integers. For \(\re z\le0\), the integral remainder after degree \(N\) is at most \(|z|^{N+1}/(N+1)!\). The code substitutes \(|\re z|+|\ii z|\) and rounds the final endpoints outward.
+
+A different calculation, \texttt{guest/QutritPair.c}, ran in an offline x86-64 UEFI instance of PCP-OS. It propagates each ket in order. Let \(v\) be its signed displacement list, \(L\) the imaginary Gram matrix and \(D_0\) the real Gram matrix in these coordinates. Absorb the channel sender's factor two into the first two signs. Save
+\[
+ h(v)=\sum_{i<j} v_i L_{ij} v_j .
+\]
+For ket \(v\) and bra \(w\) it directly contracts the detector amplitudes with \(2\Wm\), and uses
+\[
+ D=20(v-w)^\tpose D_0(v-w),\qquad
+ k=h(v)-h(w)+w^\tpose L v .
+\]
+These signs follow from the reversed order of the bra. In the channel case the input sender directions are recorded with positive axes and negative transition kets. The two calculations agree on every nonzero coefficient, including signs and imaginary parts, across all 11 cases. An omitted pulse still appears in the guest list with zero displacement, so the projector branches must recombine.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Cases & Ket paths per case & Nonzero coefficients\\
+\midrule
+Channel & 2 & 120 & 277\\
+State, all pulses & 1 & 560 & 376\\
+State, one omitted & 8 & 560 & 1,549\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\subsection{Integer and optical controls}
+
+The guest also evaluates each exponential by a degree 32 Horner recursion in units of \(10^{-12}\), truncating each component toward zero. For the nonzero terms the maximum row-sum norm of multiplication by the argument is bounded by \(5/2\). The accumulated truncation error in either component is below \(\exp(5/2)<27\) units. The Taylor tail is below one such unit. The absolute coefficient mass divided by the common denominator is at most 24. Thus the reported value, after final truncation to \(10^{-9}\), has error below \(2\cdot10^{-9}\).
+
+During Horner evaluation both unscaled integer components are checked against \(2\cdot10^{12}\), and absolute coefficient mass against \(3\cdot10^6\). These give intermediate products below \(5\cdot10^{15}\) in the recursion and an absolute accumulation bound \(6\cdot10^{18}\) in signed 64-bit arithmetic. Every degree argument and signed coefficient is also sent losslessly in the serial record. The host checks that record against the operator expansion, checks its values against independently derived rational intervals and rejects eight altered copies, including recomputed serial hashes. The emulator, compiler, guest image and host verification share a parent computer. This is diversity of algorithms, with shared calibration risks.
+
+\paragraph{The reported matrix.}
+\texttt{checks/angle.py} uses the real form of \eqref{eq:phase} on four columns. Its characteristic determinant is \(p(u,c)^4\), since realification doubles the paired multiplicities again. It obtains the coefficients via integer traces and Newton's identities. At two additional rational phases, fraction-free determinants at two shifts check interpolation against the full matrix. Rational bisection uses a monotone decision on the noise and common-scale rays. An approximate eigenvector suggested \(R\). The final inequalities use its exact printed entries. No optimizer is needed for replay.
+
+\paragraph{The conditional Gaussian model.}
+\texttt{checks/optical.py} projects the ket through each local eigenvalue list. It groups pairs by displacement difference and phase separately on the two sides before applying the joint covariance. The remainder uses the sum of absolute real and imaginary coefficient components, an upper bound on the complex arguments and the same integral estimate through degree 20. The exact linear term is checked against the independently calculated variance deficit. All optical comparisons assume the correct transcription of the printed input. Cross-checking the source is a separate task.
+
+\clearpage
+\subsection{Scope of the proof checks}
+
+Four Lean 4 files supply 29 checked declarations for this study. The repository's clean rebuild checks the declared names and reported dependencies. It allows propositional extensionality, classical choice and quotient soundness. The descriptions below state what one can infer from a successful run.
+
+\begin{itemize}
+ \item \texttt{CommonPlanes.lean} treats orthogonal skew structures abstractly in a real finite-dimensional inner product space. It proves that a negative value of an orthogonally additive functional on common invariant spaces has a negative block of dimension at most four. Instantiating the trace functional and its polar factors is a mathematical step in this text.
+ \item \texttt{PhaseTest.lean} proves the quadratic interval test, the affine consequence, a complex cross-term computation, and the four signs of the scaled optical constant polynomial. It receives the integer coefficients explicitly. The determinant calculation is external to Lean.
+ \item \texttt{ProbeWitness.lean} proves the real scalar and vector product bounds, a five-setting inequality, and score and calibration arithmetic. The connection between amplitude vectors and a detector state uses the frame algebra in the text.
+ \item \texttt{SineProbe.lean} checks the two-level norm identity, odd-term estimates, budget arithmetic and the nine limiting level exchanges. The operator estimates and continuity arguments are given here.
+\end{itemize}
+
+The general spectral and separation proofs, Gaussian channel theorem, transfer expansions, sharp contamination limit, uniform operator bounds and statistical assumptions remain open to human proof review. The Python and C replays cover specified finite calculations. No experiment with these detectors has been conducted in this work.
+
+\subsection{Relation to the program}
+
+The previous study used two logical signs and a prescribed linear gravitational field. The present result asks what changing the apparatus can establish in a larger class of linear quantum models. The local generators can fail to commute. A positive classical covariance simulation can still fit all chosen real second moments if one gives up the local quantum uncertainty constraint. Conversely a quantum field can be inaccessible to a detector that addresses the wrong directions.
+
+Neither the choice of accessible quadratures nor the existence of two laboratories follows from the matrix result. Applying it to a field requires constructing those observables with local dynamics and controlling all other channels. That is a separate physical problem. This study offers no derivation of spacetime, matter, the quantum law or the occurrence of a single outcome.
+\clearpage

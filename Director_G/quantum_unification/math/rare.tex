@@ -1,0 +1,81 @@
+\section{A sharp failure of uniformity}\label{sec:qtail}
+
+The small-strength result fixes the state before sending \(t\) to zero. Experiments often promise only a set of moments. Could one pick a sufficiently small strength for the entire set? We first answer for the bare sequence of Section~\ref{sec:qcases}.
+
+\turn{Theorem 5. The leading cost of replacing rare inputs}
+Let \(\rho\) be the Gaussian state \eqref{eq:corestate}, let \(\mathcal T_t\) denote its two local detector channels with the eight specified pulses, and put \(x=t^2\). Allow the input to be replaced with probability \(p\) by an arbitrary field state \(\omega\). Define
+\[
+ p_*(t)=\inf\{p\in[0,1]\mid
+   \mathcal T_t((1-p)\rho+p\omega)\text{ is separable for some }\omega\}.
+\]
+Then
+\begin{equation}\label{eq:replace}
+ \lim_{t\downarrow0}\frac{p_*(t)}{t^2}=\frac65=:\delta .
+\end{equation}
+For any fixed \(\lambda>\delta\) we can achieve separability with \(p=\lambda t^2\) at all sufficiently small positive \(t\). The resulting centered field states are all PPT entangled, with one common finite covariance depending on \(\lambda\), and the same negative moment gap as \(\rho\). This common covariance differs from that of \(\rho\). Even a Gaussian with the new covariance produces the opposite detector verdict for sufficiently small \(t\).
+
+\subsection{No input can improve the leading coefficient}
+
+We need an upper bound on \(\br{\Wm}_{\mathcal T_t(\omega)}\) uniform in \(\omega\), which can itself be entangled and vary with \(t\). Supply each side with independent auxiliary vacuum quadratures of opposite commutation form. Such quadratures are obtained by reversing the local momenta in an auxiliary representation. Replace each field quadrature by the sum with its auxiliary partner. These sums commute strongly by the Weyl relations, including across laboratories.
+
+The modified detector output is separable. Conditional on their joint spectral values, the entire circuit is a product of two detector unitaries. Its witness is at most one. In each original history-pair expectation, adjoining the auxiliary operators multiplies the field expectation by a fixed vacuum Weyl word. This factor equals \(1+O(t^2)\) by \eqref{eq:gaussword}, and the original expectation has modulus at most one. There are finitely many terms with fixed detector coefficients. Hence the original witness is at most \(1+O(t^2)\) uniformly, with no energy bound.
+
+\clearpage
+The uncontaminated output has witness \(-\delta x+O(x^2)\). For the mixture to reach a nonnegative witness one needs
+\[
+ 0\le (1-p)(-\delta x+O(x^2))+p(1+O(x)).
+\]
+Rearranging yields the lower limit in \eqref{eq:replace}. Merely forcing the witness to vanish would not prove attainability.
+
+\subsection{Filling all nine product levels}
+
+For \(m=(m_1,\dots,m_4)\in\{0,1\}^4\) displace the means of \(\rho\) by
+\[
+ d_m/t,\qquad d_m=\tfrac{\pi}{2}(m,-m).
+\]
+Choose either overall sign with equal probability. The mean shifts on the two sides cancel in the sum observables, and the skew forms are nonsingular so the displacements exist. Conditional on a given displacement the detector pulse angles acquire the corresponding scalar shifts. As \(t\) decreases to zero the remaining field displacements tend strongly to identity. At the limit a set bit exchanges the ground level and its addressed excited level, up to a phase. Other levels are untouched. Both overall signs give the same projectors.
+
+The table lists one bit string per attainable product level. Bits run from the first to the last pulse, left to right. It follows by tracking levels through the transition lists in Section~\ref{sec:qcases}.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Second 0 & Second 1 & Second 2\\
+\midrule
+First 0 & \texttt{0000} & \texttt{0110} & \texttt{1101}\\
+First 1 & \texttt{1100} & \texttt{1000} & \texttt{0001}\\
+First 2 & \texttt{0011} & \texttt{0100} & \texttt{0010}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let \(P=\ket{00}\bra{00}\) and \(S=P_e\ot P_0+P_0\ot P_e\), of rank four. Make the replacement \(\omega_t\) by mixing the signed displacements with weights given by the nine diagonal entries of
+\[
+ \lambda^{-1}\left(\frac{\delta}{4}S+(\lambda-\delta)\frac{I}{9}\right).
+\]
+Consequently \(\lambda\mathcal T_t(\omega_t)\to(\delta/4)S+(\lambda-\delta)I/9\). The displacement weights \(w_m\) are independent of \(t\). The full mixture \(\rho_t=(1-\lambda x)\rho+\lambda x\omega_t\) has covariance
+\[
+ V'=V+\lambda\sum_m w_m d_m d_m^\tpose .
+\]
+All these inputs are still PPT by local random displacements. Equation~\eqref{eq:rawgap} gives \(-\delta\) on every one, so they remain entangled.
+
+\clearpage
+\subsection{Showing separability, beyond witness failure}
+
+Compare with the centered Gaussian \(\rho_+\) of covariance \(V+(3/20)I\). It is separable. The detector expansion obeys the matrix identity
+\begin{equation}\label{eq:tangentdiff}
+ \mathcal T_t(\rho_+)-\mathcal T_t(\rho)
+     =x\left(\frac{\delta}{4}S-\delta P\right)+O(x^2).
+\end{equation}
+To verify this, independent isotropic displacement noise of variance \(a_0=3/20\) adds \(a_0 T^\dagger T=2a_0 I\) to the first single-excitation block and the same on the second side. The first-order cross overlaps and the ground-to-double amplitudes use only interparty moments, unchanged by the added noise. Two transition generators on the same side take the ground back to ground or to zero. There are no other second-order off-diagonal changes. Trace preservation fixes the ground entry. Since \(2a_0=\delta/4\), this gives \eqref{eq:tangentdiff}. Analyticity in \(x\) follows here from the Gaussian word expansion.
+
+It follows that
+\begin{equation}\label{eq:sepmix}
+ \mathcal T_t(\rho_t)=(1-\lambda x)\mathcal T_t(\rho_+)
+ +x\left(\delta P+(\lambda-\delta)I/9+o(1)\right).
+\end{equation}
+The first term is separable. The second lies in the separable cone at all sufficiently small \(t\), since \(I\) is an interior point and \(\lambda-\delta>0\). For an elementary interior proof expand a small Hermitian perturbation in a finite product basis of Hermitian contractions. For any two such contractions \(C,D\), the operators \(I\pm C\ot D\) are separable, by averaging \((I+C)\ot(I\pm D)\) and \((I-C)\ot(I\mp D)\). If the sum of absolute expansion coefficients is less than one this decomposition applies. This proves the upper limit and Theorem 5.
+
+\paragraph{The quantifiers matter.}
+The input distribution changes with the chosen strength even though its covariance stays fixed. Every individual input in this family transfers entanglement when held fixed and tested at sufficiently weak coupling. Thus the failure is one of uniform calibration. The Gaussian state with covariance \(V'\) works at small strength by Theorem 3. Its same-covariance competitors at those strengths can give exactly separable outputs. No discontinuity of a fixed unitary or violation of a moment inequality is involved.
+
+The cost in \eqref{eq:replace} is a probability of source replacement. It is specific to this detector, state and normalization. A bound on trace distance, a per-pulse controller error or the cost of adding noise to a covariance matrix is a different quantity.
+\clearpage

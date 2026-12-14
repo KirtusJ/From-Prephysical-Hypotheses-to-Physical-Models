@@ -1,0 +1,122 @@
+\section{Two quantum questions with one matrix test}\label{sec:qsplit}
+
+Take finitely many bosonic modes. For a real phase-space vector \(u\), write \(R(u)\) for a linear quadrature and \(W(u)=\exp(\im R(u))\). We choose units so that each canonical pair has \([q,p]=2\im\) and vacuum covariance \(I\). Put
+\[
+ \Omega=\bigoplus_j\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ W(u)W(v)=\ee^{-\im u^\tpose\Omega v}W(u+v).
+\]
+The Weyl relations, including strong continuity, are the assumption. We use the commutators as quadratic forms on finite-second-moment vectors. For a centered Gaussian state of covariance \(V\),
+\[
+ \br{W(u)}=\exp(-u^\tpose V u/2),\qquad V+\im\Omega\succeq0.
+\]
+The covariance is the real part of the quadrature Gram matrix. For a product vacuum identify \(u\) with the complex vector of components \(u_{2j-1}+\im u_{2j}\). The imaginary part of its inner product, linear in the second slot, is \(\Omega\). Known means can be removed or their scalar phases compensated.
+
+\subsection{A state and a channel}
+
+For a bipartite state, take \(Y=V\) and define
+\[
+ A=\Omega_A\oplus0,\qquad B=0\oplus\Omega_B .
+\]
+Here \(A,B\) act on the same real space. A separable state has
+\begin{equation}\label{eq:ww}
+ V\succeq V_A\oplus V_B,\qquad
+ V_a\succeq\im\Omega_a\quad(a=A,B)
+\end{equation}
+for some real covariances. This is also sufficient for a Gaussian state \cite{ww}. Indeed, given the local covariances, mix the product Gaussian by jointly Gaussian classical displacements with the remaining positive covariance. The necessity expresses the local uncertainty in a mixture of products. For the infinite-dimensional separability statement we use the closed separable cone and the finite-moment criterion of \cite{ww,hyllus}. Section~\ref{sec:qstate} will also give a direct bounded-observable contradiction if this criterion fails.
+
+For a centered Gaussian channel, let \(X\) map real output test vectors to input vectors. The Heisenberg action and our choices of matrices are
+\begin{equation}\label{eq:gausschan}
+ \Phi^*(W(b))=\ee^{-b^\tpose Y b/2} W(Xb),\qquad
+ A=X^\tpose\Omega_{\rm in}X,\quad B=\Omega_{\rm out}.
+\end{equation}
+A channel is entanglement breaking if its output is separable from every retained reference for every joint input. Holevo's theorem \cite{holevo} gives exactly the split below. In this convention complete positivity requires \(Y+\im(B-A)\succeq0\). Composing with output transposition interchanges the relative sign.
+
+\clearpage
+\subsection{The split and the circle}
+
+For any real symmetric \(Y\) and real skew \(A,B\) of size \(d\), consider a split of the form
+\begin{equation}\label{eq:split}
+ Y=M+N,\qquad M,N\ \text{real symmetric},\qquad
+ M\succeq\im A,\quad N\succeq\im B.
+\end{equation}
+For the state it is equivalent to \eqref{eq:ww}. Put the local pieces in their respective corners and assign any surplus to \(M\). Conversely, block \(M\) according to the two parties. Minimize its real quadratic form over the second variable. The resulting real Schur complement \(M_{11}-M_{12}M_{22}^+M_{21}\) dominates \(\im\Omega_A\), by the same elimination on \(M-\im A\). A null vector in the lower block has zero coupling by positivity, so the pseudoinverse is legitimate. Also \(M\) dominates that complement extended by zero. Eliminate the first block of \(N\) and add.
+
+\turn{Theorem 1. A circle of matrix inequalities}
+The following three statements are equivalent, including at singular boundaries.
+\begin{enumerate}
+\item The split \eqref{eq:split} exists.
+\item For every \(|z|=1\),
+\begin{equation}\label{eq:phase}
+ H(z)=
+ \begin{pmatrix}
+ Y & A+zB\\ -A-\bar zB & Y
+ \end{pmatrix}\succeq0 .
+\end{equation}
+\item For every real \(d\)-row matrix \(R\) of arbitrary column count,
+\begin{equation}\label{eq:trace}
+ \tr(R^\tpose YR)\ \ge\
+ \norm{R^\tpose A R}_1+\norm{R^\tpose B R}_1 .
+\end{equation}
+Here the subscript \(1\) means sum of singular values.
+\end{enumerate}
+Four columns suffice in the third statement. Two suffice to check \(z=\pm1\).
+
+At either end \(H(\pm1)\) splits unitarily into \(Y\pm\im(A\pm B)\) with both outer signs. For a state one end checks physicality and the other checks partial transpose. For a channel the roles reverse. Thus a failure seen only in the interior tests the gap between PPT and separability, or between PPT and entanglement breaking.
+
+If \(Y\) is positive definite, the circle condition is equivalently
+\[
+ \max_{|z|=1}\norm{Y^{-1/2}(A+zB)Y^{-1/2}}_{\op}\le1 .
+\]
+The block form avoids divisions at zero. No channel reconstruction with infinite squeezing is needed to specify the finite test.
+
+\clearpage
+\subsection{Proof of Theorem 1}
+
+\paragraph{From a split to the circle.}
+A real \(M\succeq\im A\) also dominates \(-\im A\). Hence the block with diagonal \(M\) and upper right \(A\) is positive, by diagonalizing its two block indices. Add the analogous block for \(N,B\) after conjugating by \(\operatorname{diag}(I,zI)\).
+
+\paragraph{From the circle to the trace bound.}
+The upper right block can be replaced by \(A\ot U+B\ot V\), with diagonal blocks \(Y\ot I\), for \emph{any} two equal-size unitaries \(U,V\). Multiply the upper block row by \(I\ot U^\dagger\) and apply the adjoint column operation. Diagonalize \(U^\dagger V\). The result is a direct sum of \eqref{eq:phase}.
+
+Write the rows of \(R\) as vectors and stack them in \(r\). Choose real orthogonal \(U,V\) maximizing the two trace pairings with \(R^\tpose A R,R^\tpose B R\). Such choices realize the nuclear norms by the singular value decomposition, even in odd dimension. Testing on \((r,-r)\) gives \eqref{eq:trace}, since
+\[
+ r^\tpose(A\ot U)r=\tr(U^\tpose R^\tpose A R).
+\]
+
+\paragraph{From the trace bound to a split.}
+The set of splittable matrices is convex, closed, and closed upwards in the real positive order. Closedness follows by taking subsequences, since both summands are real positive and bounded by their sum. If \(Y\) lies outside this set, strict separation gives a real symmetric \(P\) with \(\tr(PY)\) strictly below the infimum on the set. Upward closure forces \(P\succeq0\).
+
+For \(P\succ0\) the support calculation is
+\begin{equation}\label{eq:tracecost}
+ \inf_{M\ {\rm real},\,M\succeq\im A}\tr(PM)
+  =\norm{P^{1/2} A P^{1/2}}_1 .
+\end{equation}
+After congruence the real matrix dominates both signs of \(\im P^{1/2} A P^{1/2}\). Sum its diagonal bounds in the eigenbasis. Equality is attained by the absolute value of that Hermitian matrix, which is real. For singular \(P\), the diagonal lower bound still holds. The infimum is no larger than the value at \(P+\epsilon I\) for every \(\epsilon>0\). Use continuity on the right. Add the two infima and put \(R=P^{1/2}\) in \eqref{eq:trace}. This contradicts strict separation.
+
+\clearpage
+\subsection{From a failing angle to four directions}\label{sec:qfour}
+
+Take a negative test vector \((x,y)\) for \eqref{eq:phase}. Write \(z=c+\im s\), \(x=r_1+\im r_2\), \(y=r_3+\im r_4\), and \(R=[r_1,r_2,r_3,r_4]\). Define
+\begin{equation}\label{eq:jk}
+ O=\begin{pmatrix}c&-s\\s&c\end{pmatrix},\quad
+ J=\begin{pmatrix}0&-I\\ I&0\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&-O\\ O^\tpose&0\end{pmatrix}.
+\end{equation}
+They give the strict inequality
+\begin{equation}\label{eq:signal}
+ \mathcal L=\tr(R^\tpose YR)
+ -\br{J,R^\tpose A R}_{\HS}
+ -\br{K,R^\tpose B R}_{\HS}<0 .
+\end{equation}
+Here \(\br{J,F}_{\HS}=\tr(J^\tpose F)\). Indeed, the two negative pairings equal \(2\re(x^\dagger(A+zB)y)\). Both \(J,K\) are orthogonal and skew, so this violates \eqref{eq:trace}. At a real endpoint use real \(x,y\), two columns and the same block formula with \(O=[c]\). Conversely the sum of the two nuclear norms for two columns \(u,v\) is \(2(|u^\tpose A v|+|u^\tpose B v|)\), tested by the two endpoints and sign choices.
+
+\paragraph{A second proof of the dimension bound.}
+Start instead with any strict trace violation. Pad a zero column if the width is odd. Choose orthogonal skew polar factors \(J,K\) for the two compressed skew matrices, extending over even-dimensional kernels. They satisfy \(J^2=K^2=-I\). On any common nonzero invariant space choose a real eigenvector \(u\) of the symmetric restriction of \(JK+KJ\). Then
+\[
+ \operatorname{span}_{\RR}\{u,Ju,Ku,JKu\}
+\]
+is stable under both maps by the eigenvector equation. Its orthogonal complement is stable as well. In an adapted orthonormal basis the signed expression \eqref{eq:signal} adds over these blocks because \(J,K\) are block diagonal. One block has negative value. This argument is the part addressed by \texttt{CommonPlanes.lean}. It uses additivity of the linear pairings and requires no additivity of the nuclear norm for arbitrary subspaces.
+
+\paragraph{Operational consequence.}
+For a state the columns each split into local quadratures. For a channel they specify output quadratures, from which we will calculate input controls. The same sign and phase choices will determine a finite observable on the two detectors.
+\clearpage

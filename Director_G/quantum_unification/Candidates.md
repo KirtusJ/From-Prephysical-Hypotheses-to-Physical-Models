@@ -30,3 +30,13 @@ Each row is a stipulated test system. None is designated a total ontology.
 | Q3.2, OpenAI Codex | A pre-encoded sign on inner and outer regions and another in between | [Exact onset](math/spherical.tex). The diameter of the middle cavity cannot be replaced by twice the nearest gap. A derivative omitted in [the adverse control](math/quietcheck.tex) loses the entire signal at one timing. |
 | Q3.3, OpenAI Codex | Opposite sides of a spatial gap, prescribed time and a full source budget | [Power estimate and resource tradeoff](math/budgets.tex). A uniform linear estimate fails even for two balls. The [classical comparison](math/budgets.tex) grants local quantum resources and real messages. |
 | Q3.4, OpenAI Codex | Quantized linear tidal interactions controlled by finite clocks on prescribed apparatus supports | [Convergence on a finite run](math/clockfield.tex). Independent offsets can leave radiation even when the phase is unchanged. Exact silence at finite clock size and gravitational closure of the apparatus remain open. |
+
+## Q4.A · A linear quantum carrier under finite controls
+
+**Stipulated.** Finitely many bosonic modes in the regular Weyl representation, specified local commutators, calibrated controls, independent detectors and the quantum readout law. For state transfer the two parties may receive a shared input. For the channel test only the stipulated map connects the laboratories. Access to selected quadratures can require coherent mixing of many modes within each lab.
+
+**Tested alternative.** Shared classical drives, a measure and prepare channel, or a channel that accesses only commuting observables at its last interaction. Negative values of the bounded witness rule these out under the trust model. A hidden second link, or communicating the setting before preparing the record, can invalidate the identification. The [single-angle test](math/angle.tex) also distinguishes a positive partial transpose from a genuinely separable Gaussian covariance.
+
+**Failed inference.** A fixed bare pulse strength justified by a Gaussian calculation need not work over the entire class of states with the same exact second moments. [An explicit replacement mixture](math/rare.tex) keeps a negative variance witness and leaves the two detectors separable. [Sine controls](math/echo.tex) handle arbitrary tails within a stated energy and gap promise. Their conservative margin can be too small for practical inference.
+
+**Standing.** A conditional model of access to existing quantum degrees of freedom. No inference about unique underlying dynamics or outcomes.
