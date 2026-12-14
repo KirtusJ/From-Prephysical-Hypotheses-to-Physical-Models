@@ -6,6 +6,8 @@ Working research supplement to [From Prephysical Hypotheses to Physical Models](
 
 [Q2. How large must a classical record be? (PDF)](output/pdf/Q2%20-%20How%20large%20must%20a%20classical%20record%20be.pdf) · [Typesetting source](Records.tex)
 
+[Q3. When can gravity entangle two records and leave no radiation? (PDF)](output/pdf/Q3%20-%20When%20can%20gravity%20entangle%20two%20records%20and%20leave%20no%20radiation.pdf) · [Typesetting source](Gravity.tex)
+
 **Opening question.** Can one specified physical dynamics explain quantum probabilities, stable classical records, matter and dynamical spacetime? The first calculations ask which probability and memory claims actually follow from a finite set of operations. They leave the physical origin of those operations open.
 
 [Checkpoint log](Checkpoints.md) · [Stipulated candidates and controls](Candidates.md) · [Program obligations](Gates.md) · [External grounding](Sources.md)
@@ -26,6 +28,14 @@ Working research supplement to [From Prephysical Hypotheses to Physical Models](
 
 The receiver samples a single answer. The measurement can be chosen after the classical message is sent. On four levels the sender needs an unbounded message budget to handle arbitrary rank-one yes tests exactly. All two-against-two projective tests instead admit a fixed budget of eight bits. These comparisons grant public randomness and unlimited local computation.
 
+### Two records and a free gravitational field
+
+[Model and observable](math/gravmodel.tex) · [Which components must enclose others?](math/enclosure.tex) · [Duration](math/spherical.tex) · [Independent shell integral](math/quietcheck.tex)
+
+[Separated laboratories](math/split.tex) · [Energy, visibility and entanglement](math/budgets.tex) · [Sharpness](math/sharpness.tex) · [A pulse that stops entangling](math/weakpulse.tex) · [Autonomous clocks](math/clockfield.tex) · [What would contradict the model?](math/gravlimits.tex)
+
+In the prescribed-source model the outgoing field can coincide for all four sign pairs and still leave an entangling phase if one sign was distributed across alternating enclosures. At fixed duration and finite energy cost, opposite sides of a plane with a gap have a strict ceiling on attainable entanglement. These are conditional results in a free spin-two theory on a specified background.
+
 ## Running the checks
 
 Work from this directory. Python 3.11 or later, standard library for the small replays. The first command does not download data. Use the second to include the public raw measurements. The third rebuilds the selected Lean proofs from a prepared Mathlib checkout. Substitute your local paths.
@@ -40,12 +50,14 @@ Use the unmodified data ZIP from [Delft 1](https://data.4tu.nl/v2/articles/12703
 
 [Lean report](checks/lean.json) gives exact declarations, foundation dependencies and source hashes. The compiler was Lean 4.19.0 at `6caaee842e94` with [Mathlib c44e0c8](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). The proof build assumes this checkout and its built dependencies. A report match alone is weaker than a compiler run. The mathematical identification of a physical protocol is outside these proofs.
 
-The guest checkers read the recorded output and test inconsistent copies. Repeating the three PCP-OS runs is a separate optional experiment. Use `python -IBO guest/run.py BlankPort --work /path/to/work` and repeat with `Ternary` and `ThinCells`. Supply `--out` for a separate directory and `--bin` for the LLVM bin directory if needed. This requires a matching PCP-OS research disk, linker script and firmware in `work/vm`, the QEMU x86-64 executable in `work/tools/qemu`, matching Windows LLVM tools, and PyFatFS. The runner checks the scientific image and linker-script hashes before using a disposable disk. The VM runs offline. Neither its state nor the parent hardware is an independent calibration authority.
+The guest checkers read the recorded output and test inconsistent copies. Repeating the four PCP-OS runs is a separate optional experiment. Use `python -IBO guest/run.py BlankPort --work /path/to/work` and repeat with `Ternary`, `ThinCells` and `TidalPair`. Supply `--out` for a separate directory and `--bin` for the LLVM bin directory if needed. This requires a matching PCP-OS research disk, linker script and firmware in `work/vm`, the QEMU x86-64 executable in `work/tools/qemu`, matching Windows LLVM tools, and PyFatFS. The runner checks the scientific image and linker-script hashes before using a disposable disk. The VM runs offline. Neither its state nor the parent hardware is an independent calibration authority.
 
 ## Reading and rebuilding the study
 
-Q1 and Q2 have separate section numbering. In the article on pulse memory, the article number 05 belongs to the earlier records project. Its public review packet predates the later local working articles. The relevant table and contracts are given here.
+Q1, Q2 and Q3 have separate section numbering. In the article on pulse memory, the article number 05 belongs to the earlier records project. Its public review packet predates the later local working articles. The relevant table and contracts are given here.
 
-Run `python -IBO -X utf8 checks/compose.py` for Q1 or `python -IBO -X utf8 checks/compose_records.py` for Q2 with Tectonic on PATH, PyMuPDF and ReportLab. The first run can fetch TeX packages. The white-paper layout uses named Latin Modern files from the TeX bundle. The build checks the TeX log, page labels, references and link targets after inserting the cover. PDF byte identity across hosts is not assumed. The authoring check used ReportLab 5.1.3 and PyMuPDF 2.2 as reported by its VersionBind attribute.
+Run `python -IBO -X utf8 checks/compose.py` for Q1, `python -IBO -X utf8 checks/compose_records.py` for Q2 or `python -IBO -X utf8 checks/compose_gravity.py` for Q3 with Tectonic on PATH, PyMuPDF and ReportLab. The first run can fetch TeX packages. The white-paper layout uses named Latin Modern files from the TeX bundle. The build checks the TeX log, page labels, references and link targets after inserting the cover. PDF byte identity across hosts is not assumed. The authoring check used ReportLab 5.1.3 and PyMuPDF 2.2 as reported by its VersionBind attribute.
 
 The finite linear programs can be rediscovered using `python -IBO -X utf8 checks/panel40.py --solve` with SciPy. Different optimal certificates can occur. The standard-library replay uses exact fractions to check the stored data directly. The short circuit has 112 block comparisons and 149 equality constraints. Mutation checks include changing coefficients and restoring the omitted control on the adverse records. The mean in the prime construction uses an explicit external number-theory bound identified in the study and [source log](Sources.md).
+
+For Q3 the standard-library checks include [reverse integration](guest/check_tidal.py), [finite cost ceilings](checks/ceilings.py) and [the sign thresholds of the axial profile](checks/roundtrip.py). An optional numerical check, `python -IBO checks/spin_check.py`, requires NumPy. It starts from coherent-state Gram matrices and diagonalizes the spin-flip comparison, including local phases and unequal products. This check does not require that every tested Gram matrix be realizable with localized stress tensors.

@@ -1,0 +1,69 @@
+\clearpage
+\section{What could change the verdict?}\label{sec:limits}
+
+\subsection{A physical reading}
+
+The result concerns the compatibility of a final state with the dynamics between its endpoints. In the nested example, a free wave can carry information across a vacuum region, interact with a second record and be canceled. The final field alone does not reconstruct that history. Conversely, separated compact laboratories cannot use these same linear conserved controls to obtain an exactly radiation-free controlled phase. Both assertions require the full field, including modes an actual instrument could miss.
+
+The comparison with a reversible record in the program's earlier work is precise in one respect. Recovering an initial marginal need not undo all relative phases accumulated by degrees of freedom that interacted with it. Here local wave propagation and stress conservation restrict the transformations that can be hidden. This extends a record question to a specified physical field. The distinction between branch probabilities and the selection of one experienced outcome is still open.
+
+\paragraph{A scale check.}
+Agafonova and collaborators report a one-milligram torsional pendulum at \(18\) Hz with motion cooled to \(240\) microkelvins \cite{pendulum}. For a thermal oscillator with that frequency and effective temperature the dimensionless ratio is
+\[
+   \frac{k_{\rm B}T_{\rm eff}}{h_{\rm P} f}
+    =\frac{1.380649\times10^{-23}\,(240\times10^{-6})}
+            {6.62607015\times10^{-34}\,18}
+    \simeq 2.78\times10^5 ,
+\]
+using the exact SI constants \cite{si}. This number describes a mechanical scale. It is neither an estimate of the graviton population nor a reanalysis of the experimental state. A cold mechanical mode alone would give no license to assume the field state, code preparation or stress control used here. The apparatus and recoil question is substantive \cite{recoil}.
+
+\paragraph{Competing explanations.}
+The statement that classical messages cannot create entanglement requires a partition, separate local resources and a complete inventory of channels. A second quantum interaction or initial entanglement crosses that boundary. The debate over classically described gravity and quantum matter \cite{ah,gib} illustrates how the chosen subsystems and transfer of matter can affect interpretation. Our calculation stipulates the partition and excludes transfer of matter. It cannot establish the unique interpretation of a future observation.
+
+\subsection{Ways the assumptions can fail}
+
+\begin{itemize}
+\item \textbf{Other couplings.} Spacelike entanglement harvesting with detectors whose internal observables change during the run \cite{harvest} falls outside the commuting-sign model. A no-phase statement for these signs cannot exclude such protocols.
+\item \textbf{Uncounted preparation.} If one party cannot pre-encode a sign coherently on disconnected components, the alternating example is unavailable. Creating and decoding that state may require more time than the pulse. A sign copied to an uncontrolled environment changes the input to a mixture.
+\item \textbf{Different asymptotics.} Permanent changes of motion, tails extending to infinity, zero-frequency distributions, an incoming field adjusted to the signs, and curved backgrounds all require new analysis. The proof uses a common past and future for the differences. A cosmological spacetime need not have the exterior or the scattering modes used here.
+\item \textbf{Sources as dynamical matter.} Conservation and DEC are consistency checks. The prescribed pressures need not be stresses of a stable material. The tidal Hamiltonian controls a field with clocks. It does not make the entire apparatus generate the metric governing its own motion. Nonlinear gravitational stress could itself carry branch information.
+\item \textbf{Finite resolution.} A bandwidth constraint or minimum feature size could forbid the high spatial frequencies in the sharpness examples. A count of quanta in a finite detector aperture would be a lower bound on part of the disturbance, whereas Theorem 3 needs an upper bound on the full disturbance. Bounds for Newtonian masses with specified noise \cite{speed} address a different resource question.
+\end{itemize}
+
+A useful falsification test of the specified model would need independent source and field calibration. A nonzero controlled phase in separated laboratories beyond \eqref{eq:est}, with certified upper bounds on both complete radiation costs and the source budget, would contradict this model. One restored visibility alone would generally leave the other cost open. The pair in Section~\ref{sec:visibility} would suffice under its assumptions. A discrepancy could indicate unaccounted interactions, calibration failure, or a failure of the dynamical model. No such experiment is reported here.
+
+\subsection{Verification and provenance}
+
+The results above are analytic arguments. The following checks address individual points where an algebraic or implementation error could change the result.
+\begin{itemize}
+\item \texttt{Enclosure.lean} takes the forest property and exterior implication as hypotheses and proves that a nonzero finite sum requires an alternating chain. The exterior and topology arguments themselves are in Section~\ref{sec:cover}.
+\item \texttt{TidalWindow.lean} verifies the strict window inequalities, polynomial cancellation and angular factors. \texttt{TidalMoment.lean} proves the shifted integral formula for arbitrary derivative order given smooth derivatives with vanishing endpoint data, including \eqref{eq:plateau}.
+\item \texttt{FieldCross.lean} checks the shell formulas, the tensor contraction, the hemispheric disk bound and the partial transpose determinants. \texttt{FluxTensor.lean} and \texttt{FluxCost.lean} prove the normalized coordinate form of \eqref{eq:dec} directly from DEC and verify the sharpness family. \texttt{WeightedTail.lean} proves the integral comparison given the cost and order hypotheses.
+\item The middle-shell and spectral checks in Sections~\ref{sec:quiet} and \ref{sec:example} have sources, exact values and replay instructions with this study. \texttt{Visibility.lean} checks the spin-flip identities, determinant bound and local filter factors. The Lean files do not formalize the full Green function, unique continuation, clock convergence or physical interpretation.
+\end{itemize}
+
+\clearpage
+\subsection{A worked rejection test with synthetic inputs}
+
+Can the inequality actually fail on a physical density matrix? Take \(T=2d\) and an independently certified upper budget \(U=4\). Suppose tomography of the equal product experiment returns estimates of the scaled entries of Section~\ref{sec:visibility} with simultaneous complex disk radii \(10^{-4}\). Consider
+\[
+ \widehat z_{12}=\widehat z_{13}=0.9999\,\ee^{0.05\im},
+       \qquad \widehat z_{14}=0.9999^2 .
+\]
+The central values are physically consistent. Apply a direct two-sign phase gate of mixed phase \(0.1\) to the equal superpositions and then independent local dephasings of visibility \(0.9999\). This supplies the full matrix, including \(\widehat z_{23}=0.9999^2\).
+
+Try to explain the same three entries using only the separated-source model and the allowed extra local dephasings. Each single-flip visibility is at least \(0.9998\), so \(\nu\le -2\log(0.9998)\le2/4999\), by integrating \(1/t\). Theorem 3 gives
+\[
+              |\chi|\le \nu+\sqrt{8\nu}<0.057 .
+\]
+On the other hand the measured product in \eqref{eq:closure} has phase \(0.1\). The three angular errors are each less than \(0.00011\), since \(\sin(0.00011)>0.0001/0.9999^2\) already by its cubic lower bound. Even choosing the closest winding forces \(|\chi|>0.0996\).
+
+The intervals do not meet. Every matrix with those entries in the stated disks is excluded under the same input, timing, visibility model and budget. Failure of the budget or the calibration would reopen the explanation. The direct gate is a concrete competing channel. These numbers were chosen for discrimination and are not measurements.
+
+\medskip
+\parttitle{SCOPE OF THE STUDY}
+\paragraph{Contributions.}
+Kirtus Justus directs the research program. OpenAI Codex formulated this working study, wrote the proofs and programs, checked the calculations and prepared the text. Google Gemini independently returned the alternating criterion after earlier discussion of separated balls, and the same optimal local flux constant. A later Gemini response suggested the shorter time ruled out in Section~\ref{sec:time}. Anthropic Claude Opus 5.5 challenged the separated-laboratory estimate with the proposed approach visible, pointing to the grazing limit and frequency integration. These exchanges helped test the arguments. They are not endorsements or independent empirical evidence. No priority claim is made.
+
+\paragraph{Open integration question.}
+Can the same carrier supply a clock, a sign, its conserved stress, and the geometry that determines the clock rate? The model has only removed the external schedule for a class of linear interactions. A unified theory still needs the gravitational dynamics of the controller and a reason for the stipulated matter and quantum laws.

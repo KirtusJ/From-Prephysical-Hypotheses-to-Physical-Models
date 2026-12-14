@@ -1,0 +1,86 @@
+\clearpage
+\section{Replacing the prescribed schedule by finite clocks}\label{sec:clocks}
+
+The preceding gates use a function of coordinate time. One might be seeing a resource in an external programmer. We now build a time-independent quantum Hamiltonian for the axial examples and quantify which statements survive that change. The background and the geometry of each apparatus are still fixed.
+
+\turn{Theorem 5. Finite controllers for a strictly entangling protocol}
+Take a finite set of smooth real axial profiles \(Q_j(D,x)\) with compact spatial support, zero near both ends of a finite run. Attach to each profile the sign of one of two parties. Assume profiles of different parties have disjoint spatial supports. The induced two-sign channel of the vacuum source model can be approximated arbitrarily well on that run by a time-independent Hamiltonian bounded below, with one finite-dimensional clock per profile and the free field. No readout or postselection of the clocks is used. Every strictly negative partial transpose test consequently holds at some finite clock sizes. Exact final vacuum at a finite size is not asserted.
+
+\subsection{An interaction through a local field strength}
+
+The sign of the axial coupling follows from integration by parts:
+\[
+ \tfrac12\int S[Q]^{\mu\nu}h_{\mu\nu}\dd^4x
+       =-\int Q\,R^{(1)}_{0z0z}\dd^4x .
+\]
+Use the free tidal operator \(\mathcal E=R^{(1)}_{0z0z}=-\da_0^2 h^{\TT}_{zz}/2\) in TT gauge. The interaction term in the Hamiltonian is \(+Z_j\mathcal E(Q_j)/2\) with spatial smearing at one time and with \(Z_j\) the logical sign on this piece. A product of locally stored copies means a repetition encoding of the basis signs. On the logical subspace the different \(Z_j\)'s of a party act as the same operator. No unknown state is cloned. A pre-encoded superposition across two shells is a resource within that party.
+
+Two checks are needed before using this Hamiltonian. First the single-particle matrix element gives exactly \eqref{eq:norm} for \(S[Q]\), by \(\widehat S^{zz}=-\omega^2\widehat Q\) and the free dispersion. Second the scalar retarded commutator of the tidal field carries a multiplier
+\[
+       32\pi G\cdot \frac{|k|^4}{4}\cdot
+                \frac{(1-k_z^2/|k|^2)^2}{2}=4\pi G|k_\perp|^4 .
+\]
+Here \(k\) is the three-momentum. In the time-ordered exponential the commutator is central, so the mixed phase is obtained by the symmetric Green kernel with this numerator. To check against \eqref{eq:phase} use
+\[
+   (k_z^2-\omega^2)^2-|k_\perp|^4
+    =(|k|^2-\omega^2)(k_z^2-\omega^2-|k_\perp|^2).
+\]
+The difference from the full conserved-source calculation is a contact term, since the first factor cancels the Green denominator. A polynomial in momentum represents derivatives of a delta function. Those terms vanish between spatially disjoint supports. Self terms are independent of the sign, since \(Z_j^2=1\) and all same-party signs agree on the encoding. This argument is specific to the axial family. Replacing a general conserved source by its TT part in an off-shell phase would need separate justification.
+
+\subsection{The clock and the Hamiltonian}
+
+Let each clock have coordinate \(\theta_j\) on a circle of period \(L_0\) larger than the run plus slack. Extend the corresponding profile periodically with an idle interval. With \(H_f=\mathrm d\Gamma(|k|)\) denoting second quantization of the one-particle energy, write
+\[
+ V(\theta)=\tfrac12\sum_j Z_j\,\mathcal E(Q_j(\theta_j,\cdot)),\qquad
+ P_j=-\im\da_{\theta_j},\qquad \omega_0=2\pi/L_0 .
+\]
+In this display \(\mathrm d\Gamma\) denotes second quantization, not an integral. Let \(\Pi_J\) project each clock onto modes \(-J,\ldots,J\), taking their tensor product. On its range take
+\begin{equation}
+ H_J=H_f+\sum_j(P_j+J\omega_0)+\Pi_J V\Pi_J . \label{eq:clock}
+\end{equation}
+Thus the free clock spectrum on each factor is \(0,\omega_0,\ldots,2J\omega_0\). The positive shift is a scalar on this space. This is an autonomous system of clocks, logical labels and a continuum field. A finite number of modes is used only for the clocks.
+
+For a spatially smooth compact profile, the tidal form factor \(b(k)\) behaves at zero as \(O(|k|^{3/2})\) and decreases rapidly at infinity. All fixed-order clock derivatives have the same bounds uniformly in \(\theta\). For completeness,
+\begin{align*}
+ \norm{a(b)\psi}&\le\norm{b/\sqrt{|k|}}_2\norm{H_f^{1/2}\psi},\\
+ \norm{a^\dagger(b)\psi}^2
+ &=\norm{a(b)\psi}^2+\norm b_2^2\norm\psi^2 .
+\end{align*}
+These follow from Cauchy--Schwarz on each particle sector and the canonical commutator \cite{relative}. It follows by the scalar inequality \(\sqrt{x}\le\epsilon x+1/(4\epsilon)\) that \(V\) is infinitesimally operator bounded relative to \(H_f\), uniformly in \(J\). Equivalently apply the corresponding norm estimate after Cauchy--Schwarz. Since the finite clock operator is bounded at each \(J\), the usual relative perturbation theorem gives self-adjointness on the field energy domain. The same estimates in quadratic forms give a lower bound uniform in \(J\) after the free clock shifts. There is no negative-energy clock among the final systems.
+
+\subsection{Convergence on a finite run}
+
+Start the uncompressed comparison with independent smooth normalized clock packets supported in \(|\theta_j|<\epsilon\), the chosen logical input and the vacuum. Suppress the scalar energy shift. Compare first to the translation equation with generator \(H_f+\sum P_j+V(\theta)\). The unbounded-below derivative serves only to define a comparison solution. Along each characteristic \(\theta=\theta^0+D\mathbf 1\) the field sees precisely the sources \(Q_j(\theta_j^0+D,\cdot)\). The solution is the initial packet times the controlled coherent states and their scalar phases. Translation preserves the measure. Tracing out the comparison clocks averages the channels over the initial offsets.
+
+Call this solution \(\Psi(D)\). For every fixed integer \(m\ge1\), it has \(m\) square integrable angular derivatives in the graph norm of \((1+H_f)^{1/2}\), uniformly for \(0\le D\le T\). To see this, the displacement at an intermediate time is a finite integral of a smooth form factor propagated by \(\ee^{-\im|k|D}\). All its angular derivatives and positive energy moments are bounded on the finite interval. The phase is a double integral of inner products with the same property. Differentiating a normalized coherent vector gives finite sums of creation operators on such vectors, with coefficients from these derivatives. The exponential series for a coherent vector converges with every fixed polynomial particle weight. These facts give the graph bound and also a strong solution in the domain required below.
+
+Fourier projection therefore gives, uniformly on the run,
+\begin{equation}
+   \norm{(1+H_f)^{1/2}(1-\Pi_J)\Psi(D)}\le C_m J^{-m}.
+   \label{eq:cut}
+\end{equation}
+If the packets are rescalings of fixed smooth bumps, \(C_m\le C'_m\epsilon^{-m}\) for \(0<\epsilon\le1\). Indeed each extra packet derivative costs at most \(1/\epsilon\). The angular tail estimate follows by Parseval, since a discarded multi-index has at least one component beyond \(J\).
+
+Start \eqref{eq:clock} with the normalized projection of the initial vector. The projected comparison solution has residual \(\Pi_J V(1-\Pi_J)\Psi\), since the free part commutes with the projection. The field estimate and \eqref{eq:cut}, then integration by the unitary propagator of \eqref{eq:clock}, bound the norm difference from the uncompressed solution, up to scalar phase, by
+\[
+                   C''_{m,T}(J\epsilon)^{-m}.
+\]
+This includes the initial normalization error and the discarded tail. The estimate is uniform over logical inputs, including an auxiliary reference, by the finite orthogonal sign sectors. Partial trace cannot increase trace distance. The offset channels converge to the nominal one by continuity of the displacements and phases, so first picking short packets and then large \(J\) proves Theorem 5. Alternatively take \(\epsilon=J^{-\beta}\) in fixed clock units with \(0<\beta<1\). The comparison makes no adiabatic or rotating-wave approximation.
+
+\subsection{A finite error bound for the silent gate}
+
+For \eqref{eq:quartic} use three clocks, one for each ramp. Let their initial offsets be \(\delta_i,\delta_o,\delta_b\) for inner, outer and middle pieces. Take them small enough that all shifted supports fit and \(g\) stays on the polynomial interval relative to the inner schedule. In the translation comparison, \(B\) is always silent and \(\chi\) stays on \eqref{eq:plateau}. If \(\alpha_i\) is the nominal displacement of inner \(A\), the outer one is \(-\alpha_i\). Hence
+\begin{equation}
+ N_A(\delta)=\int\abs{\ee^{-\im|k|\delta_i}-\ee^{-\im|k|\delta_o}}^2
+             |\alpha_i(k)|^2\dd^3k
+ \ \le 4\epsilon^2\norm{|k|\alpha_i}^2 . \label{eq:clockloss}
+\end{equation}
+The polarization sum is implicit. The ideal mixture has dephasing factor \(\gamma=\E_\delta \ee^{-N_A(\delta)/2}\) on the first sign only. At phase \(\pi\) the two conditional states of the second sign are orthogonal, so the mixed state's negativity is \(\gamma/2\). It remains positive with offsets in this window. At finite \(J\) a strictly negative test survives by the norm estimate. The reduced state differs from the nominal gate by \(O(\epsilon^2)+O_m((J\epsilon)^{-m})\) on this family.
+
+\paragraph{Energy and locality.}
+The exact autonomous dynamics conserve total energy, including the coupling. There is no prescribed work reservoir in \eqref{eq:clock}. For fixed packets, the change in mean free clock energy converges to that in the translation comparison: the sum of shifted finite clock energies is \(O(J)\) in norm, while the projected state error is \(O_m(J^{-m})\) for every fixed \(m\). The smooth angular tails give the comparison kinetic expectation as well. In the comparison, differentiation of the conserved total expectation, or the product rule on the explicit solution, shows that the clock loss between idle endpoints equals the mean radiated energy, with the field initially in vacuum. The finite clock interaction need not be exactly zero at either endpoint.
+
+The model treats each extended smearing as an assigned apparatus. One may subdivide a fixed smooth profile with a finite smooth partition of unity and pre-encode one local sign per cell, using one clock per cell. The same approximation holds for each fixed partition. No uniform energy or locality limit as the cells shrink has been proved. The time and cost of building the initial code are outside the pulse interval.
+
+\paragraph{Scale.}
+In length units \(L\) choose \(Q(D,x)=(L\sqrt G)^{-1} q(D/L,x/L)\) with \(q\) dimensionless. Then \(S\) scales as \(1/(L^3\sqrt G)\) and the phase and radiation numbers are unchanged. The linear metric response scales as \(\sqrt G/L\). The free clock energy for fixed dimension scales as \(J/L\). Dilating a fixed smooth protocol can therefore reduce its linear metric amplitude. This does not include gravity of the clocks, stresses needed to stabilize the laboratory, or a derivation of the clock spectrum. Work on finite quantum clocks \cite{clock} is an important precedent. The present comparison controls the projected wave packet on a finite run only.

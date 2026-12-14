@@ -17,3 +17,16 @@ All entries are stipulated mathematical mechanisms, first recorded here on 14 De
 | Q1.9, OpenAI Codex | One 40-label circuit and its damaged version, with one mark omitted. | [Conditional calibration and sensitivity](math/panel.tex). The damaged finite list admits two incompatible readings despite a dark marker. [Rational witnesses](checks/panel40.json). |
 
 The proofs and checks concern the indicated operations. A physical demonstration would have to isolate the preparation, clock, free memory, apparatus, transformations and readout in the same theory.
+
+## Q2 and Q3 additions
+
+Each row is a stipulated test system. None is designated a total ontology.
+
+| System and construction | Inputs granted | Adversarial comparison and disposition |
+| --- | --- | --- |
+| Q2.1, OpenAI Codex | One-way classical message with free shared randomness, a pure state on four levels and a delayed projective question | [Rank-sensitive costs](math/threshold.tex). Dropping a spectral direction changes the answer. Grouping eigenvectors without checking the eigenvalues would erase the difference. |
+| Q2.2, OpenAI Codex | Pure qutrit and arbitrary finite positive measurement, with unlimited local computation | [Twenty-bit upper protocol](math/binary.tex). The classical simulation can pay a different cost if the question is disclosed first. |
+| Q3.1, OpenAI Codex | Compact conserved differences, fixed spacetime, two binary signs and a free gravitational field in vacuum | [Alternating geometry](math/enclosure.tex). An unrestricted no-phase conjecture fails. One pair of connected components, even nested, cannot realize the silent gate. |
+| Q3.2, OpenAI Codex | A pre-encoded sign on inner and outer regions and another in between | [Exact onset](math/spherical.tex). The diameter of the middle cavity cannot be replaced by twice the nearest gap. A derivative omitted in [the adverse control](math/quietcheck.tex) loses the entire signal at one timing. |
+| Q3.3, OpenAI Codex | Opposite sides of a spatial gap, prescribed time and a full source budget | [Power estimate and resource tradeoff](math/budgets.tex). A uniform linear estimate fails even for two balls. The [classical comparison](math/budgets.tex) grants local quantum resources and real messages. |
+| Q3.4, OpenAI Codex | Quantized linear tidal interactions controlled by finite clocks on prescribed apparatus supports | [Convergence on a finite run](math/clockfield.tex). Independent offsets can leave radiation even when the phase is unchanged. Exact silence at finite clock size and gravitational closure of the apparatus remain open. |

@@ -1,0 +1,92 @@
+\clearpage
+\section{What can and cannot be made uniform}\label{sec:sharp}
+
+Two different tests of Theorem 3 matter. The first asks whether the exponent can be improved when the transverse size is unrestricted. The second keeps two particular balls fixed and asks for an estimate linear in radiation. Neither construction keeps a macroscopic phase while taking radiation to zero at bounded cost.
+
+\subsection{Optimal exponent over slabs}
+
+Fix \(T>d>0\) and any \(\alpha\in(d/T,1]\). We construct a family in a pair of fixed finite boxes, chosen for that \(\alpha\), for which
+\[
+       \frac{|\chi|}{\nu^\alpha U^{1-\alpha}}
+                        \longrightarrow\infty .
+\]
+The argument uses high transverse spatial frequency \(L\). Choose \(0<\delta<1\), \(\tau<T\), and a transverse length \(l\) such that
+\[
+          b=(1-\delta)\tau>d/\alpha,\qquad l\delta\ge b .
+\]
+Use the compact Kaiser--Bessel window \cite{kaiser}
+\[
+ W_{K,s}(u)=\ee^{-Ks/2} I_0\left(K\sqrt{(s/2)^2-u^2}\right)
+               \mathbf1_{|u|\le s/2}.
+\]
+Its integral transform at frequency \(v\) equals
+\[
+  2\ee^{-Ks/2}
+  \frac{\sinh((s/2)\sqrt{K^2-v^2})}{\sqrt{K^2-v^2}} .
+\]
+For a direct proof integrate \(\exp(Kx_1+\im v x_3)\) on the sphere of radius \(s/2\), first in azimuth and then by rotational invariance continued to complex arguments. The formula has its continuous value at the apparent singularities. The window is bounded by one. For \(|v|\ge K\) its transform is bounded by \(s\ee^{-Ks/2}\), whereas on any bounded \(v\) interval it is positive and comparable to \(1/K\) as \(K\) grows.
+
+Convolve each window with a fixed, small, smooth nonnegative even bump of integral one. In time take \(K=(1-\delta)L,\ s=\tau\), with support after smoothing translated inside \((0,T)\). Write the result as \(f_L\). In coordinate \(x_1\) use \(K=\delta L,\ s=l\), then multiply the smoothed function by \(\cos(L x_1)\). In \(x_2\) use another fixed smooth bump of integral one. Denote the transverse product by \(\psi_L\). Finally use reflected longitudinal densities \(\rho_L(-x_3)\) and \(\rho_L(x_3-d)\) from one nonnegative smooth unit bump scaled into \((0,1/L)\).
+
+Use the product of these three factors as the respective \(Q\)'s in \eqref{eq:axial}. The TT norm squared on shell has multiplier \(|q|^4/2\) on \(|\widehat Q|^2\), since the squared length of the projection of \(e_3\) is \(|q|^2/\omega^2\). If \(\omega\ge(1-\delta)L\), the time transform supplies a factor at most a constant times \(\ee^{-bL/2}\) times a fixed rapidly decreasing function of \(\omega\). Otherwise \(|q_1|\le\omega\) puts both shifted transverse arguments outside the pass interval and gives the same exponential. The time bump still supplies the rapid decay. Hence
+\[
+                         N_A=N_B\le C_1\ee^{-bL}.
+\]
+
+On the evanescent arc the product in \eqref{eq:density} is real, nonnegative and equal to
+\[
+ \tfrac12 |q|^4 |\widehat f_L(\omega)|^2|\widehat\psi_L(q)|^2
+          \ee^{-d\kappa}\left(\int \rho_L(z)\ee^{-\kappa z}\dd z\right)^2 .
+\]
+The contraction is evaluated at the same complex shell in both factors with opposite signs of the arguments. Its numerator is \((k^2-\omega^2)^2/2=|q|^4/2\). In a fixed small box around \((\omega,q_1,q_2)=(0,L,0)\), each window transform on the central lobe is bounded below by a constant times \(1/L\). Continuity makes the bump transforms nonzero there in their respective unshifted arguments. The other transverse lobe is exponentially small. The Laplace factor is bounded away from zero and \(\kappa=L+O(1)\). Integrate in \(\dd\omega\dd^2q/\kappa\) to obtain \(E\ge C_2 L^{-1}\ee^{-dL}\) for all sufficiently large \(L\). The propagating part is at most \(\nu\) in magnitude, with \(b>d\).
+
+All fixed-order derivative costs grow at most polynomially. Derivatives can fall on the convolution bumps or on the explicit modulation and longitudinal scaling. Thus \(U_M\) is at most polynomial. Since \(\alpha b>d\), this proves the divergence. The transverse box may grow as the proposed exponent approaches \(d/T\). The proof does not identify the optimal exponent for a specified pair of small balls.
+
+\paragraph{Positive branch completions.}
+A compact signed perturbation can be added with both signs and weight \(1/2\) to a common stationary tensor having only a nonnegative \(00\) component. Choose a spatial bump equal to a large enough constant on the perturbation's support. Its divergence vanishes. The DEC inequality follows by domination uniformly for \(|w|\le1\). In the sequence above one may first scale both differences by an inverse power of \(L\), so a fixed energy budget suffices. The exponential comparison is unchanged. Static dust used this way is a mathematical completion on the given background. The construction does not derive a material that would execute the prescribed motion or support itself in full gravity.
+
+\subsection{No linear ratio even for small fixed balls}
+
+Choose two fixed balls separated by a positive gap smaller than \(T\). Pick interior centers at distance \(r<T\), on the third axis. Only arbitrarily small neighborhoods of the centers will be needed. Fix \(r<\tau<T\).
+
+For \(n\ge1\), let
+\[
+ p_n(k,\omega)=2^{1-n}\omega^n \mathcal T_n(k/\omega),\qquad
+  \ell=n+2,\quad m=\ell+1 ,
+\]
+where \(\mathcal T_n(\cos\theta)=\cos(n\theta)\). This is a real homogeneous polynomial, monic in \(k\). Apply the corresponding real differential operator to the same separable profile at both centers, then use the results as the two axial potentials. Choose derivative signs so the transform multiplier is \(\im^n p_n(k,\omega)\), using \(\da_z\) and \(-\da_0\). Write \(q_0\) for the time profile and \(\rho\) for the radial spatial bump of integral one. Set
+\[
+  W(\omega)=|\widehat q_0(\omega)\widehat\rho(\omega)|^2,\qquad
+  J_n=\int_{-1}^1(1-\mu^2)^2 p_n(\mu,1)^2\dd\mu
+                              \le\tfrac{16}{15}4^{1-n}.
+\]
+Here \(\widehat\rho(\omega)\) denotes its transform at any spatial vector of length \(\omega\). Then
+\begin{align}
+ N_A=N_B&=\frac{G J_n}{2\pi}\int_0^\infty W(\omega)\omega^{2\ell+1}\dd\omega ,\nonumber\\
+ \chi &=\frac G\pi \int_0^\infty W(\omega)\,
+ p_n(-\im\da_r,\omega)^2(\da_r^2+\omega^2)^2
+                 \frac{\cos(\omega r)}{r}\dd\omega . \label{eq:ratio}
+\end{align}
+For the phase, first move the derivatives onto the spatial Green kernel. A radial convolution at either center multiplies the exterior kernel by \(\widehat\rho(\omega)\). Indeed its spherical mean at radius \(u\) solves the regular radial Helmholtz equation and hence equals its central value times \(\sin(\omega u)/(\omega u)\). The bumps are disjoint and the remaining derivatives are with respect to center separation.
+
+Use \(\cos(\omega r)/r=1/r-\int_0^\omega\sin(vr)\dd v\). Every contribution from the first term has the same sign, up to an overall \((-1)^n\). This follows from alternating coefficients of the Chebyshev polynomial, the factors of \(-\im\) and positivity of even derivatives of \(1/r\). Its absolute leading term is \((2\ell)!/r^{2\ell+1}\). The sine integral costs at most
+\[
+       \int_0^\omega p_n(v,\omega)^2(\omega^2-v^2)^2\dd v
+                       =\tfrac12 J_n\omega^{2\ell+1}.
+\]
+In particular the entire error in \(\chi\) from this step is at most \(N_A\). Thus
+\begin{equation}
+ \frac{|\chi|}{N_A}+1\ \ge\
+ \frac{2(2\ell)!}{J_n r^{2\ell+1}}\,
+ \frac{\int_0^\infty W(\omega)\dd\omega}
+      {\int_0^\infty W(\omega)\omega^{2\ell+1}\dd\omega} . \label{eq:grow}
+\end{equation}
+
+Take the point limit of \(\rho\) for fixed \(n\) and temporarily take \(q_0(D)=[D(\tau-D)]^m\) on \([0,\tau]\), zero elsewhere. For its normalized spectrum the \(2m\)-th moment is
+\[
+ R_m=\frac{(m!)^2(4m+1)!}
+              {(2m+1)((2m)!)^2\tau^{2m}} .
+\]
+Indeed the \(m\)-th derivative is \(m!\tau^m\) times the Legendre polynomial at \(1-2D/\tau\) inside, with no endpoint deltas. Squaring and integrating gives the numerator via Parseval, and the undifferentiated integral is a beta integral. Hölder bounds the \((2m-1)\)-st moment by \(R_m^{(2m-1)/(2m)}\). Since \(R_m^{1/(2m)}\sim4m/(\mathrm e\tau)\), Stirling's formula gives a lower limit of at least \(\tau/r>1\) for the \((2\ell+1)\)-st root of the right side of \eqref{eq:grow}.
+
+For each \(n\), shrink the spatial bumps and smooth the temporal profile by an arbitrarily narrow unit mollifier within the available slack. Dominated convergence in the displayed moments retains, for instance, half the lower bound. This supplies smooth compact sources with unbounded \(|\chi|/\nu\), even for fixed balls and arbitrarily small positive slack. A common scaling can make all stresses small. It can also make the absolute phase tiny. There is no contradiction with Theorem 3. In the ideal vacuum model \eqref{eq:weak} nevertheless gives entanglement at sufficiently weak nonzero scale once this ratio exceeds one.

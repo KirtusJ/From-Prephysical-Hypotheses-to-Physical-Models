@@ -1,0 +1,70 @@
+\clearpage
+\section{A second calculation on the middle shell}\label{sec:quiet}
+
+The center calculation removes all information about the detailed middle cutoff. That simplicity can conceal a missing spatial derivative. Here we reverse the pairing and integrate through the material layer.
+
+Within the middle shell the free expression for \(w_A\) applies. On a free radial wave the angular average of \(\cD H_4\) is \((8/315)\da_0^8\). Indeed, replace \(\da_0^2\) by \(\Delta\), rotationally average the homogeneous spatial symbol, and use the wave equation again. The mean is the same integral of \(P_4(\mu)(1-\mu^2)^2\) as before. Put \(u=D-r,\ v=D+r\), with \(F_8=F^{(8)}\) and \(H_8=H^{(8)}\). The wave operator on the middle ramp is
+\[
+   r Q_B =2\lambda'(r)[g(u)+g(v)]
+                -\lambda''(r)[f(u)-f(v)] .
+\]
+The two \(1/r\) factors disappear against the volume element. Thus
+\begin{align}
+ \frac{\chi}{\pi^2G}
+  &=\frac{128}{315}\int I(r)\dd r,\nonumber\\
+ I(r)&=\int r Q_B\, [F_8(u)+H_8(v)]\dd D.\label{eq:reverse}
+\end{align}
+An analytic check is to set
+\(K(r)=\int[f(u)-f(v)][F_8(u)+H_8(v)]\dd D\).
+Differentiating and integrating in time by parts gives
+\[
+ I(r)=2\lambda'(r)\int g(s)(F_8+H_8)(s)\dd s
+               -(\lambda'(r)K(r))'.
+\]
+Since the middle ramp falls by one, this agrees with the center calculation, even when the temporal profiles overlap in the material layer.
+
+\subsection{An exact finite comparison}
+
+The computational fixture replaces each smooth step by a \(C^{12}\) polynomial step. It is a check of the identities at the required finite differentiability. The existence proof above uses \(C^\infty\) ramps.
+
+Use time \(T=24\), inner radius \(a=4\), middle layer \([8,10]\), outer layer \([24,26]\), \(u_0=3,\ w_0=25\). Use \(P(s)=(s-12)^8\), rising transitions on \([-3,-1]\) and \([25,27]\) for the factors of \(P\) and \(-P\) in \(F,H\), respectively. For a transition of width two starting at \(l\), the derivative is proportional to
+\((s-l)^{12}(l+2-s)^{12}\) inside and zero outside, with integral one. The middle radial cutoff uses a falling transition. Shift the time step \(f\) through nine values of \(l\). The later shifts are comparisons outside the original 24-unit experiment. The theorem imposes no bound on the size of a mistimed signal.
+
+\begin{center}
+\begin{tabular}{@{}r rr l@{}}
+\toprule
+Start \(l\) & Full residue & Omit \(\lambda''\) & Center calculation\\
+\midrule
+10 & 967235 & 820570 & \(-32768\)\\
+11 & 967235 & 0 & \(-32768\)\\
+12 & 967235 & 820570 & \(-32768\)\\
+23 & 967235 & 967235 & \(-32768\)\\
+24 & 415101 & 415101 & negative\\
+25 & 349811 & 349811 & negative\\
+26 & 457489 & 457489 & positive\\
+27, 32 & 0 & 0 & zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two residue columns give \(\chi/(\pi^2G)\) reduced modulo \(1{,}000{,}003\). Residues have no physical order or sign. The right column uses rationals before reduction. The altered calculation drops the entire \(-\lambda''(f(u)-f(v))\) term. At \(l=11\) that alteration alone would hide the gate.
+
+\paragraph{Guest.}
+The freestanding C program \texttt{TidalPair.c} integrates \eqref{eq:reverse} over each piece in \(u,2r\) in PCP-OS. Temporal knots are constants or constants minus \(2r\), all with integer intercepts. Subdivide \(2r\) at the integers from 16 to 20. On each resulting piece map the moving integration limits linearly to the unit interval. The time degree is at most 50. Accounting for the cutoff derivatives and the affine length gives radial degree at most 74. The program constructs Lagrange weights and checks every monomial through both degrees. The denominators used are units in the chosen field.
+
+\paragraph{Host.}
+\texttt{check\_tidal.py} integrates \(g^{(8)}(F+H)\) directly over rational intervals. For the omission control it also evaluates the unwanted shifted products by a convolution of two rescaled polynomial densities. All eighteen comparisons agree. Six altered guest records, including a false zero and an altered exit, are rejected after recomputing their serial hashes. Single-prime agreement can miss errors divisible by the prime. The host supplies the compiler, virtual machine and checks, so this comparison cannot establish independent hardware calibration.
+
+\subsection{Why the zero at eleven is exact}
+
+The failed control identifies the part of the stress that matters in this run. Take \(l=11\). Throughout the middle layer, \(v-u=2r\ge16\). There are two moving fronts.
+\begin{itemize}
+\item When \(g(v)\ne0\), one has \(v\le13\) and \(u\le -3\). Both \(F(u)\) and \(H(v)\) are zero.
+\item When \(g(u)\ne0\), one has \(u\ge11\) and \(v\ge27\). The terms are \(P(u)\) and \(-P(v)\). Their eighth derivatives cancel and the fourth harmonic kills the free quotient.
+\end{itemize}
+Indeed the same conclusions hold for all \(v\le13\) and all \(u\ge11\), respectively. In the remaining region \(f(u)=0\) and \(f(v)=1\). Thus wherever the free wave of \(A\) can contribute in the layer, \(Q_B=\lambda''(r)/r\) is static. Its stress there has only a time-time component. The switching is needed for compact support and silence, yet the phase integral samples the held configuration.
+
+This gives another short evaluation. On integrating the sum \(F_8(u)+H_8(v)\) in time the past endpoint contributes zero. The future endpoint of \(F^{(7)}(u)+H^{(7)}(v)\) gives \(8!(u-v)=-2r\,8!\). Integrating the two eighth derivatives separately over the real line would diverge. Keeping them together gives
+\[
+ \int I(r)\dd r=-2\cdot 8!\int r\,\lambda''(r)\dd r=-2\cdot 8!,
+\]
+since \(\lambda'\) vanishes at the ends and \(\lambda\) falls by one. This recovers \eqref{eq:plateau} and explains the false zero without modular arithmetic. It works for smooth transitions with the same support and tails as well.

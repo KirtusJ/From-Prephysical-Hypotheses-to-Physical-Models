@@ -1,0 +1,143 @@
+\clearpage
+\section{An energy budget and a classical comparison}\label{sec:energy}
+
+The norm \(M_X\) is a cost of specifying the full source. There is also a bound in terms of physical branch energies, provided additional hypotheses hold. Assume each of the two individual tensors of a party is smooth, conserved and uniformly spatially compact on the time slab. Assume the dominant energy condition (DEC) for each one. It would generally be false for their difference. Let \(E_X\) be the sum of the two conserved total energies of that party, including any apparatus in the model.
+
+\turn{Theorem 4. Cost of the individual branches}
+Theorem 3 holds with
+\[
+        U=\min\left(U_M,\frac{16GT}{d} E_A E_B\right).
+\]
+No bound on a time or space derivative occurs on the right. The local comparison below has an optimal factor. No assertion about optimality of \(16\) after integration is needed.
+
+\subsection{A sharp local inequality}
+
+Write \(P=(e,j,S)\) for the energy \(P^{00}\), current \(P^{0i}\), and symmetric \(3\times3\) stress \(P^{ij}\) at a point. In the chosen frame DEC is
+\[
+       |j-Sw|\le e-j\cdot w\qquad (|w|\le1).
+\]
+For a unit spatial vector \(n\), put \(F_P=e_P-j_P\cdot n\). We claim that for any two such tensors, possibly evaluated at different events,
+\begin{equation}
+          |C(P,Q)|\le 4(e_P F_Q+F_P e_Q). \label{eq:dec}
+\end{equation}
+If the energy vanishes, so does the tensor, by the condition at \(w=0\) and then at unit vectors. Otherwise divide each tensor by its energy and put \(n=e_3\). Use primes for the second tensor and write
+\[
+ a=1-j_3,\quad d_0=1-S_{33},\quad A_0=2a-d_0,\quad
+ B_0=4-2a-d_0,\quad y^\pm=j_\perp\pm(Se_3)_\perp .
+\]
+Use \(V\) for the transverse two by two block of \(S\), \(u=\tr V\), \(V_0=V-uI/2\).
+Squaring DEC at the three signed pairs of axes, adding for each pair and using the longitudinal bounds gives
+\begin{align*}
+ \norm P_F^2&\le4,\qquad
+ \norm V_F^2\le 2(2a-a^2),\\
+ 0\le d_0&\le 2a,\qquad B_0\ge0,\qquad
+ |y^-|^2\le A_0d_0,\qquad |y^+|^2\le B_0d_0 .
+\end{align*}
+For example the first sum gives \(\norm S_F^2\le3-2|j|^2\). The last two inequalities follow by subtracting the squared third component at \(w=\pm e_3\).
+
+Let \(J\) be the orthogonal map lowering indices and reversing trace. Then \(C(P,Q)=JP:Q\). The current entries in \(JP-Q\) yield
+\[
+      C(P,Q)\le 4-(j_3+j'_3)^2\le4(a+a').
+\]
+Also \(C\ge-4\), enough if \(a+a'\ge1\). For \(a+a'\le1\) expand
+\begin{align*}
+ C={}&\tfrac14(A_0B'_0+B_0A'_0)
+       -y^-\cdot (y')^+-y^+\cdot (y')^-\\
+     &+ V_0:V'_0+\tfrac12(u d'_0+u'd_0).
+\end{align*}
+Each dot product costs at most its accompanying product divided by four plus \(d_0d'_0\), by the geometric mean inequality. The second line is at least
+\[
+ -\tfrac12(\norm V_F^2+\norm{V'}_F^2)
+ -\tfrac14(d_0^2+(d'_0)^2)\ \ge -2(a+a')
+\]
+by completing two squares. Finally \(2d_0d'_0\le8aa'\le2(a+a')^2\le2(a+a')\), proving \eqref{eq:dec}.
+
+For sharpness take \(P=Q\), \(j=s e_3\), \(S=\operatorname{diag}(\sqrt{1-s^2},-\sqrt{1-s^2},1)\) with \(0<s<1\). The difference of the two squared sides of DEC is \((1-s^2)(1-|w|^2)\). The ratio of \(C\) to \(e_P F_Q+F_P e_Q\) equals \(2(1+s)\), tending to four.
+
+\subsection{Null slices and null cones}
+
+For a Lipschitz graph \(D=f(x)\) of slope at most one, the integral of
+\(e-j\cdot\nabla f\) over the portion in the time slab is at most the conserved energy. Indeed clip \(f\) to \([0,T]\), integrate \(\da_0 e+\nabla\cdot j=0\) up to this graph, and discard the nonnegative contributions on the clipped pieces. Compact spatial support removes an outer boundary. Smooth approximation or the divergence theorem for Lipschitz domains justifies the corners.
+
+Use this first in \eqref{eq:phase} on the graph \(D_y=D_x\pm |y-x|\). The gradient when solving for \(D_y\) at fixed \(x\), and the gradient when solving for \(D_x\) at fixed \(y\), both have direction \(\pm(y-x)/|y-x|\). Apply \eqref{eq:dec} and sum over all four branch products in the absolute value bound. The factor containing flux integrates to at most one summed energy. The other factor integrates over the slab to \(T\) times the other summed energy. Thus each time ordering before the factor \(2G/d\) costs at most \(8TE_A E_B\).
+
+For \eqref{eq:density} the relevant graphs are null planes. At each fixed \(\omega,\kappa\), rotate the transverse integration variable so that
+\[
+         q=\omega n_\phi+\kappa n_\phi^\perp .
+\]
+Extend these vectors by zero in the third direction. Use the temporal Fourier integral to impose
+\(D_y-D_x=n_\phi\cdot(y-x)\). Its factor is \(2\pi\). The remaining spatial multiplier
+\[
+    \ee^{-\kappa(y_3-x_3)+\im\kappa n_\phi^\perp\cdot(y-x)}
+\]
+has modulus at most \(\ee^{-\kappa d}\). This use of Fourier inversion can be made before expanding the four branches, since their smooth differences are compact. Restrict both times to the slab before using the individual energy bounds. Apply the graph estimate as above. The angular integral supplies \(2\pi\), so
+\[
+    |e(\kappa)|\le D_G(2\pi)^2\,8T E_A E_B\,\ee^{-\kappa d}.
+\]
+This is the required density capacity. The use of equal null times avoids taking an absolute value in an unrestricted frequency integral of individual branch energies.
+
+\subsection{A simulation by measurements and messages}\label{sec:class}
+
+The propagating contribution by itself has an operational property. Keep the entire radiation overlap, including \(\xi\), and replace \(\chi\) by \(P\). The resulting final channel can be produced by local instruments and classical communication for all binary inputs.
+
+Split the modes into two hemispheres. For the upper ones prepare a local vacuum at \(A\). In a comparison using a quantum carrier, apply successively \(W(s\alpha_{A,+}/2)\) and \(W(t\alpha_{B,+}/2)\), with \(W\) a displacement. The Weyl relation
+\[
+ W(v)W(u)=\ee^{\im\ii\br{u,v}}W(u+v)
+\]
+gives the controlled phase from \(\ii z_+\). The second operation is generated by one self-adjoint quadrature. Measure that quadrature at \(A\) after the first operation and send the real outcome to \(B\), which applies the corresponding phase. This gives the same reduced channel because the final trace retains only the spectral measure of that quadrature. The measurement is on a local ancillary field, leaving the logical record available in superposition. For the lower modes reverse the order, supplying \(-\ii z_-\). The two sign-diagonal channels compose by multiplying their coherence factors.
+
+The remaining gate is \(\exp(\im E Z_A Z_B/4)\), with \(Z_X\) the sign observable. Any initially separable input, including local ancillary systems, therefore gives negativity at most
+\[
+             \frac{|\sin(E/2)|}{2}\le\frac{|E|}4 .
+\]
+For a pure product decompose each factor into two orthogonal sign projections. The magnitude of the two by two amplitude determinant is \(2|\sin(E/2)|\) times the four projection norms, whose product is at most \(1/4\). This determinant is the negativity \((\norm{\rho^\Gamma}_1-1)/2\). Convexity gives the mixed case.
+
+The comparison concerns the channel at the end. It allows exact real messages and calibrated local quantum resources. It need not reproduce intermediate field observations, a relativistic schedule of the messages or the history of the actual interaction. It also uses a binary sign at each receiver. For three conditional displacements the required quadratures can fail to commute. A classical measurement and feedback hypothesis for gravity has a separate literature \cite{ktm}.
+
+\subsection{A finite budget leaves a gap to a Bell pair}\label{sec:gap}
+
+Write \(\mathcal N\) for the negativity and put \(w=2\mathcal N\). In the two-qubit output one may also take \(w\) to be the concurrence. Both choices give \(w=1\) on a Bell pair. Use separable inputs, allowing local references for the negativity.
+
+\turn{Corollary. A necessary interval for radiation}
+For \(T>d,\ U>0\) in Theorem 3, a positive \(w\) must satisfy
+\begin{equation}
+   2\arcsin w\le U,\qquad
+   a_*U\left(\frac{2\arcsin w}{U}\right)^{1/a_*}
+            \le \nu \le -2\log w . \label{eq:bellceiling}
+\end{equation}
+Thus \(w\) stays strictly below one at fixed finite budget. The lower bound is the cost of producing a gate across the separating plane. The upper bound is the cost the records can tolerate. This obstruction does not apply to an alternating enclosure.
+
+For the lower bound, after the classical simulation each pure product in a separable decomposition acquires concurrence at most \(|\sin(E/2)|\), twice its amplitude determinant. Use convexity and \eqref{eq:est}. Hence \(2\arcsin w\le |E|\), including gates that wrap around. A second inequality, valid for \emph{any} placement of the sources, is
+\begin{equation}
+             w\le \sqrt{a_0 b_0}\,|\sin(\chi/2)|\le \ee^{-\nu/2}.
+             \label{eq:survive}
+\end{equation}
+
+\paragraph{Proof of the second inequality.}
+Use the spin flip \(\widetilde\rho=(Y\otimes Y)\overline\rho(Y\otimes Y)\) with \(Y\) the second Pauli matrix. For two qubits the concurrence is the positive part of the largest square root of an eigenvalue of \(\rho\widetilde\rho\) minus the sum of the other three. It equals the minimum average pure-state concurrence \cite{woot}, so \(2\mathcal N\) is bounded by it by convexity.
+
+For the equal product input, the sign-flip parity block of \(4\rho\) has diagonal \(1+\sigma d_+,1+\sigma d_-\) and upper off-diagonal \(c_\sigma=p+\sigma q\). In the basis of equal or opposite superpositions of the first and fourth, and the second and third labels, the spin flip acts by conjugation with opposite signs on the two coordinates. The two square roots in this block have sum \(S_\sigma\) and nonnegative difference \(D_\sigma\). Trace and determinant give
+\begin{align*}
+ 16 S_\sigma^2&=(2+\sigma(d_++d_-))^2-4(\re c_\sigma)^2,\\
+ 16 D_\sigma^2&=(d_+-d_-)^2+4(\ii c_\sigma)^2 .
+\end{align*}
+Consequently \(D_\sigma^2-S_{-\sigma}^2=-\Delta_{-\sigma}/4\), where \(\Delta_\pm\) are the determinants of the two partial transpose blocks of \(4\rho\) in Section~\ref{sec:gmodel}. Only \(D_+-S_-\) can be positive. Its positive part squared is at most
+\[
+    \max(0,-\Delta_-/4)\le a_0 b_0\sin^2(\chi/2).
+\]
+The last inequality uses the nonnegative determinant at \(\chi=0\), established by the hyperbolic sine bound in Section~\ref{sec:gmodel}.
+
+Any other pure product with plus probabilities \(u,v\) comes from local diagonal filters of this output. They preserve its trace and multiply concurrence by \(4\sqrt{u(1-u)v(1-v)}\le1\) \cite{filter}. For example the first filter is \(\operatorname{diag}(\sqrt{2u},\sqrt{2-2u})\) up to phases. Its determinant scales every unnormalized pure concurrence, and the inverse filter gives equality for nonsingular filters. A missing label gives zero. With local references use the two orthogonal sign projections on each side as a local qubit basis. Convexity finishes the bound. Finally \(N_A+N_B\ge2\nu\).
+
+\paragraph{Magnitude.}
+For \(T=2d\), write \(y=\arcsin w\). The last two inequalities in \eqref{eq:bellceiling} give \(\sin y\le\exp(-y^2/U)\). The two sides cross exactly once on \([0,\pi/2]\).
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\(U\) & 1 & 2 & 4 & 8 & 16\\
+\midrule
+Upper bound on \(w\) & 0.629259 & 0.722140 & 0.804035 & 0.870048 & 0.918702\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are outward roundings of the intersection, verified by rational Taylor intervals in \texttt{checks/ceilings.py}. Also impose \(2y\le U\), improving the first entry to \(\sin(1/2)<0.479426\). No achievability is inferred. For \(w\uparrow1\), the same inequality requires \(U\ge(\arcsin w)^2/(-\log w)\), which grows as \(\pi^2/[4(1-w)]\). The visibility bounds of Section~\ref{sec:visibility} can further reduce the allowed interval for \(\nu\).

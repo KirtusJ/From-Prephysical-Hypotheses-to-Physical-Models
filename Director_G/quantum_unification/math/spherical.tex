@@ -1,0 +1,127 @@
+\clearpage
+\section{The shortest duration for concentric regions}\label{sec:time}
+
+\turn{Theorem 2. The boundary is strict}
+Use radii \(0<a<b<R<c<C\). The allowed spatial sets are the ball \(r\le a\) and the shell \(c\le r\le C\) for \(A\), and the shell \(b\le r\le R\) for \(B\). There is a nonzero silent phase in a common interval of duration \(T\) exactly when
+\begin{equation}
+                 T>\max\{\,2b,\ c-a\,\}. \label{eq:timing}
+\end{equation}
+The necessity covers arbitrary smooth tensor differences. The sufficiency uses just \eqref{eq:axial}. No bound on the gradients is imposed. Each member of the family uses finite gradients, which may grow without bound on approach to equality.
+
+\subsection{Why the whole diameter enters}
+
+Consider a point of a source-free connected spatial region at distance \(d_0>0\) from the allowed source. All derivatives of the retarded curvature vanish at this point for times below \(d_0\). All derivatives of the advanced one vanish above \(T-d_0\). If the two curvatures agree and \(2d_0\ge T\), continuity kills every derivative there at all times, even at the common endpoint. The time Fourier transform therefore has all spatial derivatives zero at the point. Spatial analyticity then kills it throughout that region. In particular a silent source cannot produce any curvature in a cavity with inradius at least \(T/2\).
+
+At the center, apply this argument to \(B\) with \(d_0=b\). It rules out a coupling to inner \(A\) when \(T\le 2b\), and the exterior lemma always rules out a coupling of \(B\)'s field to outer \(A\). Next use a point at radius \((a+c)/2\) for the full source of \(A\). If \(T\le c-a\), its curvature vanishes in the entire connected annulus \(a<r<c\), which contains all of \(B\). The gauge argument in Section~\ref{sec:cover} applies to both conclusions.
+
+\paragraph{A test of the shorter estimate.}
+With \(a=3,\ b=4,\ R=9/2,\ c=5,\ C=6\), the proposed duration \(T=3\) exceeds both \(2(b-a)\) and \(c-a\). Yet the curvature of \(B\) vanishes even on an open ball at the center and continuation forces zero phase. An attempt to repair the schedule by placing the initial wave off center must also check the part of its support that travels across the cavity.
+
+\subsection{A fourth harmonic for the matching construction}
+
+Use a solid harmonic differential operator
+\[
+ H_4=\frac{35\da_z^4-30\da_z^2\Delta+3\Delta^2}{8},
+ \qquad P_4(\mu)=\frac{35\mu^4-30\mu^2+3}{8}.
+\]
+Here \(H_4\) names a differential operator. It has no relation to a four-state Hamiltonian. A radial function \(v(u)\), \(u=r^2\), satisfies
+\[
+ H_4 v=2(35z^4-30z^2u+3u^2)v^{(4)}(u).
+\]
+This follows by differentiation and is a case of the solid-harmonic formula \cite{hobson}. In particular \(H_4\) kills radial polynomials of degree at most three in \(u\).
+
+Assume \eqref{eq:timing}. Choose an inner ramp rising between radii \(u_0\) and \(a\), a middle cutoff \(\lambda\) falling between \(b\) and \(v_0\), and an outer cutoff falling between \(c\) and \(w_0\), where
+\[
+ 0<u_0<a,\quad b<v_0<R,\quad c<w_0<C,\qquad
+ w_0-u_0<T,\qquad 2v_0<T.
+\]
+Let \(\eta\) be the product of the inner and outer ramps. All ramps have plateau value one and zero outside their intended sides. They can be smooth with a little slack at every boundary.
+
+Choose \(v_0<l<h_0<T-v_0\). Write \(g=f'\) for a smooth bump of unit integral in \((l,h_0)\), with \(f\) its primitive zero to the left. Let \(P(s)=(s-s_0)^8\) with arbitrary real \(s_0\). Choose two smooth functions \(F,H\) with the following tails.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Function & Left range & Right range\\
+\midrule
+\(F(s)\) & \(0\) for \(s\le -u_0\) & \(P(s)\) for \(s\ge\min(T-w_0,l)\)\\
+\(H(s)\) & \(0\) for \(s\le\max(w_0,h_0)\) & \(-P(s)\) for \(s\ge T+u_0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both transition intervals have positive length. The functions can be obtained by multiplying the polynomial by smooth steps. In particular \(F+H=P\) on the support of \(g\). Define
+\begin{align}
+ w_A &=\eta(r)\, H_4\!\left[\frac{F(D-r)+H(D+r)}{r}\right],\label{eq:quartic}\\
+ w_B &=\lambda(r)\,\frac{f(D-r)-f(D+r)}{r}.\nonumber
+\end{align}
+The order in \eqref{eq:quartic} matters. Apply \(H_4\) to the free wave before multiplying by the cutoff. Neither \(F\) nor \(H\) separately has a compact future tail.
+
+For \(D\le 0\) and \(u_0\le r\le w_0\), both terms in the numerator of \(w_A\) vanish. For \(D\ge T\), put \(t'=D-s_0\). The uncut quotient is
+\[
+         -16\left((t')^7+7(t')^5 r^2+7(t')^3 r^4+t'r^6\right).
+\]
+It is annihilated by \(H_4\). Meanwhile the two steps in \(w_B\) agree outside the time interval throughout \(r\le v_0\). Regularity at zero follows from
+\[
+ \frac{f(D-r)-f(D+r)}{r}
+       =-2\int_{S^2} g(D-n\cdot x)\frac{\dd\Omega}{4\pi}.
+\]
+Thus both potentials are smooth and compact in spacetime. Their wave operators have support only in the assigned ramps. In particular the free wave on the middle shell can be nonzero during the protocol while all final radiation vanishes.
+
+\subsection{The pairing and its timing tolerance}
+
+Use \eqref{eq:axphase}. The outer ramp is outside the support of \(w_B\). As in Section~\ref{sec:cover}, the inner source can be evaluated by restoring the uncut wave at the origin. Distributionally,
+\[
+ \Boxw H_4\!\left[\frac{F(D-r)+H(D+r)}r\right]
+           =4\pi(F+H)(D) H_4\delta^3(x).
+\]
+Both signs of the radial time shift give the same source sign. Although the separate functions have polynomial tails, the restored field on the inner ball vanishes for sufficiently early and late times by the same cancellation as before. The cutoff correction is compact there. Applying \(H_4\cD\) to \(w_B\) at zero gives
+\[
+     -2 g^{(8)}(D)\int_{-1}^1 P_4(\mu)(1-\mu^2)^2\frac{\dd\mu}2
+       =-\frac{16}{315}g^{(8)}(D).
+\]
+Consequently for unit numerical amplitudes
+\begin{equation}
+ \frac{\chi}{\pi^2G}
+ =-\frac{256}{315}\int (F+H)(D)\,g^{(8)}(D)\dd D
+ =-\frac{256}{315}\,8!=-32768 . \label{eq:plateau}
+\end{equation}
+The last equality uses eight integrations by parts. Changing the two source amplitudes multiplies this value by their product. In particular one may avoid any accidental multiple of \(2\pi\). This completes the proof of Theorem 2.
+
+The same mixed phase persists \emph{exactly} for every shift of the middle pulse for which the translated bump stays in the polynomial interval. Only the degree-eight leading coefficient enters. All supports must still fit the experiment if its duration is to be kept fixed. A common shift of the two \(A\) ramps also preserves silence. Independent shifts of those ramps generally break silence. With the middle pulse intact, the outer ramp still contributes zero to the phase since \(w_B\) vanishes there. These are separate timing tests.
+
+\begin{center}
+\parttitle{TWO NECESSARY TIME WINDOWS \quad / \quad \(T=24\)}
+\smallskip
+\begingroup
+\sffamily\small\setlength{\unitlength}{1pt}
+\begin{picture}(434,227)
+\put(10,206){\textbf{Inside \(B\)'s cavity}}
+\put(207,206){\textbf{Between the pieces of \(A\)}}
+\put(10,189){\footnotesize Test point at the origin}
+\put(207,189){\footnotesize Test point at radius \(14\)}
+\linethickness{.6pt}
+\color{hair}
+\put(70,25){\line(1,0){48}}\put(70,169){\line(1,0){48}}
+\put(70,25){\line(0,1){144}}
+\put(246,25){\line(1,0){120}}\put(246,169){\line(1,0){120}}
+\put(306,25){\line(0,1){144}}
+\color{quiet}
+\put(123,24){\makebox(0,0)[l]{\footnotesize \(0\)}}\put(123,168){\makebox(0,0)[l]{\footnotesize \(24\)}}
+\put(372,24){\makebox(0,0)[l]{\footnotesize \(0\)}}\put(372,168){\makebox(0,0)[l]{\footnotesize \(24\)}}
+\put(118,25){\line(0,1){144}}
+\put(246,25){\line(0,1){144}}\put(366,25){\line(0,1){144}}
+\put(70,10){\makebox(0,0){\footnotesize \(0\)}}\put(118,10){\makebox(0,0){\footnotesize \(b=8\)}}
+\put(246,10){\makebox(0,0){\footnotesize \(a=4\)}}\put(306,10){\makebox(0,0){\footnotesize \(14\)}}
+\put(366,10){\makebox(0,0){\footnotesize \(c=24\)}}
+\linethickness{1pt}\color{ink}
+\put(118,25){\line(-1,1){48}}\put(118,169){\line(-1,-1){48}}
+\put(246,25){\line(1,1){60}}\put(366,25){\line(-1,1){60}}
+\put(246,169){\line(1,-1){60}}\put(366,169){\line(-1,-1){60}}
+\color{jade}\linethickness{4pt}
+\put(70,73){\line(0,1){48}}\put(306,85){\line(0,1){24}}
+\put(61,96){\makebox(0,0)[r]{\footnotesize \(8<D<16\)}}
+\linethickness{.45pt}\put(310,97){\line(1,0){59}}
+\put(372,96){\makebox(0,0)[l]{\footnotesize \(10<D<14\)}}
+\end{picture}
+\endgroup
+\end{center}
+{\small\color{quiet}Time \(D\) increases upward. Radius increases to the right. Dark lines are the earliest arrival from a source boundary and the latest departure to it. Green marks the interval common to both causal requirements at the indicated point. Closing either interval kills the phase by continuation. An open interval alone does not construct a source. Section~\ref{sec:quiet} uses these radii.\par}

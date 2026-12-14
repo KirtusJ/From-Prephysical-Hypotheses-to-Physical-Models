@@ -1,0 +1,116 @@
+\section{The two records and the field}\label{sec:gmodel}
+
+\parttitle{GIVENS AND STIPULATIONS \quad / \quad LINEARIZED MODEL}
+A record here means a logical degree of freedom with two orthogonal states. An observer could read their sign. No observer makes that measurement during the interaction. We use the basis \(s,t\in\{-1,+1\}\) of two records, one per party. The signs remain unchanged. Their superpositions need not.
+
+Assume flat \(3+1\) dimensional spacetime, signature \((-+++)\), units \(c_{\rm light}=\hbar=1\) and positive Newton coupling \(G\). Time is a chosen inertial coordinate. Work at linear order in the gravitational field with the quadratic free action. Retain the phase and decoherence of the resulting linear source problem exactly. No extra direct interaction between the parties is allowed.
+
+For each sign a party prescribes a real symmetric stress tensor, including any compensators needed for conservation. Call the plus-minus \emph{differences} \(A,B\). In the main theorems they are \(C^\infty\), supported in \([0,T]\) times disjoint compact spatial sets, and obey
+\[
+  \da_\mu A^{\mu\nu}=\da_\mu B^{\mu\nu}=0 .
+\]
+The varying source is \((sA+tB)/2\). A sign-independent background is subtracted, including its common field. Linear cross terms with it give at most single-party phases. The model has no claim to prepare a factorized vacuum of the full interacting theory. It stipulates vacuum for the free radiative fluctuations. A material realization of the tensors is a further question.
+
+\subsection{Two costs of a source}
+
+Write \(D=x^0\) for time when needed to distinguish it from the sign \(t\). Use the Fourier transform
+\[
+ \widehat A(\omega,k)=\int e^{\im(\omega x^0-k\cdot x)}A(x^0,x)\dd x^0\dd^3x.
+\]
+For a unit vector \(n\), project both spatial indices onto \(n^\perp\) and remove the trace within that plane. Call the result \(\TT_n\). Two real, Frobenius-orthonormal polarization tensors span this image. With the usual free-field coefficient \(\sqrt{32\pi G}\), choose the displacement of one polarization to be
+\[
+ \alpha_{A,\lambda}(k)=
+ \frac{\im\sqrt{32\pi G}}{2(2\pi)^{3/2}\sqrt{2|k|}}\,
+ e_\lambda(k):\widehat A(|k|,k).
+\]
+The common choice of complex phase for both displacements is immaterial. In the associated one-particle Hilbert space, set
+\begin{align}
+ N_A&=\norm{\alpha_A}^2
+ =\frac{G}{2\pi^2}\int_0^\infty\omega\dd\omega\int_{S^2}
+      \norm{\TT_n\widehat A(\omega,\omega n)}_F^2\dd\Omega,\label{eq:norm}\\
+ h+\im\xi&=\br{\alpha_A,\alpha_B},\qquad \nu=\sqrt{N_A N_B}.
+\end{align}
+The inner product is linear in its second slot. \(N_A\) is the squared distance between the field displacements of the two alternatives of \(A\). It is the graviton number of the \emph{difference source}. Subtracting the graviton numbers of the individual paths would give a different observable \cite{matsui}. A source will be called silent if this squared distance is zero. When both are silent, all four outgoing fields coincide.
+
+Define the bilinear contraction and the real wave operator by
+\[
+ C(P,Q)=P^{\mu\nu}Q_{\mu\nu}
+   -\tfrac12(\tr_\eta P)(\tr_\eta Q),\qquad
+ \Boxw=\da_0^2-\Delta .
+\]
+In harmonic gauge \(h_{\rm ret}[P]_{\mu\nu}=16\pi G\,\Gret *
+(P_{\mu\nu}-\eta_{\mu\nu}\tr_\eta P/2)\), where
+\(\Gret(D,x)=\delta(D-|x|)/(4\pi|x|)\).
+Use the analogous advanced solution and their mean \(h_{\rm sym}\).
+The single-source action on shell is \(\tfrac14\int P^{\mu\nu}h_{\rm ret}[P]_{\mu\nu}\dd^4x\). The factor \(1/4\) includes the \(1/2\) source coupling and the second \(1/2\) from solving a quadratic action. Our controlled phase is its mixed difference over the four signs. Reciprocity gives
+\begin{align}
+ \chi &=\tfrac12\int A^{\mu\nu} h_{\rm sym}[B]_{\mu\nu}\dd^4x \label{eq:phase}\\
+ &=2G\int\frac{\dd D\dd^3x\dd^3y}{r}
+ C\left(A(D,x),\frac{B(D-r,y)+B(D+r,y)}2\right),\quad r=|y-x|.\nonumber
+\end{align}
+This formula includes the constraint part of the exchange. For example, the same density at each site with negligible spatial stress gives the Newton factor \(G/r\) in the static integrand. Cutting off a stationary density in time without a conserving current would violate our hypotheses. Compare the retarded-action analysis in \cite{ret}.
+
+The parameter \(\chi\) is real and unwrapped. Only its value modulo \(2\pi\) matters up to local phases. Strict separation \(r\ge T\) kills \(\chi\). The advanced term expresses the second ordering of the two retarded couplings. It does not prescribe an advanced signal.
+
+\subsection{What counts as entanglement here}
+
+For the product of the equal positive superpositions, discard the whole field at the end. The four field vectors, after dropping common and local phases, are
+\[
+ \ee^{\im st\chi/4}\left|\frac{s\alpha_A+t\alpha_B}{2}\right\rangle.
+\]
+They determine the final two-record density matrix by the coherent-state overlap
+\(\langle v|u\rangle=\exp[-\norm{u-v}^2/2+\im\ii\br{v,u}]\).
+This is the Gaussian solution of a commuting source coupling. The commutator of linear free fields is a scalar, so the time-ordered exponential ends at its displacement and second-order phase. Section~\ref{sec:clocks} checks the action convention directly in a quantized tidal model.
+
+Put \(a_0=\ee^{-N_A/2}, b_0=\ee^{-N_B/2}\),
+\(d_\pm=a_0b_0\ee^{\mp h}\), \(p=b_0\ee^{\im(\chi+\xi)/2}\),
+\(q=a_0\ee^{\im(\chi-\xi)/2}\). In order \(++,+-,-+,--\),
+\[
+ 4\rho=
+ \begin{pmatrix}
+ 1 & p & q & d_+\\
+ p^* & 1 & d_- & q^*\\
+ q^* & d_- & 1 & p^*\\
+ d_+ & q & p & 1
+ \end{pmatrix}.
+\]
+Transpose the second record. The two eigenspaces of simultaneous sign flip give two \(2\times2\) blocks. For parity \(\sigma=\pm1\) the diagonals are \(1+\sigma d_-\) and \(1+\sigma d_+\), both nonnegative because \(|h|\le\nu\le(N_A+N_B)/2\). Their determinants are
+\[
+ (1-a_0^2)(1-b_0^2)\ \pm\ 2a_0b_0(\cosh h-\cos\chi).
+\]
+Consequently the state has negative partial transpose, and is entangled, exactly when
+\begin{equation}
+ \cosh h-\cos\chi > 2\sinh(N_A/2)\sinh(N_B/2).
+ \label{eq:ppt}
+\end{equation}
+We use the two-qubit separability criterion \cite{peres,hor}. The imaginary part \(\xi\) cancels. Related scalar-field results are discussed in \cite{his}. Any pure product of two binary inputs is obtained by local diagonal filtering of the calculation above, with a rank loss if a label has zero weight. Thus the equal-input test decides whether \emph{some} separable input entangles. Local reference systems merely enlarge the orthogonal sign subspaces in that argument.
+
+The strict inequality
+\begin{equation}
+                \chi^2+h^2>N_A N_B \label{eq:weak}
+\end{equation}
+is necessary at any intensity and sufficient at sufficiently weak common scaling of \(A,B\). For necessity use
+\(2\sinh(N_A/2)\sinh(N_B/2)\ge\cosh\nu-1\)
+by Cauchy--Schwarz on the positive series for \(\sinh\).
+Then \(1-\cos\chi\le\chi^2/2\) and
+\(\cosh\nu-\cosh h\ge(\nu^2-h^2)/2\).
+For sufficiency scale both sources by \(\sqrt x\). All of \(N_A,N_B,h,\chi\) scale by \(x\), so expansion through \(x^2\) decides a strict margin. In the silent case the output is pure and \(\chi=\pi\) gives a maximally entangled pair.
+
+\subsection{What can be read off the records alone?}\label{sec:visibility}
+
+In the equal-input experiment let \(z_{ij}=4\rho_{ij}\) in the stated order. An unknown diagonal phase at each party could shift the phases of \(p\) and \(q\). The following product cancels both of them, provided each reconstructed matrix describes a fixed channel.
+\begin{equation}
+       \frac{z_{12}z_{13}\overline{z_{14}}}
+            {|z_{12}z_{13}z_{14}|}=\ee^{\im\chi}.
+       \label{eq:closure}
+\end{equation}
+In fact \(p q=a_0 b_0\ee^{\im\chi}\), while the phase of \(z_{14}\) acquires exactly the sum of the two local shifts. This cancels the unknown \(\xi\) as well. In contrast, a phase difference from just one party contains the combination \(\chi-\xi\) or \(\chi+\xi\). Equation~\eqref{eq:closure} recovers no winding number.
+
+If the only extra channels are independent local sign dephasings, they multiply the two single flips by complex contractions and the double flip by their product. The normalized product is still exact for nonzero entries. Moreover
+\[
+       h=\tfrac12\log\frac{|z_{23}|}{|z_{14}|},
+       \quad N_A\le -2\log|z_{13}|,\qquad N_B\le -2\log|z_{12}|.
+\]
+The last two bounds are equalities without extra dephasing. Nonlocal phase errors, correlated dephasing or a change in the input invalidate this simple interpretation.
+
+For a complex estimate \(\widehat z\) with certified disk error \(\delta<|\widehat z|\), the phase uncertainty is at most \(\arcsin(\delta/|\widehat z|)\) by tangency. Add the three angle errors for \eqref{eq:closure}. Use \(|\widehat z|-\delta\) for a lower visibility bound in the cost inequalities. A disk containing zero gives no such phase guarantee. This is a deterministic propagation of supplied errors. Distributions of actual detector errors require separate calibration.

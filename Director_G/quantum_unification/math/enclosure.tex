@@ -1,0 +1,72 @@
+\clearpage
+\section{Which spatial arrangements permit a silent phase?}\label{sec:cover}
+
+Assume each party can use finitely many components. Each component is the compact closure of a bounded connected smooth domain in \(\RR^3\). All components, even those of the same party, are pairwise disjoint. An unused region may be left empty. On different components of the same party the same logical sign may have been encoded coherently in advance.
+
+The inverse-source literature already studies radiating and nonradiating parts, including weak gravitational sources \cite{mz}. Here the additional question is which pairs of allowed regions can retain a particular quantum phase after both outgoing displacements vanish.
+
+A cavity of \(K\) is a bounded connected component of \(\RR^3\setminus K\). Write \(L\prec K\) if \(L\) lies in a cavity of \(K\). The fill \(F_K\) is the union of \(K\) with all its cavities. A passage through a solid torus leading to the outside is part of the exterior.
+
+\turn{Theorem 1. Alternating enclosures}
+For some finite duration there exist two silent, conserved differences with a nonzero controlled phase if and only if there are three components
+\[
+             K_1\prec K_2\prec K_3
+\]
+owned, in order, by \(A,B,A\) or \(B,A,B\). The phase can be tuned by scaling the sources.
+
+This excludes two connected regions, even if one encloses the other. It also excludes two linked solid tori and the case where each party encloses a piece of the other in a separate, disconnected arrangement. The existence assertion allows pulses of arbitrary amplitude within the linear model. An arbitrarily small nonzero phase suffices for the theorem.
+
+\subsection{An exterior lemma without a static loophole}
+
+Let \(P\) be a silent difference. Its retarded and advanced linearized Riemann tensors agree. To see this, the Fourier transform of \(\Gret-\Gadv\) is proportional to \(\operatorname{sgn}(\omega)\delta(|k|^2-\omega^2)\). This is a locally finite cone measure. At every nonzero null momentum conservation and a zero transverse traceless part make the trace-reversed source a pure gauge.
+
+In detail, choose \(k/\omega=e_3\). Then \(P^{0\nu}=P^{3\nu}\) in Fourier space. With \(P^{11}=P^{22}\) and \(P^{12}=0\), the reversed covariant tensor has vanishing \(1,2\) block and annihilates pairs of vectors in the null covector's kernel, including its longitudinal null direction. Thus it has form \(k_\mu v_\nu+v_\mu k_\nu\) with the four-covector \(k_\mu=(-\omega,k)\). The linearized curvature kills it. The vertex of the cone has measure zero. Compact time support rules out an independent delta distribution at zero frequency.
+
+Write \(\cR[P]\) for the common curvature. It vanishes before \(0\) by retardation and after \(T\) by advancement. Finite propagation bounds its spatial support. In any connected component of the spatial complement of the source its time Fourier transform solves the homogeneous Helmholtz equation, component by component. Those functions are real analytic in the spatial coordinates. One quick proof extends a solution \(v\) at frequency \(\omega\) by \(v(x)\ee^{\omega u}\) in an extra coordinate \(u\). The extension is harmonic, so the Poisson formula gives analyticity. On the unbounded exterior the transform vanishes on an open set near infinity. It therefore vanishes throughout that exterior at every frequency, including zero.
+
+There is no remaining phase there from loops around a handle. Globally set \(h_{0\mu}=0\) for the retarded metric perturbation by a gauge transformation zero in the past. First integrate \(\da_0 v_0=h_{00}/2\). Next integrate \(\da_0 v_i=h_{0i}-\da_i v_0\). Subtract the symmetrized gradient \(\da_\mu v_\nu+\da_\nu v_\mu\). In this gauge
+\[
+                   \cR_{0i0j}=-\tfrac12\da_0^2 h_{ij}.
+\]
+Where the curvature vanishes for all time, so does the transformed perturbation. Compact conserved sources pair to zero with every such gauge difference by integration by parts. Retarded and advanced pairings also agree, since their difference is flat on all of spacetime and is pure gauge there. For this last statement one can integrate the closed linearized connection one-forms on \(\RR^4\), then integrate the resulting symmetric gradient potential. Equivalently, contract the null-cone difference directly against the second conserved source.
+
+\subsection{From one exterior to many}
+
+For disjoint connected components \(K,L\), their fills are disjoint or one lies inside a cavity of the other. To check this, if \(L\) lies in a cavity \(U\) of \(K\), the connected unbounded set \(\RR^3\setminus U\) avoids \(L\). It includes \(K\), the exterior and every other cavity, each complement component adjoining \(K\). Hence \(F_L\subset U\). If \(K,L\) each lie in the other's exterior, each cavity of one adjoins that same exterior of the other and is disjoint from the other component, so the fills are disjoint. Mutual enclosure is impossible. In particular, the ancestors of a component are ordered.
+
+For a single party group the pieces under the maximal fills of that party. The complement of these finitely many disjoint maximal fills is connected. For example, in the one-point compactification each fill has zero second cohomology by Alexander duality \cite{hatcher}, as its exterior is connected. Their finite disjoint union also has zero second cohomology. Apply duality again and remove the point at infinity in the open three-manifold. Smooth boundaries ensure local contractibility.
+
+Each group separately has a compact retarded curvature agreeing with its advanced one. Indeed, multiply the full curvature by a smooth spatial cutoff equal to one on its maximal fill, zero on the others and changing only in the vanishing exterior. The wave equation for the curvature has a local linear differential operator on the source as its right side. The cutoff derivatives contribute zero. The result solves the equation for precisely that group and vanishes in both the past and the future. Uniqueness for the wave equation proves the claim. Stress conservation also restricts to each group since there are positive gaps.
+
+Now expand the phase as a sum over pairs of maximal groups. If a term is nonzero, a source component of each group must lie in the other group's fill, by the exterior lemma and reciprocity. For maximal components \(i\) of \(A\) and \(j\) of \(B\), suppose \(j\prec i\). There must then be an \(A\) component \(k\prec j\). If \(i\prec j\) reverse the roles. This proves necessity.
+
+\subsection{A source family that sees the cavities}
+
+For a real scalar potential \(Q\), define a symmetric tensor \(S[Q]\) by
+\begin{equation}
+ S^{00}=\da_z^2 Q,\qquad S^{0z}=S^{z0}=-\da_0\da_z Q,\qquad
+ S^{zz}=\da_0^2 Q, \label{eq:axial}
+\end{equation}
+with the remaining components zero. Mixed derivatives give conservation. The integrals of its energy and momentum densities vanish. Put \(Q_X=\Boxw w_X\) for compact smooth \(w_X\). This makes \(S[Q_X]\) silent because \(\widehat Q_X\) vanishes on the light cone. In Fourier space the bilinear exchange numerator for two such axial tensors is
+\(\tfrac12(k_z^2-\omega^2)^2\widehat Q_A\widehat Q_B\)
+with opposite transform arguments. Since the symmetric Green operator inverts \(\Boxw\) on compact functions, \eqref{eq:phase} gives
+\begin{equation}
+ \chi=4\pi G\int Q_A\,\cD w_B\dd^4x,\qquad
+             \cD=(\da_0^2-\da_z^2)^2. \label{eq:axphase}
+\end{equation}
+This formula remains valid for arbitrary compact smooth \(Q_A\) if \(Q_B=\Boxw w_B\). All stress and potential factors in the displays can be multiplied by dimensional amplitudes. We fix a length unit and suppress those factors until Section~\ref{sec:clocks}.
+
+Suppose \(K_1\prec K_2\prec K_3\) with ownership \(A,B,A\). Put the origin inside \(K_1\). Choose \(f\in C_c^\infty(\RR)\) real and nonzero. Use two smooth spatial cutoffs \(\lambda_2,\lambda_3\). Each equals one throughout the relevant cavity of its component and zero in the exterior, changing only in the interior of that component. Such cutoffs exist by the boundary collars. Choose a radial ramp \(\eta\) from zero to one within a small ball in \(K_1\), zero on a neighborhood of the origin. Write \(r=|x|\) here. Set
+\begin{align}
+ w_A &=\lambda_3(x)\eta(r)\, f(D-r)/r,\nonumber\\
+ w_B &=\lambda_2(x)\,[f'(D-r)-f'(D+r)]/r .\label{eq:simple}
+\end{align}
+The second quotient is regular at zero by the even Taylor expansion, or by writing it as a spherical mean of \( -2 f''(D-n\cdot x)\). Both free radial waves solve the homogeneous equation away from the cutoffs, with the first wave removed near its singularity. Thus the only sources are where the ramps change. A common time translation puts them in a finite positive interval.
+
+Only the inner ramp contributes to \eqref{eq:axphase}. Inside \(K_2\)'s cavity we may compute its pairing using \(4\pi f(D)\delta^3(x)\) in place of \(Q_{A,\rm in}\). The difference is the wave operator on the compact distribution \((\eta-1)f(D-r)/r\), paired with a homogeneous solution. This use of a point distribution is an identity for the smooth ramp. It does not require a pointlike apparatus.
+
+The angular mean of \((1-n_z^2)^2\) is \(8/15\). At the center \(\cD w_B=-(16/15)f^{(6)}\). Three integrations by parts now give
+\[
+         \chi=\frac{256\pi^2G}{15}\int_\RR (f'''(D))^2\dd D >0 .
+\]
+This proves sufficiency and Theorem 1. The construction works for irregular shells, since the cutoff regions themselves need no spherical symmetry. The time cost of this first construction need not be optimal.

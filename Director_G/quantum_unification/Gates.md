@@ -1,6 +1,6 @@
 # What changes in the program map
 
-Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q2.A. The working map here is an overlay. It does not change the issued edition.
+Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q3.A. The working map here is an overlay. It does not change the issued edition.
 
 | Gate | What this investigation contributes | What would still be needed |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Read alongside the [director's map](../ontology_gate_map.json) and the [program 
 | P5 · probability | Count and wave ambiguity, calibrated finite test | Selection of the applicable law and the meaning of an outcome |
 | P6 · composition | Product columns, whole-history dependence and a one-cut simulation | Origin and limits of tensor indexing and separate controls |
 | P7 · dynamics | [Conditional controllability](math/access.tex) and sequential limits | A single law specifying the actual interactions |
-| P8 · clocks and geometry | The controller has even been given the time for free | Derive physical clocks, separation and dynamical geometry |
+| P8 · clocks and geometry | [Finite autonomous clocks on a fixed background](math/clockfield.tex) | Derive physical clocks, separation and dynamical geometry |
 | P9 · classical mechanics | A distinction between table and running memory | Stable records, classical phase space, forces and paths |
 | P10 · quantitative limit | [Finite errors](math/finite.tex) and gate approximation | Scale-dependent physical error and continuum control |
 | P11 · empirical | [Two deposited datasets](math/bell.tex) and an identification limit | Independent physical mapping of the proposed controls |
@@ -21,3 +21,9 @@ Read alongside the [director's map](../ontology_gate_map.json) and the [program 
 ### Q2.A
 
 The [delayed readout comparison](math/recordtests.tex) addresses P6, P7 and P10. The physical partition matters. The same one-bit interface can require an unbounded classical alphabet or admit a fixed eight-bit alphabet. A floor on trace-normalized eigenvalues changes what an exact experiment can distinguish. No constraint has been derived on the actual controls, locality, Hamiltonian, clocks or gravitational response of the apparatus. The next question concerns a common dynamics of the controller, matter and geometry.
+
+### Q3.A
+
+P3, P6–P8 and P10 meet in a single conditional question. Fix a background, two coherently controlled records and a free spin-two field. Ask the same degrees of freedom to carry a phase and return to a common field state. Conservation, topology and available time decide that compatibility in the stated settings. A finite-clock approximation gives a time-independent Hamiltonian for the strict entangling examples. It still imports a field, localization, initial entanglement within a party if that party is distributed, the interaction, a vacuum and a measurement rule.
+
+For P11 there is an [observable rejection test](math/gravlimits.tex) with synthetic data and an explicit alternative channel. Its source budget and complete visibility model require independent validation. For P12, neither a self-gravitating clock nor an origin for quantum states and probabilities follows from this comparison. A separate test is whether the classical simulation of the propagating part survives a larger readout space.

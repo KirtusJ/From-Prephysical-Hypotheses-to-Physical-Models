@@ -32,7 +32,15 @@ modules={
 'ThreePlanes':'spectral_guard focus_trace focus_floor focus_flag bright bright_average bright_total',
 'QutritCover':'overlap_floor qutrit_angle mass_ratio trial_three trial_four fallback_balance',
 'QutritSpread':'determinant straddling bounds tangent mixing total_spread',
-'ThresholdLaw':'exchange triangle low middle high radial adjust'}
+'ThresholdLaw':'exchange triangle low middle high radial adjust',
+'FluxTensor':'columns flux plus_bound minus_bound',
+'FluxCost':'charge lower_core local_bound trial_cone sharp',
+'FieldCross':'null_pair axial contact shell transverse directions block_low block_high',
+'Enclosure':'alternate alternating_triple',
+'TidalWindow':'timing tail harmonic angular monopole hexadecapole',
+'TidalMoment':'shifted plateau',
+'WeightedTail':'fill order',
+'Visibility':'spin_squares crossed low_bound witness_bound filter loop'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

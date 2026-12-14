@@ -1,0 +1,63 @@
+\clearpage
+\section{A numerical distinction with a controlled sign}\label{sec:example}
+
+Large derivative orders are unnecessary to see why a ratio alone does not decide a finite-strength experiment. Use the axial pulses with no filter, unit duration, point limit in space and \(q_0(D)=D^3(1-D)^3\) on \([0,1]\), zero outside. Separate the two sites in the axial direction by \(r>0\). The example fixes a pulse profile. Its numerical distances are not universal propagation speeds.
+
+Let \(C_0(r)=\int q_0(D)q_0(D+r)\dd D\), even and supported in \([-1,1]\). For \(0\le r\le1\) write \(C_0(r)=p(r)\), where
+\[
+ p(r)=\frac{(1-r)^7}{60060}
+       (5+35r+101r^2+147r^3+101r^4+35r^5+5r^6).
+\]
+Define \(S_0(r)=\pi^{-1}\operatorname{pv}\int_{-1}^1 C_0(y)/(r-y)\dd y\).
+With \(\mathcal L f=3f-3r f'+r^2 f''\), the answer for unit amplitude is
+\begin{equation}
+      N=N_A=N_B=\frac{4G}{5\pi},\qquad
+      \chi=\frac{8G}{r^5}\mathcal L C_0,\qquad
+      h=\frac{8G}{r^5}\mathcal L S_0 . \label{eq:profile}
+\end{equation}
+
+To check \(\chi\), apply \eqref{eq:ratio} with the polynomial factor replaced by one and use cosine inversion. For \(h\), the angular integral in \eqref{eq:norm} reduces to
+\[
+ \int_{-1}^1(1-\mu^2)^2\cos(v\mu)\dd\mu
+   =16[(3-v^2)\sin v-3v\cos v]/v^5 .
+\]
+Sine inversion with \(\pi^{-1}|\widehat q_0|^2\) gives \(S_0\). This follows by inserting a positive exponential regulator, integrating the sine and taking the principal value limit. For \(N\), the remaining spectral moment is
+\[
+ \int_0^\infty \omega^5|\widehat q_0|^2\dd\omega
+   =-\int_0^1\!\!\int_0^1 q_0'''(s)q_0'''(t)\log|s-t|\dd t\dd s
+   =\tfrac32 .
+\]
+Indeed \(q_0'''\) has zero integral. In the regulated cosine integral with measure \(\dd\omega/\omega\) subtract the cosine at unit separation. Its limit is the displayed logarithm, by the elementary integrated exponential. The regulated kernel on the unit square is bounded by \(-\log|s-t|\). Each triangle reduces to polynomial and logarithmic moments by \(t=sv\) or its reflection.
+
+\subsection{A crossing that depends on the intensity}
+
+Rescale the pair together. Write \(x=\chi/N,\ y=h/N\), which stay fixed. At \(r=0.41\) the rational enclosures give
+\[
+        x=0.951842814332468\ldots,\qquad y=0.355094725001740\ldots .
+\]
+Thus \(x\) alone is below one while \(x^2+y^2-1=0.0320970069204\ldots>0\). The exact weak-signal test succeeds. At \(N=1\) the margin in \eqref{eq:ppt} equals
+\(\cosh y-\cos x-\cosh 1+1=-0.0595523720178\ldots\). The same geometry and profile now give a separable state. Correlated vacuum noise and finite strength both matter.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Last crossing on \(2/5\le r\le1\) & Lower endpoint & Upper endpoint\\
+\midrule
+Strict weak margin & 0.41140765813074 & 0.41140765813075\\
+\(N=1\) margin & 0.40439147855365 & 0.40439147855366\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signs are positive at the lower endpoints and negative at the upper endpoints. There is no entanglement for \(r\ge1\) since \(\chi=0\). At shorter ranges, a large finite phase can wrap around. We make no global monotonicity claim for that regime.
+
+\subsection{How the last crossings are certified}
+
+The script \texttt{checks/roundtrip.py} forms \(p\) by convolution. For \(\pi S_0\) it subtracts \(p(r)\) and \(p(-r)\) at the two polynomial poles. The two logarithms left over are
+\[
+          L_1=\log(r/(1-r)),\qquad L_2=\log((1+r)/r).
+\]
+Polynomial division and differentiation give \(x=10\pi A/r^5\) and \(y=10[Y+A(r)L_1+A(-r)L_2]/r^5\), where \(A=\mathcal Lp\) and \(Y\) is polynomial. The code reconstructs all coefficients before testing signs. Put \(D=rA'-5A\), so \(r^6 x'=10\pi D\). The factorization of \(D\) is \(-(1-r)^4\) times a polynomial with positive coefficients. In \(r^6 y'/10\) the terms multiplying the logs are \(D(r),D(-r)\). Both are nonpositive on the test interval. The latter sign is checked in a Bernstein basis.
+
+A polynomial upper bound on the derivative follows by replacing each log by a lower bound. Use 22 series terms for \(\log r\) in \(1-r\) and for \(-\log(1-r)\) in \(r\), bounding the negative tail of the former by \((1-r)^{23}/(23\cdot0.4)\). For \(L_2\) use \(\log 2+\sum_{k=1}^{22}(1-2^{-k})(1-r)^k/k\) with a lower series for \(\log 2\). All Bernstein coefficients of the resulting upper bound on each of six equal subintervals are strictly negative. This suffices because Bernstein basis functions are nonnegative and sum to one. Continuity at \(r=1\) and the positive lower enclosure for \(y(1)\) now give positivity throughout. Since \(0\le x<2\) there, both margins strictly decrease.
+
+For endpoint decisions the script uses the series for twice the inverse hyperbolic tangent of \((w-1)/(w+1)\) to enclose \(\log w\), Machin's arctangent identity for \(\pi\) and Taylor bounds for the cosine and hyperbolic cosine. Every truncation has a rational remainder bound. Brackets apply to the specified limit profile. Strict test signs persist in some neighborhood under smooth temporal approximation and small radial smearing, by weighted spectral convergence. The tabulated endpoints need not be the endpoints after those changes.

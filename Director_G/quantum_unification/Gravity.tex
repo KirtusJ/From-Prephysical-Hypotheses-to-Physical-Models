@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162F3C}
+\definecolor{jade}{HTML}{006959}
+\definecolor{quiet}{HTML}{465D69}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={When can gravity entangle two records and leave no radiation?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}GRAVITY\enspace / \enspace Q3}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Two records and a linear gravitational field}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries Can the field give back everything?\par}
+Imagine encoding one sign on a small device and a second sign on another device. Both signs can be in superposition. A pulse of the gravitational field can correlate them. If different outgoing waves carry different signs, tracing out the waves costs coherence. Can both signs finish entangled with each other while the outgoing waves carry \emph{no} information about either sign?
+
+\textbf{For two ordinary separated laboratories, no.} In the model below, both sources are smooth, conserved and have a finite time to act. If the outgoing waves coincide exactly, the two signs cannot acquire a controlled phase. Small radiation gives a quantitative bound, with an exponent set by the travel time divided by the duration. The bound needs a source budget.
+
+\textbf{For a distributed record, yes.} Suppose one bit was coherently encoded in two places before the experiment. Put one place in the cavity of the other party's shell, and place a second shell of the first party around both. Either ordering of the parties works. For fixed regions of the regularity specified below, this alternating nesting is necessary and sufficient when the duration may be chosen.
+
+\parttitle{CONCENTRIC REGIONS \quad / \quad SPEED OF LIGHT SET TO ONE}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Inner ball & Middle shell & Outer shell\\
+\(A:\ r\le a\) & \(B:\ b\le r\le R\) & \(A:\ c\le r\le C\)\\
+\midrule
+\multicolumn{3}{@{}l@{}}{A nonzero phase with no final radiation is possible exactly for}\\[2pt]
+\multicolumn{3}{c}{\(\displaystyle T>\max\{2b,\ c-a\}.\)}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The central cavity's full diameter matters. Looking only at the distance from the inner ball to the shell misses this obstruction.
+
+\textbf{A quantitative test.} For laboratories on opposite sides of a gap, a fixed budget and duration leave a strict gap to a Bell pair. At twice the gap's light travel time and a dimensionless phase budget of four, the concurrence cannot reach \(0.805\). Section~\ref{sec:gap} gives the bound. Section~\ref{sec:limits} exhibits three synthetic coherence values that the model cannot explain even allowing small errors.
+
+\textbf{Scope.} These are theorems about a prescribed-source model of a free spin-two field on Minkowski space. The field starts in the vacuum. Sources are diagonal in the path labels, and all emitted modes count. A construction with finite internal clocks approximates a subclass of the protocols. It leaves the supports, the interactions, the background spacetime and the quantum law as inputs. There is no experimental claim.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\medskip
+\parttitle{WHICH QUESTION ARE YOU ASKING?}
+\textbf{Did the two records entangle?}\quad Section~\ref{sec:gmodel} gives the test on the reduced state. Section~\ref{sec:visibility} recovers the phase modulo \(2\pi\) from three complex entries even when each side has an unknown phase shift.
+
+\textbf{Could the outgoing fields be identical?}\quad Sections~\ref{sec:cover} and \ref{sec:time} give the geometric and temporal criteria. Section~\ref{sec:quiet} checks the gate a second way and locates the stress responsible for its phase.
+
+\textbf{How close could we get to a Bell pair?}\quad For two laboratories on opposite sides of a gap, start with the radiation interval in Section~\ref{sec:gap}. Sections~\ref{sec:split} and \ref{sec:energy} derive its two costs. Section~\ref{sec:example} gives a case where increasing the amplitude destroys entanglement.
+
+\textbf{What physical input is being supplied?}\quad Section~\ref{sec:clocks} replaces the timed prescription by an autonomous Hamiltonian in a specified family. Section~\ref{sec:limits} explains the remaining apparatus and interpretation problems.
+\clearpage
+\input{math/gravmodel}
+\input{math/enclosure}
+\input{math/spherical}
+\input{math/quietcheck}
+\input{math/split}
+\input{math/budgets}
+\input{math/sharpness}
+\input{math/weakpulse}
+\input{math/clockfield}
+\input{math/gravlimits}
+\input{math/gravrefs}
+\end{document}

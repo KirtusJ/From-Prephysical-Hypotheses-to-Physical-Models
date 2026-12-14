@@ -1,0 +1,108 @@
+\clearpage
+\section{Separated laboratories at small radiation}\label{sec:split}
+
+The exact zero theorem leaves a stability question. Could an exponentially small outgoing wave coexist with a substantial gate? Here the supports admit a separating plane. Rotate and translate so that \(x_3\le0\) on \(A\) and \(y_3\ge d>0\) on \(B\). All expressions refer to this inertial frame.
+
+For a difference \(X\) let
+\[
+  M_X=\int_{\RR^3}\left(\int_\RR \norm{X(D,x)}_F^2\dd D\right)^{1/2}\dd^3 x ,
+  \qquad U_M=\frac{2G}{d}M_A M_B .
+\]
+The Frobenius norm here counts all sixteen spacetime entries with Euclidean signs. Trace reversal is the Householder reflection normal to the matrix of the metric, of squared norm four. Lowering indices preserves this norm. Hence \(|C(P,Q)|\le\norm P_F\norm Q_F\) even for complex arguments. In particular the time Cauchy--Schwarz inequality in \eqref{eq:phase} gives \(|\chi|\le U_M\).
+
+\turn{Theorem 3. A quantitative bound}
+If \(T\le d\), then \(\chi=0\). For \(T>d\) put \(a_*=d/T\) and \(U=U_M\), with the possible improvement of Section~\ref{sec:energy}. In a decomposition \(\chi=P+E\) specified below,
+\begin{align}
+ P^2+h^2&\le\nu^2,\nonumber\\
+ |E|&\le U\min\left(1,\left(\frac{\nu}{a_*U}\right)^{a_*}\right),\label{eq:est}\\
+ |\chi|&\le\min\{U,\ \nu+a_*^{-a_*}\nu^{a_*} U^{1-a_*}\}.\nonumber
+\end{align}
+If \(U=0\), the interaction vanishes. In particular silence of \emph{either} source suffices here. The exponent is sharp for a bound uniform in lateral extent. No optimal prefactor is claimed.
+
+\subsection{The wave spectrum}
+
+Use transverse momentum \(q\in\RR^2\), \(Q=|q|\) and longitudinal momentum \(k\). The Weyl representation \cite{weyl} with the outgoing prescription is
+\[
+ \frac{\ee^{\im|\omega| r}}r
+  =\frac{\im}{2\pi}\int_{\RR^2}
+    \frac{\exp\{\im q\cdot(y-x)_\perp+\im k(y_3-x_3)\}}{k}\dd^2q,\qquad
+ k=\sqrt{\omega^2-Q^2+\im0}.
+\]
+It follows by taking the transverse Fourier transform of the Helmholtz equation with right side \(-4\pi\delta^3\) and matching the derivative jump in the remaining coordinate. Write
+\[
+ F(\omega,q,k)=C\!\left(\widehat A(\omega,(q,k)),\widehat B(-\omega,(-q,-k))\right),\quad
+ D_G=\frac{G}{2\pi^2}.
+\]
+Taking the real part after the symmetric time integral in \eqref{eq:phase} gives
+\begin{equation}
+       \chi=D_G\,\re\int_{\RR^2}\int_\RR\frac{\im F}{k}\dd\omega\dd^2q .
+       \label{eq:weyl}
+\end{equation}
+The square-root singularity at grazing incidence is locally integrable. Rapid time decay controls large real frequencies and the gap gives exponential damping off the propagating cone. The formulas below give absolute bounds before any change that would need a principal value.
+
+For \(Q<|\omega|\), \(k>0\) is real. On this shell conservation makes \(C\) the bilinear product of the two spatial TT parts. In axes along the spatial momentum the two longitudinal rows cancel by conservation. Only
+\((A_{11}-A_{22})(B_{11}-B_{22})/2+2 A_{12}B_{12}\)
+remains. Let \(z_+,z_-\) be the contributions to \(\br{\alpha_A,\alpha_B}\) from momenta with positive and negative third components, respectively. With our transform convention positive frequencies in \eqref{eq:weyl} give \(\overline{z_+}\) before multiplication by \(\im\). Negative frequencies give \(z_-\). Here \(\dd^2q=|\omega k|\dd\Omega\) on the corresponding hemisphere. Therefore
+\[
+          P=\ii(z_+-z_-),\qquad h=\re(z_++z_-),\qquad
+          P^2+h^2=|z_++\overline{z_-}|^2\le\nu^2 .
+\]
+The last step applies Cauchy--Schwarz on each hemisphere and then to the two pairs of norms.
+
+For \(Q>|\omega|\), set \(k=\im\kappa\), \(\kappa>0\). The remaining (evanescent) term is
+\begin{align}
+ E&=\int_0^\infty e(\kappa)\dd\kappa,\nonumber\\
+ e(\kappa)&=D_G\,\re\int_\RR\!\int_0^{2\pi}
+     F\big(\omega,\sqrt{\omega^2+\kappa^2}\,n_\phi,\im\kappa\big)
+         \dd\phi\dd\omega,\label{eq:density}
+\end{align}
+where \(n_\phi\) is a unit transverse vector. The Jacobian \(Q\dd Q=\kappa\dd\kappa\) removes the grazing singularity. The split describes the integral across a chosen plane. It does not define two invariant kinds of graviton.
+
+\subsection{A bound from the real light cone}
+
+We prove the weighted estimate
+\begin{equation}
+       \int_0^\infty |e(\kappa)|\ee^{-(T-d)\kappa}\dd\kappa\le\nu .
+       \label{eq:weighted}
+\end{equation}
+This step has to control all transverse wave numbers and the full arc up to both endpoints. A pointwise continuation estimate with a constant depending on \(q\) would not suffice.
+
+Fix nonzero \(q\). Parametrize the complex shell by
+\[
+      \omega(p)=\tfrac12(p+Q^2/p),\qquad k(p)=\tfrac12(p-Q^2/p).
+\]
+In the open upper half-plane \(|\ii\omega|\le\ii k\). The upper semicircle \(|p|=Q\) gives \(\omega=Q\cos\theta,\ k=\im Q\sin\theta\) with \(|\dd\omega|/\kappa=\dd\theta\). Define
+\[
+        f(p)=p^{-1}\ee^{\im(T-d)k(p)}F(\omega(p),q,k(p)).
+\]
+In the double source integral the imaginary parts contribute at most
+\(\exp(T|\ii\omega|-d\,\ii k)\). The prefactor exponential cancels that growth. Integrating the time dependence by parts any fixed number of times gives rapid decay as \(p\) tends to zero or infinity, uniformly in the closed upper half-plane for fixed \(Q>0\). In these limits \(|\omega|\) tends to infinity. Analyticity in the open half-plane follows by compact support.
+
+\paragraph{Arc comparison.}
+For these functions,
+\[
+ \int_{\text{upper semicircle}} |f(p)|\,|\dd p|
+       \le \tfrac12\int_\RR |f(p)|\dd p .
+\]
+For a proof map the upper half-plane to itself by \(\zeta=(Q+p)/(Q-p)\) and use \(g(\zeta)=f(p(\zeta))p'(\zeta)\). The arc maps to the positive imaginary axis. The integrals of \(|g|\) on the two real rays sum to the original boundary integral. The function \(g\) is bounded at zero, decays as \(O(|\zeta|^{-2})\) at infinity and has continuous boundary values, including the removable boundary limits at \(1,-1\).
+
+On the strip \(w=s+\im\theta,\ 0<\theta<\pi\), the absolute value of the holomorphic function \(\ee^w g(\ee^w)\) is subharmonic. Its integral in \(s\) is convex in \(\theta\). Indeed, in the distributional Laplace inequality use a nonnegative test function of \(\theta\) times a smooth expanding cutoff in \(s\). The term with the second derivative of the cutoff tends to zero by the uniform \(O(\ee^{-|s|})\) tails. Dominated convergence gives the endpoint values. Convexity at \(\theta=\pi/2\) proves the comparison. This is the diameter inequality in half-plane coordinates.
+
+On real \(p\), both signs of \(k\) are covered and \(|\dd p/p|=|\dd\omega/k|\). After integration in \(q\), the positive frequencies count the full real sphere once and the negative frequencies count it once more. The TT product estimate gives
+\[
+       D_G\int_{\RR^2}\!\dd^2q\int_\RR |f(p)|\dd p\le 2\nu .
+\]
+On the arc \(|\dd p|/|p|=\dd\theta\). Integrate the arc comparison over \(q\) and use \eqref{eq:density}. This proves \eqref{eq:weighted}. The excluded \(Q=0\) is a null set.
+
+\subsection{From weighted cost to phase}
+
+Let \(m_X(\omega)=\int\norm{\widehat X_{\rm time}(\omega,x)}_F\dd^3x\), with only time transformed. Minkowski's integral inequality and Parseval give \(\norm{m_X}_2\le\sqrt{2\pi}\,M_X\). Equation~\eqref{eq:density} now yields
+\begin{equation}
+ |e(\kappa)|\le 2\pi D_G \ee^{-d\kappa}\int m_A m_B \dd\omega
+                    \le d\,U_M\ee^{-d\kappa}. \label{eq:capacity}
+\end{equation}
+Take any common \(U\) obeying this last capacity inequality and \(|\chi|\le U\). If \(0<\nu<a_*U\), put \(K=T^{-1}\log(a_*U/\nu)\). The function \(y=dU\ee^{-d\kappa}\mathbf 1_{\kappa\ge K}\) has weighted integral exactly \(\nu\). With \(w=\ee^{-(T-d)\kappa}\) one has pointwise
+\[
+ (w(\kappa)-w(K))(|e(\kappa)|-y(\kappa))\ge0 .
+\]
+Integrating gives \(\int |e|\le\int y=U\ee^{-dK}\). If \(\nu\ge a_*U\), integrate the capacity directly. At zero cost use the strictly positive weight. This proves \eqref{eq:est}.
