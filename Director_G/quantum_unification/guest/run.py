@@ -14,11 +14,12 @@ def digest(path):
     with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 def cli():
     ap=argparse.ArgumentParser()
-    ap.add_argument("name",choices=["BlankPort","Ternary"])
+    ap.add_argument("name",choices=["BlankPort","Ternary","ThinCells"])
     ap.add_argument("--work",type=Path,default=default,help="PCP-OS research installation, containing vm and tools")
     ap.add_argument("--out",type=Path,default=None)
     ap.add_argument("--bin",type=Path,default=Path.home()/".elan/toolchains/leanprover--lean4---v4.19.0/bin")
     a=ap.parse_args()
+    label="Q2" if a.name=="ThinCells" else "Q1"
     src=here/(a.name+'.c')
     out=a.out or here/'logs'
     out.mkdir(exist_ok=True,parents=True)
@@ -57,7 +58,7 @@ def cli():
             program=command.replace('auto=WalkCheck','auto=Research').replace('WALK.ELF WalkCheck','Q1.ELF Research')
             fs.writebytes(grub,program.encode())
             fs.writebytes('/PCPOS/Q1.ELF',elf.read_bytes())
-        args=[qemu,'-name','Q1 '+a.name,'-uuid',str(uuid.uuid4()),'-L',fw,'-machine','q35','-accel','tcg',
+        args=[qemu,'-name',label+' '+a.name,'-uuid',str(uuid.uuid4()),'-L',fw,'-machine','q35','-accel','tcg',
               '-cpu','max','-smp','1','-m','256','-drive',f'if=pflash,unit=0,format=raw,readonly=on,file={rom}',
               '-drive','if=pflash,unit=1,format=raw,file=vars.fd','-drive','if=ide,media=disk,format=raw,snapshot=on,file=q1.raw',
               '-boot','order=c','-nic','none','-no-reboot','-display','none','-vga','none','-device','VGA,xres=1920,yres=1080',
@@ -84,16 +85,16 @@ def cli():
         facts['kernel']=pinned['kernel']
         need(re.search(r"starting Research \(\d+ bytes, SHA-256 "+facts['elf'],s),'ELF receipt absent')
         need('ended FAULT' not in s and 'KERNEL STOPPED:' not in s,'fault')
-        payload=[r for r in s.splitlines() if r.startswith("Q1 ")]
-        need(len(payload)>1 and payload[-1]=='Q1 fail 0',payload[-20:])
+        payload=[r for r in s.splitlines() if r.startswith(label+" ")]
+        need(len(payload)>1 and payload[-1]==label+' fail 0',payload[-20:])
         need(digest(base)==pinned['disk'] and digest(src)==facts['source'],'input changed')
         facts['serial']=digest(serial)
         facts['application']=a.name
         facts['qemu_reaped']=proc.poll() is not None
         facts['payload']=payload
         shutil.copyfile(serial,out/(a.name+'.serial'))
-        (out/(a.name+'.json')).write_text(json.dumps(facts,indent=2)+'\n',encoding='utf8')
+        (out/(a.name+'.json')).write_text(json.dumps(facts,indent=2)+'\n',encoding='utf8',newline='\n')
         print('kernel',facts['kernel'],'elf',facts['elf'])
-        print('\n'.join(payload[:24]))
+        print('\n'.join(payload))
     print('verified PCP-OS serial exit, private emulator reaped, scratch reclaimed')
 if __name__=='__main__':cli()

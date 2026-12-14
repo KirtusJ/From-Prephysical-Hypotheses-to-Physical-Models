@@ -1,0 +1,121 @@
+\clearpage
+\section{Two exceptional binary readouts}
+\label{sec:threshold}
+
+What happens when the zero set is a complex projective line, so \(m=1\)? Here the failure of the preceding proof is real. A fixed finite message set can suffice even when every orientation is available.
+
+\paragraph{Theorem 4 (finite binary protocols).}
+With the conventions in Section~\ref{sec:contract}, 63 labels suffice for all binary measurements on a qutrit. On four levels 188 labels suffice for all two-outcome projective measurements of ranks \(2+2\). These are upper bounds. The constructions below cost at most six and eight binary digits, respectively.
+
+We first calculate two conditional laws, then eliminate the unbounded waiting time that literal rejection sampling would require. We use the qutrit threshold law of de Gois, Santos and Vieira \cite[App.~D.1]{dgv} and their idea of reserving a small part of the accepted law for a guaranteed fallback \cite[App.~D.2]{dgv}. The integral argument, the four-level extension and the particular finite accounting are given here so each constant can be checked separately.
+
+\subsection{The qutrit integral}
+Draw a uniform complex ray \(h\), independent of both inputs. In three dimensions put \(A=|x^*h|^2,\ B=|y^*h|^2\), where \(y\) specifies a yes projector of rank one. Use a public pair of random thresholds \((\alpha,\beta)\). Alice accepts if \(A>\alpha\). Bob answers yes if \(B>\beta\). For now use an \emph{unnormalized} measure on the thresholds given by
+\[
+  \dd\alpha\text{ on }\beta=1-\alpha,\qquad
+  4\dd\alpha\dd\beta\text{ on }1-\alpha<\beta<\alpha,\qquad
+  1/2<\alpha<1.
+\]
+The mass is \(3/2\). Write \(F(A,B)\) for the mass on which both tests pass. With \(u=A-1/2,\ v=B-1/2,\ S=u+v\), elementary integration gives
+\begin{equation}
+ F=\begin{cases}
+ 0&u<0\text{ or } S<0,\\
+ S+2S^2&v<0,\ S\ge0,\\
+ u+2S^2-4v^2&0\le v\le u,\\
+ u+4u^2&v>u\ge0.
+ \end{cases}                                          \label{eq:F3}
+\end{equation}
+Indeed one integrates the positive length of the interval from \(1-\alpha\) to \(\min(\alpha,B)\) up to \(\alpha=A\), and adds the length of the accepted line. In particular
+\[
+ F(A,B)+F(B,A)=S_++2S_+^2,\qquad S_+=\max(S,0).
+\]
+The two arguments exchange under Haar averaging because a unitary exchanges the two rays. If \(r=|x^*y|\), then \(S=h^*(\Pj_x+\Pj_y-I)h\) and the eigenvalues of this form are \(r,-r,-1\). In its eigenbasis the three squared moduli of \(h\) are uniform on the unit simplex \cite{haar}. For \(r>0\), the positive triangle cuts the two edges from the positive vertex at fractions \(1/2\) and \(r/(1+r)\). Its relative area is their product. Within this triangle \(S/r\) is the barycentric coordinate of that vertex, of density \(2(1-s)\) for \(0<s<1\). Consequently
+\[
+       \E F(A,B)=\frac12\frac{r}{2(1+r)}
+                       \left(\frac r3+\frac{2r^2}{6}\right)=\frac{r^2}{12}.
+\]
+At \(r=0\) the same result follows by nonpositivity. After normalization the joint probability is \(r^2/18\). Put \(y=x\). Every acceptance by Alice forces a yes, so Alice's acceptance probability is \(1/18\) for every \(x\). Conditioning on her acceptance gives exactly the required yes probability.
+
+\subsection{Lifting to a rank-two readout in four dimensions}
+\label{sec:fourlift}
+
+Now \(A=|x^*h|^2,\ B=h^*Ph\) with \(P\) a rank-two projector. Keep the tests but replace the threshold measure by
+\begin{itemize}
+\item a point mass of one at \((1/2,1/2)\),
+\item \(8\dd\alpha\) on \emph{each} of \(\beta=1-\alpha\) and \(\beta=\alpha\), for \(1/2<\alpha<1\),
+\item \(40\dd\alpha\dd\beta\) on the same open triangle as before.
+\end{itemize}
+The total mass is \(1+8+10=19\). Denote its joint cumulative mass by \(G(A,B)\). Away from the boundaries in \eqref{eq:F3}, integration gives in order
+\[
+     0,\qquad 8S+20S^2,\qquad
+     1+8S+20S^2-40v^2,\qquad 1+16u+40u^2 .
+\]
+A useful expression for these four polynomials is
+\begin{equation}
+       G=6F+2\big[A\,\partial_A F-(1-B)\,\partial_B F\big].
+                                                         \label{eq:transport}
+\end{equation}
+The atom is necessary for this particular identity. Deleting it loses the constant in the last two regions.
+
+To see the reason for the derivative, fix any unit \(w\in\operatorname{ran}P\cap x^\perp\) for the calculation. Write \(h=\sqrt z\,h'+\sqrt{1-z}\,e^{\im\phi}w\) up to global phase. Here \(h'\) is Haar in \(w^\perp\) independently of \(z\), whose density is \(3z^2\). On this three-dimensional space \(P\) restricts to a rank-one projector \(\Pj_y\) and \(|x^*y|^2=x^*Px\). Thus
+\[
+ A=zA',\quad B=1-z+zB',\qquad
+ A'=|x^*h'|^2,\quad B'=|y^*h'|^2 .
+\]
+Along the segment the right side of \eqref{eq:transport} times \(3z^2\) is \(6\frac{\mathrm d}{\mathrm dz}(z^3 F(zA',1-z+zB'))\). The continuous piecewise polynomial \(F\) is absolutely continuous on the segment. The boundary crossings do not affect the integral. If \(A'+B'=1\) the segment stays on the zero boundary and the integral vanishes as well. Integrating over \(z\) and then \(h'\) gives
+\[
+         \E G(A,B)=6\E F(A',B')=\frac{x^*Px}{2}.
+\]
+Dividing by 19 gives \(x^*Px/38\). Taking \(P\) to contain \(x\) shows that Alice's success probability is \(1/38\). The unit vector \(w\) was used in the proof only. Neither party needs access to the other party's input.
+
+\subsection{A finite list with the exact conditional law}
+\label{sec:fallback}
+
+Let the normalized proposal law of \(\theta=(h,\alpha,\beta)\) be \(\mu\), and let \(T_x\) be its conditional law given success by Alice. Write \(1/M\) for her success probability. Suppose a fixed list of \(C\) rays \(h_i\), after a common public Haar rotation \(U\), has
+\(\max_i |x^*Uh_i|^2>a\) almost surely for each fixed \(x\). Set \(f=\mu\{\alpha\le a\}>0\).
+
+The fallback chooses the first qualifying ray of this rotated list, and uses independent public thresholds drawn conditionally on \(\alpha\le a\). Alice sends the index. Its law \(Q_x\) on triples lies entirely in the accepted set. For every measurable set \(D\) in that set the union bound gives
+\[
+         Q_x(D)\le \frac C f \mu(D)=\frac C{Mf}T_x(D).
+\]
+Choose \(\lambda=Mf/C\), with \(0<\lambda<1\) in the applications. It remains to sample the probability measure \((T_x-\lambda Q_x)/(1-\lambda)\) some of the time.
+
+\paragraph{How to remove the fallback.}
+For a fresh proposal that Alice accepts and that has \(\alpha\le a\), draw a private uniform \(i\) and a rotation conditioned on \(Uh_i=h\). Such a rotation can be obtained by mapping \(h_i\) to \(h\) and Haar randomizing the stabilizer. Reject this accepted proposal if \(i\) would have been the first qualifying index. In all other cases keep the original test result. The removed measure is \(fQ_x/C\), by conditioning the original rotation on each possible image \(Uh_i\) and summing. The retained subprobability measure is exactly
+\[
+                   \frac1M(T_x-\lambda Q_x).
+\]
+
+\paragraph{Block the proposals.}
+Within a block use the \(d\) columns of a Haar basis, each supplied with its own thresholds and private rejection randomness. Each column has the correct marginal. Two cannot both pass Alice's first test because both would have squared overlap strictly greater than \(1/2\). A block therefore succeeds with probability \(d(1-\lambda)/M\). Use \(b\) independent blocks. Write
+\[
+              p=1-\big(1-d(1-\lambda)/M\big)^b .
+\]
+When \(p\ge1-\lambda\), keep the first block success with probability \((1-\lambda)/p\), sending the column's global index. If the success is discarded or if there is none, use an independent fallback list. The first successful triple has the normalized retained law, since failures of earlier blocks are independent. The receiver sees a triple of law \(T_x\) after averaging, exactly as required. The message encodes one of \(bd+C\) possibilities. No waiting time or extra flag crosses the cut.
+
+\newpage
+\subsection{Two small covers}
+
+In three dimensions use the three basis rays and the 12 normalized sums of two distinct basis vectors with relative phases \(1,\im,-1,-\im\), using unordered pairs. Take \(a=17/30\). If the largest and next largest squared coordinates are \(p,q\) and \(p\le a\), then \(p\ge1/3,\ q\ge(1-p)/2\). Thus \(pq\ge1/9\) by concavity at the endpoints, and \(p+q\ge2/3\). One relative phase achieves squared overlap at least
+\[
+            (p+q)/2+\sqrt{pq/2}\ \ge\ (2+\sqrt2)/6>17/30.
+\]
+Here \(f=(1/15+4/225)/(3/2)\) by integrating the thresholds up to \(a\).
+
+In four dimensions take the four basis rays, the 24 corresponding pair sums, and the 32 rays
+\[
+      \tfrac12(1,\im^j,\im^l,\pm\im^{j+l}),\qquad 0\le j,l\le3.
+\]
+These are the two-qubit stabilizer rays, a complex projective 3-design \cite{design}. For an explicit finite verification, average each monomial \(h^I\overline{h^J}\) with multi-indices of common degree \(t=2,3\). The result is zero if \(I\ne J\) and \(3!\prod_i I_i!/(3+t)!\) otherwise. The accompanying exact check examines all \(10^2+20^2\) entries by grouping fourth roots of unity. Hence with \(p_i=|x^*h_i|^2\) the sums of \(p_i^2,p_i^3\) are 6 and 3, respectively. The maximum is at least \(1/2\). For any fixed \(x\), equality at any ray has probability zero under the common Haar rotation. Use \(a=1/2\). Here \(f=1/19\) from the atom.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(d\) & \(M\) & \(C\) & \(\lambda\) & Blocks \(b\) & Labels & Bits\\
+\midrule
+3 &18&15& \(76/1125\)&16&63&6\\
+4 &38&60& \(1/30\)&32&188&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the two rows the exact rational inequality \(1-p\le\lambda\) holds and fails with one fewer block. This only tests that block rule. A binary qutrit effect is a convex combination of spectral projections by sorting its eigenvalues. Ranks zero and three are constant, and rank two uses the complement of a rank-one test. Bob can make this random choice after receiving the same message. This proves Theorem 4.

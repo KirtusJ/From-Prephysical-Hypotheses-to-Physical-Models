@@ -1,0 +1,36 @@
+\clearpage
+\section{What the result would mean in a laboratory}
+\label{sec:recordtests}
+
+\subsection{Rotations, readout and physical cost}
+
+Suppose an apparatus measures just one spin after coherent control of a register of \(n\) spins. Grant preparation of arbitrary joint pure states and arbitrary global unitary control before this single readout. This realizes precisely a family of binary projections of rank \(k=2^{n-1}\) in \(d=2^n\). For two spins Theorem 4 supplies a fixed eight-bit upper bound. For three spins \(m=3\), so a fixed cap fails and the critical reserved moment is \(1/3\). In contrast a test of a single specified joint output on two spins already has critical moment \(1/2\). All these instruments report \emph{one bit}.
+
+The same distinction survives a dense countable set of allowed finite words. Q1 \cite{qone} uses pairwise mixes with Gaussian integer phases and allows choice of the pair at every step. In dimension at least three its determinant-one words are dense in the special unitary group by the two-reflection argument there. Thus a finite list of pure inputs and rotated coordinate projectors can be approximated by actual preparation and readout words to any prescribed accuracy. The lower proof needs only finite lists, and \eqref{eq:net} absorbs the rounding. No continuity of the classical model follows or is required. This argument makes no bound on the time or energy to realize those words.
+
+A laboratory in which only the measured spin can rotate is different. The reduced state of that spin suffices, and a mixed qubit can be simulated by embedding in a qutrit. Noise that gives a genuine uniform spectral floor also changes the exact problem. A finite set of observed frequencies and error bars can therefore do little by itself to establish that an apparatus requires infinite resources. Every finite table admits the strategy of sending the preparation index. The finite-accuracy lower bounds quantify the change of cost as accuracy and menu size increase together.
+
+\subsection{The corresponding one-way correlation experiment}
+
+On the stipulated state \(\Phi_d=d^{-1/2}\sum_i |i,i\rangle\), let Alice test the conjugate ray \(\overline{x}\) against its complement, and Bob use a rank-\(k\) test \(P\) of the preceding family. The joint probability of two yeses is \(x^*Px/d\). For a classical simulation with communication solely from Alice to Bob, take \(a_i(x)\) to be the probability of a yes \emph{and} message \(i\), conditional on the seed. Its sum is at most one, which suffices in the lower proof. In particular each cost for a sent word is bounded by the corresponding unconditional cost, and the smaller signal simply has \(\eta=1/d\). This avoids converting a conditional sample to a message by an uncharged repeat-until-success operation.
+
+Conversely Alice samples a local outcome \(a\) of any given measurement with probabilities \(\tr E_a/d\). She privately decomposes \(E_a^{\mathsf T}/\tr E_a\) into pure preparations and runs the appropriate protocol for Bob's measurement family. This samples the full joint law since
+\[
+       \br{\Phi_d,(E_a\otimes F_j)\Phi_d}=\tr(E_a^{\mathsf T} F_j)/d .
+\]
+The worst-input cost bounds survive this mixing. This gives the same exact alphabet and prefix thresholds in this one-way problem when Bob has the matching lower and upper families. A simulation using a classical signal between distant stations cannot be interpreted as a local common-cause account in a spacelike Bell experiment. We make no claim about general interactive protocols.
+
+\subsection{Verification boundaries}
+
+The computational packet accompanies two working studies. In Q2 it provides the following checks.
+\begin{itemize}
+\item Eight additional Lean modules give 47 named checks of selected identities, inequalities, interpolation and protocol arithmetic. They include the three cumulative polynomials in \eqref{eq:transport}, the third eigenvalue test and the uniform spread estimate in Theorem 5. The complete two-study build reports 111 named declarations in 24 source files. The projective spectrum argument, integration, list selection and full protocol theorems are written mathematics. They have not all been formalized.
+\item A C calculation in a booted, offline PCP-OS guest and a separate host calculation compare 941,192 ordered grid pairs in eight example cells. They include 730 negative coefficients before clipping. The hash tests check 50,176 assignments across 192 cases. Intentionally insufficient budgets ask for probabilities above one in 20 cases. The archived serial checker rejects six altered cases, including failed termination. Both calculations depend on one parent host.
+\item Exact rational arithmetic checks the 500 moment entries for the four-dimensional cover. It also compares the threshold transport at 625 rational pairs, integrating the radial polynomial in each open piece, checks both block counts and evaluates the spread formula on 963 inputs. Removing a ray and omitting the threshold atom are detected. The finite checks alone cannot establish the claims for all real inputs.
+\end{itemize}
+
+\paragraph{Contributions and review.}
+Kirtus Justus directs the program and retains responsibility for research and release decisions. OpenAI Codex developed this working analysis and its verification files. Separate analyses from the same model family addressed the two sides of the original one-cut question. The lower review contributed a one-rotation estimate, an alternative integration argument and rounding improvements. The upper review separately investigated a matching alphabet construction. Google Gemini explored a geometric sampler, raised a question about bounded record densities and examined preliminary versions of the masking and exceptional-rank arguments after disclosure. Anthropic Claude Opus 5.5 reviewed the proposed binary-to-general qutrit reduction conditional on the 63-label premise and flagged the need to locate the extra eigenvalue. The final algebraic majorant and the full study were not independently certified. These are computational contributions and critiques. No journal review, experimental observation or priority claim is implied.
+
+\paragraph{Return to the parent question.}
+The results constrain classical substitutes once quantum preparations and measurements are granted. They do not explain why the probabilities have this form, where a control signal or a clock comes from, how matter curves spacetime or why a particular outcome is recorded. Those questions require a dynamics in which the apparatus itself is part of the world.

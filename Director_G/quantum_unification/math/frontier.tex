@@ -1,0 +1,44 @@
+\clearpage
+\section{Choosing how often to reserve a large alphabet}
+\label{sec:price}
+
+The geometry is now fixed. Only the distribution of public proposals remains to be chosen. We use \(\lesssim\) for an upper bound to a constant factor. All our logarithmic statements keep \(d\) fixed.
+
+\subsection{Exact costs}
+
+First let \(w_l=p_l\) for \(l\ge1\). This uses no thinning. A level with probability \(O(4^{-l})\) needs at most \(C_1 4^{ml}\) messages. Summing the geometric tail above the first level with \(C_1 4^{ml}>w\) gives \(\Prob(W>w)=O(w^{-1/m})\). Together with \eqref{eq:limsup} this proves the asserted tail orders.
+
+For simultaneous costs take \(0<a\le1\) and put
+\[
+      w_l=p_l+p_0(4^a-1)4^{-al},\qquad l\ge1.
+\]
+The probabilities sum to one and \(w_l\asymp4^{-al}\). Formula~\eqref{eq:width} yields
+\begin{align*}
+     A_s&\lesssim 1+\sum_{l\ge1}4^{[s(m-1+a)-a]l},\\
+     B_t&\lesssim 1+\sum_{l\ge1}4^{[t(m-1+a)-1]l}.
+\end{align*}
+The first series uses \(w_l\) and the second uses \(p_l\). Both converge if \(a>s(m-1)/(1-s)\) and \(t(m-1+a)<1\). Such an \(a\le1\) exists precisely in \eqref{eq:frontier}. To achieve all strictly subcritical prefix moments with a \emph{single} code use \(w_l=p_l+p_0/[l(l+1)]\). The polynomial cost multiplier does not affect convergence below \(1/(m-1)\). Section~\ref{sec:cost} converts the prefix result to the density statement. This finishes Theorem 1.
+
+\subsection{Truncation, finite lists and uniform mixing}
+
+The total mass beyond level \(n\) is \(u_n=2d b_n\asymp4^{-n}\). For error \(\eps\) choose the first \(n\) with \(u_n\le\eps\). Use the old probabilities through level \(n\) and replace the tail by the baseline. The two samplers can be coupled to differ only on an event of probability \(u_n\). Since the exact sampler includes the baseline and each finite level with strictly positive probability, an impossible outcome at any fixed setting pair has zero probability at every level separately. This property survives the replacement.
+
+On the sloping edge of \eqref{eq:joint} with \(s>0\) take \(a=s(m-1)/(1-s)\). The two exponents in the sums are both zero. Truncation thus gives \(O(n)\) for each cost, completing the joint upper bound and also the critical alphabet bound. For the prefix endpoint with \(s=0\) take
+\[
+           w_l=p_l+p_0/n,\qquad 1\le l\le n.
+\]
+Then \(w_l\ge p_0/n\), so \eqref{eq:width} bounds the contribution of each level to \(B_{1/(m-1)}\) by \(O(n^{1/(m-1)})\). Its total is \(O(n^p)\), as claimed. A seed choosing no proposed level can simply use the baseline. The same bounds apply to the prior record via Kraft mass. This proves Theorem 2.
+
+\paragraph{A deterministic cap.}
+If instead the goal is to bound the largest alphabet at error \(\eps\), distribute the spare \(p_0\) in proportion to \(4^{(m-1)l}\) for \(1\le l\le n\), in addition to \(p_l\). Then \eqref{eq:width} gives \(W=O(\eps^{-(m-1)})\) for every seed. The lower bound here only forces \(W\gtrsim (\log(1/\eps))^m\) for a deterministic cap. Determining its sharp growth is a separate problem.
+
+\paragraph{An exact table with \(N\) possible inputs.}
+For Theorem 3 take \(n=\lceil\log_4 N\rceil\) for \(N\ge2\). In the algorithms just given reserve a separate public branch of probability \(u_n\). This is possible since the sum of the truncated proposals is at most \(1-u_n\). On that branch transmit the input index, using at most \(\lceil\log_2 N\rceil\) bits. Bob knows the table, so he can simulate the conditional law beyond level \(n\). Equivalently subtract the already supplied probabilities from the true vector and normalize the nonnegative remainder. Since \(u_n\lesssim1/N\) and the relevant exponents are at most one, this branch adds only a bounded cost. A finite codebook requires no shared random bits for this input index once the branch has been selected. For the converse take \(\delta=1/\sqrt T\) with \(T\) a sufficiently small positive power of \(N\), using the nets of Section~\ref{sec:loss}. Both menus fit and \(\log T\asymp\log N\). In particular an optimal code may be designed afresh for every table.
+
+\paragraph{An exact noisy experiment.}
+After uniform mixing by \(\nu_0\le1/2\) use the protocol for the changed effects. The normalized effects have the same traces in the sense that \(\tr E'_j=\tr E_j=\alpha_j\). Their \(k\)-th eigenvalue after normalization is at least \(c/2\). They also obey \(t_{e'_j}\ge\nu_0/d\) everywhere. At the first \(n\) with \(17h_n^2\le\nu_0/d\), \eqref{eq:cliprange} guarantees \(r_{n,j}\ge b_n\). There is no clipping left. The remaining mass has the exact distribution
+\[
+     \frac{\alpha_j r_{n,j}-P_{n,j}}{2db_n}
+             =\frac{\alpha_j}{2d}+\frac{B_j}{2}.
+\]
+A coarse cell label suffices for this branch. Conversely the mixed experiment differs from the unmixed one by at most \(\nu_0\) in total variation. Apply Theorem 2 to finish Theorem 3. This is a statement for that specified mixing rule. A bound on a preparation device's average infidelity does not on its own imply that rule.

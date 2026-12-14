@@ -1,0 +1,121 @@
+\section{The information that crosses a cut}
+\label{sec:contract}
+
+An experimenter has prepared a four-level system. A second experimenter, still free to choose an analysis basis, will read a single output. A simulator could have the first experimenter send a complete program for the preparation. It would often waste information. Another approach would send one predetermined answer. That would require knowing the second choice too early. We charge the record passed between the two times and give the simulator every advantage consistent with that boundary.
+
+\subsection{Preparation, choice and answer}
+
+Fix a complex dimension \(d\). A pure preparation is a unit ray \(x\in X=\CP^{d-1}\), also denoted by a unit representative. Write \(\Pj_x=xx^*\). A measurement \(M\) is a finite list of positive semidefinite matrices \(E_j\) summing to \(I\). On input \(x,M\), the receiver must produce one label \(j\) with probability
+\begin{equation}
+    p(j\mid x,M)=x^*E_jx.                         \label{eq:born}
+\end{equation}
+We call the task exact if the probabilities agree for every input pair, after averaging all random choices. Approximation allows total variation at most \(\eps\) for each pair, that is, half the sum of absolute probability errors. No simultaneous coupling of all measurements to a single physical outcome is required. The response can depend on the whole list. A mixed preparation is covered by drawing a pure member of any decomposition privately before running the sampler. The lower bounds already use pure inputs.
+
+A public seed \(\omega\) has a fixed probability law independent of both settings. It selects a codebook. Alice, who knows \(x\), sends one message \(i\) with probability \(a_i(x)\). Bob, who knows \(M\), samples using the seed, the message and fresh private randomness. For one specified outcome let \(b_i(M)\) be his conditional probability of that outcome. We suppress dependence on \(\omega\). Thus the predicted probability is
+\begin{equation}
+   \E_\omega \sum_i a_i(x)b_i(M),\qquad
+   \sum_i a_i(x)=1,\qquad 0\le a_i(x),b_i(M)\le1. \label{eq:protocol}
+\end{equation}
+Message selection may depend on \(x\). Which messages are \emph{available} at a seed is set in advance. There is no reverse message or side channel. Knowing which codebook was drawn conveys no information about \(x\). The protocol is allowed to know any promised menu in advance.
+
+\paragraph{Three accounts.}
+Let \(W\ge1\) be the number of words in that codebook. We use
+\begin{equation}
+       A_s=\E W^s,\qquad B_t=\sup_x \E[2^{tL}\mid x],
+       \qquad s,t\ge0,                              \label{eq:costs}
+\end{equation}
+where \(L\) is the bit length of the word actually transmitted. For \(B_t\) use binary prefix codes, possibly different for each seed. We allow countable codebooks with almost surely finite words, using \(A_0=1\) even then. The empty string can occur only as the sole word. A finite codebook always permits fixed lengths given the seed. The difference between \(s\) and \(t\) matters when some words are used much more frequently. The usual exponential average length is \((\log_2 B_t)/t\) in the worst-input convention \cite{campbell,hill}. We work with its unlogged cost.
+
+For a third account, allow any measurable space of classical records and probability laws \(P_x\) chosen before the measurement. The probability of a yes is \(\int b_M\,\mathrm dP_x\), with arbitrary measurable \(0\le b_M\le1\). All information shared with the receiver, including relevant coins, belongs to this record. Given a single reference probability \(\nu\) consider
+\begin{equation}
+ D_q^*=\sup_x\int a_x^q\dd\nu,\qquad a_x=\frac{\mathrm dP_x}{\mathrm d\nu},\qquad q>1. \label{eq:record}
+\end{equation}
+Set this cost to infinity if absolute continuity fails. We optimize both the representation and \(\nu\). The corresponding order-\(q\) Rényi radius in bits minimizes \((\log_2 D_q^*)/(q-1)\) over the reference law \cite{nak}. A finite density bound would control every such cost. The record space need not be a string space or a Euclidean space.
+
+All laws are measurable in their own randomness for each fixed choice of settings. For the lower bounds it suffices to test finite menus. There is no need to suppose that a simulator on a dense set has a measurable or continuous dependence on the settings, or that one null set in the coins works for all inputs.
+
+\subsection{What was known and what the proof needs}
+
+The dimension change at four is important. De Gois, Santos and Vieira \cite{dgv} give a finite qutrit protocol and a projective-space obstruction to a bounded message alphabet from dimension four on. Castellano, Sekatski and Brunner \cite{csb} distinguish finite average bits from infinite mean alphabet size. Their proof examines probabilities near an impossible outcome and controls averaging over orthogonal rays. Their positive result samples a sequence of corrections at different scales. In the explicit geometric schedule, the scales and the alphabet grow at different rates. An upper bound on that specific alphabet does not give an optimal moment threshold.
+
+The December Xyeoréxa manuscript \cite{xye} distinguishes the large-\(d\) distribution from the far tail in a fixed dimension. Its Sections 11A and 11B give related dense-set and finite-menu arguments. Our comparison uses the latter questions at fixed \(d\). We need none of its high-dimensional optimality claims. Earlier finite experiments distinguish a qutrit from a trit \cite{trit}. Paper 05 \cite{records} fixes an entire table and bounds the message at a single cut. Here a single cost rule must handle arbitrarily rich choices. Theorems about general probabilistic decoders and those requiring a particular physical realization of Bob's decoder have different hypotheses \cite{sv}.
+
+Our lower bound replaces a pointwise limiting derivative by an integral over many rotations, with a finite error term. The sampler uses signed coefficients locally, pays for a positive distribution of increments, then shortens messages because only a sparse set of increments differs from a constant. The indices in this set depend on the later question. Only the receiver ever has to find them.
+
+\clearpage
+\section{Sharp moment thresholds}
+\label{sec:statements}
+
+For the full experiment set \(k=1\). A more selective apparatus will be useful. Fix \(k\ge1\) and set
+\[
+      m=d-1-k\ge2,\qquad \gamma=\frac{m-1}{m},\qquad p=\frac{1}{\gamma}.
+\]
+For the upper bound suppose the \(k\)-th largest eigenvalue of every nonzero trace-normalized effect \(e_j=E_j/\tr E_j\) is at least a fixed \(c>0\). For \(k=1\) this is automatic with \(c=1/d\). For the lower bound it suffices to include all binary tests
+\[
+      \{\eta P,I-\eta P\},\qquad
+      P\text{ an orthogonal projector of rank }k,\qquad 0<\eta\le1
+\]
+for one fixed \(\eta\). The tests with \(\eta=1/2\) meet the upper hypothesis for \(c=1/(2d)\) for every allowed \(k\). When \(k\le d/2\), ordinary two-outcome projections work with \(c\le1/(d-k)\). Any experiment between the lower and upper families has the same conclusions. It is essential for the upper estimate that the spectral bound hold \emph{uniformly}.
+
+\paragraph{Theorem 1 (exact simulation).}
+In the preceding experiment there is a single exact protocol with both \(A_s\) and \(B_t\) finite if and only if
+\begin{equation}
+            s<\frac1m,\qquad s+(m-1)t<1.          \label{eq:frontier}
+\end{equation}
+The quantifier is for each pair \((s,t)\). A protocol can be chosen with \(\Prob(W>w)=O(w^{-1/m})\). Every exact one satisfies
+\[
+          \limsup_{w\to\infty} w^{1/m}\Prob(W>w)>0 .
+\]
+This is an exponent statement. It does not put that lower bound at every large \(w\). For arbitrary prior records, finite \(D_q^*\) is achievable exactly for \(1<q<p\).
+
+\paragraph{Theorem 2 (finite accuracy).}
+Put \(n=\log(1/\eps)\), where \(\log\) denotes a natural logarithm unless otherwise marked. As \(\eps\downarrow0\) the optimal orders are
+\begin{equation}
+   \inf A_{1/m}\asymp n,\qquad
+   \inf B_{1/(m-1)}\asymp n^{p},\qquad
+   \inf D_p^*\asymp n^{p}.                      \label{eq:finitecost}
+\end{equation}
+Each infimum permits a different design. On the sloping edge \(0<s\le1/m\), \(t=(1-s)/(m-1)\),
+\begin{equation}
+      A_s^{1/m} B_t^\gamma\ \gtrsim\ n,\qquad
+      \inf\max(A_s,B_t)\asymp n .                \label{eq:joint}
+\end{equation}
+Constants in comparisons may depend on the fixed dimension, measurement family parameters and exponents. The corresponding least order-\(p\) Rényi radius is \(m\log_2\log(1/\eps)+O(1)\) bits. Even insisting that impossible outcomes stay impossible permits the same upper orders.
+
+\newpage
+\paragraph{Theorem 3 (changing the experiment).}
+The finite orders in Theorem 2 continue to hold in the following two settings, each with its own cost optimization.
+\begin{enumerate}
+\item Require exact sampling, replacing every effect by
+\[
+           (1-\nu_0)E_j+\nu_0(\tr E_j)I/d .
+\]
+Use \(n=\log(1/\nu_0)\) as \(\nu_0\downarrow0\).
+\item Take the worst choice of at most \(N\) preparations and at most \(N\) measurements, with exact sampling by a protocol chosen for that table. Use \(n=\log N\) as \(N\to\infty\).
+\end{enumerate}
+The lower bounds also hold on dense menus of finite words, including the Gaussian controls of Q1 for the unscaled binary projectors with \(k\le d/2\). The upper bounds for the first two theorems are explicit. Their local computational cost and the amount of shared randomness can be very large.
+
+\paragraph{Readout resolution.}
+On six levels a single specified output versus the rest has \(m=4\). Requiring all the readouts to have at least two levels in each block gives \(m=3\) when all rank-two questions are available. Restricting to equal three-level blocks gives \(m=2\). The respective cutoffs for the reserved moment are \(1/4,1/3,1/2\). Grouping outcomes only after receiving the fine result would leave the original communication task intact.
+
+The parameter \(m\) is the complex projective dimension of the set of pure rays that give zero on the rank-\(k\) test. It enters twice. On one side it counts how many derivatives the average over that incidence relation supplies. On the other it counts the number of short spatial coordinates that still have to be resolved near a zero. The next sections derive both assertions.
+
+\subsection{How to read the thresholds}
+
+The following table uses binary tests in every orientation. The rank is the smaller of the two ranks. In each of the last three columns equality already fails for exact simulation. The table gives separate critical exponents. For joint costs one must also use \eqref{eq:frontier}.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Levels & Rank & \(m\) & \(s\) for \(W\) & \(t\) for length & \(q\) for density \\
+\midrule
+4 &1&2&\(1/2\)&1&2\\
+5 &1&3&\(1/3\)&\(1/2\)&\(3/2\)\\
+5 &2&2&\(1/2\)&1&2\\
+6 &1&4&\(1/4\)&\(1/3\)&\(4/3\)\\
+6 &2&3&\(1/3\)&\(1/2\)&\(3/2\)\\
+6 &3&2&\(1/2\)&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The missing row for four levels and rank two is deliberate. Section~\ref{sec:threshold} gives a fixed eight-bit protocol for that case. The same necessity argument would have needed a second derivative which the corresponding averaging operator no longer controls in the required way.

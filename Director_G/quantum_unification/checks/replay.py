@@ -44,6 +44,8 @@ def main():
         run([f'checks/{file}.py'],result)
     run(['guest/check_blank.py'])
     run(['guest/check_ternary.py'],'ternary')
+    run(['guest/check_cells.py'])
+    run(['checks/thresholds.py'],'thresholds')
     if a.delft:run(['checks/delft.py',str(a.delft.resolve())],'delft')
     else:print('SKIP Delft raw rows. Pass --delft for that comparison.')
     print('PASS selected checks, including serial interpretation. No fresh guest in this step.')

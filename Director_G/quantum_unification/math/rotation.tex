@@ -1,0 +1,90 @@
+\clearpage
+\section{Rotating away from zero}
+\label{sec:rotation}
+
+Give \(X\) its invariant probability \(\mu\) and the set \(Y\) of rank-\(k\) orthogonal projectors its invariant probability. Choose \(x\) uniformly. Given \(x\), choose \(P\) uniformly among the \(k\)-planes in \(x^\perp\), identifying a plane with its projector. For the special unitary action up to phase
+\[
+       U_u=\operatorname{diag}(e^{\im u},1,\ldots,1)
+\]
+use the input \(x\) and the test \(\eta U_u P U_u^*\). At \(u=0\) the yes outcome is impossible. The test does not require the receiver to learn \(x\). It specifies a distribution of pairs used by the analyst. Uniform error for each pair implies the same bound on their average.
+
+\subsection{The signal to reproduce}
+
+The mean target answer is
+\begin{equation}
+ Q(u)=\eta\,\E\|P U_u^*x\|^2
+   =\frac{\eta k}{d(d+1)}\, |e^{\im u}-1|^2 .       \label{eq:signal}
+\end{equation}
+Indeed \(\E[P\mid x]=k(I-\Pj_x)/(d-1)\) by rotational invariance in \(x^\perp\) and the trace. Put \(v=|x_1|^2\). Then \(\E v=1/d\), \(\E v^2=2/[d(d+1)]\), and the prefactor before averaging is \(\eta k v(1-v)/(d-1)\). The same identity gives the pointwise amplitude bound
+\begin{equation}
+       \|P U_u^*x\|\le |e^{\im u}-1|\sqrt{v(1-v)}\le u/2
+       \qquad(0\le u\le1),                        \label{eq:amplitude}
+\end{equation}
+since \(P\le I-\Pj_x\).
+
+For \(T\ge1\) integrate on \([T^{-1/2},1]\) against \(u^{-3}\dd u\). By the elementary bound \(2-2\cos u\ge u^2-u^4/12\), the target integral is at least
+\begin{equation}
+  F(T)=\frac{\eta k}{d(d+1)}
+          \left(\frac{\log T}{2}-\frac{1-T^{-1}}{24}\right).       \label{eq:FT}
+\end{equation}
+Each halving of the angle therefore makes a contribution of order one. We now bound what a single positive product of the form \(a(x)b(P)\) can contribute.
+
+\paragraph{Invariant moments used below.}
+Generate a uniform ray in \(\mathbb C^n\) by normalizing independent standard complex Gaussians. Their squared moduli are independent exponentials, so the normalized squares are uniform on the simplex by a change to their sum and fractions \cite{haar}. The sum of \(j\) coordinates has density \(s^{j-1}(1-s)^{n-j-1}/\mathrm B(j,n-j)\) on \((0,1)\) when \(0<j<n\). Its \(\ell\)-th moment is \(\binom{\ell+j-1}{\ell}/\binom{\ell+n-1}{\ell}\) by integrating the density. We use both the one-coordinate version and this higher-rank version.
+
+\subsection{The smoothing supplied by the incidence relation}
+
+Write \(Rb(x)=\E[b(P)\mid x]\) under the orthogonal sampling above. The adjoint \(R^*\) averages over rays in \(\ker P\) since the joint law is invariant on a transitive space of incident pairs. Both operators contract \(L^2\) by conditional Jensen. The following argument computes the needed part of the Grassmannian averaging spectrum directly. See \cite{zhang} for the general transform and \cite{dgv,csb} for the role of projective averaging in this problem.
+
+Let \(V_\ell\) be the complex span of \(x\mapsto |v^*x|^{2\ell}\) as \(v\) varies. It contains the restrictions of all polynomials homogeneous of degree \(\ell\) separately in \(x\) and \(\bar x\). To see this, expand as a polynomial in \(v,\bar v\). The coefficients span all those monomials, and any linear functional vanishing on every evaluation kills each coefficient by polynomial uniqueness in the real and imaginary parts. This is a finite-dimensional argument. Multiplication by \(x^*x=1\) shows the spaces are nested. Their union is a conjugation-closed algebra containing constants and separating rays, hence dense by Stone--Weierstrass. Put \(H_\ell=V_\ell\ominus V_{\ell-1}\) with \(V_{-1}=0\).
+
+For \(g_v(x)=|v^*x|^{2\ell}\), averaging first over \(\ker P\) gives
+\[
+    R^*g_v(P)=
+    \frac{(\|v\|^2-\|Pv\|^2)^\ell}{\binom{\ell+d-k-1}{\ell}}.
+\]
+At fixed \(x\), \(\|Pv\|^2\) has the law of \((\|v\|^2-|v^*x|^2)Z\) where \(Z\) is the mass of \(k\) coordinates in complex dimension \(d-1\). This includes the zero vector by continuity. Expanding the numerator, the coefficient of \(|v^*x|^{2\ell}\) after the second average is therefore
+\begin{equation}
+     \sigma_\ell^2=
+       \frac{\binom{\ell+k-1}{\ell}}
+       {\binom{\ell+d-2}{\ell}\binom{\ell+d-k-1}{\ell}}.          \label{eq:sigma}
+\end{equation}
+The remaining terms lie in \(V_{\ell-1}\). Thus \(RR^*\) preserves each \(V_\ell\) and is scalar on its quotient by \(V_{\ell-1}\). Self-adjointness makes this an exact scalar on \(H_\ell\). In particular the images of orthonormal basis elements of all \(H_\ell\) under \(R^*\), divided by the corresponding \(\sigma_\ell\), form an orthonormal family on \(Y\).
+
+Let \(T_u f(x)=f(U_u x)\) and write \(D\) for differentiation in \(u\) at zero. The spaces \(H_\ell\) are invariant and carry only integer frequencies of magnitude at most \(\ell\) by the monomial description. For \(\ell\ge1\), cancellation in \eqref{eq:sigma} gives
+\begin{equation}
+ \ell^{2m}\sigma_\ell^2\le \Lambda^2,\qquad
+ \Lambda^2=\frac{m!(d-2)!}{(k-1)!}.
+\end{equation}
+Indeed the denominator after extracting this constant has the \(2m\) factors \(\ell+j\), first for \(1\le j\le m\) and again for \(k\le j\le d-2\). Bessel's inequality for the displayed orthonormal family bounds the sum of squared norms of the \(H_\ell\) projections of \(Rb\), each divided by \(\sigma_\ell^2\), by \(\|b\|_2^2\).
+
+Use the nonnegative Fejér means of \(f=Rb\) along the circle action, denoted \(f_N\). They multiply frequency \(j\) by \((1-|j|/(N+1))_+\). Positivity and preservation of constants follow from the kernel \(|\sum_{r=0}^N e^{\im r u}|^2/(N+1)\) against normalized angle. Convergence in \(L^2\) follows first on the dense polynomials and then by contraction. For \(0\le b\le1\),
+\begin{equation}
+        0\le f_N\le1,\qquad \|D^m f_N\|_2\le\Lambda\|b\|_2.
+                                                        \label{eq:smooth}
+\end{equation}
+No derivative has been taken of Alice's encoder or Bob's original decision rule.
+
+\newpage
+\subsection{Interpolating to two derivatives}
+
+For \(g=f_N\) put \(h_j=\|D^jg\|_{2m/j}\) for \(1\le j\le m\) and \(h_0=\|g\|_\infty\). Integration by parts around the circle with \(r=2m/j\), followed by invariance and Hölder, gives
+\[
+ h_j^r=-(r-1)\int D^{j-1}g\, |D^jg|^{r-2}D^{j+1}g\dd\mu
+     \le (r-1)h_{j-1}h_j^{r-2}h_{j+1}\quad(1\le j<m).
+\]
+The outer reciprocal exponents sum to \(2/r\). If a derivative norm vanishes, the finite Fourier expansion gives a constant along almost every orbit and the desired bound holds directly. Otherwise \(h_j^2\le(2m-1)h_{j-1}h_{j+1}\). Dividing \(h_j\) by \((2m-1)^{j(m-j)/2}\) makes the resulting sequence log-convex, so it lies below geometric interpolation between its endpoints. This elementary form of the Gagliardo--Nirenberg estimate \cite{gn} yields
+\begin{equation}
+     \|D^2 f_N\|_m\le J\|b\|_2^{2/m},\qquad
+         J=(2m-1)^{m-2}\Lambda^{2/m}.              \label{eq:Dtwo}
+\end{equation}
+For \(m=2\) this is already \eqref{eq:smooth}. There is no estimate here for \(m=1\).
+
+\subsection{A sharpness check on the derivative count}
+
+The loss of a derivative at \(m=1\) is more than a defect of the estimate in \eqref{eq:smooth}. Consider the map \(R\) on all of \(L^2(Y)\), without a positivity constraint. In coordinates where the rotation phases the first entry, put \(v_\ell(x)=c_\ell(x_1\bar x_2)^\ell\) with \(c_\ell\) chosen for unit \(L^2\) norm. This function belongs to \(H_\ell\). Indeed its frequency is \(\ell\), absent from \(V_{\ell-1}\). Therefore \(b_\ell=R^*v_\ell/\sigma_\ell\) has norm one, and
+\[
+     Rb_\ell=\sigma_\ell v_\ell,\qquad
+     \|D^j Rb_\ell\|_2=\ell^j\sigma_\ell .
+\]
+By the product in \eqref{eq:sigma} this diverges for \(j>m\). Thus a global linear \(L^2\)-to-\(L^2\) estimate cannot gain a further derivative. The test functions may be complex and large. They do not in themselves rule out better bounds for special detector functions. The finite protocols in Section~\ref{sec:threshold} deal with actual probabilities at the exceptional boundary.

@@ -1,0 +1,60 @@
+\clearpage
+\section{The borderline for actual long messages}
+\label{sec:logs}
+
+There is a distinction even between two tail statements at the same critical exponent. An exact simulator achieves \(\Prob(W>w)=O(w^{-1/m})\), but none achieves \(\sup_x\Prob(L>n\mid x)=O(2^{-n/(m-1)})\). This section gives the price of the extra factor. It can be skipped on a first reading.
+
+\paragraph{Theorem 8 (critical corrections).}
+Return to the hypotheses of Theorem 1. Let \(g\ge1\) be nondecreasing on the nonnegative integers, with \(\log g(j)=o(j)\). Set \(J_W=\lceil\log_2 W\rceil\). For infinite \(W\) take the discounted cost below to be infinite. Each row is a separate existence assertion for an exact protocol.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Requirement & Necessary and sufficient\\
+\midrule
+\(\E[W^{1/m}/g(J_W)]<\infty\)&\(\sum_jg(j)^{-1}<\infty\)\\[3pt]
+\(\sup_x \E[2^{L/(m-1)}/g(L)\mid x]<\infty\)&\(\sum_jg(j)^{-\gamma}<\infty\)\\[3pt]
+\(\sup_x\Prob(L>n\mid x)=O(g(n)2^{-n/(m-1)})\)&\(\sum_jg(j)^{-(m-1)}<\infty\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance at \(m=2\) the second row with \(g(j)=(1+j)^b\) requires \(b>2\), while the last requires only \(b>1\).
+
+\subsection{Why uniform tails cost more}
+
+We will use the following elementary observation. If nonnegative \(r_j\) satisfy \(\sum_{j=0}^n r_j\ge c n-C_1\) through \(n=N\), then for nonincreasing \(0\le v_j\le1\),
+\[
+       \sum_{j=0}^N v_j r_j\ \ge\ c\sum_{j=0}^N v_j-O(1).
+\]
+Multiply the partial-sum inequalities by the successive differences \(v_n-v_{n+1}\), setting \(v_{N+1}=0\), and add. The constant is uniform in \(N\).
+
+For the first row suppose the discounted cost is finite. Then \(\Prob(J_W>n)\lesssim 2^{-3n/(4m)}\) by subexponential growth of \(g\). In \eqref{eq:master} take \(T=2^{n/(2m)}\) and arbitrarily fine nets. The portion with \(J_W>n\) contributes a bounded amount. Hence \(r_j=\E[W^{1/m}\mathbf 1_{J_W=j}]\) has the stated linear lower bound on partial sums. Use \(v_j=1/g(j)\).
+
+For the other rows fix \(N\) and a single pair of finite nets fine enough for \eqref{eq:net} at \emph{every} \(1\le n\le N\), now with \(T=2^{n/(2(m-1))}\). For example take \(\delta\le 2^{-N/(4(m-1))}\). On these nets define
+\[
+ P_j=\E_\omega\sum_{L_i=j}p_i,\quad
+ K_j=\E_\omega\sum_{L_i=j}2^{-j},\quad
+ r_j=\E_\omega\sum_{L_i=j}p_i^\gamma,\qquad a_j=2^{j/(m-1)}P_j .
+\]
+Kraft gives \(\sum_j K_j\le1\). Hölder over messages and seeds gives \(r_j\le a_j^\gamma K_j^{1/m}\).
+
+Either proposed uniform condition implies \(\sum_{j>n}P_j\lesssim 2^{-3n/(4(m-1))}\). Apply Lemma 4 only to lengths at most \(n\). The rest of the rotation integral is at most \(T\sum_{j>n}P_j/2\) because the receiver's probability is at most one and the sender's average mass in that tail is independent of the angle. Discarding its negative term is safe. Thus \(\sum_{j\le n}r_j\gtrsim n-O(1)\), uniformly up to \(N\). All constants are independent of the net, even though the \(P_j\)'s may change with it.
+
+For row two take \(v_j=g(j)^{-\gamma}\). The sum of \(v_j r_j\) is at most \((\sum_j a_j/g(j))^\gamma\) by Hölder and Kraft. This is uniformly bounded by hypothesis. In row three \(a_j\lesssim g(j)\) follows by considering the tail at \(j-1\), with \(j=0\) bounded separately. Set \(v_j=g(j)^{-(m-1)}\). Then
+\[
+      c\sum_{j\le N}v_j-O(1)\ \le\ \sum_{j\le N}v_jr_j
+       \ \lesssim\ \sum_{j\le N}v_j^\gamma K_j^{1/m}
+       \ \le\ \left(\sum_{j\le N}v_j\right)^\gamma .
+\]
+Since \(\gamma<1\), the partial sums of \(v\) stay bounded in both cases. This proves necessity without any regularity assumption on the encoding as a function of the preparation.
+
+\subsection{Schedules that meet the tests}
+
+The unthinned construction has probability \(p_l\asymp4^{-l}\) and width of order \(4^{ml}\) at level \(l\). This proves sufficiency in the first row. One can declare the entire bucket range in advance. For row two use \(w_l=p_l+c_0 g(l)^{-\gamma}\), with \(c_0>0\) chosen to allocate the spare mass \(p_0\). The active length can be padded to at least \(l\), retaining \eqref{eq:width}. Its contribution at level \(l\) is at most a constant times
+\[
+              w_l^{-1/(m-1)}/g(l)\ \lesssim\ g(l)^{-\gamma}.
+\]
+For row three allocate the spare mass in proportion to \(g(l)^{-(m-1)}\). By \eqref{eq:width} the active length is at most
+\[
+             U_l=2(m-1)l+(m-1)\log_2 g(l)+C_2
+\]
+for one fixed \(C_2\ge0\). At large \(n\), let \(l\) be the first positive index with \(U_l>n\). Then \(l\le n\) and only levels from \(l\) on can contribute. Their total active probability is \(O(4^{-l})=O(g(n)2^{-n/(m-1)})\). All baseline words have bounded length. This completes the claim.

@@ -1,0 +1,90 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162F3C}
+\definecolor{jade}{HTML}{006959}
+\definecolor{quiet}{HTML}{465D69}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How large must a classical record be?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}RECORDS\enspace / \enspace Q2}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Classical records and delayed measurements}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{24}{27}\selectfont\bfseries A record before the question\par}
+A sender knows how a quantum system was prepared. A receiver chooses a measurement later. Replace the system by a classical record and ask the receiver to produce \emph{one sample}. What must the record cost if the replacement works for every choice?
+
+For a four-level system, a classical sender can manage with finite mean bit length. Even the square root of the number of messages reserved for a run must have infinite mean. The two statements fit together because a simulator can reserve an enormous alphabet on very rare runs. Charging only the bits actually sent gives a third answer.
+
+\parttitle{FOUR LEVELS \quad / \quad ALL MEASUREMENTS}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+What is charged & Quantity & Can be finite exactly for\\
+\midrule
+Available messages \(W\) & \(\E W^s\) & \(0\le s<1/2\)\\
+Prefix bits sent \(L\) & \(\sup_x\E[2^{tL}\mid x]\) & \(0\le t<1\)\\
+Density of a prior record & \(\sup_x\int a_x^q\dd\nu\) & \(1<q<2\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two requirements can be met by one protocol exactly when \(s<1/2\) and \(s+t<1\). The density row allows a continuous classical record. The designer chooses one reference probability \(\nu\) for all preparations and \(a_x\) is the density relative to it. Even granting that choice does not make the second moment finite.
+
+\textbf{What other limits change.} At total variation error \(\eps\), the two critical costs in the first two rows grow respectively as \(\log(1/\eps)\) and its square. Exact simulation after a small amount of uniform mixing has the same orders. If each test splits the four levels into two pairs, eight fixed bits suffice for all orientations. For three levels, twenty bits suffice even with arbitrary finite measurements.
+
+\textbf{Scope.} The quantum probabilities are stipulated. There is no prior entanglement, reverse communication, timing signal or copy of the input outside the counted record. Public coins, local computation and knowledge of the model are free. All comparisons are for fixed dimension. The results do not select an ontology, assign laboratory costs or prove any particular natural system follows these rules.
+
+\textbf{Route through the study.} Sections~\ref{sec:contract}--\ref{sec:statements} specify the experiment and results. The essential obstruction is a rotation away from an impossible outcome in Sections~\ref{sec:rotation}--\ref{sec:cost}. Sections~\ref{sec:cells}--\ref{sec:price} give a matching sampler. The subsequent sections test boundary cases and relate the result to the wider program.
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\input{math/contract}
+\input{math/rotation}
+\input{math/messages}
+\input{math/cells}
+\input{math/buckets}
+\input{math/frontier}
+\input{math/threshold}
+\input{math/binary}
+\input{math/spectrum}
+\input{math/logs}
+\input{math/recordtests}
+\input{math/recordrefs}
+\end{document}

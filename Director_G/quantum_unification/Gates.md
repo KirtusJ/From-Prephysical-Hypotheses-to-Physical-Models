@@ -1,6 +1,6 @@
 # What changes in the program map
 
-Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q1.A. The working map here is an overlay. It does not change the issued edition.
+Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q2.A. The working map here is an overlay. It does not change the issued edition.
 
 | Gate | What this investigation contributes | What would still be needed |
 | --- | --- | --- |
@@ -17,3 +17,7 @@ Read alongside the [director's map](../ontology_gate_map.json) and the [program 
 | P10 · quantitative limit | [Finite errors](math/finite.tex) and gate approximation | Scale-dependent physical error and continuum control |
 | P11 · empirical | [Two deposited datasets](math/bell.tex) and an identification limit | Independent physical mapping of the proposed controls |
 | P12 · integrated claim | The common grammar makes several separate tests possible | Common dynamics of quantum matter, gravity, classical systems and observations |
+
+### Q2.A
+
+The [delayed readout comparison](math/recordtests.tex) addresses P6, P7 and P10. The physical partition matters. The same one-bit interface can require an unbounded classical alphabet or admit a fixed eight-bit alphabet. A floor on trace-normalized eigenvalues changes what an exact experiment can distinguish. No constraint has been derived on the actual controls, locality, Hamiltonian, clocks or gravitational response of the apparatus. The next question concerns a common dynamics of the controller, matter and geometry.

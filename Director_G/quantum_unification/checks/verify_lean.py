@@ -24,7 +24,15 @@ modules={
 'TritTest':'table robust witness',
 'SixSlots':'sixth slots',
 'PanelForty':'one_sign forty forty_stability',
-'RandomWidth':'prime_hit both_hits cost_cases collision_tail random_coordinate necessary_tail level_mixture'}
+'RandomWidth':'prime_hit both_hits cost_cases collision_tail random_coordinate necessary_tail level_mixture',
+'RotationTest':'loss_scale rotation_moment rounding_error coefficient_limit cap_remainder net_witness',
+'SparseLift':'enters sparse clip_range bernoulli correction thin fallback',
+'PrefixCost':'interpolation kraft frontier',
+'CellTransfer':'compose unit_row mean_parent real_part signed_cross',
+'ThreePlanes':'spectral_guard focus_trace focus_floor focus_flag bright bright_average bright_total',
+'QutritCover':'overlap_floor qutrit_angle mass_ratio trial_three trial_four fallback_balance',
+'QutritSpread':'determinant straddling bounds tangent mixing total_spread',
+'ThresholdLaw':'exchange triangle low middle high radial adjust'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

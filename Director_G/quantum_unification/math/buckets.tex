@@ -1,0 +1,50 @@
+\clearpage
+\section{How to ask about a sparse set after the message}
+\label{sec:buckets}
+
+The full level-\(l\) index has \(O(h_l^{-D})\) possibilities. We need a cheaper answer to a much smaller question. First sample a tentative outcome \(j\) locally at Bob's end with probability \(\alpha_j/d\). If Alice's index were \(i\), the receiver should keep \(j\) with probability
+\begin{equation}
+         q_j(i)=\frac{\Delta Y_j(i)}{2\Delta b}\in[0,1/2].
+                                                        \label{eq:keep}
+\end{equation}
+Otherwise draw an outcome from \(B\), even if that returns \(j\) again. By \eqref{eq:inc} this gives exactly the required normalized increment. Bob can calculate the entire function \(q_j(\cdot)\) from the proposed outcome and the measurement, without knowing which index Alice has. It equals \(1/2\) except on at most \(K_l\) indices.
+
+\subsection{A public random map with a correction for collisions}
+
+The following experiment takes place for one level. Independently for each of the finitely many indices, assign a public active bit of probability \(\rho\in(0,1]\) and a uniform bucket in \(\{1,\ldots,H\}\), independently of all active bits. Alice samples \(i\) by \eqref{eq:pair} without consulting these assignments. Suppose for now that \(i\) is active. Send Bob the bucket of \(i\) together with the chart and coarse cell.
+
+Bob uses the tentative outcome \(j\) and a fresh uniform \(v\in[0,1)\), both chosen independently of the map. He computes
+\[
+       S=\{a: 1-2q_j(a)>v\}.
+\]
+He can use the full charted index set or restrict it to the announced coarse cell. In either case \(|S|\le K_l\) and \(\Prob_v(i\in S)=1-2q_j(i)\). He rejects the tentative outcome whenever the transmitted bucket contains \emph{any active} member of \(S\). Otherwise he keeps the tentative outcome with probability
+\begin{equation}
+        \frac{1}{2(1-\rho/H)^{|S|}},\qquad
+        H=\max(1,\lceil2\rho K_l\rceil).           \label{eq:correct}
+\end{equation}
+The empty product is one. In particular the exponent counts all of \(S\), before intersecting with the active indices. Bernoulli's inequality gives \((1-\rho/H)^{|S|}\ge1-|S|\rho/H\ge1/2\), so the correction is a valid coin.
+
+If \(i\in S\) the transmitted index prevents acceptance. If \(i\notin S\), condition on \(i\), its activity, its bucket, \(j\) and \(v\). Each member of \(S\) still independently collides and is active with probability \(\rho/H\). The conditional chance of clearing the collision check is exactly \((1-\rho/H)^{|S|}\). Averaging the correction therefore gives \(1/2\) outside \(S\). Averaging the threshold gives \(q_j(i)\). The argument uses full independence on a finite set. Pairwise independence alone would not justify the product. Bob does not condition on the rest of the hash table when calculating the correcting coin.
+
+\paragraph{Failure control.}
+For \(\rho=1/2\), one bucket, and two exceptional indices other than the true index, the clear probability is \(1/4\). The formula would request a coin of probability two. Even with enough buckets, skipping the correction changes the requested probability. A finite test of the whole collision experiment appears in Section~\ref{sec:recordtests}.
+
+\subsection{Making the actual message short}
+
+The public seed chooses a proposed refinement level \(l\ge1\) with probability \(w_l\ge p_l\), with \(\sum_{l\ge1}w_l\le1\). The unused probability proposes the baseline. At a proposed refinement use
+\[
+                    \rho_l=p_l/w_l .
+\]
+Send the long format just described if \(i\) is active. Otherwise use a fresh, independent draw of the coarse pair from \(\pi_0\) and the level-zero response. Direct baseline proposals do likewise. The probability of the long format at \(l\) is \(p_l\) for \emph{every} input. Conditional on that event, \(i\) still has the prescribed distribution. The remaining probability is \(p_0\), so this procedure preserves the distribution proved in Section~\ref{sec:reserve}.
+
+A tag bit distinguishes the two formats. The baseline sends its whole coarse index in a fixed number of bits. The active format sends the chart and coarse cell, then \(\lceil\log_2 H\rceil\) bits. The seed tells the receiver which level was proposed. These words are prefix free for every seed. The entire codebook is fixed before seeing either setting. In particular a short word cannot be counted as a reduction of the preallocated alphabet.
+
+Since \(p_l\asymp 4^{-l}\) and \(K_l\asymp4^{ml}\), a constant \(C_0\) independent of \(l,w_l\) bounds both the available word count at the proposed level and the exponential of the active bit length by
+\begin{equation}
+     W_l,\quad 2^{L_{\mathrm{active},l}}
+        \ \le\ C_0\, 4^{(m-1)l}/w_l .             \label{eq:width}
+\end{equation}
+The coarse cost is included. The constants can be enormous. This proof is about one-way communication with unlimited local computation and arbitrarily large public randomness. It gives no feasibility estimate for a device that builds the random map or scans its exceptional indices.
+
+\paragraph{A distinction in conditioning.}
+The alphabet in \eqref{eq:width} has to be available on a fraction \(w_l\) of runs. Its long words are transmitted on a fraction \(p_l\). One cannot charge \(p_l\) in both accounts. Conversely, trying to replace \(w_l\) by a large proposal probability without shrinking the active set would lose the factor of \(\rho_l\) in the bucket count.

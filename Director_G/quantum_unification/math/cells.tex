@@ -1,0 +1,119 @@
+\clearpage
+\section{A sampler that pays only for corrections}
+\label{sec:cells}
+
+We construct the distribution before compressing its messages. Ordinary interpolation of nearby pure states introduces a small error even where the correct probability is zero. Using pairs of neighboring vectors gives an exact interpolation, but individual coefficients can be negative. We first remove enough mass to make every step positive and distribute the missing mass across finer scales.
+
+\subsection{A positive distribution on pairs}
+
+Use \(d\) affine charts. Choose a largest coordinate in modulus, breaking ties by index, and divide by that complex coordinate. Write \(w=(1,z)\) in the resulting coordinate order. The real and imaginary parts of \(z\) lie in \([-1,1]^D\) with \(D=2(d-1)\). The ray is represented by \(\hat w=w/\|w\|\). We use the full box in each chart, including points where that chart would not have been chosen.
+
+Divide each box into equal dyadic cubes of diameter \(h_0\le 1/(100d)\). Bisect each side at each refinement, so \(h_l=2^{-l}h_0\). Assign points on boundaries consistently by half-open intervals with the outer endpoint included. On each cube write \(w=\sum_u\mu_u(w)u\) in its lifted corners \(u=(1,z_u)\), using the tensor product of linear interpolation weights. They are nonnegative, sum to one and reproduce multiaffine functions.
+
+For the ordered pair \(u,v\) in this cube put \(g_{uv}=\Re(u^*v)\). Then
+\[
+       2g_{uv}=\|u\|^2+\|v\|^2-\|u-v\|^2,\qquad
+       g_{uv}\ge1-h_l^2/2>0.
+\]
+Alice draws an index consisting of chart, cell and pair, with conditional probabilities in that cell
+\begin{equation}
+       \pi_l(u,v\mid w)=\frac{\mu_u(w)\mu_v(w)g_{uv}}{\|w\|^2}.
+                                                     \label{eq:pair}
+\end{equation}
+The sum of the numerators equals \(\|w\|^2\). For a trace-one positive matrix \(e\) set
+\[
+     r_{uv}(e)=\frac{\Re(u^* e v)}{g_{uv}},\qquad
+     t_e(w)=\hat w^*e\hat w .
+\]
+The mean of the \(r\)'s under \eqref{eq:pair} is exactly \(t_e(w)\). For the measurement write \(E_j=\alpha_j e_j\) with \(\alpha_j=\tr E_j\), dropping zero effects. At every index, even before taking an average,
+\[
+       \sum_j\alpha_j=d,\qquad \sum_j\alpha_j r_{uv}(e_j)=1.
+\]
+An \(r\) itself can be negative. It is never interpreted as a response probability.
+
+\paragraph{Moving from parent to child.}
+Express each of two child corners \(u',v'\) in the parent using the parent interpolation weights. Define the operator \(K\) from arrays on parent indices to arrays on child indices by rows
+\begin{equation}
+  K_{u'v',uv}=\frac{\mu_u(u')\mu_v(v')\,g_{uv}}{g_{u'v'}} .
+                                                        \label{eq:inherit}
+\end{equation}
+Each row sums to one, is nonnegative and stays inside a single parent. Direct expansion gives \(r_l=K r_{l-1}\). Also \(\pi_l K=\pi_{l-1}\), using row vectors for the distributions. Indeed the two \(g_{u'v'}\) factors cancel. Each parent weight restricted to the child is still multiaffine, so averaging its corner values with the child weights reproduces it at \(w\). This identity concerns distributions at one preparation. It requires no transmission of previous pairs.
+
+\subsection{Where an increment can differ from a constant}
+
+Use a parent cube of diameter \(h\). Let \(a,b\) be the minimum and maximum of \(\sqrt{t_e}\) there. For \(\|u\|,\|v\|\ge1\),
+\[
+  \|u-v\|^2=(\|u\|-\|v\|)^2+\|u\|\|v\|\|\hat u-\hat v\|^2.
+\]
+Since \(\|\sqrt e\|_{\rm op}\le1\), \(w\mapsto\|\sqrt e\,\hat w\|\) is 1-Lipschitz. Hence \(b-a\le h\). Polarization gives, for every parent pair,
+\begin{equation}
+                    a^2-h^2\le r_{uv}(e)\le b^2+h^2 .    \label{eq:cliprange}
+\end{equation}
+For the lower bound use \(2\Re(u^*ev)=u^*eu+v^*ev-(u-v)^*e(u-v)\) and subtract \(2g_{uv}a^2\). The difference is at least \(-h^2\). The corresponding upper difference with \(b^2\) is at most \(h^2\). Divide by \(2g_{uv}\ge1\).
+
+Set \(b_l=16h_l^2\), \(Y_l=(r_l-b_l)_+\) entrywise, and \(\Delta b=b_{l-1}-b_l\), so \(b_{l-1}=16h^2\), \(b_l=4h^2\). Then
+\begin{equation}
+       0\le \Delta Y=Y_l-KY_{l-1}\le\Delta b.      \label{eq:clip}
+\end{equation}
+For the upper bound use \(KY_{l-1}\ge\max(r_l-b_{l-1},0)\). For the lower bound, if every parent \(r\le b_{l-1}\), the inherited term is zero. Otherwise \(b>\sqrt{15}h\), whence \(a>(\sqrt{15}-1)h\). Equation~\eqref{eq:cliprange} puts \emph{all} parent \(r\)'s above \(4h^2\). Thus \(Y_l=r_l-b_l\), and \(Y_{l-1}\le r_{l-1}-b_l\). Both cases give \eqref{eq:clip}.
+
+If all parent entries are at least \(b_{l-1}\), the increment is exactly \(\Delta b\). Any exception therefore has some parent \(r<b_{l-1}\), giving \(a<\sqrt{17}h\), \(b<6h\). The \emph{entire} parent then satisfies
+\[
+                         t_e(w)\le36 h^2.            \tag{small cell}
+\]
+The estimate concerns a single fixed effect. No union over all of Bob's possible questions is needed.
+
+\subsection{Counting exceptional indices}
+\label{sec:sparse}
+
+On the span of its top \(k\) eigenvectors a normalized effect has eigenvalues at least \(c\). If \(t_e\le36h^2\), the squared projection onto that span is at most \(36h^2/c\). The simplex distribution gives the Haar measure bound
+\[
+   \mu\{t_e\le36h^2\}\le\binom{d-1}{k}(36h^2/c)^k.
+\]
+This follows by dropping the factor \((1-s)^{d-k-1}\) in the density and integrating \(s^{k-1}\). It remains valid when its right side exceeds one.
+
+In each chart the invariant measure has density
+\[
+       \frac{(d-1)!}{\pi^{d-1}}(1+\|z\|^2)^{-d}
+\]
+against real Lebesgue measure. Indeed, change independent complex Gaussian coordinates to \((a,az)\), with Jacobian \(|a|^{2(d-1)}\), and integrate out \(a\in\mathbb C\). On the box this density is at least \(c_0=(d-1)!/[\pi^{d-1}(1+D)^d]\). Each parent has measure at least \(c_0(h/\sqrt D)^D\). Interiors are disjoint in a chart. Count all \(d\) charts, all \(2^D\) children per parent and \(4^D\) ordered corner pairs per child. For a fixed effect the number of exceptional indices at level \(l\ge1\) is at most
+\begin{equation}
+   K_l=\left\lceil
+     \frac{d\,8^D D^{D/2}}{c_0}
+       \binom{d-1}{k}(36/c)^k\, h_{l-1}^{-2m}
+                       \right\rceil .                  \label{eq:K}
+\end{equation}
+Here \(D-2k=2m\). This deliberately loose count suffices. In particular it is independent of how many outcomes appear in the measurement.
+
+\subsection{A positive starting distribution for a whole measurement}
+\label{sec:reserve}
+
+Send the chart and coarse cell as part of the message. For each \(M\) Bob forms a fixed distribution \(B\) proportional to \(\alpha_j\) on the good outcomes, those with \(t_{e_j}(w_0)\ge1/(2d)\) at the center \(w_0\) of the coarse cell. The others contribute at most \(1/2\) to the Born sum there, so the good weights have sum at least \(1/2\) and \(B_j\le2\alpha_j\). The same \(B\) is used for every descendant of that cell.
+
+For each pair index define arrays over the outcomes
+\begin{align}
+  M_l&=1-2d b_l,\qquad
+  s_l=\sum_j\alpha_j Y_{l,j}-M_l, \nonumber\\
+  P_{l,j}&=\alpha_jY_{l,j}-s_l B_j .                \label{eq:pay}
+\end{align}
+Their total is \(M_l\). Since \(r_{l,j}\ge-h_l^2\) and \(\sum\alpha_j r_{l,j}=1\), we have \(d b_l\le s_l\le2d b_l+d h_l^2\). At level zero, on the support of \(B\),
+\[
+      Y_{0,j}\ge \frac1{2d}-2h_0-17h_0^2
+                      \ge \frac1{4d} > 66d h_0^2\ge 2s_0.
+\]
+We used the 2-Lipschitz bound for \(t_e\), \eqref{eq:cliprange} and \(h_0\le1/(100d)\). Thus \(P_0\) is nonnegative everywhere. It is possible to pay the subtraction using only the good outcomes.
+
+For a refinement let \(z=\sum_j\alpha_j\Delta Y_j\). The new surplus minus the inherited surplus is \(z-2d\Delta b\). Hence
+\begin{equation}
+       P_{l,j}-(K P_{l-1})_j
+         =\alpha_j\Delta Y_j+(2d\Delta b-z)B_j .     \label{eq:inc}
+\end{equation}
+The right side is nonnegative by \eqref{eq:clip}. This also proves \(P_l\ge0\) by induction. The normalization issue would be missed by designing a binary decoder separately for each outcome and simply putting the answers together.
+
+\paragraph{Telescoping.}
+Use level zero with probability \(p_0=M_0\) and level \(l\ge1\) with probability \(p_l=2d(b_{l-1}-b_l)\). They sum to one. Conditional on the level and preparation Alice samples \(\pi_l\). For now suppose Bob learns the full index. At level zero use \(P_0/p_0\), and at finer levels use \eqref{eq:inc} divided by \(p_l\). Averaging the unnormalized contributions through level \(n\) gives precisely \(\pi_n P_n\), by \eqref{eq:inherit}. For every index,
+\[
+   \sum_j|P_{n,j}-\alpha_j r_{n,j}|
+             \le d(b_n+h_n^2)+s_n\longrightarrow0 .
+\]
+The mean of \(\alpha_j r_{n,j}\) is the Born probability, proving exactness in the limit. In a single trial only one finite level is used.

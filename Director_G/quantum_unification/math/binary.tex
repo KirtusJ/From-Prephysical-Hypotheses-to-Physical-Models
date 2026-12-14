@@ -1,0 +1,64 @@
+\clearpage
+\section{Twenty bits for any qutrit measurement}
+\label{sec:qutrit}
+
+\paragraph{Theorem 5.}
+One exact protocol handles every pure qutrit preparation and every finite-outcome qutrit measurement using at most \(2^{20}\) labels. It uses continuous shared randomness and exact real arithmetic. The claim concerns one classical output sample. It supplies neither a reconstruction of the state nor a machine with finite precision.
+
+Theorem D.1 of \cite{dgv} gives 357 bits as a sufficient budget. We use the same broad strategy of reducing a local experiment to a binary one, but need only one invocation of the binary protocol. The two ingredients are a randomized branch on which the state is magnified away from the chart center, and a test for whether the resulting measurement is a mixture of binary questions. The amount of magnification, the probability of using it and a subtraction at each outcome have to work together.
+
+\subsection{Reduction to one binary question}
+
+For a positive operator valued measure \((M_j)\), let \(\ell_j\) be the lowest eigenvalue of \(M_j\), and \(g_j\) its highest minus its lowest. If \(\sum_j g_j\le1\), Bob can simulate this whole measurement using at most one binary question. With absolute probability \(g_j>0\) propose \(j\) and test the effect \((M_j-\ell_j I)/g_j\). Return \(j\) on a yes. On any failure or unused probability, draw from the normalized list of \(\ell_j\)'s. For a unit state \(y\) the direct return probability is \(y^*M_j y-\ell_j\). The remaining probability is precisely \(\sum_j\ell_j\). If this sum is zero, any default on the null event works. The question is selected by Bob. No information about it has to go back to Alice.
+
+Use a finite cover of \(\CP^2\) of radius \(1/\sqrt{32}\) for the distance \(\|\Pj_x-\Pj_c\|_{\rm op}=\sqrt{1-|c^*x|^2}\). A maximal separated set has at most \(16\cdot32^2=2^{14}\) points. Indeed the open balls of half the radius are disjoint and each has measure \((1/(2\sqrt{32}))^4\) by the simplex law. Alice sends the center index. Write
+\[
+  H=\Pj_c+\sqrt{33}(I-\Pj_c),\quad s=\|Hx\|^2=1+32(1-|c^*x|^2)\le2 .
+\]
+With probability \(s/2\) she uses the binary qutrit protocol for \(y=Hx/\sqrt s\). Otherwise she sends one extra, null label. Including this label the second field takes \(63+1\) values.
+
+\subsection{The null label and the amplified branch}
+
+Bob refines his desired measurement spectrally to rank-one elements \(E_j=\alpha_j\Pj_{v_j}\), discarding zero terms. He combines the refined outputs at the end. Write
+\begin{align*}
+ t_j&=|c^*v_j|^2,\qquad \delta_j=\max\{(32t_j-1)/31,0\},\\
+ Z&=\sum_j\alpha_j\delta_j,\qquad b_j=\delta_j/Z .
+\end{align*}
+Since \(\sum_j\alpha_j=3\), \(\sum_j\alpha_j t_j=1\), and \(\delta_j\le t_j\), we have \(29/31\le Z\le1\). On the null label he samples the law \(\alpha_j b_j\). On the amplified branch he uses
+\begin{equation}
+ M_j=\alpha_j\big[b_j I+2H^{-1}(\Pj_{v_j}-b_j I)H^{-1}\big].
+                                                    \label{eq:amplify}
+\end{equation}
+These sum to \(I\), and the mixture gives the desired law exactly since
+\[
+      \frac{s}{2}y^*M_jy+(1-s/2)\alpha_j b_j=x^*E_jx.
+\]
+This identity alone would also hold for signed operators. We must check positivity and implementability.
+
+\paragraph{The three eigenvalues.}
+Suppress \(j\). In a suitable basis beginning with \(c\), with \(v\) in the first two coordinates, \(M/\alpha\) is the direct sum of \(31b/33\) and
+\[
+     \begin{pmatrix} 2t-b & 2\sqrt{t(1-t)/33}\\
+           2\sqrt{t(1-t)/33}&(31b+2(1-t))/33\end{pmatrix}.
+\]
+Both diagonal entries are nonnegative since \(b\le(31/29)t\). The determinant is \((31b/33)(2(32t-1)/31-b)\), which is zero at \(b=0\) and nonnegative otherwise by the bound on \(Z\). Subtract \(31b/33\) from both diagonal entries. The determinant becomes \(-128b(1-t)/33^2\le0\). Thus the scalar lies between the two eigenvalues of the displayed block, including at degeneracies. The full spread is
+\[
+       g=2\alpha \sqrt{z^2+4t(1-t)/33},\qquad z=(34t-1-32b)/33 .
+\]
+
+\paragraph{One linear majorant.}
+For \(t\le1/32\) the square root equals \((32t+1)/33<(1+t)/8\). For \(t\ge1/32\) the bounds on \(Z\) give
+\[
+        \frac{3-38t}{957}\le z\le\frac{1+30t}{1023},\qquad
+        |z|\le t/20+1/300 .
+\]
+The difference
+\[
+      \left(\frac{1+t}{8}\right)^2-\frac{4t(1-t)}{33}
+              -\left(\frac{t}{20}+\frac1{300}\right)^2
+\]
+has positive leading coefficient \(7093/52800\) and negative discriminant \(-30949/130680000\). Consequently
+\[
+          \sum_jg_j\le \sum_j\frac{\alpha_j(1+t_j)}4=1 .
+\]
+The binary reduction applies to \eqref{eq:amplify}. Alice has sent at most \(14+6=20\) bits, independent of Bob's number of outcomes. The cover and its ordering can be fixed before any inputs arrive. We have proved sufficiency, without ruling out a smaller budget.

@@ -1,0 +1,124 @@
+\clearpage
+\section{How much one positive contribution can hide}
+\label{sec:loss}
+
+The obstacle is not just a zero at a single point. A sharply localized encoder can concentrate near a zero and a decoder can be discontinuous. We need a bound uniform over such choices. Use the backward maximal average
+\[
+    M^- h(y)=\sup_{r>0}\frac1r\int_0^r |h(U_{-v}y)|\dd v .
+\]
+
+\paragraph{One-sided maximal estimate.}
+For \(1<r<\infty\), \(\|M^- h\|_r\le r\|h\|_r/(r-1)\). Here is a proof for these periodic orbits, in the spirit of the one-sided argument in \cite{max}. On a circle take a nonnegative bounded \(h\). If \(\lambda\) is at least its mean, form the primitive of \(h-\lambda\) on the line. It has a past minimum at every point by periodicity and nonpositive drift. The set where \(M^-h>\lambda\) is where the primitive exceeds that running minimum. The minimum is constant on each such component. The primitive agrees with it at both ends. Cutting a period at a point of contact gives
+\[
+       \lambda\,\mu\{M^-h>\lambda\}\le
+                    \int_{\{M^-h>\lambda\}} h\dd\mu .
+\]
+On the circle this holds with equality in the case just proved. For a smaller \(\lambda\) the set is the whole circle. Averaging over the starting ray and using invariance proves the displayed inequality on \(X\). Integration against \(r\lambda^{r-2}\dd\lambda\) bounds \(\int(M^-h)^r\dd\mu\) by \(r/(r-1)\) times \(\int h(M^-h)^{r-1}\dd\mu\). Apply Hölder, then use increasing truncations for general \(|h|\). Supremum over positive rational lengths suffices by continuity of indefinite integrals on almost every orbit.
+
+\paragraph{Lemma 4 (integrated positive response).}
+For \(0\le b\le1\) on \(Y\), \(f=Rb\) and \(a\ge0\) on \(X\) with finite \(L^p\) norm,
+\begin{align}
+ \int_{T^{-1/2}}^1\!\br{a,T_u f}\frac{\dd u}{u^3}
+   &\le (T-1)\br{a,f}
+       + C\,\|a\|_p\|b\|_2^{2/m},                   \label{eq:loss}\\
+ C&=30\,\frac{m^2}{m-1}\,J .\nonumber
+\end{align}
+Here \(\br{a,f}=\int af\dd\mu\). The constants are explicit to make error accounting possible. We have made no attempt to minimize them.
+
+\paragraph{Proof.}
+First use \(f_N\) in place of \(f\), denoting it by \(g\). At \(y=U_u x\) split according to whether \(g(x)\ge g(y)/2\). The contribution in that region is at most \(2\br{a,g}\int_{T^{-1/2}}^1 u^{-3}\dd u=(T-1)\br{a,g}\).
+
+In the other region write \(G(v)=g(U_{-v}y)\) and \(H=M^-|D^2g|(y)\). The integral Taylor remainder is bounded as
+\[
+   |G(v)-G(0)-vG'(0)|
+      \le v\int_0^v |G''(s)|\dd s\le v^2 H \qquad(v\ge0).
+\]
+Using \(G(4u)\ge0\) bounds \(uG'(0)\) from below by \(-G(0)/4-4u^2 H\). Thus \(G(u)\ge3G(0)/4-5u^2H\). In this region \(G(u)<G(0)/2\), so \(g(y)>0\), \(H>0\) and
+\[
+                 u>r_y=\sqrt{g(y)/(20H)} .
+\]
+For each angle change \(x\) to \(y\), preserving the measure. Since \(u^{-3}=\int_u^\infty 3v^{-4}\dd v\), nonnegativity gives
+\[
+ \int_{r_y}^\infty a(U_{-u}y)\frac{\dd u}{u^3}
+ \ \le\ 3\int_{r_y}^\infty v^{-4}\,v M^-a(y)\dd v
+   =\frac{3 M^-a(y)}{2 r_y^2}.
+\]
+Multiplication by \(g(y)\) cancels the denominator depending on the function value. The second region therefore contributes at most
+\[
+   30\int (M^-|D^2 g|)(M^-a)\dd\mu
+      \le 30\,\frac{m^2}{m-1}\|D^2 g\|_m\|a\|_p .
+\]
+Apply \eqref{eq:Dtwo}. For fixed \(T\), \(f_N\to f\) in \(L^m\) by \(L^2\) convergence and uniform boundedness. The pairing error is bounded uniformly in \(u\) by \(\|a\|_p\|f_N-f\|_m\). This proves \eqref{eq:loss} without an exchange of a derivative and a protocol average. \(\square\)
+
+\subsection{A genuinely finite family of tests}
+
+Give rays and projectors their operator-norm projection distance. Pick finite \(\delta\)-nets of preparations and questions, with ties resolved by a fixed ordering. Replace both settings by their nearest entries and use the protocol for that finite table. The resulting input profiles are Borel step functions. Uniform error \(\eps\) is needed only at the table entries.
+
+Replacing \(x\) by \(\hat x\) and \(P'\) by \(\widehat P'\), each to radius \(\delta\), changes the amplitude \(\|P'\Pj_x\|_{\rm op}\) by at most \(2\delta\) by the operator triangle inequality. At \(u=0\) the rounded target is at most \(4\delta^2\). At angle \(u\) the squared amplitude can fall by at most \(2\delta u\), using \eqref{eq:amplitude} and \(b^2-\hat b^2\le 2b(b-\hat b)\). Multiplication by \(\eta\le1\) does not increase either loss.
+
+Write \(S(u)\) for the yes probability of the simulator averaged over these rounded pairs and the randomness. It follows that
+\begin{align}
+ S(0)&\le\eps+4\delta^2,\nonumber\\
+ \int_{T^{-1/2}}^1 S(u)\frac{\dd u}{u^3}-(T-1)S(0)
+ &\ge G(T,\eps,\delta),                              \label{eq:net}\\
+ G(T,\eps,\delta)&=F(T)-\tfrac32(T-1)\eps
+        -4\delta^2(T-1)-2\delta(\sqrt T-1).\nonumber
+\end{align}
+For \(T=1/\eps\), \(\delta=1/\sqrt T\), the losses are bounded independently of \(T\). Each menu can be taken to have size polynomial in \(1/\delta\) at fixed dimension. For example a maximal separated subset in the dense settings gives a net by compactness. Equivalently cover the ambient bounded space of Hermitian matrices in the Frobenius norm by cubes of diameter \(\delta/2\) and approximate a representative from every occupied cube within \(\delta/2\). This needs \(O_d(\delta^{-d^2})\) settings per side. For rays a ball of radius \(r\) has mass \(r^{2(d-1)}\) by the simplex law, so packing disjoint balls gives \(O_d(\delta^{-2(d-1)})\). These bounds specify finite existence, not a small laboratory design.
+
+\clearpage
+\section{From a response to a cost}
+\label{sec:cost}
+
+For a fixed public seed define \(p_i=\int a_i\dd\mu\) on a rounded menu. Put \(R_\omega=\sum_i p_i^\gamma\). Our letter \(R\) without a subscript still denotes orthogonal averaging. Since \(0\le a_i\le1\), \(\|a_i\|_p\le p_i^\gamma\). The conditional average at angle \(u\) for this message is \(\br{a_i,T_u R b_i}\), since \(U_u P U_u^*\) is uniform orthogonal to \(U_u x\). Applying Lemma 4 and summing bounds the left of \eqref{eq:net} at that seed by \(C R_\omega\). Its trivial upper bound is \((T-1)/2\). Nonnegative summation applies separately to the integral and the zero term, which are finite at fixed \(T\). Hence
+\begin{equation}
+      G(T,\eps,\delta)\le C\,\E\min(R_\omega,T)
+                         \le C\,\E\min(W^{1/m},T).         \label{eq:master}
+\end{equation}
+The last inequality is concavity applied to the \(p_i\), whose sum is one. For a countable codebook \(W=\infty\) the last minimum just gives \(T\). One may take \(W\) to be any measurable advance bound on the used alphabet.
+
+\subsection{The public alphabet}
+
+If a protocol is exact on dense settings, let \(\delta\downarrow0\) at fixed \(T\) in the rightmost inequality. It is the same law of \(W\) for every restriction. Thus \(C\,\E\min(W^{1/m},T)\ge F(T)\). In particular \(A_{1/m}=\infty\). Since
+\[
+     \E\min(W^{1/m},T)=\int_0^T\Prob(W>z^m)\dd z ,
+\]
+we also obtain
+\begin{equation}
+      \limsup_{w\to\infty} w^{1/m}\Prob(W>w)
+           \ \ge\ \frac{\eta k}{2Cd(d+1)} .       \label{eq:limsup}
+\end{equation}
+A strictly smaller upper limit would bound the integral above by a smaller multiple of \(\log T\) plus a constant. For finite accuracy, take \(T=1/\eps\) in \eqref{eq:master} to obtain the lower bound in \eqref{eq:finitecost}. A fixed cap \(W\le w\) therefore cannot achieve arbitrarily small uniform errors. We do not claim this gives the best cap as a function of error.
+
+\subsection{Prefix lengths and simultaneous costs}
+
+Let \(c_i=2^{-L_i}\) be the Kraft mass of a word at this seed. The cylinders of a prefix code are disjoint in fair coin space, so \(\sum_i c_i\le1\). For \(0\le t\le1/(m-1)\), put \(\beta=(m-1)t\) and \(s=1-\beta\). Hölder and concavity give
+\begin{align}
+ R_\omega
+ &=\sum_i(p_i c_i^{-t})^\gamma (c_i^\beta)^{1/m}\nonumber\\
+ &\le \left(\sum_i p_i 2^{tL_i}\right)^\gamma
+        \left(\sum_i c_i^\beta\right)^{1/m}
+ \le \left(\sum_i p_i 2^{tL_i}\right)^\gamma W^{s/m}.
+                                                               \label{eq:kraft}
+\end{align}
+For \(\beta=1\) the second factor is at most one even on an infinite alphabet. With \(\beta=0\) it just counts the words before taking a root. A second Hölder inequality over the seed and the uniform worst-input definition give
+\[
+             G(T,\eps,\delta) \le C B_t^\gamma A_s^{1/m}.
+\]
+At \(s=0\) this gives \(B_{1/(m-1)}\gtrsim (\log(1/\eps))^p\). For \(0<s\le1/m\) it gives the lower bounds in \eqref{eq:joint}. Taking \(\eps=0\) and arbitrarily large \(T\) rules out every point outside \eqref{eq:frontier} by monotonicity, together with the public-alphabet bound.
+
+\subsection{Even a continuous record}
+
+Consider \eqref{eq:record}. On a finite menu choose densities for all preparations against the same \(\nu\). For record \(\lambda\), take \(a(x)=a_{\hat x}(\lambda)\) on the rounded cells and \(b(P)\) the response to the rounded question there. Now \(a\) can be arbitrarily large. Lemma 4 never required \(a\le1\). Integrating it directly over the records gives
+\begin{equation}
+ G(T,\eps,\delta)\le C\int \left(\int a_{\hat x}(\lambda)^p\dd\mu(x)\right)^{1/p}\dd\nu(\lambda)
+                \le C(D_p^*)^{1/p}.                    \label{eq:density}
+\end{equation}
+This is just Jensen and the normalization of the reference law. Finite menus remove the need to choose a jointly measurable version of an uncountable family of densities. Thus an exact simulator must fail at \(q=p\), and also for larger \(q\) since the reference law is a probability. For \(m=2\) the obstruction is already a divergent worst-case \(\chi^2\) divergence from any one reference. It does not say every preparation has infinite divergence in every model.
+
+Conversely take the whole pair \((\omega,i)\) as a prior record of any prefix protocol. Use the seed law times the conditional masses \(c_i\) as reference, padded at each seed by an unused dummy symbol if necessary. Then
+\[
+     \int a_x^q\dd\nu=\E_\omega\sum_i a_i(x)^q c_i^{1-q}
+        \le \E[2^{(q-1)L}\mid x].
+\]
+This proves the upper conversion in Theorems 1--3 once we exhibit the prefix protocols. No equivalence between a fixed classical channel and a particular optimal code is assumed.
