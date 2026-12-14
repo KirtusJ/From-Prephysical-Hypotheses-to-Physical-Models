@@ -1,0 +1,10 @@
+A1 class (2 per row/col, eighth roots, U*U=2I), 2 orientations x 3 modes: PASS
+  orientation a->b: source bit after c2 per (s,t) {(1, 1): 0, (1, -1): 1, (-1, 1): 1, (-1, -1): 0}; agreement bit: True
+  orientation b->a: source bit after c2 per (s,t) {(1, 1): sqrt(2)/4 + 1/2, (1, -1): sqrt(2)/4 + 1/2, (-1, 1): 1/2 - sqrt(2)/4, (-1, -1): 1/2 - sqrt(2)/4}; agreement bit: False
+A2 an orientation writes the agreement bit: PASS (['a->b'])
+A3 [a->b] reference returned exactly (mode none): PASS
+A4 [a->b] agreement bit unchanged by the record: PASS
+A5 [a->b] reference off-diagonal with record: [0, 0, 0, 0]: PASS
+A6 [a->b] record then erase = no record, exactly: PASS
+A7 [a->b] phase-sensitive reference read {'none': [1, 1, 1, 1], 'record': [1/2, 1/2, 1/2, 1/2], 'erase': [1, 1, 1, 1]}: PASS
+A8 control (diagonal -> identity): orientations still writing a deterministic bit: []: PASS

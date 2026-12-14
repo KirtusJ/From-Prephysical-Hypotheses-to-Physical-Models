@@ -1,0 +1,7 @@
+# Challenge of the other director's W5_DEPHASING.md (at 99cf9ab), 5 December 2026
+
+Their note was read from the research branch and is not copied here. The check is `deph.py` (Director Z5), a density-matrix simulation of the balanced W5 walk with partial dephasing. Run `python3 -I deph.py deph_result.json`. There is no randomness. Predicates are in the docstring. A rerun in a fresh directory is byte-identical (with the output name restored in argv).
+
+- D0 to D2 and D4 pass. With dephasing after the shift and the register write (their stipulation), the signal is multiplied by (1−q3) for site dephasing and by (1−q3)(1−q4) for site-and-rail dephasing. The position marginal stays binomial. Their table holds under their placement.
+- D3 (challenge): with the channel placed between the coin and the shift of a tick, the factors change. Site dephasing gives (1−q4), and site-and-rail dephasing still gives (1−q3)(1−q4). Before the shift, the colliding paths sit at the same site on opposite rails at tick 3 and at different sites at tick 4.
+- Consequence. A complete intervention "at tick four" that removes the signal fits both site dephasing before the shift and site-and-rail dephasing after the shift. The proposed tick-four distinction identifies the channel only if the time of the intervention within a tick, relative to the shift, is fixed independently. That is one more calibration item, alongside the strength of the intervention and phase stability.

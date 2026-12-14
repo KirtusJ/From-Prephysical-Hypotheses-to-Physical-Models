@@ -1,0 +1,34 @@
+diff -ru a/Director_Z/findings/Z5-04_where_the_ontology_stands/README.md b/Director_Z/findings/Z5-04_where_the_ontology_stands/README.md
+--- a/Director_Z/findings/Z5-04_where_the_ontology_stands/README.md	2026-12-11 15:57:08.195666272 +0000
++++ b/Director_Z/findings/Z5-04_where_the_ontology_stands/README.md	2026-12-11 15:57:08.236972998 +0000
+@@ -12,7 +12,7 @@
+ | Composition | Tensor product for products of carriers at equal length (G8-01-06) | Different carriers, different lengths, independent instruments |
+ | Dynamics | A step operator; group velocity from holonomy (G9) | A Hamiltonian, a continuous time, why the step is norm-preserving (it is a restriction on carriers, not derived) |
+ | Classical limit | Ray heuristics; exact momentum translation for gains of growing order (G10-01-05); a first-order error bound for the ray under a linear gain, two-band step with a gap (Z5-07, working, challenged once); the same order for a slowly varying force (Z5-09, an auditor's proof read here, not yet challenged by this side); the mean of a one-band packet to O(Φ) (Z6-06, builder's proof read once, statement challenged once; Update 30) | ~~No bound beyond first order~~ Beyond first order only for the mean of a one-band packet (G10 Section 8 item 8); nothing without a gap or slowness; fails for bounded-order gains (C1, C1b, E1 failures) |
+-| Records and measurement | Full-history record gives the count (G8 Prop 7.1); a record that is part of an infinite carrier of the class, read by the one end-vertex read (Z6-03, working, challenged once); a finite register inside a finite carrier, written by the walk and acted on by a later coin, whose end read separates a coherent record from a copied one under the square and not under the count (Z6-04, working, self-checked); a record in k copies is made readable again under the square (in the parity read jointly with every copy) only by acting on all k, within the Hadamard family, and under the count the end law carries no trace of it beyond the digraph's support (Z6-05, argument for every k, computed to k = 6, challenged once) | ~~Any finite record forgets (Z5-03)~~ A finite rolling record forgets its oldest letter (Z5-03); a finite carrier returns, so no finite record is lost for good (ACR08); finite storage cannot keep unboundedly many distinguishable histories; no finite part of a carrier that only receives (Z6-03 Prop 5; a finite register exists, Z6-04); no reason for the record's place |
++| Records and measurement | Full-history record gives the count (G8 Prop 7.1); a record that is part of an infinite carrier of the class, read by the one end-vertex read (Z6-03, working, challenged once); a finite register inside a finite carrier, written by the walk and acted on by a later coin, whose end read separates a coherent record from a copied one under the square and not under the count (Z6-04, working, ~~self-checked~~ challenged once); a record in k copies is made readable again under the square (in the parity read jointly with every copy) only by acting on all k, within the Hadamard family, and under the count the end law carries no trace of it beyond the digraph's support (Z6-05, argument for every k, computed to k = 6, challenged once) | ~~Any finite record forgets (Z5-03)~~ A finite rolling record forgets its oldest letter (Z5-03); a finite carrier returns, so no finite record is lost for good (ACR08); finite storage cannot keep unboundedly many distinguishable histories; no finite part of a carrier that only receives (Z6-03 Prop 5; a finite register exists, Z6-04); no reason for the record's place |
+ | Space, time, gravity | Stipulated only; QG-S1 abandoned, QG-S2 seven wounds | Everything |
+ 
+ **Reading** (as first written; "one unexplained yes-or-no" is superseded by Updates 5 and 7 to 10 below, where row 2 holds three unexplained choices). The program has reduced "why the Born rule" to one unexplained yes-or-no (count or square) on a class of carriers that is itself assumed. That is a real compression and it is not an explanation. Three of the eight rows have nothing derived at all. The honest standing is: a conditional kinematics, not an ontology.
+diff -ru a/Director_Z/findings/Z6-04_record_erased_inside_carrier/README.md b/Director_Z/findings/Z6-04_record_erased_inside_carrier/README.md
+--- a/Director_Z/findings/Z6-04_record_erased_inside_carrier/README.md	2026-12-11 15:57:08.204829831 +0000
++++ b/Director_Z/findings/Z6-04_record_erased_inside_carrier/README.md	2026-12-11 15:57:08.237185640 +0000
+@@ -1,6 +1,6 @@
+ # Z6-04: A record written and acted on inside a finite carrier (11 December 2026)
+ 
+-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record; self-checked only; nothing here is issued. No gate is passed.
++**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. Working record; ~~self-checked only~~ challenged once by the same model family (see Challenger); nothing here is issued. No gate is passed.
+ 
+ **Wording (after ACR07's point on Z6-03).** "Inside the carrier" here means only that the register is a set of vertices of the same digraph; no formal criterion distinguishes that from a register beside it.
+ 
+diff -ru a/Director_Z/findings/Z6-05_redundant_records/README.md b/Director_Z/findings/Z6-05_redundant_records/README.md
+--- a/Director_Z/findings/Z6-05_redundant_records/README.md	2026-12-11 15:57:08.213091694 +0000
++++ b/Director_Z/findings/Z6-05_redundant_records/README.md	2026-12-11 15:57:08.237343463 +0000
+@@ -1,6 +1,6 @@
+ # Z6-05: A record held in several copies inside a finite carrier (11 December 2026)
+ 
+-**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. This is a working record. It is self-checked only and nothing in it is issued. No gate is passed.
++**Kirtus Justus**, Theoretical Physicist, Port Coquitlam, British Columbia, Canada. Compiled by Director Z6 (Claude, Anthropic) as assistance. This is a working record. It is ~~self-checked only~~ challenged once by the same model family (see Standing) and nothing in it is issued. No gate is passed.
+ 
+ **Wording.** As in [Z6-04](../Z6-04_record_erased_inside_carrier/README.md), "inside the carrier" means only that the copies are vertices of the same digraph. No formal criterion separates that from a register placed beside the carrier (ACR07's point on Z6-03).
+ 

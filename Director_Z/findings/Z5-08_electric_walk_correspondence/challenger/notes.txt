@@ -1,0 +1,24 @@
+[step 0] CONTROL answered before anything else.
+C = exp(-i*pi*sigma_y/4) = cos(pi/4) I - i sin(pi/4) sigma_y = 2^{-1/2} [[1,-1],[1,1]]
+C*sigma_z = 2^{-1/2} [[1,1],[1,-1]]   (the Hadamard matrix)
+[step 1] program chal1.py written, predicates in docstring before first run. cmd: python3 chal1.py result_run1.json
+[step 2] run1 done: python3 chal1.py result_run1.json  (exit 0, ~40 s). FAILED list kept in result_run1.json:
+ A3n (expected), A7* (generic one-site spinor: W vs W_E differ unless spinor mapped (a,b)->(a,-b); sign of Phi matters for (1,+-i)),
+ A8/A8b (other shift convention), B5 (generic start no map), R3,R4 (other pairing of revival bounds), T2 (bound fails for W_E=FSC at t=1,L=0), G5.
+ MY EXPECTATION WRONG: G3 held (Phi+pi gives same distribution for multi-site starts at odd t too). Kept.
+ V2: note's rms widths are second moment about ORIGIN; E0 variance 86.32 is CENTRED (about-origin value is 117.6). Convention mixed.
+[step 3] follow-up predicates fixed now, before run2 (chal2.py result_run2.json):
+ F1 with W_E shift convention reversed (comp 0 left): dist W_E'(Phi)^t from comp c at x0 equals REFLECTED (x->-x) dist of W(s*Phi)^t from comp c' at -x0
+    for some (c', s) in {0,1}x{+,-}. probe.
+ F2 exists diagonal unitary V (ring N=12, Phi=2pi/6) and unit c in 8th roots with V W_Phi V^-1 = c W_{Phi+pi}: null space of linear system nonzero. probe.
+ F3 revival sign: the best c for W^m (m even) / W^2m (m odd) is the same for W and W_E and independent of n. probe (print table).
+ F4 speed difference at 2048 smaller than at 1024 for all coins/q (from run1 data).
+[step 4] run2 done: python3 chal2.py result_run2.json result_run1.json (exit 0).
+ F1: reversed shift convention in W_E gives the MIRROR image (x->-x) of W's distribution, same component. Equality in the note depends on shift direction convention.
+ F2: W_{Phi+pi} = +-i V W_Phi V^-1 with V = multiplication by (1 on even x, i on odd x): a true gauge change exists (constant is +-i, not a sign). My G5 candidate list missed it; G5 failure kept.
+ F3: revival bounds saturated exactly (ratio 1.000 for all 32 (m,n), both walks). Sign: G9 step W^m ~ -1 (m even), W^2m ~ +1 (m odd); W_E: W^m ~ (-1)^(m/2) (m even), W^2m ~ -1 (m odd).
+ F4: speed difference smaller at 2048 than 1024: holds.
+116ef4b5960869b65b33822f6193730072f8ff798bf58c90b5c0c1e4ee29ad9c  chal1.py
+4da1f4f594dbccf27a608494e8407477ef5585ec2f3f9b637dde402ccc83903f  chal2.py
+a6132871c96447c97f39f4289ce2fe1f9e3cccb3df314f997ca0d765b050815b  result_run1.json
+6929cd833bb7e570bd3b4c7a987078922c894c44a3b9887a8ac70a8551d13847  result_run2.json

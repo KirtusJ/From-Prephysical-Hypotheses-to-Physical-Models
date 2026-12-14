@@ -1,0 +1,9 @@
+Predicates (fixed before run):
+C0 control: count histories t=4 ending at site 0 and those with sigma=-1.
+A1 permutation register (random vertex-controlled bijections, also register-dependent): joint law from direct unitary simulation == tag formula (thm:tag), random V.
+A2 t=7: partition of the 20 prefixes induced at (1,+) equals that at (-1,-); at every end vertex class == class of 6-step prefix label tau_6 (rem:relax reduction).
+A3 thm:own (i)<->(iv) for permutation registers: search for a register with tag NOT constant per end vertex yet exact Q-identity (all d coefficients vanish). XOR control must give none.
+A4 XOR cross-pair rule: (RLRLR,RLLRR) merged iff (LRRLR,LRLRR) merged; test whether permutation registers break it.
+B1 thm:flux(c) t=5,6, b=2: register vertex law == avg over chi of signed-edge walk with g' = chi.g + random coboundary(phi, nonzero at source & end) + random last-tick edge signs; and also amplitudes with two gauges differ by common sign per end vertex.
+Run: cd /tmp && python3 -I check.py result.json (1.7 s, exit 0)
+C0 6 / 3 (RRLL,RLLR,LLRR). A1 PASS 4.4e-16. A2 PASS both. A3 no counterexample in 1570 nonconstant perm registers (sampling, t=4,5,b=2; not exhaustive). A4 perm registers break the XOR pair rule in 468/2000; XOR 0. B1 PASS err 1.1e-16, gauge dev 7.8e-17.

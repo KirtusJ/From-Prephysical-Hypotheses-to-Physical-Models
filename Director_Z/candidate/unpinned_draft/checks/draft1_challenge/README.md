@@ -1,0 +1,5 @@
+# Internal challenge of draft 1 (6 December 2026)
+
+Challenger of this side (same model family; FORM.md draft 1 and Z5-10 only). Rerun: `python3 chal.py result_01.json` (seed 20261205 inside); director's rerun in a fresh directory byte-identical, SHA-256 `cc2216b4…d832`. Control: 226/256.
+
+Findings, all accepted and answered in draft 2: KILL Y8/Y9 (literal reading: definition 7 allowed words not built from ticks, e.g. the word "S"; "walker amplitude" undefined); KILL Y10 (no start named; from (|0,+1⟩ + |0,−1⟩)/√2 the word misses the count by 3/32 at V = 0, confirmed by the director's own simulation); WOUND Y12 ("undone" not shown; "record … with ACT" names no record under definition 8); WOUND X3 (third rejected alternative unsupported by Y7); WOUND mark row 7; WOUND Y1 example outside its hypothesis; numbering. Held under the intended reading: G2, Y2(a), Y3 to Y7, Y8 and Y9 on tick words, Y10 from (0, +1), Y11. Not checked: Y2(b) directly; Theorem 5 for b ≥ 2; Lean. Failed predicate kept in the result file: P10_literal.

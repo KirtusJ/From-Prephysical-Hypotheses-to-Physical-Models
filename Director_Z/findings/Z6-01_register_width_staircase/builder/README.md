@@ -1,0 +1,7 @@
+# Builder record for Z6-01 (11 December 2026)
+
+A `pcp-builder` sub-agent of the same model family as the author (not independent review) was given `STATEMENT.md` (the Setting, Theorem A, Corollaries 1 to 3 as they then stood), a control (answered first: 18 enclosed sets over 54 pairs at t = 5) and one pattern as data. Its `REPORT.md` proves a clique bound and a subspace bound (its "Theorem B"; called **Theorem C** in the finding, where Theorem B is the one-more-tick relation) and corrects a datum of the brief: the ten-set nine-step pattern P9 has SB = 6, not 5 (the brief attached to P9 a value that belongs to another pattern, Q9; the director's error).
+
+Rerun by the director in a fresh directory (`control_t5.py 5`, `run_small.py 5 all`, `sb_check_t9.py`, `run_t9.py 7 3000000`, `run_t9.py 8 400000`, `gap_t6.py`, `verify_certs.py`): result files byte-identical, except `t9_target7_nl3000000_sat.json`, which differs only in its timing field. The first rerun mis-sequenced three steps (an output redirected onto a file the program writes itself; two programs run before the files they read were present); those were the director's mistakes and were repeated correctly. The time-limited hill-climb programs (`run_upper.py`) were not rerun; the register they found is checked by `verify_certs.py`. Empty result files are from the builder's failed runs and are kept.
+
+The director's own program `programs/subspace_bound.py` (written without the builder's code) finds the same seven-dimensional certificate for P9 and completes the search for dimension eight with none.

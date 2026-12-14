@@ -1,0 +1,10 @@
+Step 1 (11 Dec 2026): python3 facts.py -> facts_result.txt (control, hypotheses, facts i-iii)
+Step 1 result: H 16/16 qualify; C0 FAIL (my label convention: '+' chose lambda=-1 at k=0, statement's '-'); F1 3.4e-8 PASS, F2 8.1e-13 PASS, F3 4.3e-8 PASS.
+Step 2: python3 control_followup.py -> control_followup_result.txt
+Step 2 result: C0b PASS: v_+(0)=1/sqrt2, separation at k=0 is 2, gap sqrt2 attained at k=pi/2 (not at 0).
+Step 3 note: an accidental import of conj.py (no main guard) began a run and wrote a partial conj_result.txt (2 lines, example rat N=256 T=2: sup|rho|=2.73e-2, sup||R||=2.07; T=10: 3.57e-2, 2.82); I deleted that partial file before the real runs. conj.py then given args OUTFILE I0 I1.
+Step 3: python3 conj.py conj_result_0_4.txt 0 4  (exit 0, 103 s). P1 PASS for example, gap .59, gap .20; P1 FAIL (all 6) for smallgap_rot0.03 (gap 0.06): sup|rho| grows as Phi halves from 2pi/256 to 2pi/2048 (ratios 1.2-1.8). P3 PASS (ratios .528 .503 .500, sup||R||=2.083). Follow-up: larger N for gap 0.06.
+Step 4: python3 smallgap.py smallgap_result.txt (exit 0, 106 s). gap 0.06: ratios 1.005 .617 .399 .433 .470 .494 -> O(Phi) once Phi << g^2; C_est -> 3.1e5. gap 0.20: C_est -> 2520. P1b PASS both. P1 FAIL of step 3 = pre-asymptotic (Landau-Zener), not a break. C grows roughly like g^-4.
+Step 5: python3 sim.py sim_result.txt (exit 0, 27 s): Q0 PASS all, Q1 PASS (ratios .501 T=2, .493 T=10), Q2 PASS (D=5.7e-4 <= 3.6e-3; 6.2e-4 <= 4.6e-3). Consequence reproduced by direct position-space simulation, D/Phi ~0.19-0.22.
+Step 6: python3 conj.py conj_result_{4_8,8_12,12_16}.txt {4 8,8 12,12 16} (three parallel, all exit 0; third ran past the 200 s tool limit and finished in background, exit read). P1 PASS 67/72 runs; FAIL 5 runs for 'S1C S2C_0' (gap 0.139). Follow-up with larger N: smallgap2.py.
+Step 7: python3 smallgap2.py smallgap2_result.txt (exit 0, 119 s). S1C S2C_0: T=2 ratios .554 .555 .451 .477, C_est ~6.7e4; T=10 ratios .438 .212 .451, C_est ~1.07e5 at N=2^14. P1b PASS both. The step-6 P1 FAILs are pre-asymptotic. Verdict: not broken; wording gap in Consequence (normalisation of phi, domain).

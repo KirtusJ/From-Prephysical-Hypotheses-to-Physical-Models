@@ -1,0 +1,16 @@
+CONTROL (answered before reading FORM.md): start (0,+1), theta=0. Tick1: (1,+1) amp 2^-1/2, (-1,-1) amp 2^-1/2.
+Tick2: (2,+1) 1/2; (0,-1) 1/2 [h(-1,+1)=+1]; (0,+1) 1/2 [h(+1,-1)=+1]; (-2,-1) -1/2.
+Origin holds two distinct arcs, amplitudes 1/2 each; squared-sum = 1/4+1/4 = 1/2. (Total 1; Hadamard walk P_2(0)=1/2.)
+STEP 1 read FORM.md + cited sources (G10 body.tex thm:periodic/cor:composition/prop:exact, Z5-01, Z5-03, Z5-07, Z5-08 READMEs). LEDGER.md and attacks/ NOT read.
+Source-vs-quote observations before any run:
+ - G10 thm:periodic needs finite digraph, FINITE ABELIAN gain group, strongly connected derived digraph, one start vertex, rule = sum over end vertices of a function of the gain multiset; cor:composition needs "sufficiently large length", same formula on product. FORM A1 names only "finite gain digraphs". S1 carrier is Z (infinite) with U(1) gains: outside A1.
+ - G10 vertices for this walk are SIGNED ARCS (x,a) ("signed arc digraph"); FORM S1 says vertices are integers, S2 "end vertex", S4 "a vertex is a lattice site".
+ - Z5-01 Prop A scoped to G10 5.26 carriers and to three named condition forms; FORM A2 unscoped.
+ - Z5-03 is about one rolling-register construction; FORM A3 says "any finite record".
+ - Z5-07: O(sqrt Phi) needs packet width sqrt(Phi) in k, P_+ psi = psi, Phi>=0; A6 list omits width and P_+.
+ - Z5-07 gives revival for G9 step as ||Pi_m + 1|| (m even), ||Pi_2m - 1|| (m odd); FORM A5 writes W^m+(-1)^{m/2}, W^{2m}+1 (Cedzich convention) with the symbol W that S1 uses for the candidate step.
+Predicates fixed in chal.py docstring next.
+STEP 2 run: cd /tmp/claude-0/s/050015275126/scratchpad/zg1_chal1 && python3 chal.py result_run1.json  (exit 0); rerun in rerun/ same command, exit 0, bytes compared by sha256 (see report).
+Outcomes: P0 pass (0.5; literal vertex-sum reading gives 1.0). P1 pass. P1L FAIL (total 1.5 at t=2). P2 pass. P3 pass. P3b FAIL (kept).
+P4 pass. P4c True (non-power character norm-preserving). P5 pass on line (3600 inst.), ring N=7 dev 0.84. P6 FAIL for complex starts (0.077,0.020,0.454), pass single arc.
+P7 FAIL: FORM's signs hold for 6 of 32 (m=4,8 only); opposite sign holds for other 26. P8: golden and 0.05 not ballistic to t=400. P9 pass. P10 pass. P11 True: walks (-,+,+,-,+) and (+,-,-,+,+).

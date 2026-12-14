@@ -1,0 +1,14 @@
+zg3_chal1 notes (challenger, same model family as author; not independent)
+Step 0: read FORM.md and README.md only. Convention noted: TICK_V = S H M_V is operator order (M first),
+but words such as "TICK^8 REC", "H S COPY FLIP S" must be time order left-to-right (else TICK^8 REC from clean start gives c=1 weight 1).
+CONTROL (to be answered first, by program section "control", exact arithmetic in Z[zeta_8]): pending run 1.
+Step 1 (run 1: python3 zg3_chal1.py result_run1.json 20261205, exit 0).
+CONTROL ANSWER: origin weight after 8 ticks = 226/256 exactly (sqrt2 coefficient 0; total weight 1). Full: sites -8..8 even: 1,6,6,2,226,6,6,2,1 over 256.
+W1: 226/256 exact HELD. W4: 118/256 exact HELD (c=1 branch 9/64, c=0 branch 41/128; origin weight after 4 ticks 3/8).
+W2 (P3): 1320/1320 qualify, 0 fail (t=0 included, mixtures, all-site complex starts). W3 (P4): 12192/12192, 0 fail, worst 7.8e-16 (ring 8, t to 24; ring 32, t to 9).
+P4d (s=0, s=t): 2496, 0 fail -> bounds 1<=s<t not needed. P4b (c=1 start): 3312, 0 fail -> W3 survives c=1; V3's "without it W1 to W3 are false (a start with c = 1 ...)" wrong for W3.
+P4c (entangled register start): FAILED PREDICATE KEPT 1648/3312 differ, worst 0.209 -> W3 does need "uncorrelated".
+W5: all clauses hold in time-order reading; in operator-order reading of the word final pos = 1/4 on -3,-1,1,3 (statement false) -> convention must be stated.
+W6: REC REC = identity exact; P7b 3312, 0 fail.
+Step 2 (run 2: python3 zg3_chal1.py rerun/result_run2.json 20261205, exit 0): identical to run 1 apart from argv. Overwrite refusal confirmed (exit 1).
+Not read: checks/, LEDGER.md, ZG2 FORM (not needed), Director_G/.

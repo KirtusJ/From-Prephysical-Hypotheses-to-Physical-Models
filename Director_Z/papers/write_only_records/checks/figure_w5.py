@@ -1,8 +1,4 @@
-"""Balanced launch and zero potential. Render the W5 manuscript figure."""
-from argparse import ArgumentParser
-from datetime import datetime
-import os
-import time
+"""Five steps, balanced localized launch and a single-site phase sweep. Render the W5 manuscript figure."""
 from pathlib import Path
 from math import comb
 from itertools import product
@@ -10,18 +6,10 @@ from collections import Counter
 import matplotlib.pyplot as plt
 import numpy as np
 
-args = ArgumentParser(description=__doc__)
-args.add_argument("output_directory", type=Path, help="New directory for the two renders")
-dest = args.parse_args().output_directory
-dest.mkdir(parents=True, exist_ok=False)
-# Preserve the deposited PDF's local creation-time metadata for hash comparison.
-if hasattr(time, "tzset"):
-    os.environ["TZ"] = "MST7"
-    time.tzset()
-created = datetime(2026, 12, 5, 12, 29, 41)
-plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42, "axes.spines.top": False,
+dest = Path(__file__).resolve().parent
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42, "axes.spines.top": False,
                      "axes.spines.right": False, "savefig.facecolor": "white"})
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), layout="constrained")
+fig, axes = plt.subplots(1, 2, figsize=(16.9/2.54, 3.3), layout="constrained")
 blue, orange = "#165d88", "#a34417"
 sites = np.arange(-5, 6, 2)
 mass = np.array([comb(5, k) / 32 for k in range(6)])
@@ -39,30 +27,61 @@ for word in product((1, -1), repeat=5):
     counts[key] += 1
 quantum = [sum(a*a for (x, _, _), a in amplitudes.items() if x == site)/32 for site in sites]
 assert np.array_equal(quantum, mass)
-def excess(site, mask):
-    key = (site, site, mask)
-    return (amplitudes[key]**2 - counts[key])/32
 ax = axes[0]
 ax.bar(sites, quantum, width=.94, color=blue, label="Quantum")
 ax.scatter(sites, mass, s=65, marker="_", linewidth=2, color="black", label="Classical", zorder=3)
 ax.set(xlabel="Final site", ylabel="Probability per launch", xticks=sites, ylim=(0,.42))
 ax.set_title("A   Position alone", loc="left", fontweight="bold")
-ax.legend(frameon=False, loc="upper left", fontsize=8)
+ax.legend(frameon=False, loc="upper left", fontsize=9.6)
+
+
+# Sum the 32 signed paths directly for each recording rule. The phase
+# counts departures from +1; the rail and record are projected at tick 5.
+phi = np.linspace(0, 2*np.pi, 513)
+def sweep(rule):
+    cells = {}
+    paths = Counter()
+    for word in product((1, -1), repeat=5):
+        x, rail, tag, sign, visits = 0, 1, 0, 1, 0
+        for tick, step in enumerate(word, 1):
+            visits += x == 1
+            if rule == "parity":
+                tag ^= 1 << (x+4)
+            sign *= -1 if step == rail == -1 else 1
+            x, rail = x + step, step
+            if rule == "W5" and step == -1 and (tick <= 2 or (tick == 3 and x != -1)):
+                tag ^= 1 << (tick-1)
+        key = x, rail, tag
+        cells[key] = cells.get(key, 0) + sign*np.exp(-1j*phi*visits)
+        paths[key] += 1
+    position = np.zeros((6, len(phi)))
+    joint_tv = np.zeros(len(phi))
+    for key, amplitude in cells.items():
+        probability = abs(amplitude)**2/32
+        position[(key[0]+5)//2] += probability
+        joint_tv += abs(probability-paths[key]/32)/2
+    return np.sum(abs(position-mass[:, None]), axis=0)/2, joint_tv
+
+bare, _ = sweep("unrecorded")
+parity, _ = sweep("parity")
+w5, joint = sweep("W5")
+assert abs(bare[0] - 3/8) < 1e-13
+for result, theory in ((parity, np.sin(phi)**2/8), (w5, 0), (joint, abs(np.cos(phi))/8)):
+    np.testing.assert_allclose(result, theory, atol=1e-14, rtol=0)
 
 ax = axes[1]
-ax.axhline(0, linewidth=.8, color="#555555")
-for offset, mask, label, color in [(-.18, 1, "Mask 1 (LR)", blue),
-                                   (.18, 2, "Mask 2 (RL)", orange)]:
-    values = [excess(x, mask) for x in (-1, 1)]
-    ax.bar(np.arange(2)+offset, values, width=.32, color=color, label=label)
-ax.set(xticks=[0,1], xticklabels=["(−1, left)", "(+1, right)"],
-       xlabel="Final (site, rail)", ylabel="Quantum − classical joint probability",
-       yticks=[-1/16,0,1/16], yticklabels=["−1/16","0","+1/16"], ylim=(-.087,.107))
-ax.set_title("B   Memory resolved", loc="left", fontweight="bold")
-ax.legend(frameon=False, ncol=2, loc="upper center", fontsize=7.5,
-          columnspacing=.9, handlelength=1)
-for ext in ("pdf","png"):
-    metadata = {"Creator":"OpenAI Codex"}
-    if ext == "pdf":
-        metadata["CreationDate"] = created
-    fig.savefig(dest / ("w5_readout." + ext), dpi=170, metadata=metadata)
+for values, label, style, color in (
+    (bare, "Unrecorded position", "-", "#242424"),
+    (parity, "Site-parity position", "--", orange),
+    (w5, "W5 position", "-.", "#555555"),
+    (joint, "W5 joint readout", ":", blue),
+):
+    ax.plot(phi/np.pi, values, linestyle=style, color=color, linewidth=1.6, label=label)
+ax.set(xlabel=r"Phase at site +1, $\varphi/\pi$", ylabel="Total variation distance",
+       xticks=[0,.5,1,1.5,2], xlim=(-.025,2.025), ylim=(-.018,.41),
+       yticks=[0,.125,.25,.375], yticklabels=["0","1/8","1/4","3/8"])
+ax.set_title("B   Static phase sweep", loc="left", fontweight="bold")
+ax.legend(frameon=False, fontsize=9.6, loc="upper center", bbox_to_anchor=(.5,-.22),
+          ncol=2, columnspacing=.9, handlelength=2)
+fig.savefig(dest / "w5_readout.pdf", metadata={"Creator":"OpenAI Codex", "CreationDate":None})
+fig.savefig(dest / "w5_readout.png", dpi=200, metadata={"Creator":"OpenAI Codex"})

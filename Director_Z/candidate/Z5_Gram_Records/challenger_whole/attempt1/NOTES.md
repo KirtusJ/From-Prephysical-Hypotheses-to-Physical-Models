@@ -1,0 +1,6 @@
+Control: A*A = 2I (diagonal = sum of |a_ij|^2 = 2, off-diagonal 0 by orthogonality).
+Step 1 (read FORM, SPEC, ANSWERS, BRAND, OVERVIEW, FUNCTION, MAP, CANDIDATE_PROCESS kill/wound/held lines).
+Candidate observations: (a) S3 says r(h) is a register VERTEX; S4/BRAND/F1/F5 use register VECTORS. (b) D4: "end vertex y=(w,r)" but formula sums over w(h)=w with no r condition; "weights over all end vertices sum to 1" then fails by factor |R| if y ranges over (w,r). (c) S1 "same step at every tick" vs D3 "instrument at a tick", F2 "step chosen after", F3 "one intervention then U". (d) F8 "restrictions on exponent given S3" while S3 fixes exponent 2. (e) P4 cannot fail given S3.
+Step 2: ran `python3 -I chk.py run1.txt` (54 s, exit 0). P2 FAILED as predicted (D4 literal sum = 2 = |R|); P2b passes. Others pass. P5 covered only first 20480 carriers (loop break) and decided distinct eigenvalues by float tolerance 1e-8: not exact, not a decision. P5 is redundant anyway: exact argument (U(x)conj U unitary, eigenvalue 1 with multiplicity >= N) gives degree <= N(N-1)+1.
+Step 3: ACR14 proof re-read in Z6-12 README: holds for any consecutive window of length = minpoly degree. F3 HELD.
+Step 4: F7 FORM wording "returns arbitrarily close to any state": orbit of |0> under H/sqrt2 is {|0>,|+>}; never near |1>. Wording only; SPEC states return to start.

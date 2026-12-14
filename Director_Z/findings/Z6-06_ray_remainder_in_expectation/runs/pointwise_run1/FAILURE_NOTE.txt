@@ -1,0 +1,7 @@
+Pointwise run 1, 11 December 2026. P0 failed as written and is kept (value 1.41421356 = 2 v_+(0)). Cause, found after
+the run: the start label "the eigenvalue with the larger np.angle" picks lambda_- = -e^{i omega} at k = 0 (angle pi
+against 0), so the P0 loop followed the - band; tr(P_- V) = -v_+. The same rule in sweep() picks the + band at starting
+k with sin k > 0 and the - band where sin k <= 0, for every family. P2 and P3 therefore tested, at each of the 64
+starting k, the band that rule selected (tracked consistently along the path), not "band +" as the docstring says.
+They pass for those bands. Follow-up check_pointwise_followup.py computes both bands at every starting k and fixes the
++ label of family A by its eigenvalue at k = 0.

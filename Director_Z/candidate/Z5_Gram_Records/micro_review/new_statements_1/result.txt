@@ -1,0 +1,21 @@
+P1 n=1 min=0 expected=0 PASS; P2 bound -(n-1)/2=0 PASS
+P1 n=2 min=-1 expected=-1 PASS; P2 bound -(n-1)/2=-1/2 FAIL
+P1 n=3 min=-1 expected=-1 PASS; P2 bound -(n-1)/2=-1 PASS
+P1 n=4 min=-2 expected=-2 PASS; P2 bound -(n-1)/2=-3/2 FAIL
+P1 n=5 min=-2 expected=-2 PASS; P2 bound -(n-1)/2=-2 PASS
+P1 n=6 min=-3 expected=-3 PASS; P2 bound -(n-1)/2=-5/2 FAIL
+P1 n=7 min=-3 expected=-3 PASS; P2 bound -(n-1)/2=-3 PASS
+P1 n=8 min=-4 expected=-4 PASS; P2 bound -(n-1)/2=-7/2 FAIL
+P1 n=9 min=-4 expected=-4 PASS; P2 bound -(n-1)/2=-4 PASS
+P3 n=1 sumK=0 -n/2=-1/2 FAIL; P4 odd: S3 0 < hidden min 0? FAIL
+P3 n=2 sumK=-1 -n/2=-1 PASS
+P3 n=3 sumK=-3/2 -n/2=-3/2 PASS; P4 odd: S3 -3/2 < hidden min -1? PASS
+P3 n=4 sumK=-2 -n/2=-2 PASS
+P3 n=5 sumK=-5/2 -n/2=-5/2 PASS; P4 odd: S3 -5/2 < hidden min -2? PASS
+P3 n=6 sumK=-3 -n/2=-3 PASS
+P3 n=7 sumK=-7/2 -n/2=-7/2 PASS; P4 odd: S3 -7/2 < hidden min -3? PASS
+P3 n=8 sumK=-4 -n/2=-4 PASS
+P3 n=9 sumK=-9/2 -n/2=-9/2 PASS; P4 odd: S3 -9/2 < hidden min -4? PASS
+P5 one zero: K(0,1)= 0  both zero: K(0,0)= UNDEFINED(0/0) -> FAIL (undefined)
+P5 n=3 v=(1,-1,0): sumK= -1  vs -n/2=-3/2; equality class 'unit vectors' undefined for zero arm
+P6 PASS 1000 cases

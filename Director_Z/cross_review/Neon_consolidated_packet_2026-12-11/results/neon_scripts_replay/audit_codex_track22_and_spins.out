@@ -1,0 +1,38 @@
+=========================================================================
+PART 1: TRACK 22 DIAGNOSTIC REPLAY (CURRENTS, SCREENING, MATTER READOUT)
+=========================================================================
+1. Exact central-sector transition matrix norms:
+   Hhop_p (quarks)   : ||P_1 Op P_1'||=0.0000, ||P_1 Op P_2||=11.3137, ||P_1' Op P_2||=11.3137
+   HH_p (Higgs)      : ||P_1 Op P_1'||=12.0000, ||P_1 Op P_2||=0.0000, ||P_1' Op P_2||=0.0000
+
+2. Sector-current decomposition, endpoint meson screening, Higgs excitation & matter-number covariance:
+   J_H=0.0 | I(T;R)=0.0502 | net int J(1'->1)=+0.0000 (L1=0.0000), J(2->1)=+0.2462, J(2->1')=+0.0521
+           | avg <N_H>=0.0000, <N_q>=2.1559 | avg P_sing_L=0.1556, P_both_mesons=0.0604 (max=0.1160)
+           | max |Cov(N_qA,N_qB)|=0.5894, max |Cov(N_HA,N_HB)|=0.0000
+   J_H=0.4 | I(T;R)=0.0510 | net int J(1'->1)=+0.0593 (L1=0.0593), J(2->1)=+0.2228, J(2->1')=+0.0955
+           | avg <N_H>=0.5215, <N_q>=2.1726 | avg P_sing_L=0.1509, P_both_mesons=0.0593 (max=0.1096)
+           | max |Cov(N_qA,N_qB)|=0.3575, max |Cov(N_HA,N_HB)|=0.2305
+   J_H=0.8 | I(T;R)=0.0447 | net int J(1'->1)=+0.0612 (L1=0.1009), J(2->1)=+0.2053, J(2->1')=+0.1348
+           | avg <N_H>=1.1040, <N_q>=2.2568 | avg P_sing_L=0.1391, P_both_mesons=0.0537 (max=0.1130)
+           | max |Cov(N_qA,N_qB)|=0.3114, max |Cov(N_HA,N_HB)|=0.2128
+   J_H=1.2 | I(T;R)=0.0461 | net int J(1'->1)=+0.0673 (L1=0.1591), J(2->1)=+0.1887, J(2->1')=+0.1472
+           | avg <N_H>=1.4082, <N_q>=2.2607 | avg P_sing_L=0.1336, P_both_mesons=0.0500 (max=0.1177)
+           | max |Cov(N_qA,N_qB)|=0.2292, max |Cov(N_HA,N_HB)|=0.2087
+   Control (t_q=0, J_H=0.4): max P_1=0.000000, avg <N_H>=0.3106 (Higgs alone CANNOT break 2-string!)
+
+=========================================================================
+PART 2: SCRUTINY OF CODEX'S FINITE-CARRIER SPIN MODEL (spins/README.md)
+=========================================================================
+1. 4-site exact check (w=1.7):
+   R_exact   = 0.710954455888
+   1+r^2-2I  = 0.710954455888 (diff=3.33e-16)
+   from chi''= 0.710954705157 (diff=2.49e-07)
+2. 2-site 8-state replay across 41 angles at kt=pi/2: max |P_emit - cos^2(2theta)| = 4.44e-16
+
+3. ADVERSARIAL CONTROL: 3-level anharmonic oscillator (Kerr/transmon) with a=b=(1,) (N=1, r=1, I=1):
+   alpha/w=    0.0 | chi''(0)= -0.00003 (analytic= -0.00000) | Codex RHS=1+r^2+(w^3/12)chi''=2.00000 (short-time R_raw=2.00000)
+   alpha/w=    0.2 | chi''(0)= -2.18184 (analytic= -2.18182) | Codex RHS=1+r^2+(w^3/12)chi''=1.81818 (short-time R_raw=2.00000)
+   alpha/w=    1.0 | chi''(0)= -7.99999 (analytic= -8.00000) | Codex RHS=1+r^2+(w^3/12)chi''=1.33333 (short-time R_raw=2.00000)
+   alpha/w=    5.0 | chi''(0)=-17.14279 (analytic=-17.14286) | Codex RHS=1+r^2+(w^3/12)chi''=0.57143 (short-time R_raw=2.00000)
+   alpha/w=   50.0 | chi''(0)=-23.07681 (analytic=-23.07692) | Codex RHS=1+r^2+(w^3/12)chi''=0.07693 (short-time R_raw=2.00000)
+   alpha/w=10000.0 | chi''(0)=-23.99508 (analytic=-23.99520) | Codex RHS=1+r^2+(w^3/12)chi''=0.00041 (short-time R_raw=2.00000)

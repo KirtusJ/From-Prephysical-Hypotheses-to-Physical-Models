@@ -1,0 +1,43 @@
+command: python3 followup.py followup_run2_TZ9.txt 9 200 | z3 5.5.0
+subspace counts: {0: 1, 1: 2, 3: 16, 6: 2825}
+F1 t=2: subspaces 2; literal-reading S all zero but vertex law fails: 0; first L (nonzero elements as plaquette sets): None
+F1 t=3: subspaces 16; literal-reading S all zero but vertex law fails: 0; first L (nonzero elements as plaquette sets): None
+F1 t=4: subspaces 2825; literal-reading S all zero but vertex law fails: 68; first L (nonzero elements as plaquette sets): [[(1, 0), (3, 0)]]
+F2 law V horizon 3: passing 1/2, of which non-trivially (some occurring enclosed set merged) 0; distinct enclosed sets occurring 1
+F2 law V horizon 4: passing 3/16, of which non-trivially (some occurring enclosed set merged) 0; distinct enclosed sets occurring 5
+F2 law V horizon 5: passing 396/2825, of which non-trivially (some occurring enclosed set merged) 52; distinct enclosed sets occurring 18
+F2 law P horizon 2: passing 1/1, of which non-trivially (some occurring enclosed set merged) 0; distinct enclosed sets occurring 0
+F2 law P horizon 3: passing 1/2, of which non-trivially (some occurring enclosed set merged) 0; distinct enclosed sets occurring 1
+F2 law P horizon 4: passing 3/16, of which non-trivially (some occurring enclosed set merged) 0; distinct enclosed sets occurring 5
+F2 law P horizon 5: passing 396/2825, of which non-trivially (some occurring enclosed set merged) 52; distinct enclosed sets occurring 18
+F5 t=2: position-passing L_t: 1; zero-extension WITHOUT the a_t bit (end-rail bit instead) fails vertex law at t+1 on 1
+F5 t=3: position-passing L_t: 1; zero-extension WITHOUT the a_t bit (end-rail bit instead) fails vertex law at t+1 on 1
+F5 t=4: position-passing L_t: 3; zero-extension WITHOUT the a_t bit (end-rail bit instead) fails vertex law at t+1 on 3
+F5 t=5: position-passing L_t: 396; zero-extension WITHOUT the a_t bit (end-rail bit instead) fails vertex law at t+1 on 396
+z3 width horizon 2 law P: least b = 0; queries (b, result, seconds) = [(0, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 2 law V: least b = 0; queries (b, result, seconds) = [(0, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 3 law P: least b = 1; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 3 law V: least b = 1; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 4 law P: least b = 2; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 4 law V: least b = 2; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 5 law P: least b = 2; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 5 law V: least b = 2; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 6 law P: least b = 3; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.0), (3, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 6 law V: least b = 3; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.0), (3, 'sat', 0.0)]; elapsed 1s
+z3 width horizon 7 law P: least b = 4; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.0), (3, 'unsat', 0.0), (4, 'sat', 0.0)]; elapsed 2s
+z3 width horizon 7 law V: least b = 4; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.0), (3, 'unsat', 0.0), (4, 'sat', 0.0)]; elapsed 2s
+z3 width horizon 8 law P: least b = 5; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.1), (3, 'unsat', 0.1), (4, 'unsat', 1.0), (5, 'sat', 0.1)]; elapsed 5s
+z3 width horizon 8 law V: least b = 5; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.1), (3, 'unsat', 0.1), (4, 'unsat', 1.2), (5, 'sat', 0.2)]; elapsed 10s
+z3 width horizon 9 law P: least b = None; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.3), (3, 'unsat', 0.4), (4, 'unsat', 25.3), (5, 'unknown', 200.0)]; elapsed 244s
+z3 width horizon 9 law V: least b = None; queries (b, result, seconds) = [(0, 'unsat', 0.0), (1, 'unsat', 0.0), (2, 'unsat', 0.4), (3, 'unsat', 0.5), (4, 'unsat', 2.6), (5, 'unknown', 200.0)]; elapsed 456s
+F3 z3 vs exhaustive: checked 6, failed 0
+F4/F6 t=2: w_P(t)=0, w_V(t+1)=1, inequality holds; w_V(t+1)-w_P(t) = 1; w_V(t)=0, w_P(t)<=w_V(t): True
+F4/F6 t=3: w_P(t)=1, w_V(t+1)=2, inequality holds; w_V(t+1)-w_P(t) = 1; w_V(t)=1, w_P(t)<=w_V(t): True
+F4/F6 t=4: w_P(t)=2, w_V(t+1)=2, inequality holds; w_V(t+1)-w_P(t) = 0; w_V(t)=2, w_P(t)<=w_V(t): True
+F4/F6 t=5: w_P(t)=2, w_V(t+1)=3, inequality holds; w_V(t+1)-w_P(t) = 1; w_V(t)=2, w_P(t)<=w_V(t): True
+F4/F6 t=6: w_P(t)=3, w_V(t+1)=4, inequality holds; w_V(t+1)-w_P(t) = 1; w_V(t)=3, w_P(t)<=w_V(t): True
+F4/F6 t=7: w_P(t)=4, w_V(t+1)=5, inequality holds; w_V(t+1)-w_P(t) = 1; w_V(t)=4, w_P(t)<=w_V(t): True
+F4 t=8: UNKNOWN (w_P=5, w_V(t+1)=None)
+F4: decided 6, failed 0, unknown 1
+widths: {'P2': 0, 'P3': 1, 'P4': 2, 'P5': 2, 'P6': 3, 'P7': 4, 'P8': 5, 'P9': None, 'V2': 0, 'V3': 1, 'V4': 2, 'V5': 2, 'V6': 3, 'V7': 4, 'V8': 5, 'V9': None}
+total elapsed 456s

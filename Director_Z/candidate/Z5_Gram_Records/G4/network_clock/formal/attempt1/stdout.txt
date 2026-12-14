@@ -1,0 +1,26 @@
+/workspace/scratch/767552d83ae9/round15/formal/ClockColumns.lean:29:4: error: unsolved goals
+case pos
+C : Type u_1
+V : Type u_2
+inst✝³ : Fintype C
+inst✝² : Fintype V
+inst✝¹ : DecidableEq C
+inst✝ : DecidableEq V
+e : Equiv.Perm C
+A : C → Matrix V V ℂ
+hA : ∀ (c : C) (j k : V), ∑ i, star (A c i j) * A c i k = if j = k then 1 else 0
+c d : C
+j k : V
+h : ¬c = d
+he : e c ≠ e d
+hp : (c, j) ≠ (d, k)
+r : C × V
+hr : r ∈ Finset.univ
+hc : r.1 = e c
+hd : r.1 ≠ e d
+⊢ c = d → A c r.2 j = 0 ∨ A d r.2 k = 0
+ClockColumns.column_orthogonality.{u_1, u_2} {C : Type u_1} {V : Type u_2} [Fintype C] [Fintype V] [DecidableEq C]
+  [DecidableEq V] (e : Equiv.Perm C) (A : C → Matrix V V ℂ)
+  (hA : ∀ (c : C) (j k : V), ∑ i, star (A c i j) * A c i k = if j = k then 1 else 0) (c d : C) (j k : V) :
+  ∑ r, star (ClockColumns.entry e A r (c, j)) * ClockColumns.entry e A r (d, k) = if (c, j) = (d, k) then 1 else 0
+'ClockColumns.column_orthogonality' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

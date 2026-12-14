@@ -1,0 +1,6 @@
+CONTROL (answered before reading): U(k)=diag(e^{-ik},e^{ik})H, det=-1, trace=(e^{-ik}-e^{ik})/sqrt2=-i sqrt2 sin k. eigen l=i(-s ± sqrt(2 - s^2)... ) with s=sin k/ sqrt2: l = -i s ± sqrt(1-s^2). distance = 2 sqrt(1 - sin^2 k/2); min = sqrt2 at k=±pi/2.
+STEP 1 (hand derivation, before any program): convention psi^(k)=sum_x psi(x)e^{-ikx}, X=i d/dk, (E^l psi)(x)=psi(x+l), v=i conj(lam) lam'.
+ Steps 1-9 rederived by hand: all follow under this convention (details in report). Step 5 needs ||(1-P)W^n psi|| = ||(1-P_n)psi|| <= b0+||P_n-P|| (norm, not quadratic form) - fine.
+PREDICATES fixed before first run are in chal.py docstring.
+RUN1: python3 chal.py run1.json  exit 0, 4m58s. P1P2 failures seen (kept); suspected cause: my centre window in q shrinks with eps (N fixed) so F on window -> F(0); follow-up with fixed q centre planned.
+RUN2: python3 chal2.py run2.json (follow-up for P1/P2 with fixed q centre)

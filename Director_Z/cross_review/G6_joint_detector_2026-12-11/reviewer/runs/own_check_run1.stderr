@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/848288062034/scratchpad/g6_joint_review/work/own_check.py", line 739, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/s/848288062034/scratchpad/g6_joint_review/work/own_check.py", line 719, in main
+    Om = item1()
+  File "/tmp/claude-0/s/848288062034/scratchpad/g6_joint_review/work/own_check.py", line 207, in item1
+    pred('1.1', 'Omega (c=1/8) Hermitian and PSD', is_psd(Om))
+                                                   ~~~~~~^^^^
+  File "/tmp/claude-0/s/848288062034/scratchpad/g6_joint_review/work/own_check.py", line 157, in is_psd
+    s = sign_q2(c) * (-1) ** k
+        ~~~~~~~^^^
+  File "/tmp/claude-0/s/848288062034/scratchpad/g6_joint_review/work/own_check.py", line 143, in sign_q2
+    sa = (a > 0) - (a < 0); sb = (b > 0) - (b < 0)
+         ~~~~~~~~^~~~~~~~~
+  File "/usr/local/lib/python3.13/site-packages/sympy/logic/boolalg.py", line 249, in _noop
+    raise TypeError('BooleanAtom not allowed in this context.')
+TypeError: BooleanAtom not allowed in this context.
+
+real	0m0.543s
+user	0m0.540s
+sys	0m0.036s
+exit 1

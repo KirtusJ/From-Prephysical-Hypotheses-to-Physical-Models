@@ -1,0 +1,65 @@
+P1: FAIL tick4 square/16={-4: 1, -3: 0, -2: 6, -1: 0, 0: 6, 1: 0, 2: 2, 3: 0, 4: 1} count/16={-4: 1, -3: 0, -2: 4, -1: 0, 0: 6, 1: 0, 2: 4, 3: 0, 4: 1} L1/16=4 TV=4/32 sqrt2parts=[0, 0, 0, 0, 0, 0, 0, 0, 0]
+P2: PASS k with first diff !=3: [(12, (4, np.float64(0.12500000000000017))), (36, (4, np.float64(0.125)))]; min tick-3 TV elsewhere=0.03263; theta=0:(3, np.float64(0.24999999999999997)) theta=pi/2:(3, np.float64(0.24999999999999997))
+P2b: PASS theta/pi with tick3 TV<1e-3: range 0.2494..0.7506, n=50; distinct clusters near [np.float64(0.2), np.float64(0.3), np.float64(0.7), np.float64(0.8)]
+P3: PASS |Wp-WG|=1.2e-14 |GW+WG|=0 signs t=1..8 +--++--+ maxTV=1.3e-15
+P3b: PASS |KWK-W(-th)|=0 real maxTV=0 complex maxTV=0.522
+P3c: PASS complex-state maxTV theta vs -theta: {'pi/2': np.float64(5.896840090877098e-16), 'pi': np.float64(1.3250305800488471e-15)}
+P3d: PASS theta vs theta+pi/2 from (0,+1), theta=0.7: maxTV=0.266
+P4: PASS max abs err formula t=1..7, 50 states random V: 2.5e-16
+P4b: PASS r=0 qualifying 50/50 maxdev from count 2.5e-16; r!=0 states: min dev at t=1 0.0301
+P4c: PASS single vertex state diff 0; ((0,+)+(2,+))/sqrt2 [r=0: True] state diff 0.25, POSITION TV site-read vs vertex-read 0.188
+P4d: PASS vertex start th=pi/4: TV(Hread,count)=0.3125 TV(Hread,square)=0.7223 first tick differing from count=2; random states differing from count 50/50 (min TV 0.139)
+P4e: PASS y-read vs vertex-read: max position TV 1.5e-15; min state diff 0.0379
+P5: FAIL theta=0.7 Phi=-0.7, literal W_E=FSC from G sz psi: vertex 1.7e-16; one site two rails 2.3e-16; 50 random multi-site: maxTV 0.435 minTV 0.214; start F G sz psi maxTV 2.7e-16; start F^-1 G sz psi maxTV 0.535; same vector maxTV 0.622
+P5 extra: vertex start, W_theta vs W_E(Phi=+theta) same vertex: maxTV 1.67e-16 (real start; sign invisible expected)
+P5 extra: start ((0,+)+(1,+))/sqrt2: literal map TV 2.01e-16; with F: 2.1e-16
+P6: PASS ring16 m=8: |W^8+1|=0.500000
+   m=1 n=1 |P2m-1|=1.414214 tgt=1.414214 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=2 n=1 |P+1|=1.414214 |P-1|=2.000000 tgt=1.414214
+   m=3 n=1 |P2m-1|=0.707107 tgt=0.707107 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=3 n=2 |P2m-1|=0.707107 tgt=0.707107 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=4 n=1 |P+1|=1.000000 |P-1|=2.000000 tgt=1.000000
+   m=4 n=3 |P+1|=1.000000 |P-1|=2.000000 tgt=1.000000
+   m=5 n=1 |P2m-1|=0.353553 tgt=0.353553 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=5 n=2 |P2m-1|=0.353553 tgt=0.353553 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=5 n=3 |P2m-1|=0.353553 tgt=0.353553 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=5 n=4 |P2m-1|=0.353553 tgt=0.353553 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=6 n=1 |P+1|=0.707107 |P-1|=2.000000 tgt=0.707107
+   m=6 n=5 |P+1|=0.707107 |P-1|=2.000000 tgt=0.707107
+   m=7 n=1 |P2m-1|=0.176777 tgt=0.176777 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=7 n=2 |P2m-1|=0.176777 tgt=0.176777 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=7 n=3 |P2m-1|=0.176777 tgt=0.176777 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=7 n=4 |P2m-1|=0.176777 tgt=0.176777 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=7 n=5 |P2m-1|=0.176777 tgt=0.176777 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=7 n=6 |P2m-1|=0.176777 tgt=0.176777 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=8 n=1 |P+1|=0.500000 |P-1|=2.000000 tgt=0.500000
+   m=8 n=3 |P+1|=0.500000 |P-1|=2.000000 tgt=0.500000
+   m=8 n=5 |P+1|=0.500000 |P-1|=2.000000 tgt=0.500000
+   m=8 n=7 |P+1|=0.500000 |P-1|=2.000000 tgt=0.500000
+   m=9 n=1 |P2m-1|=0.088388 tgt=0.088388 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=9 n=2 |P2m-1|=0.088388 tgt=0.088388 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=9 n=4 |P2m-1|=0.088388 tgt=0.088388 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=9 n=5 |P2m-1|=0.088388 tgt=0.088388 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=9 n=7 |P2m-1|=0.088388 tgt=0.088388 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=9 n=8 |P2m-1|=0.088388 tgt=0.088388 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=10 n=1 |P+1|=0.353553 |P-1|=2.000000 tgt=0.353553
+   m=10 n=3 |P+1|=0.353553 |P-1|=2.000000 tgt=0.353553
+   m=10 n=7 |P+1|=0.353553 |P-1|=2.000000 tgt=0.353553
+   m=10 n=9 |P+1|=0.353553 |P-1|=2.000000 tgt=0.353553
+   m=11 n=1 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=2 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=3 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=4 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=5 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=6 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=7 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=8 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=9 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=11 n=10 |P2m-1|=0.044194 tgt=0.044194 |Pm-1|=2.0000 |Pm+1|=2.0000
+   m=12 n=1 |P+1|=0.250000 |P-1|=2.000000 tgt=0.250000
+   m=12 n=5 |P+1|=0.250000 |P-1|=2.000000 tgt=0.250000
+   m=12 n=7 |P+1|=0.250000 |P-1|=2.000000 tgt=0.250000
+   m=12 n=11 |P+1|=0.250000 |P-1|=2.000000 tgt=0.250000
+P7: PASS min gap formula 1.414214 numeric 1.414214 max 2.0000
+P8: FAIL (maxTV vs V=0, first tick) control V=pi x: (0, None); V=pi at site0 only: (np.float64(0.6562499999999993), 4); V=pi x(x+1)/2: (np.float64(0.49999999999999983), 3); random sign patterns acting: 20/20, max 0.781
+P9: PASS 0.8828 0.2734

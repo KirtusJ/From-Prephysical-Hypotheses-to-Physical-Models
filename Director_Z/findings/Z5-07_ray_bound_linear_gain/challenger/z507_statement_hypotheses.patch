@@ -1,0 +1,25 @@
+--- a/Director_Z/findings/Z5-07_ray_bound_linear_gain/README.md	2026-12-04 23:44:26.741571542 +0000
++++ b/Director_Z/findings/Z5-07_ray_bound_linear_gain/README.md	2026-12-04 23:44:26.750298502 +0000
+@@ -10,7 +10,7 @@
+ 
+ ## Setting
+ 
+-Let U(k) be a 2×2 unitary matrix, twice continuously differentiable and 2π-periodic in k, with eigenvalues λ_a(k) = e^{−iω_a(k)}, a = ±, and **gap** g = min_k |λ_+(k) − λ_−(k)| > 0. Let P_a(k) be the spectral projections and v_a = ω_a′. On ℓ²(ℤ) ⊗ ℂ², with ψ̂(k) = Σ_x e^{−ikx} ψ(x), let U act by multiplication by U(k), let X be the position, and let M be the multiplication by e^{−iΦx}. The step is W = U M. Then (Wf)^(k) = U(k) f̂(k + Φ) and X = i∂_k.
++Let U(k) be a 2×2 unitary matrix, twice continuously differentiable and 2π-periodic in k, with eigenvalues λ_a(k) = e^{−iω_a(k)}, a = ±, and **gap** g = min_k |λ_+(k) − λ_−(k)| > 0. Let P_a(k) be the spectral projections and v_a = ω_a′. On ℓ²(ℤ) ⊗ ℂ², with ψ̂(k) = Σ_x e^{−ikx} ψ(x), let U act by multiplication by U(k), let X be the position, and let M be the multiplication by e^{−iΦx}. The step is W = U M, with Φ ≥ 0 (for Φ < 0 every Φ in the bounds below is to be read as |Φ|, and tΦ ≤ T as t|Φ| ≤ T). The labels ± are assumed to be 2π-periodic in k (no exchange of the two bands around the circle), so that P_±(K) are operators on ℓ²(ℤ) ⊗ ℂ². Then (Wf)^(k) = U(k) f̂(k + Φ) and X = i∂_k.
+ 
+ For the step of G9 (6.1), U(k) = 2^{−1/2} [[e^{−ik}, e^{−ik}], [e^{ik}, −e^{ik}]], ω_+ = ω = arcsin(sin k/√2), ω_− = π − ω, v_± = ±cos k/√(1 + cos² k), and g = √2.
+ 
+@@ -31,11 +31,11 @@
+ 
+ In particular, for tΦ ≤ T the right side is at most a constant C(T) that does not depend on Φ.
+ 
+-**Corollary (position of a packet).** If P_+(K)ψ = ψ, then for tΦ ≤ T
++**Corollary (position of a packet).** Let U be three times continuously differentiable (so that v_+″ exists). If ‖ψ‖ = 1, Xψ is in ℓ² and P_+(K)ψ = ψ, then for tΦ ≤ T
+ 
+     ‖(X_t − x_0 − S_t^+(k_0)) ψ‖ ≤ ‖(X − x_0)ψ‖ + sup|∂_k S_t^+| · ‖(K − k_0)ψ‖ + C(T),
+ 
+-and sup|∂_k S_t^+| ≤ 2 sup|v_+|/Φ + T sup|v_+″|/2. With a packet of width √Φ in k and 1/√Φ in position, the root-mean-square distance of the position from the ray x_0 + S_t^+(k_0), in the scaled unit Φx, is O(√Φ) uniformly for tΦ ≤ T. The ray is the solution of k̇ = −Φ, ẋ = v_+(k), sampled at integer times.
++and sup|∂_k S_t^+| ≤ 2 sup|v_+|/Φ + T sup|v_+″|/2. With a packet of width √Φ in k and 1/√Φ in position, the root-mean-square distance of the position from the ray x_0 + S_t^+(k_0), in the scaled unit Φx, is O(√Φ) uniformly for tΦ ≤ T. The ray is the discrete orbit k_s = k_{s−1} − Φ, x_s = x_{s−1} + v_+(k_s); it differs from the solution of k̇ = −Φ, ẋ = v_+(k) at integer times by at most T sup|v_+′|/2 sites (0.71 site for the step of G9 at k_0 = 0, T = 3), which is of the order of the remainder and O(Φ) in the scaled unit.
+ 
+ ## Proof
+ 

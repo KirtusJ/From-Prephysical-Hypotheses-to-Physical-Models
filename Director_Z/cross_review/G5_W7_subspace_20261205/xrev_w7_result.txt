@@ -1,0 +1,23 @@
+command: python3 -I prog/xrev_w7.py dl/w7_subspace_score.txt dl/w7_binary_mixture.txt results/run1.txt
+PASS  P0 control: 128 histories: count=128
+PASS  P1 tree and 15 free edges: nodes=28 tree=27 free=15 free_eq_note=True
+PASS  P2 tag difference linear in k for each elementary write: 57/57 elementary writes (start + ticks 1..7)
+PASS  P3 random arbitrary 3-bit runs: collision iff Hk=0: 300 runs, 860 pairs each, mismatches=0
+PASS  P4 weights file well formed: lines=16 duplicates=False keys_ok=True
+PASS  P5 distinct differences (info; note 199): distinct k=199, includes 0: False, pairs=860
+PASS  P6 all coefficients nonnegative: negative=[], min=0
+PASS  P7 S has 16 elements; c(k)>=1 on S\0: |S|=16 min_on_S=1 failing={} basis_edges={1: [(2, 0)], 4: [(3, 1)], 272: [(4, 0), (5, 1)], 8208: [(4, 0), (6, 2)]}
+PASS  P8 every map S->F_2^3 has nonzero kernel: maps without kernel=0 of 4096
+PASS  P9 Born vs coefficient route [named V=0 schedule]: E_coef=7/128 (0.054687500) E_born=0.054687500000 diff=6.73e-16 j<->46-j sym=6.9e-15 max|P-B|=0.125746
+PASS  P10 named schedule: B_7 at V=0 exactly and E>=1/64: V=0 counts=[1, 7, 21, 35, 35, 21, 7, 1] E_coef=7/128 (=0.054688; 1/64=0.015625)
+PASS  P9 Born vs coefficient route [four-bit Prop every]: E_coef=0 (0.000000000) E_born=-0.000000000000 diff=3.36e-16 j<->46-j sym=3.9e-16 max|P-B|=0.000000
+PASS  P11 four-bit run: P_j=B_7 all j and E=0: E_coef=0 max|P-B|=5.6e-16
+PASS  P9 Born vs coefficient route [README three-bit mask rows]: E_coef=1/16 (0.062500000) E_born=0.062500000000 diff=1.25e-16 j<->46-j sym=3.9e-15 max|P-B|=0.057122
+PASS  P14a README mask rows E>=1/64: E_coef=1/16
+PASS  P13 26-schedule mixture: E>=1/64, Born agrees: schedules=26 E_coef=0.052112204 E_born=0.052112204 max per-schedule diff=1.2e-15 min per-schedule E=0.015625
+PASS  P12a every 1-bit run (exhaustive 32768 H): E>=7/64: min E=33/128 (0.257812) bound 7/64=0.109375
+PASS  P12b random 2-bit H (20000): E>=3/64: min E=7/128 (0.054688) bound 3/64=0.046875
+PASS  P14 random 3-bit H (200000): E>=1/64: min E=1/64 (0.015625) at H cols=[1, 3, 3, 7, 0, 4, 4, 5, 3, 4, 2, 4, 1, 6, 6]
+PASS  P9 Born vs coefficient route [random-H minimizer]: E_coef=1/64 (0.015625000) E_born=0.015625000000 diff=3.52e-16 j<->46-j sym=5.4e-15 max|P-B|=0.109375
+PASS  P15 centered energy 1097/16: energy=1097/16 R=11.710038 1/(64R)=0.001334
+PASS  P15b direct mean squared range <= 2*energy: direct=100.2136 bound=137.1250

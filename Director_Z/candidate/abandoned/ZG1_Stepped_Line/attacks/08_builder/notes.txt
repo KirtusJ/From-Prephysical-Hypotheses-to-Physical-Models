@@ -1,0 +1,16 @@
+notes.txt  zg1_build1  (builder, 2026-12-05)
+STEP 0. CONTROL (answered before any program). theta=0, psi = delta_(0,-1).
+ M: phase e^{0}=1. H: (H psi)(0,b) = 2^{-1/2} h(b,-1): b=+1 -> +2^{-1/2}; b=-1 -> -2^{-1/2}.
+ S: (0,b) -> (b,b).  Answer: W delta_(0,-1) = +2^{-1/2} at (1,+1), -2^{-1/2} at (-1,-1).
+STEP 1. Hand analysis before programs (to be tested, not yet marked):
+ site-block rho_x (2x2). (H rho_x H)_{bb} = (q_x + b r_x)/2, q_x = tr rho_x, r_x = 2 Re rho_x(+,-).
+ So the 1/2,1/2 split is FALSE for general rail states (needs r_x = 0); expected true for the states that occur
+ because after a tick from a site-block-diagonal state rails + and - at site y come from sites y-1 and y+1.
+STEP 2. python3 a_exact.py -> exit 0, a_exact_result.txt. A1,A2,A3,A4,C1 hold; A5 FAILS (160 of 300), kept: split is (q+r)/2,(q-r)/2.
+STEP 3. python3 b_float.py -> exit 0 (139 s), b_float_result.txt. B0 holds. B1 FAILS (720 triples), B2 FAILS (580 triples). Kept.
+ Monotonicity in p is REFUTED in floats, margins 1e-3 against roundoff 1e-14. Next: exact confirmation at theta = 2 pi k/16.
+STEP 4. python3 b_exact.py -> exit 0 (18 s), b_exact_result.txt. E1, E2, E3 hold. Exact witnesses (Q(zeta_16), rational p):
+ pos: start (0,+1), theta=2pi*15/16, t=20, p 11/40 -> 7/25, TVpos 0.0129568 -> 0.0146047.
+ vert: start (0,+1), theta=2pi*7/16, t=18, p 57/200 -> 29/100, TVvert 0.0203269 -> 0.0217402.
+ At theta=2pi/8: t=8 monotone on grid (spec's computed instance stands), but TVpos violates at t=18 (p 0.055->0.06, +1.8e-4, float only).
+STEP 5. Proofs written in FINDINGS.md. Lean not used (time). No repository file touched; no patch needed.

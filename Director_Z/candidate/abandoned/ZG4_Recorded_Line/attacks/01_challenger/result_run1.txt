@@ -1,0 +1,32 @@
+C0 std TICK^8 origin weight = 113/128 = 226/256 PASS sum 1
+Y1b std weight c1=1 = 113/128 sqrt2part 0 pos equal TICK^8: True PASS
+Y3 std origin weight = 59/128 = 118/256 PASS full {-8: '1/256', -6: '3/128', -4: '5/128', -2: '29/128', 0: '59/128', 2: '23/128', 4: '7/128', 6: '1/128', 8: '1/256'}
+INFO std TICK^8 from (0,-1) origin weight = 113/128
+CONV alt TICK^8 origin weight = 113/128 = 226/256 PASS sum 1
+Y1b alt weight c1=1 = 113/128 sqrt2part 0 pos equal TICK^8: True PASS
+Y3 alt origin weight = 59/128 = 118/256 PASS full {-8: '1/256', -6: '3/128', -4: '5/128', -2: '29/128', 0: '59/128', 2: '23/128', 4: '7/128', 6: '1/128', 8: '1/256'}
+INFO alt TICK^8 from (0,-1) origin weight = 113/128
+Y5x exact t<=8 both basis starts: pass 16 of 16
+Y1a cases 60 qualify 60 pass 60
+Y1a2 cases 60 qualify 60 pass 60
+Y2 None cases 60 qualify 60 with a non-record bit written twice 16 Y2a pass 60 Y2b pass 60
+Y2 samepred cases 60 qualify 60 with a non-record bit written twice 19 Y2a pass 60 Y2b pass 60
+Y2 sameplace cases 60 qualify 60 with a non-record bit written twice 20 Y2a pass 60 Y2b pass 60
+Y2 first cases 60 qualify 60 with a non-record bit written twice 21 Y2a pass 60 Y2b pass 60
+Y4 std cases 240 starts 40 starts with r!=0 40 formula pass 240 opposite-sign formula pass 0 t=1 differs from count 40 of 40; (start,t) differing from count 240 of 240
+Y4 alt cases 240 starts 40 starts with r!=0 40 formula pass 0 opposite-sign formula pass 240 t=1 differs from count 40 of 40; (start,t) differing from count 240 of 240
+Y5 cases 288 qualify (single-site start) 288 pass 288
+Y5multi (hypothesis NOT met: three-site starts; not claimed) cases 40 equal 0
+Y6a first word weights {1: 1.0} PASS
+Y6b H,S,H,S weights {-1: 0.5, 1: 0.5} PASS
+Y6c marginal after H,S,WRITE == marginal after H,S: PASS
+Y6d bit fixed 0 : ACT(1),S on marginal == walker final state of H,S,H,S: PASS
+Y6d bit fixed 1 : ACT(1),S on marginal == walker final state of H,S,H,S: PASS
+Y6a alt-H weights {1: 1.0}
+Y7a record bit at 1: cases 60 qualify 60 Y2b pass 60 Y2a with d flipped pass 60 Y2a unflipped pass 0
+Y7a2 NON-record bit (used by ACT) at 1: cases 60 qualify 50 Y2b pass 50 Y2a unflipped pass 50 Y2a with record d flipped pass 0
+Y7b record bit in |+>: cases 60 qualify 60 state unchanged by the WRITE 60 Y2a HOLDS in 0 Y2b HOLDS in 52
+Y7b2 non-record bit in |+>, from (0,+1): ACT(1),WRITE(1,[a=-1]),H,S weights {1: 1.0} ; without the WRITE {-1: 0.5, 1: 0.5} ; WRITE changes something: True
+Y7b3 start (|0,+>+i|0,->)/sqrt2, bit |+>, word WRITE(1,[a=-1]),H: Y2a holds True Y2b holds True
+max float error among passing comparisons 2.498001805406602e-16 tolerance 1e-10
+seed 20261205 argv ['chal.py', '20261205', 'result_run1.txt']

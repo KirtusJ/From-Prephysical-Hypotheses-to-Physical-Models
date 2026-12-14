@@ -1,0 +1,520 @@
+{
+ "program": "own_check.py",
+ "argv": [
+  "own_check.py",
+  "runs/own_check_run3.json"
+ ],
+ "predicates": 84,
+ "failed": 2,
+ "failed_ids": [
+  "1.16",
+  "amps(7/10,3):2.7"
+ ],
+ "results": [
+  {
+   "id": "1.1",
+   "statement": "Omega (c=1/8) Hermitian and PSD",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "1.2",
+   "statement": "tr Omega = 1",
+   "pass": true,
+   "detail": "1"
+  },
+  {
+   "id": "1.3",
+   "statement": "both one-copy marginals equal F",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "1.4",
+   "statement": "F = (1/2)[(I+XZ)/4 + (I+ZX)/4]; both projectors of rank 2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "1.5",
+   "statement": "(I+XZ)/4 = (|+0><+0|+|-1><-1|)/2 and (I+ZX)/4 = (|0+><0+|+|1-><1-|)/2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "1.6",
+   "statement": "F weights (1/2,1/4,1/4,0) on ++,+-,-+,-- (rank-1 joint eigenprojectors)",
+   "pass": true,
+   "detail": "[1/2, 1/4, 1/4, 0]"
+  },
+  {
+   "id": "1.7",
+   "statement": "L sends ++ to -+ and -+ to ++, annihilates +- and --",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "1.8",
+   "statement": "<-+|L|++> = -<++|L|-+> != 0 (\"phases of opposite sign\"), modulus 1",
+   "pass": true,
+   "detail": "a=-I b=I"
+  },
+  {
+   "id": "1.9",
+   "statement": "two coupled blocks: |off-diagonal| = 1/8 = sqrt(diag product)",
+   "pass": true,
+   "detail": "blocks [1/4, 1/16, 1/8] [1/8, 1/8, 1/8]"
+  },
+  {
+   "id": "1.10",
+   "statement": "d1 = d2 = 1 on Omega",
+   "pass": true,
+   "detail": "1 1"
+  },
+  {
+   "id": "1.11",
+   "statement": "V = 0 on Omega",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "id": "1.12",
+   "statement": "K = 0 on Omega",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "id": "1.13",
+   "statement": "<(Y_A1 Y_A2)(Z_B1 Z_B2)> = 1/2 on Omega",
+   "pass": true,
+   "detail": "1/2"
+  },
+  {
+   "id": "1.14",
+   "statement": "G(x)G: d1=d2=1, V=0, K=1/16; G PSD trace 1",
+   "pass": true,
+   "detail": "[1, 1, 0, 1/16]"
+  },
+  {
+   "id": "1.15",
+   "statement": "[unreported c=1/16] PSD, marginals F, d=1, V=K=0, correlation 1/4",
+   "pass": true,
+   "detail": "[1, 1, 0, 0, 1/4]"
+  },
+  {
+   "id": "1.16",
+   "statement": "[unreported c=1/7, one step past] Omega_c PSD (expected to fail if 1/8 is the boundary)",
+   "pass": false,
+   "detail": null
+  },
+  {
+   "id": "2.1",
+   "statement": "nominal near effects PSD (16/16) and complete; first-split table; far = product of printed one-coin effects",
+   "pass": true,
+   "detail": "psd=True complete=True far=True table=True"
+  },
+  {
+   "id": "2.2",
+   "statement": "sum 4ss E = -YY (near) and ZZ (far)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "2.3",
+   "statement": "YY coefficient of 64E_uv is -4uv on the 4 interior cells, 0 on the other 12",
+   "pass": true,
+   "detail": "{'(-1, -1)': '-4', '(-1, 1)': '4', '(1, -1)': '4', '(1, 1)': '-4'}"
+  },
+  {
+   "id": "2.4",
+   "statement": "det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells",
+   "pass": true,
+   "detail": "[(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]"
+  },
+  {
+   "id": "2.5",
+   "statement": "A pencil PSD at s in {-4,-2/3,0,2/3,12-8sqrt2} (20/20) and not PSD at {-5,7/10,30} (12/12)",
+   "pass": true,
+   "detail": "in={'-4': [True, True, True, True], '-2/3': [True, True, True, True], '0': [True, True, True, True], '2/3': [True, True, True, True], '12 - 8*sqrt(2)': [True, True, True, True]} out={'-5': [False, False, False, False], '7/10': [False, False, False, False], '30': [False, False, False, False]}"
+  },
+  {
+   "id": "2.6",
+   "statement": "det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)",
+   "pass": true,
+   "detail": "dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True"
+  },
+  {
+   "id": "2.7",
+   "statement": "modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs",
+   "pass": true,
+   "detail": "psd 64/64 complete=True amps=(2/3, 3)"
+  },
+  {
+   "id": "2.8",
+   "statement": "t-average of each modified local effect equals nominal (32/32)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "2.13",
+   "statement": "E_t[(4ss)_A (4ss)_B] = Y_A Y_B + Y_A Z_B/8 (station order)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "2.14",
+   "statement": "reading on Omega = 1/16",
+   "pass": true,
+   "detail": "1/16"
+  },
+  {
+   "id": "2.9",
+   "statement": "tr[(a(x)b) YY] = 0 for all real one-coin pure states (symbolic)",
+   "pass": true,
+   "detail": "0"
+  },
+  {
+   "id": "2.10",
+   "statement": "sign-averaged joint near/near histogram nominal on all 81x256 = 20736 pairs",
+   "pass": true,
+   "detail": "mismatches 0/20736; rows normalized=True"
+  },
+  {
+   "id": "2.11",
+   "statement": "control: conditional (t=+1) joint histogram differs from nominal somewhere (2.10 can fail)",
+   "pass": true,
+   "detail": "conditional mismatches 1936/20736"
+  },
+  {
+   "id": "2.12",
+   "statement": "extras: sign-averaged near/far and far/near histograms nominal on 2 x 20736 pairs (far/far is nominal by construction)",
+   "pass": true,
+   "detail": "near/far 0/20736 (cond 0), far/near 0/20736 (cond 1936)"
+  },
+  {
+   "id": "2.17",
+   "statement": "near/near: counterfeit vs graph distributions differ in exactly 64 of 256 bins, each by 1/2048",
+   "pass": true,
+   "detail": "differing bins 64/256, |diff| values [1/2048], normalized=True, TV=1/64"
+  },
+  {
+   "id": "2.15",
+   "statement": "far/far histogram of Omega equals that of G(x)G in 256/256 bins",
+   "pass": true,
+   "detail": "differing 0/256"
+  },
+  {
+   "id": "2.16",
+   "statement": "science score means: near/near 1/16 on both; far score equal on both; far score range [-357,251]",
+   "pass": true,
+   "detail": "near c=1/16 g=1/16; far c=0 g=0; range [-357,251]"
+  },
+  {
+   "id": "3.1",
+   "statement": "near/far parity 16ssss (A near, B far): -1/2 on counterfeit, 0 on graph",
+   "pass": true,
+   "detail": "A near/B far: counterfeit -1/2 graph 0 ; A far/B near: counterfeit 0 graph 0"
+  },
+  {
+   "id": "3.7",
+   "statement": "counterfeit: m_NN=1/256, m_NQ(Q=ZZ)=-1/8, and 4|m_NQ|/g_min > 1/256 (passive bound not violated)",
+   "pass": true,
+   "detail": "m_NN=1/256 m_N,ZZ=-1/8 4|m|/gmin=0.60355339"
+  },
+  {
+   "id": "amps(1/2,2):2.4",
+   "statement": "det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells",
+   "pass": true,
+   "detail": "[(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]"
+  },
+  {
+   "id": "amps(1/2,2):2.6",
+   "statement": "det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)",
+   "pass": true,
+   "detail": "dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True"
+  },
+  {
+   "id": "amps(1/2,2):2.7",
+   "statement": "modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs",
+   "pass": true,
+   "detail": "psd 64/64 complete=True amps=(1/2, 2)"
+  },
+  {
+   "id": "amps(1/2,2):2.8",
+   "statement": "t-average of each modified local effect equals nominal (32/32)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "amps(1/2,2):2.18",
+   "statement": "[unreported amps (1/2, 2)] flag product = YAYB + (ab/16) YAZB and reading = ab/32",
+   "pass": true,
+   "detail": "reading=1/32 ~ 0.031250000"
+  },
+  {
+   "id": "amps(12-8*sqrt(2),4):2.4",
+   "statement": "det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells",
+   "pass": true,
+   "detail": "[(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]"
+  },
+  {
+   "id": "amps(12-8*sqrt(2),4):2.6",
+   "statement": "det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)",
+   "pass": true,
+   "detail": "dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True"
+  },
+  {
+   "id": "amps(12-8*sqrt(2),4):2.7",
+   "statement": "modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs",
+   "pass": true,
+   "detail": "psd 64/64 complete=True amps=(12 - 8*sqrt(2), 4)"
+  },
+  {
+   "id": "amps(12-8*sqrt(2),4):2.8",
+   "statement": "t-average of each modified local effect equals nominal (32/32)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "amps(12-8*sqrt(2),4):2.18",
+   "statement": "[unreported amps (12 - 8*sqrt(2), 4)] flag product = YAYB + (ab/16) YAZB and reading = ab/32",
+   "pass": true,
+   "detail": "reading=3/2 - sqrt(2) ~ 0.085786438"
+  },
+  {
+   "id": "amps(7/10,3):2.4",
+   "statement": "det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells",
+   "pass": true,
+   "detail": "[(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]"
+  },
+  {
+   "id": "amps(7/10,3):2.6",
+   "statement": "det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)",
+   "pass": true,
+   "detail": "dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True"
+  },
+  {
+   "id": "amps(7/10,3):2.7",
+   "statement": "modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs",
+   "pass": false,
+   "detail": "psd 60/64 complete=True amps=(7/10, 3)"
+  },
+  {
+   "id": "amps(7/10,3):2.8",
+   "statement": "t-average of each modified local effect equals nominal (32/32)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "CONV(d=-2):2.4",
+   "statement": "det(64E+s uv YY) = (s+4)^2 (s^2-24s+16) on 4/4 interior cells",
+   "pass": true,
+   "detail": "[(s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16), (s + 4)**2*(s**2 - 24*s + 16)]"
+  },
+  {
+   "id": "CONV(d=-2):2.6",
+   "statement": "det(64E+s uv ZZ) = (s^2-16)^2 (4/4); PD at 0; PSD at +-3 (8/8); not PSD at +-5 (8/8)",
+   "pass": true,
+   "detail": "dets=[(s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2, (s - 4)**2*(s + 4)**2] pd0=True psd3=True not5=True"
+  },
+  {
+   "id": "CONV(d=-2):2.7",
+   "statement": "modified effects PSD (count of 64 = 2 signs x 2 stations x 16) and complete for both signs",
+   "pass": true,
+   "detail": "psd 64/64 complete=True amps=(2/3, 3)"
+  },
+  {
+   "id": "CONV(d=-2):2.8",
+   "statement": "t-average of each modified local effect equals nominal (32/32)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "CONV(d=-2):2.13",
+   "statement": "E_t[(4ss)_A (4ss)_B] = Y_A Y_B + Y_A Z_B/8 (station order)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "CONV(d=-2):2.14",
+   "statement": "reading on Omega = 1/16",
+   "pass": true,
+   "detail": "1/16"
+  },
+  {
+   "id": "CONV(d=-2):2.10",
+   "statement": "sign-averaged joint near/near histogram nominal on all 81x256 = 20736 pairs",
+   "pass": true,
+   "detail": "mismatches 0/20736; rows normalized=True"
+  },
+  {
+   "id": "CONV(d=-2):2.11",
+   "statement": "control: conditional (t=+1) joint histogram differs from nominal somewhere (2.10 can fail)",
+   "pass": true,
+   "detail": "conditional mismatches 1936/20736"
+  },
+  {
+   "id": "CONV(d=-2):2.17",
+   "statement": "near/near: counterfeit vs graph distributions differ in exactly 64 of 256 bins, each by 1/2048",
+   "pass": true,
+   "detail": "differing bins 64/256, |diff| values [1/2048], normalized=True, TV=1/64"
+  },
+  {
+   "id": "3.2",
+   "statement": "P=(I-D+C)/4 is the -- projector; Delta^2 = (4(P1+P2))^2; 4(P1+P2) PSD; [Delta, P_i]=0",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "3.3",
+   "statement": "graph cells: defect 0 / modulus 4 / -8 with 0 / 1 / 2 copies in -- (16/16 cells)",
+   "pass": true,
+   "detail": "{'((1, 1), (1, 1))': '0', '((1, 1), (1, -1))': '0', '((1, 1), (-1, 1))': '0', '((1, 1), (-1, -1))': '4', '((1, -1), (1, 1))': '0', '((1, -1), (1, -1))': '0', '((1, -1), (-1, 1))': '0', '((1, -1), (-1, -1))': '-4', '((-1, 1), (1, 1))': '0', '((-1, 1), (1, -1))': '0', '((-1, 1), (-1, 1))': '0', '((-1, 1), (-1, -1))': '-4', '((-1, -1), (1, 1))': '4', '((-1, -1), (1, -1))': '-4', '((-1, -1), (-1, 1))': '-4', '((-1, -1), (-1, -1))': '-8'}"
+  },
+  {
+   "id": "3.4",
+   "statement": "4(P1+P2) - Delta and 4(P1+P2) + Delta are PSD",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "3.5",
+   "statement": "D = 2(P++ - P--)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "3.6",
+   "statement": "extremal sources: K-V=+4 (opposite) / -4 (matching), B=4, both marginals PPT",
+   "pass": true,
+   "detail": "{'opposite': 'K-V=4 K=1 V=-3 B=4 marginalsPPT=True marg=(P++ + P--)/2:True', 'matching': 'K-V=-4 K=1 V=5 B=4 marginalsPPT=True marg=(P++ + P--)/2:True'}"
+  },
+  {
+   "id": "4.5",
+   "statement": "g^T T g = +-T for every g and T (65536 pairs)",
+   "pass": true,
+   "detail": "65536/65536"
+  },
+  {
+   "id": "4.1",
+   "statement": "dense mask identity for 8 target words x 256 Pauli words M",
+   "pass": true,
+   "detail": "failures 0/2048"
+  },
+  {
+   "id": "4.2",
+   "statement": "character orthogonality for all 256x256 (T,P): sum_g chi_T chi_P = 256 delta",
+   "pass": true,
+   "detail": "off-diagonal nonzero 0, diagonal !=256: 0"
+  },
+  {
+   "id": "4.3",
+   "statement": "non-Pauli Hermitian Gaussian-integer M (seed 20261211), T=YYYY",
+   "pass": true,
+   "detail": "tr(M YYYY)=(-12+0j)"
+  },
+  {
+   "id": "4.4",
+   "statement": "common frame h^(x)4: chi_YYYY=+1 for 4/4; 4-term average keeps IIII; 256-term average kills IIII",
+   "pass": true,
+   "detail": "chi=[1, 1, 1, 1]; words passed unchanged by the common-frame average: 64/256"
+  },
+  {
+   "id": "5.1",
+   "statement": "masks with chi_YYYY=+1: 128 of 256",
+   "pass": true,
+   "detail": "128/256"
+  },
+  {
+   "id": "5.2",
+   "statement": "signed mean of sign product times chi_YYYY has modulus 1/256",
+   "pass": true,
+   "detail": "m=1/256"
+  },
+  {
+   "id": "5.3",
+   "statement": "total variation between chi=+ and chi=- outcome laws = 1/256",
+   "pass": true,
+   "detail": "TV=1/256"
+  },
+  {
+   "id": "5.4",
+   "statement": "half-difference at each outcome = K tr(E_o YYYY)/16 (256/256); sum_o |tr(E_o YYYY)| reported",
+   "pass": true,
+   "detail": "sum_o|tr(E_o YYYY)| = 1 (bound 16); nonzero in 16/256 outcomes"
+  },
+  {
+   "id": "6.1",
+   "statement": "U and J commute",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "6.2",
+   "statement": "U J = + YYYY and J U = + YYYY",
+   "pass": true,
+   "detail": "UJ==-YYYY: False"
+  },
+  {
+   "id": "6.3",
+   "statement": "(I-U)(I-J) Hermitian and = 4 x projector",
+   "pass": true,
+   "detail": "rank 4"
+  },
+  {
+   "id": "6.4",
+   "statement": "YYYY - U - J + I == (I-U)(I-J)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "6.5",
+   "statement": "<YYYY> >= <U>+<J>-1 on 6 states",
+   "pass": true,
+   "detail": "{'G(x)G station order': 'YYYY=1/16 U=0 J=0 slack=17/16', 'Omega station order': 'YYYY=0 U=0 J=0 slack=1', 'four-Y reference': 'YYYY=1 U=1 J=1 slack=0', 'tau^4': 'YYYY=0 U=1/16 J=1/16 slack=7/8', 'maximally mixed': 'YYYY=0 U=0 J=0 slack=1', '|0000>': 'YYYY=0 U=0 J=0 slack=1'}"
+  },
+  {
+   "id": "X.1",
+   "statement": "resolution threshold e = 1/1536 from 1/256 - e = e + 2(2-2(1-e))",
+   "pass": true,
+   "detail": "[1/1536]"
+  },
+  {
+   "id": "X.2",
+   "statement": "noise family: d=1-p, V=p, K=(1-p)/16; thresholds 1/1281 and 1/81",
+   "pass": true,
+   "detail": "d=1 - p V=p K=1/16 - p/16 thresholds [1/1281] [1/81]"
+  },
+  {
+   "id": "X.3",
+   "statement": "shared-label sources F(x)F[I+tCC/16]: PSD, marginals F, K=V=t/16 (t=+-1)",
+   "pass": true,
+   "detail": "{1: 'K=1/16 V=1/16 d1=1 psd=True', -1: 'K=-1/16 V=-1/16 d1=1 psd=True'}"
+  },
+  {
+   "id": "X.4",
+   "statement": "walk return matrix = X Z^b H/sqrt2; two returns give {I,X,Z,XZ}/2 up to sign; accepted probability 1/4 state-independent",
+   "pass": true,
+   "detail": "{'second b=0, first b=0': '+XZ/2', 'second b=0, first b=1': '-Z/2', 'second b=1, first b=0': '+X/2', 'second b=1, first b=1': '+I/2'}"
+  },
+  {
+   "id": "X.5",
+   "statement": "four-Y reference (rails R,R at 0 and +2): return vector (1,1,-1,1)/4, probability 1/4, YY=-1",
+   "pass": true,
+   "detail": "{'rails (R,R) d=2': 'vec=[1/4, 1/4, -1/4, 1/4] prob=1/4 YY=-1', 'rails (R,R) d=-2': 'vec=[1/4, -1/4, 1/4, 1/4] prob=1/4 YY=-1', 'rails (L,L) d=2': 'vec=[1/4, -1/4, 1/4, 1/4] prob=1/4 YY=-1', 'rails (R,L) d=2': 'vec=[-1/4, 1/4, 1/4, 1/4] prob=1/4 YY=1', 'rails (L,R) d=2': 'vec=[-1/4, -1/4, -1/4, 1/4] prob=1/4 YY=1'}"
+  },
+  {
+   "id": "X.6",
+   "statement": "finite ceiling b + sqrt(18)(r/g0) < 0.0022 at eta=1e-7, eps=1e-5 (exact in Q(sqrt2))",
+   "pass": true,
+   "detail": "ceiling ~ 0.002125492639"
+  },
+  {
+   "id": "X.7",
+   "statement": "tau: <X>=<Z>=1/2; D1D2 = 4 weight-four words in I,X,Z; responses 2^-w on the 8 words",
+   "pass": true,
+   "detail": "[1/16, 1/16, 1/16, 1/16, 1/4, 1/4, 1/4, 1/4]"
+  }
+ ],
+ "program_sha256": "9f700d1aab642e2d96dacbfee49617c5d4fb62df0d997d077dc80adc5a39f7fb"
+}
