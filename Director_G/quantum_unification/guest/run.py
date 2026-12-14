@@ -14,12 +14,12 @@ def digest(path):
     with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 def cli():
     ap=argparse.ArgumentParser()
-    ap.add_argument("name",choices=["BlankPort","Ternary","ThinCells","TidalPair","QutritPair"])
+    ap.add_argument("name",choices=["BlankPort","Ternary","ThinCells","TidalPair","QutritPair","ConePair"])
     ap.add_argument("--work",type=Path,default=default,help="PCP-OS research installation, containing vm and tools")
     ap.add_argument("--out",type=Path,default=None)
     ap.add_argument("--bin",type=Path,default=Path.home()/".elan/toolchains/leanprover--lean4---v4.19.0/bin")
     a=ap.parse_args()
-    label={"ThinCells":"Q2","TidalPair":"Q3","QutritPair":"Q4"}.get(a.name,"Q1")
+    label={"ThinCells":"Q2","TidalPair":"Q3","QutritPair":"Q4","ConePair":"Q5"}.get(a.name,"Q1")
     src=here/(a.name+'.c')
     out=a.out or here/'logs'
     out.mkdir(exist_ok=True,parents=True)

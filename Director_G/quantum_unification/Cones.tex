@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{185C86}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How fast does vacuum entanglement decay?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}VACUUM\enspace / \enspace Q5}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Two separated regions and finite records}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sine}{\operatorname{sin}}
+\newcommand{\sthat}{\widehat{\sigma}}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\Wm}{\mathcal W}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Neg}{E_{\rm out}}
+\newcommand{\Dom}{E_{\rm dom}}
+\newcommand{\Bell}{E_{\rm Bell}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\npos}{n_{+}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\In}{\mathsf I}
+\newcommand{\KM}{\mathsf K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Wit}{\mathsf W}
+\newcommand{\Sch}{\mathsf S}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{jade}#1}}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries What can two laboratories take home?\par}
+
+Imagine two balls of radius one, with centers eight and an eighth units apart. The experiment in each ball must fit inside the time it takes light to cross it. Each laboratory has a finite memory. Both must keep every trial. Their one shared resource is the vacuum of a free field.
+
+\textbf{Can they extract entanglement?} Yes, in this model, at any finite separation. Distance is still decisive. With the field, regions and admissible operations specified below, one can put a number on the best possible result.
+
+\medskip
+\parttitle{THREE QUESTIONS GIVE THE SAME NUMBER}
+How large can the logarithmic negativity of the two records be? How well can the records overlap a maximally entangled state, relative to the best separable overlap? By what factor must a separable field state be scaled to dominate the vacuum on all positive tests?
+
+After taking natural logarithms of the last two ratios, all three answers coincide for the fields considered here. The equality uses a symmetry of the correlations. The competing separable state may be chosen Gaussian even though the optimization admits arbitrary separable states.
+
+\medskip
+\parttitle{AT THE DISTANCE ABOVE}
+The values are about \mbox{\(1.67\times10^{-13}\)} for the scalar, \mbox{\(2.09\times10^{-20}\)} for the electromagnetic field and \mbox{\(1.09\times10^{-27}\)} for the free helicity-two field. The calculation bounds the contribution of infinitely many modes beyond the ones computed individually. A nonzero answer can coexist with overwhelming difficulty in certifying it experimentally.
+
+\medskip
+\parttitle{WHAT ONE CAN INFER}
+As separation grows, the leading contribution fits in one qubit pair per lowest angular channel. This bounds the size of the final record. Which operations can actually write that record depends on the apparatus. The ideal readout allows arbitrarily fine control of suitably chosen field modes.
+
+Consider a test required to certify entanglement with probability at least 95\% on the target and at most 5\% on any separable competitor. Even giving a joint quantum test access to all the observables in both regions, the helicity-two example requires over \(2.69\times10^{27}\) independent preparations. This is a necessary count. A particular transfer to qubits can require many more.
+
+\textbf{Physical boundary.} We assume quantum field theory, flat spacetime, free propagation and the vacuum. The spin-two example concerns radiative degrees of freedom. Detecting them in a laboratory and deriving the dynamics of matter and geometry are separate, open problems here.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\medskip
+\parttitle{ROUTES THROUGH THE ARGUMENT}
+Section~\ref{sec:answer} gives the distance law and its units. Sections~\ref{sec:matched} and~\ref{sec:split} compare the three operational quantities. The comparison applies beyond these particular fields.
+
+For the geometry and the spectral calculation, follow Sections~\ref{sec:fold}--\ref{sec:shift}. Two calculations locate the same threshold. The first keeps a bound on all the modes left out of a finite calculation. The second reduces the threshold to a determinant of fixed size for each angular channel.
+
+For the detector and the cost of evidence, turn to Sections~\ref{sec:small} and~\ref{sec:cost}. The last sections give numerical certificates, connections to earlier work and replay instructions.
+\clearpage
+\input{math/coneanswer}
+\input{math/matched}
+\input{math/splitpair}
+\input{math/fold}
+\input{math/gram}
+\input{math/periods}
+\input{math/scaling}
+\input{math/shift}
+\input{math/small}
+\input{math/evidence}
+\input{math/certify}
+\input{math/context}
+\input{math/conechecks}
+\input{math/conerefs}
+\end{document}

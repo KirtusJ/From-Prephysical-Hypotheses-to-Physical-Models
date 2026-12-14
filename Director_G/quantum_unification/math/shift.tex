@@ -1,0 +1,60 @@
+\section{The first distance correction}\label{sec:shift}
+
+It is easy to confuse the scaled frequency \(rK\) in Section~\ref{sec:gram} with \(K/d\). They have the same limit but different corrections. Here use
+\[
+       u=1/d,\qquad y=K/d,\qquad t=2\im y,\qquad N=2h-1 .
+\]
+Put \(X_j=\sum_{\ell=1}^{N}(w_\ell^j+w_\ell^{-j})\) in the circle integral of Section~\ref{sec:period}, so \(X_0=2N\). Define unnormalized integrals
+\[
+ [f]_t=\int f\,\ee^{tX_1}\dd\gamma_N,\qquad Z(t)=[1]_t,\qquad
+    Z(2\im y)=F_N(y).
+\]
+All manipulations below are local to \(u=0\). They need no asymptotic assumption on the location of a second branch.
+
+\subsection{A simple zero continues analytically}
+
+In~\eqref{eq:Toe} substitute \(K=y/u,\ z=2u\). The logarithm of the base of the complex power vanishes at \(u=0\), so the exponent has a removable singularity there. The same holds for the phase correction in~\eqref{eq:phase}. The corrected determinant is real analytic for real \(u,y\) near \(0,a_h\). Reversing \(u\) and rotating the integration variables by \(\pi\) gives its conjugate. It is therefore even in \(u\). At \(u=0\) it equals \(F_N(y)\).
+
+By simplicity and the implicit function theorem there is a unique local root \(y=a_h+b_hu^2+O(u^4)\). By Section~\ref{sec:scale} the first threshold approaches this root in the \(y\) coordinate. The result will be \(K_{h,1}=a_h d+b_h/d+O(d^{-3})\).
+
+\subsection{Computing the coefficient}
+
+For fixed \(y\), Taylor expansion of the \emph{uncorrected} integrand adds to \(tX_1\) the exponent
+\[
+      -u P + u^2(N X_2+4tX_3/3)+O(u^3),
+             \qquad P=N X_1+t X_2 .
+\]
+The quadratic coefficient in the determinant is therefore
+\begin{equation}\label{eq:quadratic}
+             [P^2/2+N X_2+4t X_3/3]_t .
+\end{equation}
+A few integration identities reduce this to two derivatives. For \(L_j=\sum_\ell \sin(j\theta_\ell)\partial_{\theta_\ell}\), integrate a total angular derivative of the density times a smooth multiplier \(f\). The identities needed are
+\begin{align}
+ 0&=[L_1 f+\tfrac12(P-2Nt)f]_t,\label{eq:wardone}\\
+ 0&=[N X_2/2+\re(p_1^2)+t(X_3-X_1)/2]_t,
+        \qquad p_1=\sum_\ell w_\ell .\label{eq:wardtwo}
+\end{align}
+For the first, the divergence and Vandermonde derivatives give \(N X_1/2\). Each unordered pair contributes
+\((\sin\theta_i-\sin\theta_j)\cot((\theta_i-\theta_j)/2)
+=\cos\theta_i+\cos\theta_j\).
+For the second use \(L_2\) with \(f=1\). Each pair now contributes
+\(\cos(2\theta_i)+\cos(2\theta_j)+2\cos(\theta_i+\theta_j)\).
+This proves the factors in~\eqref{eq:wardtwo}. The original integrands are smooth even at coincident angles.
+
+Use \(f=1,P\) in~\eqref{eq:wardone} and
+\(L_1 X_j=j(X_{j+1}-X_{j-1})/2\). This gives
+\begin{align*}
+ [P]_t&=2Nt Z,\\
+ [P^2]_t&=4N^2t^2Z-N[X_2-2N]_t-2t[X_3-X_1]_t.
+\end{align*}
+Simultaneously rotating all angles and differentiating twice gives
+\([ (2\ii p_1)^2]_t=Z'/t\) for \(t\ne0\), where \(\ii\) denotes the imaginary part. Hence
+\([\re(p_1^2)]_t=(Z''-Z'/t)/4\). At \(t=2\im a_h\) we have \(Z=0\), so the constant and linear terms in the determinant vanish. The phase correction does not affect the quadratic term there. Substitution into~\eqref{eq:quadratic}, using~\eqref{eq:wardtwo}, gives
+\[
+       \left(\frac{1-N^2}{6t}+\frac{4t}3\right)Z'(t)-\frac16 Z''(t).
+\]
+Divide its negative by \(F_N'(a_h)=2\im Z'(2\im a_h)\). The result is precisely~\eqref{eq:dcor}.
+
+Finally \(\log\coth(\pi K)=2\ee^{-2\pi K}(1+O(\ee^{-4\pi K}))\). The total tail estimate in Section~\ref{sec:scale} therefore proves~\eqref{eq:dmain}. It also explains why a finite \(1/d\) term in the exponent can matter so much at moderate distances. Section~\ref{sec:cert} checks the calculation by differentiating the individual entries directly, without the angular integration identities.
+
+\clearpage

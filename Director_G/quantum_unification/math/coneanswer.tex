@@ -1,0 +1,73 @@
+\section{The distance law}\label{sec:answer}
+
+Use \(3+1\) dimensional Minkowski spacetime with light speed one. At equal time choose two balls of radius \(R\), center separation \(dR\), \(d>2\). A laboratory is the open double cone
+\[
+   |t|+|\mathbf x-\mathbf x_j|<R .
+\]
+The two laboratories are spacelike separated. Each has its own algebra of local observables. Only the vacuum of a specified free massless field connects them. The choices here are a single real scalar (\(s=0\)) or the pair of helicities \(\pm s\) for a positive integer \(s\). For \(s=1,2\) take the field strength and free curvature nets, respectively. There are no charged sectors, boundary degrees of freedom or other systems shared in advance.
+
+\subsection{What is optimized}
+
+Let \(\omega\) be the vacuum restricted to the pair. A readout consists of two local channels into finite records, with no communication, shared ancillary state or selection of successful trials. In the Heisenberg picture use normal unital completely positive maps from finite matrix algebras to the respective local algebras. Write \(\rho\) for the resulting joint density matrix. The channels need not be Gaussian. The size of a record can be chosen separately for each experiment.
+
+Use natural logs, \(\Gamma\) for transposition on the second record, and
+\(\ket{\Phi_m}=m^{-1/2}\sum_{j=1}^m\ket{j,j}\). Define
+\begin{align}
+ \Neg &=\sup_{\text{readouts}}\log\norm{\rho^\Gamma}_1 , \label{eq:out}\\
+ \Bell&=\sup_{m,\ \text{readouts to }m\times m}
+        \log\big(m\bra{\Phi_m}\rho\ket{\Phi_m}\big), \label{eq:bellop}\\
+ \Dom&=\inf\{\log c:\ \omega\le c\,\sigma,\quad
+                     \sigma\text{ a normal separable state}\}. \label{eq:dom}
+\end{align}
+A zero overlap contributes \(-\infty\) in~\eqref{eq:bellop}. The order in~\eqref{eq:dom} compares expectations of \emph{every} positive operator. Separability means norm closure of convex combinations of normal product states on the split pair. We use logarithmic dominance in the sense of Hollands and Sanders~\cite{hs}. The partial transpose in~\eqref{eq:out} acts on finite records only. A sharp field region need not possess a density matrix of its own.
+
+The Bell score is at most each of the other two scores. Indeed, \(m(\ket{\Phi_m}\bra{\Phi_m})^\Gamma\) is a swap of norm one, and a separable state has squared overlap at most \(1/m\). The word Bell refers to this vector. Measuring the overlap can require trusted local observables or a later joint measurement. There is no assertion of a Bell inequality violation.
+
+\subsection{The statement}
+
+\lab{Theorem 1.} For the fields and regions above, all three quantities coincide at every \(d>2\). Write their common value as \(E_s(d)\). It is finite and strictly positive. Put
+\[
+ h_0=s+1,\qquad m_s=\begin{cases}1&s=0,\\2(2s+1)&s>0.\end{cases}
+\]
+For fixed \(s\), as \(d\to\infty\),
+\begin{equation}\label{eq:dmain}
+ E_s(d)=2m_s\,\exp\left\{-2\pi\left(a_{h_0}d+
+                \frac{b_{h_0}}{d}+O(d^{-3})\right)\right\}.
+\end{equation}
+A pair of records of dimension \(2^{m_s}\) each achieves the displayed asymptotics. The required modes depend on \(d\). The error in~\eqref{eq:dmain} is asymptotic. We will instead compute explicit enclosures at a fixed separation.
+
+For \(N=2h-1\), \(a_h\) is the first positive \(a\) at which the operator with kernel
+\begin{equation}\label{eq:limitkern}
+   2 I_N(4\sqrt{xy}),\quad 0<x,y<a ,
+\end{equation}
+has norm one on \(L^2(0,a)\). Here \(I_N\) is the modified Bessel function. Equivalently \(a_h\) is the first positive zero of the ordinary Bessel determinant
+\[
+ F_N(a)=\det[J_{j-k}(4a)]_{j,k=0}^{N-1}.
+\]
+This zero is simple. The first correction is
+\begin{equation}\label{eq:dcor}
+ b_h=\frac{1-N^2}{24a_h}-\frac{4a_h}{3}-
+              \frac{F_N''(a_h)}{24 F_N'(a_h)} .
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Field & \(m_s\) & \(a_{h_0}\) & \(2\pi a_{h_0}\) & \(-2\pi b_{h_0}\)\\
+\midrule
+Scalar &1&0.60120639&3.77749115&4.60119811\\
+Electromagnetic &6&0.95792649&6.01882966&8.84500020\\
+Helicity two &10&1.30706178&8.21251136&13.19675262\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are rounded coefficients. The leading size dependence is exponential in center distance divided by \emph{radius}. In particular, \(4a_1\) and \(4a_2\) are first zeros of \(J_0\) and \(J_1\). The continuation to \(J_2\) gives an incorrect gravity rate.
+
+\subsection{How the pieces fit}
+
+Two distinct effects enter the result. Splitting the vacuum correlations into a sum and a difference gives an exact order comparison with a separable field state. The comparison also identifies a family of finite tests that approach its optimum. This is a statement about a class of Gaussian states.
+
+Distance enters when the regions are folded onto one another by conformal transformations. The spin fixes which angular channels survive. A small correlation can violate the partial transpose test only where a local uncertainty inequality has very little slack. Those modes lie at progressively higher frequency with respect to the interval's conformal flow. The threshold frequency grows linearly in \(d\). The partial transpose signal then falls exponentially in \(d\), even though ordinary vacuum correlations fall only as powers.
+
+We give two ways to find the threshold. A positive matrix controls the whole spectrum and the truncation error. A contour calculation replaces it by an exactly finite determinant for each channel and gives the correction in~\eqref{eq:dcor}. This distinction will matter numerically. At \(d=65/8\) the leading exponential alone underestimates the helicity-two answer by a factor exceeding five.
+
+\clearpage

@@ -1,0 +1,73 @@
+\section{A finite memory captures the leading term}\label{sec:small}
+
+The readout argument so far permits a number cutoff tending to infinity. For the leading large-distance signal one can keep the record dimension fixed. This needs a mode estimate. Merely approximating a state to fixed accuracy would say little about an exponentially small signal.
+
+\subsection{Normalize the crossing mode}
+
+Fix \(h=h_0\). Write \(\lambda=\tanh(\pi K_{h,1})\), \(\delta=1-\lambda\) and \(a=rK_{h,1}\). At this root take a unit eigenvector \(v\) at one of~\eqref{eq:gram}. Return to the local \(k\) space by
+\[
+          f=(I-\lambda J)^{-1}T v .
+\]
+If the real matrix~\eqref{eq:gmu} is used, include its column phases in \(T\), which does not change \(C_h=TT^*\). Then
+\begin{align}
+   (I-C_h)f&=\lambda J f,& T^*f&=v,\notag\\
+   \br{f,C_h f}&=1,& j_*=\br{f,J f}&=(\norm f^2-1)/\lambda.
+\end{align}
+In these complex inner products the first slot is conjugate linear.
+
+\lab{Mode bound.} For \(r\) sufficiently small,
+\begin{equation}\label{eq:window}
+              \norm f^2\ge c_h\,r/\delta
+\end{equation}
+with \(c_h>0\) independent of distance. In fact the integral for \(\norm f^2\) has the integrand of \(v^*\cG_h v\) in~\eqref{eq:gmu} divided once more by \(1-\lambda\tanh(\pi x/r)\). On \(a-r<x<a\), the density in~\eqref{eq:gmu} is bounded below by a fixed positive constant since \(a\to a_h>0\). On the same interval
+\[
+ 1-\lambda\tanh(\pi x/r)\le (1+\ee^{2\pi})\delta .
+\]
+The entries \(z_j(x,r)\) converge in \(\ell^2\) there to the limiting column values at \(a_h\). The vectors \(v\) can be chosen to converge to the positive top vector by the isolated simple eigenvalue and norm convergence of the matrices. Their scalar product with the column values stays bounded away from zero. Integrating just this window proves~\eqref{eq:window}.
+
+\subsection{One oscillator at each site}
+
+Write \(f=u+\im w\) with \(u,w\) in the local real form. For large \(d\), \(j_*>0\). Use the two real vectors
+\[
+                 \sqrt{2/j_*}\,u,\qquad -\sqrt{2/j_*}\,w .
+\]
+They form a canonical pair for \(S\), since \(j_*=-2\br{u,S w}\). The eigenvector equation implies that the two directions are orthogonal for \(I-C_h\) and have equal squared norm \(\lambda\) in that form after the displayed scaling. Both laboratories select this pair, reversing the momentum sign on the second to return to ordinary coordinates. Let \(C'\) be the compression of \(C_h\) to the two scaled directions in reflected coordinates. Then
+\begin{equation}\label{eq:cprime}
+       C'\succeq0,\qquad
+       \tau=\tr C' =2/j_*=O(\delta/r).
+\end{equation}
+Rotate both reflected frames together to diagonalize \(C'\). The two-mode covariance now has local block \(\lambda I_2+C'\) and ordinary cross block \(C'\diag(1,-1)\).
+
+Let \(a_A,a_B\) denote the annihilation operators \((q+\im p)/2\) and \(N_i=a_i^\dagger a_i\). With real cross moment \(m\), the relevant quantities are
+\begin{align*}
+   n&=\br{N_A}=\br{N_B}=(\lambda-1)/2+\tau/4,\\
+   m&=\br{a_A a_B}=\tau/4,\qquad m-n=\delta/2 .
+\end{align*}
+Also \(\abs{\br{a_A^\dagger a_B}}\le\tau/4\), since both diagonal entries of \(C'\) are nonnegative. Gaussian factorization of the fourth moment gives
+\[
+   \br{N_A N_B}=n^2+m^2+\abs{\br{a_A^\dagger a_B}}^2=O(\tau^2).
+\]
+These equalities follow directly by differentiating the centered Gaussian characteristic function, keeping the commutators in each number operator.
+
+\subsection{Keep every trial}
+
+In each local oscillator preserve the \(\ket0,\ket1\) subspace coherently and send every higher number to \(\ket0\), with a separate Kraus operator \(\ket0\bra j\) for each \(j\ge2\). This maps into a qubit. The relevant output coherence is the original \(\rho_{11,00}\), and the probability of different bits is at most \(2n\).
+
+To bound the lost part of \(m\), put \(P=\ket{00}\bra{00}\). Then
+\[
+ \abs{m-\rho_{11,00}}
+ =\abs{\br{(I-P)a_A a_B}}
+ \le\sqrt{(1-\br P)\br{N_A N_B}}
+ \le\sqrt{2n\br{N_A N_B}}=O(\tau^{3/2}).
+\]
+By~\eqref{eq:cprime} this is exponentially small relative to \(\delta\), since \(\sqrt\delta\,r^{-3/2}\) is exponentially small. The output \(\rho_{\rm bit}\) therefore satisfies
+\begin{equation}\label{eq:qubit}
+ 2\bra{\Phi_2}\rho_{\rm bit}\ket{\Phi_2}
+       \ge 1-2n+2m-O(\tau^{3/2})
+       =1+\delta-O(\tau^{3/2}).
+\end{equation}
+Taking the logarithm matches \(-\log\lambda\) up to exponentially small relative error. Taking the product of the \(m_s\) identical experiments gives dimension \(2^{m_s}\) and the leading score including the correction of Section~\ref{sec:shift}. This completes Theorem~1.
+
+This construction uses modes of the completed local space. At any fixed distance with strict margin, finite test-function approximations to the two directions can be rescaled to restore their symplectic normalization. All displayed covariance and moment conditions are continuous in this approximation. The required precision can depend on distance. The bandwidth, phase accuracy and energy of the apparatus remain unbounded in this analysis.
+
+\clearpage

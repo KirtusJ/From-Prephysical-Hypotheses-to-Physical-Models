@@ -1,6 +1,6 @@
 # What changes in the program map
 
-Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q4.A. The working map here is an overlay. It does not change the issued edition.
+Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q5.A. The working map here is an overlay. It does not change the issued edition.
 
 | Gate | What this investigation contributes | What would still be needed |
 | --- | --- | --- |
@@ -33,3 +33,9 @@ For P11 there is an [observable rejection test](math/gravlimits.tex) with synthe
 P6, P7 and P10 now have a shared finite-detector construction for Gaussian states and channels. The angle that breaks the [covariance inequality](math/splitcone.tex) also specifies a local operation on two qubits or two qutrits. A closed-error calculation gives a transfer guarantee with only selected second moments. For P11 the published optical matrix fixes a calibrated example. The [printing and calibration checks](math/optics.tex) do not establish what the underlying experiment would have reported under these controls.
 
 P3, P8 and P12 still require a common dynamics. A field may have suitable correlations in its algebra without any realizable detector able to address them. The next physical test asks for local operations in the actual geometry of Q3, keeping track of the energy, ordering and support of the controls.
+
+### Q5.A
+
+P3, P6 and P10 have a quantitative example of how a stipulated spacetime geometry and set of local observables constrain a finite record. The [two-cone calculation](math/fold.tex) needs a vacuum, the free massless observable net and precise causal boundaries. The [best score](math/coneanswer.tex) optimizes over arbitrary local channels. A prescribed normalization such as Newton's constant can be absorbed into ideal field smearing. Actual apparatus cannot be assumed to have this freedom.
+
+P11 needs a measurement model with finite stress and energy, a specified preparation count and alternatives that could be rejected. The [count bounds](math/evidence.tex) concern independent vacuum pairs and specified test access. P7, P8 and P12 remain open even if the mathematical model is accepted. There is still no dynamics deriving clocks and detectors together with a curved geometry and its quantum matter.

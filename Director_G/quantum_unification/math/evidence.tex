@@ -1,0 +1,104 @@
+\section{How many independent pairs would a test need?}\label{sec:cost}
+
+A small positive optimum is quite different from evidence that an experimental device has attained it. We give two quantitative statements with different data access. Each concerns independent identical preparations. We do not infer independence from repeated observations.
+
+\subsection{A necessary count even with full access}
+
+Suppose a decision procedure must certify entanglement with probability at least \(0.95\) for the stipulated vacuum, but at most \(0.05\) on every separable alternative. Allow an arbitrary joint quantum test on \(n\) preparations. This relaxation includes any sequence of local operations and subsequent statistical analysis admitting a common effect. It even permits bringing the quantum data together later.
+
+If \(\sigma\) is the separable majorizer in Theorem~3, then
+\(\omega^{\ot n}\le\exp(nE_s)\sigma^{\ot n}\). This follows by telescoping the tensor difference into sums of positive functionals. Apply it to the positive effect for certification. Necessarily
+\begin{equation}\label{eq:evidence}
+             n\ge \frac{\log 19}{E_s(d)} .
+\end{equation}
+For the separation \(d=65/8\), Section~\ref{sec:cert} gives the following conservative lower bounds.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Vacuum & Required independent pairs & Access permitted\\
+\midrule
+Scalar & \(>1.76\times10^{13}\) & Whole pair of regions\\
+Electromagnetic & \(>1.40\times10^{20}\) & Whole pair of regions\\
+Helicity two & \(>2.69\times10^{27}\) & Whole pair of regions\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are necessary counts for the stated alternative set. A comparison against a single fixed rival that misses ordinary correlations may be far easier. Exciting a field or placing apparatus in causal contact changes the input problem too. The bound concerns the use of pre-existing vacuum entanglement from these specified spacelike regions. We make no claim of a matching upper bound for unrestricted regional tests.
+
+\subsection{A matching exponential rate for the selected qubits}
+
+Now take one of the qubit pairs of Section~\ref{sec:small}. Give the test independent copies of that reduced two-qubit state. Take the null to be all states separable across the two laboratories, allowing arbitrary dependence among records within either laboratory. Write
+\[
+    1+\epsilon=2\bra{\Phi_2}\rho_{\rm bit}\ket{\Phi_2}.
+\]
+For the ideal mode, \(\epsilon=\delta(1+o(1))\). The lower bound follows from~\eqref{eq:qubit}. For the other direction, the product of all \(m_s\) pairs gives \(m_s\log(1+\epsilon)\le E_s(d)\), and the count and tail bound give \(E_s(d)\sim m_s\delta\).
+
+\lab{Proposition 5.} Let \(0<\epsilon<1\) and let \(P=\ket{\Phi_2}\bra{\Phi_2}\). The largest squared purification overlap (fidelity) of \(\rho_{\rm bit}^{\ot n}\) with a state separable across the two laboratories is exactly
+\begin{equation}\label{eq:bitfid}
+       f_\epsilon^n,\qquad f_\epsilon=\frac{1+\sqrt{1-\epsilon^2}}2 .
+\end{equation}
+With the same error requirements as above the minimum number \(n_{\rm bit}\) of pairs satisfies
+\begin{equation}\label{eq:bitcost}
+ n_{\rm bit}=\Theta(\epsilon^{-2}),\qquad
+        \lim_{d\to\infty}\frac{\log n_{\rm bit}}{d}=4\pi a_{h_0}.
+\end{equation}
+The lower bound permits collective quantum tests. The upper bound uses single-pair measurements in three local bases.
+
+\paragraph{An optimal separable comparison.}
+The centered Gaussian mode pair is invariant under joint parity. After the common rotation and conventional momentum reversal its covariance is exchange symmetric and has no position--momentum mixing. Its density matrix is real in the number basis by complex conjugation in the position representation. The cutoff channel preserves these properties. Write \(\rho=\rho_{\rm bit}\) in standard order as
+\[
+     \rho=\begin{pmatrix}
+        a&0&0&c\\0&p&e&0\\0&e&p&0\\c&0&0&b
+     \end{pmatrix},
+     \qquad |e|\le p,\qquad c-p=\epsilon/2 .
+\]
+Define
+\[
+      H=\frac{P}{\sqrt{1+\epsilon}}+
+        \frac{I-P}{\sqrt{1-\epsilon}},\qquad
+      \sigma_0=H\rho H .
+\]
+The normalization of \(\sigma_0\) is one and \(\tr(P\sigma_0)=1/2\). The matrix retains the displayed form, with new entries \(a',p',e',b',c'\) satisfying \(c'=p'\). Positivity gives \(a'b'\ge (p')^2\) and \(|e'|\le p'\). Partial transposition interchanges \(e'\) and \(c'\), so both transposed blocks are positive. This is sufficient for separability on two qubits~\cite{hhh}.
+
+Applying \(H\) on the state side of any purification gives a normalized purification of \(\sigma_0\), with overlap \(\tr(\rho H)=\sqrt{f_\epsilon}\). This argument constructs a comparison state. It requires no implementation of \(H\) in the experiment.
+
+\paragraph{Why allowing correlated alternatives cannot improve the overlap.}
+For any state \(\tau\) separable across the two laboratories, and any subset \(T\) of the \(n\) pairs, one has
+\[
+        \tr\left(\tau\prod_{j\in T}P_j\right)\le2^{-|T|}.
+\]
+The product tests a maximally entangled vector on that subset and the reduced state remains separable. Now \(H^{-1}=\sqrt{1-\epsilon}\,I+
+(\sqrt{1+\epsilon}-\sqrt{1-\epsilon})P\) has nonnegative coefficients in this expansion. Therefore
+\[
+       \tr(\tau(H^{-1})^{\ot n})
+       \le\left(\frac{\sqrt{1+\epsilon}+\sqrt{1-\epsilon}}2\right)^n
+       = f_\epsilon^{n/2}.
+\]
+For purifications of \(\rho^{\ot n}\) and \(\tau\), insert \((H^{1/2})^{\ot n}\) and its inverse into their inner product. Cauchy--Schwarz bounds the squared overlap by
+\(\tr(\rho H)^n\,\tr(\tau(H^{-1})^{\ot n})\le f_\epsilon^n\).
+Taking products of the exhibited purifications attains the bound. This proves~\eqref{eq:bitfid}. The one-copy value agrees with the usual two-qubit fidelity formula~\cite{bures}.
+
+\paragraph{Necessary sample size.}
+For the two product purifications just constructed the trace distance is
+\(\sqrt{1-f_\epsilon^n}\), by diagonalizing the difference of their rank-one projectors. No effect on the reduced states can have a greater probability gap. A gap of \(0.90\) requires
+\[
+          n\ge \frac{\log(1/0.19)}{-\log f_\epsilon}
+              =(4\log(1/0.19)+o(1))\,\epsilon^{-2}.
+\]
+
+\paragraph{Sufficiency with trusted, independent setting choices.}
+On each trial choose uniformly from common \(X,Y,Z\) Pauli bases. Record a win if the signs agree for \(X,Z\) or disagree for \(Y\). The single-pair win effect, averaged over the independent setting, is
+\[
+       M=\frac{I}{2}+\frac{X\ot X-Y\ot Y+Z\ot Z}{6}
+        =\frac{I+2P}{3}.
+\]
+The target wins with probability \((2+\epsilon)/3\). For the separable null, the expected product of win indicators on any subset \(T\) is at most \((2/3)^{|T|}\), by expanding \(\prod_{j\in T}M_j\). Consequently for the number of wins \(W\) and \(t\ge0\),
+\[
+      \E_\tau\exp(tW)
+       \le \left(1+\tfrac23(\ee^t-1)\right)^n .
+\]
+Use the threshold \(W/n\ge2/3+\epsilon/6\). The null upper tail and target lower tail are each at most \(\exp(-n\epsilon^2/18)\). Indeed
+\(\log(1-p+p\ee^t)-pt\le t^2/8\) by the second derivative bound \(1/4\). Apply exponential Markov with the appropriate sign and optimize. Thus \(\lceil18\log(20)/\epsilon^2\rceil\) pairs suffice. This proves~\eqref{eq:bitcost}. The setting schedule assumes fresh choices independent of both the preparation and any apparatus memory, ideal local measurements on the specified pairs and complete reports.
+
+A fixed number \(m_s\) of identical pairs per preparation changes only the constant. A detector can preserve the leading entanglement score while the optimal statistical rate for unrestricted access remains a separate question.
+\clearpage

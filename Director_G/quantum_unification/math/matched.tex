@@ -1,0 +1,95 @@
+\section{An exact Gaussian order comparison}\label{sec:matched}
+
+\subsection{Matched local coordinates}
+
+Take \(n\) modes per side. A canonical pair obeys \([q,p]=2\im\), with vacuum covariance \(I\). In the list of quadratures on the second side reverse every momentum. This is a coordinate convention. Physical commutators in the two lists are \(2\im S\) and \(-2\im S\), where \(S=\bigoplus_{j=1}^n\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\). Let the centered Gaussian covariance in these lists be
+\[
+ V=\begin{pmatrix} U&C\\ C&U\end{pmatrix},
+ \qquad C=C^\tpose\succeq0,\qquad
+ V+\im(S\oplus(-S))\succeq0 .
+\]
+The characteristic function is \(\exp(-x^\tpose V x/2)\). A known displacement can always be compensated. Define
+\[
+ A=U-C,\quad B=U+C .
+\]
+Positive cross covariance in the reflected coordinates is essential to the argument below. We allow arbitrary correlations between positions and momenta within these conditions.
+
+Use a common local symplectic frame to put \(A\) in Williamson form
+\(\Lambda=\diag(v_1 I_2,\ldots,v_n I_2)\). Such a change preserves the sign of both local commutators. In ordinary canonical coordinates on the second side it is the conjugate change. Continue to write \(B\) for the transformed sum. It need not commute with \(\Lambda\). The covariance is strictly positive by nondegeneracy of the physical commutators. The hypotheses imply
+\begin{equation}\label{eq:twoineq}
+ B\succeq\Lambda,\qquad B\succeq \Lambda^{-1}.
+\end{equation}
+The first follows from \(C\succeq0\). For the second, write the physical uncertainty matrix in difference and sum coordinates, in that order. Its diagonal blocks are \(\Lambda,B\) and the off-diagonal blocks are \(\im S\). Take the Schur complement of \(\Lambda\).
+
+\lab{Theorem 2.} For this state the three scores are
+\begin{equation}\label{eq:finans}
+ \Bell=\Neg=\Dom=\sum_{j=1}^n\max(0,-\log v_j).
+\end{equation}
+The infimum in the domination problem is attained. The optimization over competing states allows non-Gaussian and correlated classical preparations. All record channels are deterministic in the sense of preserving total probability.
+
+\subsection{A finite test approaching the lower bound}
+
+Partial transposition of the original state in a real position basis reverses the second set of momenta. The covariance to analyze now has form \(V\) with \emph{equal} signs of the two symplectic forms. A balanced beam splitter turns this operator into a product for the difference and sum modes, with covariance \(\Lambda\oplus B\). The sum block represents a state, since \(B\succeq U\) in the new frame. The one-mode factor for \(vI_2\) has the trace-class expansion~\cite{vw}
+\begin{equation}
+   (1-z)\sum_{\ell\ge0} z^\ell\ket{\ell}\bra{\ell},
+       \qquad z=(v-1)/(v+1).
+\end{equation}
+It has trace norm \(1\) for \(v\ge1\) and \(1/v\) for \(0<v<1\). For \(v<1\) its sign is parity. At a zero eigenvalue we may use the identity on the null space. This establishes the trace norm of the transposed state and a bounded operator attaining it. Equivalently the factorization first gives a trace-class Gaussian operator. Its matrix elements against product finite-rank tests agree with transposition by the characteristic function rule.
+
+Pulling parity on the selected difference modes back through the beam splitter gives the swap on exactly the corresponding local pairs. Indeed a swap fixes the sum and negates the difference. Discard other modes on both sides. On the retained identical local Fock spaces take equal increasing number cutoffs \(P\) of rank \(m\). The compressed swaps converge strongly to the swap and have norm at most one. Therefore their expectations in the trace-class partial transpose converge to
+\[
+     c_*=\prod_{v_j<1}v_j^{-1}.
+\]
+Before transposition the compressed swap test is \(m\ket{\Phi_m}\bra{\Phi_m}\) on the two cutoffs. This is a legitimate finite score. On each side keep the cutoff subspace coherently and send its complement to a fixed output state. This trace-preserving channel adds nonnegative terms to that test. No conditioning is used. With no selected modes take \(m=1\).
+
+Thus \(\Bell\ge\log c_*\). Conversely any pair of local channels contracts the transposed trace norm. In the transposed picture the channel on side two has its Kraus operators conjugated, so is still a channel. This proves \(\Neg=\Bell=\log c_*\) and \(\Dom\ge\log c_*\).
+
+\subsection{An optimal separable state}
+
+There is a trap in using~\eqref{eq:twoineq}. A matrix above each of two diagonal matrices may fail to dominate their entrywise maximum. For example, in blocks proportional to \(I_2\) take
+\[
+ \Lambda=\begin{pmatrix}1/2&0\\0&2\end{pmatrix}\ot I_2,\qquad
+ B=\begin{pmatrix}21/10&3/10\\3/10&21/10\end{pmatrix}\ot I_2 .
+\]
+Both inequalities hold by principal minors. Yet the smallest eigenvalue of \(B\) is \(9/5<2\). One cannot in general obtain the answer just by treating each mode as an independent squeezed pair plus additive noise.
+
+Instead set
+\[
+ E=(I-\Lambda)_+,\qquad F=(\Lambda^{-1}-I)_+,\qquad
+ \Lambda'=\Lambda+E,\quad B'=B+F .
+\]
+On each entry \(v<1\), the extra amount \(F-E\) is \((1-v)^2/v\). Hence
+\[
+  B'\succeq\Lambda'\succeq I,\qquad
+  (\Lambda')^{-1}=\Lambda^{-1}-F .
+\]
+The Gaussian state \(\sigma\) with new difference and sum covariances
+\(\Lambda',B'\) is separable. Start with the product of the local states with covariance \(\Lambda'\). Give the two parties the same random displacement in their reflected coordinates, with Gaussian covariance \((B'-\Lambda')/2\). This implements the desired covariance using only shared randomness, as in the covariance order criterion~\cite{ww}.
+
+\paragraph{Density operator order.}
+For the original physical variables \(R_A,R_B\) in the reflected convention use
+\[
+    X=(R_A-R_B)/\sqrt{2},\qquad P=S(R_A+R_B)/\sqrt{2}.
+\]
+All \(2n\) entries of \(X\) commute. Those of \(P\) commute and
+\([X_i,P_j]=2\im\delta_{ij}\). Their symmetrized covariance has diagonal blocks
+\(\Lambda,SBS^\tpose\) and zero off-diagonal blocks. In the \(X\) representation Fourier inversion of the momentum Gaussian gives
+\begin{align}
+ \rho(x,y)&=\frac{1}{\sqrt{\det(2\pi\Lambda)}}\exp\bigg(
+  -\frac{(x+y)^\tpose\Lambda^{-1}(x+y)}8 \notag\\
+ &\hspace{42mm} -\frac{(x-y)^\tpose SBS^\tpose(x-y)}8\bigg).
+\end{align}
+The factors of eight come from the midpoint and from the Fourier argument \((x-y)/2\). Since \(SFS^\tpose=F\) and
+\(\sqrt{\det\Lambda'/\det\Lambda}=c_*\), substitution yields
+\begin{equation}\label{eq:kernelorder}
+   c_*\,\sigma(x,y)=\rho(x,y)\,\exp(x^\tpose F y/2).
+\end{equation}
+This identity is useful because the excess multiplier
+\(\exp(x^\tpose F y/2)-1\) is a positive definite \emph{kernel}. Its power series starts at degree one. Every term is a Gram kernel of tensor powers of \(F^{1/2}x/\sqrt2\) with a positive coefficient. The entrywise product with the kernel of \(\rho\) is positive on every finite sample. For clarity, positivity of the continuous kernel of \(\rho\) on samples follows by testing against sums of approximate point masses. Riemann sums on compact sets then give positivity of the difference on compactly supported continuous wavefunctions. Boundedness and density give it on \(L^2\).
+
+This proves \(c_*\sigma\succeq\rho\), completing Theorem~2. The pointwise multiplier can be smaller than one. A pointwise comparison of densities would miss the operator inequality.
+
+\paragraph{Two consequences.}
+Partial transpose positivity is equivalent to separability in this class. At \(v_j\ge1\) for every \(j\), the construction just returns \(\rho\). The same formula gives additivity of all three scores on finite tensor products of states in the class, even if the final readouts and the competing separable state range jointly over all copies. The matched covariance structure is preserved by direct sums.
+
+\clearpage

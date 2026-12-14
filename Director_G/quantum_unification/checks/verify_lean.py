@@ -44,7 +44,13 @@ modules={
 'ProbeWitness':'complement scalar product ensemble conjugate_norm four five_settings score_mean mean_bounds calibration',
 'CommonPlanes':'negative_block symm orth restrict_eigen small',
 'PhaseTest':'interval coarse affine angle_real plane',
-'SineProbe':'basis_cover amplitude terms uniform_error partition sine_error choices transfer coherent_cost'}
+'SineProbe':'basis_cover amplitude terms uniform_error partition sine_error choices transfer coherent_cost',
+'ConeRows':'h1 h2 h3 h4',
+'ConeTerms':'val_term val_total accepted',
+'ConeBound':'recurrence halving budget pressure',
+'ConeRayleigh':'pair schur gap_lt low high four',
+'GaussianOrder':'positive_step exp_one exp_gram price kernel_ratio',
+'PairedEvidence':'tensor wins filter_product fidelity filter_corners success mgf'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

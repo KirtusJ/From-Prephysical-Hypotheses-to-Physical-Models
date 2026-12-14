@@ -1,0 +1,93 @@
+\section{The first threshold and all the others}\label{sec:scale}
+
+\subsection{A moving window in frequency}
+
+Keep \(h\) fixed. Let \(a\) range over a compact subset of \((0,\infty)\).
+As \(r\) tends to zero the matrices in~\eqref{eq:gmu} converge in trace norm to
+\begin{equation}\label{eq:gzero}
+ \cG_h(a,0)_{ij}=
+ \frac{(2a)^{2h+i+j}}{(2h+i+j)
+ \sqrt{i!\,j!\,(2h+i-1)!\,(2h+j-1)!}}\qquad(i,j\ge0).
+\end{equation}
+We give domination details because pointwise convergence of fixed matrix entries alone would not exclude a moving high-index mode.
+
+From the recurrence one has
+\[
+ |z_{j+1}|\le \frac{2|x|}{j+1}|z_j|+r^2|z_{j-1}|.
+\]
+For \(r\le1/4\), multiply by \(t^{j+1}\) and sum up to any finite index. On \(0\le t\le2\) the partial sum \(L(t)=\sum_{j\le n}|z_j|t^j\) satisfies
+\[
+   (1-r^2 t^2)L(t)\le 1+2|x|\int_0^t L(s)\dd s .
+\]
+Thus \(\sum 2^j|z_j|\le C\exp(C|x|)\) by the integral Gronwall inequality with an absolute constant \(C\). At fixed \(x\) one has convergence in \(\ell^2\) to
+\(z_j(x,0)=(2x)^j/\sqrt{j!(2h)_j}\), uniformly on compact \(x\) sets.
+
+The density in~\eqref{eq:gmu} tends almost everywhere to
+\[
+    \frac{2^{2h}}{\Gamma(2h)} x^{2h-1}\mathbf1_{0<x<a}.
+\]
+On bounded sets use \(|x\coth(\pi x/r)|\le |x|+r/\pi\).
+Beyond the two ends, at a distance at least one from \([0,a]\), the difference of hyperbolic functions is bounded by a constant times
+\(\exp(-2\pi\,\operatorname{dist}(x,[0,a])/r)\). For sufficiently small \(r\) this absorbs even the square of the exponential bound on \(z\), with an integrable remainder. Since the trace norm of \(zz^\tpose\) is \(\norm z^2\), dominated convergence proves~\eqref{eq:gzero} by integration. The same proof works for every sequence \(a(r)\to a>0\), giving uniform convergence on the specified compact sets.
+
+\subsection{A simple root}
+
+The limiting matrix is the Gram matrix of
+\[
+  \frac{2^{h+j} x^{h-1/2+j}}{\sqrt{j!(2h+j-1)!}},
+       \qquad j=0,1,\ldots,\quad 0<x<a .
+\]
+Summing the outer products gives exactly~\eqref{eq:limitkern}. All matrix entries are strictly positive. A top unit eigenvector may be chosen strictly positive by taking componentwise absolute values in the Rayleigh quotient. Two independent real top directions would permit a sign-changing one, which is impossible by strict improvement. The top eigenvalue increases continuously from zero to infinity. It has strictly positive derivative at its crossing, since the derivative matrix is the outer product of the column values at \(a\) and the top vector is positive. Differentiation is legitimate by locally uniform convergence of the factorial series, or by projecting onto the isolated simple eigenvalue with a small resolvent circle.
+
+The crossing \(a_h\) is therefore unique for the top eigenvalue. Also \(a_{h+1}>a_h\). Indeed \(I_N(y)-I_{N+2}(y)=2(N+1)I_{N+1}(y)/y>0\) for \(y>0\) by the power series. Test the smaller positive kernel on its own positive top eigenfunction. Trace-norm convergence and monotonicity of the index show
+\begin{equation}
+           r K_{h,1}\longrightarrow a_h .
+\end{equation}
+The crossing is simple for all sufficiently small \(r\). There exists \(\eta>0\) such that at \(a=a_h+\eta\) the index at weight \(h\) is still one, and at weight \(h+1\) still zero. To see this, use the strict gap to the second eigenvalue of the compact limit and take \(\eta<a_{h+1}-a_h\) sufficiently small. The derivative inclusion in Section~\ref{sec:fold} excludes all still higher weights up to this same threshold.
+
+\subsection{Why a Bessel determinant appears}
+
+On rescaling the interval in~\eqref{eq:limitkern} to \((0,1)\), write the operator as \(T_N(a)\), with kernel \(2a I_N(4a\sqrt{xy})\). For the positive integer \(N=2h-1\),
+\begin{equation}\label{eq:fred}
+          \det(I-T_N(a)^2)=\ee^{4a^2}F_N(a).
+\end{equation}
+Here the left determinant is a Fredholm determinant. To check signs and scale, start with the unitary Laguerre hard-edge identity~\cite{bf}, equation (2.8) and Proposition~3. Its kernel on the unit interval is the square of the operator with kernel \(\sqrt{s}\,J_N(\sqrt{sxy})/2\). Indeed the usual Bessel kernel after dilation is
+\[
+          \frac s4\int_0^1
+             J_N(\sqrt{sxv})J_N(\sqrt{syv})\dd v ,
+\]
+as follows also by integrating the Bessel differential equation in \(v\).
+The gap determinant equals
+\(\ee^{-s/4}\int\exp[\sqrt s\,\sum_j\cos\theta_j]\dd\gamma_N\)
+by unitary eigenangle integration. Both sides are entire in \(\sqrt s\). For the operator side this follows from the locally convergent Hilbert--Schmidt kernel series and continuity of the product into trace class.
+
+Set \(\sqrt s=4\im a\). The operator before squaring is now
+\(\im^{N+1}T_N(a)\). Since \(N\) is odd, the square has positive sign. Expand the unitary integral by the two Vandermonde determinants. The Fourier coefficients are \(\im^j J_j(4a)\) and the phases cancel in the determinant. This gives~\eqref{eq:fred}. The first zero is simple since exactly one eigenvalue reaches one, with nonzero derivative, and the other factors have a nonzero product.
+
+For \(N=1\) one obtains \(J_0(4a)\). For \(N=3\), putting \(x=4a\) and suppressing the argument of every \(J_j\), expansion gives
+\[
+   F_3=(J_0+J_2)\big(J_0(J_0-J_2)+2J_1^2\big).
+\]
+The first factor is \(2J_1/x\). Half the second is
+\(J_0^2+J_1^2-J_0J_1/x>0\). For \(x>1/2\) use the strict quadratic bound and the absence of simultaneous zeros, which follows by uniqueness for the Bessel equation. For \(0<x\le1/2\) use \(J_0\ge1-x^2/4>1/2\) and \(0<J_1/x\le1/2\) from the alternating series. Section~\ref{sec:cert} gives an adverse check at \(N=5\).
+
+\subsection{Controlling the whole tail}
+
+The gap to the next threshold is useful only if the number of small contributions is controlled. Here is a uniform bound. For a positive integer \(L\) retain columns with \(h+j<L\) at all weights and multiplicities. Their total rank is at most
+\[
+   R_L=\sum_{h=h_0}^{L-1} M_s(h)(L-h).
+\]
+The omitted positive operator \(C_{\rm tail}\) has trace bounded by
+\(\sum_{k\ge L}8k^3 q^k\) from~\eqref{eq:columnbound}, using \(M_s(h)\le4h\). On the complement of the retained range,
+\[
+ I-C-\lambda J\succeq (1-\lambda)I-C_{\rm tail}
+\]
+as forms. The index in excess of \(R_L\) is at most the number of eigenvalues of \(C_{\rm tail}\) exceeding \(1-\lambda\). Its integral with weight \(1/\lambda\) from \(1/2\) to \(1\) is at most \(2\tr C_{\rm tail}\), by summing the lengths of the contributing intervals.
+
+For large \(d\) there is no contribution at \(\lambda\le1/2\). Until \(K=(a_{h_0}+\eta)/r\) the only possible terms are the \(m_s\) copies of the first one. All other terms together are bounded by
+\[
+ R_L\log\coth\!\left(\frac{\pi(a_{h_0}+\eta)}r\right)+2\tr C_{\rm tail}.
+\]
+Take \(L=\lceil d\rceil\). The rank is polynomial and the trace tail is smaller than any fixed exponential in \(d\), since \(q=O(d^{-2})\). Thus the entire score is its first term times \(m_s\), up to exponentially small \emph{relative} error.
+
+\clearpage

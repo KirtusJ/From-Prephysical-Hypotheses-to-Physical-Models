@@ -1,0 +1,121 @@
+\section{A positive matrix for counting modes}\label{sec:gram}
+
+\subsection{Diagonalizing the local form}
+
+Use \(t=\tanh(u/2)\), so that \(u\in\RR\) covers a laboratory interval. Write
+\(f(t)=f_0(u)(t')^{h-1}\). For a weight-\(h\) current the two-point distribution becomes translation invariant in \(u\), with kernel
+\[
+   \frac{(-1)^h\Gamma(2h)}
+        {[2\sinh((u-v-\im0)/2)]^{2h}} .
+\]
+This follows by the difference formula for \(\tanh\), first as a boundary value with the two variables on opposite sides. The imaginary part convention agrees with~\eqref{eq:chiral}. For
+\[
+       P_h(k)=\prod_{\ell=1}^{h-1}(k^2+\ell^2)
+\]
+the density with respect to \(\dd k\) in the Fourier norm is
+\[
+        \frac{kP_h(k)}{1-\ee^{-2\pi k}} .
+\]
+For \(h=1\), expand the denominator on each half-line and integrate the damped exponentials. This gives
+\(-\sum_{m\in\mathbb Z}(u-v-\im0+2\pi\im m)^{-2}\), the partial fraction expansion of the displayed kernel. Application of \(-\partial_u^2+h^2\) raises \(h\) to \(h+1\) with the indicated normalization, proving the formula.
+
+The even part is the variance density \(V_h(k)\). Divide the odd part by \(V_h\) to find the whitened operator,
+\begin{equation}\label{eq:local}
+ V_h(k)=\tfrac12 kP_h(k)\coth(\pi k),\qquad J(k)=\tanh(\pi k).
+\end{equation}
+The completed complexified space is \(L^2(\RR,\dd k)\) in coordinates \(\sqrt{V_h}\,\widehat f_0\), with real form given by conjugate reflection in frequency. Test functions are dense since \(V_h\) is comparable to \((1+|k|)^{2h-1}\). The symplectic form is injective. The frequency \(k\) is conjugate to \(u\), not to Minkowski time.
+
+\subsection{A trace estimate valid at every separation}
+
+Let \(w=(t')^h=2^{-h}\cosh^{-2h}(u/2)\). The linear functional
+\(\int_{-1}^1 t^j f(t)\dd t\) uses the vector \(w t^j\) in the \(u\) chart. In the whitened space~\eqref{eq:cross} gives
+\begin{equation}\label{eq:columns}
+  C_h=\sum_{j\ge0}\ket{b_j}\bra{b_j},\qquad
+  b_j(k)=\sqrt{\frac{\Gamma(2h+j)q^{h+j}}{j!}}\,
+        \frac{\widehat{w t^j}(k)}{2\pi\sqrt{V_h(k)}} .
+\end{equation}
+Vector labels here are local to \(h\). Since \(V_h\ge\Gamma(h)^2/(2\pi)\), Plancherel gives
+\begin{align}
+ \norm{b_j}^2
+ &\le \frac{\Gamma(2h+j)\,q^{h+j}}{j!\,\Gamma(h)^2}
+            2^{1-2h}\,\mathrm B(j+1/2,2h) \notag\\
+ &\le 2h\,q^{h+j}. \label{eq:columnbound}
+\end{align}
+Indeed, divide the beta function by its value at \(j=0\). The ratio is \((1/2)_j/(2h+1/2)_j\le j!/(2h)_j\), using rising factorials. Then \(\mathrm B(1/2,2h)\le2\) and \(\Gamma(2h)/\Gamma(h)^2=h\binom{2h-1}{h}\le h\,2^{2h-1}\). The bound is summable even with the multiplicities \(M_s(h)\).
+
+Together the cross operators define a positive trace-class contraction. Its norm is strictly less than one. Otherwise compactness gives a unit eigenvector at one. In the full physical uncertainty matrix the corresponding difference direction would have zero diagonal form, so it must be in the kernel. The cross block of that matrix, \(\im S\), is injective. This is a contradiction. Theorem~3 applies at every \(0<q<1\).
+
+\subsection{Locating a crossing}
+
+For one copy put
+\[
+ \lambda=\tanh(\pi K),\quad K>0,\qquad
+ a=rK,\qquad x=rk .
+\]
+Write \(T\) for the operator with columns~\eqref{eq:columns}. Since \(I-\lambda J\) is strictly positive, the number of eigenvalues greater than one of
+\begin{equation}\label{eq:gram}
+  \cG_h(a,r)=T^*(I-\lambda J)^{-1}T
+\end{equation}
+is \(n_h(\lambda)=\nneg(I-C_h-\lambda J)\). This is the equality of nonzero spectra of \(Y^*Y\) and \(YY^*\), for \(Y=(I-\lambda J)^{-1/2}T\), followed by congruence. Eigenvalue one counts the kernel with multiplicity. The index increases with \(\lambda\) by the generalized eigenvalue interpretation in Section~\ref{sec:split}, even though \(J\) has both signs. It is zero for small enough \(\lambda\).
+
+Here is an exact scalar integral for every entry. The beta integral under \(t=\tanh(u/2)\) gives
+\[
+ \widehat w(k)=\frac{2^h\Gamma(h+\im k)\Gamma(h-\im k)}{\Gamma(2h)}
+             =\frac{2^h\pi kP_h(k)}{\Gamma(2h)\sinh\pi k}.
+\]
+If \(\widehat{wt^j}=\widehat w\,p_j\), differentiating \(w t^j\) gives
+\[
+ (2h+j)p_{j+1}=2\im k p_j+jp_{j-1},\qquad p_0=1,\quad p_{-1}=0.
+\]
+Remove the phase \(\im^j\) from each column. The real factors are
+\[
+ z_j(x,r)=\frac{Q_j(x,r)}{\sqrt{j!(2h)_j}},\qquad
+ Q_0=1,\quad Q_1=2x,\quad
+ Q_{j+1}=2xQ_j-r^2 j(2h+j-1)Q_{j-1}.
+\]
+Substitution into~\eqref{eq:gram} gives, up to the diagonal phase change,
+\begin{align}
+ \cG_{ij}&=\int_\RR z_i(x,r)z_j(x,r)\,\dd\mu_{a,r}(x),\label{eq:gmu}\\
+ \dd\mu_{a,r}(x)
+ &=\frac{2^{2h-1}}{\Gamma(2h)}
+  x\prod_{\ell=1}^{h-1}(x^2+\ell^2r^2)
+ \left(\coth\frac{\pi x}r-\tanh\frac{\pi(x-a)}r\right)\dd x . \notag
+\end{align}
+The factor \(x\) cancels the pole at zero. The density is nonnegative on both half-lines. The zeroth diagonal entry diverges as \(a\to\infty\) with \(r\) fixed, as is seen just by integrating over \(a/4<x<a/2\). Every channel therefore has a first crossing. The count formula proves strict positivity of \(E_s(d)\).
+
+\paragraph{From thresholds to a score.}
+List the positive \(K\) where~\eqref{eq:gram} has eigenvalue one as \(K_{h,j}\), in increasing order and repeated with that multiplicity. They correspond to isolated eigenvalues \(>1\) of \(H_*\). Accumulation can occur only at \(K=\infty\). The formula for the whole field is
+\begin{equation}\label{eq:sumscore}
+ E_s(d)=\sum_{h\ge s+1} M_s(h)\sum_j
+                     \log\coth(\pi K_{h,j}).
+\end{equation}
+Each term comes from integrating \(\dd\lambda/\lambda\) above its own threshold. In particular the threshold of a matrix inequality sets the scale of the score.
+
+\subsection{A lower bound using a single column}
+
+The first crossing admits a short check at every distance. Use the gamma identities~\cite{dlmf} for integer and half-integer real parts. With \(k=x/r\),
+\begin{align*}
+ &kP_h(k)(\coth(\pi k)-\tanh(\pi(k-K)))\\
+ &\hspace{13mm}=\frac{\cosh(\pi K)}{\pi^2}
+      |\Gamma(h+\im k)\Gamma(1/2+\im(k-K))|^2.
+\end{align*}
+Barnes' beta integral~\cite{dlmf} with parameters \(h,1/2-\im K,h,1/2+\im K\) evaluates the integral of the squared modulus as
+\(2\pi |\Gamma(h+1/2+\im K)|^2/(2h)\).
+In~\eqref{eq:gmu} this gives
+\begin{equation}\label{eq:g00}
+  (\cG_h)_{00}=\frac{1}{(2h)!}\prod_{\ell=0}^{h-1}
+                    \big(4a^2+(2\ell+1)^2 r^2\big).
+\end{equation}
+All real parts in the integral are positive. The same polynomial at \(r=0\) will occur in the limiting matrix. Our moment calculation in Section~\ref{sec:cert} checks this entry independently by rational arithmetic.
+
+For example a scalar field has \((\cG_1)_{00}=2a^2+r^2/2\). The largest eigenvalue of the matrix is at least this large. At the point where this entry reaches one, the first crossing has already occurred or is occurring. Thus
+\[
+ K_{1,1}\le\frac{\sqrt{2-r^2}}{2r},
+ \qquad E_0(d)\ge \log\coth\left(\frac{\pi\sqrt{2-r^2}}{2r}\right).
+\]
+This already gives a strictly positive answer. It misses the correct exponential rate. Replacing the full operator by its first entry would give \(rK_{1,1}\to 1/\sqrt 2\), about \(18\%\) too high.
+
+\paragraph{How many terms does one channel contain?}
+In fact each inner sum in~\eqref{eq:sumscore} has infinitely many terms. Fix \(r>0\), a size \(n\), and restrict the integral in~\eqref{eq:gmu} to \(x=ay\) with \(1/4<y<1/2\). Divide row and column \(j\) of this size-\(n\) matrix by \(a^j\) and the whole matrix by \(a^{2h}\). As \(a\to\infty\), the result tends to the Gram matrix of nonzero multiples of \(1,y,\ldots,y^{n-1}\) for a positive weight proportional to \(y^{2h-1}\). This follows directly from the leading terms and uniform convergence of the hyperbolic bracket to two there. The limit is positive definite. Undoing the scaling, all \(n\) eigenvalues eventually exceed one. Restoring the omitted positive integral only increases them. Hence the index grows without bound even at a fixed weight. Any finite answer for the full sum requires control of the rest.
+
+\clearpage

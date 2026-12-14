@@ -40,3 +40,13 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Failed inference.** A fixed bare pulse strength justified by a Gaussian calculation need not work over the entire class of states with the same exact second moments. [An explicit replacement mixture](math/rare.tex) keeps a negative variance witness and leaves the two detectors separable. [Sine controls](math/echo.tex) handle arbitrary tails within a stated energy and gap promise. Their conservative margin can be too small for practical inference.
 
 **Standing.** A conditional model of access to existing quantum degrees of freedom. No inference about unique underlying dynamics or outcomes.
+
+## Q5.A · Spacelike records in a free vacuum
+
+**Stipulated.** In flat spacetime take the vacuum of one free real massless scalar or both helicities of an integer spin greater than zero. Each laboratory occupies an open double cone. Use its specified algebra of observables with arbitrary local quantum channels into finite memories. No communication, selection of successful trials or extra shared resources.
+
+**Candidate statement.** The optimum logarithmic negativity, log normalized maximally entangled overlap and log order bound by a separable state coincide. This uses the [matched Gaussian covariance and split representation](math/splitpair.tex). Other laboratories, operator algebras, preparations and interactions require their own checks.
+
+**Challenges.** Keeping only a single scalar matrix entry overestimates the decay rate by about 18%. Continuing an observed pattern of individual Bessel zeros gives the wrong answer at spin two. The first correction changes a leading-order estimate at 8.125 radii by more than a factor of five. [Independent calculations](math/certify.tex) bound the full score there. A communication line could allow an arbitrarily larger score, so operational isolation matters.
+
+**Standing.** A conditional bound and an existence result for finite records. Free spin two refers to radiative modes on the given spacetime. Dynamics of the apparatus, nonlinear gravitational constraints, state selection, statistical independence of preparations and the origin of the quantum law remain separate obligations.

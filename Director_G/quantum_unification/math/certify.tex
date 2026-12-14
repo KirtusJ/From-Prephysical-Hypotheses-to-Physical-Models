@@ -1,0 +1,91 @@
+\section{Certificates without a field cutoff}\label{sec:cert}
+
+\subsection{First crossings}
+
+The following entries specify intervals for \(a=rK_{h,1}\). For a finite row \(L=1/r\) the center separation is \(d=L+1/L\). The last row is the limiting coordinate \(a_h\). Each displayed center has radius \(2\times10^{-12}\).
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+\(L\)& \(h=1\)&\(h=2\)&\(h=3\)\\
+\midrule
+2  &0.562894330226&0.844315469396&1.113679329989\\
+3  &0.585593013876&0.907861960050&1.220343738404\\
+5  &0.595829116067&0.939932232258&1.275550529119\\
+8  &0.599137747645&0.950898493207&1.294702464248\\
+16 &0.600693028891&0.956169485847&1.303965359124\\
+\(\infty\)&0.601206389424&0.957926492552&1.307061777412\\
+\bottomrule
+\end{tabular}
+\end{center}
+Additional centers are \(1.634321759175,1.971337684550\) at \(L=8,\ h=4,5\) and \(1.652200863565\) for the limit at \(h=4\). These proposals are input to the checks. The first-crossing claim requires control of the spectrum throughout the preceding interval.
+
+\subsection{Exact moments}
+
+Write \(g_k\) for the moment of \(x^k\) against the hyperbolic bracket alone in~\eqref{eq:gmu}, taking a principal value at \(k=0\). Let \(B_j\) denote the Bernoulli numbers from \(t/(\ee^t-1)\), and put
+\[
+   T_j=\begin{cases}
+       2(-1)^{(j-1)/2}B_{j+1}r^{j+1}/(j+1),&j\text{ odd},\\
+       0,&j\text{ even}.
+   \end{cases}
+\]
+Then
+\begin{equation}\label{eq:mom}
+ g_k=\frac{2a^{k+1}}{k+1}+T_k+
+       \sum_{\substack{1\le j\le k\\j\ {\rm odd}}}
+       \binom{k}{j}a^{k-j}(1-2^{-j})T_j .
+\end{equation}
+Indeed subtract the two sign functions. Their difference is twice the indicator of \((0,a)\). The residual around zero is \(2\sgn(x)/(\exp(2\pi|x|/r)-1)\). The one around \(a\) has plus one in the denominator and uses \(x-a\). Termwise integration of the geometric series in the decaying exponentials, then Euler's even zeta values~\cite{dlmf}, gives the two odd-moment corrections. The alternating sum supplies \(1-2^{-j}\). All entries used in~\eqref{eq:gmu} have at least one power of \(x\), so the original integral has no principal-value ambiguity.
+
+For rational \(a,r\), the entries are rational apart from division by
+\(\sqrt{d_i d_j}\), \(d_j=j!(2h+j-1)!\). Clear powers of the common coordinate denominator before integration. The remaining matrix comes from polynomial convolution against~\eqref{eq:mom}. This avoids forming a floating-point \(\tanh(\pi K)\) that can round to exactly one.
+
+\subsection{Two-sided inertia tests}
+
+For a compression to \(0\le j<n\), the discarded columns in
+\((I-\lambda J)^{-1/2}T\) add a positive operator to the product on the \emph{frequency} side. Its norm is bounded by the sum of their squared norms. One conservative estimate for \(r>0\), used in the replay, is
+\begin{equation}
+  \tau_n=\frac{2h\,q^{h+n}\binom{2h+n-1}{n}\,2^{\lceil10a/r\rceil}}
+                   {1-q(2h+n)/(n+1)} .
+\end{equation}
+Use only a positive denominator. This follows from~\eqref{eq:columnbound} with an extra binomial factor allowed, successive ratios, and
+\((1-\lambda)^{-1}\le\exp(2\pi a/r)<2^{10a/r}\) for \(a>0\).
+In the limit, sum the omitted diagonal of~\eqref{eq:gzero} geometrically with first ratio bounded by \((2a)^2/((n+1)(n+2h))\).
+
+To certify the index, compare the retained matrix with thresholds 1 and \(1-\tau_n\). Equal counts with strict boundaries suffice by the min--max principle on the frequency side. It would be incorrect to simply delete the off-diagonal blocks of an infinite Gram matrix and charge their norm to its omitted trace.
+
+Here are details of the integer arithmetic. Apply the congruence with diagonal \(\sqrt{d_j}/\lfloor\sqrt{d_j}\rfloor\) to \(I-\cG\) on the retained columns. Each diagonal multiplier is in \([1,2)\). Scale by \(10^{26}\) and round down each entry of each of the two terms. Row sums give a rounding guard of \(n+1\) integer units. Use shifts \(+(n+1)\) and
+\(-(n+1)-\lceil 4\tau_n10^{26}\rceil\). Symmetric fraction-free elimination with nonzero leading minors counts the signs of the successive pivot ratios. A zero leading minor or non-exact division fails the check. The lower endpoint of each interval gives count zero and the upper endpoint count one, for both shifts. Sizes range from 12 to 48. Monotonicity makes these first crossings.
+
+\subsection{A separate determinant calculation}
+
+For each endpoint compute the Fourier coefficients in~\eqref{eq:Toe} using the two series with coefficients \(c_0=1\),
+\[
+     c_{j+1}=c_j\,\frac{z\nu-jz}{j+1}.
+\]
+At the limit \(z=0\) use \(z\nu=2\im a\). The coefficient with index \(k\ge0\) is \(\sum_{j\ge0} c_j c_{j+k}\), with no conjugation. The calculation uses real and imaginary integer units of \(10^{-106}\). Each complex step with a rational multiplier costs at most two units of one-norm rounding error, plus the previous error times the multiplier bound. For every step from \(j\) on, the multiplier one-norm is bounded by the larger of \(z\) and
+\((|\re(z\nu)-jz|+|\ii(z\nu)|)/(j+1)\). Once this is less than one the remaining mass admits a geometric bound.
+
+If the computed coefficient list has one-norm \(M\) and total error \(\epsilon\) including its tail, the convolution error is at most \(\epsilon(2M+\epsilon)\) per entry. For entry error \(\xi\) and absolute upper bound \(B_0\) on entries, the determinant error is at most \(N!\,N B_0^{N-1}\xi\) by telescoping. The two endpoint determinants have strictly negative real scalar product after these errors. Their lines of possible phase in~\eqref{eq:phase} rotate by less than \(0.01\) radian across the interval, using \(-\log(1-z^2)\le z^2/(1-z^2)\). Thus each of the 21 pairs has opposite real signs in the corrected phase convention. This second calculation uses the proposed brackets but no Gram moments.
+
+The limiting roots receive a further check by the alternating power series of \(J_j\). Each \(F_N\) has negative derivative throughout its displayed interval for \(h=1,\ldots,4\). Tighter opposite-sign endpoints then enclose the root to radius \(10^{-31}\). The recurrence \(J_j'=(J_{j-1}-J_{j+1})/2\) and outward interval arithmetic give~\eqref{eq:dcor}. A second computation expands the Fourier entries through degree two in \(u\) before computing the determinant. It uses \(2\cos\theta\) as the insertion \((2\im)^{-1}\partial_y\) in the limiting entries. Both calculations enclose the same correction. As an adverse check, the alternating series gives
+\(J_2(5)>0>J_2(5.2)\) while \(4a_3>5.2\).
+
+\subsection{A bound on all modes at one separation}
+
+At \(L=8\) use the first crossings in weights \(h_0,h_0+1\) with multiplicities. For each \(h=1,\ldots,4\) a further count at the lower endpoint plus \(0.73\) is still one. For either of the two retained weights this point is above the lower endpoint at \(h_0+2\). By inclusion the other weights do not start earlier than \(h_0+2\). Apply the rank and integrated trace estimate of Section~\ref{sec:scale} at cutoff 52, using even the looser trace series
+\(\sum_{k\ge52}8k^3/16^k\). All thresholds have \(\lambda>1/2\).
+\begin{center}
+\begin{tabular}{@{}crcc@{}}
+\toprule
+ \(s\)&Rank bound& Interval for \(E_s(65/8)\)& Other terms at most\\
+\midrule
+ 0 &45,526& \([1.66663314,1.66663315]\,10^{-13}\)&\(4.965\,10^{-24}\)\\
+ 1 &90,950& \([2.09433699,2.09433700]\,10^{-20}\)&\(3.825\,10^{-31}\)\\
+ 2 &90,650& \([1.09055401,1.09055402]\,10^{-27}\)&\(1.676\,10^{-38}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the final column excludes the two retained first crossings and is already allowed for in the interval. The rank bound is an analytic overestimate. No matrix of this size has to be diagonalized.
+
+To evaluate positive scores use \(\log\coth(\pi K)=2\operatorname{atanh}(\exp(-2\pi K))\). The checks bound \(\pi\) by Machin's formula, the exponential by an alternating expansion on a reduced argument followed by eight squarings, and the final power series by a geometric remainder. For~\eqref{eq:evidence} use \(\log 19=2\operatorname{atanh}(9/10)\). This also avoids subtracting two nearly equal probabilities.
+\clearpage

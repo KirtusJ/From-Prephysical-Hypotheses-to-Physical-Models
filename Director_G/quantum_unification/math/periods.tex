@@ -1,0 +1,109 @@
+\section{An exact finite determinant at fixed distance}\label{sec:period}
+
+There is a second route to the same thresholds. It has no truncation in radial frequency. It uses moments on \emph{each} of two intervals. Applying a single combined moment constraint would describe a different space.
+
+\lab{Theorem 4.} Set \(m=h-1,\ N=2m+1,\ z=2/d,\ \nu=-N/2+\im K\).
+With normalized angular integration define
+\begin{equation}\label{eq:Toe}
+ \cT_N(K,z)_{jk}=\int_{-\pi}^{\pi}\ee^{\im(j-k)\theta}
+             (1+2z\cos\theta+z^2)^\nu\frac{\dd\theta}{2\pi},
+ \qquad -m\le j,k\le m .
+\end{equation}
+For \(K>0\), the kernel dimension at \(\lambda=\tanh(\pi K)\) in one weight-\(h\) channel equals the nullity of~\eqref{eq:Toe}. In particular the first threshold is the smallest positive determinant zero. We count nullity and make no general identification with the order of vanishing of the determinant.
+
+\subsection{The local equation}
+
+Use the common bounded chart with endpoints \((-b,-a),(a,b)\) from~\eqref{eq:z}. Represent the current by taking \(m\) derivatives into the weight-one space. The range on each interval consists of functions with zero extension in \(H^{1/2}(\RR)\) and with the first \(m\) moments zero, of orders \(0,\ldots,m-1\).
+
+Here is the domain argument. For test functions the Fourier norm identity follows by differentiation. Integration by parts gives the vanishing moments, which also suffice for the \(m\)-fold primitive of a smooth test function to be supported on the same interval. For the complexified real variance at weight one, the homogeneous squared norm is proportional to
+\[
+  \int\!\!\int_{\RR^2}\frac{|f(x)-f(y)|^2}{|x-y|^2}\dd x\dd y .
+\]
+This identity follows by Plancherel on increments and scaling the increment by the frequency~\cite{hitch}. For functions supported on a fixed bounded interval, integration against an exterior interval bounds the ordinary \(L^2\) norm from below in this expression. The moments are thus continuous. Conversely shrink a zero-extended function slightly about the midpoint and mollify inside the interval. Both operations preserve the vanishing moments by the binomial formula, and converge in \(H^{1/2}\) by continuity of dilations and translations. This proves the asserted range, including the endpoint condition.
+
+Combine the two functions into \(f\) on the line. Set \(s_I=1\) on the right, \(-1\) on the left, and let \(\mathcal H_0\) denote the Hilbert transform with kernel \(\operatorname{pv}(1/\pi x)\). With our Fourier convention it has multiplier \(\im\sgn k\). Up to the same positive factor the full variance is given by \(\partial\mathcal H_0\), and the signed local term by \(s_I\im\partial\) inside each interval. Thus a kernel vector for the full partially transposed pencil satisfies
+\[
+     (\mathcal H_0 f-\im\lambda s_I f)' =
+               \text{a polynomial of degree at most }m-1
+               \quad\text{on each interval}.
+\]
+For \(m=0\) the right side is zero. Indeed a distribution that kills all tests with the specified zero moments factors through their finite moment map. The converse follows by density. By the sum and difference decomposition of Section~\ref{sec:split}, the sum block \(I+C_h-\lambda J\) has no kernel. The full kernel dimension is precisely the one sought.
+
+Use the Cauchy transform
+\[
+   G(\zeta)=\frac{1}{2\pi\im}\int\frac{f(t)}{t-\zeta}\dd t .
+\]
+The traces from above and below have difference \(f\) and sum \(\im\mathcal H_0 f\)~\cite{tao}. These \(L^2\) trace identities follow by splitting the Cauchy kernel into the Poisson and conjugate Poisson kernels. Their Fourier multipliers are bounded uniformly in the height, with the respective boundary limits. Thus
+\begin{equation}\label{eq:jump}
+  (1+\lambda s_I)G_+ + (1-\lambda s_I)G_-=P_I
+\end{equation}
+on each interval with \(P_I\) of degree at most \(m\).
+
+\subsection{Removing the jumps and controlling the endpoints}
+
+After subtracting \(P_I/2\), the upper to lower jump multiplier is
+\(-\exp(-2\pi s_I K)\). Define
+\begin{equation}\label{eq:Phi}
+ \chi(\zeta)=
+ \left(\frac{\zeta^2-b^2}{\zeta^2-a^2}\right)^{-m-1/2+\im K}
+              (\zeta^2-a^2)^{-2m-1}.
+\end{equation}
+Use the branch of the logarithm of the ratio tending to zero at infinity. The ratio approaches its negative cut from above on the right interval and below on the left for \(\ii\zeta>0\). Thus \(\chi\) has just the required multipliers. At each endpoint \(e\) its power is \(-m-1/2+\im\kappa\) with \(\kappa=K\) at \(\pm b\) and \(-K\) at \(\pm a\).
+
+We justify division at the endpoints. On a slit disk at \(e\) divide \(G-P_I/2\) by the local power \((\zeta-e)^{1/2+\im\kappa}\) with its cut along \(I\). The traces agree in the interior. The quotient extends holomorphically there. For instance the distributional \(\bar\partial\) across a compact subarc is zero by the matching \(L^2\) boundary values, and the Cauchy integral formula gives the analytic representative.
+
+Call this quotient \(g\). Near the puncture,
+\(\int |\zeta-e|\,|g(\zeta)|^2\dd^2\zeta<\infty\), since the horizontal \(L^2\) norms of \(G\) are uniformly bounded and the argument of the power stays bounded. Orthogonality of the Laurent modes permits at most a simple pole. Such a pole would make the exterior real-axis trace of \(G-P_I/2\) grow as a nonzero constant times \(|x-e|^{-1/2}\) in modulus, violating the \(L^2\) bound. Thus \(g\) is regular. No unproved endpoint boundedness is required.
+
+Taking \(m+1\) derivatives removes \(P_I/2\). The quotient \(G^{(m+1)}/\chi\) now extends across the cuts and all four endpoints. The moment conditions give \(G=O(\zeta^{-m-1})\) at infinity, whereas \(\chi\) is of order \(\zeta^{-4m-2}\). Consequently
+\[
+        G^{(m+1)}=\chi P,\qquad \deg P\le 2m .
+\]
+
+\subsection{The periods and the converse}
+
+For a positively oriented loop around just the right interval, one needs
+\begin{equation}\label{eq:period}
+    \oint_R \zeta^j \chi(\zeta)P(\zeta)\dd\zeta=0,
+                       \qquad j=0,\ldots,2m .
+\end{equation}
+For \(j\le m\) this is repeated integration by parts. For higher \(j\) it says that the moment of order \(j-m-1\) of the right jump vanishes. The left periods then vanish as well, since each integrand decays at least as \(\zeta^{-2}\).
+
+Conversely, for such a polynomial let
+\[
+ G(\zeta)=\frac1{m!}\int_\infty^\zeta(\zeta-w)^m\chi(w)P(w)\dd w.
+\]
+The first \(m+1\) periods on each cut make this single valued. It is \(O(\zeta^{-m-1})\) at infinity. Locally, termwise integration gives a polynomial of degree at most \(m\) plus a regular function times \((\zeta-e)^{1/2+\im\kappa}\). There is no logarithmic resonance. Hence the jump \(f\) vanishes at either endpoint as \(O(\sqrt t)\) in distance \(t\), with derivative \(O(1/\sqrt t)\). Its zero extension is in \(H^{1/2}\). For points near the same endpoint the difference is bounded by a constant times \(|\sqrt t-\sqrt u|\), giving an integrable quotient squared bounded by a constant times \(1/(t+u)\). The exterior contribution is finite by the \(O(\sqrt t)\) bound.
+
+Shrinking contours now recovers \(G\) as the Cauchy transform of its jump. The remaining periods give the individual moments. The multiplier of \(G^{(m+1)}\) integrates back to~\eqref{eq:jump}. A zero jump implies \(G=0\), hence \(P=0\). These constructions are inverse linear maps, preserving nullity.
+
+\subsection{From a loop to a circle}
+
+Deform the right loop to the imaginary axis, closing at infinity. Its moment matrix is, up to nonzero row and column factors, the Gram matrix for the \emph{bilinear} pairing of polynomials of degree at most \(2m\) against
+\[
+    (y^2+b^2)^{-m-1/2+\im K}
+    (y^2+a^2)^{-m-1/2-\im K}\dd y .
+\]
+Put \(y=a\tan(\theta/2)\). The common factor after this substitution supplies
+\(\cos^{4m}(\theta/2)\) and the symbol in~\eqref{eq:Toe}, up to constants. Indeed
+\[
+  b^2\cos^2(\theta/2)+a^2\sin^2(\theta/2)
+         =\frac{(a+b)^2}{4}(1+2z\cos\theta+z^2).
+\]
+Each polynomial space multiplied by \(\cos^{2m}(\theta/2)\) is the span of the \(2m+1\) Fourier modes from \(-m\) to \(m\). The inclusion follows by expanding the powers of sine and cosine, and dimensions agree. Choose opposite orders for the two Fourier bases. This proves Theorem~4.
+
+\paragraph{A sign check for a complex determinant.}
+Write \(D_N(K,z)=\det\cT_N(K,z)\). Integrating the two Vandermonde determinants gives
+\[
+ D_N(K,z)=\int\prod_{j=1}^N |1+zw_j|^{2\nu}\dd\gamma_N,\qquad
+ \dd\gamma_N=\frac{\prod_{i<j}|w_i-w_j|^2}{N!}
+                 \prod_j\frac{\dd\theta_j}{2\pi},\quad w_j=\ee^{\im\theta_j}.
+\]
+This is a probability measure. Rotation changes \(z\) to \(-z\) without changing the integral. Under \(w\mapsto(w+z)/(1+zw)\) the measure gains
+\((1-z^2)^{N^2}\prod_j|1+zw_j|^{-2N}\). Substituting into the version with \(-z\) gives
+\begin{equation}\label{eq:phase}
+ D_N(K,z)=(1-z^2)^{2\im K N}\overline{D_N(K,z)}.
+\end{equation}
+Multiplication by \((1-z^2)^{-\im K N}\) therefore makes the determinant real. A sign change is meaningful after accounting for this phase. By itself a sign change would locate a zero without proving that it is the first.
+
+\clearpage

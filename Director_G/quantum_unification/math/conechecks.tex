@@ -1,0 +1,41 @@
+\section{How to replay the calculation}\label{sec:replay}
+
+The companion directory contains plain sources, numerical records, a pinned Lean verification procedure and serial output from a separate guest execution. The principal calculations of this study use no external data.
+
+\subsection{Numerical checks}
+
+From the directory containing \texttt{Cones.tex} use Python 3.11 or later.
+\begin{verbatim}
+python -IBO checks/diamonds.py
+python -IBO checks/periods.py
+python -IBO checks/distance.py
+python -IBO checks/pairs.py
+python -IBO guest/check_cones.py
+\end{verbatim}
+The first four commands produce the Gram certificates, independent determinant signs, correction coefficients and sample floors, respectively. Each accepts \texttt{--save} followed by a JSON path. The count examples use the deposited Gram output. The full \texttt{checks/replay.py} compares regenerated records as well. The checks raise exceptions explicitly and work with Python assertions disabled.
+
+\paragraph{A third construction in PCP-OS.}
+The application \texttt{ConePair.c} constructs positive weights using 22 iterations of a fixed-point map in the guest. It then tests the signs at the two ends with directed rounding and records every weight and slack. For the limiting matrix put
+\[
+   p=2h,\quad c_j=\frac{(2a)^{p+2j}}{j!(p+j-1)!},\qquad
+   M_{ij}=\frac{c_j}{p+i+j}.
+\]
+The matrix~\eqref{eq:gzero} has entries \(\sqrt{c_i c_j}/(p+i+j)\).
+A vector with components \(\sqrt{c_i}w_i\) gives row ratios
+\(\sum_j M_{ij}w_j/w_i\). The proposed \(w_i\) are positive integers at most \(10^{16}\). At the smaller endpoint, use the last of the 18 displayed weights for every later index. Since \(c_{j+1}/c_j<1/2\) for \(j\ge18\), it suffices to allow \(2\cdot10^{16}c_{18}/(p+18)\) for the missing columns in every row. Subsequent rows decrease. At the larger endpoint just 18 terms per row give a strict excess.
+
+The last command checks guest completion and payload, all 144 finite inequalities by exact rational arithmetic, the tail condition and eight altered records. It also compares the witness values to the Lean source. The host supplies the compiler, emulator, disk and checker. A fresh x86-64 UEFI guest run was made for this checkpoint. Reading the resulting serial transcript is a separate operation. A common host can introduce common failure modes.
+
+\subsection{Formal scope}
+
+The Lean 4.19.0 files use the pinned Mathlib revision listed in
+\texttt{checks/verify\_lean.py}. The build checks named declarations and their dependencies in fresh output directories. The modules contributed here have the following scope.
+
+\begin{itemize}
+\item \texttt{ConeRows} checks the integer certificates in the kernel with no floating arithmetic. \texttt{ConeTerms} connects the arithmetic with the real coefficients. \texttt{ConeBound} proves the factorial recurrence and the bound including every omitted index.
+\item \texttt{ConeRayleigh.four} proves that for all four small-endpoint proposals the quadratic form on every finite real vector is at most \(1-10^{-16}\) times its squared norm, in the weighted coordinates above. At each large endpoint an 18-entry vector beats one. Extending by density and identifying this matrix with the limiting field operator is done in the text.
+\item \texttt{GaussianOrder} proves the positive kernel comparison on arbitrary finite samples using the exponential series. It also checks the two scalar identities in the Gaussian construction. The passage to density operators is analytic.
+\item \texttt{PairedEvidence} treats the positive-coefficient subset bounds, the algebra of the fidelity filter, transposed corner inequalities and test arithmetic. It takes the Bell subset bounds as hypotheses.
+\end{itemize}
+No formal verification of the full field theory, Fredholm and contour arguments, channel approximation, Gaussian representation theory or statistical model is claimed. The numerical intervals are conditional on the mathematical reductions. The transfer and testing proposals have no laboratory measurements here.
+\clearpage
