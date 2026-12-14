@@ -1,0 +1,76 @@
+\section{Unordered pulses in four dimensions}\label{sec:compress}
+
+Identify \(\RR^4\) real-linearly with \(\CC^2\). The polynomial count below is the complex two-dimensional bound of Buczyński, Januszkiewicz, Jelisiejew and Michałek \cite[Theorems 1.3 and 1.12]{bjjm}, with one constant coordinate kept explicit. We give a direct finite matrix proof in order to keep control of the limiting spaces needed for the differential.
+
+\clm{Lemma 6. A projection that retains limiting ranks}
+For \(r\ge2\), let \(P\) be the complex vector space of polynomials in two variables of total degree at most \(r-1\). There are \(2r-2\) polynomials \(f_i\in P\) and a ball about zero such that the linear map
+\[
+        \ell\ \longmapsto\ (\ell(1),\ell(f_1),\ldots,\ell(f_{2r-2}))
+        \qquad(\ell\in P^*)
+\]
+is injective on the span of evaluations at any \(r\) distinct points of the ball and on every limit of those spans.
+
+\turn{Which planes have to be avoided?}
+Each span has dimension \(r\), by projection onto a complex line separating the finite list and univariate interpolation. First consider only limiting planes \(S\) when all points approach the origin. They form a compact subset of the Grassmannian, the intersection of the nested closures for balls shrinking to zero. Every such plane contains evaluation at zero.
+
+On \(P\) use multiplication by \(x\) and \(y\) with terms of degree \(r\) discarded. We claim \(S\) is invariant under both dual operators. If \(S_n\to S\), choose \(\ell_n\in S_n\) tending to \(\ell\in S\), for example by orthogonal projection. These functionals are bounded in norm on \(P\). Their coefficients as linear combinations of evaluations need not be bounded.
+
+\clearpage
+\turn{Why a discarded monomial contributes zero in the limit}
+Write a degree \(r\) monomial as \(\prod_{j=1}^r L_j\), with each \(L_j\) equal to one coordinate. At the \(r\) points \(p_{n,j}\), the polynomial
+\[
+          \prod_j L_j-\prod_j\big(L_j-L_j(p_{n,j})\big)
+\]
+agrees with that monomial. It belongs to \(P\) and tends to zero coefficientwise. Thus the same evaluation combination applied to the monomial tends to zero. Applying full dual multiplication to the combination keeps it in \(S_n\), since evaluation vectors are eigenvectors. Restrict the result to \(P\). The difference from truncated dual multiplication tends to zero. This proves invariance.
+
+\turn{Two commuting matrices}
+The annihilator of \(S\) in \(P\) is stable under the truncated multiplications. The quotient has dimension \(r\). On it these multiplications give commuting nilpotent matrices \(A,B\), with a cyclic vector \(v\) the class of 1. Conversely, the plane in question is the row span of
+\begin{equation}
+               p\longmapsto p(A,B)v,\qquad p\in P.
+               \label{eq:cyclic}
+\end{equation}
+There are finitely many nilpotent Jordan forms for \(A\). Fix one, and let its complex centralizer algebra have dimension \(c\). Enlarge the family by allowing any \(B\) in this algebra with \(\tr B=0\), and any \(v\) such that \eqref{eq:cyclic} has rank \(r\). This is an open subset of an affine space of dimension \(c-1+r\). Trace is nonzero on the identity. Rank is required for the truncated matrix itself.
+
+The enlargement need not retain evaluation at zero in its plane. It does retain a nonzero map \(\ell\mapsto\ell(1)\) on that plane, since \(v\ne0\). It is this weaker fact that will be used to save one real reading.
+
+\clearpage
+\turn{Removing basis changes}
+The group of invertible elements in the centralizer has complex dimension \(c\). It acts by
+\[
+             (B,v)\longmapsto (G B G^{-1},G v)
+\]
+without changing the row span. Its infinitesimal action is injective. Indeed if \(Y\) commutes with \(A,B\) and \(Yv=0\), then \(Y\) kills \(p(A,B)v\) for every \(p\), hence vanishes. Take a local affine slice in a complementary direction. The action map from the group times the slice is a local diffeomorphism by the inverse function theorem. Second countability gives countably many such charts. All planes of interest thus lie in images of smooth parameter families with at most \(r-1\) complex parameters. We need neither a global quotient nor injectivity of the parametrizations.
+
+\turn{A dimension count in the parameter charts}
+On a slice choose a nonzero functional in the plane killing 1, up to complex scale. This adds \(r-2\) complex parameters locally, by constant rank. For each such projective point the condition
+\[
+                       \ell(f_i)=0,\qquad 1\le i\le 2r-2,
+\]
+on the tuple in \(P^{2r-2}\) has complex codimension \(2r-2\), one independent equation per polynomial. The bad tuples therefore lie in countably many smooth images of dimension at most
+\[
+            \dim_\CC(P^{2r-2})+(r-1)+(r-2)-(2r-2)
+              =\dim_\CC(P^{2r-2})-1 .
+\]
+Equivalently, solve for one coefficient in each polynomial where a coordinate of \(\ell\) is nonzero. In real dimensions each such image has measure zero by Sard's theorem \cite{milnor}. This argument uses the parametrizing spaces, even if many of their points give the same plane.
+
+Choose the polynomials outside this union. Failure on the closure for every small radius would yield, by compactness and closedness of rank loss, failure on a limiting plane at zero. Thus a positive radius works for this tuple. This proves Lemma 6.
+
+\clearpage
+\turn{Application to signed weights}
+Take \(r=2k\). Rescale the fixed compact region of centers strictly inside the ball of Lemma 6, by a single positive dilation. Use the constant and the \(2r-2\) complex polynomials as additive moments in \eqref{eq:additive}. The number of real outputs is
+\[
+                       1+2(2r-2)=8k-3 .
+\]
+Any two lists giving the same outputs yield a zero combination on the union of at most \(r\) distinct centers. Pad with distinct unused points of weight zero up to \(r\) if necessary. Lemma 6 forces every coefficient of the difference to vanish.
+
+\turn{Full differential rank}
+In the scaled coordinates let \(p_i\) be the centers. A tangent vector specifies one real velocity at each center, equivalently one vector \(u_i\in\CC^2\), as well as one real weight variation. For a stationary center choose an arbitrary nonzero \(u_i\) and give its derivative row coefficient zero. Split the \(i\)-th point into \(p_i\) and \(p_i+s u_i\) for small real \(s\ne0\). These \(2k\) points are distinct. The limiting rows are
+\[
+                     \mathrm{ev}_{p_i},\qquad \da_{u_i}|_{p_i}
+                      \qquad (1\le i\le k),
+\]
+using differences divided by \(s\). They are independent on \(P\). Indeed one complex linear form can separate the centers and be nonzero on all the chosen velocities by avoiding finitely many hyperplanes. Use its powers and the interpolation argument in Section~\ref{sec:ordered}. The rows span a limiting plane of Lemma 6.
+
+A zero derivative of the moment vector therefore forces every weight variation and every coefficient of a moving derivative row to vanish. The latter coefficients would be the nonzero weights. Real and imaginary outputs suffice because all polynomials used in this argument are holomorphic and the weight variations are real. Lemma 5 and Theorem 4 now give the general upper bound in Theorem 1.
+
+\clearpage

@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How many readings locate hidden changes in spacetime?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}FINITE READINGS\enspace / \enspace Q8.B}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}How many readings locate hidden changes in spacetime?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\tv}{\boldsymbol{\theta}}
+\newcommand{\light}{\mathcal L}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\ad}{\mathsf{abs}}
+\newcommand{\rc}{\mathsf C}
+\newcommand{\vR}{\mathsf R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sm}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\clos}{\operatorname{cl}}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\sk}{\mathfrak S_k}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\clm}[1]{\turn{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\per}{\operatorname{per}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries A question about counting\par}
+
+A short change in spacetime can leave the exterior metric untouched and still scatter a wave. Suppose we know the shape of each change. We want its strength, when it happened and where. How many measurements would tell us?
+
+\medskip
+\parttitle{WHEN COUNTING PARAMETERS WORKS}
+Imagine pulses whose centers are separated in time. There are five real numbers to find per pulse. Five carefully chosen numbers per pulse suffice. Even if one pulse overlaps the next, their known shape can be taken into account. The measurements are correlations of a scalar field at a single time, each using the same distant reference.
+
+\medskip
+\parttitle{WHAT CHANGES WHEN THE PULSES CAN TRADE PLACES}
+In space and time two centers can move around each other without colliding. An observer has no physical tag that says which was first in a list. As a result, a local calculation of sensitivity can miss a global obstruction. For two pulses the cost can rise from ten numbers to thirteen. We prove a matching count for every power of two and give bounds in between.
+
+\medskip
+\parttitle{WHAT IT COSTS TO READ A CORRELATION}
+An expectation is a property of a preparation. A single observation need not give its value. For one specified quantum state we bound the number of repetitions needed to locate the pulses. Even a collective measurement on the entire outgoing field cannot improve the power of the signal strength in that bound.
+
+\medskip
+\parttitle{WHAT THE EXPERIMENT DOES NOT DECIDE}
+The quantum calculation holds on prescribed classical geometries. In a separate calculation the scalar carries stress and the geometry responds. The latter experiment is entirely classical. Agreement of the counts leaves the quantization of gravity undecided. The matter law itself is constructed to allow the proposed histories.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12}{14.25}\selectfont}
+\normalsize
+\input{math/finiteproblem}
+\input{math/finiteoperator}
+\input{math/finiteremote}
+\input{math/multiplex}
+\input{math/pulseordered}
+\input{math/compress}
+\input{math/blend}
+\input{math/exchanges}
+\input{math/stressprobe}
+\input{math/copycount}
+\input{math/timecontrol}
+\input{math/tilted}
+\input{math/pulsefold}
+\input{math/finiteqa}
+\input{math/finiterefs}
+\end{document}

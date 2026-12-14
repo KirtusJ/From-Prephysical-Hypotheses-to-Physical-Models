@@ -1,0 +1,116 @@
+\section{How many repetitions are needed?}\label{sec:copies}
+
+Return to the quantum test scalar with the pure input of Section~\ref{sec:remote}. Assume identical, independent preparations and known \(h\). We allow an arbitrary joint quantum measurement and estimator on the \(N\) outgoing fields, with no access to the matter used to generate the geometries. The experiment ends at \(T\). Nobody modifies the input or intervenes at intermediate times.
+
+\clm{Theorem 9. Precision for a fixed input}
+Let \(\cR_N(h)\) be the infimum over these procedures of the worst expected squared distance \(d^2\) to the true list in \(K\). If \(K\) contains a short straight segment in a chart of labeled configurations, then
+\begin{equation}
+        c\min\{1,(Nh^2)^{-1}\}\ \le\ \cR_N(h)\
+          \le C\min\{1,(Nh^2)^{-1}\}
+        \label{eq:finrisk}
+\end{equation}
+for \(N\ge1,\ 0<h<h_0\), with positive constants depending on the design and family. The upper bound needs no segment. The lower bound need only use two lists on one. A segment can always be shortened so that \(d\) agrees there with Euclidean distance.
+
+\turn{A procedure attaining the upper order}
+Measure the commuting fields in \eqref{eq:finitemeasure}. For each product \(XY\) of a near and the remote variable, the centered Gaussian fourth moment gives
+\[
+ \operatorname{Var}(XY)=\operatorname{Var}(X)\operatorname{Var}(Y)
+                 +\cov(X,Y)^2\le 2v^2
+\]
+if the individual variances are at most \(v\). The formula follows by differentiating their Gaussian moment generating function. A common finite \(v\) exists by smooth propagation of the finitely many tests on a compact parameter range. The remote reading is reused, so different products in one run can be strongly correlated. The sum of their sample-mean variances is still at most \(2mv^2/N\).
+
+\clearpage
+\turn{From sample means to estimates}
+For measurability take the first point of a fixed countable dense sequence in \(K\) whose data are within \(N^{-1/2}\) of the infimum fit error. If the vector of sample means is within \(\eta\) of the true expectation vector, \eqref{eq:finitebi} bounds the location and strength error by
+\[
+                  \frac{2\eta+N^{-1/2}}{lh}.
+\]
+Square and take expectations, also bounding the error by the diameter of \(K\). This proves the upper bound.
+
+\turn{Why a lower bound needs a field calculation}
+Restricting observations to the chosen correlations would leave open the possibility that high spatial frequencies encode a much stronger signal. We bound the distinguishability of the entire field in its Fock representation. In three spatial dimensions a direct squared sum of the entries of the infinitesimal generator can diverge. A time integral supplies a crucial extra power of frequency. Compare the time-dependent mass problem of \cite{timefield}. Here the potential can vary in space as well.
+
+\paragraph{Interaction picture.}
+Use complex amplitudes
+\[
+        b=(\Omega^{1/2}q+\im\Omega^{-1/2}p)/\sqrt2
+\]
+on the one-particle \(L^2\) space. Free evolution \(R(s)\) rotates every nonconstant mode by \(\ee^{-\im\omega_n s}\) and shears the constant pair. The shear and its inverse are bounded on the fixed interval. Map terminal data freely to \(t_0\), evolve to \(t\) under \(U\) from \eqref{eq:finU}, then back to the terminal chart by \(R(T-t)\). The resulting real-linear transformation is identity at \(t_0\) and \(S_\theta\) at \(T\).
+
+In real Cauchy variables the interaction generator is
+\[
+            R(T-t)\begin{pmatrix}0&0\\ U(t)&0\end{pmatrix}R(t-T).
+\]
+In complex amplitudes write its action as \(A(t)b+B(t)\bar b\) with conjugation in the coefficient basis. The multiplication by \(U\) is flanked by \(\Omega^{-1/2}\) on each side, up to constants, rotations and the zero-mode terms.
+
+\clearpage
+\turn{A square summable primitive}
+The generators and their first parameter derivatives have operator norm \(O(h)\) uniformly. They are norm continuous in \(t\). Indeed the middle weighted multiplication is compact, so the strongly continuous free groups and their adjoints can be approximated on its image by their action on finite dimensional subspaces. All zero-mode cross terms are finite rank with bounded Hilbert--Schmidt norm \(O(h)\).
+
+With normalized spatial Fourier modes and
+\(\widehat U_j=32^{-3}\int U(x)\ee^{-2\pi\im j\cdot x/32}\dd x\), the antilinear block away from the zero row and column is
+\[
+  B_{nm}(t)=\frac{\im}{2}
+   \frac{\widehat U_{n+m}(t)}{\sqrt{\omega_n\omega_m}}\,
+            \ee^{\im(\omega_n+\omega_m)(t-T)} .
+\]
+The sum of spatial indices occurs because conjugating a Fourier mode reverses its index. Set \(P_B(t)=\int_{t_0}^t B(s)\dd s\). Integrate once in time, retaining the upper endpoint. Smoothness gives, for any fixed \(p\),
+\[
+ |(P_B)_{nm}|\le\frac{C_p h(1+|n+m|)^{-p}}
+           {\sqrt{\omega_n\omega_m}(\omega_n+\omega_m)} .
+\]
+The same estimate holds for first parameter derivatives. For \(a,b>0\),
+\[
+    \frac1{ab(a+b)^2}\le\frac1{4a^2 b^2}\le\frac{a^{-4}+b^{-4}}8 .
+\]
+The series \(\sum_{n\ne0}|n|^{-4}\) converges in dimension three. Taking \(p>3/2\) and summing first in the translated index shows
+\[
+           \sup_t\big(\|P_B(t)\|_{\HS}+
+                     \|\da_\theta P_B(t)\|_{\HS}\big)=O(h).
+\]
+The same majorant gives continuity of the primitives in this norm. No estimate of \(B(t)\) in that norm is being assumed.
+
+\clearpage
+\turn{Implementing the evolution}
+Write the interaction evolution as \(b\mapsto\alpha(t)b+\beta(t)\bar b\). Bounded-coefficient evolution gives bounded \(\alpha,\beta\), with time derivatives and first parameter derivatives \(O(h)\) in operator norm. The same holds for the mixed derivative. The equation for \(\beta\), integrated by parts in operator norm, is
+\begin{equation}
+  \beta(t)=\int_{t_0}^t A\beta\dd s
+       +P_B(t)\overline{\alpha(t)}
+       -\int_{t_0}^t P_B(s)\overline{\dot\alpha(s)}\dd s.
+   \label{eq:hilbertvol}
+\end{equation}
+Regard the last two terms as known. They are continuous Hilbert--Schmidt operators of norm \(O(h)\). Solve this linear integral equation in the Hilbert--Schmidt space by iteration. Uniqueness in bounded operators identifies the solution with \(\beta\). The same reasoning after differentiating gives \(\|\beta\|_{\HS}+\|\da_\theta\beta\|_{\HS}=O(h)\) uniformly.
+
+The real potential preserves the integral of \(q_1p_2-p_1q_2\) for two evolved solutions by spatial integration by parts. This holds first for smooth data, then by density in the one-particle norm. The inverse is the backward evolution. By the bosonic Shale criterion \cite{shale}, the bounded symplectic evolution is unitarily implementable on Fock space. This argument does not require an instantaneous generator acting on the Fock vacuum. For two points on the chosen segment the antilinear block of \(S_\theta^{-1}S_{\theta'}\) satisfies
+\[
+           \|\beta_{\rm rel}\|_{\HS}\le C h\,d(\theta,\theta').
+\]
+Indeed multiply \(S_{\theta'}-S_\theta\) by \(S_\theta^{-1}\), whose complex-linear block is bounded and whose antilinear block has Hilbert--Schmidt norm \(O(h)\) by the symplectic inverse formula. Use the derivative bounds on the difference.
+
+\paragraph{Vacuum overlap.}
+In the relative transformed vacuum the expected total occupation is \(\|\beta_{\rm rel}\|_{\HS}^2\). For each mode conjugate its annihilation operator by the implementer and take the squared norm on the vacuum. Only the creation part contributes. Summing over finite sets and then all modes gives the formula, also justifying finiteness. Either convention for the inverse transformation gives the same squared norm.
+
+\clearpage
+\turn{Arbitrary joint measurements}
+Let \(u\) be the squared overlap of the two single-copy outgoing vectors. An implementation phase drops out. The total number operator dominates the projector away from the vacuum. Therefore
+\[
+            1-u\le \|\beta_{\rm rel}\|_{\HS}^2\le C^2 h^2 d^2.
+\]
+For \(N\) independent copies the squared overlap becomes \(u^N\). The largest total variation distance over all quantum measurements is their trace distance,
+\[
+          \sqrt{1-u^N}\le\sqrt{N(1-u)}\le C\sqrt N h d .
+\]
+For these pure states it suffices to diagonalize the difference of their rank-one projectors in their two-dimensional span. This is the binary discrimination calculation of \cite{helstrom}.
+
+Take two points on the segment at distance
+\[
+           d=\min\{d_0,1/(2 C\sqrt N h)\},
+\]
+where \(d_0>0\) is an available length. The sum of the two testing errors is at least \(1/2\). Turn an estimate into a test by choosing the closer of the two points. A testing error incurs squared estimation error at least \(d^2/4\). Hence the larger risk is at least \(d^2/16\). This proves \eqref{eq:finrisk}.
+
+\turn{Interpretation}
+With this fixed input, access to the whole outgoing quantum field could improve constants. The best possible dependence on the pulse scale and repetition count is already reached by simultaneous, classically reproducible field measurements. The constants may have a substantial gap. This is an order statement for worst-case risk on a fixed family.
+
+It gives no such bound for other inputs, an energy budget optimized over probes, changing material clocks, continual access, direct metric data or an observer allowed to couple to the selectors. Nor is the two-sign experiment in Section~\ref{sec:stress} covered. Without additional detector noise the product under that preparation has no sign-to-sign fluctuation at all.
+
+\clearpage

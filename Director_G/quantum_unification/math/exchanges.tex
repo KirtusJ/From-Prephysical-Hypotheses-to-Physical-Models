@@ -1,0 +1,71 @@
+\section{A lower bound from exchanges}\label{sec:exchanges}
+
+Ten parameters for two pulses need not fit into ten continuous readouts. The issue is global. The following test applies even when the readout is nonlinear and there is no assumed derivative bound. The configuration-space obstruction is closely related to the permutation bundle used in lower bounds for regular maps \cite{blz,kar}. We give the argument directly, including its application to weighted configurations.
+
+\turn{Which families have to pay the extra cost?}
+Write \(k\) as a sum of distinct powers of two. Make a rooted complete binary tree for each summand, with that many leaves. Write
+\[
+            a=\alpha(k),\qquad b=k-a
+\]
+for the numbers of trees and of internal nodes in total. A tree with one leaf is allowed. Place the roots in disjoint small balls of allowed centers in \(\RR^4\). Give each internal node its own unit vector \(q\in S^3\). From the parent go to the children by adding and subtracting a fixed positive step times \(q\). Step lengths decrease by a factor of four with depth.
+
+Choose the first steps small enough to stay in the balls. At the first different child the separation of two leaves exceeds any possible cancellation by the remaining steps, so there is a uniform positive minimum. Use one fixed nonzero weight on every leaf.
+
+\paragraph{Exchange hypothesis.}
+The compact family \(K\) contains all these configurations and a neighborhood of them allowing small independent changes of the five real coordinates of every leaf. The choice of roots, steps and weight need only work once. For two leaves this requires neighborhoods of pairs centered at one root, separated by a fixed small distance in every direction. A single path exchanging two points need not supply this entire family. Bounds for a restricted track or a prescribed list of times can be different.
+
+The quotient of \((S^3)^b\) by the tree symmetries will provide a compact parameter manifold \(M\) of dimension \(3b\). Its points specify these base configurations. The argument only needs the map into configuration space, whether or not it is one-to-one.
+
+\clearpage
+\turn{The bundle of independent changes}
+Swapping two subtrees negates the parent's \(q\) and exchanges the two packets of descendant directions. The resulting finite group acts freely. At the first node moved by a child swap with no swap above it, a fixed configuration of directions would require \(q=-q\). Thus \(M\) is smooth, compact and without boundary.
+
+Above each point of \(M\), assign one real number to each leaf, permuting the numbers along with the leaves. This is a rank \(k\) real vector bundle \(\xi\). Treewise averages give \(a\) trivial directions. Write \(\xi=\RR^a\oplus \xi'\) using the orthogonal complement, the lists with sum zero in each tree. A fixed Euclidean space in a bundle formula denotes a trivial bundle. The bundle of five-component changes is \(E=5\xi\), where the coefficient counts direct summands.
+
+\clm{Lemma 7. Four copies of \(\xi'\) are trivial}
+Interpret a quadruple as a quaternion. For a leaf the transformation below just returns its value. At a parent first apply the transformation on each child, producing two equal-length lists of quaternions. For every corresponding pair \(p,v\) return
+\[
+                        p+v,\qquad q(p-v),
+\]
+placing the sum of the two child totals first. The map is invertible since \(q\) is a unit. Exchanging the two lists while negating \(q\) leaves the output unchanged. By induction the final ordered array is invariant under every tree symmetry and its first entry per tree is the tree total.
+
+This is a smooth linear trivialization of \(4\xi\) in which the zero-sum part occupies precisely the remaining \(b\) quaternion positions. Thus
+\[
+                    4\xi'\simeq \RR^{4b},\qquad
+                    E\simeq\RR^{4k+a}\oplus\xi'.
+\]
+No assertion that \(\xi'\) itself admits a global frame is needed.
+
+\clearpage
+\turn{Three sections and a single simple zero}
+In each tree subtract the root position from each leaf position. This list already has mean zero by symmetry of the two equal-sized children. Take its first three components to give three sections \(s_1,s_2,s_3\) of \(\xi'\). The difference of the means below the two children of any node is twice its step times its direction. Conversely these differences reconstruct a zero-mean list by recursion. Thus the three sections simultaneously vanish exactly when each node direction lies on the fourth axis.
+
+There is one orbit of these choices. Set the sign at the root by a swap and proceed down each tree. In coordinates of the child differences the derivative at a zero consists of the first three components of tangent vectors at the poles, times nonzero step factors. It is invertible. This argument includes a forest with no internal node, with the zero on a point understood in dimension zero.
+
+\turn{An odd map with an odd number of zero pairs}
+Write the unit sphere bundle \(S(E)\) using a product metric in the displayed splitting. Its dimension is
+\[
+      N=5k-1+3b=8k-3a-1.
+\]
+Decompose a vector in the fiber as \((p,t,u)\) with
+\(p\in\RR^{4k+a-1},\ t\in\RR,\ u\in\xi'\). Over a base point \(x\), define
+\[
+        F(x;p,t,u)=\big(p,\ u,\ t s_1(x),\ t s_2(x),\ t s_3(x)\big)
+                     \ \in\ \RR^N ,
+\]
+using Lemma 7 for the last four bundle entries. This is odd under negating the entire fiber vector. At a zero one must have \(p=u=0,\ t=\pm1\), and the three sections vanish. There is exactly one opposite pair. In local coordinates \(p,u,x\) near either point, the derivative is invertible by the preceding calculation.
+
+\clearpage
+\turn{Why every odd map must vanish}
+If a continuous odd map into \(\RR^N\) avoided zero, compactness would allow a smooth approximation still avoiding zero. Average with its odd reflection to keep oddness. Join this map to \(F\) by a smooth odd homotopy, constant in the homotopy parameter on endpoint collars. It can be perturbed in the interior to be transverse to zero while remaining odd.
+
+For detail, cover the compact middle by finitely many small chart neighborhoods disjoint from their own opposite copies. Use bump functions positive on a smaller cover. Subtract from each its reflection, and add independent small multiples of the resulting odd functions in every target coordinate. The combined map including the parameters is a submersion where the functions cover. Leave fixed smaller endpoint collars, where transversality already holds, and use openness on the transition regions. Applying Sard's theorem to the projection of the combined zero set gives arbitrarily small regular perturbations \cite{milnor}.
+
+The zero set is now a compact one-dimensional manifold with boundary. The free involution identifies opposite vectors, so its quotient is again such a manifold. One end of the homotopy gives exactly one boundary point and the other gives none. This contradicts the even boundary count.
+
+\turn{Apply it to the data}
+From each unit vector \(v\) take the leaf displacements \(+\epsilon v\) and \(-\epsilon v\) in the original five real coordinates. The change of bundle coordinates is uniformly bounded on the compact base. A common \(\epsilon>0\) keeps both lists inside \(K\) and each displaced center near its own leaf, with these neighborhoods disjoint. Equality as unordered configurations would then require \(v=0\).
+
+The difference of any continuous injective readout at these two lists would be a nowhere-zero odd map on \(S(E)\). For \(m\le N\), pad the outputs with zeros and obtain the contradiction above. Hence \(m\ge N+1=8k-3\alpha(k)\). This proves the remaining part of Theorem 1. For nonpowers of two there remains a gap of \(3(\alpha(k)-1)\) readings between this bound and our construction.
+
+\clearpage

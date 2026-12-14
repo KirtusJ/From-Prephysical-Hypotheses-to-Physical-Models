@@ -1,0 +1,44 @@
+\section{A simpler wave when only time varies}\label{sec:timeonly}
+
+The synthesis of Section~\ref{sec:multiplex} can demand large frequencies and cancellations. In the next three sections use instead \(V=1\) in the active region. This is constant \(\psi\), quite different from the uninformative constant \(\phi\). In the classical experiment one may choose \(V=1\) globally, with a unit-integral remote test and normalization by \(\delta^2\). In the quantum test calculation Lemma 3 gives the required approximation to the displacement 1 for any finite list of tests. Every embedding below remains valid for sufficiently close approximations.
+
+\turn{A time-only family}
+Here change the known profile convention to
+\[
+         a=t\left(1+h\sum_i\lambda_i\rho(t-c_i)\chi(x)\right)
+\]
+where \(\rho,\chi\) are fixed nonnegative smooth compact probability densities, with all translates strictly inside the cylinder. The \(c_i\) are distinct, and the \(\lambda_i\) are real and nonzero. Lemma 2 applies with \(B=t^{-2}\sum_i\lambda_i\rho(t-c_i)\chi(x)\). We will obtain the \(2k\) ordinary moments without separated carriers.
+
+For a fixed unit direction \(n\), choose \(W_f=P(t+n\cdot x)\) on the common compact region as before. Its spatial average against \(\chi\) is
+\[
+                 U(t)=\int\chi(x)P(t+n\cdot x)\dd x.
+\]
+Any polynomial \(U\) can be obtained. Indeed the averaging map is triangular with diagonal 1. Since \(D(W_f)=W_f-t\da_t W_f\), the response is
+\[
+     2\sum_i\lambda_i\int\rho(t-c_i)
+                         \frac{U(t)-tU'(t)}{t^2}\dd t .
+\]
+Use a second triangular inversion to find a polynomial \(Q\) with \(\int\rho(t-c)Q(t)\dd t=c^j\). Solve \(U-tU'=t^2 Q/2\) by dividing the coefficient of \(t^{m+2}\) by \(-(m+1)\), \(m\ge0\). This gives the requested moment \(\sum_i\lambda_i c_i^j\).
+
+\clearpage
+\turn{Why the last moment matters}
+Taking \(j=0,\ldots,2k-1\) gives an embedding by Section~\ref{sec:ordered}, sharp on sets with interior in the \(2k\) parameters. There is a concrete ambiguity if the last moment is dropped. Take \(2k\) equally spaced nodes \(a+i b\) with \(b>0\) and split the binomial weights \(\binom{2k-1}{i}\) between two positive lists by parity. The difference of the sums is, up to sign, the forward difference of order \(2k-1\). It vanishes on powers of lower degree but has magnitude
+\[
+                     b^{2k-1}(2k-1)!
+\]
+on the final power. Place the nodes in any permitted open interval. The equality of the shorter moment vectors here is at first order. The dimension obstruction, rather than this particular pair, rules out every shorter continuous summary on full patches.
+
+\turn{One unknown spacetime center}
+Return to \(b=t^2B_\theta\) with \(a=t(1+hb)\) and
+\[
+ B_\theta=\sum_i\lambda_i\rho(t-c_i)\chi(x-y_i),
+\]
+using centered nonnegative densities. For \(k=1\) there is also an elementary construction in four dimensions. Write \(u=t+n\cdot x\). On the cylinder the three choices \(W=1,u,u^2\) give
+\[
+                 D(W)=1,\quad n\cdot x,\quad(n\cdot x)^2-t^2 .
+\]
+Read the constant, the three linear terms for coordinate directions and one quadratic term. The first gives \(2\lambda\), the next three the components of \(2\lambda y\). Correct the last for the known temporal and spatial variances to obtain \(c^2\). Since \(c>0\), this recovers the center smoothly.
+
+Thus a poor five-reading experiment for one center cannot by itself be a lower bound against five readings. We next give a family of instruments in which this distinction can be seen precisely.
+
+\clearpage

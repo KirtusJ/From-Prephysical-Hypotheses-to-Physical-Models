@@ -1,0 +1,41 @@
+\section{An explicit choice for two pulses}\label{sec:blend}
+
+For \(k=2\) there is a particularly simple alternative to the generic projection. Identify a center with \((w,z)\in\CC^2\). Write \([p]=\sum_i\lambda_i p(w_i,z_i)\), \(M=[1]\). Use the polynomial coordinates
+\begin{equation}
+          1,\quad w,\quad w^2,\quad w^3-z^2,\quad z,\quad wz,\quad z^3.
+          \label{eq:blend}
+\end{equation}
+The first is real and the rest are complex. This is the two-variable instance of the construction of Michałek and Miller \cite[Theorem 3.4]{mm}, with a possible sign change on the mixed-degree coordinate. Here is a direct reconstruction and differential check. The coordinates are ideal targets for the approximation theorem.
+
+\turn{When the first two complex positions differ}
+The sign of a complex determinant has no role. Only its vanishing matters. Write
+\[
+ A=\begin{pmatrix}M&[w]\\{}[w]&[w^2]\end{pmatrix},\qquad
+ b=\binom{[z]}{[wz]},\qquad
+ \det A=\lambda_1\lambda_2(w_1-w_2)^2.
+\]
+When \(w_1\ne w_2\), \(z\) is affine in \(w\) on the two points. Its coefficients are \(A^{-1}b\). Consequently
+\[
+                         [z^2]=b^{\mathsf T}A^{-1}b .
+\]
+This is a bilinear identity with no conjugation. It recovers \([w^3]\) from the fourth coordinate. The moments of \(w\) through degree three recover the two weights and nodes. The affine coefficients then recover both \(z_i\).
+
+The formula for \([z^2]\) is smooth on this branch. A vanishing differential of the measured coordinates entails vanishing derivatives of all four \(w\) moments. Hermite interpolation as in Section~\ref{sec:ordered} kills the weight and \(w\) variations. The two linear equations in \(z\) then kill the remaining variations.
+
+\clearpage
+\turn{When both first positions coincide}
+The determinant detects this case from the actual moments. When \(w_1=w_2=w\), the other coordinates satisfy \(z_1\ne z_2\). Recover the common \(w\) from \([w]/M\) if \(M\ne0\). If \(M=0\), then \([z]=\lambda_1(z_1-z_2)\ne0\), so \([wz]/[z]\) works. Subtract the mixed-degree coordinate from \(Mw^3\) to obtain \([z^2]\). The four \(z\) moments determine the rest.
+
+For the differential one must allow variations that immediately separate \(w_1\) and \(w_2\). If all observed variations vanish, use
+\[
+ \delta[w]-w\delta M=\sum_i\lambda_i\delta w_i=0,\qquad
+ \delta[wz]-w\delta[z]=\sum_i\lambda_i z_i\delta w_i=0 .
+\]
+Both \(\delta w_i\) vanish. Now \(\delta[w^3]=0\), giving \(\delta[z^2]=0\). Hermite interpolation for \(z\) finishes the proof.
+
+\turn{What one missing term destroys}
+Replace \(w^3-z^2\) by \(w^3\). For both lists take \(w=0\) and two unit weights. The pairs \(z=\pm1\) and \(z=\pm2\) now agree on every output. Translation to a permitted box can instead be made by the choice of affine coordinates before taking the moments. More generally, at a common \(w\) there are six real variables in the weights and the two \(z_i\) alone. Only \(M,[z],[z^3]\), five real outputs, see them when \(w\) stays fixed.
+
+The rational reconstruction near \(\det A=0\) can be a poor numerical algorithm. The perturbation result uses the differential of the \emph{whole} map and compactness. It does not promise that direct division by a tiny determinant will be accurate.
+
+\clearpage

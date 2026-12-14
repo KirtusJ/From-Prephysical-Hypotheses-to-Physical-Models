@@ -1,0 +1,118 @@
+\section{Five readings per pulse with uniform input}\label{sec:tilt}
+
+Keep the separable shape \(B_\theta\) of the previous page. The densities need not be centered in this section. Fix a unit vector \(n\) such that
+\[
+                      v_i=c_i+n\cdot y_i
+\]
+are distinct in each list. Assume compactness as before. Unlike an ordering by time, this projection can distinguish simultaneous pulses. Unlike Theorem 4, the following construction uses only the constant incoming \(V=1\) and derivatives of a single family of output filters.
+
+\clm{Theorem 10. A choice of exponential tests}
+Set \(W_f=\exp[-s(t+n\cdot x)]\) on the active region, \(s>0\). Let \(L_\rho(s)=\int\ee^{-s\tau}\rho(\tau)\dd\tau\) and \(L_\chi(sn)=\int\ee^{-sn\cdot x}\chi(x)\dd x\). Normalize the first response by division by \(2sL_\rho(s)L_\chi(sn)\). The result is
+\[
+  H_n(s)=\sum_i\lambda_i\ee^{-s v_i}(c_i+\vartheta(s)),\qquad
+  \vartheta(s)=1/s+\E_s\tau ,
+\]
+where the tilted density is \(\ee^{-s\tau}\rho(\tau)/L_\rho(s)\). This follows from \(D W_f=(1+st)W_f\).
+
+There exist arbitrarily large \(s\) at which the following \(5k\) numbers give an injective immersion on \(K\).
+\begin{align*}
+ &(-\da_s)^j H_n(s), &&0\le j<3k,\\
+ &(-\da_s)^j\big(-s^{-1}\da_e H_n(s)\big),&&0\le j<k .
+\end{align*}
+Use the second line for each of two orthonormal tangents \(e\) to \(S^2\) at \(n\). The derivatives act on known filters, including the normalization. Linearity implements each number by one smooth test. The cutoff and plateau intervals in Section~\ref{sec:multiplex} can be kept fixed. By Lemma 5 this count transfers to exact small signals.
+
+\clearpage
+\turn{A sequence of good settings}
+We need a choice valid for even very irregular behavior of the density near the left edge of its support. Set
+\[
+ \tau_*=\min\supp\rho,\quad
+ a=-\vartheta'=s^{-2}+\operatorname{Var}_s(\tau),\quad
+ \beta=\vartheta''/2=-a'/2,\quad D_0=a''+4a^2 .
+\]
+We claim that there is a sequence \(s\to\infty\) such that
+\begin{equation}
+     \beta>0,\qquad a^2=o(\beta),\qquad
+      \vartheta^{(j)}=o(\beta)\quad(3\le j\le 3k).
+      \label{eq:tiltseq}
+\end{equation}
+
+Let \(\mu_j=\E_s(\tau-\E_s\tau)^j\). For every fixed \(d>0\) the mass above \(\tau_*+d\) is \(O_d(\ee^{-sd/2})\). Bound the denominator below using the positive mass up to \(\tau_*+d/2\). Consequently \(a\to0,\ \vartheta\to\tau_*\) and
+\[
+ |a'|/a\ \longrightarrow\ 0 .
+\]
+Indeed \(a'=-2s^{-3}-\mu_3\). On the lower interval \(|\tau-\E_s\tau|\le 2d\) eventually, and on the tail the exponentially small term can be divided by \(a\ge s^{-2}\). Let \(d\downarrow0\).
+
+Differentiating the tilted mean gives
+\[
+       a''=6s^{-4}+\mu_4-3\mu_2^2,\qquad
+       D_0\ge 6s^{-4}+\mu_4+a^2.
+\]
+Every fixed derivative \(\vartheta^{(j)}\) of order at least three is bounded in magnitude by a constant times \(D_0\) for \(s\ge1\). To see this, expand the logarithm of the centered moment generating function at zero. Its coefficient of degree \(j+1\) is a linear combination of products of centered moments of total order \(j+1\). A single moment is controlled by \(\mu_4\) using bounded support. Two or more factors give \(O(\mu_2^2)\).
+
+\clearpage
+\turn{Selecting a point on the tail}
+The cumulant just used gives the derivative up to a sign and a factorial, since the logarithm of the tilted transform is \(\log L_\rho(s-u)-\log L_\rho(s)\) before centering. The \(1/s\) term is bounded separately after differentiation.
+
+Choose \(u\to\infty\) with \(a(u)=\max_{s\ge u}a(s)\), by taking a maximum on each sufficiently late tail. Then
+\begin{align*}
+      \int_u^\infty D_0\dd s
+          &=-a'(u)+4\int_u^\infty a^2\dd s\\
+          &\le |a'(u)|+4a(u)(\vartheta(u)-\tau_*)=o(a(u)),\\
+      \int_u^\infty\beta\dd s&=a(u)/2.
+\end{align*}
+For every \(\epsilon>0\) and all sufficiently late such tails, \(D_0<\epsilon\beta\) somewhere. This forces \(\beta>0\) there. No sign condition on \(\beta\) over the entire tail is used. This proves \eqref{eq:tiltseq}.
+
+\turn{Functionals on polynomials}
+At the selected \(s\) write
+\[
+           r_i=(c_i+\vartheta)^{-1},\qquad
+           w_i=\lambda_i\ee^{-sv_i}/r_i .
+\]
+The \(r_i\) remain in a fixed compact positive interval by the collar in time. Each \(w_i\) is nonzero, possibly very small. The first \(3k\) data specify on polynomials \(p\) of degree below \(3k\) the functional
+\begin{align*}
+      \sum_i w_i\cL_{v_i,r_i}(p),\qquad
+ \cL_{v,r}(p)=p(v)+r\sum_{j=1}^{3k-1}
+                  \frac{(-1)^j\vartheta^{(j)}}{j!}p^{(j)}(v).
+\end{align*}
+This is Leibniz's rule on the monomials. Use a shifted coordinate \(z=v+ar\), unrelated to the selector of Section~\ref{sec:stress}. With \(E_z(p)=p(z)\), Taylor expansion on a fixed compact rectangle gives
+\[
+             \cL_{z-ar,r}=E_z+r\beta E_z''+o_{C^1(z,r)}(\beta).
+\]
+Indeed the first derivative cancels and \(a^2=o(\beta)\).
+
+\clearpage
+\turn{Why a very close pair cannot defeat the count}
+Assume along a subsequence that two different lists of projected triples \((w_i,v_i,r_i)\) give the same first \(3k\) data. Sort within each list by \(v_i\) and pass to subsequences for the locations and inverse factors. The limiting shifted points group into singletons and pairs, because within-list gaps stay positive. Each pair contains one node from either list. Combine identical locations \((z,r)\) into one column, removing it if the coefficient cancels.
+
+Keep the first column of each remaining pair and replace the second by its difference from the first divided by
+\[
+                       |z'-z|+\beta|r'-r| .
+\]
+These operations preserve independence. After another subsequence the columns at a paired limiting point \(x\) tend to
+\[
+                E_x,\qquad A E_x'+B E_x'',\qquad |A|+|B|=1 .
+\]
+Indeed \(A,B\) are limits of the signed increments \(\Delta z,\beta\Delta r\) divided by the displayed denominator. The increment of the error is \(o(\beta)(|\Delta z|+|\Delta r|)\) by the \(C^1\) estimate. Terms from moving \(E_z''\) at fixed \(r\) also disappear after division. This works for arbitrarily close distinct nodes.
+
+At each singleton allow one value and at each pair all three jets through order two. If there are \(p\) pairs, their total interpolation cost with the singletons is at most \(2k+p\le3k\). Such jets are independent. To isolate successive jets at a node, multiply the product of the other roots with their multiplicities by decreasing powers of the selected root, starting at one below its multiplicity. Therefore the limiting columns are independent, hence so are the nearby ones. There can be no nonzero relation left from the two lists. The projected triples agree.
+
+\paragraph{Why amplitudes may be small.}
+This argument concerns independence of unweighted columns. No step divides two amplitudes and bounds their ratio as \(s\to\infty\). At the one final setting, nonzero weights suffice.
+
+\clearpage
+\turn{Derivatives and the two transverse coordinates}
+For a single list, consider columns at each shifted point from the functional, its \(z\)-derivative and its \(r\)-derivative at fixed \(z\) divided by \(\beta\). They converge along subsequences to \(E_x,E_x',E_x''\) respectively. The \(3k\) limiting jets are independent by the same argument. Therefore the derivative of the first \(3k\) moments in the projected variables has full rank at every list for all sufficiently late settings of our sequence. Multiplying the moving columns by \(w_i\ne0\) preserves that conclusion. The change between the projected triples and \((\lambda_i,v_i,c_i)\) is smooth with smooth inverse at a fixed setting.
+
+Differentiating in the unit direction after normalization gives exactly
+\[
+              -s^{-1}\da_e H_n(s)=
+              \sum_i (e\cdot y_i)\lambda_i\ee^{-sv_i}(c_i+\vartheta(s)).
+\]
+Thus the \(k\) additional moments in each direction have the same columns with weights \(w_i(e\cdot y_i)\), restricted to polynomials of degree below \(k\). These columns tend to ordinary evaluations at distinct nodes, so they are independent by compactness. Both transverse components are recovered. The last component is \(n\cdot y_i=v_i-c_i\). This also proves full differential rank, by the block structure of the reconstruction. Theorem 10 follows.
+
+\paragraph{Single-input qualification.}
+This proof uses the normalized derivatives of a prescribed family of tests for one uniform incoming wave. A neighborhood in detector space preserves the embedding on \(K\). Thus a sufficiently accurate approximation to the incident wave by Lemma 3 and sufficiently small \(h\) keep the count in the original covariance experiment. The proof gives no claim that every positive \(s\), or even every sufficiently large \(s\), succeeds.
+
+A fixed, convenient \(s\) can in fact give a smooth two-to-one ambiguity, even for \(k=1\). The next section exhibits one with nonzero Jacobians on both branches.
+
+\clearpage

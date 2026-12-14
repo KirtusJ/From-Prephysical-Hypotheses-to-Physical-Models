@@ -1,0 +1,66 @@
+\section{From moments to exact measurements}\label{sec:ordered}
+
+\turn{Deconvolving a known shape}
+For any real polynomial \(Q\) on spacetime there is a real polynomial \(P\) such that
+\begin{equation}
+   \int H(U)P(X+U)\dd U=Q(X).
+   \label{eq:polshape}
+\end{equation}
+For a shape of integral 1 the operator on the left is triangular with diagonal 1 in order of degree. Here is an argument that includes sign changes and vanishing integral.
+
+Let \(d\) be the lowest order of a nonzero moment of \(H\). It is finite since polynomials are dense in continuous functions on a containing box and \(\int H^2>0\). On homogeneous polynomials of degree \(n+d\) the top part of the output has degree \(n\) and is
+\[
+       \sum_{|\gamma|=d}
+         \left(\int U^\gamma H(U)\dd U\right)\da^\gamma P/\gamma! .
+\]
+This constant coefficient map is onto. Use the inner product of monomials \(\br{X^\alpha,X^\beta}=\alpha!\,\delta_{\alpha\beta}\). Its transpose is multiplication by a nonzero polynomial, which is injective. Match the highest degree and continue down to the constant. This proves \eqref{eq:polshape}.
+
+Thus any finite vector of additive observables
+\begin{equation}
+              \cM_Q(\theta)=\sum_i \lambda_i Q(X_i)
+              \label{eq:additive}
+\end{equation}
+can be approximated arbitrarily well in \(C^1\) by the first responses with one common reference. Real and imaginary parts of a complex polynomial count separately unless a component is identically zero. With known \(H\), the observables of all polynomials separate the weighted lists. Indeed interpolation on the finite union of their supports separates the coefficients at each distinct center. In particular, distinct lists specify different metrics for \(h>0\).
+
+\clearpage
+\clm{Lemma 5. Transfer of an embedding}
+Suppose a smooth list \(J\) on configuration space is injective on \(K\) with injective differential at every point of \(K\). Then \(J\) is bi-Lipschitz there, and so is every sufficiently close \(C^1\) perturbation on a neighborhood of \(K\), with uniform constants.
+
+\paragraph{Proof.}
+Nearby lists can be matched in a single ordering chart and joined by a straight segment there. Their distance equals the ordinary distance in that chart for sufficiently close points. At a reference point the smallest singular value is positive. On a small convex ball the derivative differs from the fixed derivative by less than one quarter of this value, also allowing another quarter for perturbations. Integrate along segments, comparing to the fixed linear map. A finite cover handles all sufficiently close pairs. On the compact set of remaining pairs the distance of distinct images has a positive minimum. Upper bounds follow from bounded derivatives and compactness. This proof also works on a smoothly constrained family with its own charts and the equivalent local distance.
+
+\turn{Why the recovery is exact}
+For an embedding \(J\) built from \eqref{eq:additive}, first choose the tests to approximate it inside the tolerance of Lemma 5, leaving a margin. Then
+\[
+  \frac{M(\theta)-M_{\rm free}}{h}
+     = \big(J_{f_j}(V;\theta)\big)_{j=1}^m+O_{C^1}(h).
+\]
+The fixed offset \(M_{\rm free}\) uses the same inputs, with no pulse. It cancels when comparing parameters. Taking \(h\) sufficiently small proves \eqref{eq:finitebi}. The inversion in this statement uses the \emph{actual} forward map. Substituting ideal polynomial moments for the measured numbers would incur a systematic error.
+
+\paragraph{A noise consequence.}
+If an estimate of \(M\) differs from its true value by at most \(\eta\) in Euclidean norm, a closest fit on \(K\) has parameter error at most \(2\eta/(lh)\), by comparison with the true point and the triangle inequality.
+
+\clearpage
+\turn{Five per pulse with a separating coordinate}
+Choose real linear coordinates \((u,b_1,b_2,b_3)\) on \(\RR^4\) such that the \(u_i=u(X_i)\) are distinct in each list. The compact set gives uniform separation. Take
+\begin{align}
+             &\sum_i\lambda_i u_i^j,
+                      &&0\le j<2k,\\
+             &\sum_i\lambda_i b_a(X_i) u_i^j,
+                      &&0\le j<k,\quad 1\le a\le3 .
+\end{align}
+The first group recovers the unordered weights and nodes. For two lists use ordinary polynomial interpolation at the at most \(2k\) points of their union. With those data fixed, the other three groups are invertible Vandermonde systems since the weights are nonzero.
+
+For the differential, vanishing of the first group to first order means
+\[
+       \sum_i \big(\dot\lambda_i p(u_i)+\lambda_i \dot u_i p'(u_i)\big)=0
+                   \quad (\deg p<2k).
+\]
+Values and first derivatives at the distinct points are independent. For example, multiply \(\prod_{j\ne i}(u-u_j)^2\) first by \(u-u_i\) and then by 1 to isolate each coefficient in that order. Hence \(\dot u_i=\dot\lambda_i=0\). The other variations vanish by the same Vandermonde systems. Lemma 5 gives the upper count \(5k\).
+
+\turn{Why fewer can fail}
+An interior patch contains a small sphere \(S^{5k-1}\) of distinctly ordered lists in one chart. A continuous map to \(\RR^{5k-1}\) agrees on some antipodal pair by Borsuk--Ulam \cite{borsuk}. Thus no smaller count works in general. An experiment with completely free exchanges presents a stronger obstruction in Section~\ref{sec:exchanges}.
+
+This is the elementary moment argument behind Prony reconstruction. Its conditioning depends on the geometry of the nodes \cite{prony}. We next dispense with the separating coordinate without using a collection of ordered experiments.
+
+\clearpage

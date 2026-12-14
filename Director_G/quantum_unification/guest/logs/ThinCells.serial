@@ -72,7 +72,7 @@ self-test:
   pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
   pass the system is OPERATIONAL after a verification that passed, and only then
   pass an event the guards refuse leaves the register unchanged
-  note 13 processes ran for 40 timer periods; the timer took the processor back 40 times
+  note 13 processes ran for 29 timer periods; the timer took the processor back 29 times
   pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
   pass a program that yields is resumed where it left off, three times
   pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
@@ -113,11 +113,11 @@ music: no FM synthesiser
   note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
   pass the stop key ends a program that never yields, long before its budget
   pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
-  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 52 timer periods
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 53 timer periods
   pass a program that sleeps 50 ms observes its full deadline and a successful return
-  note key while waiting: None, end Some(Exited(0)), idle 20 of 23 timer periods, 8 calls
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
   pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
-  note stop key while asleep: None, end Some(Stopped), idle 14 of 16 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
   pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
   note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
   pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back

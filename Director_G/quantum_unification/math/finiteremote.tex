@@ -1,0 +1,45 @@
+\section{One remote reference}\label{sec:remote}
+
+Use free terminal Cauchy variables \(q=\psi(T),\ p=\da_t\psi(T)\) to specify a past state. Propagate this pair \emph{back} by the free equation to \(t_0\). Propagate the resulting data forward by the actual equation. Denote the resulting real symplectic map on the pair by \(S_\theta\), suppressing \(h\). The changes \(\phi\mapsto a\phi\) preserve the symplectic form, since the terms containing \(\da_t a\) cancel in the skew pairing.
+
+\turn{The pure input}
+For \(n\in\mathbb Z^3\) put \(\omega_n=2\pi |n|/32\) for \(n\ne0\), and put \(\omega_0=1/2\). Let \(\Omega\) be this multiplier. Take the centered quasifree state with symmetrized free terminal covariance
+\[
+ \begin{pmatrix}C&0\\0&P\end{pmatrix},\qquad
+                  C=(2\Omega)^{-1},\qquad P=\Omega/2 .
+\]
+In a real orthonormal mode basis this is the oscillator vacuum complex structure, with \(C_n P_n=1/4\) for every mode \cite{quasi}. The constant pair has variances \(1,1/4\). Its actual free motion is the shear of a free particle. The choice of width does not add a mass to the equation or supply a zero-mode ground state.
+
+\paragraph{The reference becomes the incoming wave.}
+For every \(g_*\) in the remote aperture the outgoing field there is just \(q(g_*)\). Indeed a causal path from the support of \(U\) reaches only \(|x|<5\) by \(T\). No periodic image enters. By linearity, or transposing the solution operator on smooth tests,
+\begin{equation}
+  M_j=\br{f_j,\psi_{h,V}(T)},\qquad
+  (V,\da_tV)|_T=(C g_*,0).
+  \label{eq:refwave}
+\end{equation}
+The measured fields commute. The symmetrized covariance suffices. A centered classical Gaussian random distribution with these free covariances reproduces the same joint observations.
+
+\clearpage
+\clm{Lemma 3. Approximation from any open reference patch}
+Let \(A=B_5(0)\) and \(D_*\) denote the remote open set. Then
+\[
+             \{(Cg_*)|_A:g_*\in C^\infty_c(D_*;\RR)\}
+               \quad\text{is dense in } L^2(A;\RR).
+\]
+
+\paragraph{Proof.}
+Extend an orthogonal element by zero to a function \(u\in L^2\) on the torus. Then \(u\) and \(Cu\) vanish on \(D_*\). Extend \(Cu\) harmonically to a positive extra coordinate \(s\) by
+\[
+  F_n(s)=\frac{\ee^{-s\omega_n}}{2\omega_n}u_n\quad(n\ne0),
+        \qquad F_0(s)=(1-s/2)u_0 .
+\]
+Thus \(F(0)=Cu\) and \(\da_s F(0)=-u/2\). Both traces are strong \(L^2\) limits, the first even in \(H^1\), by dominated convergence in Fourier series. Extend by zero across a ball in the open patch. Testing against a smooth function supported near that ball and integrating by parts first above \(s=\epsilon\) shows distributional harmonicity across the base. Both boundary terms tend to zero. Interior harmonic regularity and real analyticity propagate the zero set through the connected slab. Hence \(u=0\). This proves density by orthogonality.
+
+\turn{What continuity this supplies}
+Free propagation from data \((q,0)\) is the cosine evolution, with \(L^2\) operator norm at most one. Only data on \(A\) enter the cylinder. To compare two such waves there, extend their terminal displacement difference from \(A\) by zero. Finite propagation and the norm bound give
+\[
+      \|V_1-V_2\|_{L^2(\cC)}\le\sqrt{2}\,\|q_1-q_2\|_{L^2(A)} .
+\]
+One may use smooth approximation for the cut at the boundary. Lemma 2 now controls the errors in every specified \(J_{f_j}\) and its parameter derivatives. There is no bound here on how large a remote test has to be.
+
+\clearpage

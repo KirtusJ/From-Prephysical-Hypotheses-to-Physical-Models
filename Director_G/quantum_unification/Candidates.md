@@ -76,3 +76,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Challenge.** The conformal class fixes null paths and the source-free Maxwell field. Does this make the geometry operationally invisible? For a minimally coupled scalar the rescaling leaves a potential. [Keeping both reflected terms](math/oddrays.tex) lets an exterior covariance recover that potential in the exact visible region. Conversely, an early read misses a whole open region. A [modified preparation](math/weightcut.tex) can make all these cross correlations disappear. Even [global purity](math/badreference.tex) is insufficient.
 
 **Standing.** Retain the construction for tests of inference. It supplies no principle choosing the target. Both the quantum and classical random-field readings explain the stipulated data. The continuum recovery is unstable. The next physical question is what remains with finite data and a scalar carrying its own stress.
+
+## Q8.B • A finite experiment
+
+**Given.** Fix one of the [calibrated states](math/finiteremote.tex) and the scalar equation, a known smooth profile and a compact family of separated spacetime centers with nonvanishing signed weights. Restrict to small changes and keep the number of pulses fixed. Supports can overlap.
+
+**Construction.** [One terminal reference](math/multiplex.tex) and a finite list of real tests encode moments. The outputs are simultaneous correlations. Reading cost counts real expectations. Run cost counts independent preparations. The classical [stress-carrying version](math/stressprobe.tex) has a constrained initial slice and a different preparation. It can use the same tests.
+
+**Challenge.** A nonsingular local derivative can coexist with [two distinct histories giving the same data](math/pulsefold.tex). An altered two-pulse polynomial passes most grid points yet loses rank for coincident first positions. The full construction uses global separation as well as derivative rank. Neither estimate is uniform over preparations or collapsing centers. An unknown preparation capable of reproducing different responses under a fixed measurement design would challenge the interpretation, even if it kept its initial stress fixed.

@@ -1,0 +1,87 @@
+\section{Synthesizing many tests at once}\label{sec:multiplex}
+
+\clm{Theorem 4. Simultaneous polynomial approximation}
+Let \(B_\theta\) be any smooth family on a neighborhood of a compact parameter set with a common compact support inside \(\cC\). Given finitely many real polynomials \(P_j(X)\) and any \(\eps>0\), there are one real reference \(g_*\) and smooth real shell tests \(f_j\) as in \eqref{eq:finitemeasure} with
+\begin{equation}
+   \left\|J_{f_j}(V;\cdot)-\int B_{(\cdot)}P_j\dd t\dd x\right\|_{C^1}
+       <\eps,\qquad V(T)=Cg_*,\quad \da_tV(T)=0 .
+   \label{eq:finapprox}
+\end{equation}
+The norm uses finitely many parameter charts. The reference can be taken nonzero. The theorem concerns the first response. A small \emph{fixed} approximation error will be enough for exact injectivity of nonlinear data.
+
+\turn{Step 1. Local plane waves from one time slice}
+Write \(s=T-t,\ |n|=1,\ u_\pm=n\cdot x\pm s\). Throughout \(\cC\),
+\[
+                    -5<u_-<-1,\qquad 1<u_+<5.
+\]
+The spheres with center \(x\) and radius \(s\) from a compact neighborhood of the support stay in a compact subset of the shell. Use a smooth radial cutoff equal to one on a neighborhood of their union and supported in the shell. In the following constructions multiply every terminal profile by this cutoff.
+
+For terminal velocity data as in Section~\ref{sec:operator}, Kirchhoff's formula gives, with \(f(y)=G'(n\cdot y)\) before cutoff,
+\[
+ W_f(t,x)=\frac{s}{4\pi}\int_{S^2} f(x+s\nu)\dd\nu
+       =\tfrac12\big(G(u_+)-G(u_-)\big).
+\]
+Take \(G(v)=-2F(T+v)\) for \(v\le-1\) and zero for \(v\ge1\), interpolating smoothly. The result is \(F(t+n\cdot x)\) where needed.
+
+\clearpage
+\turn{Displacement data and an endpoint obstruction}
+For free terminal displacement \(q(y)=Q(n\cdot y)\) and zero velocity, differentiate the preceding spherical mean in \(s\). One gets
+\[
+           V(t,x)=\tfrac12\big(Q(u_+)+Q(u_-)\big).
+\]
+Take \(Q(v)=2F(T+v)\) on the negative interval and zero on the positive interval. Thus both kinds of free wave can realize any finite real sum of such plane waves on the specified compact region.
+
+The qualifier on the region matters. Suppose \(W_f=1\) on the \emph{entire} cylinder with \(f\) compactly supported in the open shell. Average over rotations. With \(\bar f\) the radial average and \(0<r<1,\ 2<s<4\), the radial wave formula gives
+\[
+              2r=\int_{s-r}^{s+r} u\bar f(u)\dd u .
+\]
+Differentiate in \(r\) and \(s\). Both endpoint values of \(u\bar f(u)\) have to be 1. The endpoints approach the two edges, contradicting compact support. No adjustment of the cutoff fixes this stronger claim.
+
+\turn{Step 2. What products to request}
+For \(m\ge3\) and a spatial polynomial \(Q\),
+\[
+ D(t^m Q)=\frac{(m-1)(m-2)}2t^m Q-\tfrac12 t^{m+2}\Delta Q.
+\]
+Successive inversion in decreasing spatial degree gives every multiple of \(t^3\) in the range of \(2D\) on polynomials. On the cylinder, approximate \(1/t^3\) uniformly on \([1,3]\) by a polynomial. Hence choose real polynomials \(R_j\) such that \(2D R_j\) approximate \(P_j\) uniformly. This controls both the integrals and their first parameter derivatives by the uniform \(L^1\) bounds on the profiles and those derivatives. It avoids any claim that \(D\) is invertible on all polynomials.
+
+\clearpage
+\turn{Step 3. Spacelike frequencies}
+Use the ordinary phase pairing \(k\cdot X=\omega t+\xi\cdot x\). The powers \((k\cdot X)^d\) with \(|\xi|>|\omega|\) span the homogeneous polynomials of degree \(d\). A functional annihilating them produces a polynomial in \(k\) vanishing on an open set, so all its coefficients vanish. Approximate each power in \(C^2\) on bounded sets by
+\[
+        \left(\frac{\ee^{\im b k\cdot X}-1}{\im b}\right)^d,\qquad b\to0.
+\]
+Take real parts. Every nonzero frequency in this expansion is spacelike, since the differences run along one vector at a time. Constants can be retained. This puts the \(R_j\) within any prescribed \(C^2\) tolerance of real trigonometric sums with the same finite list of frequencies \(k_a\), using zero coefficients as needed. The approximation precedes the next limit.
+
+\turn{Step 4. Split each frequency}
+For carrier size \(L\), choose \(p_a+q_a=k_a\) with both summands null and \(p_{a,0}=aL\) for distinct positive integer labels \(a\). For \(k_a=0\) use \(q_a=-p_a\). Otherwise rotate \(\xi\) to the first spatial axis, put \(b=|\xi|\) and \(u=aL>b\). Set
+\[
+       p_a=(u,x_1,\sqrt{u^2-x_1^2},0),\quad
+       x_1=\frac{2u\omega+b^2-\omega^2}{2b}.
+\]
+The two inequalities \(-u<x_1<u\) follow from
+\[
+           2b(u+x_1)=(b+\omega)(2u+b-\omega),\quad
+ 2b(u-x_1)=(b-\omega)(2u-b-\omega).
+\]
+Direct substitution gives \(|\mathbf q_a|^2=(\omega-u)^2\). Rotate back. These are exact plane waves on the cylinder, with no requirement that their frequencies be periodic on the torus. Step 1 supplies globally smooth periodic data.
+
+\clearpage
+\turn{Step 5. One input for every output}
+Write \(P_a=p_a\cdot X,\ Q_a=q_a\cdot X\) in this step only. If the desired trigonometric sum for \(R_j\) has coefficients \(A_{ja},B_{ja}\) for cosine and sine, choose locally
+\[
+ V=\sum_a\cos P_a,\qquad
+ W_j=2\sum_a\big(A_{ja}\cos Q_a+B_{ja}\sin Q_a\big).
+\]
+Products contain the desired \(P_a+Q_a\) phases with exactly the stated coefficients. Every other term has absolute temporal frequency at least \(L-\max_a|\omega_a|\). This includes the second phase from each matched pair. Consequently
+\[
+       2\int B_\theta D(VW_j)
+             = 2\int B_\theta D(R_j)+e_j(\theta)+O_{C^1}(L^{-N})
+\]
+for each fixed positive integer \(N\), with \(e_j\) from the preceding trigonometric approximation. Indeed move \(D\) to \(B_\theta\) first and integrate the unwanted phases by parts \(N\) times in time. Compact support leaves no endpoint terms. The same bounds apply with one parameter derivative. Constants depend on the finite differences already chosen. Spacelike frequencies also arise in inverse problems based on the light ray transform \cite{loss}. Here the separation of time frequencies lets all the tests share the same illumination.
+
+Use Step 1, then Lemma 3 to approximate the chosen incoming displacement by \(Cg_*\) after fixing \(L\) and every \(f_j\). We need only a finite tolerance, chosen last because the norms of the \(f_j\) enter it. An arbitrarily small nonzero adjustment avoids a zero reference. Splitting the total error budget over these operations proves \eqref{eq:finapprox}.
+
+\paragraph{Price of the construction.}
+The low-frequency coefficients can be large, the carrier size can be large, and continuation from the remote aperture can cost still more. The proof gives no uniform bound on detector norms, bandwidth or repetitions as accuracy or the pulse count increases.
+
+\clearpage

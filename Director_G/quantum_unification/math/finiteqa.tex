@@ -1,0 +1,66 @@
+\section{Checks and limits of the conclusions}\label{sec:fQA}
+
+\turn{Two independent calculations of finite cases}
+An x86-64 UEFI guest of PCP-OS ran the two freestanding C programs below. The host supplied the compiler, emulation and verifier. Shared host faults remain possible. Both results concern the polynomial maps, downstream of the wave calculation. Neither program integrates the Einstein equations.
+
+\paragraph{\texttt{Q8B\_Nodes.c}.}
+The centers are the 81 points of \(\{-1,0,1\}^4\) in the two complex coordinates. For each unordered pair use unit weights and all ten real derivatives, including weight derivatives. The guest uses elimination modulo 10007. The host independently differentiates the real coordinate polynomials and uses exact rational ranks in \texttt{check\_nodes.py}. The counts and ordered rank checksums agree.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Moment in fourth position & Rank 8 & Rank 9 & Rank 10\\
+\midrule
+\(w^3-z^2\) & 0 & 0 & 3240\\
+\(w^3\) & 36 & 288 & 2916\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 324 deficient cases in the second row are exactly those sharing \(w\). Dropping the square term is an adverse control. A modular rank loss alone would not imply rank loss over the reals.
+
+\paragraph{\texttt{Q8B\_Readings.c}.}
+For the fold use \(r=i/100\), \(52\le i\le76\), \(z=j/16\), \(21\le j\le30\), with the parameters of Section~\ref{sec:fold}. Within each \(z\) the zeroth weight is common, and both transverse readings vanish. Scale moment \(d\) after division by the weight by \(25600^d\). Of 250 inputs, 10 are singular and the rest form 120 equal-data pairs. The additional cubic separates all 120. The host calculates centered rational moments and reconstructs the raw moments in \texttt{check\_readings.py}.
+
+\clearpage
+\turn{The time-only control}
+For the same second program, take distinct times \(n/8\), \(11\le n\le20\), amplitudes 1 or 2, and scale moment \(d\) by \(8^d\). The final column uses a separate parity split of binomial weights on consecutive scaled times starting at 11.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\)& Lists & Pairs tied at \(2k\)& Pairs tied at \(2k-1\)& Last difference\\
+\midrule
+1&20&0&90&1\\
+2&180&0&8&6\\
+3&960&0&0&120\\
+4&3360&0&0&5040\\
+\bottomrule
+\end{tabular}
+\end{center}
+The absence of ties in the shortened grid for \(k=3,4\) would have been misleading without the binomial control. The host groups the integer moment tuples directly. The two verifiers also reject 18 altered receipts in total, including changed status, rank data, collision counts and program identifiers. These checks test specific failures. They cannot establish provenance against a compromised host.
+
+\turn{What was checked in Lean}
+The nine modules below contain 53 selected declarations. The source files and the aggregate receipt \texttt{checks/lean.json} identify the precise hypotheses and kernel dependency reports.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{JetRank} proves univariate moment independence for mixed jets through order two in characteristic zero. \texttt{LimitStencil} treats the vanishing of a highest-degree moment when lower ones converge, allowing divergent weights. \texttt{PairPlane} checks the extra moment formula and related identities.
+\item \texttt{TreeFrames} checks the quaternion recursion at one node. \texttt{ProbeStability} transfers lower Lipschitz estimates and bounds fit error.
+\item \texttt{WaveProduct} checks frequency splitting and product identities. \texttt{TailSelection} proves the selection step with the tail estimates assumed. \texttt{PulseAlias} checks the fold and cubic repair. \texttt{PulseCopies} gives scalar inequalities for the mode sum, testing and product states.
+\end{itemize}
+
+\clearpage
+\turn{What remains a written argument}
+The geometric and analytic arguments include propagation, compactness of limiting planes, the dimension count, transversality on the tree bundle, reconstruction in the physical chart, and implementation of the quantum evolution. The separate formal results do not certify these steps. In particular the topology proof gives a lower bound for continuous readouts on the stated families. A finite grid or a test of numerical rank could not give this result.
+
+\turn{What an experiment would have to establish}
+The input state, curvature coupling, spatial aperture, detector weights, times, common profile, number of pulses and amplitude calibration all enter the conclusions. Smooth ideal probes and exact geometric labels are assumptions. No detector dynamics, placement errors or ambient sources are included in the estimation model. The inverse bound \(l\) need not be favorable. The cost of electronic or optical implementation of these functionals is open.
+
+Changing the preparation can eliminate the data. Even a constant classical scalar solves the equation on every background. A remote field with no useful correlation with the incoming field also loses its role. Purity alone does not ensure the required continuation property \cite{Q8}. Calibration of a few marginal variances does not certify the covariance operator.
+
+\turn{Standing in the research program}
+There is a distinction between identifying an allowed history under a specified law and finding a law from which nature's histories follow. The construction controls the former question in an explicit family. The kinetic law contains the family of histories in its coefficients. Full classical coupling tests the constraints, including the probe energy. The quantum experiment treats the geometry as prescribed, with a quantization and a measurement rule already in place.
+
+The two experiments do not give a common dynamical quantum theory of the geometry, matter and readout. The counts establish neither which preparation was actually made nor how one outcome becomes a record. They give a target for comparing proposed theories under stated access conditions.
+
+\clearpage

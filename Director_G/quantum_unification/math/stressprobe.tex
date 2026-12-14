@@ -1,0 +1,103 @@
+\section{A scalar carrying its own stress}\label{sec:stress}
+
+In this section all fields are classical. The following construction answers a consistency question. Can the finite count be attained when the apparatus includes a field that gravitates, with one matter law and initial data satisfying the constraints?
+
+\clm{Theorem 8. A fully coupled realization}
+Fix \(K\), the instruments of Theorem 1 and a sufficiently small range of scales. There is an Einstein--scalar action with positive definite kinetic target, and a two-sign preparation at amplitude \(\delta\), for which the normalized correlations \(M^{\rm cl}_{h,\delta}\) satisfy
+\begin{equation}
+ \frac{M^{\rm cl}_{h,\delta}-M^{\rm cl}_{0,\delta}}{h}
+            = \big(J_{f_j}(V;\theta)\big)_{j=1}^m+
+                           O_{C^1}(h+\delta^2).
+ \label{eq:backbone}
+\end{equation}
+The baseline is independent of the unknown list. Thus the same counts and stability conclusions hold at all sufficiently small nonzero amplitudes and positive scales, with no relative rate constraint. The smallness bounds depend on the fixed tests. At positive amplitude it is the initial list that is recovered, without an assertion that the metric stays exactly conformal.
+
+\turn{What is built into the action}
+Set \(h=z^2\) and use an ordered chart of labels \(s=(z,\lambda_i,X_i)_{i=1}^k\), with one common \(z\). Use all permutations and a slightly enlarged parameter domain around the compact family. Give the selectors their ordinary Euclidean coordinates on this open domain. Distinguish a selector value \(s\) from the dynamical fields \(u\) taking such values. Use the family \(g_s\) of \eqref{eq:finitegeom} with \(h=z^2\).
+
+For \(g_0=t^2\eta\), the covariant Ricci tensor is \(t^{-2}\diag(3,1,1,1)\). It remains positive definite as a bilinear form on a slightly larger compact slab for sufficiently small \(|z|\). All these reference tensors are functions to be used in a fixed target metric. They encode the proposed family.
+
+\clearpage
+\turn{One law and the selector equations}
+Use the map \(\Phi=(X,u)\), where \(X^0\) is a clock and the other coordinates are circle-valued with period 32. Add a free scalar \(Y\). With signature \((-+++)\), use
+\[
+ S=\int\left(\frac{\mathrm{Scal}(g)}{16\pi}
+   -\tfrac12 g^{ab}\big(\cH_{AB}(\Phi)\da_a\Phi^A\da_b\Phi^B
+                       +\da_aY\da_bY\big)\right)\mathrm d\vol_g .
+\]
+For clarity we give the construction from \cite{Q8}, extending the single-metric prescription in \cite{vas}. In target formulas only, evaluate metric operations using \(g_s\) at \(X\). Write \(C_I{}^a{}_{bc}=\da_I\Gamma(g_s)^a{}_{bc}\) for the derivative in a selector direction. Put
+\begin{align*}
+ A_{ab}&=\Ric(g_s)_{ab}/(8\pi),\\
+ b_I^a&=(g_s^{bc} C_I{}^a{}_{bc}-g_s^{ab} C_I{}^c{}_{bc})/(16\pi),\\
+ L_{Ia}&=(g_s)_{ab} b_I^b,\qquad
+ \cH=\begin{pmatrix} A&L^{\mathsf T}\\ L&I+L A^{-1}L^{\mathsf T}\end{pmatrix}.
+\end{align*}
+This is positive definite by completing the square. A spatially lifted coordinate formula descends to the torus. During a spacetime metric variation these functions of \(\Phi\) stay fixed.
+
+At \(Y=0,\ X=\mathrm{id},\ u=s,\ g=g_s\), the trace-reversed Einstein equation is exactly \(\Ric=8\pi A\). The selector equations are
+\[
+        \nabla_a b_I^a=\tfrac12 g_s^{ab}\da_I A_{ab}.
+\]
+They hold by contracting the Palatini variation of the covariant Ricci tensor \cite{carroll}. Conservation of the map stress then gives the four \(X\) equations, since its divergence is the map Euler expression paired with \(\da_b\Phi\) and \(\da_b X^a=\delta_b^a\). This proves the zero-probe assertion. The selectors need not stay constant in the presence of the probe.
+
+\clearpage
+\turn{Exact initial constraints}
+On \(X^0=t_0\) keep the induced spatial metric \(\gamma=t_0^2 I\) and extrinsic curvature of the seed. Keep \(X^i=x^i,\ u=s,\ \nabla_n u=0\) there, with \(n\) the future unit normal. The target has \(L=0\) initially, and its \(X\)-block is diagonal with entries \(a_\mu>0\). The original normal derivatives of the references are \((t_0^{-1},0,0,0)\).
+
+At \(t_0\) prescribe
+\[
+ Y=\delta V/t_0,\qquad p=\nabla_nY=
+        \delta\big((\da_t V)/t_0^2-V/t_0^3\big).
+\]
+Here \(V\) is the fixed free solution of \eqref{eq:refwave}. Set \(v_\mu=\nabla_n X^\mu\) by
+\[
+ v_i=-p\,\da_iY/a_i,\qquad
+ v_0=\left(t_0^{-2}-
+ \frac{p^2+|\mathrm d_{\rm space}Y|_\gamma^2+\sum_i a_i v_i^2}{a_0}\right)^{1/2}.
+\]
+The square root is strictly positive for sufficiently small \(|\delta|\). The change of normal-tangential stress is \(a_i v_i+p\da_iY=0\). Twice the change of normal energy is
+\[
+          a_0(v_0^2-t_0^{-2})+\sum_i a_i v_i^2+p^2+
+                     |\mathrm d_{\rm space}Y|_\gamma^2=0 .
+\]
+These are the sources in the momentum and Hamiltonian constraints. Thus the original spatial geometry obeys both constraints exactly. The change of reference velocities is even and of order \(\delta^2\).
+
+\paragraph{Energy condition.}
+In orthonormal frames of spacetime and of the enlarged target let \(v,w_i\) be the time and spatial derivatives of the fields. The energy density and flux satisfy
+\[
+       \rho=\tfrac12\big(|v|^2+\sum_i|w_i|^2\big),\qquad
+       |j|^2=\sum_i(v\cdot w_i)^2\le \rho^2 .
+\]
+This holds for every observer. Positive kinetic energy here does not guarantee a physically adequate matter spectrum.
+
+\clearpage
+\turn{Smooth dependence on a common slab}
+We spell out how much Cauchy theory is used. Use generalized wave gauge with background connection that of the reference solution \(g_s\) in the computational chart. The contracted difference of connections vanishes on the reference solution. Choose the reference lapse and shift initially and their normal derivatives to impose the gauge. The constraints and stress conservation propagate the gauge by the homogeneous subsidiary equation \cite{fried}. This choice of chart introduces no new term into the physical action.
+
+The reduced metric and wave-map equations have common wave principal part and smooth lower terms. The target remains in a relatively compact coordinate region, using lifts for periodic coordinates and a collar in the selector domain. Write them in first-order symmetric hyperbolic form. Positive spacelike and time margins hold on the reference slab. Local existence, uniqueness and Cauchy stability on the torus \cite{taylor,fried} extend to the fixed slightly enlarged interval by finitely many local steps. Compactness of the parameter set makes the small-data neighborhood uniform.
+
+\paragraph{Derivative reserve.}
+Only smooth dependence in finitely many real parameters at smooth data is required. In the first-order equations take a Sobolev index above \(3/2+2\) for the desired output and reserve at least one extra derivative per parameter differentiation, with two more for differences and evaluation. Subtract the equations for two nearby parameters. The usual linear energy estimate one order lower bounds the difference by the data and coefficient differences. In particular a derivative falling on the background solution in a coefficient difference is paid for by the extra order. Taylor expansion of the coefficients in the difference quotient and the same estimate give convergence to the differentiated equation one further order down. Iteration, starting arbitrarily high, gives every fixed finite order needed here. This uses no differentiability of the flow from a Sobolev space to itself at its lowest regularity.
+
+The map \(X\) stays \(C^1\)-close to the identity in this chart. On the lifted convex slab the difference from identity has Lipschitz constant below one. Periodicity gives injectivity after quotient, and the time collars keep \(X^0=T\) inside its range. Evaluation in the material chart depends smoothly on the parameters, with the same reserve. In particular the clock slice remains spacelike.
+
+\clearpage
+\turn{Two symmetries and a removable normalization}
+Let \(Y_f\) denote \(T Y\) smeared against \(f\) on the material slice \(X^0=T\) in the material spatial coordinates. The equations and initial data imply three facts.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Flipping \(\delta\) negates \(Y_f\) and fixes the geometry and other fields. At \(\delta=0\), its first derivative is \(\br{f,\psi_{h,V}(T)}\), since the probe linearizes to the free minimally coupled equation on \(g_s\). The changing chart gives no first-order term at a zero field.
+\item Reflection in \(z\) and permutation of pulse blocks are target isometries. The family is even in \(z\), the mixed block transforms as a covector in the selector label, and the Euclidean part is invariant. The scalar readings therefore agree under these transformations.
+\item At \(z=0\) the \(X\)-block is independent of the pulse list, all its first selector derivatives vanish and \(L=0\). Constant selectors solve their equations even with the probe present. By uniqueness the other fields and the baseline readings are independent of the list.
+\end{enumerate}
+
+Prepare either sign of \(\delta\) with probability \(1/2\). The covariance is the product \(Y_{f_j}Y_{g_*}\) evaluated at the positive sign. Define
+\[
+ M^{\rm cl}_{h,\delta,j}=\frac{Y_{f_j}Y_{g_*}}{\delta^2\,\br{g_*,Cg_*}}.
+\]
+The denominator uses a strictly positive known quadratic form. Division by \(\delta\) in each factor extends smoothly to zero by integrating its amplitude derivative. At zero, \eqref{eq:refwave} and remoteness give exactly \(M_j\). Thus the normalized difference from \(M_j\) is \(O_{C^1}(\delta^2)\). Subtract the corresponding baseline at \(z=0\). By evenness the remainder has an additional factor \(z^2\), using the mixed derivatives in Taylor's formula. Lemma 2 now proves \eqref{eq:backbone}.
+
+This compares two normalized response maps. A random sign with a fixed classical profile does not reproduce the Gaussian distribution of a quantum field.
+
+\clearpage

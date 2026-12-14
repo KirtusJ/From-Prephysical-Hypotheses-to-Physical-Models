@@ -1,0 +1,69 @@
+\section{How many numbers suffice?}\label{sec:finiteproblem}
+
+Use matter coordinates \(X=(t,x)\) and units \(c=\hbar=G=1\). Write
+\[
+ \eta=-\mathrm dt^2+|\mathrm dx|^2,\quad \Boxw=\da_t^2-\Delta_x,\quad
+ \cC=(1,3)\times B_1(0).
+\]
+Space is the flat coordinate torus of side 32. All balls used below lift to ordinary Euclidean balls. The scalar field is prepared at \(t_0=1/2\), the final time is \(T=5\), and all constructions have a little room beyond both endpoints. We start on a prescribed metric
+\begin{equation}
+ g=a^2\eta,\qquad a=t(1+h t^2 B_\theta),\qquad
+ B_\theta(X)=\sum_{i=1}^k\lambda_i H(X-X_i).
+ \label{eq:finitegeom}
+\end{equation}
+The real shape \(H\in C^\infty_c(\RR^4)\) is known and nonzero. Each translate has compact support in \(\cC\). It can change sign. The distinct centers \(X_i=(c_i,y_i)\) belong to \(\cC\), and each real amplitude \(\lambda_i\) is nonzero. The count \(k\ge1\) and the small positive overall scale \(h\) are known. An unknown \(h\) could be absorbed into all the amplitudes.
+
+\turn{The family}
+Let \(\theta\) be the unordered list of the \(k\) five-tuples. Work on a fixed compact subset \(K\) of this open configuration space. Thus amplitudes are bounded away from zero, centers have positive minimum separation in four dimensions, and the union of the translates stays strictly inside the cylinder. Supports may overlap. We use the distance
+\[
+ d(\theta,\theta')=\min_{\sigma\in\sk}
+ \left(\sum_i\big(|\lambda_i-\lambda'_{\sigma(i)}|^2+
+                    |X_i-X'_{\sigma(i)}|^2\big)\right)^{1/2},
+\]
+with local orderings on each chart. All estimates with a parameter derivative hold on a neighborhood of the compact set.
+
+\clearpage
+\turn{The instrument}
+Use a massless, minimally coupled scalar \(\phi\) and write \(\psi=a\phi\). The measured numbers are
+\begin{equation}
+ M_j=\cov\big(\psi(T,f_j),\psi(T,g_* )\big),\qquad 1\le j\le m.
+ \label{eq:finitemeasure}
+\end{equation}
+Smear against real smooth functions in coordinate volume. The \(f_j\) are supported in \(1<|x|<5\). The common reference \(g_*\) is supported in any chosen nonempty open set a positive distance outside the closed ball of radius 5. We count \(m\) real expectations. In the direct implementation there are \(m+1\) simultaneous field readings per run. The design is fixed before seeing the data.
+
+\clm{Theorem 1. Counts for hidden pulses}
+For every \(K\) as specified, the Gaussian state of Section~\ref{sec:remote} admits such an instrument with \(m=8k-3\). Uniformly for all sufficiently small \(h>0\), there are constants \(0<l\le L<\infty\) such that
+\begin{equation}
+ l h\, d(\theta,\theta')\ \le\ |M(\theta)-M(\theta')|\
+                   \le Lh\, d(\theta,\theta') .
+ \label{eq:finitebi}
+\end{equation}
+If a known linear projection to one real coordinate keeps the centers distinct on \(K\), \(5k\) suffice. This is sharp for \(K\) with interior.
+
+If \(K\) contains the neighborhoods of exchanges specified in Section~\ref{sec:exchanges}, every continuous injective map to \(m\) real numbers requires
+\[
+                m\ \ge\ 8k-3\alpha(k),
+\]
+where \(\alpha(k)\) counts the ones in the binary expansion of \(k\). This includes arbitrary continuous summaries. In particular the count \(8k-3\) is sharp for powers of two on these families.
+
+\paragraph{Quantifiers.}
+The shape, compact set and reference aperture precede the choice of tests. The tests precede the smallness threshold on \(h\). The constants can be extremely unfavorable. No generic placement of \(m\) point detectors is asserted.
+
+\clearpage
+\turn{Two further results}
+\textbf{Backreaction.} Section~\ref{sec:stress} gives one classical Einstein--matter action for the whole family. With the same smearing functions a small classical probe carrying its own stress gives the same counts after a known normalization. This uses a different preparation. At zero probe amplitude the metrics are exactly \eqref{eq:finitegeom}. At nonzero amplitude we recover the labels of nearby exact solutions.
+
+\textbf{Repetitions.} For a fixed pure quantum input, \(N\) independent preparations and a family containing a regular segment, Section~\ref{sec:copies} gives the mean squared error scale
+\[
+                   \min\{1,(Nh^2)^{-1}\}.
+\]
+The lower bound even allows joint quantum measurements on all outgoing scalar fields. This comparison gives no access to the selector fields or metric through another channel.
+
+\turn{Where the argument starts}
+The preceding study \cite{Q8} recovered a conformal factor using a continuum of exterior correlations. It also exhibited severe instability. We restrict the family here, keep the same pure input and design a finite set of field averages. Our estimates concern localization of the parameters of a specified profile. They say nothing about stability on all smooth geometries.
+
+In inverse wave problems a single source can already be very informative. Feizmohammadi and Kian \cite{one} prescribe a source and observe a wave over time. Here only a finite list at one time is used. Reconstruction of point sources by recovering moments from waves also has precedents \cite{dogan,prony}. Our main step on the wave side is a simultaneous approximation result for \emph{one} remote reference. The measurement count then uses known ideas on regular embeddings \cite{bjjm,mm,blz}. We include the arguments needed for derivatives, exchanges and perturbations by the physical evolution.
+
+Sections~\ref{sec:timeonly}--\ref{sec:fold} treat a simpler illumination. They can be read separately after Section~\ref{sec:ordered}. The adverse example there explains why even full local rank is an insufficient check.
+
+\clearpage

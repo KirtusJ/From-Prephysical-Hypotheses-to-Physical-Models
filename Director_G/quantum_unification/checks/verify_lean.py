@@ -73,7 +73,16 @@ modules={
 'CommonProfile':'glue realize',
 'FourierControl':'shells transfer partials',
 'PairWitness':'reversed one_pair rank_loss',
-'PureBridge':'shear inverse complex_structure weighted separate'}
+'PureBridge':'shear inverse complex_structure weighted separate',
+'JetRank':'expand samples values kill identify root_nonzero degree jets',
+'TailSelection':'tail_max choose separation',
+'PulseAlias':'centered_cubic rescue filter projected recover_time fold two_branches monotone_branch collision tilt normalized_difference',
+'TreeFrames':'multiplicative conjugate child_swap recover diagonal pole dimensions',
+'ProbeStability':'perturb unique recovery bank',
+'WaveProduct':'move_box product_jet diagonal split low_cos low_sin cross',
+'PairPlane':'det virtual differentials total_zero degrees',
+'LimitStencil':'annihilator reduce collapse',
+'PulseCopies':'off_diagonal independent advantage testing gaussian'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

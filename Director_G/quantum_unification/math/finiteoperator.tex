@@ -1,0 +1,52 @@
+\section{What the two waves measure}\label{sec:operator}
+
+Neither the null paths of \eqref{eq:finitegeom} nor source-free Maxwell propagation in four dimensions distinguish the conformal factors. The minimally coupled scalar does. Direct differentiation of \(\nabla^a\nabla_a\phi=0\) gives
+\begin{equation}
+      (\Boxw-U)\psi=0,\qquad
+      U=\frac{\Boxw a}{a}
+        =h\,\frac{\Boxw(t^3B_\theta)}{t(1+h t^2B_\theta)}.
+      \label{eq:finU}
+\end{equation}
+Conformal coupling would cancel \(U\) and defeat the experiment.
+
+Choose a real free solution \(V\), \(\Boxw V=0\). Denote by \(\psi_{h,V}\) the solution of \eqref{eq:finU} starting with its Cauchy data. Take one near test \(f\). The second wave \(W_f\) solves
+\[
+ \Boxw W_f=0,\qquad W_f(T)=0,\qquad
+             \da_t W_f(T)=-f .
+\]
+It is a mathematical representation of a field average. No second signal is sent into the system.
+
+\turn{An identity with both terminal signs fixed}
+Multiply \(\Boxw(\psi_{h,V}-V)=U\psi_{h,V}\) by \(W_f\) and integrate on the slab. The past boundary term vanishes. The future boundary term is positive with this choice of final derivative. Hence
+\[
+ \br{f,\psi_{h,V}(T)-V(T)}
+                   =\int W_f U\psi_{h,V}\dd t\dd x .
+\]
+The right side involves only the active cylinder. With \(V=t\), the exact incoming scalar is constant. In that case \(\psi_{h,V}=a\) and the left side vanishes. This is a useful control on the sign and the choice of illumination.
+
+\clearpage
+\clm{Lemma 2. First response}
+For fixed smooth \(V,f\), uniformly in the parameters,
+\begin{align}
+ \br{f,\psi_{h,V}(T)-V(T)}
+     &= h\,J_f(V;\theta)+O_{C^1}(h^2),\label{eq:finJ}\\
+ J_f(V;\theta)&=2\int B_\theta D(VW_f)\dd t\dd x,\\
+             D&=1-t\da_t+\tfrac12 t^2\Boxw.\label{eq:D}
+\end{align}
+
+\paragraph{Proof.}
+Smoothness and compactness bound \(U\) and its parameter derivatives by \(O(h)\) in every fixed spatial Sobolev norm. In Duhamel's formula the free kernel \(\sin(s\sqrt{-\Delta})/\sqrt{-\Delta}\) has \(L^2\) operator norm at most \(|s|\), also on the constant mode. Iteration on a fixed slab gives \(\psi_{h,V}=V+O(h)\) in \(C_tL_x^2\). Differentiating once in \(\theta\) gives the same estimate for the difference, since \(\da_\theta U=O(h)\) in \(L^\infty\). Substitute into the identity on the preceding page. Integration by parts, with \(B_\theta\) compactly supported, gives
+\[
+       \int\Boxw(t^3 B_\theta)\frac{VW_f}{t}
+       =\int B_\theta t^3\Boxw(VW_f/t)=2\int B_\theta D(VW_f).
+\]
+This proves \eqref{eq:finJ}. The estimate holds with any fixed finite number of parameter derivatives by the same reasoning.
+
+\turn{Two equivalent ways of using the first response}
+For free \(V,W\) the integrand satisfies
+\[
+ D(VW)=(t\da_t V-V)(t\da_t W-W)-t^2\nabla V\cdot\nabla W .
+\]
+This makes the constant scalar control transparent. To bound errors, move all derivatives instead to \(B_\theta\). Then \(2D^* B_\theta=\Boxw(t^3 B_\theta)/t\), with derivatives of \(B_\theta\) through order two. This is why approximating \(V\) in the cylinder in \(L^2\) will suffice.
+
+\clearpage

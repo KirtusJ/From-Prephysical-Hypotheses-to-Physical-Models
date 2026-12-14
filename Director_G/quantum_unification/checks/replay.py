@@ -39,6 +39,7 @@ def main():
     ap.add_argument('--delft',type=Path,help='directory with unmodified run1.zip and run2.zip from 4TU')
     a=ap.parse_args()
     sources()
+    run(['checks/studies.py'])
     for file,result in [('short_panel','panel'),('panel40','panel40'),('bell','bell'),('tree','tree'),('stream','stream'),
                         ('random_width','random_width')]:
         run([f'checks/{file}.py'],result)
@@ -66,6 +67,8 @@ def main():
     run(['checks/frontier.py'],'frontier')
     run(['guest/check_energy.py'])
     run(['guest/check_split.py'])
+    run(['guest/check_readings.py'])
+    run(['guest/check_nodes.py'])
     if a.delft:run(['checks/delft.py',str(a.delft.resolve())],'delft')
     else:print('SKIP Delft raw rows. Pass --delft for that comparison.')
     print('PASS selected checks, including serial interpretation. No fresh guest in this step.')
