@@ -1,0 +1,124 @@
+\section{Can the same rules produce an observable conflict with local response tables?}
+\label{sec:bell}
+
+An algebraic resemblance to quantum theory earns little if the available gates never produce a nonclassical observation. We ask this question for two separate binary readings, then ask a different question about two existing experiments. No claim that those laboratories ran the finite circuits is needed or justified.
+
+\subsection{One setting table in one preparation}
+
+Prepare two binary labels jointly, then separate them. Give each party a binary setting, \(x,y\) respectively. Record binary outcomes \(a,b\). Use the score
+\[
+ S=\sum_{x,y=0}^1(-1)^{xy}\mathbb E[(-1)^{a+b}\mid x,y].
+\]
+With uniform settings, \(\Pr(a\oplus b=xy)=1/2+S/8\). If the settings are independent of the complete prior local strategy and there is no communication of the choices, deterministic response tables satisfy at most three of the four equations. Their left sides sum to zero modulo two and their right sides sum to one. Randomization gives the same bound \(S\le 2\).
+
+The grammar admits a common comparison. After preparing the pair, branch each entry into four equal copies by two mixes with blanks. Store the settings on these copies. Apply each local setting in parallel on its designated labels, padding by idles. Retain the settings through the final reading. In either column each setting pair has probability \(1/4\) and the state in each copy starts the same. The classification on this \emph{one} terminal list supplies one count fraction \(\lambda\) for all four conditional laws. No comparison between two schedules is needed for that conclusion. Dependence of the global weight on which table was compiled remains possible. A claim about a setting chosen outside this circuit requires a physical independence argument.
+
+In the count column the pair arriving at the reading can be sampled as a classical variable. Subsequent local mixers act by stochastic splitting on each side. In the wave column the joint state is the normalized complex vector on the paired labels. A local operation is by definition the same matrix on every copy indexed by the distant label. Such operations commute across the split, and summing over the unread side removes any unitary operation there. Thus the laws obey no signalling with a common coefficient. The tensor indexing and this locality restriction are supplied. Raw access to an arbitrary matching after separation could violate the restriction.
+
+For general separated wave measurements represented by Hermitian contractions \(A_0,A_1,B_0,B_1\), the familiar quantum bound \cite{tsirelson} follows by pairing the vectors \(A_0\psi,A_1\psi\) with \((B_0+B_1)\psi,(B_0-B_1)\psi\) in a direct sum. The first pair has squared norm at most two and the second at most four by the parallelogram identity. The real inner product is the score. Convexity covers mixtures of pure inputs. Consequently
+\[
+ S\le 2\lambda+2\sqrt2(1-\lambda).
+\]
+This bound is independent of how expensive the wave operations are. The fixed menu gives a sharper test.
+
+\subsection{The first violation with two fixed readings}
+
+Use the passive sign \(Z\) for setting zero and mix once for setting one. The measured sign in the latter case is \(B^\dagger ZB=X\), the exchange matrix. Thus any count correlation involving a mix vanishes and its score is at most one. In the wave column write the four unnormalized Gaussian entries in order as \(a,b,c,d\), reusing letters locally. Set \(N=2^k\), their total squared norm after \(k\) joint preparation ticks, and write
+\[
+ u=a-d,\quad v=b+c,\quad
+ h=|a+d|^2+|b-c|^2.
+\]
+The numerator of the score and its first estimate are
+\[
+ F=NS=|u|^2-|v|^2+2\operatorname{Re}(\overline u v),\qquad
+ F^2\le 2(2N-h)^2 .
+\]
+Indeed the score matrix is \(Z\otimes(Z+X)+X\otimes(Z-X)\). The indicated quadratic form on \(u,v\) has matrix with rows \((1,1),(1,-1)\), whose square is \(2I\), and \(|u|^2+|v|^2=2N-h\).
+
+\paragraph{Arithmetic obstruction.}
+For \(k\ge1\), \(h=1\) is impossible. Exactly one of the four real integer components of \(a+d,b-c\) would be odd. The same parity pattern holds for \(u,v\), so \(2N-1\) would be one modulo four. It is three. If \(h=0\) then \(d=-a,c=b\) and \(|a|^2+|b|^2=N/2\). Whenever this sum is a multiple of four, both entries have even norm since every odd Gaussian norm is one modulo four. Divide both by \(1+i\) until the sum is one or two. At that point one entry is zero or both have norm one. In either case \(|F|\le2N\), unchanged as a ratio under common scaling. Otherwise \(h\ge2\). Also \(F\equiv N\pmod 2\) by expansion.
+
+This gives the first seven sharp maxima in the table. For \(k=0\) inspect a unit coordinate. For \(1\le k\le6\) take the larger of \(2N\) and the largest even integer at most \(\sqrt2(2N-2)\). The latter bound is attained whenever it exceeds \(2N\), as the displayed witnesses and the denominator descent show. This argument makes no assertion of attainment at higher levels.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrl}
+\hline
+\(k\)&vectors&\(F_{\max}\)&\(S_{\max}\)&one witness when \(S>2\)\\
+\hline
+0&16&1&1&\\
+1&112&4&2&\\
+2&1,136&8&2&\\
+3&9,328&18&\(9/4\)&\((2,1,1,-1-i)\)\\
+4&74,864&42&\(21/8\)&\((3,1,1,-2+i)\)\\
+5&599,152&86&\(43/16\)&\((-3-2i,-2-i,-1,3+2i)\)\\
+6&4,793,456&178&\(89/32\)&\((-5-3i,-2-i,-2-i,4+2i)\)\\
+\hline
+\end{tabular}
+\end{center}
+
+Each vector denotes a numerator over \((1+i)^k\). At \(k=1\) use \((1,0,0,-1)\), and multiply by \(1+i\) for \(k=2\). The comparison in \texttt{checks/bell.py} counts signed coordinates, retaining phases and duplicates of rays. A separate one-coordinate convolution verifies the number of integer vectors. Exactly 64 vectors first violate at \(k=3\). The program independently compiles preparation steps and evaluates the local reads for the maximizing examples. For the first displayed witness the normalized count numerators before settings are \((4,1,1,2)\) over eight. Its mixture violates precisely for \(\lambda<1/7\). For the four-tick example the compiler gives count score zero and violation for \(\lambda<5/21\). Count histories depend on the compiler. A reduced wave denominator in isolation does not specify them. For the wider connection between nonclassical states and fixed Pauli tests see Howard \cite{howard}.
+
+\paragraph{Scope.}
+This exact onset concerns joint preparation from a basis vector on four labels with no hidden ancilla, the binary tensor assignment, these two reads, no filtering, and a common coefficient. The conclusion excludes local response tables with independent choices in the ideal test. It supplies neither a physical separation of those labels nor an explanation of why a particular record is experienced.
+
+\subsection{A retrospective contact with the Delft data}
+\label{sec:delft}
+
+We use two pre-existing event-ready electron-spin experiments \cite{delft1,delft2} as a challenge to the interpretation of a mixture. They used different apparatus from the proposed grammar. The question is conditional. If the count sector physically implements a local response and the wave sector a separated quantum response, which mixture statements could be exposed to these observations?
+
+\paragraph{Measurement and inclusion.}
+The unit is one accepted trial. We used the two public data deposits \cite{data1,data2} and the time cuts in their examples. The deposits, outcomes, a previous decoder and published results were accessible before this analysis. The reconstruction in \texttt{checks/delft.py} starts at the deposited rows. It cannot audit events omitted from the deposits or the independence of the physical setting generators. We check the pair of herald windows separately by detector and period, the validity markers and excitation flags. We keep both signs of the readout. The code gives every interval with integer endpoints. No additional outcome cut is made. The same-detector herald \(j=1\) changes the game to \(a\oplus b=x(y\oplus j)\). Omitting that change gives only 213 wins in the second run.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+&First&Second\\
+\hline
+Deposited rows&4,746&3,918\\
+Herald window&361&446\\
+Valid markers&248&302\\
+Accepted&245&300\\
+Wins, different detectors&196/245&179/228\\
+Wins, same detector&excluded&58/72\\
+All wins&196&237\\
+Cell-normalized \(S\)&2.42250&2.34643\\
+\hline
+\end{tabular}\end{center}
+The last line first averages each signed setting cell within a herald type, then weights the type by its trial count. The tail calculation uses the wins directly, so it need not give \(S=8K/n-4\) for that line. The integer count reconstructions agree with the reported game results. This agreement checks decoding rather than physical independence.
+
+\paragraph{Two distinct null hypotheses.}
+Suppose, first, that on each accepted trial, conditional on every preceding accepted history and relevant herald, the wave fraction is at most \(\gamma\). Assume fair independent choices conditional on all strategy information, or an additive allowance \(\epsilon\) in the win cap. For example a conditional total variation bound \(\epsilon\) on the joint strategy and settings relative to the same strategy with independent uniform settings suffices by contraction. Eligibility must respect that law. Then the conditional win probability is bounded by
+\[
+ b=\tfrac34+\gamma(\sqrt2-1)/4+\epsilon.
+\]
+For fixed \(n\) and \(b\le1\) the upper tail of the number of wins \(K\) is at most \(T(b)=\Pr(\operatorname{Bin}(n,b)\ge K_{\rm obs})\). Given the past, realize each win with a fresh uniform threshold at its conditional probability. The same uniforms thresholded at \(b\) give pathwise domination. Equivalently one can induct on the remaining number of wins \cite{elkouss}. The argument allows memory. A cap on the average guessed after seeing the outcomes, or a data-dependent choice of the horizon, needs different treatment.
+
+Second, suppose only the \emph{complete} record is mixed with count coefficient \(\lambda\). If the count endpoint satisfies the local cap throughout, an upper bound on this tail is
+\[
+ \lambda T(3/4+\epsilon)+(1-\lambda).
+\]
+We allow arbitrary success at the other endpoint in this conservative comparison. It would be incorrect to substitute \(1-\lambda\) for the per-trial cap \(\gamma\) without further argument. Earlier wins can change the conditional mixture.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\hline
+Run&\(\epsilon\)&local tail&trial \(\gamma\)&history \(\lambda\)\\
+\hline
+First&0&0.039078&0.0317633&0.98863\\
+First&\(3.2400\,10^{-5}\)&0.039175&0.0314504&0.98873\\
+First&0.005&0.056606&--&--\\
+Second&0&0.060575&--&--\\
+Second&\(3.2400\,10^{-5}\)&0.060728&--&--\\
+Second&0.005&0.088104&--&--\\
+Both, hypothetical&0&0.008407&0.1346814&0.95805\\
+Both, hypothetical&\(3.2400\,10^{-5}\)&0.008446&0.1343685&0.95809\\
+Both, hypothetical&0.005&0.016773&0.0863971&0.96621\\
+\hline
+\end{tabular}
+\end{center}
+
+For orientation the last two columns use a tail reference of 0.05. The trial column is the largest wave cap on a \(10^{-7}\) grid whose upper reference tail stays below 0.05. The history column is the rounded boundary \((1-0.05)/(1-T)\) \emph{above} which the whole-record bound falls below 0.05. A dash means the local tail is already too large. Computations use rational arithmetic, rounding the quantum cap upward at \(10^{-16}\) precision in \(\sqrt2\). The smaller positive allowance reproduces \(3(\tau+\tau^2)\) with \(\tau=1.08\,10^{-5}\) from the deposited analysis examples. The larger is an imposed sensitivity case. Neither number is a measurement of a background influence by our model.
+
+The pooled calculation supposes one common eligible horizon with valid conditional caps across both runs. The published analysis discusses several ways of combining results \cite{delft2}. We have not established all design, stopping and cross-run assumptions independently. This is a retrospective exploration with multiple choices and no new confirmatory coverage claim. In particular the second run in isolation need not cross the chosen reference. For a different scale and platform, Storz and collaborators report \(S=2.0747\pm0.0033\) in a superconducting-circuit test with more than a million trials \cite{storz}. We inspected that report, without reconstructing its raw trial log. Strong evidence against a local endpoint under laboratory assumptions leaves open both the microscopic grammar and the origin of the quantum law.

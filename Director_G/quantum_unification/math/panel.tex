@@ -1,0 +1,63 @@
+\section{An explicit finite circuit and the price of calibration}
+\label{sec:panel}
+
+Can the tagged-route argument determine a nontrivial probability without appeals to unlimited apparatus? Here is an example with an exact finite certificate. The numerical magnitude of the error budget helps distinguish algebraic possibility from feasibility of a laboratory test.
+
+\subsection{Three ticks, a marker, and a joint test}
+
+Write \(g_0=1+s\) and \(d_0=1+t\) in the raw polynomial system. Split a source into two, then split its second output and leave its first idle. This gives \((g_0,1,1)\). Mix the first two and leave the third idle. Call this circuit \(C\) and write its row as
+\[
+ (A,B,G)=(2+s,\ 1+s+t,\ 1+s).
+\]
+The count and wave predictions for its three labels are \((3,3,2)/8\) and \((5,1,2)/8\). Apply the double marker \(D\) to each branch. The six raw entries in order are
+\[
+ (2A,d_0 A, 2B,d_0 B, 2G,d_0 G).
+\]
+Use \(+\) for the factor 2 and \(-\) for the factor \(d_0\). Denote the corresponding readings by \(p_{j\pm}\) and write \(d_C=\sum_j p_{j-}\). With the specific finite extensions below, the probabilities at tick three must satisfy
+\begin{equation}
+ p_C(A)=\frac{5-4d_C}{8},\qquad
+ p_C(B)=\frac{1+4d_C}{8},\qquad
+ p_C(G)=\frac14 .
+ \label{eq:short}
+\end{equation}
+This is conditional on each permitted choice of continuation leaving the meaning of the earlier probabilities intact. No equality of different preparations with the same evaluated complex vector is used.
+
+\paragraph{Algebra.}
+Use the scaled probe notation of Section~\ref{sec:routes}. Write \(H_\pm\) for the probes rooted at \(2G,d_0G\). For either sign, the idle comparison on the corresponding \(A\) and \(B\) roots gives
+\[
+ H_\pm(A)=2p_{A\pm},\qquad H_\pm(B)=2p_{B\pm}
+\]
+by equality of the commutative products. The mixer on \(G,1\) and the idle comparison give
+\(p_{A\pm}+p_{B\pm}=3p_{G\pm}\). Therefore \(p_{G+}+p_{G-}=1/4\) and \(4p_{G-}=d_C\).
+
+Only one special third difference is needed per sign. The identity \(J(1,1,s)=0\), with \(H_\pm(s)=p_{G\pm}\) and \(H_\pm(1+s)=2p_{G\pm}\), gives
+\[
+ 2p_{A\pm}=H_\pm(2)+p_{G\pm}.
+\]
+Finally \(H_+(2)+H_+(d_0)=4p_{G+}\) and \(H_+(d_0)=H_-(2)\), again by equality of raw entries. Add the two equations for \(A\) to obtain (\ref{eq:short}) by block conservation. Every input to this proof has a finite preparation.
+
+\paragraph{Reproducible construction.}
+The program \texttt{checks/short\_panel.py} expands the two required linear identities in formal unknown readings, indexed by the actual raw polynomials. It uses rational coefficients. In particular it does not replace those unknowns by probabilities calculated from the squared law to prove the identities. The signed coefficients for the first and third equations of (\ref{eq:short}), after multiplying by 8, are stored with the 30 tests in \texttt{checks/panel.json}. In that file a root index is zero-based, followed by operation, first and second multiplier, and the two signed coefficients. A missing second input is recorded as zero. The equation for a mixer is \(H(u+v)+H(u+tv)-2H(u)-2H(v)\), for an idle test it is \(H(u+su)-2H(u)\), and for a mark \(m\) it is \(H(mu)-H(u)\).
+
+The circuit uses 25 separate split references. At the six roots it needs \(3,3,3,3,51,49\) selected copies. A depth-six binary fan leaves the unused children on idle wires. Every selected copy has the original probability divided by 64. Two butterfly ticks implement the required multipliers with four positions per occurrence. The scale for the pre-comparison readings is \(64\cdot4=256\). Counting every idle label, the final comparison tick uses 338 labels and 49 active pairs. The full experiment uses 14 ticks, including the original five. Applying extra marks, distributing the controls, and preparing the blank supply are separate resources. The replay traces the actual raw polynomials, checks the selected and reference entries, tests normalization and group totals for both endpoint laws and rejects changed coefficients.
+
+\subsection{A deliberately conservative perturbation estimate}
+
+Keep the raw grammar, exact blank and marking behavior and ordinary normalization. For every tested occurrence allow discrepancy at most \(\epsilon\) between exactly equal entries within one stage, and at most \(\epsilon\) in each pair or idle total across a tick. These are absolute probability errors. Use one designated representative of each raw entry just before the comparison marks. For the six roots choose the designated one-source probes. Their scaled readings differ from the corresponding marker readings by at most \(510\epsilon\). Indeed a split with a blank gives a child within \(\epsilon\) of half the input. Eight successive splits and scaling by 256 give \(256(1+1/2+\cdots+1/2^7)\epsilon\).
+
+A reference child differs from half its actual input by at most \(\epsilon\), and the actual input and representative differ by at most \(\epsilon\). Any output compared to that child is therefore within \(5\epsilon/2\) of half the representative. For the mixer equation this gives an error at most \(512(5+1+2)\epsilon=4096\epsilon\), counting both outputs, block and inputs. An idle test costs \(512(5/2+1+1)\epsilon=2304\epsilon\). For a mark, compare the marked input and the corresponding untouched reference input immediately before the split. Including their two representative errors costs at most \(3\cdot256\epsilon\).
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+Equation & Mixer & Idle & Marks & Roots & Final bound divided by \(\epsilon\)\\
+\hline
+\(A\) &35&18&32&22&\(27580.5\)\\
+\(G\) &2&8&0&20&\(4605\)\\
+\hline
+\end{tabular}
+\end{center}
+The first four numeric columns are sums of absolute coefficients. Multiply by the corresponding error costs, divide by 8, and add \(2\epsilon\) for the two marker ticks when returning to the earlier marginal. This proves the final column for the absolute errors in (\ref{eq:short}) at the actual value of \(d_C\). Using the separate \(d\) adds \(\sigma/2\) for label \(A\). A uniform error of \(10^{-5}\) already makes the first bound exceed the ideal \(1/4\) separation. This is a sufficient error estimate. It neither establishes that such control is required nor reports a measured accuracy.
+
+\paragraph{Formal scope.}
+\texttt{Cross.lean}, \texttt{MarkedSums.lean}, \texttt{RouteMixture.lean} and \texttt{FinitePanels.lean} give the general algebraic implication under the stated normalized columns and simultaneous comparison premises. Each finite set of requested tests may have its own two reading functions. The code uses the filter of increasingly inclusive finite sets, with no hypothesis of convergence. It proves the mixture conclusion and the separate marker and independence identities. The compilation of arbitrary probe sets to a physical circuit, the resource counts and the error estimate are outside those formal statements. The 338-label replay is one explicit arithmetic instance.

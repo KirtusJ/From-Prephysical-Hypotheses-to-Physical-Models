@@ -1,0 +1,70 @@
+\section{An exact transition between three and four labels}
+\label{sec:four}
+
+There is a smaller exact experiment than either of the preceding arguments might suggest. It does not require independent systems. The crucial freedom is to mix two labels even when the apparatus is at its finest arithmetic resolution, provided the output is still representable there. The common layer count can increase while the reduced denominator does not.
+
+\paragraph{Theorem 4.}
+Fix \(m\ge4\) and \(K\ge0\). On \(X_K(m)\) assume the whole-vector response, permutation and quarter-turn symmetries of Section~\ref{sec:finite}. Impose exact block conservation just for single pairs whenever both endpoints are in \(X_K(m)\). Then on \emph{every} state in the apparatus,
+\[
+ p_j(x)=b+(1-mb)|x_j|^2 .
+\]
+There are no unused slots required, no independent copies and no regularity assumption. At \(m=3\) there is a covariant response on all levels simultaneously, conserving blocks exactly with perfect support and basis calibration, at total variation distance \(1/4\) from the squared law on a state of level three.
+
+\paragraph{Proof for four or more labels.}
+Write \(g=1+i\) here. Let \(E_j(x)\) be the difference from the displayed prediction. It has sum zero and inherits the symmetries and block conservation. Work by induction on \(k\le K\), writing \(x=z/g^k\) with integral \(z\). At level zero calibration and symmetry suffice. For \(k\ge1\), call a numerator odd if its squared norm is odd. This is equivalent to nondivisibility by \(g\). The number of odds is even.
+
+If two odd numerators are rotated to agree modulo 2, mixing them replaces both by even numerators at the same level. Pair off all odds in this way. The final list reduces to level \(k-1\), where the differences vanish. Consequently every initially even slot has zero difference, since it can be left untouched. Also \emph{any} two initially odd slots have differences summing to zero, since they can be paired together. With at least four odd slots, use three such pair sums for any triangle of odd labels. All differences are zero.
+
+Only two odd slots remain to consider. For \(k=1\) these are both units, hence have equal response. For \(k\ge2\), an odd norm is \(1\bmod4\). An even numerator is either exactly divisible by \(g\) once, of norm \(2\bmod4\), or divisible by \(g^2\), of norm \(0\bmod4\). Since the total is \(2^k\), an odd number of the other slots have exact exponent one.
+
+Whenever two such slots are available, align their quotients by \(g\) modulo 2 and mix. Both become divisible by \(g^2\), without touching either original odd slot. Continue until precisely one slot of exponent one remains. Since \(m\ge4\), there is another even slot divisible by \(g^2\), possibly zero. Mix these two. Both results are odd. There are now four odds, with the original two still spectators. The previous case proves both original differences zero. This closes the induction.
+
+\paragraph{The three-label construction.}
+There is a stronger version of the exception. The probability of each label can depend \emph{only on its own squared modulus}, with no reference to the other entries, even for spectator comparisons over arbitrarily many layers. Let \(f(0)=0,\ f(1)=1\) and define
+\[
+ r_0=0,\qquad r_{d+1}=(1-r_d)/2,\qquad
+ f(a/2^d)=r_d \quad(0<a<2^d,\ a\ \text{odd}).
+\]
+Thus \(r_d=(1-(-1/2)^d)/3\) and \(1/4\le r_d\le1/2\) for \(d\ge1\). Take \(p_i=f(|x_i|^2)\).
+
+Use the \emph{least} level of a three-label row. Level zero is a calibrated basis input. At level one the two odd numerators are units and the other is zero. For \(k\ge2\) there are exactly two odds. The remaining norm is \(2\bmod 4\), so the three reduced denominator exponents are \(k,k,k-1\) up to permutation. Their assigned probabilities sum to \(2r_k+r_{k-1}=1\). This proves normalization and exact support in all cases. Individual squared moduli are unchanged on spectators. Their probabilities therefore stay fixed, and normalization gives pair conservation. This works for every comparison preserving a spectator's mass within the allowed state set. Smoothness in that mass would be a significant extra premise.
+
+For \(z=(2+i,1,1+i)\) at \(k=3\), the rule gives \((3/8,3/8,1/4)\) whereas squaring gives \((5/8,1/8,1/4)\). This proves the claimed discrepancy. At \(m=2\) a least positive level can only be one by the same modulo-four calculation, so the perfectly calibrated law is forced there too. Three is exceptional.
+
+\paragraph{Operational consequence.}
+A demand for consistency when a fourth blank output is made available would already exclude the exceptional law on three labels. That demand is a separate physical input. An arbitrary three-dimensional laboratory qutrit can have controls outside this gate language. The exception concerns this exact arithmetic and these admissible comparisons. The whole-vector premise rules out devices whose retained preparation histories affect the output at fixed vector. In particular one must account for such hidden memory before applying this result to a physical readout.
+
+\paragraph{Formal scope.}
+The proof file \texttt{FourLabels.lean} uses normalized readings on legal rows of signed integer pairs. It requires common basis responses, equality on the first two-unit split, agreement under changing a denominator representation by \(g\), and spectator agreement under an integral pair move with an optional quarter turn on the second input. Full permutation and phase covariance imply these symmetry requirements. The formal conclusion is an equality of real numbers and does not need positivity. The derivation of the prescribed comparisons from a physical laboratory is a separate problem.
+The file \texttt{ThreeLabels.lean} proves the alternative's normalization on every legal triple, support, agreement at equal squared mass across representations, and the explicit discrepancy. In contrast with the rational real sphere colorings of Godsil and Zaks \cite{color}, the coordinates here are complex dyadics and the competing response has real probabilities. This conclusion neither proves nor refutes a general theorem on all projectors of a Hilbert space.
+
+\subsection{One added output and a sharp finite test}
+
+Let \(x=(2+i,1,1+i,0)/g^3\). Mix only its last two slots to obtain \(y=(2+i,1,1,1)/g^3\). Denote the probabilities of the first two labels before mixing by \(a,b\), and all the final probabilities by \(a',b',c',d'\). If padding the exceptional three-label response changes the probabilities by at most \(\delta\) in total variation, then
+\[
+ 3/8-b\le\delta,\qquad 3/4-(a+b)\le\delta .
+\]
+Suppose each of those events loses at most \(\eta\) under the mix and \(b'-c', b'-d'\le\kappa\). Normalization yields
+\[
+ 3/2-3(\eta+\delta)
+ \le (a'+b')+2b'\le1+2\kappa,\qquad
+ \eta+\delta+\tfrac23\kappa\ge\tfrac16 .
+\]
+Only these one-sided comparisons matter. In particular perfect padding and perfect equal-output symmetry force a conflict of at least \(1/6\) in the block test. This lower bound applies to the specified rival. The squared law gives the first two probabilities \(5/8,1/8\) in both settings. It changes no spectator. A device that refuses to carry a three-slot calibration over to four slots can evade the interpretation. The observed events must be defined with the same loss handling, and individual trials are not bounds on probabilities. The real inequality and endpoint arithmetic are checked in \texttt{BlankTrade.lean}.
+
+\paragraph{Attainment on the entire level-three apparatus.}
+For any \(x\in X_3(4)\) let the masses be the squared integer norms in units of \(1/8\). In units of \(1/24\) assign three times each mass, except for the following two sorted patterns. Retain the label correspondence.
+\[
+\begin{array}{c|rrrr}
+ \text{masses}&0&1&2&5\\
+ \text{weights}&0&9&6&9\\ \hline
+ \text{masses}&1&1&1&5\\
+ \text{weights}&5&5&5&9
+\end{array}
+\]
+These are the only patterns containing 5. Every state with a zero slot agrees exactly with the exceptional three-slot calibration. For example the other possible padded mass patterns are \((0,0,0,8),(0,0,4,4),(0,2,2,4)\). A union of blocks can distinguish the two assignments on the displayed mix by \(4/24\).
+
+To prove the upper bound, each active pair has even total mass, since the sum and difference must be divisible by \(g\). For total 0, 4 or 8 in either part of a partition into two pairs no five occurs. For the remaining split the two groups have masses \(2,6\). The mass-2 part is either \((0,2)\) or \((1,1)\), carrying total weight 6 or 10. This suffices when both pairs mix. When only the mass-6 pair mixes, its two spectators in the mass-2 group are unchanged or they change together in the same direction, with total shift at most 4. When only the mass-2 pair mixes, the other group is either \((2,4)\) with constant weights, or \((1,5)\) with the 5-weight unchanged and the 1-weight changing by at most 4. This proves the sharp \(1/6\) defect on this finite set. Extending the same tradeoff to every level is a different question.
+
+\paragraph{Executable check.}
+An x86-64 PCP-OS guest tested all 9,328 signed integer rows of squared norm 8. It tried every nonempty matching with all four relative quarter turns per gate. Of 671,616 proposed moves, 294,912 left the specified arithmetic level. Of the 125,568 valid single and 251,136 double moves, 196,608 attained the bound and 180,096 had zero defect. Multiplicities count settings, not distinct probability vectors. A second implementation computed matching counts by grouping mass patterns on the host. Both programs share the proposed rule, host and calibration assumptions. This is a finite arithmetic check, with no laboratory trial implied.

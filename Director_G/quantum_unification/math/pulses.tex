@@ -1,0 +1,106 @@
+\section{Returning to Paper 05 with a finite control budget}
+\label{sec:pulses}
+
+Can the restricted gates do the job for which the earlier paper allowed arbitrary qutrit measurements? There are two questions. One concerns the amount of information transmitted at the boundary, the other the control required to realize each operation. We keep the original message contract \cite{articles}. Classical shared randomness is independent of both settings. There is no prior shared entanglement. The simulator can be selected for a known table. We count the dimension of the information-bearing message, and separately the mixer layers used on the qutrit. A physical controller or a timing trace retaining the row would change the answer.
+
+\subsection{The table and a projective decoder}
+
+The eight sender choices are \(r=\pm e_j\) on four formal axes. The 28 receiver choices \(v\in\{0,\pm1\}^4\) have \(k=2\) or \(3\) nonzero entries with first nonzero positive. Denote the 12 and 16 choices by \(V_2,V_3\). Define
+\[
+ Z_{rv}=\frac{r\cdot v}{\sqrt k},\qquad
+ \beta_k(C)=\frac{\sum_r\sum_{v\in V_k}(r\cdot v)C_{rv}}{2k|V_k|},
+ \qquad S(C)=\frac{3\beta_2(C)+\beta_3(C)}{4},
+\]
+where the sum runs over all eight rows and the indicated columns, and \(C_{rv}\) is the conditional mean sign. Paper 05 proves the three-symbol ceiling \(S\le2/3\). For example, at a fixed coin seed, if a symbol distinguishes the two signs on \(b\) axes, its contribution to \(384S\) is at most \(48+14b\) by summing the absolute column imbalances. At most eight such distinctions exist across all three symbols. This gives \(144+112=256\), as required. Its appendix treats qubits and shared mixtures as well.
+
+Take the paper's preparations, the signed eigenvectors of \(D=(X_{01},Y_{01},Z_{02},Z_{12})\), with each Pauli matrix zero outside the indicated pair. These take at most one mixer tick. Let the receiver make at most \(h\) mixer layers on three labels, followed by a coordinate read and a binary response. No coherent extra label is allowed. Each deterministic nonconstant response singles out one projector \(P_z\) or its complement. The available rays are precisely those with a Gaussian numerator \(z=(a,b,c)\) of total norm \(N=2^h\), by applying the inverse synthesis and allowing common factors. Randomized responses are convex combinations and constants give zero signed score. In the squared law the maximum contribution of column \(v\) is
+\[
+ \frac2N\max_z\left|v\cdot
+ (2\operatorname{Re}\bar a b,\ 2\operatorname{Im}\bar a b,\
+ |a|^2-|c|^2,\ |b|^2-|c|^2)\right|.
+\]
+Indeed, the difference between the two preparation projectors on each axis is exactly \(D_j\), and the sign observable may be chosen as either sign of \(2P_z-I\). The absolute values can be optimized separately because a different read is allowed for each column. Thus both block maxima are simultaneously achievable.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\hline
+Decoder layers \(h\)&Rays&\(\beta_2\)&\(\beta_3\)&\(S\)\\
+\hline
+0&3&\(11/24\)&\(5/12\)&\(43/96\)\\
+1&15&\(17/24\)&\(1/2\)&\(21/32\)\\
+2&63&\(17/24\)&\(1/2\)&\(21/32\)\\
+3&255&\(17/24\)&\(49/96\)&\(253/384\)\\
+4&1,023&\(35/48\)&\(37/64\)&\(177/256\)\\
+5&4,095&\(47/64\)&\(223/384\)&\(1069/1536\)\\
+6&16,383&\(145/192\)&\(153/256\)&\(733/1024\)\\
+\hline
+\end{tabular}\end{center}
+
+Averaging the maximizing strategies over the 384 signed permutations of the four axes gives table \(\beta_k(r\cdot v)\). Canonicalize each transformed column by its first nonzero sign and transform the output by that sign. On a zero cell, reflecting the axes in the column's support reverses the output multiplier while preserving the input pair after canonicalization. Nonzero cells form signed orbits. This procedure preserves both signed block sums.
+
+\paragraph{What four layers mean.}
+Four are necessary and sufficient to beat the trit score with this fixed encoder and the stated detector class. Four also suffice for the ideal \(Z\) with free classical coins. Attenuate each block toward a fair sign by the factor \(1/(\sqrt{k}\,\beta_k)\le1\). Only the upper construction is claimed over general encoders. For example changing the four ordered preparation pairs to
+\[
+ (e_0,e_1),\quad (e_0,e_2),\quad (e_1,e_2),\quad
+ ((e_1+e_2)/\sqrt{2},(e_1-e_2)/\sqrt{2})
+\]
+already permits a score of \(173/256>2/3\) at depth three. We retain this adverse check to delimit the statement.
+
+\paragraph{What changes under the alternative.}
+Its block maxima for \emph{these original preparations} never improve beyond layer one. To see why, write \(d_j\) for the difference of the probabilities of a single ray on the two preparations of axis \(j\). For a least level \(h\ge2\) two numerators are odd and the remaining mass has least level \(h-1\). If \(c\) is odd in norm, one of \(a,b\) is even. The \(X\) and \(Y\) differences vanish, since all four overlaps have odd numerators at level \(h+1\). At most one of the last two differences is nonzero, of magnitude \(2^{-h}\). Otherwise \(a,b\) are odd in norm and \(d_3=d_4=r_h-r_{h-1}\). One of the \(X,Y\) pairs has both sum and difference of norm two modulo four, so its difference vanishes. The other difference has magnitude at most \(1-r_{h-1}\) by normalization with the spectator. Since \(r_{h-1}\ge2^{-h}\), this vector of differences is in the convex hull of zero, the signed first two axes and \(\pm(0,0,1,1)\). All these extremes are available with signs by level one. The case of odd \(c\) uses the two signed last axes, already available at level zero. Thus no signed column support increases. The coloring of Section~\ref{sec:tree} explains the more general trit bound without needing this calculation.
+
+\subsection{How much arbitrary table error can a trit correct?}
+
+There is a useful improvement on singling out two of the eight rows. Require one fixed randomized three-symbol encoder for eight inputs. For \emph{every} prescribed column of eight means in \([-\rho,\rho]^8\), a receiver knowing the coins must be able to give those means. The sharp radius for this task is
+\[
+                         \rho=\frac{139}{329}.
+\]
+
+\paragraph{Reduction to small rational comparisons.}
+Condition on the public coins, making any local encoding randomness public for an upper bound. A deterministic encoder partitions the rows into at most three classes. The receiver may assign each class an arbitrary mean in \([-1,1]\). For a test direction \(y\) the support of the resulting set is the expected sum over classes \(B\) of \(|\sum_{i\in B}y_i|\). This follows by choosing each class sign. The set is compact and convex as a sum of finitely many scaled boxes. By separation it contains the required cube precisely when this support is at least \(\rho\|y\|_1\) in every direction \cite{convex}.
+
+Refining a partition cannot shrink any support, so require three nonempty classes. A uniform random permutation of the rows preserves a guaranteed cube. It suffices to consider a mixture of the five sorted class sizes \(T\). By permutation symmetry and convexity we may average the positive and negative components separately, keeping their total masses fixed. On \(\|y\|_1=1\) take \(j\) positive positions of size \(p/j\) and \(8-j\) negative positions of magnitude \((1-p)/(8-j)\), allowing endpoints and ties. Sign reversal gives \(1\le j\le4\). One-sign directions have support one. For type \(T\) the support is
+\[
+ H_T(j,p)=\sum_{b\in T}\sum_{i=0}^b
+ \frac{\binom ji\binom{8-j}{b-i}}{\binom8b}
+ \left|\frac{ip}{j}-\frac{(b-i)(1-p)}{8-j}\right|,
+\]
+counting repeated class sizes. Minima for any fixed mixture occur at an endpoint or a breakpoint
+\(p=(b-i)j/((b-i)j+i(8-j))\).
+
+Use type \((1,3,4)\) with probability \(20/47\) and \((2,3,3)\) otherwise. At \(j=1,2,3,4\) the minima are respectively
+\[
+ 571/940,\qquad1467/3290,\qquad139/329,\qquad139/329
+\]
+at \(p=3/10,2/5,6/11,1/2\). For the opposite inequality average the directions \((3,6/11)\) and \((4,1/2)\) with weights \(22/47,25/47\). In the order \(116,125,134,224,233\) of the five size types the supports are
+\[
+ 241/658,\qquad551/1316,\qquad139/329,\qquad134/329,\qquad139/329 .
+\]
+No mixture can have a minimum greater than their maximum. The proof uses one common encoder for all requested columns. It does not assert this optimality for a limited, preannounced list of corrections.
+
+\subsection{An exact neighborhood and a finite-bit version}
+
+With probability \(31/32\) use the six-layer encoder and decoder above, attenuating the sign in each block so the contribution of this branch including its selection probability is exactly \(Z\). This is possible since
+\[
+ (31/32)\,(145/192)>1/\sqrt2,\qquad
+ (31/32)\,(153/256)>1/\sqrt3 .
+\]
+With probability \(1/32\) use the three-symbol correction, implemented if desired by the three basis rays, with requested means \(32(C-Z)\). Thus the full 224-cell cube
+\[
+                       \|C-Z\|_{\max}\le139/10528
+\]
+is achievable with the stated budget and free classical coins. In particular this covers the \(1/80\) error criterion and the pooled nominal pulse table of Paper 05. It covers the zero-weight cells as well. For the original fixed encoder and its signed relabelings alone even the \(1/80\) cube cannot be covered at five layers. Shift all nonzero triple entries of \(Z\) outward by \(1/80\). This would require \(\beta_3\ge1/\sqrt3+1/80>223/384\). This lower bound concerns that encoding family. The upper construction adds a classical correction and is not a global minimal-depth claim.
+
+\paragraph{Removing analog coins when the target is dyadic.}
+For a target in the \(1/80\) cube, round its means to the nearest multiple of \(2^{-b}\), \(b\ge12\), calling the resulting table \(T\). A dyadic target can be retained exactly by choosing \(b\) large enough. Put \(t=2^{-15}\). Reserve probability \(t\) for each of eight correction rows. The rescaled table \(T/(1-8t)\) lies in the preceding achievable cube since
+\[
+ \frac{1/80+2^{-13}+8t}{1-8t}<\frac{139}{10528}.
+\]
+Move all finite choices and output randomization in the real-coin construction into the seed. There are finitely many pure policies at the bounded depth, all with dyadic mean entries. In \(\mathbb R^{224}\) a convex representation uses at most 225 policies by Carathéodory's theorem \cite{convex}. This also follows by eliminating an affine dependence until no more than 225 positive coefficients remain.
+
+Scale their weights by \(1-8t\) and round to multiples of \(2^{-23}\), preserving that sum by distributing the remaining grid units among the rounded-down terms. The resulting contribution differs from \(T\) by at most \(225/2^{23}<t\) in every cell. Use the reserved event for row \(i\) to send whether the actual row is \(i\). Give a fair answer on a miss. On a match give the residual for that cell divided by \(t\), a dyadic number of magnitude at most one. This uses finite additional fair bits. The initial choice of policy or reservation takes 23 shared fair bits. A direct receiver implementation can use a common uniform binary grid, since all resulting denominators divide a finite power of two. This is a resource existence result. It does not require exactly producing an irrational laboratory mean with a finite word.
+
+In the wave model fair bits can be prepared with splits into blank partners and left as separate control labels. They must be independent of the row and column and remain classical for the intended contract. Copying an input-dependent field or carrying an accessible coherent environment as extra information would defeat the message bound. The free-control model does not pay for the physical generation, transport or loss of such records.
+
+\paragraph{Evidence.}
+A PCP-OS guest program enumerates all signed integer vectors to \(h=6\) and each of 28 columns for both laws. A separate host calculation obtains candidate projectors by traversing the frame tree and computes each support from the feature differences. The guest reaches 65,532 vectors at level six, the host 16,383 rays there. The host also checks the partition comparisons, reserved probabilities and six inconsistent records. See \texttt{guest/Ternary.c}, \texttt{guest/check\_ternary.py} and \texttt{checks/ternary.json} including maximizing representatives. Both computations use the assigned parent machine. An emulator does not give independent physical calibration.

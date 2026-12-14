@@ -1,0 +1,58 @@
+\section{What can be learned from one complete history?}
+\label{sec:history}
+
+The count coefficient \(\lambda\) has two incompatible interpretations. It might describe a new draw at each trial. Alternatively there may be one coefficient for the law of the \emph{whole record}. The schedule result favors the second reading within its exact domain. The distinction changes what even arbitrarily long experiments can establish.
+
+\subsection{Composition selects extremal laws only with an extra condition}
+
+Two disjoint circuits \(U,V\) can be implemented in order on composite labels. The first runs on one register. The second is applied within each completed block of the first. The ordered raw list consists of the products of their entries. Both calculated laws factor. Denote their probabilities on two selected events by \(c_U,q_U,c_V,q_V\) in count and wave columns respectively. Under exact schedule consistency with one coefficient the covariance of the indicators is
+\[
+ \lambda(1-\lambda)(c_U-q_U)(c_V-q_V).
+\]
+This follows by expanding a mixture of products. It is usually nonzero. Zero signalling between the two marginal readings still holds. For two copies of the second exit of \(D\), the covariance is \(d(1/2-d)\).
+
+There is a way to replace exact scheduling with a spatial assumption. Suppose disjoint realizations of any \(U,D\) exist at arbitrarily large separation. Their raw columns must have the product statistics above and their marginal laws must converge to those on the stand-alone circuits. Apply the mixture theorem separately at each separation. The marginal of \(D\) makes the joint count coefficient converge to \(2d\). Consequently \(p_U=2d\,c_U+(1-2d)q_U\) for each event on \(U\). If moreover the two distant marker indicators have covariance tending to zero, then \(d=0\) or \(d=1/2\). Any one reliably non-counting response in this family eliminates the second case.
+
+These are separate physical requirements. A separation variable, uniform access to intact apparatus, stability of marginal preparations and clustering of these records are all supplied in this argument. Clustering need not hold in a state with a shared global variable. In the exactly scheduled family, an independently established \(d\le1/2-\kappa\), \(\kappa>0\), and covariance at most \(r\) would imply \(d\le r/\kappa\). This is a deterministic implication for true probabilities. A collection of outcomes in a single sector does not give independent calibration of the ensemble covariance.
+
+\subsection{A sharp obstruction to estimating the global coefficient}
+
+Suppose the law of all data produced by a procedure is
+\[
+ P_\lambda=\lambda P_{\rm c}+(1-\lambda)P_{\rm q},
+ \qquad 0\le\lambda\le1 ,
+\]
+with fixed endpoint laws. This includes a single composite terminal circuit and any subsequent parameter-independent readout. For feedback and stopping one must check this property for the full procedure. The one-run marginal alone does not imply it. There is an equivalent sampling representation with one Bernoulli variable of parameter \(\lambda\), followed by a channel depending on its value. This is a mathematical representation of a law, with no ontological identification of that variable.
+
+\paragraph{Proposition.}
+Every estimator of \(\lambda\) from such a record has worst-case mean squared error at least \(1/16\), even if the endpoint laws are given and the record is arbitrarily informative about which component produced it. This lower bound is sharp over experiments revealing the component.
+
+\paragraph{Proof.}
+Let \(a\) be the estimate and \(R(w)\) the squared risk at \(w\). Averaging at just two parameter values gives
+\[
+ \tfrac13R(0)+\tfrac23R(3/4)=
+ \tfrac1{16}+\tfrac12\mathbb E_{\rm q}(a-1/4)^2
+ +\tfrac12\mathbb E_{\rm c}(a-3/4)^2 .
+\]
+If the component is revealed the estimates \(1/4\) for wave and \(3/4\) for count have constant risk \(1/16\). This is the one-observation binomial decision problem after comparison of experiments \cite{blackwell,constrained}. It is important to keep the sampling model beside the numerical result.
+
+\paragraph{Exact price for \(n\) double markers.}
+The pure wave column produces only first exits. The pure count column is uniform on binary strings. Conditional on seeing at least one second exit, the detailed string has a distribution independent of \(\lambda\). A squared-loss estimator can therefore be averaged over each of the two kinds of record without increasing risk. Put \(a=1-2^{-n}\). The sufficient indicator has success probability \(a\lambda\). Writing \(x,y\) for estimates on failure and success, the risk is
+\[
+ (1-a\lambda)(x-\lambda)^2+a\lambda(y-\lambda)^2 .
+\]
+For \(n\ge2\) the minimax risk is \(1/(16a^2)\). The estimates \(1/(4a),3/(4a)\) have that constant risk. The same two-point lower argument at \(0,3/(4a)\) gives the reverse inequality, since \(a\ge3/4\). More generally for \(0\le a\le 3/4\), set \(s=\sqrt{1-a}\). The minimax estimates are \(s/(1+s),1\) with worst risk \((s/(1+s))^2\). The risk falls below that value by \((2s-1)\lambda(1-\lambda)\). A lower bound follows already from the risks at zero and one, which dominate \(x^2\) and \(s^2(1-x)^2\). The file \texttt{OneHistory.lean} checks these risk inequalities, including the general finite-record lower bound. The limit \(1/16\) persists with arbitrarily many copies. If a separate, independent sector label were drawn afresh for every trial the probability law would be different.
+
+\paragraph{Testing also has a limit.}
+For a rejection rule of size at most \(\alpha\) under \(P_{\lambda_0}\) with \(\lambda_0<1\), power under the wave endpoint is at most
+\(\min(1,\alpha/(1-\lambda_0))\). Indeed the null probability of rejection already includes \(1-\lambda_0\) times the wave probability. This argument is unaffected by harder computation or a more complete rendering of the same record.
+
+\paragraph{Selection can change the mixture.}
+If a trial is eligible on event \(E\) with endpoint probabilities \(c_E,q_E\), the count weight on the selected population becomes
+\[
+ \lambda_E=\lambda c_E/(\lambda c_E+(1-\lambda)q_E)
+\]
+when the denominator is positive. As a diagnostic, use the event that every one of \(n\) markers gave the first exit. The two probabilities are \(2^{-n}\) and 1. The selected count fraction tends to zero for every \(\lambda<1\). A second exit instead identifies the count component in this ideal model whenever it occurs. This is a counterexample to carrying the unselected coefficient through arbitrary eligibility filters. It is not a claim about how any real detector performed.
+
+\paragraph{Consequence for the program.}
+A proof of persistent information, perfect decoding of which component was realized, and an estimate of the probability that a complete history would have been of that kind answer three different questions. The last can remain imprecise even with a perfect record. Nothing about the risk calculation selects a unique outcome.

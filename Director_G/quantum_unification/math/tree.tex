@@ -1,0 +1,61 @@
+\section{A classical trit on a tree of three-label experiments}
+\label{sec:tree}
+
+The three-label exception has operational content. Its complete family of single-message probabilities has an exact classical representation using one trit. The wave law on the very same preparations and measurements already needs more for a list of four preparations. The classical protocol for the exception will fail a stronger test in Section~\ref{sec:stream}. That failure concerns who may keep the previous controls.
+
+\subsection{A tree and an overlap formula}
+
+A ray here means a unit vector over \(D=\mathbb Z[i,1/2]\) up to phase. Any phase relating two such unit vectors is itself in \(D\) by taking the inner product, and has to be a Gaussian unit. Indeed a single integer numerator of norm \(2^k\) is divisible by \(1+i\) at every positive level, by reduction modulo two. A frame consists of three orthogonal rays. Its order is immaterial until a position is read. The incidence graph has rays on one side, frames on the other, and one edge for each containment.
+
+\paragraph{Proposition.}
+The incidence graph is a connected tree of degree three on each side. For distinct rays \(x,y\) whose path passes through \(l\) frames, the squared overlap \(p=|\langle x,y\rangle|^2\) is zero for \(l=1\). For \(l\ge2\) it has reduced denominator exactly \(2^{l-1}\).
+
+\paragraph{Proof.}
+Every ray can be carried to a coordinate by the denominator reduction in Section~\ref{sec:threshold}. With three labels each tick of that reduction changes at most one pair. Two unit vectors in the orthogonal complement making an orthonormal basis reduce to the two-label calculation. In two coordinates a unit vector is a basis vector up to phase and permutation or has two entries of equal magnitude with relative phase a fourth root of unity. This follows because two odd norms cannot sum to zero modulo four. Hence a fixed ray lies in three frames. Relative to any one of them, the other two frames come from mixing the complementary pair with relative phase \(1\) or \(i\), ignoring order and column phases. Any two frames containing that ray are related this way.
+
+These observations also synthesize any unitary frame matrix. Reduce its first column, permute and rephase the resulting unit coordinate, then synthesize the two-dimensional complement. Reading a product from the coordinate frame by multiplying on the \emph{right} now gives a walk through incident frames. Thus the graph is connected.
+
+Consider a path
+\[
+ x=r_0,F_1,r_1,F_2,\ldots,F_l,r_l=y
+\]
+which never immediately goes back along the same edge. Write down the three inner products with \(x\) in the successive frames. In \(F_1\) these are a unit and two zeros, with \(r_1\) one of the zeros. The transition to \(F_2\) preserves \(r_1\) and mixes the other two. With denominator \(g=1+i\) the two new entries have odd Gaussian norm. The preserved entry has even numerator norm. At every next change the preserved ray must be one of the two newly made rays. The new mixed pair therefore combines an odd numerator with an even one. Each sum or difference is odd modulo \(g\), since even norm is equivalent to divisibility by \(g\). The unmixed numerator acquires a factor \(g\) when the denominator is raised. Extra unit phases do not change this argument.
+
+At \(F_l\) with \(l\ge2\), the numerator of \(y\)'s overlap is consequently odd in norm over denominator \(g^{l-1}\). It is nonzero, and its squared overlap is strictly less than one since there is another odd numerator. In particular a path without immediate reversal cannot end at its initial ray. This excludes every cycle and proves the denominator formula. The parity induction is formalized in \texttt{RayChain.lean}.
+
+This derivation uses the actual incidence relations. Trees of lattices also enter exact synthesis for other gate sets, for example Deaconu et al.\ \cite{buildings}. We require no identification with their building. Real rational sphere colorings \cite{godsil,meyer} concern a different domain. A coloring alone would explain only certain forbidden answers.
+
+\subsection{The full probabilities from a shared coloring}
+
+Use the communication rules of Paper 05. The sender knows the preparation. The receiver has a separate choice of frame. Neither has the other's choice. Both may share randomness drawn independently of the inputs. The alternative assigns the \(j\)-th result in \(F=(y_1,y_2,y_3)\) probability
+\[
+ p_j=f(|\langle x,y_j\rangle|^2),
+\]
+where \(f\) is the response of Section~\ref{sec:four}. A suffix unitary followed by the coordinate read gives exactly such a test by taking its inverse columns.
+
+Choose a root ray and give it a uniform random color in \(\{0,1,2\}\). Moving outward, each frame meets its already colored parent ray. Give the other two rays the remaining two colors in a uniformly random order, independently from frame to frame. On a finite connected subtree of complete frames the result is uniform over all proper colorings of that subtree. Indeed each prescribed coloring has probability \(1/(3\,2^j)\) for \(j\) frames, and removing a terminal frame leaves the same law. Thus any ray can be used as root for a finite calculation. The entire graph is countable. A single infinite independent sequence supplies consistent colors if required.
+
+Send just the color of \(x\). Answer at the unique ray in the requested frame that has the same color. For equal rays the probability of agreement is one. Along a path through \(l\) frames the color moves at each step to a fair different color. Starting at \(x\), the probability \(u_l\) of its own color at the far end satisfies
+\[
+ u_0=1,\qquad u_{l+1}=(1-u_l)/2 .
+\]
+Consequently \(u_l=r_{l-1}\) for \(l\ge1\), exactly the assigned probability by the path formula. This includes all the nonzero probabilities. A fixed frame and its three ray preparations transmit three distinguishable messages perfectly, so a smaller alphabet is impossible even with public randomness.
+
+For a finite experiment it suffices to color the finite subtree spanned by the queried rays and frames. Since color names are arbitrary one may fix the root color in advance, avoiding even the uniform draw on three symbols. Each frame then needs one fair shared bit. Shared randomness, local processing and knowledge of a complete preparation by the sender are counted as free. No classical transition rule for tracking a partially supplied word has been shown.
+
+\subsection{A small experiment that defeats every classical trit for the wave law}
+
+Use preparations \(e_0,e_1,e_2,y\) with the coordinate read \(A\) and binary test \(B\) for the ray \(z\). Write \(A_j(x)\) for the probability of outcome \(j\) on preparation \(x\), and \(B(x)\) for the yes probability. All classical three-symbol simulations satisfy
+\[
+ W=\sum_{j=0}^2 A_j(e_j)+A_0(y)+B(y)-B(e_0)\le4 .
+\]
+Condition on all coin tosses. If any of the three calibration answers is wrong the sum of the first three terms is at most two. Otherwise the three messages are all used, with \(A\) identifying them. If \(A_0(y)=1\) then \(y\) sent the message of \(e_0\), hence \(B(y)=B(e_0)\). If \(A_0(y)=0\) the last two terms differ by at most one. Average this deterministic bound.
+
+Take
+\[
+ y=(1+i,-1,-1)/2,\qquad z=(1,-1,-1+i)/2 .
+\]
+These are available with two layers each, up to a common phase. The three nontrivial wave probabilities are \(1/2,13/16,1/4\), giving \(W=4+1/16\). If every one of the six probabilities has absolute error less than \(1/96\), the inequality is still violated. The alternative instead assigns \(1/2,5/16,1/4\). This example uses a ternary read as well as a binary one. It does not replace the 224-cell binary task in Paper 05. The cost is exactly four classical symbols by sending the row, and exactly three quantum levels since perfect identification of the three calibration states requires that many. Earlier experiments and dimension witnesses supply comparison points \cite{ahrens,hendrych,pmfacets}.
+
+\paragraph{Checks and limits.}
+\texttt{TritTest.lean} proves the classical inequality, overlap arithmetic and error implication. \texttt{checks/tree.py} constructs the ball through four frame changes, covering 511 frames and 1,023 rays. It checks the denominator formula on all 522,753 distinct unordered pairs, the color-count recursion and all 17,496 deterministic trit tables of the small test. Each successful check has finite scope. The tree proof relies on the restricted Gaussian field of controls. A general continuous qutrit need not have this graph. The nonstandard rule is a rival in the fixed three-label problem. It already fails the unrestricted four-label extension. It is not asserted to satisfy the original marked-route comparisons on arbitrarily large banks.

@@ -1,0 +1,135 @@
+\section{An arithmetic classification of record probabilities}
+\label{sec:threshold}
+
+This result is about all finite sizes together. A measurement on one device does not test that quantifier. We start with a rule for integer contributions to named outputs. We seek a probability law on the outputs. Probability itself, the meaning of a record, the allowed operations and the meaning of independence are inputs. The exact probability of an individual record is the output of the argument.
+
+\subsection{The circuit and the question}
+
+Give every route a tag in a four-cycle. Adding tags describes serial transport. At an output identify opposite tags in pairs and discard such pairs. What remains is two integer counts with signs. Write the generator of the four-cycle as \(i\), so the tag group acts on counts by quarter turns and composition distributes over addition. This is the Gaussian integer ring in coordinates. The cancellation rule is an explicit quotient. It is a serious physical premise if the resulting counts are to have operational meaning.
+
+Write \(\pi_g=1+i\) and \(D=\mathbb Z[i,1/2]=\mathbb Z[i,1/\pi_g]\). Start with one occupied label. In each layer route the counts in disjoint pairs by
+\[
+ (a,b)\longmapsto(a+b,a-b).
+\]
+An unused label sends one copy straight ahead and one through a quarter turn, so it is multiplied by \(\pi_g\). Allow permutations and quarter turns as exact changes of the routing. Retain the layer count \(k\). In coordinates divided by \(\pi_g^k\) the unused labels are fixed, and a pair evolves by
+\[
+ B(a,b)=((a+b)/\pi_g,(a-b)/\pi_g).
+\]
+The matrix obeys \(B^2=-iI\). Its inverse uses a quarter turn. The integer identity
+\[
+ |a+b|^2+|a-b|^2=2(|a|^2+|b|^2)
+\]
+implies \(\sum_j |x_j|^2=1\) on all preparations \(x\). This is an algebraic conservation law, with no probability interpretation yet. Choosing these specific rewrites already encodes a quadratic invariant.
+
+Any finite number of labels and any matching are allowed. This control assumption will have to be checked again in a spatial model. Programs may use independent products with output list \(x_i y_j\), with idle padding for synchronization. For each program \(C\) let \(p_C\) be a probability on its terminal labels. We initially allow different programs with the same vector to have different probabilities.
+
+\begin{description}
+\item[Equal entries.] Two exactly equal coordinates within one output list have equal probabilities. This includes a product program. We impose no equality between two separate programs here.
+\item[Independence.] The product program has the product probability law. Independent factors can be prepared at arbitrary finite sizes.
+\item[Signal.] At least one program gives a nonuniform distribution.
+\item[Block error.] Append a layer of disjoint \(B\)'s. Partition labels into the acted-on pairs and the untouched singletons. For any union of these parts, the absolute change in its probability is at most \(\eta\). This is total variation on the partition, with the convention of half the sum of absolute differences. Write \(\Delta\) for the supremum over all such tests.
+\end{description}
+
+The block test concerns one matching at a time. It does not bound the sum of errors of an arbitrarily long computation. Equal entries is stronger than mere permutation covariance of a circuit diagram with distinguished paths. A sufficient alternative is a rule that a mixer receiving a zero coordinate divides its pair weight equally, together with probability invariance under insertion of an adjacent inverse pair. For equal inputs, apply \(B\), which creates a zero coordinate, then its inverse, for which the same split condition must hold. The original pair probabilities must have been equal. These are additional operational assumptions if used in place of the equality rule.
+
+\paragraph{Theorem 1.}
+Under the four conditions with \(\eta<1\), there is a single nonnegative weight function \(h\) on \(D\), common to all programs, with \(h(0)=0\), \(h(1)=1\) and
+\[
+ p_C(j)=h(x_j)\big/\sum_\ell h(x_\ell).
+\]
+The possibilities are exactly the following, subject to \(\Delta\le\eta\).
+\begin{enumerate}
+\item Ordinary powers. There is a real \(p>0\) such that
+\(h(z)=|z|^p\) and
+\(\Delta=(R-1)/(R+1)\), where \(R=2^{|1-p/2|}\).
+\item Arithmetic rules. Either \(h(z)=1\) at all nonzero \(z\), or choose a Gaussian prime \(q\) and \(0\le t<1\), and put \(h(z)=t^{v_q(z)}\) on nonzero \(z\). Here \(v_q\) counts the exponent in the numerator minus that in the denominator. Use \(0^0=1\) and require \(t>0\) if \(q\) is associated to \(1+i\). Writing \(c=h(1+i)\), these rules give \(\Delta=(2-c)/(2+c)\). This equals \(1/3\) except at the prime above 2, where it is strictly larger.
+\end{enumerate}
+Thus \(\eta<1/3\) forces the ordinary family with \(0<p<4\). Exact block conservation gives precisely the squared law. The extra possibilities at \(1/3\) include a detector that can ignore a nonzero coordinate. Neither continuity, arbitrary real gates, a density matrix nor additivity over unobserved paths is assumed. There is ordinary additivity over disjoint final labels.
+
+\subsection{Which vectors can actually be used?}
+
+Every finite unit vector in \(D^m\) is preparable. This is the Gaussian denominator reduction of Amy, Glaudell and Ross \cite{agr}, specialized to freely selectable pairs. Here is the argument to fix the exact scope. If \(x=z/\pi_g^k\) with \(z\) integral and \(k>0\), the sum of integer norms is \(2^k\). The entries of odd norm occur in even number. Each is a unit modulo \(2\) up to choosing \(1\) or \(i\). Rotate and pair them so the two residues agree. Both sum and difference are divisible by \(2\), hence by \(\pi_g^2\). After one matching the common denominator exponent can be lowered by one, since every untouched even-norm entry is divisible by \(\pi_g\). At exponent zero there is exactly one unit. Reverse the operations. The cost is at most \(k\) mixer layers interleaved with permutations and phases. This argument concerns labels, not a bound on geometric routing cost or the cost of compiling a many-body operation.
+
+\subsection{Extracting ratios without assuming full support}
+
+If a zero coordinate of some program had positive probability, its product with each coordinate of any other program would have equal zero amplitude. Independence would make every other program uniform. In particular, taking arbitrary copies would contradict signal. Thus zeros have zero weight.
+
+Call \(r\) witnessed if some program has coordinates \(x_a=r x_b\) with \(p_C(b)>0\). Set \(h(r)=p_C(a)/p_C(b)\) using that witness. In a product with any program having \(y_s=r y_t\), the equality \(x_a y_t=x_b y_s\) gives
+\[
+ p_D(s)=h(r)p_D(t)
+\]
+where \(D\) in this subscript denotes the second program. This includes the case of a zero probability at \(t\). Thus the ratio is well defined. Products of witnesses witness products and make \(h\) multiplicative, including any vanishing factors. The padded source gives \(h(0)=0\) and \(h(1)=1\).
+
+Here is the essential use of unbounded finite preparation sizes. Suppose \(a,b\in D\) have witnessed ratios, and let \(n=|a|^2+|b|^2\). For any \(t>0\), use \(M\) copies of the pair \((a,b)\) and \(L\) copies of \(1\), all divided by \(\pi_g^k\), where
+\[
+ Mn+L=2^k,\qquad L/M\longrightarrow t.
+\]
+Take \(M\) to be \(2^k/(n+t)\) rounded down to a multiple of the denominator of \(n\), and consider sufficiently large \(k\). The lists are exactly preparable by the preceding reduction. The group of displayed copies of 1 has probability \(L/(L+MS)\) where \(S=h(a)+h(b)\). Indeed, all probabilities are determined relative to a reference unit, which cannot have probability zero by normalization.
+
+Mix each displayed pair in parallel. First choose \(t\) so large that the untouched group has probability strictly greater than \(\eta\) before the change. It retains some weight afterwards. Hence both \((a+b)/\pi_g\) and \((a-b)/\pi_g\) are witnessed, whether or not their probabilities vanish. Applying this to \((1,0)\) and \((1,1)\) gives \(1/\pi_g\) and \(1-i\). Their product is \(-i\), whose powers give \(i\) and \(-1\). Thus \(\pi_g=i(1-i)\) is witnessed as well. The witnessed subset contains all of \(D\) by multiplication and the mixer sum. In particular \(h(i)=1\), \(c=h(\pi_g)>0\), \(h(2)=c^2\).
+
+For all positive \(t\), the same group comparison now gives
+\[
+ \left|\frac{t}{t+S}-\frac{t}{t+S'}\right|\le\eta,\qquad
+ S'=h((a+b)/\pi_g)+h((a-b)/\pi_g).
+\]
+Only rational expressions in real probabilities are passed to the limit. No limit in the unknown function \(h\) is used. If one sum vanishes so does the other. Otherwise set \(t=\sqrt{SS'}\). With \(K=(1+\eta)/(1-\eta)\) we obtain \(K^{-2}S\le S'\le K^2 S\), and hence
+\[
+ h(a+b)\le cK^2\bigl(h(a)+h(b)\bigr).
+ \tag{1}\label{eq:qtriangle}
+\]
+
+\subsection{The threshold is controlled by two splitting tests}
+
+Take many copies of \((1,0)\) and \((1,1)\) in a single normalized list. On mixing, their total unnormalized weights change by factors \(2/c\) and \(c/2\), respectively. To avoid any assumption about normalization, take \(M\) copies of the first and \(N\) of the second with \(M+2N=2^k\), and normalize all entries by \(\pi_g^k\). The ratios of the two input group weights \(M/(2N)\) are dense on the positive axis as \(k\) grows. The output weights have a common positive normalizing factor, since ratios between the nonzero entries are powers of \(\pi_g\) times units. All have positive relative weight.
+
+For two groups with positive change factors \(s,r\), the maximum shift in group probability over initial odds is
+\[
+ \frac{|\sqrt s-\sqrt r|}{\sqrt s+\sqrt r}.
+\]
+Indeed the absolute change at initial odds \(u\) is \(u|s-r|/((1+u)(su+r))\), maximal at \(u=\sqrt{r/s}\). Thus
+\[
+ \frac{|2-c|}{2+c}\le\Delta\le\eta,
+ \qquad 2/K\le c\le 2K.
+ \tag{2}\label{eq:dyadic-cap}
+\]
+If \(\eta<1/3\) then \(K<2\), hence \(c>1\). This step uses simultaneous increases and decreases on different pairs. Checking a single isolated gate in a fixed small dimension is a weaker premise.
+
+\subsection{An arithmetic rigidity argument}
+
+We include the details because a discontinuous alternative is the main concern. We use the base-expansion argument of Ostrowski's theorem \cite{conrad}, adapted to a possibly vanishing multiplicative function. Put \(C=\max(1,cK^2)\). A balanced binary tree of additions of \(l\) terms, padded with zeros, bounds the weight of their sum by
+\[
+ (2C)^{\lceil\log_2 l\rceil}\max_j h(a_j)
+\]
+using (\ref{eq:qtriangle}). First let \(c>1\). Expand \(2^m\) in base \(b\ge2\). If \(h(b)\le1\), each summand has weight bounded by the largest digit weight, so \(h(2)^m\) grows at most polynomially in \(m\), impossible. Thus \(h(b)>1\) for each such integer.
+
+Expanding \(a^m\) in base \(b\), for integers \(a,b\ge2\), gives
+\[
+ h(a)^m\le \operatorname{poly}_{a,b}(m)\,
+ h(b)^{m\log_b a}.
+\]
+Take \(m\)-th roots and interchange \(a,b\). It follows that \(h(a)=a^p\) with \(p=\log_2 h(2)=2\log_2 c\). For a nonzero Gaussian integer \(z\), expand \(z^m=A+iB\). Since \(h(-1)=h(i)=1\) and \(|A|,|B|\le |z|^m\), the same argument yields \(h(z)\le |z|^p\). Apply it also to \(\bar z\). Their product equals \(h(z\bar z)=|z|^{2p}\), forcing equality in both estimates. Inversion of 2 now covers \(D\).
+
+Now let \(c\le1\). Expanding \(a^m\) in base 2 as above bounds \(h(a)^m\) by a polynomial in \(m\) for every positive integer \(a\). Thus \(h(a)\le1\). The two-component expansion of \(z^m\) shows that \(h(z)\le1\) on all Gaussian integers. For arbitrary \(z,w\in D\), expand \((z+w)^m\) by the binomial theorem. The integer coefficients have weight at most one. The balanced tree bound gives
+\[
+ h(z+w)^m\le (2C)^{\lceil\log_2(m+1)\rceil}
+                  \max\{h(z),h(w)\}^m .
+\]
+Taking roots yields the ultrametric inequality. In the Gaussian integers the elements of weight strictly less than one form a proper prime ideal. Closure under subtraction follows from the ultrametric inequality and multiplication by any Gaussian integer cannot increase weight. A product of two elements of weight one has weight one. The Gaussian integers are Euclidean by rounding each component of a quotient to the nearest integer, leaving squared relative remainder at most \(1/2\). Hence if the ideal is nonzero, a member \(q\) of least positive norm generates it by division and is prime. Extracting the largest power of \(q\) from any nonzero integer leaves weight one on the remaining factor. This proves the formula including \(h(q)=0\). If the ideal is zero all nonzero integers have weight one. Multiplicativity and \(h(1/\pi_g)>0\) extend the result to \(D\). Caution is needed here. An invertible element need not have weight one. A prime above 2 gives a valid law with \(0<c<1\), provided negative exponents are allowed.
+
+\paragraph{From ratios to probabilities on an arbitrary program.}
+For coordinates \(a,b\) take a product with separate witnesses for \(a\) and \(b\). Comparing \(a\cdot1\cdot b=b\cdot a\cdot1\), up to the common reference factors, gives \(p_C(a)h(b)=p_C(b)h(a)\), where the labels are understood. This avoids assuming \(a/b\in D\). Some coordinate has positive \(h\). For an arithmetic rule, if all weights vanished, the ultrametric inequality applied to \(1=\sum_i x_i\bar x_i\) would force \(h(1)=0\), even for a prime that distinguishes conjugates. Normalization now gives the stated law.
+
+\subsection{Sharpness and the alternative at the boundary}
+
+Put \(R=2^{|1-p/2|}\). At fixed nonzero squared norm of a pair, the sum of the \(p\)-powers of its two magnitudes lies between the equal split and the concentrated value. The ratio of the larger to the smaller is \(R\) by convexity or concavity of \(x^{p/2}\). Each block changes weight by a factor in \([R^{-1},R]\). For any union of blocks and its complement, the two change factors are weighted averages in that same interval. Zero-weight groups remain zero. The two-group calculation gives \(\Delta\le(R-1)/(R+1)\), and the simultaneous tests giving (\ref{eq:dyadic-cap}) attain the supremum.
+
+For the arithmetic rules, the valuation expression is multiplicative and ultrametric since the exponent in a sum is at least the minimum exponent of its terms. The same inequalities hold for the constant weight on nonzeros. Put \(M=\max\{h(a),h(b)\}\). The output maximum is at most \(M/c\). Using the inverse mixer, it is at least \(cM\). Thus each nonempty pair changes total weight by a factor in \([c/2,2/c]\), and empty pairs stay empty. Equation (\ref{eq:dyadic-cap}) and the same two-group optimization give the exact defect. All displayed normalized laws satisfy equality and independence by construction. The padded source gives signal. This proves the classification.
+
+For example, \(3\) is prime since \(-1\) is not a square modulo 3. Weight \(3^{-v_3(z)}\) on nonzero \(z\) gives \(\Delta=1/3\). It cannot be a real power of modulus because \(h(2)=1\) but \(h(3)=1/3\). These weights are comparable to 1 in preparable lists. Taking \(t=0\) at the same prime ignores every coordinate divisible by 3.
+
+\paragraph{Why a strict bound below one matters.}
+Assign uniform weight to the coordinates of largest ordinary modulus and zero to every other coordinate. Equal entries, signal and independence hold, since the maximizing labels of a product form the Cartesian product of the two maximizing sets. On the list \((3,0,2,2,1,\ldots,1)/\pi_g^5\) with fifteen ones, mix the first two and the next two entries. All the mass moves from the first pair to the second. This gives \(\Delta=1\), outside the classification.
+
+\paragraph{What the proof leaves open.}
+The signal premise excludes a completely uninformative uniform detector. If the system instead counts individual unreduced paths, each mixer can split incoming classical probability in half and preserve the pair total. On three labels, two successive mixers on the first two labels take the first basis vector to \((-i,0,0)\), but classical routing gives \((1/2,1/2,0)\). Exactly equal net entries have different weights. Thus this rival violates equal entries and survives an account that keeps the two cancellations physically distinct. The direction of the inference matters. The rotation group, operational quotient, independence and access to arbitrarily many controlled copies were supplied. We have neither derived an absolute probability concept nor selected a single experienced outcome.

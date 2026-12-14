@@ -1,0 +1,49 @@
+"""Replay the selected small comparisons from a clean copy of this directory.
+Python 3.11+. No downloads, imports from previous sessions or automatic guest
+boots. See README.md for data inputs and the separate Lean build."""
+from pathlib import Path
+from hashlib import sha256
+import json,sys,tempfile,subprocess as sp,argparse
+here=Path(__file__).resolve().parent
+root=here.parent
+def need(ok,s):
+    if not ok:raise RuntimeError(s)
+def read(path):return json.loads(path.read_bytes())
+
+def run(args,output=None):
+    with tempfile.TemporaryDirectory() as tmp:
+        ans=Path(tmp)/'answer.json'
+        flags=['--save',str(ans)] if output else []
+        r=sp.run([sys.executable,'-IBO','-X','utf8',*args,*flags],cwd=root,capture_output=True,
+                 encoding='utf8',timeout=200)
+        need(r.returncode==0,(r.stderr+r.stdout)[-1500:])
+        need('PASS' in r.stdout,r.stdout[-900:])
+        if output:
+            need(read(ans)==read(here/(output+'.json')),f'{output} mismatch')
+        print(r.stdout.strip().splitlines()[-1],flush=True)
+
+def sources():
+    data=read(here/'lean.json')
+    files={f.stem for f in (root/'lean').glob('*.lean')}
+    need(set(data['proofs'])==files,'module names')
+    n=0
+    for mod,rec in data['proofs'].items():
+        need(rec['sha256']==sha256((root/'lean'/(mod+'.lean')).read_bytes()).hexdigest(),mod)
+        for decl,axs in rec['axioms'].items():
+            need(decl and set(axs)<={'propext','Quot.sound','Classical.choice'},decl)
+            n+=1
+    need(data['total']==n,'declaration count')
+    print(f'Lean source/receipt comparison {n} declarations across {len(files)} files. No compiler run in this step.')
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--delft',type=Path,help='directory with unmodified run1.zip and run2.zip from 4TU')
+    a=ap.parse_args()
+    sources()
+    for file,result in [('short_panel','panel'),('bell','bell'),('tree','tree'),('stream','stream')]:
+        run([f'checks/{file}.py'],result)
+    run(['guest/check_blank.py'])
+    run(['guest/check_ternary.py'],'ternary')
+    if a.delft:run(['checks/delft.py',str(a.delft.resolve())],'delft')
+    else:print('SKIP Delft raw rows. Pass --delft for that comparison.')
+    print('PASS selected checks, including serial interpretation. No fresh guest in this step.')
+if __name__=='__main__':main()

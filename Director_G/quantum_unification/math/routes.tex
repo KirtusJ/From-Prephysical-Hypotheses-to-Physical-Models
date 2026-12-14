@@ -1,0 +1,182 @@
+\section{Can the phase rule and the probability law be earned together?}
+\label{sec:routes}
+
+\subsection{An experiment that can fail}
+
+A source sends one contribution to an output. At a junction the contribution divides into two. Some routes accumulate marks. When several routes reach the same output, we keep them all, including repetitions. Nothing in this description cancels a pair of marks. We ask what the probabilities of output records could be if an untouched collection of outputs keeps its total probability when we alter the junctions elsewhere.
+
+Two explanations deserve equal treatment at the start. A detector might count arrivals. Alternatively, exchanging two marks might cancel their influence on a record. We give a classification which includes both possibilities. It identifies a specific extra observation that selects between them, and a condition for carrying the observation to other circuits. The first result in this chapter is a paper proof. Separate sections specify which parts have been formalized or computed.
+
+\paragraph{Objects.}
+Use a list of named labels. An entry is a finite multiset of routes with two nonnegative integer counters. Represent it by a formal polynomial \(z\in A=\mathbb N[t,s]\), with a monomial \(t^a s^b\) for a route with counters \(a,b\). Addition pools multisets, and multiplication concatenates every pair of routes and adds their counters. This is the free commutative positive polynomial system. The order of adding marks is discarded. Their placement along a route and any other history are absent from the entry. Only \emph{exact equality} in this system counts as equal input to our symmetry rule. In particular \(1+t\ne0\), \(s^2\ne t\), and the counters are not cyclic.
+
+\paragraph{Allowed actions.}
+Start at \((1,0,\ldots,0)\). One tick applies an arbitrary matching of ordered pairs and the stated idle operation on all unmatched labels:
+\[
+  (u,v)\longmapsto (u+v,\ u+t v),\qquad
+  u_{\rm idle}\longmapsto(1+s)u_{\rm idle}.
+\]
+In between, permute labels, append blank labels, or add either mark to every contribution at a selected label. The added mark affects subsequent combinations. These actions have no tick cost in this grammar. Phase gates, real time, spatial embedding, and the physical price of implementing a matching have yet to be explained. The raw rules make a finite branching circuit. In particular they do not assume that raw evolution can be reversed.
+
+\paragraph{Record assumptions.}
+For each finite circuit \(C\) ending at \(z=(z_i)\), including each intermediate prefix, give ordinary probabilities \(p_C(i)\) summing to one. They may depend on the preparation history, subject to the following comparisons.
+\begin{enumerate}
+\item Permutations carry probabilities with the labels. Appending blanks preserves the existing probabilities, and adding a mark to a slot leaves the current probabilities unchanged.
+\item Appending a tick preserves the total probability of each active pair and the probability of each idle slot. No division rule inside a pair is given.
+\item Exactly equal entries within the same list have equal probabilities.
+\item Every finite continuation used below, including arbitrary finite blank extensions, is available. The probabilities of the earlier prefix are common to all its continuations.
+\end{enumerate}
+The fourth premise supplies a large repertoire of counterfactual interventions. Equality of raw entries is weaker than equality after cancellation, but it is already a substantive form of indistinguishability. Nothing here produces an actual sample or specifies a physical detector.
+
+\paragraph{Two calculated columns.}
+For a raw entry \(v\), put
+\[
+ n(v)=v(1,1),\qquad Z(v)=v(-1,i),\qquad q(v)=|Z(v)|^2.
+\]
+The second evaluation is a proposed solution to be tested. It does not appear in the preparation or record assumptions. For \(k\) ticks define
+\[
+ C_i^{\rm count}=2^{-k}n(z_i),\qquad C_i^{\rm wave}=2^{-k}q(z_i).
+\]
+Both are normalized. Each tick doubles the raw sum in each block. Under the second evaluation a mixer gives \(a+b,a-b\), whose squared moduli sum to \(2(|a|^2+|b|^2)\), and an idle output has multiplier \(1+i\) of squared modulus two. Both calculated columns obey every record comparison.
+
+\paragraph{The calibration circuit.}
+Let \(D\) mix the same two labels twice starting from \((1,0)\). Its raw row is \((2,1+t)\). Write \(d\) for the observed law's probability of the second exit. For any circuit \(C\), run \(D\) on each label after \(C\) by adjoining a blank partner to each. Write \(d_C\) for the probability of the union of second exits. A separate \emph{schedule} condition is
+\[
+ |d_C-d|\le \sigma .
+\]
+Running \(D\) first and then an identical \(C\) within each of the two groups preserves \(d\) by block conservation. The two orders give exactly the same ordered polynomial list after a permutation. Thus a law depending only on the whole final list satisfies this condition with \(\sigma=0\). The within-list rule alone says less. No assumption of probabilistic independence between copies is made.
+
+\paragraph{Classification.}
+Under the record assumptions every single circuit obeys
+\begin{equation}
+ p_C=\lambda_C C^{\rm count}+(1-\lambda_C)C^{\rm wave},
+ \qquad 0\le\lambda_C\le1 .
+ \label{eq:route-law}
+\end{equation}
+More precisely \(0\le d,d_C\le1/2\) and one may take \(\lambda_C=2d_C\). Consequently,
+\[
+ {\rm TV}\bigl(p_C,\,2d\,C^{\rm count}+(1-2d)C^{\rm wave}\bigr)
+ \le 2\sigma\,{\rm TV}(C^{\rm count},C^{\rm wave})\le2\sigma
+\]
+when the schedule condition holds. Here \({\rm TV}\) is half the sum of absolute differences. With exact scheduling the possible laws are precisely the one-parameter mixtures with one common coefficient \(2d\). If the second exit is dark, only the squared law remains. A separate test of independent copies of \(D\) under exact scheduling would force \(d=0\) or \(d=1/2\), since the joint second-exit probability is \(d/2\), compared with \(d^2\). No claim about which value occurs in nature follows from the circuit rules.
+
+\subsection{Proof by simultaneous comparisons}
+
+\paragraph{Keeping all the comparisons in one circuit.}
+Fix an arbitrary prefix with list \(z_i\) and readings \(p_i\). We will probe multiples \(z_i u\), for finitely many \(u\in A\). The list of required comparisons is chosen before the continuation is built. Several copies of the same probe can be requested. It is important that an unknown reading in one continuation is never identified with an unknown reading in a different continuation.
+
+Split every original label with a blank partner for \(r\) successive levels, making \(M=2^r\) identical entries per original label. The rule sends \((z_i,0)\) to \((z_i,z_i)\), so each copy has probability \(p_i/M\) by equality and block conservation. Reserve enough copies in group \(i\) for all requested polynomials, counting \(n(u)\) copies per occurrence. Append whatever blanks are needed. Take \(L=2^\ell\) at least the largest \(n(u)\) or 1. For one occurrence of \(u\), allocate \(n(u)\) copies of \(z_i\) and \(L-n(u)\) blanks, adding the desired marks to the occupied inputs. In \(\ell\) ticks of a balanced binary butterfly, always keep the sum output for the next sum. The selected terminal entry is \(z_i u\). The other outputs are retained. Different occurrences use disjoint blocks with identical depth, with surplus labels idle. For \(u=1\) choose the occupied input first at each split so that all \(L\) outputs of this particular block equal \(z_i\). For instance the full butterfly can pair indices differing in one successive binary digit, leaving index zero the all-sum path. Its one-source column contains only ones.
+
+For every requested \(u\), let \(H_i(u)\) be \(ML\) times the selected entry's probability at this common stage. Equal entries identify duplicates, even across different \(i\). Thus
+\[
+ H_i(1)=p_i,\quad H_i(0)=0,\quad H_i(u)\ge0,\qquad
+ z_i u=z_j v\ \Longrightarrow\ H_i(u)=H_j(v).
+\]
+A blank can always be compared to a freshly appended blank. Increasing the number of requested comparisons can change the unknown values of \(H_i\). The identities just stated hold in each finite construction.
+
+\paragraph{One comparison layer.}
+Write \(H\) for a single \(H_i\). Supply a separate reference occurrence for each argument needed at the end. In a final tick mix each reference with a blank. The two equal outputs representing \(z_i u\) now have scaled reading \(H(u)/2\) each. At the same time use other occurrences to perform the following tests.
+\begin{align}
+ H(tu)=H(su)&=H(u), \label{eq:mark}\\
+ H(u+v)+H(u+t v)&=2H(u)+2H(v),\label{eq:mix}\\
+ H(u+su)&=2H(u).\label{eq:idle}
+\end{align}
+For (\ref{eq:mark}) apply a mark to just the designated copy before splitting it with a blank. For (\ref{eq:mix}) mix the two probes and compare both results to the split references. For (\ref{eq:idle}) leave one probe idle. Its entire probability equals the reading on one of the two reference copies of \(z_i(u+su)\). These are uses of block conservation and equality at two specific lists.
+
+\paragraph{Why no term of third or higher order is needed.}
+Put \(F(u,v)=H(u+v)-H(u)-H(v)\). It is symmetric. Equations (\ref{eq:mark}) and (\ref{eq:mix}) give
+\[
+ F(u,tv)=-F(u,v),\qquad F(tu,tv)=F(su,sv)=F(u,v).
+\]
+Consider
+\[
+ J(u,v,w)=F(u+v,w)-F(u,w)-F(v,w).
+\]
+Expanding in \(H\) makes \(J\) symmetric in all three entries. Marking one argument by \(t\) reverses its sign, since the argument may be moved into the last position. Marking all three leaves it unchanged by (\ref{eq:mark}). Three sign reversals yield \(J=-J\). Thus \(J=0\) and \(F\) is additive in each input. No subtraction has been performed on raw multisets. These differences refer only to real readings.
+
+The idle comparison gives \(F(u,su)=0\). Apply it to \(u+v\) and expand to obtain \(F(u,sv)=-F(v,su)\). Thus
+\[
+ F(u,s^2v)=-F(sv,su)=-F(u,v).
+\]
+Each \(t\) reverses the cross term, two \(s\)'s do the same, and one relative \(s\) kills the cross term between identical unmarked contributions. These are the properties of the two marks \emph{in the response}. Their raw counts still differ.
+
+For monomials \(a,b\), reduce their \(t\)-powers by sign changes, their \(s\)-powers two at a time and any common \(s\) by invariance. This gives
+\[
+ F(a,b)=2\mu_i\operatorname{Re}(\overline{Z(a)}Z(b)),
+ \qquad \mu_i=F(1,1)/2 .
+\]
+Since \(H_i(a)=p_i\) for a monomial, adding one monomial at a time proves
+\begin{equation}
+ H_i(u)=(p_i-\mu_i)n(u)+\mu_i q(u).
+ \label{eq:localprobe}
+\end{equation}
+This calculation uses finitely many terms for each requested polynomial. Formally, write the desired formulas for the target polynomials, expand each finite sum, and for each use of additivity include the eight marked versions of its triple and the defining comparisons for them. For each use of the skew relation include the three indicated idle comparisons and the intervening finite additivity tests. All reductions of monomial powers terminate. This is a finite list of instances of (\ref{eq:mark})--(\ref{eq:idle}), without recursion back from those comparisons to the desired formulas.
+
+\paragraph{Comparing the original slots.}
+Include the targets \(z_j,(1+t)z_j\) for every \(j\) in each group. First compare \(z_i(1+t)z_j=z_j(1+t)z_i\), using commutativity. Since \(q((1+t)z)=0\) this gives
+\[
+ (p_i-\mu_i)n(z_j)=(p_j-\mu_j)n(z_i).
+\]
+Next compare \(z_i z_j=z_j z_i\) and subtract the equal count terms. This gives \(\mu_i q(z_j)=\mu_j q(z_i)\). Summing each identity over \(j\), with both column totals \(2^k\), yields
+\[
+ p_i-\mu_i=\lambda C_i^{\rm count},\qquad
+ \mu_i=(1-\lambda)C_i^{\rm wave},\qquad
+ \lambda=\sum_i(p_i-\mu_i).
+\]
+This avoids dividing by an individual reading, even at a dark label. Since \(H_i(1+t)=2(p_i-\mu_i)\ge0\), one has \(\lambda\ge0\).
+
+If the two columns coincide we already have the claimed distribution and can choose any mixing coefficient in the unit interval. Otherwise the coefficient is fixed by the original probabilities and is the same in every sufficiently inclusive comparison circuit. In such a circuit include also \(u=N\), the sum of \(N\) unmarked routes. Equation (\ref{eq:localprobe}) gives
+\(0\le H_i(N)=N(p_i-\mu_i)+N^2\mu_i\). If \(1-\lambda<0\), choose an index with positive \(C_i^{\rm wave}\), then a finite \(N\) large enough to contradict this inequality. This proves (\ref{eq:route-law}). No limit over an unspecified response function is taken.
+
+\paragraph{Carrying the calibration.}
+Apply the result to the expanded circuit \(C\) followed by \(D\) on each output. In each calculated column the joint table is the product of the calculated columns for \(C\) and \(D\), by the polynomial evaluation identities. This fact is about the two formulas. No independence of actual readings was imposed. In the count column the total probability of the second exit is \(1/2\). In the wave column it is zero. Thus the joint mixture has count coefficient \(2d_C\). Summing over the exits recovers the original \(p_C\) by block conservation. Applying the same argument to \(D\) gives \(d\le1/2\). The total variation inequality follows by subtraction. Conversely all constant mixtures satisfy the premises and exact scheduling by linearity. This completes the proof.
+
+\subsection{Where the proof can break}
+
+\paragraph{A finite calibration corollary.}
+For the exact dark conclusion it suffices to perform the finite comparison argument with the row of \(C\) followed by \(D\). The coefficient of the count column is then forced by a known event and equals zero. No limit and no additional tests with \(N\) repeated terms are needed in this case. More generally for \(d_C\le1/2\) the same observation fixes a coefficient in the unit interval. Finite control cost still matters.
+
+\paragraph{A less expensive implementation.}
+The balanced butterfly construction can use exponentially many labels in the original tick count. One can implement only the comparisons needed for a finite target with polynomially many labels in the size of its explicit circuit description. Let \(B\) count the explicit labels, gates, single marks and copies of intermediate label values, including idle operations, in a fully expanded list of ticks. A succinctly described many-body system can have a very large \(B\).
+
+Keep each intermediate polynomial as a node. In a fixed original group \(i\) keep \(H_i(u)\) for each node and both \(F(u,v),F(u,sv)\) for each pair of nodes. When forming a sum node, additivity updates the latter two quantities against all earlier nodes. For the diagonal use symmetry and additivity again. For a \(t\) node both change sign, and for an \(s\) node the update on the first argument is \((a,b)\mapsto(-b,a)\), by skewness and invariance. The diagonal is unchanged under either mark. The update of \(H_i\) needs only its two previous readings and their cross term, or mark invariance. This is an induction proof of (\ref{eq:localprobe}) which uses \(O(B^2)\) instances of the elementary identities per original group. Include the extra nodes \(z_j+t z_j\) for comparison. Each required elementary comparison argument is a bounded-size sum of marked node values. The triple proof above has constant size.
+
+To prepare a node value times \(z_i\) from one copy of \(z_i\), replay the original prefix that produced it with that copy as input. A bounded sum uses a bounded number of copies generated by initial splits, then sums of designated outputs. A shorter preparation can retain its designated polynomial by splitting with a new blank at each remaining tick. Use all such probes in disjoint blocks of common depth \(D=O(B)\). The reference probe for 1 now uses just a chain of these splits, so its selected probability is \(p_i/(M2^D)\) by repeated equality. Replace \(L\) by \(2^D\) in the reading scale. Each occurrence uses \(O(B)\) labels, including retained side outputs. With at most \(B\) original labels this gives a sufficient \(O(B^4)\) total width, in the arbitrary matching language. Small reference probabilities can still make the required statistics prohibitive. This bound accounts for slots and layers only. The control circuitry and energy have not been encoded as physical systems here.
+
+\paragraph{A setting memory.}
+Without a scheduling comparison the first choice can set a hidden flag. For example, let the first tick choose a permanent count rule if the occupied label was idle, and a permanent squared rule if it was paired. Both choices preserve all block probabilities from the basis through the first tick. Both obey within-list equality forever. Blank extensions and mark changes before the first tick also obey the rules. A direct run of \(D\) has \(d=0\). A single idle tick followed by the same \(D\) has second-exit probability \(1/2\). Thus a dark port on one preparation alone cannot identify the law of unrelated devices. The first tick may leave evidence inaccessible to a later observer, exactly the type of issue raised by the records studies.
+
+\paragraph{When the coefficient can change.}
+The previous control permits different experiments to have different coefficients. One can be more precise even \emph{along} a run. Write \(\lambda_-,\lambda_+\) for coefficients on the two sides of a tick. For each conserved input block \(B\) the necessary and sufficient condition for preserving its mass is
+\[
+ (\lambda_+-\lambda_-)
+       (C^{\rm count}(B)-C^{\rm wave}(B))=0,
+\]
+where both \(C\)'s refer to the prefix before the tick. This follows by subtracting the two mixtures and using conservation within each column. An unchanged individual slot has the same condition. A prefix where the two entire columns agree leaves its coefficient unidentifiable from that list. The equation is about comparing assigned representations of the actual probabilities.
+
+A counterexample from a separate mathematical challenge starts with counting and switches permanently to the wave rule at the first tick that conserves equal block totals from a list where the columns differ. No instantaneous operations change the flag. On the three-tick example of Section~\ref{sec:panel}, remix the first two slots, leaving the third idle. The incoming totals agree on both blocks. Outgoing counts are \((6,6,4)/16\), while squared weights are \((8,4,4)/16\). This changes an identifiable coefficient from one to zero and satisfies the record comparisons on every continuation. Both histories and schedules matter if different uses of a device are to be linked.
+
+\paragraph{Order-sensitive tags defeat even a dark calibration.}
+The commutativity in \(z_i z_j=z_j z_i\) deserves an adversary. Retain ordered words over \(s,t\), with all later marks appended on the right. Before a flag is set use the pure squared law. The flag can be set once, as soon as every occupied label contains only nonempty words with a single first letter per label. It then stays set. From then on, add the squared amplitudes of the two first-letter classes separately. Switching changes no current probability, and later ticks conserve block masses separately in each class. Identical word multisets still have identical readings. An appended \(D\) is dark on every input. Its first step duplicates the same words, and its second step cancels within each first-letter class. If the flag turns on between those steps both copies still have the same history. If any empty word is present, the flag cannot be set by the split. Thus even the marginal schedule test holds.
+
+Split a source, mark the two branches \(t\) and \(s\), then append a further \(s\) to the second. The flag is set. The words \(t,ss\) both evaluate to \(-1\), but the first letters differ. On mixing, the marked-history rule gives \(1/2,1/2\) instead of the predicted \(1,0\). In the commutative model a subsequent appropriate extension can equate the two products in the crossed probes. This adversary demonstrates why losing the order of marks cannot be justified simply by observing a dark exit.
+
+\paragraph{Other supplied structure.}
+A universal family of synchronized finite continuations does substantial work. The raw model imports linear pooling of routes, multiplication by commuting marks, unrestricted splitting into blanks, a time order, controlled recombination and ordinary record probabilities. Serial order of the two marks is not retained. A device that distinguishes paths with identical final counters may violate the within-list rule. The idle multiplier \(1+s\) is essential to the skew relation. For example, replacing it by a straight idle operation with an additional completely distinct record of its time can invalidate the required reference comparison. A bound on errors of the raw control comparisons is different from the schedule tolerance \(\sigma\), which was applied \emph{after} exact classification.
+
+\paragraph{What reversibility means here.}
+At \(d=\sigma=0\), evaluate each raw entry and divide the whole list by \(g^k\), \(g=1+i\). An idle label then stays put. The mixer acts as \((a+b,a-b)/g\), whose square is \(-iI\). One \(s\) mark on both entries reverses that square. The physically relevant state for these tests is the evaluated unit vector up to common phase. Indeed coordinate readings supply the diagonal of \(xx^\dagger\). A selected mixer, with or without an \(s\) mark on one input, gives the real and imaginary parts of every off-diagonal product by taking a difference of its two probabilities. Two normalized pure vectors with these same products differ at most by a common phase, as is seen by fixing one nonzero reference coordinate. Conversely a common phase cannot affect any permitted continuation. Raw multisets still grow. Only the operational equivalence class has the reversible law.
+
+\paragraph{Interpretation.}
+The integer route experiment gives a conditional mechanism for selecting the quadratic law and its complex phase geometry together. It leaves the dark calibration itself, the provenance of the grammar, the supply of controls and the status of experienced outcomes as open physical questions. Even the two orientations \(i\) and \(-i\) are related by a common conjugation invisible to this complete set of tests.
+\subsection{External checks and identification limits}
+
+The third difference above is the inclusion--exclusion expression used for third-order quantum interference by Sorkin \cite{sorkin}. Its vanishing does not distinguish the two surviving columns. Both the count term and every quadratic term vanish under a third difference. What matters for the calibration is a \emph{second} difference. In comparison, the reconstruction of complex amplitudes by Goyal, Knuth and Skilling \cite{goyal} starts from a paired representation of experimental sequences. Here additivity of raw route counts and the accessibility of the comparison circuits are supplied. The inferred phase geometry is conditional on those choices.
+
+A useful adverse empirical example is the five-path experiment of Kauten et al.\ \cite{kauten}. Table II reports a corrected third-order parameter of \((0.0\pm1.6)\times10^{-3}\) for the quantum regime, with a one-standard-deviation scale. The experiment explicitly deals with nonlinear detection. Even if one could identify its changing optical settings with the common multiset comparisons used here, a zero third difference would permit every value of the mixture coefficient.
+
+For a different comparison, Jacques et al.\ \cite{jacques} reported a closed-interferometer visibility of \(0.94\), with overlap a stated limitation. Suppose one supplies an ideal balanced optical mapping with a variable phase, a phase-independent count contribution, no background or loss bias, and a coherent contrast \(0\le v\le1\). An output then has probability
+\[
+ \tfrac12\{1+(1-\lambda)v\cos\phi\}.
+\]
+Using just the quoted central value, \((\lambda,v)=(0,0.94)\) and \((0.06,1)\) have identical visibility. The count-only ideal control would predict no modulation. Variable phase and the device model are extra inputs. The algebraic range \(0\le\lambda\le0.06\) in this idealization is \emph{not} a confidence interval or a bound on a fundamental physical law. These data do not calibrate the schedule comparison.

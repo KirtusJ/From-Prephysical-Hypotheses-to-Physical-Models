@@ -1,0 +1,96 @@
+\section{What a single finite apparatus can force}
+\label{sec:finite}
+
+The ratio proof compares arbitrarily large product programs. A different proof gives a bounded-width answer at each specified resolution. There is a price. The record probabilities in this section are assumed to depend only on the entire current count vector at fixed width, independent of how it was prepared. We do not assume a function of the individual count. We do not assume independent products.
+
+\subsection{Finite test contract}
+
+Let \(m\ge 12\) be the total number of labels and \(6\le d\le\lfloor m/2\rfloor\). For \(k\ge0\), write
+\[
+ X_k(m)=\{z/\pi_g^k:\ z\in\mathbb Z[i]^m,\ \sum_j |z_j|^2=2^k\}.
+\]
+These sets are nested. At a fixed \(k\) it suffices to specify a probability vector \(p(x)\) for \(x\in X_{k+1}(m)\). Impose exact covariance under label permutations and invariance under individual quarter turns. Require the block-error bound \(\eta\) for any matching of mixers for which both endpoints belong to this set. The inverse matching obeys the same bound by reversing the comparison. No other comparison between distinguishable preparations is imposed. In particular, we have not required exact zeros.
+
+For the basis input let the probability of the distinguished label be \(a\). By symmetry other labels have probability \(b=(1-a)/(m-1)\). Define \(c=1-mb\). The affine family
+\[
+ p_i^\circ(x)=b+c |x_i|^2
+\]
+satisfies exact block conservation and the covariance assumptions. It is a valid distribution even for \(c<0\), by interpolation between \(a\) and \(b\).
+
+\paragraph{Theorem 2.}
+For every \(x\in X_k(m)\) with at most \(d\) nonzero coordinates,
+\[
+ \left\|p(x)-p^\circ(x)\right\|_{\rm TV}\le
+ \min\{1,(56k+10)\eta\}.
+ \tag{3}\label{eq:finiteborn}
+\]
+If a basis input is read perfectly, \(p^\circ\) is the Born distribution. More generally its distance from the Born distribution is at most \(1-a\), by writing it as the same convex combination of the calibrated basis responses. The additional apparatus is physical in the hypotheses. This is a statement about the padded input in the larger apparatus. Removing labels requires a separate invariance assumption.
+
+\paragraph{Proof.}
+For a set of labels \(A\) write \(q_x(A)=p(x)(A)-b|A|\), so \(q_x(\mathrm{all})=c\). This signed weight has the same block-error bound. Any subset of the zero labels in \(x\in X_k(m)\) has \(|q_x(A)|\le k\eta\). Indeed prepare \(x\) in the support alone, by the denominator reduction of Section~\ref{sec:threshold}. Every omitted label started at weight zero after subtraction and remained a spectator at every layer.
+
+\paragraph{Matching a common list.}
+Let \(x,y\) have at most \(d\) coordinates each after deleting unneeded zeros, chosen as two lists of length \(d\). Assume a designated sublist of equal entries occurs in both. One can include zeros in the designated sublist. Put \(D_k=(10k+2)\eta\). We claim that the two sublist weights differ by at most \(D_k\), even when the remaining coordinates differ.
+
+Pad by zero labels and split \(x\) into two equal copies \(x/\pi_g,x/\pi_g\) using one matching. The two designated copies have equal weights by permutation symmetry. Each weight differs from half the original by at most \((k+1)\eta/2\), counting both the original zero partners and the split error. Convert the right copy into \(y/\pi_g\), first reducing it to its scaled basis input and then preparing \(y\). This takes at most \(2k\) more matchings. It leaves the left list a spectator and all intermediate states have denominator exponent at most \(k+1\). Starting instead with \(y\), retain the right copy and convert the left one into \(x/\pi_g\). At the common endpoint the two designated sublists have equal weights. Doubling and combining the two error estimates proves the claim.
+
+\paragraph{Compressing a weight to two entries.}
+Write \(N=2^k\). For each \(0\le s\le N\) fix a list \(u_s\) of two Gaussian integers of total squared norm \(s\). Such a list exists by the four-square theorem \cite{lagrange}. Define \(W(s)\) as the \(q\)-weight of the first pair in \((u_s,u_{N-s})/\pi_g^k\), with the usual zero padding. By symmetry
+\[
+ |W(s)+W(N-s)-c|\le k\eta .
+\]
+For \(s+t+v=N\), compare the three pairs of \((u_s,u_t,u_v)/\pi_g^k\) to their reference lists. At most six slots are used. The matching estimate and the residual blank bound give
+\[
+ |W(s)+W(t)+W(v)-c|\le 3D_k+k\eta .
+\]
+Consequently \(|W(s)+W(t)-W(s+t)|\le 3D_k+2k\eta\) for \(s+t\le N\). For \(s+t\ge N\), apply the triple estimate to \(N-s,N-t,s+t-N\), and use the two complement estimates. This gives
+\[
+ |W(s)+W(t)-W(s+t-N)-c|\le 3D_k+3k\eta .
+\]
+Subtract \(cs/N\) from \(W(s)\) for \(0\le s<N\). The resulting function on the cyclic group of order \(N\) has additive defect at most \(3D_k+3k\eta\). Average the defect over the second input. Translation permutes the group, so
+\[
+ |W(s)-cs/N|\le 3D_k+3k\eta .
+\]
+At \(s=0,N\) the same bound follows directly from the blank estimate, including the unused padding. This averaging argument avoids iterating an error \(N\) times.
+
+\paragraph{All events at once.}
+For any event, take it or its complement so that its nonzero entries \(v\) number at most \(d/2\). Removing zero labels costs at most \(k\eta\). Let \(s\) be the sum of the squared norms of the corresponding integer numerators. Change the complementary list to \(u_{N-s}\) while keeping \(v\). The matching estimate costs \(D_k\), since \(d/2+2\le d\). Now match the pair \(u_{N-s}\) to its occurrence in \((u_s,u_{N-s})\). Passing to complements in the two configurations costs at most another \(D_k+2k\eta\), including different unused slots. In total
+\[
+ |q_x(A)-cs/N|\le 5D_k+6k\eta=(56k+10)\eta
+\]
+for the chosen event. Complementation does not change the absolute error since both signed laws total \(c\). This proves~(\ref{eq:finiteborn}). The constants are sufficient, with no sharpness claim.
+
+\subsection{Why the depth cannot simply be removed}
+
+One might hope to replace \(k\eta\) by a function only of \(\eta\) and width that goes to zero with \(\eta\). Even with perfect zero and basis calibration, a discontinuous response defeats this hope. We give a family which is consistent under padding with unused labels. It does not assume the independent-product rule of Theorem 1.
+
+\paragraph{Theorem 3.}
+Let \(R\ge1\) be an integer and \(0<\lambda<1\). There is a probability law for every finite dyadic Gaussian unit vector, with exact permutation covariance, phase invariance for quarter turns, exact support and block error at most \(\lambda/R\), whose distance from Born on some three-entry preparation, with any zero padding, is at least
+\[
+ \lambda(1-2^{-R-4})^2 .
+\]
+The preparation needs common denominator exponent at most \(2R+8\). Thus the linear dependence on depth in the small-error regime of Theorem 2 is necessary up to absolute constants. No complexity or noise channel for the adverse law is claimed.
+
+\paragraph{Proof.}
+Work on countably many labels with finite-support vectors and finite permutations. This supplies a consistent convention across widths. A move costs one for a finite parallel matching of mixers or inverses, zero for permutations and quarter turns. Put \(l=R+4\) and
+\[
+ x=(1-2^{-l},u,v,0,\ldots),\quad
+ |u|^2+|v|^2=1-(1-2^{-l})^2=:\tau^2 .
+\]
+Choose the last two entries with denominator \(2^l\) by the four-square theorem. Set \(y=(0,u,v,0,\ldots)/\tau\). This auxiliary vector need not itself be preparable. It only defines weights.
+
+Suppose \(Ux=Vx\) for words at distance cost at most \(R\) each from the identity. Each entry of \(U-V\) has denominator dividing \(\pi_g^R\). In any row a nonzero first coefficient therefore has modulus at least \(2^{-R/2}\). The contribution of the tail in that row has magnitude at most \(2\tau\) by unitarity. But
+\[
+ 2\tau<2\sqrt{2^{1-l}}=2^{-(R+1)/2}
+       <(1-2^{-l})\,2^{-R/2}.
+\]
+Thus the first coefficients agree and \(Uy=Vy\). Likewise if \((Ux)_i=0\), the corresponding entry of \(Uy\) vanishes. This proves that the transported alternative is well defined and cannot give weight to an empty label.
+
+For a state \(z\) at minimum cost \(r\le R\) from \(x\), choose any word \(U\) of cost \(r\) producing it. Let \(w(r)=\lambda(1-r/R)\) and set
+\[
+ p_i(z)=(1-w(r))|z_i|^2+w(r)|(Uy)_i|^2 .
+\]
+Outside the ball use Born. A zero-cost relabeling preserves distance and carries both laws with it. A unit move changes the distance by at most one. When both alternative terms are active, the word for the earlier state followed by the current move still has cost at most \(R\). The transported alternative therefore undergoes the same pairwise unitary as the original. Each of the two component laws conserves the weight of every union of blocks. Only the mixing fraction changes, by at most \(\lambda/R\). At the boundary the vanishing weight gives the same estimate. With \(\lambda<1\), support is exact. The first label alone at \(x\) witnesses the stated discrepancy. Restricting to any finite set of labels gives the required law.
+
+\paragraph{Two distinct meanings of approximate.}
+The error here is a uniform probability discrepancy per matching. It is not an operator norm error on a gate, a bound on a Hamiltonian, or a typical experimental error rate. The lower example exploits a record law which is extremely sensitive to small changes in the state and can use its exact arithmetic. Establishing continuity, finite operational precision or a physically motivated composition condition could exclude it. Counting more checks on easy inputs cannot do so.

@@ -1,0 +1,84 @@
+\section{What changes when controls arrive one by one?}
+\label{sec:stream}
+
+A trit suffices for every table obtained by splitting one dynamics at a single cut. Yet no fixed finite classical memory can implement that same dynamics over arbitrary control sequences at uniform error \(1/3\). We prove the threshold, including a positive approximation result. The change concerns who may keep the previous controls.
+
+\subsection{Resource contract}
+
+Use a finite alphabet of reversible gates on three coordinates, including the identity, coordinate permutations, unit phases, mixers on each pair and inverses. The state starts at a named basis ray. The word of controls is fed from left to right. Read the final coordinate using either the alternative law \(P_{\rm t}\) or the squared law \(P_{\rm q}\). There is no stochastic readout at intermediate slots. A promised inverse sequence restores the ray under either rule. In counting word length each gate costs one input slot here, including gates that cost no mixer ticks in the earlier grammar.
+
+A simulator of width \(M\) has at most \(M\) internal states between consecutive slots. It knows the length and slot number, and may use a different transition at every slot and every length. It has an arbitrary shared random seed independent of the inputs. This includes private random transitions by pre-sampling coins. The output uses the final state, timing information and the seed. Any record or clock carrying information about \emph{past input choices} outside the current state would change the resource contract. Random access to the prefix is excluded. The error is the supremum over lengths and words of total variation distance between the output laws, after averaging over the seed. No bound on description size or amount of input-independent randomness is used.
+
+For a cut chosen in advance an encoder with unrestricted access to the prefix can send its ray color. Any suffix can be treated as a choice of frame in Section~\ref{sec:tree}. The complete alternative table across that cut costs at most three symbols, and exactly three if it includes a full calibration frame. The receiver may process the whole suffix at once. Repeating that assertion at each cut does not supply a sequence of compatible updates on three symbols.
+
+\subsection{A finite test before the limiting theorem}
+
+Let \(U=B_{12}B_{01}\), with \(B_{01}\) acting first on coordinates 0 and 1. Start at \(e_1\). Consider the test of returning to that coordinate after \(U^k\), \(k\ge1\). The first mix creates two odd numerators. Each next mix uses one of the previously mixed pair and the unused entry. That entry has even numerator at the new level. Thus the two mixed outputs are odd, with the unused entry now even, and the denominator level really grows by one. The last pair contains coordinate 1. The alternative return probability is
+\[
+ P_{\rm t}(1\mid U^k,e_1)=r_{2k}=(1-4^{-k})/3 .
+\]
+
+Take six slots, each either \(U\) or its idle replacement, followed by a slot choosing the identity or \(U^{-1}\). All have common padded lengths. Test 22 words with their stated starting inputs.
+\begin{enumerate}
+\item For each of three basis inputs, reward correct return after complete idling.
+\item For each basis input and each of six slots, reward correct return after using just that slot followed by the final inverse.
+\item On \(e_1\), reward a change of coordinate after all six forward operations and a final idle.
+\end{enumerate}
+Every classical width-three device has sum of expected rewards at most 21. Fix all coins. A single failure in the first 21 tests is enough for the bound. Otherwise, after \(t\) idles the three initial states must be encoded by a permutation \(p_t\) of the current states, since the remaining idle tail recovers all three. Write \(d_t\) for its decoder and \(r_t'\) for the decoder with the final inverse selected. Then \(r_t'p_t=s\) is independent of \(t\). A single active transition \(u_t\) gives \(r_{t+1}'u_tp_t=I\). Thus \(s\) is a permutation and, in idle coordinates, every active operation is \(s^{-1}\). Any permutation of three items has sixth power the identity, so the last test fails. \texttt{SixSlots.lean} checks the deterministic implication even for different maps at the different times.
+
+For both target laws the first 21 answers are certain. For \(U^6 e_1\) the numerator is \((-17-11i,-11-24i,35-42i)\) over \((1+i)^{12}\). The last change probabilities are \(1-r_{12}\) in the alternative and \(1-697/4096\) in the wave law. The classical bound is violated by exactly that change probability in each case. Dividing the extra reward by 22 gives a lower bound on maximum per-setting error. Setting or starting-state leakage can invalidate this test. The starting state must enter the device only at initialization.
+
+\subsection{A shift lemma with arbitrary time and shared coins}
+
+Randomized word problems and nonuniform automata provide related settings \cite{streaming,advice}. We give the proof for the resource contract above.
+
+Fix \(M\ge1\), a word \(V\), and an integer \(r\) divisible by every integer from 1 through \(M\). Use \(B_0\) independent uniform digits \(J_b\in\{0,\ldots,M\}\). Each digit programs a block \(V^{J_b}\) padded to \(M\) copies by idles. Let \(Z=\sum_b J_b\) and \(Q\) be the simulator state after the blocks. Write \(\Lambda\) for the entire input-independent random seed. Put \(p=2/(M+1)\) and \(n=\lfloor B_0p/(2M)\rfloor\). Then
+\begin{equation}\label{eq:shift}
+ \operatorname{TV}\big(\mathcal L(\Lambda,Q,Z),\mathcal L(\Lambda,Q,Z-r)\big)
+ \le \Delta_{B_0}(r):=
+ \min\left(1,\frac{4(1-p)}{B_0p}+\frac{|r|}{\sqrt{1+n}}\right).
+\end{equation}
+
+\paragraph{Proof.}
+Fix the seed. For a given state entering a block, two of the \(M+1\) digits give the same exiting state. Choose one such pair deterministically as a function of block and entry state. Disclose the digit if outside this pair and only a flag if inside. The disclosures reconstruct all block-end states without revealing the choice inside any flagged pair. The flags are independent Bernoulli variables of probability \(p\), since the conditional probability given every past is \(p\). Conditional on the disclosures, the hidden choices are independent fair bits. Indeed, changing any subset of them leaves all disclosed pairs and states unchanged, with all the original digit strings equally probable.
+
+Except with probability at most \(4(1-p)/(B_0p)\) by Chebyshev, at least \(B_0p/2\) pairs are flagged. The positive pair differences lie in \(1,\ldots,M\). At least \(n\) flags have a common difference \(d\). Reveal all other hidden bits. The conditional sum is now a constant plus \(d\) times a fair binomial of size \(n\). Translating by \(r\) translates that binomial by the integer \(r/d\). A unit shift of a unimodal discrete law costs its largest atom in total variation, by telescoping on the two sides of the mode. For a fair binomial the largest atom is at most \(1/\sqrt{n+1}\). Indeed at even \(n=2j\) the central masses have ratios \((2j-1)/(2j)\) from the previous even size, which preserve this bound by squaring. At odd \(n\) the maximum equals that at \(n+1\). The triangle inequality and averaging give \eqref{eq:shift}. The estimate is uniform in the chosen transition functions and in the seed, even for length-dependent processors.
+
+\paragraph{Using the lemma.}
+After the blocks, append \(V^{-(Z-r)}\) with sufficient padding, using the inverse word for negative exponents. The ideal product is \(V^r\). For all offsets in a prescribed finite list use a common suffix length and the \emph{same} rule mapping the supplied integer to a word. For offset zero the ideal product is the identity. Since the suffix processor is a common channel on \((\Lambda,Q,Z-r)\), its averaged output differs from the zero-offset output by at most \(\Delta_{B_0}(r)\). The control generator knows the digits to select the suffix. The simulator has access only to its state, the independent seed and the arriving letters. Storing the sum in an accessible controller would change the problem. The input distributions are proof devices for a worst-word claim. No experimental sampling assumption is needed.
+
+For fixed \(V,M,r\) the bound goes to zero. If a width-\(M\) simulator approximates the target uniformly within \(\varepsilon\), the laws of the chosen powers must therefore have a \emph{common} total variation center of radius \(\varepsilon\). To justify the limit even for changing horizon-dependent processors, take a convergent subsequence of the zero-offset output in the finite probability simplex. For a fixed horizon one instead keeps the explicit \(\Delta\) term.
+
+\subsection{Sharp radii for the two laws}
+
+\paragraph{The alternative.}
+Set \(L=\operatorname{lcm}(1,\ldots,M)\), and use \(V=U\) and offsets \(0,L\). The identity gives a certain return. Thus
+\begin{equation}\label{eq:memory}
+ 2\varepsilon\ \ge\ 1-r_{2L}=\frac23+\frac{4^{-L}}{3}.
+\end{equation}
+In particular every fixed finite width has error \emph{strictly} above \(1/3\). An almost surely finite random ceiling on the width can be cut off at \(M\) with an additional error at most the probability of exceeding \(M\), if that tail is uniform over horizons. Strictness in \eqref{eq:memory} concerns a deterministic width bound.
+
+Conversely fix \(H\ge1\). Simulate the three wave coordinates exactly modulo the odd integer \(m=2^{H+1}+1\), recording three Gaussian residues. Division by \(1+i\) exists modulo \(m\) since its inverse is \((1-i)/2\). Hence at most \(m^6\) states suffice for the computation. Every ray of least level at most \(H\) is recognized uniquely among such short rays, up to unit phase. Indeed lift numerators to the common denominator \(g^H\). Each real or imaginary coordinate is bounded by \(2^{H/2}\) in magnitude. Two congruent such vectors, adjusting one by a unit, are equal since \(m>2\cdot 2^{H/2}\). Longer rays may imitate short ones.
+
+Let \(u\) be the uniform output. On a residue matching a short ray with alternative prediction \(p_*\), output \((p_*+u)/2\). On any other residue use \(u\). If the true ray is short, this costs at most \(1/3\) in total variation. Every longer ray has alternative prediction within \(1/(3\,2^H)\) of \(u\) by Section~\ref{sec:four}. The error in all cases is at most \(1/3+1/(3\,2^H)\). Thus the infimum over finite widths is exactly \(1/3\) and no finite width attains it.
+
+\paragraph{The wave law.}
+For any \(m_0\ge3\) labels the corresponding optimal uniform error is \(1-1/m_0\). Here use the freely accessible gates of Section~\ref{sec:access}. Let \(C\) cycle the basis with a phase chosen to give determinant one. It has an \(L\)-th root in \(SU(m_0)\) by diagonalization, choosing eigenangles summing to zero before dividing by \(L\). Approximate this root by a finite word \(V\). The powers \(V^{jL}\), \(0\le j<m_0\), can send the initial ray as close as desired to every basis ray in turn. Apply the common-center conclusion, first at each finite accuracy and then with accuracy tending to zero. The point masses require a radius at least \(1-1/m_0\), since one of the center's entries is at most \(1/m_0\). The uniform output attains this radius with no input information. At two labels the finite gate group defeats that conclusion. Its element can be stored exactly at finite cost.
+
+The lower bound concerns a uniform guarantee over arbitrarily long words. It leaves room for excellent simulations on bounded horizons. The elementary circuits are idealized, and no bound on physical error accumulation for a repeated laboratory implementation has been assumed.
+
+\subsection{An interpolation which shows what the two obstructions detect}
+
+This last statement concerns the deliberately restricted three-label law
+\(P_\theta=(1-\theta)P_{\rm t}+\theta P_{\rm q}\), \(0\le\theta\le1\). This coefficient is distinct from the raw count fraction. Let \(s=(1-\theta)/3\). Then the infimum of uniform error over finite widths is
+\[
+ R(\theta)=\max\left\{\frac{1-s}{2},\ \frac{2-4s}{3}\right\}.
+\]
+
+For the lower bound take the initial coordinate to be zero and the three cycle powers in the preceding proof. The two nonidentity images can be chosen to approach the other two basis rays with their least levels going to infinity. To see this, perturb the determinant-one cycle by a small real rotation in the plane of coordinates 1 and 2, applied after the cycle. Its first and second powers on \(e_0\) both leave the exact target rays for sufficiently small nonzero angles. Choose neighborhoods missing all rays of any prescribed bounded level, then take a root of the perturbed cycle and approximate that root sufficiently well. The limiting distributions therefore include \(e_0\) as a point mass and the two vectors with entries \(s,s,1-2s\) in which the high entry is on coordinate 1 or 2. With a center \(c\) of radius \(r\), \(c_0\ge1-r\) and \(c_0\le s+r\), while \(c_1,c_2\ge1-2s-r\). Adding gives the two asserted lower bounds.
+
+For the upper bound use the residue recognizer as before. For a short candidate with full predicted law \(p_*\), use the output
+\[
+ c=(1-3R/2)p_*+(3R/2)u .
+\]
+Its distance to the candidate is at most \(R\). Each component of \(c\) lies in \([R/2,1-R]\), hence differs by at most \(R\) from any number in \([s,1-2s]\) by the two defining inequalities. The same holds for \(u\) when no candidate matches. On three outcomes total variation equals the largest absolute component difference. Every long ray has full prediction within \((1-\theta)/(3\,2^H)\) of that interval in every coordinate. Let \(H\) grow. This proves the formula, including its change of slope at \(\theta=2/5\). Among \(\theta<1\) we have excluded finite attainment only at \(\theta=0\). No physical meaning for intermediate weights is assumed.

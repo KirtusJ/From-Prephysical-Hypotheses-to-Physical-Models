@@ -1,0 +1,79 @@
+"""Build the stated modules from fresh sources in a temporary search path.
+Uses an already-built, pinned Mathlib checkout. No network or package changes.
+Run: python -IBO -X utf8 checks/verify_lean.py /path/to/mathlib4
+"""
+from pathlib import Path
+from hashlib import sha256
+import argparse, json, sys, subprocess as sp, tempfile, os, re, time, shutil
+root=Path(__file__).resolve().parents[1]
+src=root/'lean'
+pin='c44e0c8ee63ca166450922a373c7409c5d26b00b'
+modules={
+'GaussMove':'parity descend pair_wt align alignOnce mismatch',
+'LabelSums':'',
+'FixedLevel':'even_zero sum_zero deep_zero fixed_zero',
+'FourLabels':'err_zero four_labels calibrated',
+'ThreeLabels':'same_mass qzero qpos qbasis three_labels separated',
+'BlankTrade':'blank_trade one_sixth attainable',
+'Cross':'no_third addL skew square_negative',
+'MarkedSums':'inner_pair mixed_weight dark_weight count_nonneg',
+'RouteMixture':'read_marker no_correlated_copies match_slots form_eventually count_or_wave',
+'FinitePanels':'to_tests finite_panels',
+'OneHistory':'history_lower primary_attain primary_lower small_attain small_lower power_cap',
+'RayChain':'ray_invariant ray_no_return colorAlt colorMatches even_formula strict_error',
+'TritTest':'table robust witness',
+'SixSlots':'sixth slots'}
+def need(p,s):
+    if not p:raise RuntimeError(s)
+def run(cmd,cwd,env):
+    a=sp.run(cmd,cwd=cwd,env=env,stdout=sp.PIPE,stderr=sp.STDOUT,timeout=330,encoding='utf-8')
+    need(a.returncode==0,a.stdout[-3200:])
+    return a.stdout.strip()
+def axiom_report(lines,expected):
+    out={}
+    for line in lines.splitlines():
+        m=re.fullmatch(r"'([\w.]+)' (?:depends on axioms: \[([^\]]+)\]|does not depend on any axioms)",line)
+        need(m is not None and m[1] not in out,line)
+        keys=m[2].split(', ') if m[2] else []
+        need(set(keys)<={'Classical.choice','propext','Quot.sound'},line)
+        out[m[1]]=keys
+    need(list(out)==expected,(out,expected))
+    return out
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('mathlib',type=Path)
+    ap.add_argument('--lean',type=Path,default=Path.home()/'.elan/toolchains/leanprover--lean4---v4.19.0/bin/lean.exe')
+    ap.add_argument('--save',type=Path)
+    a=ap.parse_args()
+    ml=a.mathlib.resolve()
+    lean=a.lean.resolve()
+    need(lean.is_file(),'point --lean to Lean 4.19.0')
+    need(shutil.disk_usage(tempfile.gettempdir()).free>512*2**20,'insufficient scratch')
+    env=dict(os.environ,LEAN_NUM_THREADS='1',LEAN_ABORT_ON_PANIC='1')
+    need(run(['git','rev-parse','HEAD'],ml,env)==pin,'mathlib revision')
+    version=run([lean,'--version'],ml,env)
+    need('4.19.0' in version and '6caaee842e94' in version,version)
+    result=dict(version=version,mathlib=pin,proofs={})
+    print(version,pin,flush=True)
+    with tempfile.TemporaryDirectory() as td:
+        d=Path(td)
+        builds=[ml/'.lake/build/lib/lean',*sorted((ml/'.lake/packages').glob('*/.lake/build/lib/lean'))]
+        need((builds[0]/'Mathlib').is_dir(),'build Mathlib first')
+        env['LEAN_PATH']=os.pathsep.join(map(str,[d,*builds]))
+        for mod,names in modules.items():
+            f=src/(mod+'.lean')
+            text=f.read_text(encoding='utf8')
+            need(not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b',text),mod)
+            ns=re.search(r'^namespace (\w+)\s*$',text,re.MULTILINE)
+            need(ns is not None,mod)
+            fullname=[ns[1]+'.'+s for s in names.split()]
+            shutil.copyfile(f,d/f.name)
+            lines=run([lean,'-j1','--root='+td,'-o',mod+'.olean',f.name],d,env)
+            records=axiom_report(lines,fullname)
+            need((d/(mod+'.olean')).is_file(),mod)
+            result['proofs'][mod]={'sha256':sha256((d/f.name).read_bytes()).hexdigest(),'axioms':records}
+            print(mod,len(records),'PASS',flush=True)
+    result['total']=sum(len(m['axioms']) for m in result['proofs'].values())
+    print('PASS',len(modules),'files,',result['total'],'selected declarations')
+    if a.save:a.save.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+if __name__=='__main__':main()

@@ -4,6 +4,10 @@
 
 This is the catalog of research hypotheses, mathematical benchmarks and constructed controls. Their dispositions indicate what has been tested. Invented cosmologies and source packets that mix them with research have a separate [fiction and mixed-source quarantine](../quarantine/README.md).
 
+## Quantum unification investigation
+
+14 December 2026. [Working candidate register](../Director_G/quantum_unification/Candidates.md) for OpenAI Codex's marked-route proposal, the three-label arithmetic rival and the related memory and calibration controls. These are stipulated mechanisms under review. [Dated evidence and limitations](../Director_G/quantum_unification/Checkpoints.md) · [Physical obligations](../Director_G/quantum_unification/Gates.md)
+
 ## Director candidate open for attack
 
 | Model and origin | Stipulated mechanism and scope | Latest recorded disposition and evidence |
