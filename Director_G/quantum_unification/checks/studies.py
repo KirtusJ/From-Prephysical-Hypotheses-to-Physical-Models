@@ -4,7 +4,8 @@ from hashlib import sha256
 import argparse,json,re
 root=Path(__file__).resolve().parents[1]
 studies={'Q1':'Foundations','Q2':'Records','Q3':'Gravity','Q4':'Capture','Q5':'Cones',
-         'Q6':'Layer','Q7':'Energy','Q8':'Hidden','Q8B':'FiniteWave','Q8C':'FixedMagnitude','Q8D':'ScalarGeometry'}
+         'Q6':'Layer','Q7':'Energy','Q8':'Hidden','Q8B':'FiniteWave','Q8C':'FixedMagnitude','Q8D':'ScalarGeometry',
+         'Q10B':'ClockMemory'}
 def need(ok,s):
     if not ok:raise RuntimeError(s)
 def digest(p):

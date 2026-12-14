@@ -1,0 +1,55 @@
+\section{Why the best offset controls every shift}\label{sec:tagshift}
+
+The score function \(h=(\log f)'\) decreases. We need more than this fact, because the two densities in the weight use different scales. Write
+\[
+ z=2\ee^{\psi(1/2)-x},\qquad
+ R(z)=zK_1(z)/K_0(z),\qquad h(x)=R(z)-1 .
+\]
+A dot denotes differentiation with respect to \(\log z\). Use the probability density proportional to \(\ee^{-z\cosh t}\) on \(t\ge0\). It represents \(R\) as the mean of \(z\cosh t\), in particular \(R>z\). Differentiating the mean gives
+\[
+ D:=\dot R=R-\Var(z\cosh t)=R^2-z^2 .
+\]
+The last equality follows by integrating the derivative of \(\sinh t\,\ee^{-z\cosh t}\). Thus \(0<D<R\) and \(h'(x)=-D\).
+
+\turn{Two strict ratio comparisons}
+
+First \(D\) increases with \(z\). Indeed \(\dot D=2E\), with \(E=RD-z^2\). At any zero of \(E\) we have \(D=z^2/R<z\), whence
+\[
+ \dot E=D^2-2z^2<0 .
+\]
+All zeros would therefore cross downwards. If \(E\) were ever nonpositive, \(D\) would stay bounded above from that point onwards. Integrating \(\dot R=D\) would give \(R=O(\log z)\) at infinity, contrary to \(R>z\).
+
+On \(R<1\), this proves that \(D/(R-1)^2\) strictly increases with \(z\). On \(R>1\), write it instead as
+\[
+ \frac{D}{(R-1)^2}=\left(1-\frac{z^2}{R^2}\right)
+                   \left(\frac R{R-1}\right)^2 .
+\]
+Both factors decrease strictly. For the first, use \(\dot R<R\), so that \(z/R\) increases. For the second, use \(\dot R>0\).
+
+\clearpage
+\turn{A single maximum of the weight}
+At a stationary point of \(w_0\), putting \(y=bx+c\) gives
+\[
+  0=2(\log w_0)'(x)=b h(y)-h(x).
+\]
+Thus \(h(y)\) lies closer to zero than \(h(x)\), with the same sign if nonzero. The two ratio comparisons give
+\[
+ b^2 D(z(y))>D(z(x)).
+\]
+If both scores are zero then \(x=y\) and the inequality follows from \(b>1\). Hence every stationary point has strictly negative second logarithmic derivative. From \(K_0(z)\sim-\log z\) at zero and \(K_0(z)\sim\sqrt{\pi/(2z)}\,\ee^{-z}\) at infinity, \(w_0\) tends to zero at both ends of the real line. It is bounded with one peak, at a point denoted by \(x_*\).
+
+\turn{A single maximum after integration}
+For \(F(a)=\int f(x)w_0(x+a)\dd x\), differentiation gives
+\[
+  F'(a)=\int f(y-a) w_0'(y)\dd y,\qquad
+  F'(0)=2b H'(c)=0.
+\]
+For the second identity integrate the derivative of \(\sqrt{fg}\), whose two terms sum to zero after integration. The tails above and \(K_1(z)\sim 1/z\) at zero, \(K_1(z)\sim K_0(z)\) at infinity justify these operations locally uniformly in the offset.
+
+For \(a>0\) the ratio \(f(y-a)/f(y)\) strictly increases in \(y\), since \(h\) decreases. Multiply \(f(y)w_0'(y)\) by this ratio. On the positive part, \(y<x_*\), the multiplier is smaller than its value at the peak. On the negative part it is larger. Therefore
+\[
+ F'(a)\le \frac{f(x_*-a)}{f(x_*)} F'(0)=0 .
+\]
+For \(a<0\) the comparison reverses. We obtain \eqref{eq:tagpeak} and hence Theorem 1.
+
+\clearpage

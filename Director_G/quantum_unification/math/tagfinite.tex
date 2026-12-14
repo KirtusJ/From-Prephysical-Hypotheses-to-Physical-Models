@@ -1,0 +1,32 @@
+\section{A finite environment must make errors}\label{sec:tagfinite}
+
+Fix any device of discarded dimension \(d\). Put \(m=d+1\) and choose \(h>0\). For a translated grid \(u_j=u+jh\), \(0\le j<m\), form the unnormalized environment vectors
+\[
+ a_j=(\br{\chi(u_j/b),\,\cdot\,}\ot I)V\chi(u_j),
+ \qquad e_j=1-\|a_j\|^2.
+\]
+The vector \(\chi(u_j/b)\ot a_j\) is an orthogonal projection of \(V\chi(u_j)\). The residual has norm \(\sqrt{e_j}\). This remains true even if the projection vanishes.
+
+\turn{The extra column}
+Set \(T_{ij}=R_b((j-i)h)\) and \(G_{ij}=\br{a_i,a_j}\). Subtract the inner products of the projected vectors from those of the original ones by changing one argument at a time. Every vector has norm at most one. Using \eqref{eq:tagcf} to divide by the target overlap gives
+\[
+ |T_{ij}-G_{ij}|\le
+  \cosh\!\left(\frac{\pi(j-i)h}{2b}\right)
+               (\sqrt{e_i}+\sqrt{e_j}).
+\]
+If \(T\ge\alpha I\) for \(\alpha>0\), applying \(T-G\) to a unit null vector of \(G\) gives
+\[
+ \alpha^2\le\|T-G\|_{\HS}^2\le 4C\sum_{j=0}^{m-1}e_j,\qquad
+ C=\sum_{j=0}^{m-1}\cosh^2\!\left(\frac{\pi jh}{2b}\right).
+\]
+The largest row sum of the squared weights occurs at an endpoint, since the terms increase with distance.
+
+\turn{An interval estimate}
+Integrate in \(u\) from zero to \(L-dh>0\). Each translated integral of the error is bounded by the full integral. Taking the infimum gives
+\begin{equation}
+ E_d(L)\ \ge\ (1-dh/L)\,\frac{\alpha^2}{4mC}.
+ \label{eq:taggram}
+\end{equation}
+The next section supplies \(\alpha\) independently of \(d\) at fixed spacing. Distinct times alone would give a rank obstruction, with no useful control over the size of the error.
+
+\clearpage

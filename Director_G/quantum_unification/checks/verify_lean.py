@@ -95,7 +95,15 @@ modules={
 'EinsteinRates':'waveEnergy propagate focus decay onset',
 'PlanarShell':'proj chord twice projective variance affine',
 'WindingPair':'length residues distinguish content',
-'ShapeCircle':'normal freeTrace solve lift fixed'}
+'ShapeCircle':'normal freeTrace solve lift fixed',
+'NullCurrents':'nullForm charge primitive integrate average',
+'PairedWaves':'product mixtures allOutcomes measured negative classical fullScore',
+'MetricTrace':'component metricLower atCurvature radial squareCompletion reciprocal laplacian',
+'EndpointTest':'split change window lower noJointReturn',
+'ShiftPeak':'tilt other maximum',
+'ShearScale':'rotational angular free dilation radialFour radialSix finite inverseSeries coefficient',
+'TagLower':'row frobenius obstruction',
+'EdgeShift':'matrix crossed split square coefficients scaled correction top ratio'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

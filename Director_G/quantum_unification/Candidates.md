@@ -98,3 +98,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Retain conditionally.** In classical Einstein gravity with the specified massless scalars and zero displacement, [known field counts and unknown counts require different evidence](math/fieldproblem.tex). The curve argument is sharp even when the competitor may have many extra directions. The four-field case admits identical whole metrics at different winding. [Local deformation transport](math/fieldsurface.tex) leaves the occurrence of exactly two regular local classes open.
 
 **Defeat the stronger inference.** The same common metric can support a different active dimension. Supplying a connected noise kernel of matter adds data. The resulting displaced-state signal has a classical simulation at spacelike separation. Arbitrary classical tensor noise is more permissive than a fixed number of underlying classical fields. A test rejecting only the latter requires that qualification.
+
+## Q9 and Q10 · Field phase and the clock
+
+**Retain as exact controls.** Under the two fixed squeeze axes, [twelve pulses](Twelve.md) are necessary and sufficient. The two-bit result assumes externally selected interactions. In the odd gravitational sector a [different two-charge phase](Vacuum.md) follows from period averaging. Its entanglement witness is conditional on the measurement algebra and the averaging regime.
+
+**Split the ultraviolet claim.** The [bare evolution](Limits.md) agrees with the average along one path. Fast growth of the band changes what nearby start times permit. [Two positive kinetic rules](Ordering.md) agree on the first shear and give different relative phases at the next scale. Neither is retained as a unique quantum gravity law.
+
+**Retain the resource distinction.** An [unrestricted clock converter](ClockMemory.tex) without a discarded environment cannot perfectly return the clock at a reduced speed. Exact conversion with an infinite environment and quantitative approximations with small ones are possible on the stated orbit. No such operation is inferred to occur in the gravitational dynamics.

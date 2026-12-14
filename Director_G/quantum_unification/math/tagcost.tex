@@ -1,0 +1,30 @@
+\section{A quantitative lower bound on memory}\label{sec:tagcost}
+
+Separate one summand of \(S\) at \(n=1\), writing \(S=BE-p+S'\). Chebyshev's inequality gives
+\[
+ \Prob(|S'|\le4)\ge 1-\pi^2/64 .
+\]
+Condition on \(B=1\) and this event for \(S'\). At every \(s\in[4,4+2\pi/h]\) the required exponential argument \(s+p-S'\) lies in \([0,9+2\pi/h]\). Consequently the law \(r\) dominates Lebesgue measure on this interval times
+\[
+ c_b\,\ee^{-2\pi/h},\qquad c_b=p(1-\pi^2/64)\ee^{-9}>0.
+\]
+Other parts of the law only increase the associated quadratic forms.
+
+\turn{One period of the exponential basis}
+For complex coefficients \(v_j\) the Gram matrix from Section~\ref{sec:tagfinite} satisfies
+\[
+ \begin{aligned}
+ v^*Tv&=\int\left|\sum_{j=0}^{m-1}v_j\,\ee^{\im j h s}\right|^2\dd r(s)\\
+ &\ge c_b\,\ee^{-2\pi/h}\frac{2\pi}h \sum_j|v_j|^2 .
+ \end{aligned}
+\]
+In particular exact conversion on any interval of positive length is impossible with fixed finite \(d\), since we can choose a grid fitting inside it. For the long-window rate, let \(L\to\infty\) in \eqref{eq:taggram} and use \(C\le m\exp(\pi d h/b)\). Then
+\[
+ E_d\ge\frac{c_b^2\pi^2}{m^2 h^2}
+      \exp\!\left(-\frac{4\pi}h-\frac{\pi d h}{b}\right).
+\]
+A close grid makes the environmental vectors difficult to distinguish. A wide grid divides by small target overlaps. Setting \(h=2\sqrt{b/d}\) balances these two exponents. With \(m=d+1\le2d\) this gives the lower bound in \eqref{eq:taglaw} with \(c_1=c_b^2\pi^2/(16b)\).
+
+This bound is deliberately conservative at small \(d\). We can evaluate the Gram matrices directly for concrete dimensions and obtain larger lower bounds.
+
+\clearpage

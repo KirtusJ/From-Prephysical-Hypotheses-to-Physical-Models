@@ -1,0 +1,62 @@
+\section{An upper bound for every closed device}\label{sec:tagbound}
+
+Fix a maximizer \(c\) of \(H\), write \(g=g_c\), and put \(w_0=\sqrt{g/f}\). We will use a property specific to this pair of densities,
+\begin{equation}
+ \sup_{a\in\RR}\int f(x)w_0(x+a)\dd x
+   =\int f(x)w_0(x)\dd x=H(c).
+ \label{eq:tagpeak}
+\end{equation}
+Section~\ref{sec:tagshift} proves it and shows \(w_0\) is bounded. First we explain how it excludes better devices even on a sequence of growing intervals.
+
+\turn{Pair the amplitude with a test function}
+Take a contraction \(V\) between the two cyclic representations. For \(I=[0,L]\), the norm of \(u\mapsto\br{g_u,V f_u}\) in \(L^2(I)\) equals
+\[
+ \sup_{\|q\|_2=1}
+  \left|\int_I q(u)\br{g_u,V f_u}\dd u\right| .
+\]
+We can insist that \(q\) be bounded and vanish off \(I\). Indeed the normalized conjugate of any nonzero amplitude works. This pairing removes the freedom to choose its phase as a function of time. It would be insufficient to bound only the time average of the complex amplitude.
+
+By trace duality the pairing is bounded by the trace norm of the operator
+\[
+ T_q=\int_I q(u)|f_u\rangle\langle g_u|\dd u.
+\]
+The integral converges in trace norm by the unit vector bounds. For any fixed \(\eta>0\), floor the weight at \(\eta\), writing \(w=\max(w_0,\eta)\). Then
+\begin{align*}
+ T_q&=2\pi A_q B_I,\\
+ A_q&=M_{\sqrt f}\,q(D)\,M_{\sqrt w},&
+ B_I&=M_{1/\sqrt w}\,1_I(D)\,M_{\sqrt g}.
+\end{align*}
+This follows by multiplying the two middle weights and using \(q1_I=q\). The floor keeps both multipliers bounded. The choice of \(w\) lets the two Hilbert--Schmidt costs match as \(L\) tends to infinity.
+
+\clearpage
+\turn{Estimate the two factors}
+
+Let \(k_q(r)=(2\pi)^{-1}\int q(u)\ee^{\im ur}\dd u\). From the integral kernels and \eqref{eq:tagpeak},
+\[
+ \begin{aligned}
+ \|A_q\|_{\HS}^2
+ &=\int |k_q(r)|^2\left(\int f(x)w(x-r)\dd x\right)\dd r\\
+ &\le \frac{H(c)+\eta}{2\pi}.
+ \end{aligned}
+\]
+Here \(\int|k_q|^2=1/(2\pi)\) by Plancherel. For the other factor use the probability kernel
+\[
+ J_L(r)=\frac1{2\pi L}\left|\int_0^L\ee^{\im ur}\dd u\right|^2.
+\]
+Its integral is one, and \(J_L(r)\le 2/(\pi Lr^2)\) off zero. Since \(1/w\) is continuous and bounded, concentration at zero followed by dominated convergence gives
+\begin{align*}
+ \|B_I\|_{\HS}^2
+ &=\frac L{2\pi}\int g(y)
+       \left(\int\frac{J_L(x-y)}{w(x)}\dd x\right)\dd y\\
+ &=\frac L{2\pi}\left(\int \frac{g}{w}+o(1)\right)
+ \le\frac L{2\pi}\left(H(c)+o(1)\right).
+\end{align*}
+The last step uses \(g/w_0=\sqrt{fg}\). Without the floor, inverse weights in the far tail would prevent this argument.
+
+\turn{Keep the order of the limits}
+
+The trace norm is at most \(2\pi\|A_q\|_{\HS}\|B_I\|_{\HS}\). Squaring, taking the supremum over both \(q\) and \(V\), and dividing by \(L\), the mean score has limit superior at most \((H(c)+\eta)H(c)\). The vanishing error depends on \(\eta\) and \(L\) alone for this pair of densities.
+
+Now let \(\eta\) decrease to zero. This gives the upper bound in Theorem 1, subject only to \eqref{eq:tagpeak}. Section~\ref{sec:taglaw} already supplied a unitary meeting it.
+
+\clearpage

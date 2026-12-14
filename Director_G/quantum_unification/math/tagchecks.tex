@@ -1,0 +1,52 @@
+\section{Checks on the finite designs}\label{sec:tagchecks}
+
+The midpoint sum in \texttt{checks/tags.py} uses \([-6,24]\) with spacing \(\Delta=1/256\). For a lower bound it is safe to drop the omitted tails and any positive Bessel contributions whose arguments are not certified below 34. We need a rigorous quadrature allowance even for the narrowest mixture.
+
+\turn{A bound independent of the positions of the tags}
+Let \(p_0\) be any finite probability mixture of translates of \(a f(ax)\), \(a>0\). For the unscaled law recall \(X=\psi(1/2)-\frac12\log(YZ)\) and put \(U=Y+Z\). Multiplying both gamma variables by \(\ee^{-t}\) in the density integral at \(x+t\) gives
+\[
+ \frac{f(x+t)}{f(x)}=
+ \E\!\left[\ee^{-t}\exp((1-\ee^{-t})U)\mid X=x\right].
+\]
+The gamma tails permit two differentiations about zero. Thus the first and second derivative ratios are conditional means of \(U-1\) and \(U^2-3U+1\). Scaling adds factors \(a\) and \(a^2\). Mixing is another conditional average, over the latent translate given the observed value.
+
+Since \(U\) has the unit-rate exponential law, the second and fourth moments of \(U-1\) are 1 and 9, and the second moment of \(U^2-3U+1\) is 5. By Jensen's inequality and the derivative rules for a square root,
+\[
+ \begin{aligned}
+ \|(\sqrt{p_0})'\|_2 &\le a/2,\\
+ \|(\sqrt{p_0})''\|_2
+ &\le a^2\left(\sqrt5/2+3/4\right)<2a^2.
+ \end{aligned}
+\]
+For \(B=\sqrt f\sqrt{f_d}\) the product rule and Cauchy--Schwarz give
+\[
+ \|B''\|_1\le 2(1+b^2)+b/2=11 \quad (b=2).
+\]
+Taylor's integral remainder on each half cell bounds the integrated error by \(\Delta^2/8\) times the cell integral of \(|B''|\). The linear term cancels. Subtract \(11\Delta^2/8\) before squaring the positive lower sum.
+
+\clearpage
+\turn{The independent error bound}
+For every row of Section~\ref{sec:tagnumbers}, use the listed spacing in \eqref{eq:taggram}. The seven candidate lower eigenvalue bounds \(\alpha\), in increasing order of \(d\), are \(10^{-7}\) times
+\[
+ (6506501,\ 3925320,\ 2489906,\ 1659156,\
+       843609,\ 453928,\ 161511).
+\]
+For \(t=(j-i)h\), conjugating by a diagonal unitary removes the linear phase in \(R_2(t)\). The remaining entries are
+\[
+ \left[\frac{\Gamma((1-\im t)/2)}
+                  {\Gamma((1-\im t/2)/2)}\right]^2 .
+\]
+Construct the Hermitian matrix, subtract \(\alpha I\), and enclose each leading principal determinant. Positive lower endpoints prove positive definiteness by Sylvester's criterion. All 43 determinants pass. Conjugate symmetry is exact analytically. The calculation additionally checks that each imaginary interval contains zero.
+
+\turn{Reproducing the numbers}
+Run the following commands in the supplement directory with the dependencies specified in its README.
+\begin{quote}\ttfamily\small
+ python -BO checks/timing.py\\
+ python -BO checks/tags.py
+\end{quote}
+The checks use real and complex ball arithmetic through Python bindings to FLINT. The finite designs use 67 decimal digits. Translation numerators are divided by \(10^5\), probability numerators by \(10^8\), and each probability sum is checked in integers. The files \texttt{timing.json} and \texttt{tags.json} under \texttt{checks} record the rounded output for comparison.
+
+\turn{What is independently testable}
+A failed determinant or insufficient quadrature precision invalidates that numerical certificate. It need not invalidate either analytical theorem. Conversely, good performance on the seven devices gives no evidence for a lower bound against a better competitor. That bound comes from the Gram argument alone.
+
+\clearpage

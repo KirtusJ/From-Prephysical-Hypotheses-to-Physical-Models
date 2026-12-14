@@ -1,0 +1,54 @@
+\section{Half speed in small dimensions}\label{sec:tagnumbers}
+
+For \(b=2\), Theorem 1 and the enclosures below give
+\begin{equation}
+ 0.824897655414\ \le\ 1-E_1\ <\ 0.824897655415.
+ \label{eq:tagnum}
+\end{equation}
+The table contrasts attainable scores with limitations that hold uniformly over all operations. Each entry is rounded down. The first column of bounds comes from the simple recipe \eqref{eq:tagmix}, even at \(d=1\). The one-dimensional result \eqref{eq:tagnum} is much sharper than either entry in that row.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r r r r}
+\toprule
+ \(d\)& Score at every time & Mean error floor & Grid \(h\)\\
+\midrule
+ 1&0.824859&0.01334944139557&1.45\\
+ 2&0.949089&0.00095213816802&1.17\\
+ 3&0.981993&0.00009174449102&1.03\\
+ 4&0.992809&0.00001130407059&0.94\\
+ 6&0.998533&0.00000029540284&0.83\\
+ 8&0.999610&0.00000001277418&0.75\\
+12&0.999927&0.00000000006128&0.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The score column guarantees at least that fidelity by one device. The error column is a lower bound on \(E_d\). Subtracting it from one gives an upper bound on the best long-window mean score. These bounds leave a gap for \(d>1\).
+
+\turn{A device with one discarded qubit}
+Take the shifts and probabilities
+\[
+ (s_1,s_2)=(-1.02877,0.90271),\qquad
+ (p_1,p_2)=(0.58265085,0.41734915).
+\]
+Section~\ref{sec:tagmake} specifies its entire action on the clock. The remaining choices are listed as integers in \texttt{checks/tags.py}. They came from a numerical fit of the affinity with rounded parameters. The validity of the bounds is independent of how those points were found.
+
+\clearpage
+\turn{A global certificate for the closed optimum}
+Normalize the density \(\sqrt{f g_c}\) to one and denote its expectation by \(\E_c\). Integration by parts as in Section~\ref{sec:tagshift} gives
+\[
+ (\log H)'(c)=-\frac1{2b}\E_c h(x).
+\]
+As \(c\) increases, the likelihood ratio of the new density to the old is decreasing in \(x\), since \(h\) is decreasing. This increases the expectation of \(h\). Indeed the covariance of two decreasing functions is nonnegative by averaging the product of their differences at independent samples. Hence \(\log H\) is concave.
+
+The program \texttt{checks/timing.py} brackets the values at \(c_0=1.20209460\) and \(c_0\pm10^{-7}\). The center value \(H_0\) exceeds both neighbors \(H_\pm\), so any maximum is inside the bracket. Extrapolating the opposite secant of \(\log H\) on each side bounds the maximum by \(\max_\pm H_0^2/H_\pm\) before squaring.
+
+\turn{The real-line quadrature}
+For \(b=2\) the square root in \(H\) is analytic on a neighborhood of \(|\ii x|\le a=1/2\). Both Bessel arguments stay in the right half-plane where \(K_0\) is zero-free. The horizontal integrals of the modulus are at most \(M=(\cos a\cos(2a))^{-1/2}\) by Section~\ref{sec:tagmake} and Cauchy--Schwarz. The tails decay uniformly in the strip by the same translated-density bound. The whole-line trapezoid rule at spacing \(\Delta\) has error at most
+\[
+ 2M/(\exp(2\pi a/\Delta)-1)
+\]
+by Trefethen and Weideman, Theorem 5.1. On real nodes, \(K_0(z)\le\sqrt{\pi/(2z)}\ee^{-z}\) by \(\cosh t\ge1+t^2/2\). For \(1<c<2\) this bounds the integrand by \(2\exp(-3x/4-\ee^{-x}/8)\). Use geometric tails outside \([-8,72]\). For a sum of Bessel arguments above 120, bound the term directly using the same Gaussian estimate. Steps \(1/16\) and \(1/19\), at 150 and 165 decimal digits respectively, give \eqref{eq:tagnum} independently of rounding to the displayed precision.
+
+\clearpage

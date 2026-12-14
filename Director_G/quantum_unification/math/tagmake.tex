@@ -1,0 +1,47 @@
+\section{A construction with finitely many tags}\label{sec:tagmake}
+
+We next give a device whose error decays at the same scale in the exponent. Simply replacing the environment phases \(\ee^{\im us}\) by their nearest grid points would accumulate large phase errors at late times. We approximate a probability density after convolution instead.
+
+\turn{From a discrete law to a device}
+Take \(r_d=\sum_{j=1}^d p_j\delta_{s_j}\) with nonnegative weights summing to one. Put \(g=g_0\), \(f_d=g*r_d\). Define
+\[
+ m_j(x)=\left(\frac{p_j g(x-s_j)}{f_d(x)}\right)^{1/2},
+ \qquad
+ (Vv)_j(y)=m_j(y+s_j)\,v(y+s_j).
+\]
+The input variable is \(x\) and the output uses the \(c=0\) chart. Since \(\sum_j m_j(x)^2=1\) almost everywhere, changing variables in each output component proves isometry. As before this extends to the full input space.
+
+For the input \(f_u\), compare \(V f_u\) with the desired vector \(g_u\) tensored with the unit vector with entries \(\sqrt{p_j}\ee^{\im u s_j}\). Changing variables back to \(x\), all phases cancel and the overlap is \(\int\sqrt{f f_d}\). Projection onto the whole target line times the environment therefore gives, for every real \(u\),
+\begin{equation}
+  1-F_V(u)\ \le\ 1-\left(\int\sqrt{f f_d}\right)^2
+       \ \le\ \|f-f_d\|_1 .
+ \label{eq:tagmix}
+\end{equation}
+The second inequality uses \(1-a^2\le2(1-a)\) for \(a\in[0,1]\) and \((\sqrt{x}-\sqrt{y})^2\le |x-y|\) for nonnegative \(x,y\).
+
+\turn{A useful distinction for small designs}
+The displayed overlap uses just one environment direction for each \(u\). Allowing all directions can only help. Thus a certified value of this overlap gives a score floor even for a design whose optimality is unknown.
+
+\clearpage
+\turn{Exponential accuracy per bin}
+For complex arguments with \(|a|\le1/b\), the Bessel integral in Section~\ref{sec:taglaw} gives
+\[
+ \int_\RR |g(x+\im a)|\dd x\le\frac1{\cos(ba)}\le\sec(1).
+\]
+Indeed the Bessel argument rotates by \(-ba\), so taking absolute values inside its integral replaces the argument by its real part. Restoring the prefactor costs the secant. What remains is a real translate of \(g\). Applying Cauchy's derivative formula on circles of radius \(1/b\) and integrating gives
+\[
+ \|g^{(j)}\|_1/j!\le b^j\sec(1).
+\]
+On a bin of length at most \(1/b\) centered at \(s_0\), approximate \(g(x-s)\) in the shift variable by its Taylor polynomial of degree \(k-1\) at \(s_0\). The integral remainder and translation invariance give error at most \(2^{-k}\sec(1)\) in \(L^1(\dd x)\), uniformly over the bin.
+
+\turn{Count the atoms}
+By \eqref{eq:berntag}, \(\E\exp(\pm S/2)<\infty\). For partial sums the logarithms of the moment factors have summable \(O(n^{-2})\) tails by centering. Fatou's lemma along an almost surely convergent subsequence gives the assertion. Move all mass outside \([-k,k]\) to zero, at \(L^1\) cost after convolution of at most \(C_b\exp(-k/2)\).
+
+Use \(\lceil2bk\rceil\) equal bins inside. On each nonempty bin keep its mass and first \(k-1\) moments using at most \(k\) atoms in its closure. Indeed the normalized moment vector lies in the convex hull of the compact moment curve in \(\RR^{k-1}\), so Carathéodory's theorem applies. The Taylor polynomial integrates identically for the two measures on each bin. Thus
+\[
+ d\le 1+k\lceil2bk\rceil,\qquad
+ \|f-f_d\|_1\le C_b\ee^{-k/2}+2^{1-k}\sec(1).
+\]
+Use \(k\) of order \(\sqrt{d/b}\) within the budget, padding unused dimensions and enlarging constants for small \(d\). Equations~\eqref{eq:tagmix} and \eqref{eq:taggram} now prove Theorem 2.
+
+\clearpage

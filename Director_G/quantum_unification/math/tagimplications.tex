@@ -1,0 +1,47 @@
+\section{A return test that only uses the endpoints}\label{sec:tagimplications}
+
+The clock problem came from an expanding two-polarization wave. This application needs a hypothesis on short evolutions, which can be checked separately. No gravitational equation is needed for Theorems 1 and 2.
+
+\turn{Assume the following two-time dynamics}
+Let \(U_K(t,s)\) be unitary propagators on a common space, \(U_K(t,r)U_K(r,s)=U_K(t,s)\). Write \(\delta_K(T)>0\) for a scale and \(\mu>0\) for a fixed constant. Suppose that in the limit under consideration and uniformly for bounded \(u\),
+\[
+ U_K(s+u\delta_K(T)/\mu,s)^*\Omega\ \longrightarrow\ \chi(u),
+\]
+\[
+ U_K(bs+bu\delta_K(T)/\mu,bs)^*\Omega\ \longrightarrow\ \chi(u/b)
+\]
+in norm, up to scalar phases, uniformly in \(s\in[T,T+w]\). Here \(T,w\) may depend on \(K\), with \(w/\delta_K(T)\to\infty\). Composition alone then implies
+\begin{equation}
+ \limsup_{K\to\infty}
+  \frac1w\int_T^{T+w}|\br{\Omega,U_K(bs,s)\Omega}|^2\dd s
+ \ \le\ 1-E_1.
+ \label{eq:tagreturn}
+\end{equation}
+
+\turn{Proof}
+Partition the interval into blocks of length \(L\delta_K(T)/\mu\), fixing \(L\) first. At a block start \(s\), write \(a=u\delta_K(T)/\mu\). The amplitude at the shifted start is
+\[
+ \br{U_K(bs+ba,bs)^*\Omega,\ U_K(bs,s)U_K(s+a,s)^*\Omega}.
+\]
+Both variable vectors can be replaced by their short limits with uniformly vanishing error in the squared modulus. The middle unitary is fixed within the block. The mean on each complete block is therefore at most \(1-E_1(L)+o(1)\). The last incomplete block has vanishing weight. Take the cutoff limit first, then let \(L\to\infty\).
+
+\clearpage
+\turn{A concrete instance of the hypotheses}
+In the \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/9e8cca105861f62694f1e03f6df7b75d0e73d457/Director_G/quantum_unification/Limits.md}{regulated expanding-wave calculation}, the field lives on a circle of length \(\ell=2\pi\). The two real polarizations have positive odd frequencies below \(2K\). Space translations are constrained to act trivially on physical states. Both the vacuum and the emitted pairs used in the short limits have zero total momentum.
+
+For the displayed high-cutoff path take \(T\) comparable to \(K^{1/4}\), \(w=o(T)\), total occupation cutoff tending to infinity, and
+\[
+ A_K=\frac1\ell\sum_{j=1}^K\frac1{2j-1},\qquad
+ \delta_K(T)=\frac{T^2}{K^2 A_K},\qquad
+ \mu=\frac4{9\kappa^2\ell}.
+\]
+Here \(\kappa>0\) is fixed. The shear acts on each bounded rescaled interval. Changing \(s\) to \(bs\) multiplies the short scale by \(b^2\), while the corresponding displacement of the endpoint grows by only \(b\). This produces the target clock.
+
+The returning field at a fixed time ratio need not be close to any simple candidate. Equation~\eqref{eq:tagreturn} never applies an approximation to a varying long-time output. In this example a period average would instead predict unit vacuum survival. The conflict at \(b=2\) is at least 17.51 percentage points for the stated ensemble of starts.
+
+\turn{What could change the conclusion}
+This is a test of the whole vacuum. If only a subsystem is scored, the other degrees of freedom can store information about the start. For an isometric middle operation with a discarded \(d\)-dimensional factor and the same two endpoint hypotheses on the clock, the proof with the projected norm gives \(1-E_d\). No such dimension bound follows merely from counting detected modes.
+
+A change of the initial state, subtraction, time convention or detector requires checking the endpoint hypotheses anew. We have no argument that the regulated Hamiltonian implements an optimal converter.
+
+\clearpage

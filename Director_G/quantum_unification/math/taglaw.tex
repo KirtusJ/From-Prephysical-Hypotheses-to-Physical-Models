@@ -1,0 +1,59 @@
+\section{The spectral law and its phase}\label{sec:taglaw}
+
+For each positive odd \(n\), take four independent centered real Gaussian coordinates \(x_{nj}\) of variance \(1/(2n)\). Different \(n\) are independent. This is the coordinate representation of two polarizations with both standing waves retained. Let \(\Omega=1\) in the corresponding Gaussian \(L^2\) space. The series
+\[
+ Q=\sum_{n>0,\ n\ {\rm odd}}\sum_{j=1}^4
+       \left(x_{nj}^2-\frac1{2n}\right)
+\]
+converges in \(L^2\), since its variance is \(2\sum_{n\ {\rm odd}>0}n^{-2}=\pi^2/4\). Use the self-adjoint multiplication operator by this real variable on its maximal domain. One frequency contributes a centered gamma variable with shape two and rate \(n\).
+
+\turn{A useful distinction}
+The full complex amplitude and its modulus are
+\begin{align}
+ \varphi(t)&=\prod_{n\ {\rm odd}>0}\frac{\ee^{-2\im t/n}}{(1-\im t/n)^2}
+ =\ee^{\im t\psi(1/2)}\frac{\Gamma((1-\im t)/2)^2}{\pi},
+ \label{eq:tagcf}\\
+ |\varphi(t)|&=\sech(\pi t/2).\nonumber
+\end{align}
+Use the logarithmic derivative \(\psi=\Gamma'/\Gamma\) and the centered Weierstrass product. In particular the characteristic function never vanishes. The modulus by itself loses a nonlinear phase and is insufficient to infer the spectrum.
+
+With \(Y,Z\) independent gamma variables of shape \(1/2\) and rate one, the first line is precisely the characteristic function of
+\[
+ X=\psi(1/2)-\half\log(YZ).
+\]
+The density of \(YZ\) at \(p>0\) is
+\[
+ \frac1{\pi\sqrt p}\int_0^\infty
+        \ee^{-y-p/y}\frac{\dd y}{y}
+ =\frac{2}{\pi\sqrt p}K_0(2\sqrt p)
+\]
+by substituting \(y=\sqrt p\,\ee^v\). Hence the law of \(Q\) in \(\Omega\) has density
+\begin{equation}
+ f(x)=\frac{2z}{\pi}K_0(z),\qquad z=2\exp(\psi(1/2)-x).
+ \label{eq:tagdensity}
+\end{equation}
+It is strictly positive. The two tails are very different.
+
+\clearpage
+\turn{The part of the Hilbert space the clock uses}
+The cyclic subspace \(\cH_0=\overline{\Span}\{\chi(u):u\in\RR\}\) is isometric to \(L^2(\RR,\dd x)\), with
+\[
+ \chi(u)\ \longleftrightarrow\ f_u(x)=\sqrt{f(x)}\,\ee^{\im ux}.
+\]
+Indeed the inner products match. Any vector orthogonal to all \(f_u\) gives an integrable function after multiplication by \(\sqrt f\), by Cauchy--Schwarz. Its Fourier transform vanishes, so it is zero. This proves density.
+
+Represent the output copy of \(\cH_0\) using a different unitary chart. Map \(v(x)\) to \(\sqrt b\,v(bx+c)\). Up to the scalar phase \(\ee^{\im uc/b}\) the requested vector becomes
+\[
+ g_u(x)=\sqrt{g_c(x)}\,\ee^{\im ux}.
+\]
+The same operation expressed in these two charts is allowed to be any contraction for an upper bound. In particular a unitary on the whole space can be compressed to \(\cH_0\) without altering these amplitudes. Conversely the identity between the two charts gives a unitary on the cyclic subspace which extends by the identity on the orthogonal complement. It has success probability \(H(c)^2\) at every time.
+
+\turn{Optimizing the offset}
+The map \(c\mapsto H(c)\) is continuous and tends to zero at either end of the line by continuous translation in \(L^2\) and approximation by compactly supported functions. Its positive maximum is attained. It is less than one since equality in Cauchy--Schwarz would require identical densities with two different variances.
+
+The hard direction in Theorem 1 is to exclude arbitrary mixing that outperforms this offset. An operation with a highly oscillatory success amplitude is among the competitors. Commuting the long-window limit with an optimization over fixed devices would miss that possibility.
+
+\turn{Notation}
+Write \(M_v\) for multiplication by the function \(v(x)\). For a bounded symbol \(q\) supported in a finite interval, \(q(D)\) denotes the Fourier multiplier with kernel \((2\pi)^{-1}\int q(u)\ee^{\im u(x-y)}\dd u\).
+
+\clearpage

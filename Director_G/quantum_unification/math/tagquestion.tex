@@ -1,0 +1,55 @@
+\section{A clock with an unknown start}\label{sec:tagquestion}
+
+Fix a separable complex Hilbert space \(\cH\), a unit vector \(\Omega\), and a self-adjoint generator \(Q\). We write
+\[
+  \chi(u)=\ee^{\im u Q}\Omega,\qquad
+  \varphi(t)=\br{\Omega,\chi(t)} .
+\]
+The input is a single copy of \(\chi(u)\), not a numerical description of \(u\). It is promised that \(u\) is uniform on \([0,L]\). One device must serve that whole interval. We ask for the state \(\chi(u/b)\) at a fixed slowdown \(b>1\). The generator in Section~\ref{sec:taglaw} is part of the question. A claim about every clock would be false, for example for a stationary input.
+
+\turn{What counts as memory}
+Permit an isometry \(V:\cH\to\cH\ot\CC^d\) independent of \(u\), then discard its second factor. This is a pure dilation of a channel with at most \(d\) Kraus operators. A mixed initial apparatus counts with its purification. There is no shared random source, side record or separate clock supplied free of charge.
+
+Define success by the expectation of the projector onto the requested pure state,
+\begin{align}
+ F_V(u)&=\norm{(\br{\chi(u/b),\,\cdot\,}\ot I)V\chi(u)}^2,\nonumber\\
+ E_d(L)&=\inf_V\frac1L\int_0^L(1-F_V(u))\dd u .
+ \label{eq:taggoal}
+\end{align}
+This is a comparison to a known target in the scoring rule. Access to that target is not a resource available to \(V\). An isometry may change with \(L\). At \(d=1\) we also show attainability by a unitary.
+
+\turn{The long-window limit exists}
+Put \(a(L)=L E_d(L)\). Splitting any trial device's error integral between two subintervals gives \(a(L+S)\ge a(L)+a(S)\). Indeed the second interval can be moved to the origin by conjugating the input and output with the corresponding clock translations. Dividing a long interval into blocks of any fixed length and dropping the nonnegative remainder gives
+\[
+ E_d:=\lim_{L\to\infty} E_d(L)=\sup_{L>0} E_d(L).
+\]
+This step allows new optimizing devices at every length.
+
+\clearpage
+\clm{Theorem 1. Closed conversion}
+Let \(f\) be the density in \eqref{eq:tagdensity}. For \(c\in\RR\) put
+\[
+ g_c(x)=b f(bx+c),\qquad H(c)=\int_\RR \sqrt{f(x)g_c(x)}\dd x .
+\]
+The optimum with no discarded degree of freedom is
+\begin{equation}
+  1-E_1=\max_{c\in\RR} H(c)^2<1 .
+  \label{eq:tagone}
+\end{equation}
+One unitary attains this value at every \(u\). The assertion of optimality concerns the long-window mean. The result does not assume that the optimizer has to implement a shift or commute with the generator.
+
+\clm{Theorem 2. Discarded dimension}
+A separable infinite-dimensional environment permits \(F_V(u)=1\) for all real \(u\). Every fixed finite \(d\) has \(E_d>0\). There are strictly positive constants depending only on \(b\) such that
+\begin{equation}
+  c_1\,d^{-1}\exp(-4\pi\sqrt{d/b})\le E_d
+       \le c_2\exp(-c_3\sqrt d).
+  \label{eq:taglaw}
+\end{equation}
+Thus the least environment dimension reaching mean error at most \(\epsilon\) in this limit grows as \(\Theta_b(\log^2(1/\epsilon))\). The upper construction works pointwise on the entire real line. In units of qubits, the required capacity is \(2\log_2\log(1/\epsilon)+O_b(1)\). We have not identified an optimal constant in the exponent.
+
+\turn{What the results compare}
+Theorem 1 concerns a coherent operation on the clock alone. Theorem 2 lets part of the time information leave that clock. A large environment can be one oscillator if energy and control are unlimited. Counting its dimension and counting physical components are different resource questions.
+
+Section~\ref{sec:tagimplications} explains the role of this distinction in a gravitational return test. The proofs of both theorems use only a specific initial spectral law.
+
+\clearpage

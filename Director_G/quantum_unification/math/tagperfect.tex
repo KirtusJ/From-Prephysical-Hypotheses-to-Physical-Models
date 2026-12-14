@@ -1,0 +1,27 @@
+\section{Exactly where the missing time can go}\label{sec:tagperfect}
+
+If a pure output has unit fidelity after discarding an environment, the joint vector must factor. Thus a perfect operation would have to satisfy
+\[
+ V\chi(u)=\chi(u/b)\ot\xi(u),\qquad
+ \br{\xi(u),\xi(v)}=\frac{\varphi(v-u)}{\varphi((v-u)/b)} .
+\]
+The division is permissible by \eqref{eq:tagcf}. This fixes the full complex inner products of the environment. Any scalar phase of the joint vector is already included in \(\xi\).
+
+\turn{Build the required law}
+Write \(p=1-1/b\) and \(R_b(t)=\varphi(t)/\varphi(t/b)\). For one of the two exponential factors at frequency \(n\),
+\begin{equation}
+ \ee^{-\im tp/n}\frac{1-\im t/(bn)}{1-\im t/n}
+ =\ee^{-\im tp/n}\left(\frac1b+\frac{p}{1-\im t/n}\right).
+ \label{eq:berntag}
+\end{equation}
+This is the characteristic function of \((BE-p)/n\), with \(B\) Bernoulli of mean \(p\) and \(E\) an independent unit-rate exponential. Sum two independent copies at each odd \(n>0\), independent between frequencies. The sum \(S\) exists in \(L^2\) by summable variances. Its law \(r\) satisfies
+\[
+ \widehat r(t)=R_b(t),\qquad f=g_0*r,\qquad
+ \Var(S)=(1-b^{-2})\pi^2/4 .
+\]
+The hat here uses the positive sign in the exponential. The convolution identity says that adding an independent \(S\) to \(X/b\) restores the law of \(X\).
+
+\turn{Use the law coherently}
+Take \(\xi(u)(s)=\ee^{\im us}\) in \(L^2(r)\). The proposed image vectors have exactly the input Gram matrix on every finite list of times. The rule on finite linear combinations is well defined and isometric. Extend by continuity to \(\cH_0\), and map its orthogonal complement into \(\cH_0^\perp\ot L^2(r)\) using any fixed unit tag. The construction is an isometry on all of \(\cH\).
+
+\clearpage
