@@ -1,0 +1,49 @@
+\section{Verification and interpretation}\label{sec:qacheck}
+
+\subsection{Separate numerical routes}
+
+The host program \texttt{checks/retained.py} uses integer bounds on
+\[
+       A=2\sum_{j=0}^\infty \frac{(b/(b+2))^j}{2j+1},
+       \qquad R_*=2b\,\ee^{-A},\qquad Q=\frac{bA}{b+2-A}
+\]
+with \(Q=3\) at zero. The last identity follows by integrating \(1/(b+\Wgt)\). The power series uses its remaining geometric bound and the exponential uses a positive Taylor sum with a geometric tail. Eight points are recorded.
+
+An offline PCP-OS guest, \texttt{guest/EnergyCost.c}, inverts six target fractions \(p\) on a grid of step \(10^{-5}\). For positive \(b\) it compares
+\[
+        \log(2b/p) \quad\text{with}\quad
+        \frac{b+2}{\sqrt{b(b+2)}}
+                 \log\left(1+b+\sqrt{b(b+2)}\right).
+\]
+The right expression equals \(A\) by the double argument identity. The guest encloses the square root by integer squaring and the logarithms by power-of-two reduction and a short odd series. The host rebuilds the bisections by the first route. It checks all 139 decisions against the recorded bit sequences, brackets and counts, checks the program and boot record, and rejects nine alterations, including a changed program digest and a failed exit.
+
+The rational-profile check \texttt{checks/frontier.py} uses a Machin formula for \(\pi\) and the positive series for \(2\atnh(1/5)=\log(3/2)\). It rounds out at every contribution to~\eqref{eq:pulseforms}. It also compares with real-line midpoint quadrature of the two boundary traces at step \(0.06\) on \([-78,78]\) in \(u\), with absolute tolerance \(10^{-9}\). The quadrature is a diagnostic only. The bounds use the rational enclosures.
+
+The guest was booted in a disposable copy of the research environment using x86-64 UEFI and emulated 1920 by 1080 video. The host supplies the source, compiler, virtual hardware and verification. These checks share failure modes. No calibrated clocks or physical fields were measured.
+
+\clearpage
+\subsection{What the formal checks cover}
+
+Five Lean files check selected parts of the argument.
+\begin{itemize}
+\item \texttt{EnergyProjection} derives the optimal quadratic fit and the uniform residual bound from stationarity in a real inner product space.
+\item \texttt{SignedRows} checks the sign of the geometric input, the projected comparison and absorption of the error for arbitrary finite sums.
+\item \texttt{BoundaryValue} checks the pointwise variation, collapse of the integrand and a dominated boundary limit for the Poisson quotient under stated hypotheses.
+\item \texttt{EnergyTangent} checks a supporting-line inequality for a general probability space, with positivity and integrability assumptions. For \(t,b>0\), use
+\[
+ \frac{R_*(t)}{R_*(b)}
+   \le \E\frac{t(b+\Wgt)}{b(t+\Wgt)}
+   \le 1+(t-b)\E\frac{\Wgt}{b(b+\Wgt)} .
+\]
+The first step bounds a geometric mean by its arithmetic mean. The second is the pointwise tangent. The endpoint follows by continuity.
+\item \texttt{EnergyAllocation} checks the inverse formula, an inner product step for the preimages, the cancellations in both budget regimes, summation against a common supporting line and the elementary split for attainment.
+\end{itemize}
+The conformal field input, the signed trace expansion, the frequency limit, the Hardy factorization and the complete theorem are written arguments. The formal checks do not certify the host, the guest or the model's physical premises.
+
+\subsection{Which changes would matter}
+
+The proof relies on a product of initially independent controls and one conserved set of labels in each laboratory. Mixing between displacements changes the Gram matrix. The resonant exchange in Q6 supplies a separate warning against extrapolating an occupation argument to arbitrary interactions. Conditioning on selected outcomes would also change the score.
+
+In gravity, building a localized source with suitable positive total stress, maintaining the prescribed clock and accounting for backreaction remain open. The parameter multiplying a free-field strength can be absorbed into test amplitudes in this model. That would change the requirements on real sources. The calculation assumes spacetime, local observables, the vacuum and the quantum probability rule. It cannot establish which of them nature supplies or explain the selection of a particular outcome.
+
+\clearpage

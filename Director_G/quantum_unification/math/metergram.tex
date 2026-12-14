@@ -1,0 +1,62 @@
+\section{The full register after partial transpose}\label{sec:metergram}
+
+A proof limited to the cost of the first mode could miss cheaper ways of combining many other modes. We first give an upper bound using the joint register itself. Only after this step will we pass to pulse shapes in a frequency window.
+
+\subsection{A signed Gram matrix}
+
+A translation of all labels at one site changes the register by at most local phases. Indeed the common Weyl operator can be taken on the left, and the product phase depends only on the local label. It follows that labels can be centered under their local probabilities. This decreases~\eqref{eq:realenergy} by the energy of the mean.
+
+Use a single index \(i\) for a joint label \((i_A,i_B)\), with probability \(p_i\) given by the product. Call the two real, centered local vectors \(x_{Ai},x_{Bi}\), in the reflected lists of Section~\ref{sec:pencil}. Define
+\begin{align}
+ y_i&=(x_{Ai}+x_{Bi})/\sqrt2,&
+ y_i^+&=(x_{Ai}-x_{Bi})/\sqrt2,\notag\\
+ X_i&=V^{1/2}y_i,& D&=I-H.\label{eq:X}
+\end{align}
+In particular, with \(\mathcal E\) an upper bound on the mean side cost,
+\begin{equation}\label{eq:yenergy}
+         \sum_i p_i\cost(y_i)
+           \le \frac{1+r}{1-r}\,\mathcal E .
+\end{equation}
+The cross term vanishes by centering and independence. The factor in front of \(\mathcal E\) tends to one.
+
+For a Hermitian form \(D\) and real vectors \(X_i\), write
+\[
+ k_D(i,j)=\exp\Big(\br{X_i,D X_j}
+              -\tfrac12\br{X_i,D X_i}-\tfrac12\br{X_j,D X_j}\Big).
+\]
+Put \(k_+\) equal to the same expression on \(y_i^+\) with form \(I+C-J\), which is positive semidefinite. Before any decoding the partially transposed register is
+\begin{equation}\label{eq:kernel}
+            M_D(i,j)=\sqrt{p_i p_j}\, k_+(i,j) k_D(i,j).
+\end{equation}
+For a sign check, the original local overlap is
+\(\br{\Omega,\Weyl(-x_j)\Weyl(x_i)\Omega}\), with phase
+\(-\im S(x_i,x_j)\) at the first laboratory. Partial transposition interchanges \(i_B,j_B\), making the second phase have the same form and changing the sign of the covariance cross term. Thus the sum \(y_i\) sees \(I-C-J\), giving~\eqref{eq:X}. No transposition on an infinite field algebra is needed.
+
+\clearpage
+\subsection{The weighted spectral bound}
+
+Fix a selector \(1<c<2\), with \(c\ge 3/2\). Let
+\[
+ L=\Io_{[c-1,\infty)}(H)\cH,\qquad z_i=\Pi_L X_i,\qquad
+ M=\sum_i p_i\ket{z_i}\bra{z_i},\quad T=M(I+cM)^{-1}.
+\]
+The subspaces \(L\) and \(\bar L\) are orthogonal because \(\overline H=-H\). The second moment \(M\) acts on \(L\), whereas the matrix \(M_D\) acts on labels. Their dimensions need not agree. Let \(0<\epsilon<1\) and set
+\begin{equation}\label{eq:weighted}
+       S_\epsilon=T+\epsilon I_L,\qquad
+       B_\epsilon=\big[S_\epsilon^{1/2}(H-I)|_L S_\epsilon^{1/2}\big]_+ .
+\end{equation}
+The brackets take the positive part. The perturbation \(\epsilon\) makes the inverse available also on directions unused by the detector.
+
+\lab{Lemma 2 (register bound).} Write \(\Delta=\tr(H-I)_+\). For \(\Delta/\epsilon\) sufficiently small,
+\begin{equation}\label{eq:negupper}
+ \frac{\norm{M_D}_1-1}{2}
+        \le \tr B_\epsilon+O\big((\Delta/\epsilon)^2\big),
+\end{equation}
+with an absolute constant independent of label number, individual displacements and \(c\) in the stated range. The same conclusion holds with any normalized positive Gram factor \(k_+\).
+
+The proof occupies Sections~\ref{sec:correction} and~\ref{sec:transmission}. Heuristically \(M\) measures how much control reaches each nearly pure mode, while \(T\) discounts what can still be inferred from the discarded field. A bound with \(M\) in place of \(T\) misses the saturation at large energy.
+
+\paragraph{Approximation scale.}
+For our application set \(c=2-K^{-1/2}\), \(\epsilon=K^{-6}\) for all sufficiently large \(K\). Equation~\eqref{eq:q5tail} gives \(\Delta=O(\delta)\), so the error in~\eqref{eq:negupper} divided by \(\delta\) is smaller than any inverse power of \(K\). Taking \(\epsilon\) arbitrarily small at fixed distance would invalidate this argument.
+
+\clearpage

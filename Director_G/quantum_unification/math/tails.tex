@@ -1,0 +1,67 @@
+\section{Building finite-energy pulses}\label{sec:tails}
+
+Work in any lowest current. For a complex pulse \(\xi\) put \(j=\br{\xi,J\xi}\). We seek \(j>0\) and
+\begin{align}
+ \frac{\cost(\xi)}{Kj}&\ \longrightarrow\ Q,&
+ \frac{\br{\xi,(J-V)\xi}}{\delta j}&\ \longrightarrow\ \rho,
+                  \label{eq:targets}\\
+ \frac{\br{\xi,C\xi}}{j}&=O(K\delta) .\notag
+\end{align}
+It suffices to approximate \(Q,\rho\) arbitrarily well by limits with the last estimate. We give such a construction using compact smooth pulses. It is important to add a perturbation to the exact carrier of Section~\ref{sec:signature}. Convergence of an approximate carrier in variance alone gives no guarantee at precision \(\delta\).
+
+\subsection{Regularizing the correction}
+
+Use \(g=f+h\) from~\eqref{eq:split}. For \(\tau>0\) let \(P_\tau\) have Fourier multiplier \(\exp[-\tau(x^2+1/4)]\). Put
+\[
+        h_\tau=P_\tau h,\qquad
+        g_\tau=f+h_\tau=P_\tau g+(I-P_\tau)f .
+\]
+Then \(h_\tau\to h\) in the strip norm and \(g_\tau\to g\) in \(L^2(\Wgt\dd u)\) as \(\tau\downarrow0\). Moreover \(g_\tau\) and each fixed derivative belong to the weighted space. For the first part use dominated convergence in~\eqref{eq:strip}. For the second, convolution with the Gaussian is an approximate identity also with this weight, since
+\(\Wgt(u+v)\le\ee^{|v|}\Wgt(u)\). The same translation bound gives the derivative statement for \(P_\tau g\) at fixed \(\tau\).
+
+For the remaining term the multiplier of \(I-P_\tau\) vanishes at \(x=\pm\im/2\), canceling the two nearest poles of \(\cF f\). Move the inverse contour to imaginary parts \(\mp3/4\) as in~\eqref{eq:poles}. On these lines the integrands, including any fixed polynomial in \(x\), are dominated uniformly for \(0<\tau\le1\) by an integrable function and tend to zero. This proves the required weighted convergence. Without the \(1/4\) in the multiplier, an arbitrarily small nonzero residue would still have infinite energy.
+
+\subsection{Cancel the actual residues}
+
+At fixed \(K\) the two tail coefficients of \(L_K F\) need not equal those of \(f\). For exact cancellation use
+\[
+          T_+(u)=\ee^{-u/2}\exp[-\ee^{-u/3}],\qquad T_-(u)=T_+(-u).
+\]
+At \(+\infty\), \(T_+=\ee^{-u/2}+O(\ee^{-5u/6})\). At \(-\infty\) it decays faster than any exponential. These estimates extend to derivatives with the leading term differentiated. Both functions have Fourier transforms with exponential decay at any rate below \(3\pi/2\), by moving the \(u\) contour within \(|\ii u|<3\pi/2\). In particular the strip norm stays finite with any polynomial Fourier weight.
+
+\clearpage
+For fixed \(\tau\), prescribe the complex pulse \(\xi=F+e\) by
+\begin{equation}\label{eq:tails}
+          L_K e=h_\tau-\sum_{\pm}(d_{K,\pm}-1)T_\pm .
+\end{equation}
+By~\eqref{eq:poles}, \(L_K\xi\to g_\tau\) with derivatives through order \(h_0\) in \(L^2(\Wgt\dd u)\). In fact after subtracting the exact tails the remainders are bounded by a coefficient tending to zero times \(\exp(-3|u|/4)\) on each half-line, with the same property for the derivatives. The cost formula~\eqref{eq:clockenergy} now gives
+\[
+             \cost(\xi)/K\longrightarrow
+                   \int\Wgt |g_\tau|^2\dd u.
+\]
+The leading differentiated term is the carrier and the lower terms have at least one inverse power of \(K\), as in Section~\ref{sec:edgecost}. The weighted derivative convergence controls them on the full line. Smooth truncation at large \(|u|\) converges for each fixed \(K\) in this derivative norm, so the pulses belong to the energy closure of the laboratory tests.
+
+\subsection{Compute the signal before removing the smoothing}
+
+The variance vector of \(e\), shifted in frequency by \(K\), is the transform of~\eqref{eq:tails} times \((2V_{h_0}(K+x)/K^{2h_0-1})^{1/2}\). The multiplier has at most polynomial growth uniformly in \(K\). Also
+\[
+     \frac{D_\lambda(K+x)}{\delta}
+        =\frac{1+\ee^{-2\pi x}}{1+\ee^{-2\pi(K+x)}} .
+\]
+Consequently \(U_K\xi\to g_\tau\) in ordinary norm, \(j\to\norm{g_\tau}^2\), and
+\[
+            \norm{D_\lambda^{1/2}e}^2/\delta
+                       \longrightarrow\norm{h_\tau}_{\rm strip}^2 .
+\]
+For the last limit use the Gaussian multiplier on \(h\) and the stronger strip estimates for \(T_\pm\).
+
+Furthermore \(\br{e,Ce}/\delta\to0\). In the notation of Lemma~3 this quantity is \(\norm{Y^*D_\lambda^{1/2}e/\sqrt\delta}^2\). Above \(K-L\) the restricted \(Y\) tends to zero in norm. The remaining norm of \(D_\lambda^{1/2}e/\sqrt\delta\) tends to zero as \(L\to\infty\) after taking the large \(K\) limit by the same domination. Since \((D_\lambda-C)F=0\),
+\[
+ \frac{\br{\xi,(J-V)\xi}}{\delta j}
+       =1-\frac{\br{e,(D_\lambda-C)e}}{\delta j}
+       \longrightarrow 1-\frac{\norm{h_\tau}_{\rm strip}^2}
+                                   {\norm{g_\tau}^2}.
+\]
+The cross form of \(\xi\) is \(O(K\delta)\) by~\eqref{eq:Fcost} and positivity. Take \(\tau\downarrow0\) to recover~\eqref{eq:targets}. At each fixed separation and smoothing, use compact smooth approximations with energy and variance errors as small as necessary. All forms in this calculation are continuous in the energy norm at that separation. No uniform bound on the required time resolution is asserted.
+
+\clearpage

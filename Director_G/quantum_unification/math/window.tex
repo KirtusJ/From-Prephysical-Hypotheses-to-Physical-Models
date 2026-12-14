@@ -1,0 +1,73 @@
+\section{Only a band around the crossing contributes}\label{sec:window}
+
+Here is the limiting argument for a general sequence of vectors. It must allow a portion of their norm to escape to frequencies moving with the separation.
+
+\lab{Lemma 3.} Suppose \(\xi\) varies with \(K\), \(\norm{\xi}=O(1)\), \(\br{\xi,(J-V)\xi}\ge0\). Write \(\xi_\ell\) for the components in the lowest \(m\) copies. Along a subsequence take the weak limits \(U_K\xi_\ell\rightharpoonup g_\ell\). After further extraction there are constants \(a_\ell\) such that \(h_\ell=g_\ell-a_\ell f\) satisfy
+\begin{equation}\label{eq:strip}
+ \norm h_{\rm strip}^2=\int_{\RR}
+         (1+\ee^{-2\pi x})|(\cF h)(x)|^2\dd x<\infty
+\end{equation}
+and
+\begin{equation}\label{eq:limsup}
+ \limsup\frac{\br{\xi,(J-V)\xi}}{\delta}
+      \le\sum_{\ell=1}^m\left(\norm{g_\ell}^2-
+                                    \norm{h_\ell}_{\rm strip}^2\right).
+\end{equation}
+In addition, the projection of \(\xi\) onto \(k<K/2\) in all copies has norm \(o(1)\). This estimate is uniform relative to \(\norm\xi\) on that cone. Otherwise normalize a violating sequence and apply the statement to obtain a contradictory subsequence. In taking subsequences we can first preserve any given scalar limit superior.
+
+\subsection{The defect and the leading component}
+
+Write \(D_\lambda=I-\lambda J\) as before. Then
+\[
+ 0\le \br{\xi,(D_\lambda-C)\xi}
+       =\delta\br{\xi,J\xi}-\br{\xi,(J-V)\xi}\le \delta\norm\xi^2.
+\]
+The first inequality holds separately on every copy. In one lowest copy decompose
+\[
+         \xi_\ell=a_K F+e,\qquad \br{F,D_\lambda e}=0 .
+\]
+The null vector of \(I-YY^*\) is proportional to \(D_\lambda^{1/2}F\). The uniform gap after it in Section~\ref{sec:pencil} gives
+\[
+       \gamma_0 \norm{D_\lambda^{1/2}e}^2
+         \le\br{e,(D_\lambda-C)e}
+         =\br{\xi_\ell,(D_\lambda-C)\xi_\ell}\le O(\delta).
+\]
+Thus \(\norm e\) and \(|a_K|\) are bounded since \(D_\lambda\ge\delta I\). Extract \(a_K\to a_\ell\). By~\eqref{eq:shape}, \(U_K e\rightharpoonup h_\ell\).
+
+On the other weights \(V-\lambda' J\ge0\) with \(1-\lambda'=o(\delta)\) by~\eqref{eq:q5tail}. Hence their total raw gain is at most \(o(\delta)\). To see concentration in frequency there as well, we give a uniform estimate for the Gram operators.
+
+\clearpage
+\subsection{Controlling higher weights}
+
+There is a fixed \(g_0>0\) such that
+\[
+       C_h\preceq(1-g_0)D_\lambda\qquad (h>h_0)
+\]
+for all sufficiently large \(K\). At \(h_0+1\) the norm of \(D_\lambda^{-1/2}C_h D_\lambda^{-1/2}\) equals \(\norm{Y^*Y}\). By trace-norm convergence in~\eqref{eq:Y}, its limit is strictly below one since \(rK\to a_{h_0}<a_{h_0+1}\). This controls even the low frequencies.
+
+For induction, move both intervals to a common bounded time chart as in Q5, Section~4. Map a weight-\((h+1)\) test in each interval to its derivative at weight \(h\), then return to the respective reflected conventions. Write \(E_1,E_2\) for the resulting maps. Since \(p^{2h-1}\overline{(-\im p)}(-\im p)=p^{2h+1}\), all complex one-particle products within and between the intervals are preserved. In particular \(E_i^*D_{\lambda,h}E_i=D_{\lambda,h+1}\) (the second commutator has the same reversal at both weights) and \(E_1^* C_h E_2=C_{h+1}\). Thus pullback by \(E_1\oplus E_2\) takes the block form with equal diagonals \((1-g_0)D_{\lambda,h}\) and off-diagonal \(C_h\) to the corresponding block at \(h+1\). Positivity at either weight is equivalent to the displayed bound there since \(C_h\) is positive at every weight.
+
+The contribution of these weights to \(\norm{D_\lambda^{1/2}\xi}^2\) is therefore \(O(\delta)\). Since \(D_\lambda(k)/\delta\) is decreasing and tends to infinity at \(k=K/2\), the norm below \(K/2\) tends to zero. The same argument works for \(e\) on each lowest copy. Equation~\eqref{eq:shape} treats the remaining multiples of \(F\).
+
+\subsection{Accounting for escaping norm}
+
+Return to one lowest copy. Set \(\chi=\Io_{\{k\ge K-L\}}\) with \(L>0\) fixed. Then \(\norm{\chi Y}^2=O_L(r)\). Indeed its squared Hilbert--Schmidt norm is the integral of \(\sum_j |z_j|^2\) in~\eqref{eq:Y} over \(x\ge\alpha-rL\). The interval up to \(\alpha\) has length \(rL\) and bounded integrand. Beyond \(\alpha\), the hyperbolic difference gives decay \(O(\exp[-2\pi(x-\alpha)/r])\) against a polynomial times the exponential bound of Section~\ref{sec:signature}.
+
+Put \(y=D_\lambda^{1/2}e/\sqrt\delta\). Its norm is bounded. In \(I-YY^*\) the off-diagonal blocks for the two bands have norm \(O_L(\sqrt r)\), and the low diagonal block is nonnegative. Thus
+\[
+ \frac{\br{e,(D_\lambda-C)e}}\delta\ge
+    \norm{\chi y}^2-o(1)
+    =\norm{\chi e}^2+
+       \int_{-L}^\infty\left(\frac{D_\lambda(K+x)}\delta-1\right)
+                            |e(K+x)|^2\dd x-o(1).
+\]
+The last integrand has a nonnegative weight tending locally uniformly to \(\ee^{-2\pi x}\). Use weak lower semicontinuity on every compact subinterval. For the first term observe that
+\(\limsup\norm{(1-\chi)e}^2\le C_3/(1+\ee^{2\pi L})\)
+by monotonicity of \(D_\lambda\). Let \(L\to\infty\). This yields
+\[
+ \liminf\left(\frac{\br{e,(D_\lambda-C)e}}\delta-\norm e^2\right)
+       \ge \int_{\RR}\ee^{-2\pi x}|(\cF h_\ell)(x)|^2\dd x .
+\]
+Finally \(\norm{\xi_\ell}^2-\norm e^2\to\norm{g_\ell}^2-\norm{h_\ell}^2\) by the strong convergence of \(U_K F\). Since \(J\le I\), adding over the lowest copies proves~\eqref{eq:limsup}. The subtraction of the full norm of \(e\) is essential when weak convergence loses mass.
+
+\clearpage

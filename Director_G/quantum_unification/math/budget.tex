@@ -1,0 +1,63 @@
+\section{What the energy buys}\label{sec:budget}
+
+\subsection{Two laboratories and one layer of interactions}
+
+In four-dimensional Minkowski spacetime take two balls of radius \(R\) at one instant, with centers separated by \(dR\), \(d>2\). Use their causal developments as laboratories. Fix a free massless field in its vacuum. Here are the three choices and the constants used below. The last column gives the large-distance limit of a frequency divided by \(d\).
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Field & Helicity magnitude \(s\) & \(h_0\) & \(m\) & \(a_{h_0}\)\\
+\midrule
+One real scalar & 0 & 1 & 1 & 0.6012\\
+Electromagnetic field & 1 & 2 & 6 & 0.9579\\
+Free linearized curvature & 2 & 3 & 10 & 1.3071\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two nonzero spins include both helicities. In the last row we use the local radiative field strengths. There is no nonlinear metric dynamics here.
+
+Each laboratory prepares a finite quantum register and applies a local Weyl displacement controlled by its label \(i\). Equivalently, on a field vector \(\psi\) the isometry is
+\begin{equation}\label{eq:read}
+         \psi\longmapsto\sum_i \sqrt{p_i}\ket i\otimes
+                   \Weyl(x_i)\psi,\qquad \Weyl(x)=\exp(\im\Phi(x)).
+\end{equation}
+The \(p_i\) sum to one. Each \(x_i\) is a real localized smearing, with no common mode or shape required. Arbitrary label phases can be undone. Several interactions with the same conserved label reduce to this form by the Weyl relations. Section~\ref{sec:lab} discusses physical sources.
+
+The two initial registers are independent of each other and of the field. No messages or other shared resources are available. Trace out the field, keep every trial and allow arbitrary local channels on the registers. We score the output \(\omega\) by its logarithmic negativity \(\log\norm{\omega^\Gamma}_1\), using partial transposition on the second laboratory and natural logarithms~\cite{vw}. A mixed local initialization can be purified into a larger register. A local decoder cannot improve the score since transposing its input and output on the second laboratory gives another channel.
+
+\clearpage
+\subsection{Which energy}
+
+Use the total free-field Hamiltonian \(P^0\), assigning energy zero to the vacuum \(\Omega\). The cost on each side, measured in units of \(\hbar c_{\rm light}/R\), is
+\begin{equation}\label{eq:realenergy}
+  \mathcal E_{\rm side}=
+   \frac{R}{\hbar c_{\rm light}}\sum_i p_i
+          \br{\Weyl(x_i)\Omega,P^0\Weyl(x_i)\Omega}.
+\end{equation}
+This is the energy deposited by that laboratory alone. Fix the same upper bound \(\mathcal E\) for both sides. Denote the supremum of the score by \(F_s(d,\mathcal E)\). Label counts and pulse shapes may depend on separation.
+
+\subsection{The leading law}
+
+Let \(K=K_{h_0,1}\) be the first crossing defined in Section~\ref{sec:pencil}. The frequency is conjugate to a dimensionless interval coordinate. Put
+\begin{align}
+ \delta&=1-\tanh(\pi K),\qquad b=\frac{\mathcal E}{mK},\notag\\
+ R_*(b)&=2b\exp\left(-2\,\frac{\atnh\sqrt{b/(b+2)}}{\sqrt{b/(b+2)}}\right)
+       \quad (b>0),\qquad R_*(0)=0 .\label{eq:response}
+\end{align}
+Here \(K=a_{h_0}d+O(1/d)\). Q5~\cite{q5} gives \(m\delta(1+o(1))\) for the corresponding supremum over arbitrary local finite-record channels.
+
+\lab{Theorem 1.} As \(d\to\infty\), for any budget bounded below by a fixed positive number,
+\begin{equation}\label{eq:main}
+         F_s(d,\mathcal E)=m\delta\,R_*(b)(1+o(1)).
+\end{equation}
+The same asymptotic supremum holds if only the average of the two side costs is bounded by \(\mathcal E\). One output qubit per lowest angular channel on each side suffices. In particular, for fixed \(\mathcal E>0\),
+\[
+             F_s(d,\mathcal E)\sim
+                       \frac{2}{\ee^2}\,\frac{\delta\,\mathcal E}{K}.
+\]
+At zero energy the score is zero. The theorem compares operations on specified free fields. It gives no energetic lower bound on arbitrary quantum instruments.
+
+\paragraph{Background.}
+Bény et al.~\cite{beny} study extraction costs including EPR-pair targets. Hackl and Jonsson~\cite{hackl} optimize the energy of replacing entangled modes by a product. Recent studies address the most entangled modes of disjoint regions~\cite{mem,pye} and temporal optimization of perturbative probes~\cite{morote}. Our question fixes the geometry, allows coherent control of any finite collection of local field displacements, and charges only~\eqref{eq:realenergy}.
+
+\clearpage

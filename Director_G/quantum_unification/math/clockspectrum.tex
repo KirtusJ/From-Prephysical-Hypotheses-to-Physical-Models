@@ -1,0 +1,64 @@
+\section{Why the ideal mode is expensive}\label{sec:signature}
+
+Fix one of the \(m\) lowest copies and write \(h=h_0\), \(T=T_h\). Let \(v\) be a real unit eigenvector of \(Y^*Y\) at one, chosen to converge to the positive limiting vector. In variance coordinates put
+\[
+        F=\frac{D_\lambda^{-1}T v}{\norm{D_\lambda^{-1}T v}}.
+\]
+This is the normalized pulse for the unrestricted first crossing. We first look at its shape and then at its energy.
+
+\subsection{A carrier and an envelope}
+
+Use the unitary Fourier transform \(\mathcal F=\widehat{\phantom l}/\sqrt{2\pi}\) with the positive sign of~\eqref{eq:penergy}. For a variance vector \(\xi\) in this copy define
+\begin{equation}\label{eq:demod}
+ U_K\xi=\cF^{-1}\big[\xi(K+\cdot)\big],\qquad
+ L_K\xi(u)=\sqrt{\pi}\,K^{h-1/2}\ee^{\im Ku}l_0(u).
+\end{equation}
+\(U_K\) is unitary. \(L_K\) uses the actual pulse and
+\[
+ (\cF L_K\xi)(x)=
+        \left(\frac{K^{2h-1}}{2V_h(K+x)}\right)^{1/2}\xi(K+x).
+\]
+For \(F\) the exact formula is
+\begin{equation}\label{eq:env}
+   (\cF L_K F)(x)=d_K\,\sech(\pi x)\,
+           \sum_{j\ge0}v_j z_j(r(K+x),r),\qquad d_K>0 .
+\end{equation}
+To check it, substitute
+\(\widehat{(t')^h}=2^h\pi kP_h(k)/(\Gamma(2h)\sinh\pi k)\) into~\eqref{eq:T}. The \(t^j\) moments have the recurrence in~\eqref{eq:Y}. After dividing by the variance density and \(1-\lambda\tanh\pi k\), the remaining factor is proportional to
+\((\cosh\pi k-\lambda\sinh\pi k)^{-1}=\cosh(\pi K)\sech(\pi(k-K))\).
+
+The sum in~\eqref{eq:env} is entire. In fact
+\(\sum_j 2^j|z_j(y,r)|\le C_1\exp(C_1|y|)\) for \(r\le1/4\), also for complex \(y\). Multiply the recurrence bound
+\(|z_{j+1}|\le 2|y||z_j|/(j+1)+r^2|z_{j-1}|\)
+by \(t^{j+1}\), sum and apply Gronwall on \([0,2]\). On compact sets of \(x\) the sum in~\eqref{eq:env} converges to a strictly positive constant.
+
+Normalizing \(F\) now gives
+\begin{equation}\label{eq:shape}
+    U_K F,\ L_K F\ \longrightarrow\
+       f(u)=\frac1{2\cosh(u/2)},\qquad
+    \cF f(x)=\sqrt{\pi/2}\,\sech(\pi x)
+\end{equation}
+in \(L^2\). Indeed \(2V_h(K+x)/K^{2h-1}\) is bounded by a fixed polynomial in \(|x|\), tends to one and multiplies the squared envelope in the normalization integral. The exponential bound gives domination. Here \(\int|f|^2=1\).
+
+\clearpage
+\subsection{The ends of laboratory time}
+
+For large \(K\), shift the inverse transform contour to imaginary part \(-3/4\) on the right and \(+3/4\) on the left. The only poles crossed are at \(\mp\im/2\). Equation~\eqref{eq:env} and its uniform bound on the shifted lines give
+\begin{equation}\label{eq:poles}
+    L_K F(u)=d_{K,\pm}\ee^{-|u|/2}
+                     +O(\ee^{-3|u|/4})\quad (u\to\pm\infty),
+        \qquad d_{K,\pm}\longrightarrow 1 .
+\end{equation}
+Both statements hold with any fixed number of derivatives of the profiles, differentiating also the displayed tails. The remainders on the two half-lines converge to those for \(f\) in the corresponding exponentially weighted supremum norm by dominated convergence on the shifted contours.
+
+At either end \(A_h\) in~\eqref{eq:clockenergy} differentiates the pulse
+\(\ee^{-\im Ku} L_K F(u)/(\sqrt{\pi}K^{h-1/2})\). The leading exponential term acquires factors \(-\im K\mp(j+1/2)\), \(0\le j<h\). None is zero. Since \(\Wgt(u)\) grows like \(\ee^{|u|}/2\), the energy integrand approaches a strictly positive value at both ends. The displacement of this exact complex pulse has infinite cost, meaning its two real components do in sum. Truncating at finite \(u\) without controlling the resulting change in the negative frequencies can lose the entire signal.
+
+\paragraph{Size of the perturbation scale.}
+One more estimate from the first crossing is
+\begin{equation}\label{eq:Fcost}
+        \br{F,C F}=\br{F,D_\lambda F}=O(K\delta).
+\end{equation}
+Indeed the numerator \(D_\lambda^{-1}T v\) has cross form one, and its squared norm is at least a constant times \(r/\delta\). Restrict~\eqref{eq:Y} with the extra factor \(D_\lambda^{-1}\) to \(\alpha-r<x<\alpha\). The projected column sum stays positive there and \(D_\lambda\le(1+\ee^{2\pi})\delta\). This proves the estimate and fixes the scale needed to convert a mode back into a finite record.
+
+\clearpage

@@ -1,0 +1,65 @@
+\section{What the detector can keep}\label{sec:devices}
+
+\subsection{Capture one pair in each lowest channel}
+
+Take \(\xi\) from Section~\ref{sec:tails} with \(j>0\). Its variance-space real and imaginary parts \(u_1,u_2\) use the real structure of the currents. They specify the canonical pair
+\[
+    q_{\rm osc}=\sqrt{2/j}\,\Phi(u_1),\qquad
+    p_{\rm osc}=-\sqrt{2/j}\,\Phi(u_2)
+\]
+since \(j=-2\br{u_1,S u_2}\). In the second laboratory reverse the momentum to compensate the reflected convention. Write \(a_A,a_B\) for the annihilators obtained as \((q_{\rm osc}+\im p_{\rm osc})/2\) in the physical frames. Then
+\begin{align}
+ n&=\br{a_A^\dagger a_A}=\br{a_B^\dagger a_B}
+                 =\tfrac12(\norm{\xi}^2/j-1),\notag\\
+ m_0&=\br{a_A a_B}=\br{\xi,C\xi}/(2j),&
+ |\br{a_A^\dagger a_B}|&\le m_0,\notag\\
+ 2(m_0-n)&=\br{\xi,(J-V)\xi}/j .\label{eq:modebridge}
+\end{align}
+The cross covariance is a real symmetric positive matrix in the reflected coordinates. Its trace gives \(4m_0\), while the difference of its two eigenvalues in magnitude gives \(4|\br{a_A^\dagger a_B}|\). The equalities allow local squeezing. Thus \(n,m_0=O(K\delta)\), while their difference is of order \(\delta\).
+
+Give each side in this channel a centered circular complex Gaussian label \(z\) with \(\E|z|^2=N\). Displace by \(\exp[\im(\ii z\,q_{\rm osc}-\re z\,p_{\rm osc})]\). The chart energy averaged over this register is exactly
+\[
+               N\,\cost(\xi)/j .
+\]
+There is a factor \(N/2\) per real coordinate and a factor \(2/j\) in the quadrature normalization. Equation~\eqref{eq:factor} transfers this accounting to physical time. In the \(m\) channels the displacements commute between channels and their product is one displacement controlled by the tuple. The same bound covers the total even when the laboratory generator mixes angular components.
+
+\subsection{A useful degree of freedom in the control}
+
+For completeness, the two-probe decoding based on the Arthurs--Kelly interaction~\cite{roy} in Q6~\cite[Sec.~3]{q6} gives a vacuum attenuator with transmissivity \(\theta_N=N/(1+N)\) on the register side. Indeed write \(F_0=(q_{\rm osc},p_{\rm osc})^\tpose\), and \(X=(\ii z,-\re z)^\tpose\). Give each control coordinate a conjugate momentum in \(B\), with \([X_i,B_j]=\im\delta_{ij}\). Use product real Gaussian wave functions with coordinate variances \(N/2\) and momentum variances \(1/(2N)\). For \(S_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\), the unitary \(\exp(\im X^\tpose F_0)\) sends \(B\) in the Heisenberg picture to \(B+F_0-S_2 X\). The following measured pair on the control, before and after pulling back, has commutator \(2\im\):
+\[
+      \frac{B+(1+1/N)S_2 X}{\sqrt{1+1/N}}
+      \quad\longmapsto\quad
+      \frac{F_0+B+S_2 X/N}{\sqrt{1+1/N}} .
+\]
+The noise is independent vacuum after rescaling. Complete the pair to a symplectic basis and keep this mode. Its number mean and cross moments are those in~\eqref{eq:modebridge} times \(\theta_N\).
+
+Preserve numbers zero and one coherently and reset each higher number to zero with a separate Kraus operator. Write \(\rho\) for the two attenuated oscillators and \(P_{00}\) for their joint vacuum projector. Gaussian factorization gives
+\[
+ \br{N_A N_B}\le\theta_N^2(n^2+2m_0^2),\qquad
+  1-\br{P_{00}}\le 2\theta_N n .
+\]
+Here \(N_A,N_B\) are the output number observables. By Cauchy--Schwarz,
+\[
+ |\theta_N m_0-\rho_{11,00}|
+   =|\br{(I-P_{00})a_A a_B}|
+   \le\sqrt{(1-\br{P_{00}})\br{N_A N_B}} .
+\]
+The qubits retain \(\rho_{11,00}\) and differ with probability at most \(2\theta_N n\). Twice their overlap with \((\ket{00}+\ket{11})/\sqrt2\) is a lower bound on the partial transpose trace norm, since the transposed test is swap. This lower bound is at least
+\begin{equation}\label{eq:achieve}
+     1+2\theta_N(m_0-n)-O((\theta_N K\delta)^{3/2}).
+\end{equation}
+The error is \(o(\theta_N\delta)\) uniformly for \(0<\theta_N\le1\).
+
+\subsection{Close the budget and the finite-label requirement}
+
+If \(b\to b_0\in[0,\infty)\), choose the limiting profile~\eqref{eq:split} for \(b_0\). At fixed smoothing take \(Q_\tau,\rho_\tau\) to be the corresponding limits from Section~\ref{sec:tails}, approaching \(Q,\rho\). Choose \(N=(1-\eta') b/Q_\tau\) with small fixed \(0<\eta'<1\). For sufficiently large \(K\) the mean energy on either side is at most \(m K b\). Each channel contributes at least
+\(\theta_N\delta(\rho_\tau+o(1))\) to the logarithmic score by~\eqref{eq:achieve}. The \(m\) field factors are independent in the vacuum pair, so the scores add. Take the large-distance limit, then remove the slack and smoothing. For \(b_0>0\) the ratio to \(m\delta\) approaches at least \(\rho b_0/(b_0+Q)=R_*(b_0)\). For \(b_0=0\), divide by \(m b\delta\) instead to get at least \(\rho/Q=2/\ee^2\). For \(b\to\infty\) use any fixed finite budget per channel in these scaled units, then let it grow.
+
+The continuous label is a convenience. At each fixed separation, replace the controlled displacement coordinates by their conditional means on a finite partition, refining to the identity in mean square and almost surely. For instance refine dyadic boxes on increasing cubes and group the tails. Conditional expectation decreases the mean of the quadratic energy. In the original Gaussian control space the new state lies in the finite span of the initial wave function restricted to those cells. Each cell gives one orthogonal label with amplitude equal to the square root of its probability. Use the isometric embedding of this span for the original decoder. Strong continuity of the Weyl operators and dominated convergence give norm convergence on the initial state. The decoded qubit states and their scores converge, since their dimensions are fixed. Choose the errors \(o(\theta_N\delta)\) separately at each distance.
+
+Finally, smooth spacetime approximations from Section~\ref{sec:lab} preserve the scores to any desired accuracy at fixed finite controls. The energy slack accommodates these approximations. The same argument with zero budget gives only trivial displacements by~\eqref{eq:penergy} and~\eqref{eq:factor}. This completes the proof of Theorem~1.
+
+\paragraph{Precision.}
+The order of limits leaves open how efficiently a finite control can synthesize the optimal field profiles. In particular Q6 counts oscillator interactions with exact mode access. A finite label count there does not specify a spatial mesh or the time resolution that would realize a displacement here.
+
+\clearpage

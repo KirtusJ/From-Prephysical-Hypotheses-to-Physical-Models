@@ -1,0 +1,55 @@
+\section{The cost of a real pulse}\label{sec:currents}
+
+Use units \(R=\hbar=c_{\rm light}=1\) until the examples. Inner products are linear in the second argument. In the free bosonic representation let the real smearing \(x\) stand also for the vector \(\Phi(x)\Omega\) in one-particle space. Then
+\[
+ \br{\Omega,\Weyl(x)\Omega}=\ee^{-\norm{x}^2/2},\qquad
+ \br{\Weyl(x)\Omega,P^0\Weyl(x)\Omega}=\br{x,P x},
+\]
+where \(P\) is the one-particle time translation generator. These follow by expanding the normalized coherent vector of amplitude \(\im x\) in symmetric tensor powers and summing their energies~\cite{stone}. The formula extends to finite form energy by spectral truncation. A real inner product on smearings means the real part of the one-particle product.
+
+\subsection{A time interval for a double cone}
+
+We use the conformally covariant free helicity nets and their time-axis decomposition~\cite{lmpr}. For a centered double cone the real one-particle space is a direct sum of current spaces on the interval \((-1,1)\). There is one rotation multiplet of \(2h-1\) currents for each \(h\ge h_0=s+1\) in the scalar theory. The other two theories have two such multiplets per weight. Time translations act in every summand. For a real smooth pulse \(l\) of compact support in the interval,
+\begin{align}
+ \norm{l}^2&=\int_0^\infty p^{2h-1}|\widehat l(p)|^2\dd p,
+ &\widehat l(p)&=\int\ee^{\im p t}l(t)\dd t,\notag\\
+ \cost(l)&=\int_0^\infty p^{2h}|\widehat l(p)|^2\dd p
+          =\pi\int_{-1}^1|l^{(h)}(t)|^2\dd t .\label{eq:penergy}
+\end{align}
+The translation generator multiplies by \(p\). The second equality uses reality. For the abstract complexification of the real pulse space we extend a real quadratic form by adding its values on real and imaginary parts. Thus the last expression remains valid for complex pulses. Using the positive momentum formula directly on a complex pulse would generally be incorrect.
+
+Cauchy--Schwarz in momentum and the Dirichlet inequality on the interval give \(\norm l^2\le(2/\pi)\cost(l)\), since \(\norm{l^{(h-1)}}_{L^2}\le (2/\pi)\norm{l^{(h)}}_{L^2}\). All constants are uniform in the angular labels. The real completions in variance and in energy can therefore be distinguished cleanly.
+
+\clearpage
+\subsection{Energy and the interval clock}
+
+Write \(t=\tanh(u/2)\), \(l(t)=(t')^{h-1}l_0(u)\), and put
+\[
+ \Wgt(u)=1+\cosh u=1/t',\qquad
+ A_h=\partial_u(\partial_u-t)\cdots(\partial_u-(h-1)t).
+\]
+Each differentiation in \(t\) lowers the power of \(t'\) by one, with logarithmic derivative \(-t\) in \(u\). Hence
+\begin{equation}\label{eq:clockenergy}
+               \cost(l)=\pi\int\Wgt(u)\abs{A_h l_0(u)}^2\dd u .
+\end{equation}
+The weight diverges at both ends in this clock. Constant frequency in \(u\) does not mean constant frequency in laboratory time.
+
+Let \(K_0\) be the positive special conformal generator whose time-axis vector field is \(t^2\partial_t\). In these conventions the generator with vector field \(b(t)\partial_t\) acts by \(\im[b\partial_t-(h-1)b']\) for a quadratic \(b\). This is the derivative of the current transformation law. For \(b=1-t^2\) compare the interval generator in Longo and Morinelli~\cite[Prop.~6.4]{lm}. Its quadratic form here is
+\[
+ \pi\int \overline{l^{(h)}}\,[b l'-(h-1)b'l]^{(h-1)}\dd t
+\]
+on real pulses, using the odd momentum part of the current product and polarization. The terms with \(b'\) cancel. Integrating the \(b''\) term by parts gives
+\begin{equation}\label{eq:special}
+ \cost_{K_0}(l)=\pi\int
+      \big[t^2|l^{(h)}|^2+h(h-1)|l^{(h-1)}|^2\big]\dd t .
+\end{equation}
+In \(u\), \(P-K_0\) acts by \(2\im\partial_u\). In the variance coordinates \(\xi(k)=\sqrt{V_h(k)}\,\widehat l_0(k)\) of Section~\ref{sec:pencil}, the odd part divided by the even part is \(J(k)=\tanh(\pi k)\). Thus
+\begin{equation}\label{eq:mt}
+           \cost(l)-\cost_{K_0}(l)=2\int k J(k)|\xi(k)|^2\dd k\ge0.
+\end{equation}
+This verifies both the sign and the factor two independently of any high frequency approximation.
+
+\paragraph{Domain.}
+For a localized real vector of finite translation energy, first contract the interval slightly by a dilation, then average translates with a smooth time mollifier of smaller support. These converge in the translation form norm by covariance under dilations and strong continuity. Truncate the angular sum. In each weight the real completion consists of distributions supported on the closed interval, by the variance norm in Section~\ref{sec:pencil} or the interval Poincaré inequality. The procedure therefore gives a form core of smooth interior pulses. Equation~\eqref{eq:mt} and the bound by \(\cost\) extend by closure.
+
+\clearpage

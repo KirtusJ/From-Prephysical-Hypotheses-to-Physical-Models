@@ -1,0 +1,61 @@
+\section{The first crossing}\label{sec:pencil}
+
+We specify the spectral inputs from Q5~\cite[Secs.~4--9]{q5}. This also fixes normalization for the new estimates. The local real Hilbert space uses the variance norm. Complexify it to \(\cH\), with conjugation denoted by a bar. All smearings in~\eqref{eq:read} are real. Complex vectors will package pairs of such smearings.
+
+\subsection{The two real lists}
+
+In the centered coordinates of the two laboratories, use the same local test list, reversing the clock in the second chart and multiplying the weight-\(h\) list there by \((-1)^h\). With respect to these lists the joint field covariance and the two commutator forms divided by \(2\im\) are
+\[
+      \begin{pmatrix} I&C\\ C&I\end{pmatrix},\qquad S,\ -S .
+\]
+The form \(S\) is real skew, and \(J=\im S\) is Hermitian. In each current the translation-invariant kernel in the \(u\) coordinate has Fourier density \(kP_h(k)/(1-\ee^{-2\pi k})\), where \(P_h(k)=\prod_{j=1}^{h-1}(k^2+j^2)\). Dividing its odd part by its even part gives the variance coordinates and the operator
+\begin{equation}\label{eq:timefourier}
+ \xi(k)=\sqrt{V_h(k)}\,\widehat l_0(k),\qquad
+ V_h(k)=\tfrac12 kP_h(k)\coth(\pi k),\qquad J(k)=\tanh(\pi k).
+\end{equation}
+Here \(\xi\in L^2(\RR,\dd k)\), with conjugation given by conjugate reflection, and \(k=0\) uses continuity. The factor \(1/2\) occurs once for every weight, so \(2V_h(k)/k^{2h-1}\to1\) at \(+\infty\). The direct sum in Section~\ref{sec:currents} is common to the two time-axis intervals. Both \(C\) and \(J\) are block diagonal in these copies.
+
+In the original interval coordinates \(x,y\) the cross kernel in one current is \(\Gamma(2h)q^h/(1-qxy)^{2h}\). Its positive power series gives
+\begin{equation}\label{eq:T}
+ C_h=T_h T_h^*,\qquad
+ (T_h)_j(k)=\sqrt{\frac{\Gamma(2h+j)q^{h+j}}{j!}}\,
+ \frac{\im^{-j}\widehat{(t')^h t^j}(k)}{2\pi\sqrt{V_h(k)}}
+ \quad(j\ge0).
+\end{equation}
+The phases make these columns real-valued in \(k\). The sum of their squared norms over \(j\), weights and copies is \(O(r^{2h_0})\), using
+\(\norm{(T_h)_j}^2\le 2h q^{h+j}\). In particular \(V=I-C\) is uniformly invertible at large distance. The symbol \(V\) without subscript always denotes this difference covariance.
+
+\clearpage
+\subsection{The part of the spectrum above one}
+
+Put
+\[
+           H=V^{-1/2}JV^{-1/2},\qquad \overline H=-H .
+\]
+Its essential spectrum lies in \([-1,1]\). Set \(\lambda=\tanh(\pi K)\) at the smallest positive \(K\) where \(V-\lambda J\) has a kernel. For large \(d\) this occurs at \(h=h_0\), with one simple crossing per copy. The top eigenvalue of \(H\) is then \(1/\lambda\), of multiplicity \(m\). We use the estimates
+\begin{equation}\label{eq:q5tail}
+ rK=a_{h_0}+O(r^2),\quad
+ \sum_{j>m}(\kappa_j-1)\le C_0\,\delta\,\ee^{-\gamma K},
+ \qquad \delta=1-\lambda ,
+\end{equation}
+where \(\kappa_j>1\) are all such eigenvalues, in decreasing order, and \(\gamma>0\). Constants may depend on the field. This is a sum estimate even within the first weight. In Q5, Section~7 (\emph{Controlling the whole tail}), at most \(O(d^3)\) retained directions enter. After the first \(m\), their logarithmic contribution is bounded by
+\(O(d^3)\log\coth(\pi(a_{h_0}+\eta_0)/r)\)
+for some \(\eta_0>0\). The omitted trace costs at most \(16\sum_{j\ge\lceil d\rceil}j^3q^j\) in that bound. Use \(\kappa-1\le\norm H\log\kappa\) for \(1<\kappa\le\norm H\) and reduce the exponent \(\gamma\) to absorb the polynomial.
+
+For clarity, let \(D_\lambda=I-\lambda J\). At a fixed weight the crossing occurs when \(Y^*Y\) has eigenvalue one for \(Y=D_\lambda^{-1/2}T_h\). With \(\alpha=rK\), \(x=rk\) the entries of this Gram operator are
+\begin{align}
+ (Y^*Y)_{ij}&=\int z_i(x,r) z_j(x,r)\dd\mu(x),\label{eq:Y}\\
+ \dd\mu(x)&=\frac{2^{2h-1}}{\Gamma(2h)}\,x
+ \prod_{\ell=1}^{h-1}(x^2+\ell^2r^2)
+ \left(\coth\frac{\pi x}{r}-\tanh\frac{\pi(x-\alpha)}r\right)\dd x,\notag\\
+ z_j&=Q_j/\sqrt{j!(2h)_j},\quad Q_0=1,\quad Q_1=2x,\notag\\
+ Q_{j+1}&=2xQ_j-r^2j(2h+j-1)Q_{j-1} .\notag
+\end{align}
+The rising factorial is denoted by \((2h)_j\). At \(r=0\) the limiting positive matrix has entries
+\[
+       \frac{(2\alpha)^{2h+i+j}}
+       {(2h+i+j)\sqrt{i!j!(2h+i-1)!(2h+j-1)!}} .
+\]
+Its first unit eigenvalue determines \(a_h\). Convergence in trace norm, simplicity of the positive top vector and the first correction are established in Q5. In particular the next eigenvalue of \(Y^*Y\) at the first crossing stays below \(1-\gamma_0\) for a fixed \(\gamma_0>0\) in each lowest copy. We need this gap in the Gram matrix even though the gap of \(H\) itself vanishes.
+
+\clearpage

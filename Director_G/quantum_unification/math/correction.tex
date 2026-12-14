@@ -1,0 +1,55 @@
+\section{A positive comparison and its exact correction}\label{sec:correction}
+
+\subsection{Build the comparison}
+
+In the notation of Lemma~2, extend \(A=S_\epsilon^{-1/2} B_\epsilon S_\epsilon^{-1/2}\) by zero outside \(L\). Define \(D'=D+A+\bar A\), where the bar uses the real pulse structure. By congruence, \(D+A\) is positive on \(L\). On \(\bar L\) one already has \(D\ge cI\), and on the remaining space \(D\ge0\). All three spaces reduce \(D'\). Thus
+\[
+          D'\succeq c\Pi_{\bar L},\qquad
+          s_A:=\tr A\le(\epsilon^{-1}/c+1)\Delta .
+\]
+The trace bound follows from
+\(\tr B_\epsilon\le\norm{S_\epsilon}\Delta\), by the variational characterization of the positive trace. Let \(A u_j=d_j u_j\) list its positive eigenvalues with orthonormal vectors in \(L\). For \(u\in L\) write
+\(\alpha_u(i)=\br{u,z_i}\), also denoting the corresponding diagonal label operator by \(\alpha_u\). Since \(X_i\) are real,
+\begin{equation}\label{eq:undo}
+        k_D(i,l)=k_{D'}(i,l)\exp\left(
+        \sum_j d_j |\alpha_{u_j}(i)-\alpha_{u_j}(l)|^2\right).
+\end{equation}
+In particular the comparison changes no phase. Small \(s_A\) alone would not justify expanding this exponential for individual labels.
+
+\subsection{A coherent environment}
+
+The transpose of \(M_{D'}\) is the reduced state of a vector \(G\) on labels and an environment,
+\[
+ G=\sum_i\sqrt{p_i}\ket i\otimes\ket{\gamma_i}\otimes e_i,\qquad
+           \gamma_i=\sqrt c\,\overline{z_i}.
+\]
+The kets \(\ket{\gamma_i}\) are coherent states on the bosonic modes of \(\bar L\). Use unit vectors \(e_i\) with Gram entries \(k_+(i,l)k_{D'-c\Pi_{\bar L}}(i,l)\), realized by an additional coherent factor and the given Gram factor. Indeed the inner product of two coherent states is
+\(\exp(\br{\gamma_i,\gamma_l}-\norm{\gamma_i}^2/2-\norm{\gamma_l}^2/2)\). Tracing over the environment places the indices in the reversed order. Taking the transpose preserves the negative trace.
+
+Replace the vacuum input of modes \(\bar L\) by an arbitrary trace-class operator and apply the isometry
+\begin{equation}\label{eq:isom}
+ \psi\longmapsto \sum_i\sqrt{p_i}\ket i\otimes
+      \mathsf D_{\rm osc}(\gamma_i)\psi\otimes e_i ,
+\end{equation}
+where \(\mathsf D_{\rm osc}\) is the ordinary coherent displacement. Trace out the last factors. This map is trace-norm contractive on Hermitian inputs, uniformly in the controls.
+
+\clearpage
+\subsection{A signed thermal input}
+
+In the mode \(\bar u_j\) use the trace-one operator
+\[
+ \tau_j=(1-\zeta_j)\sum_{n\ge0}\zeta_j^n\ket n\bra n,
+ \qquad \zeta_j=-\frac{d_j}{c-d_j}.
+\]
+Here \(s_A\) is small so \(d_j<c/2\). This operator need not be positive. Its displacement characteristic function at \(z\) is
+\(\exp[-(1-2d_j/c)|z|^2/2]\), as follows from the thermal geometric series, continued analytically in the unit disk~\cite{vw,q5}. Its trace norm is \(c/(c-2d_j)\). Relative to vacuum it multiplies the output entry by the corresponding factor in~\eqref{eq:undo}, since the squared difference of the two amplitudes is \(c|\alpha_{u_j}(i)-\alpha_{u_j}(l)|^2\).
+
+Take all other modes in vacuum. Denote the full vacuum projector by \(P_0\), and the projector for a single photon in mode \(\bar u_j\) by \(P_j\). The product input has the expansion
+\begin{equation}\label{eq:thermal}
+             P_0+\sum_j\frac{d_j}c(P_0-P_j)+O_1(s_A^2).
+\end{equation}
+Here \(O_1\) controls the trace norm. For a single factor the geometric series bounds the remainder by a constant times \(d_j^2\), uniformly when \(s_A<1/4\). Terms in at least two distinct factors are bounded in sum by \(\exp(C_2s_A)-1-C_2s_A\) using \(\norm{\tau_j-\ket0\bra0}_1\le C_2 d_j\). These estimates also show that finite products with vacuum on the unused modes are Cauchy in trace norm. Pass to their limit in~\eqref{eq:isom}. The entries converge by~\eqref{eq:undo} for each finite experiment, and the output is exactly \(M_D^\tpose\).
+
+The essential uniformity is now available. An extremely large displacement on a label of extremely small probability cannot enlarge the trace-norm remainder in~\eqref{eq:thermal}. We still have to estimate the coefficient of each single photon after tracing the environment.
+
+\clearpage

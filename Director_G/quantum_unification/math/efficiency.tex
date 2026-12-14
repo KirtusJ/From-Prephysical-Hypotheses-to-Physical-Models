@@ -1,0 +1,64 @@
+\section{Prices, time and the role of phase}\label{sec:efficiency}
+
+The numbers below are evaluations of the limiting law. They carry no finite-distance error certificate. Recall \(b=\mathcal E/(mK)\). For each lowest channel the optimal split chooses a mode of energy \(QK\) per unit of occupation and uses \(N=b/Q\) units. The product of its input fraction \(\rho\) and the readout transmissivity \(N/(1+N)\) is \(R_*(b)\).
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(b\)& \(Q\) & \(\rho\)& \(R_*(b)\)\\
+\midrule
+0 (limit) & 3.000000 & 0.812012 & 0\\
+0.01 & 3.001997 & 0.812551 & 0.002698\\
+0.1 & 3.019666 & 0.817249 & 0.026197\\
+1 & 3.172682 & 0.852713 & 0.204356\\
+3 & 3.420919 & 0.894780 & 0.418062\\
+5 & 3.603477 & 0.917077 & 0.532969\\
+10 & 3.927248 & 0.944781 & 0.678368\\
+100 & 5.547518 & 0.991284 & 0.939182\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The inverse question}
+
+For a specified positive share strictly below one, the corresponding energy in physical units is asymptotic to
+\[
+                b_*\ m a_{h_0} d\ \frac{\hbar c_{\rm light}}R .
+\]
+Indeed bracket \(b_*\) on both sides, apply Theorem~1 and use monotonicity in the budget. In the following table the entries enclose \(b_*\).
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+Share& Lower&Upper&Share& Lower&Upper\\
+\midrule
+10\%&0.42059&0.42060&75\%&14.97493&14.97494\\
+25\%&1.31529&1.31530&90\%&53.47328&53.47329\\
+50\%&4.31714&4.31715&99\%&837.75794&837.75795\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus even as the leading signal falls exponentially, the price of keeping a fixed fraction grows. Paying that price does not shorten the number of preparations required for evidence. Q5 discusses separate statistical obstructions.
+
+\clearpage
+\subsection{Giving up an outer interval of time}
+
+Suppose every source must lie in the centered double cone of radius \(R'=R(1-\xi)\) within its original laboratory, \(0\le\xi<1\). This removes both temporal tips and an outer spatial layer. Keep the same physical energy limit. At distance \(d\) in the old units the new dimensionless cost ceiling is \((1-\xi)\mathcal E\), and the new separation in radius units is \(d'=d/(1-\xi)\). This geometric assumption matters. A constraint on duration alone would allow different spatial supports.
+
+For \(\xi\) bounded away from one, Theorem~1 gives
+\begin{equation}\label{eq:shrink}
+ \frac{F_s(d',(1-\xi)\mathcal E)}{F_s(d,\mathcal E)}
+  \sim \exp\left(-\frac{2\pi a_{h_0}d\,\xi}{1-\xi}\right)
+       \frac{R_*((1-\xi)^2 b)}{R_*(b)} .
+\end{equation}
+Use \(K=a_{h_0}d+O(1/d)\) in the exponential and in the scaled budget. A multiplicative \(1+o(1)\) change of the argument of \(R_*\) gives the same relative precision in the value by concavity, monotonicity and \(R_*(0)=0\). If \(K\xi\to L\) for a finite \(L\), the ratio tends to \(\ee^{-2\pi L}\). For fixed positive \(\xi\) it tends to zero even with growing budgets. This comparison is between two fully reoptimized experiments.
+
+\subsection{A pulse with the right intensity can fail}
+
+At the weak-budget end \(b_0=0\), the optimal envelope of Lemma~4 has modulus \(\ee f^2\), because \(\Wgt f^2=1/2\). Try using exactly this modulus as the real envelope, so the energy ratio \(Q\) is unchanged. For any complex constant \(A\), the unnormalized Fourier transform of its required correction is
+\[
+        \widehat{\ee f^2-Af}(x)
+              =\pi\left(\frac{\ee x}{\sinh\pi x}
+                              -\frac{A}{\cosh\pi x}\right).
+\]
+This follows by the beta integral or a contour shift. At large negative \(x\), multiplication by \(\ee^{-\pi x}\) leaves a term growing linearly. The strip norm is infinite for every \(A\). Lemma~3 rules out this nonzero limit envelope for a sequence with nonnegative raw gain and bounded variance. An intensity plot by itself would miss the defect.
+
+\clearpage

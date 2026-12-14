@@ -1,0 +1,89 @@
+\section{Charging energy to the right vectors}\label{sec:edgecost}
+
+The estimate in Lemma~3 involves complex vectors built from all the labels. Their full energy need not be available at the laboratory budget. We next prove the lower bound on cost required for just their limiting envelopes. All assertions about limits below can be made along subsequences.
+
+\subsection{Allocate the label combinations}
+
+Write \(Zb'=\sum_i\sqrt{p_i}\,b'_i z_i\), so \(M=ZZ^*\). With \(\eta=\epsilon/(1+c\epsilon)\), one has
+\begin{equation}\label{eq:winv}
+ S_\epsilon^{-1}=\frac{c}{1+c\epsilon} I+
+                \frac{1}{(1+c\epsilon)^2}(M+\eta I)^{-1}.
+\end{equation}
+Use the map \(\widetilde Z=[Z,\sqrt\eta I]\) from label space plus \(L\) to \(L\). For the vectors in~\eqref{eq:directions}, let
+\(a_j=\widetilde Z^*(M+\eta I)^{-1} v_j\).
+Then \(\widetilde Z a_j=v_j\). These preimages are orthogonal, because by~\eqref{eq:winv} their Gram matrix has entries
+\[
+ (1+c\epsilon)^2
+    \left(\br{v_i,S_\epsilon^{-1}v_j}
+                    -\frac{c}{1+c\epsilon}\br{v_i,v_j}\right).
+\]
+The first inner product is \(\Io_{i=j}\), the second is diagonal by our basis choice. In particular, with \(n_j=\norm{a_j}\),
+\begin{equation}\label{eq:n}
+              n_j^2=1-2\norm{v_j}^2+o(1).
+\end{equation}
+Write \(b_j=a_j/n_j\). Only the original label coordinates \(b_{ij}\) are needed below.
+
+For a real vector \(y\) use its \(m\) lowest pulses to form the vector of functions
+\[
+ \mathcal L_K y=\ee^{\im Ku}\Pi_{\ge0}\!
+       \left[\im^{h_0}\sqrt{\pi/K}\,
+             \sqrt{\Wgt}\, A_{h_0} l_0\right].
+\]
+The projection keeps nonnegative Fourier frequencies in \(u\), before removing the carrier. Since the differentiated pulse is real up to phase, its energy splits equally between positive and negative frequencies. Consequently \(\norm{\mathcal L_K y}^2\le\cost(y)/(2K)\). Extend the map complex linearly. Define
+\begin{equation}\label{eq:tj}
+       t_j=2\norm{\sum_i\sqrt{p_i}\,b_{ij}\mathcal L_K y_i}^2,
+       \qquad \sum_j t_j\le \frac{1+r}{1-r}\frac{\mathcal E}{K}.
+\end{equation}
+This is Bessel's inequality for the orthonormal vectors \(b_j\), using zero on the auxiliary coordinates and then~\eqref{eq:yenergy}. Applying the real pulse factor \(1/2\) directly to arbitrary complex combinations would be invalid.
+
+\subsection{Pass to the energy limit}
+
+Use a scale \(0<\sigma\le1\) with \(\sigma\ge C_4/K\) for some fixed \(C_4>0\) and \(\mathcal E=O(K\sigma)\). We will take \(\sigma=1\) for a fixed limiting \(b>0\), and \(\sigma=b\) when \(b\to0\). The goal is
+\begin{align}
+        &\norm{v_j}^2=O(\sigma),\notag\\
+        &\sum_{\ell=1}^{m}\int\Wgt |g_\ell|^2
+             \le \liminf\frac{n_j^2 t_j}{2\sigma}
+       \quad\text{for the weak limits of }U_K(\xi_j)_\ell/\sqrt\sigma.
+              \label{eq:energyweak}
+\end{align}
+For this proof fix \(j\), and form the physical combination
+\[
+              y=\sum_i\sqrt{p_i}\,(a_j)_i y_i
+\]
+using just the original labels. By Cauchy--Schwarz and~\eqref{eq:yenergy},
+\(\cost(y)=O(K\sigma)\) and \(\norm y^2=O(K\sigma)\).
+Let \(P_>\) project to \(k\ge K/2\) in all copies. From~\eqref{eq:mt},
+\(\norm{P_>y}^2=O(\sigma)\).
+Since \(\norm{H-J}=O(K^{-2})\) and
+\(\norm{(I-J)P_>}=O(\ee^{-\pi K})\), the spectral theorem gives
+\[
+       \norm{(I-\Pi_L)P_>}
+        \le K^{1/2}\norm{(I-H)P_>}=O(K^{-3/2}).
+\]
+The adjoint estimate controls the reversed order as well. Now
+\(v_j=\Pi_L V^{1/2}y+O(\sqrt\eta)\) in norm. With \(V^{\pm1/2}=I+O(K^{-2})\) this proves
+\[
+            \norm{P_>(\xi_j-y)}=o(\sqrt\sigma).
+\]
+Lemma~3 applied to \(\xi_j/\norm{\xi_j}\) controls the complementary band. Hence \(\norm{\xi_j}^2=O(\sigma)\), which proves the first assertion in~\eqref{eq:energyweak}.
+
+\subsection{Why the differentiated pulse has the same weak limit}
+
+We give the details since this is the step converting a count of modes into an energy measured by a clock. Fix a lowest copy and divide \(y\) by \(\sqrt\sigma\), calling the result \(Y_0\) in variance coordinates. Its full norm is \(O(\sqrt K)\) and its norm above \(K/2\) is bounded. In the notation of~\eqref{eq:demod},
+\[
+             L_K Y_0\ \longrightarrow\ g_\ell
+                \quad\text{in distributions on the }u\text{ line}.
+\]
+Indeed above \(K/2\) the multiplier in~\eqref{eq:demod} is bounded and tends after the shift to one at fixed frequency. The preceding high-band comparison and the weak convergence defining \(g_\ell\) apply. Below \(K/2\) the multiplier grows at most as \(C_5 K^{h_0-1/2}\) and the shifted frequency has magnitude at least \(K/2\), so smooth compact tests suppress that part.
+
+Before projection, the expression for \(\mathcal L_K Y_0\) after demodulation is
+\[
+       \sqrt{\Wgt}\,\frac{\im^h}{K^h}
+           \ee^{\im Ku} A_h \ee^{-\im Ku} L_K Y_0,\qquad h=h_0 .
+\]
+In each factor of \(A_h\) the derivative is replaced by \(\partial_u-\im K\). The resulting leading operator on the envelope is the identity, and all remaining terms tend to zero on compact tests by distributional convergence. This expression is bounded in \(L^2\) by~\eqref{eq:clockenergy}. The projection discards only demodulated frequencies below \(-K\), which also tend weakly to zero. The weak limit is therefore \(\sqrt{\Wgt}\,g_\ell\). Weak lower semicontinuity and~\eqref{eq:tj} give~\eqref{eq:energyweak}.
+
+\paragraph{What could escape.}
+A sequence can place some energy in faster modes, or in angular channels whose first crossing lies much farther away. Both are allowed here. The proof charges only the lowest envelopes and Lemma~3 shows why missing norm does not add signal. An assumption of strong convergence of optimized pulses would bypass both issues.
+
+\clearpage

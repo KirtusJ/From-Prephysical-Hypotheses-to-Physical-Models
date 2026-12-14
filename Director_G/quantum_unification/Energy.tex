@@ -1,0 +1,171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How much field energy does a vacuum detector need?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}FIELD ENERGY\enspace / \enspace Q7}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Access to the vacuum at a finite energy budget}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sine}{\operatorname{sin}}
+\newcommand{\sthat}{\widehat{\sigma}}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\Wm}{\mathcal W}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Neg}{E_{\rm out}}
+\newcommand{\Dom}{E_{\rm dom}}
+\newcommand{\Bell}{E_{\rm Bell}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\npos}{n_{+}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\In}{\mathsf I}
+\newcommand{\KM}{\mathsf K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Wit}{\mathsf W}
+\newcommand{\Sch}{\mathsf S}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{jade}#1}}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\bD}{\mathsf D}
+\newcommand{\gph}{\mathsf G}
+\newcommand{\Io}{\mathbf 1}
+\newcommand{\atnh}{\operatorname{artanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\cost}{\mathsf P}
+\newcommand{\Reg}{\mathsf R}
+\newcommand{\Ho}{H_{\rm loc}}
+\newcommand{\Wgt}{\mathsf W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Weyl}{\mathsf D}
+\newcommand{\rK}{\mathcal K}
+\newcommand{\cl}{\mathsf c}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\modes}{\mathfrak m}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries A fixed energy buys a shrinking share\par}
+
+Two laboratories search the vacuum for entanglement. Their detectors can displace a free field in many ways at once, with a different displacement for each state of a quantum control. The only thing either laboratory can take home is its control. How much energy must those displacements put into the field?
+
+\medskip
+\parttitle{TWO DISTINCT PENALTIES FOR DISTANCE}
+If the detectors could perform arbitrary local quantum operations, their best logarithmic negativity would already decay exponentially with separation in the model studied here. At a fixed energy budget our controlled displacements lose an additional factor inversely proportional to distance. To keep a fixed share, double the separation and the required energy eventually doubles.
+
+\medskip
+\parttitle{WHY THE SHAPE OF THE PULSE MATTERS}
+The best mode with unrestricted access crowds oscillations near both ends of the experiment. Its exact displacement costs infinite energy. A detector with a finite budget must change the profile, including its phase. We find the limiting profile by minimizing a weighted norm on a half-plane. A bound on the complete detector record shows that involving additional modes, or occasionally using an extremely strong pulse, cannot improve the leading performance.
+
+\medskip
+\parttitle{WHAT THE CALCULATION COUNTS}
+The budget is the mean energy left in the free field by each laboratory acting alone. The sources, their timing and their quantum control are given. The calculation does not budget for building those sources, storing energy during a pulse or observing a statistically decisive signal. The spin-two example assumes the free field of linearized gravity in flat spacetime.
+
+\medskip
+\parttitle{ONE EXAMPLE}
+The field of electromagnetism gives six independent leading channels in this geometry. If the total budget stays fixed as the laboratories separate, the best share eventually becomes very small. Even so, the best weakly driven pulse in each channel keeps about 81.2\% of that channel's leading input contrast. Most of the loss occurs in transferring it to the record.
+
+\medskip
+\parttitle{HOW TO READ THIS STUDY}
+Section~\ref{sec:budget} gives the result and units. Sections~\ref{sec:currents}--\ref{sec:signature} connect laboratory energy to the spectral problem of Q5. Sections~\ref{sec:metergram}--\ref{sec:allocation} bound every detector in the class. Sections~\ref{sec:tails} and~\ref{sec:devices} build detectors that approach the bound. Section~\ref{sec:efficiency} gives examples and limitations.
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\input{math/budget}
+\input{math/currents}
+\input{math/laboratory}
+\input{math/pencil}
+\input{math/clockspectrum}
+\input{math/metergram}
+\input{math/correction}
+\input{math/transmission}
+\input{math/window}
+\input{math/edgecost}
+\input{math/halfplane}
+\input{math/allocation}
+\input{math/tails}
+\input{math/devices}
+\input{math/efficiency}
+\input{math/pulseforms}
+\input{math/energyqa}
+\input{math/energyrefs}
+\end{document}

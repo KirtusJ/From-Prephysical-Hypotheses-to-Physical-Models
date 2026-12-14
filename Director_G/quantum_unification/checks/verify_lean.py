@@ -56,7 +56,12 @@ modules={
 'LabelGrid':'normalizations first_three last_eight normalization_sum beyond',
 'PhaseGrid':'vanishing perturb count',
 'FinitePort':'recurrence propagated selected rigid',
-'SquareWeights':'shift edge step axis growth'}
+'SquareWeights':'shift edge step axis growth',
+'EnergyProjection':'difference minimum defect value bounds uniform',
+'SignedRows':'compare absorb uniform_output signed_input',
+'EnergyTangent':'slope_ratio logs tangent',
+'EnergyAllocation':'inverse pair cancelled small combine split',
+'BoundaryValue':'collapse variation boundary_limit'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

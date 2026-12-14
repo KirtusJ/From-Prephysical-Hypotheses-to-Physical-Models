@@ -1,0 +1,82 @@
+\section{Solving the pulse variation}\label{sec:halfplane}
+
+For \(a\) real and \(\beta>0\) with \(a+2\beta>0\), take
+\[
+                w(u)=a+\beta\Wgt(u),\qquad
+                \dd\nu(u)=|f(u)|^2\dd u,
+       \qquad f(u)=\frac{1}{2\cosh(u/2)} .
+\]
+This is a probability measure. We need the following weighted problem.
+
+\lab{Lemma 4.} Over \(h\) of finite strip norm~\eqref{eq:strip} with \(g=f+h\) and \(\sqrt{w}g\in L^2\), one has
+\begin{equation}\label{eq:variation}
+ \min_h\left[\norm h_{\rm strip}^2+
+                       \int(w-1)|g|^2\dd u\right]=\int\log w\dd\nu .
+\end{equation}
+The minimizer is unique. It satisfies \(|g|^2=|f|^2/w\). Its phase matters.
+
+\subsection{From a strip to the line}
+
+Denote the two components of the strip norm by the functions \(h_0=h\) and
+\(h_b=\cF^{-1}[\ee^{-\pi x}\cF h]\). They can be parametrized by
+\begin{equation}\label{eq:mellin}
+    h_0(u)=\ee^{u/2}H_-(\ee^u),\qquad
+    h_b(u)=-\im\ee^{u/2}H_-(-\ee^u),
+\end{equation}
+where \(H_-\) ranges over the boundary values in the lower half-plane Hardy space \(H^2(\CC_-)\). With our Fourier sign these are exactly the \(L^2\) functions of nonnegative Fourier support~\cite{nagel,tao}. The joint norm is the ordinary \(L^2\) norm on the line by substitution.
+
+Here is a check of the range. On \(H_-(t)=1/(a'+\im t)\), \(a'>0\), the Mellin integral with \(s=1/2+\im x\) gives the ratio of the second Fourier transform to the first as
+\(-\im\ee^{\im\pi s}=\ee^{-\pi x}\).
+Indeed \(\int_0^\infty t^{s-1}/(a'+b't)\dd t=(a')^{s-1}(b')^{-s}\pi/\sin(\pi s)\), first for \(b'>0\) and then for \(b'=\pm\im\) by continuation. These kernels span a dense subspace by uniqueness of the Laplace transform on the positive half-line. Equivalently, use \(a'=1,2,\ldots\) and polynomial density after the substitution \(y=\ee^{-k}\).
+
+The conjugate kernels span the opposite Fourier half-space, with ratio \(-\ee^{\pi x}\). These are the two complementary orthogonal graphs at almost every \(x\). Both graphs are closed as subspaces of the direct sum, and~\eqref{eq:mellin} on the entire line is unitary. This proves the parametrization.
+
+\subsection{A bounded weight first}
+
+Set \(t=\ee^u\) and \(p(t)=1/(1+t)\). Then \(f(u)=\sqrt t\,p(t)\), and the objective is
+\[
+     \norm{H_-}^2+\int_0^\infty(w(t)-1)|H_-(t)+p(t)|^2\dd t ,
+\]
+where we use \(w(t)=a+\beta(1+t/2+1/(2t))\) in this chart and set \(w=1\) on \(t<0\). First clip from above to \(w_M=\min(w,M)\) with \(M\) large. Define for \(\ii z<0\)
+\begin{equation}\label{eq:factorB}
+ B_M(z)=\exp\left[-\frac{\im}{2\pi}
+   \int_0^\infty \log w_M(t)
+           \left(\frac1{t-z}-\frac1{t+1}\right)\dd t\right].
+\end{equation}
+The real part of the exponent is minus one half of the Poisson average of \(\log w_M\). Thus \(|B_M|^2=1/w_M\) on the boundary almost everywhere, \(B_M,1/B_M\) are bounded in the lower half-plane and \(B_M\) extends analytically through \(-1\) with value one.
+
+Take \(H_-=(B_M-1)p\) in boundary notation. This function is in \(H^2(\CC_-)\) by removability at \(-1\), boundedness on compact neighborhoods of the rest of the boundary from below and decay \(O(1/|z|)\) at infinity. The first variation against the allowed functions vanishes since
+\[
+      H_-+(w_M-1)(H_-+p)=(1/\overline{B_M}-1)p
+\]
+is the boundary value of a function in \(H^2(\CC_+)\), by the same argument after reflection. The quadratic part is strictly positive. This proves optimality for the clipped problem.
+
+\subsection{The value and removal of the clip}
+
+Expanding the two terms at the minimizer, using \(w_M|B_M|^2=1\), gives the value
+\[
+      2\int_\RR \frac{1-\re B_M(t)}{(t+1)^2}\dd t
+       =2\pi\lim_{y\downarrow0}\frac{1-\re B_M(-1-\im y)}{y}
+       =\int_0^\infty \frac{\log w_M(t)}{(1+t)^2}\dd t .
+\]
+The first equality uses the Poisson formula for the bounded harmonic function \(1-\re B_M\). Its boundary value vanishes quadratically at \(-1\) since \(B_M\) is unimodular on the negative axis and equals one there at \(-1\). In the last equality differentiate~\eqref{eq:factorB} at that point. This verifies the sign and the normalization of the logarithm.
+
+Because the original weight is larger, passing to the limit in these minimum values gives a lower bound on the original problem. The integrals converge since \(\log w\) has at most logarithmic growth at zero and infinity and is bounded below. Define \(B\) by~\eqref{eq:factorB} with \(w\). It is still bounded on the lower half-plane, including the uniform estimates on \((B-1)p\) there. It extends through \(-1\), and \(|B|^2=1/w\) on the boundary. For this continuous, piecewise smooth logarithm away from zero, the boundary values also follow by taking the principal value and the Poisson limit directly. Now \(H_-=(B-1)p\) is admissible since \(w|H_-+p|^2=p^2\) on \(t>0\). The Poisson evaluation of the objective applies unchanged, proving equality. Strict positivity of the quadratic part on differences gives uniqueness.
+
+The weight cannot just be left unbounded in the Hardy orthogonality argument. The proposed upper-half-plane boundary value would have squared magnitude of order \(1/t\) at both positive ends. The bound and the attainment argument above avoid this difficulty.
+
+\subsection{The comparison we will use}
+
+For \(b'\ge0\) choose
+\begin{equation}\label{eq:beta}
+       \beta(b')=\exp\left[-\int\log(b'+\Wgt)\dd\nu\right],
+           \qquad w=\beta(b')(b'+\Wgt).
+\end{equation}
+Then \(\int\log w\dd\nu=0\). Scaling Lemma~4, for every complex constant \(A\) and \(g=A f+h\),
+\begin{equation}\label{eq:tangent}
+   \norm g^2-\norm h_{\rm strip}^2
+             \le\beta(b')\left(b'\norm g^2+\int\Wgt |g|^2\dd u\right).
+\end{equation}
+For \(A=0\) this follows from the ordinary norm term alone. The bound is sharp for every \(A\ne0\).
+
+\clearpage

@@ -1,0 +1,58 @@
+\section{An explicit family of trial pulses}\label{sec:trials}
+
+We give a separate lower test of the variational result. It uses rational functions with poles off the integration contour. The trial functions need neither the outer function in~\eqref{eq:factorB} nor a numerical solution of a field eigenproblem.
+
+\subsection{Ingredients}
+
+For \(-72\le j\le72\) let \(r_j=(3/2)^j\), \(z_j=\im r_j\) and define
+\[
+       B(t)=\sum_j s_j\frac{t}{t-z_j},\qquad \sum_j s_j=0 .
+\]
+This \(B\) denotes a trial function. Each real and imaginary part of \(s_j\) is an integer divided by \(10^{11}\). The three sets are given in \texttt{checks/pulses.json}. The function vanishes both at zero and at infinity. Put \(A=B(-1)\) and
+\[
+     G(t)=\frac{B(t)}{t+1},\qquad H_-(t)=\frac{B(t)-A}{t+1}.
+\]
+The latter is in the lower Hardy space, with no pole at \(-1\). Use \(g(u)=f(u)B(\ee^u)\), \(h=g-Af\). By~\eqref{eq:mellin}, define the three quadratic forms
+\begin{align}
+   G_0&=\norm g^2=\int_0^\infty |G(t)|^2\dd t,\qquad
+   H_0=\norm h_{\rm strip}^2=\int_{\RR}|H_-(t)|^2\dd t,\notag\\
+   E_0&=\int\Wgt |g|^2\dd u=\tfrac12\int_0^\infty |B(t)|^2\frac{\dd t}t .
+          \label{eq:pulseforms}
+\end{align}
+All converge. The quotient \(D_b=(G_0-H_0)/(bG_0+E_0)\) is at most \(\beta(b)\) by~\eqref{eq:tangent}. The construction of Sections~\ref{sec:tails} and~\ref{sec:devices} works after dividing by \(A\) when \(G_0-H_0>0\), which implies \(A\ne0\). A positive \(D_b\) therefore gives a realizable share \(bD_b\) in the limiting problem, or a slope \(D_0\) at zero.
+
+\paragraph{How the trials were found.}
+We used differences of adjacent pole terms to impose the endpoint constraint. Under the normalization \(B(-1)=1\) the quadratic objective \(H_0-G_0+\beta(b)(bG_0+E_0)\) suggests a linear solve. Floating-point solutions provided candidate coefficients. We rounded the resulting coefficients and corrected the central entry to restore zero sum. The search used the proposed optimum and can be ill-conditioned. Only the values at the given rational coordinates are used for the lower tests.
+
+\clearpage
+\subsection{Integrating by residues}
+
+Let \(c_j=s_j z_j/(1+z_j)\). Then \(A=-\sum_j c_j\),
+\(H_-(t)=\sum c_j/(t-z_j)\), and \(G(t)=H_-(t)+A/(t+1)\). For the quadratic form \(G_0\) include the additional pole \(-1\) with coefficient \(A\). The matrix entry between poles \(z_j,z_k\) is
+\[
+  \frac{\log(-z_k)-\log(-\bar z_j)}{\bar z_j-z_k}
+\]
+using principal logarithms, with value one for the repeated pole \(-1\). This follows by partial fractions on the positive line. For \(H_0\) the full-line entry is \(2\pi/(r_j+r_k)\) for the imaginary poles. Finally, for \(E_0\) use the original coefficients \(s_j\), with matrix entries
+\[
+  \frac{z_k\log(-z_k)-\bar z_j\log(-\bar z_j)}
+       {2(\bar z_j-z_k)} .
+\]
+Indeed the integrand of that entry before the factor \(1/2\) is \(t/((t-\bar z_j)(t-z_k))\). The common logarithm of the upper cutoff cancels by the zero sum of the coefficients. Every quadratic form is now a rational combination of \(1,\pi,\log(3/2)\).
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(b\)& \(E_0/G_0\)& \(1-H_0/G_0\)& \(10^{12}(1-D_b/\beta(b))\)\\
+\midrule
+0&3.0000000002&0.8120116994&\((122,123)\)\\
+1&3.1726822195&0.8527134147&\((106,107)\)\\
+100&5.5475184107&0.9912838213&\((33,34)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle columns are rounded. The final column is enclosed by directed arithmetic. Thus each specified trial is within two parts in \(10^{10}\) of its limiting target. Changing the preset, dropping the imaginary coefficients or breaking the endpoint sum is detected by the supplied controls. The comparison is at the level of the limiting variation. The 145 poles do not count physical detector settings or specify how far apart the laboratories must be to reach this precision.
+
+\paragraph{How to find the coefficients.}
+The optional \texttt{checks/search\_pulses.py} writes the vector of coefficients as adjacent differences. This enforces the zero sum. In these variables use the matrix of \(H_0-G_0+\beta(b)(bG_0+E_0)\). Solve against the adjoint of the row evaluating \(B(-1)\) and rescale so \(B(-1)=1\). Round real and imaginary parts, then reset the center coefficient by the sum constraint. This search can be ill conditioned. The bounds use only the stored integers.
+
+\clearpage

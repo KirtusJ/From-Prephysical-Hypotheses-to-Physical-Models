@@ -1,6 +1,6 @@
 # What changes in the program map
 
-Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open as of Q5.A. The working map here is an overlay. It does not change the issued edition.
+Read alongside the [director's map](../ontology_gate_map.json) and the [program charter](../../edition/PROGRAM/CHARTER.md). Every physical gate remains open. The working map here is an overlay. It does not change the issued edition.
 
 | Gate | What this investigation contributes | What would still be needed |
 | --- | --- | --- |
@@ -45,3 +45,9 @@ P11 needs a measurement model with finite stress and energy, a specified prepara
 The [interaction count](math/squarepulse.tex) is a conditional advance on specifying an intervention and its memory. A finite control can encode the calculated fraction in one qubit. The argument treats normalized modes and exact detector amplitudes as available. It does not derive the modes, the accuracy of the control, an independent clock or probabilities. The [failure example](math/layernoise.tex) makes the accuracy issue material.
 
 For P11, a modal energy must be translated into a cost in physical time and space. Identify the currents implementing the required displacements and the stress that carries them. A proof in a free-field representation alone leaves P7, P8 and P12 open.
+
+## Q7 • Energy of a localized intervention
+
+There is now a conditional link from a geometry and a one-particle spectrum to the mean free-field energy required by a specified detector. P3, P6, P10 and P11 are still given the quantum representation, clock, statistics, register control and access to a space of local sources. The [optimal leading transfer](math/budget.tex) allows arbitrary local pulse shapes and counts every trial. It holds in linear theory with prescribed sources. An ideal curve in these units can leave an extremely small absolute effect.
+
+The [source representation](math/laboratory.tex) makes the missing dynamics concrete. A radiative spin-two smear is equivalent to a compact conserved stress with zero energy charge. This is a serious constraint on a proposed material implementation. Even if one adds common positive matter to both alternatives, one must solve the coupled constraints and show how the clock, records and work reservoir operate in that same spacetime. Taking that step requires new physical inputs. P7, P8 and P12 remain open.

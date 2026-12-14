@@ -1,0 +1,71 @@
+\section{How much of a photon survives?}\label{sec:transmission}
+
+Let \(R_-\) project onto the negative spectral space of \(M_D^\tpose\). Extend it by the identity on the environment when acting on vectors. It commutes with every pure environment operator.
+
+\subsection{One photon and the vacuum}
+
+For \(u\in L\) let \(b_u\) be the annihilator in direction \(\bar u\) divided by \(\sqrt c\), linear in \(u\). Write
+\[
+        b_u G=\overline{\alpha_u}G,\qquad
+        C_u=(b_u^\dagger-\alpha_u)G .
+\]
+In every label the field component of \(C_u\) is orthogonal to that of \(G\). For unit \(u\), the image of a single photon in direction \(\bar u\) under~\eqref{eq:isom} is \(\sqrt c C_u\), by displacing the creation operator. In particular \(\norm{C_u}^2=1/c\). Coherent vectors with finitely many specified amplitudes have all the required number moments, even when these moments have no uniform bound over experiments.
+
+Since \(M_D\) is Hermitian of trace one, its total negative mass is
+\begin{equation}\label{eq:residual}
+ -\tr(R_- M_D^\tpose)=
+       -\left(1+\frac{s_A}{c}\right)\norm{R_-G}^2
+       +\sum_j d_j\norm{R_- C_{u_j}}^2+O(s_A^2).
+\end{equation}
+The negative sign on the vacuum term will control a possible large contribution from the unobserved field.
+
+\subsection{A linear estimate using all the controls}
+
+Fix a unit vector \(u\) and compare \(C_u\) with \(C'=(b_v^\dagger-\alpha_u)G\) for another vector \(v\in L\). Orthogonality in each label gives
+\begin{align}
+        \norm{C'}^2&=\norm v^2/c+\br{u-v,M(u-v)},\notag\\
+        \min_v\norm{C'}^2&=\br{u,Tu},
+        & v_{\min}&=cTu .\label{eq:ridge}
+\end{align}
+This is completion of the square. Use this minimizer and put \(w=u-v=(I+cM)^{-1}u\). Then
+\(R_- C'=R_- C_u-b_w^\dagger R_-G\).
+Expanding the squared norm and dropping a term with favorable sign gives
+\begin{equation}\label{eq:resbound}
+       \norm{R_- C_u}^2\le
+             \br{u,Tu}+2\norm{b_w C_u}\norm{R_-G}.
+\end{equation}
+
+\clearpage
+One cannot infer that \(b_w^\dagger R_- G\) is small from small \(\norm{R_-G}\). The point of~\eqref{eq:resbound} is to place the annihilator on the other vector. Indeed
+\[
+ b_w C_u=\frac{\br{u,w}}c G+\overline{\alpha_w}C_u,\qquad
+ \norm{b_w C_u}^2=\frac{|\br{u,w}|^2}{c^2}
+                  +\frac{\br{w,Mw}}c\le \frac{5}{4c^2}.
+\]
+The two terms are orthogonal. For the bound use \(\norm w\le1\) and \(x/(1+cx)^2\le1/(4c)\) for \(x\ge0\). This removes any dependence on the largest pulse or even the size of \(\tr M\) in the error estimate.
+
+Substitution into~\eqref{eq:residual} bounds the negative trace by
+\[
+      \tr AT+\frac{\sqrt5}{c}s_A\norm{R_-G}
+                   -\norm{R_-G}^2+O(s_A^2)
+      \le \tr A S_\epsilon+O(s_A^2)
+      =\tr B_\epsilon+O(s_A^2).
+\]
+This proves Lemma~2.
+
+\subsection{Where the remaining trace can sit}
+
+By the variational principle the \(j\)-th positive eigenvalue of \(B_\epsilon\) is at most \(\norm{S_\epsilon}\) times the \(j\)-th positive eigenvalue of \(H-I\). This follows by bounding the form first by the congruence of \((H-I)_+\) and then using the nonzero spectra of the two products of a compact operator and its adjoint. By~\eqref{eq:q5tail} the sum after \(m\) terms is at most \((1/c+\epsilon)C_0\delta\ee^{-\gamma K}\). No small-budget estimate of \(\norm{S_\epsilon}\) is required.
+
+Take up to \(m\) corresponding positive unit eigenvectors \(e_j\). They are orthonormal. On their span diagonalize the compression of \(S_\epsilon\) by a unitary change of the list \(e_j\). Put
+\begin{equation}\label{eq:directions}
+   v_j=S_\epsilon^{1/2}e_j,\qquad \xi_j=V^{-1/2}v_j,\qquad
+   g_j^{\rm raw}=\br{v_j,(H-I)v_j}=\br{\xi_j,(J-V)\xi_j}.
+\end{equation}
+The \(v_j\) are mutually orthogonal with \(\norm{v_j}^2\le1/c+\epsilon\). Every \(g_j^{\rm raw}\) is positive. Their sum gives the retained trace, since the basis change preserves that sum. We obtain, for any fixed \(p>0\),
+\begin{equation}\label{eq:reduction}
+       \log\norm{M_D}_1\le 2\sum_j g_j^{\rm raw}+o(\delta K^{-p}).
+\end{equation}
+Next we ask how much of each vector can contribute at the first crossing.
+
+\clearpage

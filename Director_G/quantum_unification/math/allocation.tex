@@ -1,0 +1,60 @@
+\section{The upper bound at any budget}\label{sec:allocation}
+
+Under \(\nu\) the variable \(y=\tanh(u/2)\) is uniform on \([-1,1]\), with \(\Wgt=2/(1-y^2)\). Integrate the logarithm in~\eqref{eq:beta} by parts. For \(b>0\) and \(\theta=\sqrt{b/(2+b)}\),
+\begin{align}
+ \int\log(b+\Wgt)\dd\nu
+  &=\log(b+2)+\int_0^1\log\frac{1-\theta^2 y^2}{1-y^2}\dd y\notag\\
+  &=2\atnh(\theta)/\theta-\log 2 .\label{eq:means}
+\end{align}
+In particular \(R_*(b)=b\beta(b)\), \(\beta(0)=2/\ee^2\), and \(R_*(b)\to1\) as \(b\to\infty\). The function \(R_*\) is strictly increasing and concave. For \(X=1/(b+\Wgt)\), expectations taken under \(\nu\),
+\begin{align}
+ R_*'(b)&=\beta(b)(1-b\E X)>0,\notag\\
+ R_*''(b)&=\beta(b)\left[b\left((\E X)^2+\E X^2\right)-2\E X\right]<0,
+                       \label{eq:concave}
+\end{align}
+since \(bX<1\). These identities follow by differentiating the log integral.
+
+\subsection{Positive limiting budget per channel}
+
+Suppose \(b\) tends to a strictly positive finite limit. Work along any subsequence preserving the limit superior of the normalized score. There are at most \(m\) terms in~\eqref{eq:reduction}. Pass to further subsequences with fixed count and limits \(t_j\to t\), \(\norm{v_j}^2\to z\) for each term. Use \(\sigma=1\). For a single term we have
+\[
+   \sum_\ell \norm{g_\ell}^2\le z,\qquad
+   \sum_\ell\int\Wgt |g_\ell|^2\dd u\le(1-2z)t/2 .
+\]
+The first follows by weak convergence and \(V\to I\), the second by~\eqref{eq:n} and~\eqref{eq:energyweak}. Lemma~3 and~\eqref{eq:tangent} with \(b'=t\) imply
+\begin{equation}\label{eq:one}
+     \limsup\frac{2g_j^{\rm raw}}\delta
+         \le 2\beta(t)[tz+(1-2z)t/2]=R_*(t).
+\end{equation}
+The cancellation holds without specifying the size of \(z\). Add zeros to fill out the list of \(m\) terms. By~\eqref{eq:tj} their limiting budgets sum to at most \(m\lim b\). Concavity and monotonicity give the claimed upper bound in~\eqref{eq:main}.
+
+\clearpage
+\subsection{Fixed laboratory energy and smaller fractions}
+
+Suppose now \(b\to0\), with the positive floor on \(\mathcal E\) in Theorem~1. An additive error \(o(\delta)\) in the preceding proof would be insufficient. Use \(\sigma=b\), keep~\eqref{eq:reduction} to order \(o(\delta/K)\), and apply Lemma~3 to \(\xi_j/\sqrt b\), which is bounded by~\eqref{eq:energyweak}. Extract limits \(t_j/b\to t'\) as before. We have \(n_j^2\to1\). This time take \(b'=0\) in~\eqref{eq:tangent}. We obtain
+\[
+   \limsup \frac{2g_j^{\rm raw}}{b\delta}
+        \le 2\beta(0)\sum_\ell\int\Wgt |g_\ell|^2\dd u
+        \le\beta(0)t'.
+\]
+The sum of the limiting \(t'\)'s is at most \(m\). Since \(R_*(b)/b\to\beta(0)\), this proves the upper bound with the required relative precision.
+
+\subsection{Large budgets and the optimal split}
+
+When \(b\to\infty\), use the Q5 supremum over arbitrary local finite records. Together the three cases give the upper bound for every budget sequence of the theorem by subsequence extraction.
+
+Here is the target for the lower bound. Fix \(b_0\ge0\) finite. Use the minimizer \(g=f+h\) of Lemma~4 at \(w=\beta(b_0)(b_0+\Wgt)\) and put
+\begin{equation}\label{eq:split}
+ Q=\frac{\int\Wgt |g|^2\dd u}{\norm g^2},\qquad
+ \rho=1-\frac{\norm h_{\rm strip}^2}{\norm g^2}
+            =\beta(b_0)(b_0+Q).
+\end{equation}
+Here \(Q\) is the limiting energy per unit of oscillator occupation, divided by \(K\). The positive number \(\rho\) is a fraction of the leading input signal. In these terms
+\[
+ Q=\frac{1}{\E(1/(b_0+\Wgt))}-b_0,
+ \qquad
+      \rho\frac{b_0}{b_0+Q}=R_*(b_0).
+\]
+At \(b_0=0\), \(\E(1/\Wgt)=1/3\), so \(Q=3\) and \(\rho=6/\ee^2\). We next construct laboratory pulses with these costs. The exact first-crossing pulse of Section~\ref{sec:signature} cannot itself be used.
+
+\clearpage

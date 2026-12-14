@@ -60,3 +60,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Adversarial change.** Mix the branches between queries. They need no longer be orthogonal. A [contraction argument](math/interfere.tex) still requires many distinct net displacements, without an energy assumption. With a fixed pair of choices for each query, [binary control](math/squarepulse.tex) matches this cost in query count up to a constant additive term. In contrast, a [resonant exchange](math/limits.tex) can give perfect transfer in a different interaction class. Outgoing vacuum occupation alone cannot impose the single-layer law there.
 
 **Standing.** [The matched pair](math/portpair.tex) retains an asymptotically optimal fraction in the specified single-layer class. The [dephasing test](math/layernoise.tex) concerns unflagged independent complete label measurements. Actual implementation energy and detector dynamics, a credible preparation and observation, and an account of why these quantum laws hold are open.
+
+## Q7 • Controlled sources in a fixed spacetime
+
+**Given.** One vacuum from Q5. Each lab independently prepares a coherent register. Each label controls one arbitrary real field displacement localized in that lab. Keep the label fixed through its interaction, discard the field, decode locally, keep every trial. Bound each mean deposited energy in physical time. The label count has no uniform cap.
+
+**Challenge.** Can many modes or rare, very expensive choices avoid a loss of signal at fixed energy? The [signed comparison](math/correction.tex) and [vacuum term](math/transmission.tex) give uniform control even when individual amplitudes diverge. [Resolving the crossing](math/window.tex) and [charging the surviving directions](math/edgecost.tex) give the upper bound. The [half-plane variation](math/halfplane.tex) and [compact approximation](math/tails.tex) match it to leading order. Retaining the intensity alone while discarding its phase can give a false candidate.
+
+**Standing.** A conditional cost law for the stipulated class. A source with an intervening change of coherent label can lie outside it. Physical work, memory preparation, pulse accuracy, metric response and the existence of appropriate dynamical matter remain separate questions.
