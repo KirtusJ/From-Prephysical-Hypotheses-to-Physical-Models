@@ -192,3 +192,19 @@ Not checked by the challenger: F4, F5, E1, E3 to E5, the F8 imports, D8′ and F
 | L43 | G4 README: "independent sources" | WOUND (wording) | Now reads "product (E1) sources" (Renou et al., postulate iv). |
 
 Rows not acted on here: R11 (Z5's "numerical, as reported" is kept) and H10 (agrees).
+
+## Whole-case challenger 5 (`challenger_whole/attempt4/`), 14 December 2026
+
+Separated first pass on the six files frozen in `FROZEN_FOR_CHALLENGE_5.sha256`; same model family, not independent review. Read back here: its three programs were rerun in a fresh directory (`results/readback/`) and are byte-identical to its results; the frozen files were unchanged by it. No kill. Control answered correctly (4 paths, gain sum 2).
+
+| Row | Target | Kind | Answer |
+|---|---|---|---|
+| L44 | F10 (ii), no "odd n": fails at ρ = 1 for n = 2, 4, 6, 8 (1, 3, 10, 35 violating sign patterns) and at n = 2 for ρ = 2, 3; holds on odd n = 3, 5, 7 at ρ = 1, 2, 3 | **counted as a change** (false as worded) | Restated "for odd n". |
+| L45 | F10 (i) "M = 6 is least" | WOUND (scope) and BUILD | True for scalar arms (argued by hand by the challenger, not rerun). With vector arms, gains ±1 reach −n/2 for n = 3 to 9; n = 3 built from three class steps in sequence. F10 removed from the map's complex-structure row. |
+| L46 | F3 "read of the launch vertex" | WOUND (missing coarse-graining) | The walker marginal is named. |
+| L47 | FUNCTION P2 "invisible" | WOUND (wording) | "invisible to the walker". |
+| L48 | MAP: F8 under derived; OVERVIEW "Records do not last forever"; D1 admits d = 0 | WOUND (wording) | F8 marked an import; the OVERVIEW sentence struck. D1 at d = 0: **open**, not edited here. |
+
+Denominators as reported and reproduced by rerun: 105,102 instances on 185 carriers (41,997 with the walker's state changed) for F1 to F3, no failure; 188,386 arm tuples for F6 and F10. Not checked by the challenger: F4, F5, F8, F9, D8 and D8′ on a clocked carrier, F3 at N ≥ 5.
+
+**Changes in preparation that a standing candidate would not survive, to date: seven** (the six above and F10 (ii) for even n). F10 has now been false as worded three times. Z5 is not standing and is not put forward.
