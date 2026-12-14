@@ -1,0 +1,51 @@
+\section{Count before exponentiating}
+\label{sec:shell}
+
+The vector \(L\Om\) is simpler than \(U\Om\). We count the former exactly and prove the passage to the latter in the next section. On the vacuum the Wick term of order \(j\) has just \(j\) creations. Its squared norm is the sum of
+\begin{equation}\label{eq:tuple}
+ \alpha_j\prod_{i=1}^j |n_i|^{-1},\qquad
+ n_i\ \text{odd},\quad \sum_{i=1}^j n_i=0 ,
+\end{equation}
+over ordered tuples. Indeed the integral gives \(\ell\) and the zero-sum constraint, the fields give \((2\ell)^{-j/2}\) times the reciprocal square roots, and the symmetric-tensor norm picks up \(j!\). This includes repeated labels. The energy of a tuple is \(\sum_i|n_i|\).
+
+\turn{Two positive sums}
+For positive \(m\) let \(V_j(m)\) be the sum of reciprocal products over ordered positive odd compositions of \(m\) of length \(j\). Put \(V_0(0)=1\) and set other empty or impossible terms to zero. At energy \(2m>0\) the order-\(j\) squared weight is exactly
+\begin{equation}\label{eq:shell}
+ w_j(m)=\alpha_j\sum_{b=1}^{j-1}
+             \binom jb V_b(m)V_{j-b}(m).
+\end{equation}
+Both signs have absolute sum \(m\). In particular a fourth-order term can put mass on even \(m\) although every individual frequency is odd.
+
+To evaluate the compositions, cancel one denominator against the sum of the labels. When \(m\equiv b\pmod 2\),
+\[
+ mV_b(m)=b\sum_{a<m}V_{b-1}(a)
+     \sim b\left(\tfrac12\log m\right)^{b-1}.
+\]
+For \(b\ge2\), restricting each remaining label to at most \((m-1)/(b-1)\) gives a lower bound. Allowing each to reach \(m\) gives an upper bound. Each harmonic sum differs from \(\half\log m\) by \(O_b(1)\). For \(b=1\) the formula is exact.
+\clearpage
+
+\subsection{Two parity classes, one tail coefficient}
+
+For \(j\ge4\) even, summing over \(b\equiv m\pmod2\) gives
+\[
+ \sum_b\binom jb b(j-b)=j(j-1)2^{j-3}.
+\]
+After selecting one slot of each sign, exactly half the assignments of the remaining \(j-2\) signs have the required parity. Therefore for both parities
+\[
+ w_j(m)\sim\alpha_j\frac{j(j-1)}{2}
+                    \frac{(\log m)^{j-2}}{m^2}
+\]
+when \(\alpha_j>0\). For \(j=2\), \(w_2(m)=2\alpha_2/m^2\) on odd \(m\) only. The average over the two parities has the same leading coefficient as in the displayed rule.
+
+These sums converge, proving existence of \(L\) in Gaussian \(L^2\), hence in every finite \(L^q\). Summing over \(m>X/2\) by integral comparison gives
+\begin{equation}\label{eq:ptail}
+ \norm{\ind_{\{H>X\}} L\Om}^2\sim P(X),\qquad
+ \norm{L-L_h}_2^2=O\left(\frac{(\log h)^{d-2}}{h}\right).
+\end{equation}
+The second estimate uses that a missing leg forces energy above \(h\).
+
+\turn{Removing a fixed set of labels}
+For a fixed finite set of frequencies, the part of the squared tail with at least one leg in that set is \(o(P(X))\). At large \(m\) a fixed positive label leaves a nonempty positive composition with argument \(m-O(1)\) and one fewer slot. The product in~\eqref{eq:shell} loses at least one logarithm. Negative labels give the same estimate. For \(j=2\) the contribution vanishes beyond a fixed threshold. This observation also applies to \(L-L_h\) using total energy above \(h\).
+
+In the example~\eqref{eq:mot}, \(\alpha_4=4\lambda^2/\ell^2\) and \(\alpha_2=\gamma^2\). For the fourth power the two pure component terms contribute \(2\cdot4!\) and the mixed term contributes \(2^2(2!)^2\) before the field normalization.
+\clearpage

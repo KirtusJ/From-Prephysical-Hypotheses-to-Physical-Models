@@ -1,0 +1,50 @@
+\section{A floor for every finite-energy input}
+\label{sec:floor}
+
+Fix a unit \(\xi\in\Dom_1\). A direct Taylor expansion on \(\xi\) would require control of large field values that its energy need not provide. Instead put the expansion on a test vector. Fix \(0<\delta<1/(2d)\), take \(h=\delta X\), and let
+\[
+ J=\ind_{\{H_> >X\}},\qquad v=J\Delta_h,\qquad
+ S=\norm v_2^2 .
+\]
+Again \(v\) is a function in the Gaussian representation. Since \(L\Om\) has degree at most \(d\), its low energy is at most \(dh\). Thus
+\begin{equation}\label{eq:sv}
+ \frac1{1+d\delta}
+ \le\liminf\frac{S}{P(X)}
+ \le\limsup\frac{S}{P(X)}\le1,\qquad
+ \norm{\Delta_h}_2^2=O_\delta(S).
+\end{equation}
+
+\turn{A weak limit of normalized products}
+For any fixed polynomial \(f\) of finitely many modes,
+\begin{equation}\label{eq:weak}
+ \frac{\norm{vf}^2}{S}\to\norm f^2,\qquad
+ \frac{\Delta_h v f}{S}\rightharpoonup f\quad\text{in }L^2.
+\end{equation}
+The projection \(J\) preserves real functions since in real standing waves it selects Hermite coefficients. In particular \(\int\Delta_h v\dd\mu=S\). Test the second assertion against a polynomial \(g\). In both \(\Delta_h\) and \(v\) delete terms containing any of the finitely many frequencies in \(f,g\). Each deletion costs \(o(\sqrt S)\) in every fixed finite \(L^q\) by the fixed-label estimate with \(h\) proportional to \(X\). Independence now factors the pairing, with error \(o(S)\) before division. The same argument gives the first assertion. Uniform boundedness of \(\Delta_h v f/S\) in \(L^2\) follows by Hölder and bounded degree. Density proves the weak limit.
+\clearpage
+
+\subsection{Testing the actual output}
+
+Let \(\xi_0\) be the orthogonal projection of \(\xi\) onto the vacuum above \(h\). An omitted configuration has energy exceeding \(h\), so
+\[
+ \norm{\xi-\xi_0}^2\le h^{-1}
+   \br{\xi,H\ind_{\{H>h\}}\xi}=o(1/X).
+\]
+This uses a fixed finite mean. It is stronger than a uniform first-moment bound on a sequence of unrelated inputs.
+
+Test \(U\xi\) against \(w=-\im U_h v f\) for \(f\) a unit polynomial as above. We have \(Jw=w\) and \(\norm w\sim\sqrt S\). Using complex inner products linear in the second slot,
+\[
+ U^*w=-\im vf+\Delta_h v f+b,\qquad
+ \norm b\le\tfrac12\norm{\Delta_h^2 v f}=O_\delta(S^{3/2}).
+\]
+The implicit constant may depend on \(f\). The replacement of \(\xi\) by \(\xi_0\) in the pairing costs \(o(S)\). The first term pairs to zero because \(J(vf)=vf\). The weak limit~\eqref{eq:weak}, combined with \(\xi_0\to\xi\) in norm, gives
+\[
+ \br{w,U\xi}= S\big(\br{f,\xi}+o(1)\big).
+\]
+Consequently \(\norm{JU\xi}\ge\sqrt S\big(\abs{\br{f,\xi}}-o(1)\big)\).
+
+\turn{Order of limits}
+Take the lower limit as \(X\) grows at fixed \(f,\delta\). Then approximate \(\xi\) by unit polynomials and finally decrease \(\delta\) to zero in~\eqref{eq:sv}. This proves the first assertion of Theorem 1. Integrating the probability lower bound gives infinite mean energy for every such output.
+
+The proof neither assumes the input is a product over modes nor applies an unbounded polynomial to the unknown state. These points matter for highly correlated preparations.
+\clearpage

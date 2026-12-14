@@ -1,0 +1,49 @@
+\section{Checks and possible errors}
+\label{sec:checks}
+
+\turn{An exact comparison on small bands}
+The accompanying program \texttt{checks/wick\_shells.py} computes the shell mass in two ways. The first uses the positive-composition recurrence of Section~\ref{sec:shell}. The second starts at zero energy and momentum and adds individual signed labels, keeping exact rational weights. It selects total momentum zero only after the final label.
+
+\begin{center}
+\small
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+Degree & First \(m\)&\multicolumn{4}{c}{Successive weights \(w_d(m)/\alpha_d\)}\\
+\cmidrule(l){3-6}
+& & First & Second & Third & Fourth\\
+\midrule
+2 &1 & 2 & 0 & \(2/9\) & 0\\
+4 &2 & 6 & \(8/3\) & \(8/3\) & \(8/5\)\\
+6 &3 & 20 & 20 & \(112/5\) & \(184/9\)\\
+8 &4 & 70 & 112 & \(2296/15\) & \(11120/63\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two methods agree for \(1\le m\le44\) at these four orders. Of 176 cases, 148 have positive weight. Retaining only odd \(m\) loses 64 of them. Omitting the binomial multiplicity changes every positive value. A further 24 comparisons check the energy-weighted cancellation used in Section~\ref{sec:trade}, against direct convolution with all energies retained through the largest allowed sum.
+
+The table is for the polynomial applied to the vacuum. Substituting these weights for the distribution of its exponential at finite energies would be an error. Section~\ref{sec:fixed} relates only their leading tails at large energies.
+
+\turn{What this does not measure}
+No gravitational-wave observation, apparatus noise model or experimental calibration enters this calculation. The probabilities are consequences of the specified oscillator model and the ordinary quantum measurement law.
+\clearpage
+
+\subsection{Proof boundaries and independent challenges}
+
+\turn{What Lean checks}
+The source files in \texttt{lean/} specify the formal claims individually. The accompanying build record lists their dependencies.
+\begin{itemize}
+ \item \texttt{SignedShells} proves the stripped binomial coefficient identity, the parity sum and its exception. It does not prove the infinite shell asymptotic.
+ \item \texttt{MomentTransfer} evaluates both power integrals at the input-dependent threshold and proves their bound for a finite spectral mixture.
+ \item \texttt{SpectralTest} checks Hilbert-space estimates in the high-vacuum and radial arguments, taking the indicated pairings as hypotheses.
+ \item \texttt{GradientWindow} checks the dual testing inequality and the optimization of the leading cost. The conditional estimates and the adjoint-domain argument are supplied in the text.
+\end{itemize}
+The full theorems are analytic arguments. Neither the formal files nor the rational computations certify all their steps.
+
+\turn{What could have fooled us}
+A large mean with a cutoff fails to determine a sharp probability tail. Fable independently identified the quartic constant by pairing high momenta, and stressed the danger of using the mean alone. A rare preparation suggested in that review also makes it important to specify an input class. Sections~\ref{sec:fixed} and~\ref{sec:bump} use spectral projections for these two questions.
+
+Neon identified the obstruction at large displacement and a possible logarithmic loss at \(ps=r\). The split in Section~\ref{sec:transfer} keeps the input energy inside the integral. A further objection involved unweighted bosonic enhancement. The estimate in Section~\ref{sec:sharp} needs the input weight and acts on a known phase product. It uses neither an unrestricted norm nor a spectral cutoff on an intermediate nonlinear state.
+
+The reviewers were AI systems. Some challenges were posed independently, others after sharing a proposed proof. Agreement is no substitute for the argument or for separate mathematical review.
+\clearpage

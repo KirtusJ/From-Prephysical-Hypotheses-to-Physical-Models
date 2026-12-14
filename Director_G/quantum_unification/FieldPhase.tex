@@ -1,0 +1,168 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={What does a phase change cost in field energy?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}FIELD ENERGY\enspace / \enspace Q10C}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}What does a phase change cost in field energy?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\tv}{\boldsymbol{\theta}}
+\newcommand{\light}{\mathcal L}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\ad}{\mathsf{abs}}
+\newcommand{\rc}{\mathsf C}
+\newcommand{\vR}{\mathsf R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sm}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\clos}{\operatorname{cl}}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\sk}{\mathfrak S_k}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\clm}[1]{\turn{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\per}{\operatorname{per}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries A finite answer below the mean\par}
+
+Multiply a field wavefunction by a phase. Every probability obtained by reading the field coordinates alone stays exactly the same. What happens to a free energy measurement that also probes the conjugate momenta?
+
+Consider two real polarizations on a circle with only odd harmonics. One phase that occurs in a reduced gravity calculation contains the spatial integral of a Wick ordered fourth power. Even on the free vacuum the output has infinite mean energy.
+
+\medskip
+\parttitle{WHAT A MEASUREMENT CAN STILL SAY}
+Every preparation with finite mean energy has a finite one-third moment after this quartic phase. No larger exponent works for all such preparations. The two limits have different causes. Vacuum fluctuations force a minimum probability of large readings, while rare large displacements of just the first harmonic set the universal exponent.
+
+\medskip
+\parttitle{WHAT A GOOD APPROXIMATION COSTS}
+For a target error \(\eps\), the mean energy needed to approximate the transformed vacuum grows as the cube of \(\log(1/\eps)\). If both endpoints may change, the least possible larger energy is asymptotically one quarter as much. A phase of half the magnitude at each end attains the leading bound. The lower bound allows arbitrary inputs that vary with the tolerance.
+
+\medskip
+\parttitle{THE PHYSICAL QUESTION}
+These are properties of a specified unitary and a specified free Hamiltonian. They show why a strong limit of evolution operators may give an incomplete account of the cost of using them. Whether this phase acts on physically prepared gravitational states remains open.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12.65}{15.55}\selectfont}
+\normalsize
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\SO}{\mathrm O}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\En}{\mathsf E}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Vv}{\boldsymbol\Omega}
+\newcommand{\Nm}{\mathsf N}
+\newcommand{\Aq}{\mathsf A}
+\newcommand{\tail}{\mathsf p}
+\newcommand{\Om}{\Omega}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wk}[1]{{:}#1{:}}
+\newcommand{\ig}{\nabla}
+\newcommand{\ffi}{\mathsf F}
+\newcommand{\kg}{\mathsf K}
+\newcommand{\Hz}{\overline H}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\cut}{\mathsf C}
+\newcommand{\perpH}{\mathsf{hi}}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\Poly}{\mathcal P}
+\input{math/wickquestion}
+\input{math/wicksetup}
+\input{math/wickshell}
+\input{math/wickvacuum}
+\input{math/wicklow}
+\input{math/wicktransfer}
+\input{math/wicksharp}
+\input{math/wickbump}
+\input{math/wicktrade}
+\input{math/wickdual}
+\input{math/wickuse}
+\input{math/wicktest}
+\input{math/wickrefs}
+\end{document}

@@ -1,0 +1,39 @@
+\section{If the preparation can change}
+\label{sec:trade}
+
+Suppose the desired relation between two states is \(\eta=U\xi\) and the allowed infidelity is \(\eps\). Perfect agreement is impossible with finite mean energy on both sides. But \(\xi\) can itself be adapted to \(\eps\). For example, correlations with high modes might cancel a part of the phase. Theorem 3 quantifies exactly how much this can help to leading order.
+
+\turn{Attaining the boundary}
+Put \(X=1/\eps\), \(h=X(\log X)^d\). For any \(0\le a\le1\), take
+\begin{equation}\label{eq:split}
+ \xi=\ee^{\im a L_h}\Om,\qquad
+ \eta=\ee^{-\im(1-a)L_h}\Om .
+\end{equation}
+The squared distance between \(U\xi\) and \(\eta\) is at most \(\norm{\Delta_h}_2^2=o(\eps)\) by~\eqref{eq:ptail}, and bounds their infidelity. These are finite-energy vectors for each sufficiently large \(X\). Their energies are \(a^2\) and \((1-a)^2\) times
+\[
+ \tfrac12\norm{D L_h}^2=\br{L_h,H L_h}\sim B(X).
+\]
+To see the last equivalence, weight~\eqref{eq:tuple} by \(\sum |n_i|\). Each of the \(j\) equal contributions cancels one denominator. The remaining \(j-1\) labels fix the last one. Dropping its band restriction bounds the order-\(j\) contribution from above by
+\[
+ j\alpha_j\left(\sum_{|n|\le h,\ n\ {\rm odd}}1/|n|\right)^{j-1}.
+\]
+Restricting each remaining absolute label to \(h/(j-1)\) gives a lower bound of the same leading order. The last label is odd, hence nonzero. Since \(\log h\sim\log X\), the leading part is \(d\alpha_d(\log X)^p\). This proves the upper construction. It preserves each symmetry of the phase under which the vacuum is invariant.
+\clearpage
+
+\subsection{A conditional gradient that cannot disappear}
+\label{sec:conditional}
+
+For the lower bound return to the \emph{uncut} operation \(U\). Put \(M=(\log X)^{2p+2}\). Split the Gaussian variables into \(y\) at frequencies at most \(M\) and all higher modes. Denote conditional expectation over the latter by \(\E_>\). Use the finite set of derivative directions \(I=\{M<|n|\le X\}\) with both standing waves and both components. Let
+\[
+ G=D_I L,\qquad V=|G|^2,\qquad T(y)=\E_> V .
+\]
+These derivatives exist in every finite \(L^q\) by bounded chaos degree and the finite number of directions. We claim, uniformly up to null sets,
+\begin{equation}\label{eq:cond}
+ T(y)\ge t_X,\qquad t_X\sim2B(X),\qquad
+ \E_> V^2\le C T(y)^2 .
+\end{equation}
+
+Keep only degree \(p=d-1\) in the high Gaussian variables of \(G\). Its coefficient is independent of \(y\). All other degrees are orthogonal to it conditionally. By~\eqref{eq:energyform} this contribution is twice the energy on \(I\) of the order-\(d\) kernel with all labels above \(M\). In the cancellation argument just used, restrict the \(p\) free absolute labels to \((M,X/p]\). Their signed reciprocal sum is \(\log X+o(\log X)\). The final signed label necessarily has magnitude at most \(X\). Exclude the cases where it has magnitude at most \(M\).
+
+This exclusion costs a vanishing fraction. After normalizing the reciprocal weights to probabilities, condition on \(p-1\) labels. At most \(2M+2\) choices of the last free label are excluded, each with probability \(O(1/(M\log X))\). The retained sum times \(2d\alpha_d\) gives \(t_X\). The last inequality in~\eqref{eq:cond} follows by conditional hypercontractivity of the vector \(G\). It controls large values without requiring a uniform upper bound on \(T\).
+\clearpage

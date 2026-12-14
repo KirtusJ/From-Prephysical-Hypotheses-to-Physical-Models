@@ -1,0 +1,81 @@
+\section{Why the tail coefficient extends by density}
+\label{sec:sharp}
+
+The estimate~\eqref{eq:cut} loses a logarithm for this question. For \(X\) sufficiently large depending on \(d\), we prove instead
+\begin{equation}\label{eq:uniform}
+ \norm{\ind_{\{H>X\}}U\xi}\le C \sqrt{P(X)}\,\norm{\Hz^{p/2}\xi}.
+\end{equation}
+Only a constant is needed. Applying this to \(\xi-f\) and using~\eqref{eq:poly} on \(f\) bounds the upper and lower limits of \(\sqrt{\tail_\xi(X)/P(X)}\) within \(C\norm{\Hz^{p/2}(\xi-f)}\) of \(\norm f\). Approximation in \(\Dom_p\) proves the equality in Theorem 1.
+
+\subsection{A second derivative at finite cutoff}
+
+Now \(E=X^{1/p}/8\), \(h=X\), \(\phi=\ind_{\{H\le E\}}\xi\). Discarding \(\xi-\phi\) costs at most \(E^{-p/2}\norm{\Hz^{p/2}\xi}\). We have \(h>pE\), so~\eqref{eq:twofree} bounds \(\norm{(U-U_h)\phi}\) by the right side of~\eqref{eq:uniform}. It suffices to prove
+\[
+ \norm{H U_h\phi}\le C\sqrt X\,(\log X)^{(p-1)/2}\norm{\Hz^{p/2}\phi}.
+\]
+
+In the real Gaussian representation the finite-dimensional product rule gives
+\begin{equation}\label{eq:product}
+ H U_h\phi=U_h\left[H\phi+\im D L_h\cdot D\phi
+       -\im(H L_h)\phi+\tfrac12 |D L_h|^2\phi\right].
+\end{equation}
+Here \(H L_h\) means applying the Gaussian generator to the polynomial and then multiplying by that function. It is distinct from \(H(L_h\phi)\). All terms are square integrable since the cutoff and input energy are finite. This identity only differentiates a known product. An intermediate evolved input need not have bounded spectral support.
+\clearpage
+
+\subsection{The terms with first derivatives}
+
+Write \(F=\norm{\Hz^{p/2}\phi}\). Since \(E^p=X/8^p\), the term \(H\phi\) costs at most \(C\sqrt X F\), also when \(p=1\). By orthogonal projection in the spatial variable,
+\[
+ |D L_h|^2\le \int_0^\ell\sum_a |R_a(x)|^2\dd x ,
+\]
+where \(R_a(x)\) is the derivative of the Wick polynomial in the \(a\)-th field, of degree at most \(p\). Consequently~\eqref{eq:point} with degree \(2p\) and the triangle inequality give
+\[
+ \norm{|D L_h|^2\phi}
+ \le C\left((\log X)^p\norm\phi+\norm{\Hz^p\phi}\right)
+ \le C'\sqrt X F .
+\]
+The last bound holds for fixed \(p\). Applying a crude particle-number bound at each occurrence of the point field would give an unnecessary logarithm multiplying \(\norm{\Hz^p\phi}\).
+
+For the cross term use the pointwise inequality
+\(\abs{D L_h\cdot D\phi}^2\le |D L_h|^2\sum_b|\da_b\phi|^2\).
+Apply~\eqref{eq:point} with degree \(p\) to each \(\da_b\phi\), sum the squares and integrate. Lowering a Hermite label removes its energy, so
+\[
+ \sum_b\norm{\Hz^{p/2}\da_b\phi}^2
+ \le 2\norm{\Hz^{(p+1)/2}\phi}^2 .
+\]
+The cross term is bounded in norm by
+\[
+ C\left((\log X)^{p/2}\norm{H^{1/2}\phi}
+              +\norm{\Hz^{(p+1)/2}\phi}\right)
+ \le C'\sqrt X F .
+\]
+
+The estimates are weighted by the input moment throughout. In particular a state with about \(E\) quanta at the lowest frequency is allowed a factor of order \(E^{p/2}\). The proof would be invalid if the factor \(F\) were replaced by \(\norm\phi\).
+\clearpage
+
+\subsection{The polynomial \(H L_h\)}
+
+The order-\(j\) tensor now carries an extra factor equal to the total energy of its tuple. Truncation to \(|n|\le h\) therefore gives, by~\eqref{eq:shell},
+\[
+ \norm{H L_h}_2^2\le\sum_{j}\sum_{2m\le dh}(2m)^2 w_j(m)
+ \le C h(\log(2h))^{p-1}.
+\]
+Suppose \(d\ge4\). The portion with largest label above \(dE\) has at least two labels above \(E\). By~\eqref{eq:twofree} it costs at most \(C\sqrt X(\log X)^{(p-1)/2} F\). For the rest, applying the last display at cutoff \(dE\) with the ordinary degree bound gives a norm at most
+\[
+ C\sqrt E(\log X)^{(p-1)/2}\norm{\Hz^{d/2}\phi}
+ \le C' E(\log X)^{(p-1)/2} F .
+\]
+Here \(E\le\sqrt X\). This is the step that requires a different estimate for \(d=2\).
+
+\turn{The quadratic case}
+Rotate components to diagonalize \(T_2\). On each standing-wave component, \(H L_h\) multiplies a Wick square of the coordinate by twice its frequency, up to a fixed coefficient. In oscillator units it is a linear combination, with bounded coefficients, of the cut number, \(A=\sum_b a_b^2\) and \(A^\dagger\). The sum is over the retained standing modes of that component. We have
+\[
+ \norm{A\phi}^2\le
+ \left(\sum_b\omega_b^{-2}\right)
+ \sum_b\omega_b^2\norm{a_b^2\phi}^2
+ \le C\norm{H\phi}^2 .
+\]
+The commutator \([A,A^\dagger]=4\sum_b N_b+2\sum_b1\) adds at most \(C X F^2\) to the squared norm. Also \(\norm{H\phi}\le\sqrt E F\). These give the required \(C\sqrt X F\) estimate.
+
+This finishes~\eqref{eq:product} and~\eqref{eq:uniform}. No estimate here requires the transformed state to have finite mean energy in the infinite system.
+\clearpage

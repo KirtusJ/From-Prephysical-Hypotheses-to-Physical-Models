@@ -1,0 +1,47 @@
+\section{Rare preparations and sharpness}
+\label{sec:bump}
+
+The vacuum already excludes \(s\ge1\) in~\eqref{eq:dom}. For the other obstruction, move only the four real coordinates at frequency one, denoted collectively by \(q=(u,v)\), with \(u,v\in\RR^2\). Their field contribution is
+\[
+ z_1(x)=\pi^{-1/2}(u\cos x+v\sin x).
+\]
+Use flat wavefunctions in these four coordinates and the Gaussian representation for the rest. Fix a nonzero real smooth function supported in \((-1,1)\). Take a normalized radial wavefunction \(\psi_R\) proportional to this function evaluated at \(|q|-R\), times the remaining vacuum, with \(R\to\infty\).
+
+\turn{Input cost}
+The normalized bump has bounded derivative norms of every fixed order. Its support has \(|q|\le R+1\) and stays away from zero. Expanding integer powers of the first oscillator Hamiltonian gives \(\norm{\Hz^k\psi_R}=O_k(R^{2k})\). Interpolation of its spectral moments gives
+\begin{equation}\label{eq:inbump}
+ \norm{\Hz^{r/2}\psi_R}=O_r(R^r)
+\end{equation}
+for every fixed \(r>0\). Translations of the field and orthogonal component transformations act orthogonally on \(q\), leaving the input invariant.
+
+\turn{Leading momentum}
+The top homogeneous part of \(L\) in \(q\) is
+\[
+ F(q)=\int_0^\ell T_d(z_1(x),\ldots,z_1(x))\dd x.
+\]
+It is nonzero as a polynomial. Choose \(v=0\) and \(u\) on which the diagonal form of \(T_d\) is nonzero. Such \(u\) exists by symmetry and polarization, and the integral of \(\cos^d x\) is positive. The lower terms have coefficients of finite Gaussian moments in the remaining variables. Indeed, expand \(L\) in Hermites of \(q\) through degree \(d\) and use the finite chaos bounds on each coefficient.
+\clearpage
+
+\subsection{A probability bound from one derivative}
+
+Put \(b_R(q)=(q/R)F(q/R)\), \(w=U\psi_R\) and \(P_q=-\im\nabla_q\). The vector \(b_R\) is uniformly bounded on the support. Homogeneity gives
+\[
+ b_R\cdot\nabla_q F=d R^{d-1} F(q/R)^2 .
+\]
+Its spherical average has a strictly positive leading coefficient. This square prevents a cancellation even for tensors with changing sign. Lower powers of \(q\) contribute \(O(R^{d-2})\). Since the input bump is real,
+\[
+ \abs{\re\br{b_R w,P_q w}}\ge c_0 R^p,\qquad
+ \norm{P_q\cdot (b_R w)}\le C R^p
+\]
+for large \(R\). Both statements use derivatives only in the first four coordinates. Differentiating the polynomial phase there is justified by the finite moments just proved.
+
+Let \(J=\ind_{\{H\le cR^{2p}\}}\). Positivity of the first oscillator potential gives \(\norm{P_q Jw}\le(2cR^{2p}+4)^{1/2}\), with the four units from the vacuum subtraction. Move the derivative to the test vector in the complementary term. We obtain
+\[
+ c_0 R^p\le C'(2cR^{2p}+4)^{1/2}
+                +C R^p\norm{(1-J)w}.
+\]
+Choose \(c>0\) small. The probability of energy above \(cR^{2p}\) is then bounded below by a positive constant independent of \(R\).
+
+\turn{Necessity}
+If \(U\) mapped every invariant vector of \(\Dom_r\) into \(\Dom_s\), its graph in these norms would be closed by Hilbert-space continuity. These are complete spaces, and the invariant input subspace is closed. Boundedness by the closed graph theorem would force \(R^{ps}=O(R^r)\) by~\eqref{eq:inbump}. This proves Theorem 2. In particular for \(d>2\) there are individual finite-mean inputs for which the upper tail law of Theorem 1 fails. Equality there would imply all moments below one were finite.
+\clearpage

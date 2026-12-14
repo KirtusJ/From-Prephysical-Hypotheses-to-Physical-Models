@@ -1,0 +1,73 @@
+\section{Which moments always survive?}
+\label{sec:transfer}
+
+Here we prove the positive direction of Theorem 2, including equality \(ps=r\) when \(s<1\). We need two estimates in which the constants depend on the polynomial but not on the cutoff or the input. Work first with finite Hermite expansions.
+
+\subsection{Two unused high labels}
+
+A degree-\(j\) Wick multiplier \(F\) with \(\norm{F}_2=b\) satisfies
+\[
+ \norm{F\phi}\le C_j b\norm{(1+\Nm)^{j/2}\phi}.
+\]
+Indeed the symmetric coefficient kernel has Hilbert norm \(b/\sqrt{j!}\). In a term with \(a\) annihilators, lowering the \(m\)-particle sector costs the square root of \(m!/(m-a)!\), or zero if the sector is too small. The remaining creations cost the square root of \((m+j-2a)!/(m-a)!\). The kernel contracts by Cauchy--Schwarz, and for fixed \(a\) different input degrees have orthogonal output degrees. Passing between real and traveling modes is unitary. The reality conjugation reverses signs and preserves absolute labels.
+
+If \(\phi\) is in the vacuum above \(E\) and each tuple contains at least two absolute labels above \(E\), then
+\begin{equation}\label{eq:twofree}
+ \norm{F\phi}\le C_j b\norm{(1+\Nm)^{(j-2)/2}\phi}.
+\end{equation}
+To see this, split the tensor into its terms with \(k\ge2\) high legs. The high Wick factor acts on a vacuum and therefore only creates. Expand the kernel in an orthonormal basis of high symmetric tensors. Each low coefficient acts by the first estimate with degree \(j-k\). Sum the squared norms over that basis. The finite creation factorial \(k!\) and the choices of slots enter the constant.
+
+A tuple with largest absolute label \(>h\) and signed sum zero has a second label \(>h/(j-1)\). Thus~\eqref{eq:twofree} applies to every term of \(\Delta_h\) whenever \(h>p E\). This restriction will be imposed separately at each use.
+\clearpage
+
+\subsection{Pointwise control without paying a logarithm on the input}
+\label{sec:point}
+
+Write \(z_{h,a}(x)=a(f)+a^\dagger(f)\) at a point. Uniformly in \(x,a\) and \(h\ge2\),
+\[
+ \norm f^2=A_h,\qquad \norm{f/\sqrt\omega}^2\le C .
+\]
+Here \(\omega\) acts by \(|n|\), and the second bound uses the convergent series of reciprocal squares. For any list of \(b\) such one-particle functions,
+\begin{equation}\label{eq:ann}
+ \norm{a(f_1)\cdots a(f_b)\phi}
+ \le \prod_{i=1}^b\norm{f_i/\sqrt\omega}\ \norm{H^{b/2}\phi}.
+\end{equation}
+Cauchy--Schwarz with frequency weights leaves a sum over ordered choices of \(b\) particles of the products of their frequencies. On each number configuration this is bounded by the \(b\)-th power of its total energy, which also allows choices with replacement.
+
+For \(F_h\) a point Wick monomial of degree \(b\), or a product of point Wick monomials of total degree \(b\), this gives
+\begin{equation}\label{eq:point}
+ \norm{F_h\phi}\le C_b
+   \left((\log(2h))^{b/2}\norm\phi+\norm{\Hz^{b/2}\phi}\right).
+\end{equation}
+Expand by normal ordering. A term with \(k\) contractions has coefficient bounded by \(C_b A_h^k\) and degree \(b-2k\). For a normally ordered string, take its squared norm and commute annihilators to the right until only inner products of annihilated vectors remain. More explicitly, if the string is \(C^\dagger B\) with \(C,B\) strings of annihilators, expand \(CC^\dagger\) between \(B\phi\) on each side. Each contraction removes one annihilator from each side. Equation~\eqref{eq:ann} now applies to both sides.
+
+After squaring the original coefficients the terms are bounded by constants times \(A_h^{b-l}\norm{H^{l/2}\phi}^2\), \(0\le l\le b\). Use \(a^{b-l}u^l\le a^b+u^b\) for \(a,u\ge0\). No power of \(\log h\) multiplies the highest input moment.
+\clearpage
+
+\subsection{Integrate with the cut still in place}
+
+For each threshold \(X>2d\) put \(E=X^{1/p}\), \(h=X^2\), and \(\phi=\ind_{\{H\le E\}}\xi\). This is a finite Hermite expansion. We have \(h>pE\). Since the phases are commuting multipliers,~\eqref{eq:ptail} and~\eqref{eq:twofree} give
+\[
+ \norm{(U-U_h)\phi}^2\le\norm{\Delta_h\phi}^2
+ \le C\frac{(\log X)^{p-1}}{X^2}\norm{\Hz^{(p-1)/2}\phi}^2 .
+\]
+This is \(O(X^{-1}\norm\xi^2)\) because \(p\) is fixed and \(\Hz\le1+X^{1/p}\) here. The pointwise squared length of \(D L_h\) is bounded by the spatial integral of the squared field derivative of the Wick polynomial. The gradient selects a projection of that derivative onto the retained spatial basis. Thus~\eqref{eq:point}, applied before spatial integration, gives
+\[
+ \norm{H^{1/2}U_h\phi}^2\le
+ C\left((\log X)^p\norm\phi^2+\norm{\Hz^{p/2}\phi}^2\right).
+\]
+The product rule in~\eqref{eq:energyform} also costs the initial energy, absorbed by the second term.
+
+Use the squared triangle bound, unitarity on the discarded input and the first-moment inequality on \(U_h\phi\). We obtain
+\begin{equation}\label{eq:cut}
+ \tail_\xi(X)\le C\left(
+ \norm{\xi-\phi}^2+\frac{(\log X)^p}{X}\norm\xi^2+
+            \frac{\norm{\Hz^{p/2}\phi}^2}{X}\right).
+\end{equation}
+For \(0<s<1\), integrate with weight \(sX^{s-1}\dd X\). The logarithmic term is integrable at infinity. For an input energy \(a\), the first term contributes at most \(a^{ps}\). The last contributes at most a constant times
+\[
+ (1+a)^p\int_{\max(2d,a^p)}^\infty X^{s-2}\dd X
+ \le C_{s,d}(1+a)^{ps}.
+\]
+All summands are nonnegative. The spectral tail integral equals the \(s\)-th moment, up to the bounded initial interval. This proves the inclusion at \(r=ps\), hence also for larger \(r\).
+\clearpage

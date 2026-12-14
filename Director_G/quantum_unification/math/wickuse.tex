@@ -1,0 +1,66 @@
+\section{Consequences and interpretation}
+\label{sec:use}
+
+\subsection{Charging the two preparations separately}
+
+For \(\eps\to0\), put \(B=B(1/\eps)\). The optimal value of the larger of the two endpoint energies is asymptotic to \(B/4\). This follows by bounding the left side of~\eqref{eq:bound} by twice the larger square root, and taking \(a=1/2\) in~\eqref{eq:split}. Fixing the input to the vacuum instead gives cost asymptotic to \(B\) for the output.
+
+With weights \(0<b<1\), the least possible weighted sum is
+\[
+ \inf\big[b\En(\xi)+(1-b)\En(\eta)\big]
+       \sim b(1-b)B.
+\]
+Indeed \(b x^2+(1-b)y^2=b(1-b)(x+y)^2+(b x-(1-b)y)^2\). Take \(x,y\) to be the two square roots and choose \(a=1-b\).
+
+\turn{Concrete coefficients}
+For the fourth-power phase of~\eqref{eq:mot} with \(\lambda\ne0\),
+\[
+ P(X)=\frac{12\lambda^2}{\pi^2}\frac{\log^2 X}{X},
+ \qquad B(X)=\frac{4\lambda^2}{\pi^2}\log^3 X .
+\]
+For the pure quadratic phase with \(\gamma\ne0\),
+\[
+ P(X)=2\gamma^2/X,\qquad B(X)=2\gamma^2\log X .
+\]
+The identity has zero cost. The estimates for nonzero coefficients are asymptotic at fixed coefficients. One cannot send \(\lambda\) to zero in the quartic formula and infer a uniform crossover law.
+
+A clipped energy measurement at level \(X\) reads \(\min(H,X)\). Its mean on \(U\Om\) is asymptotic to \(B(X)\), by integrating Theorem 1. This is a direct bounded observable at each \(X\). The optimized approximation result needed more than this clipped mean because the input could vary.
+
+There is also a limitation on inference. Conjugating the input and reversing the phase leaves every free energy probability unchanged, since the spectral projections are real. Even the entire vacuum energy distribution cannot determine the sign of the phase.
+\clearpage
+
+\subsection{A reduced gravity application}
+
+Consider two real polarizations in a half-turn symmetric reduction of an expanding vacuum spacetime. Normal coordinates on a hyperbolic target convert the half-turn to \(z(x+\pi)=-z(x)\). Denote the coupling in the rescaled Hamiltonian by \(\kappa>0\). The application uses quantization after reduction and a free massless energy at the endpoints. It does not assign a local energy density to the full gravitational field.
+
+The accompanying calculations \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/codex/quantum-unification/Director_G/quantum_unification/Ordering.md}{in flat measure} and \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/codex/quantum-unification/Director_G/quantum_unification/Volume.md}{with two volume choices} compare cut evolutions. Keep positive odd labels below \(2K\) and their negatives. Set \(T\asymp K^{1/4}\) and use a time interval \(vT^2/K^2\) with fixed \(v\ne0\). Remove the common fast quadratic phase. The two specified volume prescriptions give the same strong limit~\eqref{eq:mot} with
+\[
+ \lambda=\frac{v}{18\kappa^2\ell},\qquad
+ \gamma=-\frac{v}{6\kappa^2\ell^2}.
+\]
+In flat measure the residual quadratic coefficients differ. The leading energy law is insensitive to this difference. A surviving quartic coefficient fixes it.
+
+\turn{What follows in the order of these limits}
+For a fixed initial vacuum, take \(K\to\infty\) first at fixed clipping threshold. Probabilities and clipped means converge by boundedness. Then increase the threshold. This gives the preceding asymptotic and forces the lower limit of the \emph{unclipped} mean energy to be infinite. It supplies no rate for that divergence in \(K\).
+
+The conclusions apply to the compensated evolution. The cost of physically generating the compensating operation has not been added. A different Hamiltonian subtraction, a different detector, or a state preparation tied to the cutoff could change the comparison. The theorems on the phase remain independent of these gravitational assumptions.
+\clearpage
+
+\subsection{An order of limits that allows varying states}
+
+Here is one transfer that follows without an operator norm convergence rate. Let \(S_K\to U\) strongly with all \(S_K\) unitary on the common Fock space. For fixed \(\eps>0\), let \(m_K(\eps)\) be the infimum of the larger endpoint energy subject to
+\[
+ \abs{\br{\eta,S_K\xi}}^2\ge1-\eps .
+\]
+Define \(m(\eps)\) for \(U\) in the same way. Take normalized pure states without an extra system. Then
+\begin{equation}\label{eq:transfer}
+ m(\eps)\le\liminf_K m_K(\eps)
+ \le\limsup_K m_K(\eps)\le m(\eps/2).
+\end{equation}
+
+For the upper bound choose one pair at the stricter tolerance, with cost arbitrarily close to its infimum. Strong convergence gives the relaxed tolerance for all sufficiently large \(K\).
+
+For the lower bound follow a subsequence of bounded costs achieving the lower limit. Normalized states under a common energy bound form a compact set in Hilbert norm. Indeed each spectral subspace below a fixed energy is finite dimensional, and the squared norm above energy \(R\) is uniformly \(O(1/R)\). Lower semicontinuity follows by writing the mean as the supremum of clipped means. Take convergent subsequences of both endpoints. Unitarity and strong convergence on the limiting input pass the overlap to the limit. This proves~\eqref{eq:transfer}. The same argument works inside a fixed closed symmetry subspace when the evolutions preserve it.
+
+Since \(B(2/\eps)/B(1/\eps)\to1\), both iterated bounds give \(1/4\) after division by \(B(1/\eps)\) and the limit \(\eps\downarrow0\). This conclusion allows optimizers to move with \(K\) at fixed tolerance. It does not justify a joint rate at which the tolerance itself can decrease with the cutoff.
+\clearpage

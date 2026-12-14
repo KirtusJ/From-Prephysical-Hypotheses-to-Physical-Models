@@ -106,3 +106,9 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Split the ultraviolet claim.** The [bare evolution](Limits.md) agrees with the average along one path. Fast growth of the band changes what nearby start times permit. [Two positive kinetic rules](Ordering.md) agree on the first shear and give different relative phases at the next scale. Neither is retained as a unique quantum gravity law.
 
 **Retain the resource distinction.** An [unrestricted clock converter](ClockMemory.tex) without a discarded environment cannot perfectly return the clock at a reduced speed. Exact conversion with an infinite environment and quantitative approximations with small ones are possible on the stated orbit. No such operation is inferred to occur in the gravitational dynamics.
+
+## Q10.4 · The energy paid by a phase
+
+**Narrow the kinetic distinction.** Specifying two different [volume factors](Volume.md) makes the relative quadratic coefficient cancel in this comparison. Neither the flat nor the weighted calculations privilege a unique physical measure. Both retain the same nonzero fourth-power phase on the chosen scale.
+
+**Retain the domain obstruction.** [Polynomial phases](FieldPhase.tex) are exact unitaries in the odd-field Hilbert space. No nonzero vector has finite mean free energy before and after one of the nonconstant operations studied here. With a specified error one can optimize the two endpoint costs. A different energy observable requires another test. Even the entire free energy law on the vacuum cannot identify the sign of the phase.

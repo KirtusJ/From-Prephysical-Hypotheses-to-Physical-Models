@@ -1,0 +1,49 @@
+\section{The field and the energy reference}
+\label{sec:setup}
+
+We use \(\hbar=1\) and a circle of length \(\ell=2\pi\). For each of two real components take all signed odd integers \(n\), with one oscillator per sign and component. Thus a positive odd frequency gives four real standing-wave coordinates in total. On the symmetric Fock space set
+\begin{equation}\label{eq:z}
+ z_a(x)=\sum_{n\ {\rm odd}}
+ \frac{a_{n,a}\ee^{\im nx}+a^\dagger_{n,a}\ee^{-\im nx}}
+      {\sqrt{2\ell |n|}},\qquad a=1,2 ,
+\end{equation}
+where the \(a_{n,a}\) obey the usual bosonic commutation relations. Put
+\[
+ H=\sum_{n,a}|n|\,N_{n,a},\qquad
+ \Nm=\sum_{n,a}N_{n,a},\qquad \Hz=1+H,\qquad
+ \Dom_r=D(\Hz^{r/2}).
+\]
+The vacuum \(\Om\) has energy zero. The lack of a zero mode is substantive. In particular \(\Nm\le H\). A cut at \(h\) keeps \(|n|\le h\), with the same oscillator weights. All logarithms are natural.
+
+\turn{The phase}
+Write \(z_h\) for the cut field and
+\begin{equation}\label{eq:L}
+ L_h=\sum_{j=2,4,\ldots,d}
+      \int_0^\ell\wk{T_j(z_h(x),\ldots,z_h(x))}\dd x .
+\end{equation}
+The \(T_j\) are fixed real symmetric tensors, with \(T_d\ne0\). The colons remove all internal vacuum contractions using the covariance of the retained field. Thus \(L_h\) is the conditional expectation of any larger cutoff polynomial given these modes. A constant term would only give an overall phase.
+
+The limit \(L\) exists as a real random variable by Section~\ref{sec:shell}. Its exponential is a bounded multiplier of modulus one. We never define a product of unregularized fields at a point.
+\clearpage
+
+\subsection{The Gaussian representation}
+
+For a real standing-wave coefficient \(q_b\) of frequency \(\omega_b\) use the probability density proportional to \(\exp(-\omega_b q_b^2)\). The product measure is denoted by \(\mu\). Passing from flat oscillator wavefunctions to this representation divides by the positive vacuum wavefunction. Thus \(\Om=1\). The normalized spatial basis is orthonormal for \(\dd x\), without an extra factor \(1/\ell\). At a point the cut variance per component equals
+\[
+ A_h=\ell^{-1}\sum_{0<n\le h,\ n\ {\rm odd}}\frac1n
+       =\frac{\log h}{2\ell}+O(1).
+\]
+
+Write \(D\) for the ordinary real gradient in the \(q_b\). The Hermite basis gives
+\begin{equation}\label{eq:energyform}
+ H=\tfrac12 D^*D
+ =\sum_b\left(-\tfrac12\da_b^2+\omega_b q_b\da_b\right),
+ \qquad \En(\xi)=\tfrac12\norm{D\xi}^2 .
+\end{equation}
+Here and below an array norm includes the sum over its indices. The energy identity extends by completion. In coordinates standardized to variance one, the corresponding unweighted Hermite degree operator is \(\Nm\).
+
+\turn{Two facts used throughout}
+The span of polynomials in finitely many \(q_b\) is dense in every \(\Dom_r\) in its graph norm, by truncating the Hermite coefficients. Further, the \(L^q(\mu)\) norm of a polynomial of bounded degree is controlled by its \(L^2\) norm for every fixed finite \(q\ge2\), uniformly in the number of coordinates. This is Gaussian hypercontractivity. It passes to limits of these polynomials and holds conditionally on any fixed set of the remaining coordinates. For vector outputs apply the scalar inequality to components and the triangle inequality to the squared norm in \(L^{q/2}\).
+
+See \href{https://arxiv.org/pdf/1203.4147}{Nourdin, Theorem 4.5} for the homogeneous inequality and \href{https://www.imo.universite-paris-saclay.fr/~christian.gerard/publis/p-phi-2.pdf}{Dereziński and Gérard, Proposition 5.3} for factorization of this representation over orthogonal mode spaces.
+\clearpage

@@ -103,7 +103,14 @@ modules={
 'ShiftPeak':'tilt other maximum',
 'ShearScale':'rotational angular free dilation radialFour radialSix finite inverseSeries coefficient',
 'TagLower':'row frobenius obstruction',
-'EdgeShift':'matrix crossed split square coefficients scaled correction top ratio'}
+'EdgeShift':'matrix crossed split square coefficients scaled correction top ratio',
+'VolumeMatch':'halfDensity mixed logLocal difference localShift detShift matchOne matchTwo finiteResidual lowResidual',
+'GradientWindow':'dual test split equality frontier lowerLine',
+'SignedShells':'strip unweighted parity exceptional lowOrders',
+'MomentTransfer':'smallPart largePart endpoint mixture',
+'SpectralTest':'tail radial vacuum',
+'PairCommutator':'pair telescoping vacuum',
+'SoftGram':'cross generating surplus variance varianceBound same opposite angular coefficient'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

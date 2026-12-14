@@ -1,0 +1,41 @@
+\section{The probability in the transformed state}
+\label{sec:fixed}
+
+Let \(f\) be a fixed polynomial in finitely many standing-wave coordinates. Write \(U_h=\ee^{-\im L_h}\), \(\Delta_h=L-L_h\). We first prove
+\begin{equation}\label{eq:poly}
+ \tail_f(X)=P(X)\big(\norm f^2+o(1)\big) .
+\end{equation}
+Here we extend \(\tail\) to vectors of any norm. We will use a particle-number estimate that is false with the energy in place of the number.
+
+\turn{All number moments are finite}
+For every integer \(b\ge1\), the norm \(\norm{\Nm^b U_h f}\) is bounded uniformly in \(h\). To see this, differentiate in coordinates of variance one. For a function with degree-\(j\) Hermite component \(F_j\), the squared \(L^2\) norm of its \(a\)-fold derivative array is
+\[
+ \sum_{j\ge a} j(j-1)\cdots(j-a+1)\norm{F_j}^2.
+\]
+This follows by lowering indices in the normalized Hermite basis. In finite dimension it applies to our smooth products by Gaussian integration by parts. The derivatives of \(L_h\) have uniformly bounded array norms in every finite \(L^q\) by this identity, bounded degree and hypercontractivity.
+
+Differentiating \(U_h f\) up to \(2b\) times gives finite sums of products of such arrays, derivatives of \(f\), and a multiplier of modulus one. Hölder's inequality bounds their \(L^2\) norms. The falling factorials through order \(2b\) bound \(j^{2b}\) after summation with fixed positive coefficients. Finally \(U_h f\to Uf\) in norm. Taking finite degree projections and then increasing the degree proves the same moment bounds for \(Uf\).
+
+Thus high energy need not come from a large number of quanta. It can come from a few quanta at very high frequencies.
+\clearpage
+
+\subsection{An expansion only in the discarded modes}
+
+Take \(h=X^{2/3}\) and let \(H_>\) count energy at \(|n|>h\). For sufficiently large \(X\), the function \(f\) has the high modes in their vacuum. On the subspace with at most \(X^{1/4}\) particles the low energy is bounded by \(X^{11/12}\). Since \(H,H_>,\Nm\) commute, the preceding bound with \(b=3\) gives
+\[
+ \norm{\ind_{\{H_> >X\}}Uf}^2
+ \le\tail_f(X)
+ \le\norm{\ind_{\{H_> >X-X^{11/12}\}}Uf}^2+O_f(X^{-3/2}).
+\]
+Either high-energy projection, denoted by \(J\), commutes with \(U_h\). The real multiplication operators also commute with each other. Taylor's inequality and hypercontractivity give
+\begin{align*}
+ \abs{\norm{JUf}-\norm{J\Delta_h f}}
+ &\le \tfrac12\norm{\Delta_h^2 f}_2\\
+ &\le C_f\norm{\Delta_h}_2^2=o\big(\sqrt{P(X)}\big).
+\end{align*}
+This is a small expansion of \(\ee^{-\im\Delta_h}\). The phase in the retained modes can be arbitrarily large.
+
+For the polynomial vector \(L\Om\) the difference between its total and high energy is at most \(dh\). On this vector \(J\Delta_h=JL\), identifying functions with their vacuum vectors. Equation~\eqref{eq:ptail} and \(P(X+o(X))/P(X)\to1\) give \(\norm{J\Delta_h}_2^2\sim P(X)\).
+
+Drop from \(J\Delta_h\) all Wick monomials using modes in \(f\). They contribute \(o(\sqrt{P(X)})\) in norm by the fixed-label estimate at total energy \(X-o(X)\), including after multiplication by \(f\) by hypercontractivity. The rest is independent of \(f\), and \(J\) acts only on the high modes. Thus \(\norm{J\Delta_h f}^2=P(X)(\norm f^2+o(1))\). The two bounds prove~\eqref{eq:poly}.
+\clearpage

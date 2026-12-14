@@ -1,0 +1,57 @@
+\section{What changes when the probabilities do not?}
+\label{sec:why}
+
+A unitary operation that multiplies a wavefunction by a phase is invisible to a measurement in the configuration basis. In finite dimensions one can always bound the energy after that operation by the top of the spectrum. What replaces that statement when the number of oscillators and their frequencies are both unbounded?
+
+\turn{The motivating example}
+In a calculation for two polarizations of a gravitational wave, a short evolution with a common quadratic phase removed tends strongly to a multiplier of the form
+\begin{equation}\label{eq:mot}
+ U=\exp[-\im(\lambda W+\gamma Q)],\qquad
+ W=\int\wk{|z|^4}\dd x,\quad Q=\int\wk{|z|^2}\dd x .
+\end{equation}
+Here \(z\) has two real components. The colons denote vacuum Wick ordering. The statement about gravity uses a particular symmetry reduction, choice of modes, simultaneous limit and energy reference. Section~\ref{sec:use} gives these qualifications. The mathematical question starts directly from the phase.
+
+When \(\lambda\ne0\), the probability of reading more than \(X\) units of free energy on the transformed vacuum obeys
+\[
+ \Prob(H>X)\sim \frac{12\lambda^2}{\pi^2}
+                  \frac{(\log X)^2}{X}.
+\]
+No fixed input of finite mean energy can lower that leading coefficient. Some can give much larger probabilities. Even restricting to states invariant under translations and rotations of the two components leaves the distinction in place.
+
+\turn{Three different questions}
+We first count high readings for a fixed preparation. We then find which moments remain finite for every member of a specified input class. Finally we allow \emph{both} states to depend on a requested accuracy. The last problem requires a separate bound. A pointwise asymptotic for each fixed state cannot exclude a sequence of increasingly favorable preparations.
+\clearpage
+
+\subsection{The results in general form}
+\label{sec:claims}
+
+Use the field of Section~\ref{sec:setup}. Let \(L\) be an integrated even Wick polynomial of degree \(d\ge2\) with nonzero leading symmetric tensor \(T_d\). Write \(U=\ee^{-\im L}\), \(p=d-1\),
+\[
+ \alpha_j=\frac{j!\,\ell^2}{(2\ell)^j}\norm{T_j}^2,\quad
+ P(X)=d p\,\alpha_d\,\frac{(\log X)^{p-1}}{X},\quad
+ B(X)=d\,\alpha_d\,(\log X)^p .
+\]
+The tensor norm counts all ordered component indices. Let \(\Dom_r\) consist of vectors with finite \(r\)-th moment of \(1+H\). For unit vectors set \(\tail_\xi(X)=\norm{\ind_{\{H>X\}}U\xi}^2\).
+
+\turn{Theorem 1. Fixed inputs}
+For \(\xi\in\Dom_1\), \(\liminf_{X\to\infty}\tail_\xi(X)/P(X)\ge1\). For \(\xi\in\Dom_p\) the ratio tends to one. In particular, no nonzero vector has finite mean energy on both sides. The two statements coincide for \(d=2\).
+
+\turn{Theorem 2. Guaranteed moments}
+For \(r,s>0\),
+\begin{equation}\label{eq:dom}
+ U\Dom_r\subseteq\Dom_s
+ \quad\Longleftrightarrow\quad s<1\ \text{ and }\ ps\le r .
+\end{equation}
+The obstruction already occurs for invariant inputs. For a noninvariant polynomial we assert this about the input alone.
+
+\turn{Theorem 3. Varying preparations}
+Let \(\En(\xi)=\norm{H^{1/2}\xi}^2\) and require \(|\br{\eta,U\xi}|^2\ge1-\eps\) for unit vectors. As \(\eps\downarrow0\),
+\begin{equation}\label{eq:bound}
+ \sqrt{\En(\xi)}+\sqrt{\En(\eta)}
+ \ \ge\ (1-o(1))\sqrt{B(1/\eps)} .
+\end{equation}
+The error is uniform. Every split of this leading sum is attained asymptotically. An extra Hilbert space with zero energy, on which the operation acts as the identity, cannot improve the leading bound.
+
+\medskip
+For \(d=4\), an input with finite third moment gives the exact tail in Theorem 1. An input with finite first moment gives the floor there and the one-third moment guarantee in Theorem 2. Neither assertion about fixed inputs supplies the uniform statement in Theorem 3.
+\clearpage

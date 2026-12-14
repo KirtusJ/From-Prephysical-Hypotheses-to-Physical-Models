@@ -1,0 +1,54 @@
+\section{Testing without differentiating the error}
+\label{sec:dual}
+
+We can assume \(\En(\xi)\le B(X)\), since larger values already suffice. We can also take both energies finite. Align the overall phase of \(\eta\), so \(r_0=\eta-U\xi\) has norm at most \(\sqrt{2\eps}\). No derivative bound on \(r_0\) is available.
+
+Let \(\xi_0\) denote the projection of \(\xi\) onto the high vacuum above \(M\). In the Gaussian representation \(\xi_0\) depends only on \(y\), with possible values in a spectator Hilbert space. Write
+\[
+ a=G\xi_0/T,\qquad w=G\cdot a=V\xi_0/T .
+\]
+The normalization is by the \emph{conditional} mean. Equations~\eqref{eq:cond} give
+\begin{align*}
+ \norm{\xi-\xi_0}^2&\le B(X)/M=o(1),\\
+ \norm a&\le t_X^{-1/2},\qquad
+ \norm w\le C,\qquad \br{\xi_0,w}=\norm{\xi_0}^2 .
+\end{align*}
+No concentration of the low state near the vacuum is needed.
+
+\turn{The cost of the derivative on the test}
+Write \(D=D_I\) on this page and the next. Conditional on \(y\), \(D^*D\) is diagonal on high Hermites with eigenvalue twice their energy in \(I\). On degree at most \(d\) it has spectrum in \([0,2dX]\), including the zero eigenspace of functions of the other modes. Consequently
+\[
+ \E_>|D^*D L|^2\le 2dX\,\E_>|D L|^2=2dX T .
+\]
+Both \(\xi_0\) and \(T\) are independent of the differentiated coordinates. Thus \(D^*a=(D^*D L)\xi_0/T\) obeys
+\[
+ \norm{D^*a}\le\sqrt{2dX/t_X}.
+\]
+\clearpage
+
+\subsection{The integration by parts}
+
+In the finite set \(I\), the adjoint derivative satisfies
+\[
+ D^*(Ua)=U(D^*a+\im w),\qquad
+ \norm{D^*(Ua)}\le\sqrt{2dX/t_X}+C .
+\]
+One justification is to condition on all coordinates outside \(I\). On almost every slice \(L\) is a finite polynomial in the coordinates of \(I\), with measurable coefficients. Gaussian integration by parts against polynomial tests gives the formula. The bounds above put both sides in \(L^2\) after the slices are integrated. Polynomial tests form a core of the closed partial gradient by the Hermite expansion. This proves membership in the adjoint domain, including for a spectator by componentwise approximation.
+
+With inner products linear in the second slot, subtraction gives
+\begin{align*}
+ \br{D\eta,Ua}-\br{D\xi,a}
+ &=\br{\eta,D^*(Ua)}-\br{\xi,D^*a}\\
+ &=\im\br{\xi,w}+\br{r_0,D^*(Ua)} .
+\end{align*}
+Since \(\br{\xi,w}=\norm{\xi_0}^2+o(1)=1+o(1)\), it follows that
+\[
+ 1-o(1)\le
+ \frac{\sqrt{2\En(\eta)}+\sqrt{2\En(\xi)}}{\sqrt{t_X}}
+ +\sqrt{2\eps}\left(\sqrt{\frac{2dX}{t_X}}+C\right).
+\]
+The last term tends to zero because \(\eps X=1\) and \(t_X\to\infty\). Substituting \(t_X\sim2B(X)\) proves~\eqref{eq:bound}, uniformly over the admissible states.
+
+\turn{Why the scale is sharp}
+Choosing \(X\) much smaller would weaken the logarithmic cost. Choosing it much larger makes the error term unsafe. The test works at the reciprocal infidelity scale because the growth of \(t_X\) compensates the derivative of the test. The upper construction only needs a further logarithmic factor in bandwidth. The two bandwidths therefore agree on the scale of the leading energy cost.
+\clearpage
