@@ -1,0 +1,70 @@
+\section{The mode that gets away}\label{sec:cost}
+
+The discarded oscillator fixes a matrix element the decoder cannot change. It also tells us how close the control distribution has to come to a Gaussian.
+
+\subsection{A constraint on four vectors}
+
+Dilate the decoder on \(L^2(\mu)\) to an isometry \(W=\ket0 W_0+\ket1 W_1\) into a qubit times a local auxiliary space, discarding the auxiliary output. Write
+\[
+  (W\otimes I)V\ket0=\ket0 g+\ket1 r,\qquad
+  (W\otimes I)V\ket1=\ket0 h+\ket1 k .
+\]
+Here \(g,r,h,k\) include the outgoing oscillator. Choose the phase of the excited qubit so that \(\br{g,k}=s\) is nonnegative, using the inner product linear in the second slot. Thus \(\norm r^2=p,\ \norm k^2=b\).
+
+On that oscillator \(D(z)^\dagger aD(z)=a+z\). Applying \(a\) between the two joint outputs gives
+\[
+  1=\br{a^\dagger g,h}+\br{r,ak},\qquad
+  \norm{a^\dagger g}^2+\norm{a^\dagger r}^2
+     =\norm{ah}^2+\norm{ak}^2=1+\nu.
+\]
+All four vectors are in the number form domain by the energy budget. In particular there is no assumption about higher moments of the displacement. The squared distance to a particular raised vacuum vector obeys
+\begin{align}
+ &\norm{h-\frac{a^\dagger g}{1+N}}^2+s^2
+     \le \alpha+2\sqrt{\frac p{1+N}}. \label{eq:row}
+\end{align}
+Indeed \(\norm h^2+s^2\le1\) by Cauchy--Schwarz. The real part of the first inner product is at least \(1-\sqrt{p(1+N)}\). Expansion gives~\eqref{eq:row}. Including the other row gives a second useful estimate,
+\begin{equation}\label{eq:rows}
+ \norm{h-\frac{a^\dagger g}{1+N}}^2+
+ \norm{k-\frac{a^\dagger r}{1+N}}^2
+   =1-\frac2{1+N}+\frac{1+\nu}{(1+N)^2}\le\alpha.
+\end{equation}
+
+\subsection{A distributional consequence}
+
+Define the oscillator matrices
+\[
+ \rho=\int\ket z\bra z\dd\mu(z),\qquad
+ \tau=\int D(z)\ket1\bra0 D(z)^\dagger\dd\mu(z).
+\]
+They are the outgoing vacuum state and transition after tracing out the entire detector. The identity \(D(z)\ket1=(a^\dagger-\bar z)\ket z\) gives \(\tau=a^\dagger\rho-\rho a^\dagger\). Both products admit trace class extensions by integrating rank-one terms against a finite first absolute moment. Put
+\[
+ R=\rho a^\dagger-\alpha a^\dagger\rho
+       =\frac{a^\dagger\rho}{1+N}-\tau .
+\]
+The trace norm of a partially traced dyad is at most the product of the vector norms, by testing against contractions. Write \(R\) as the auxiliary trace of the residual rows from~\eqref{eq:rows} paired with \(-g,-r\). Then
+\begin{equation}\label{eq:traceR}
+ \norm R_1\le
+ \left(\alpha-s^2+2\sqrt{p/(1+N)}\right)^{1/2}
+       +\sqrt{\alpha p}.
+\end{equation}
+Bounding the second row together in~\eqref{eq:rows} avoids assuming that rare counts have small conditional energy.
+
+Let \(\chi(z)=\tr(\rho D(z))\). The normally ordered Weyl formula and \(D(z)a^\dagger=(a^\dagger-\bar z)D(z)\) give
+\begin{equation}\label{eq:weylR}
+ \da_z\chi=-(N+1/2)\bar z\chi+(1+N)\tr(RD(z)).
+\end{equation}
+One may differentiate the scalar coherent-state integral on compact \(z\)-sets by the finite first moment. The equation for \(\da_{\bar z}\chi\) follows from \(\chi(-z)=\overline{\chi(z)}\), with an error of the same size. On any ray \(z=t\ee^{\im\phi}\), \(t\ge0\), integrate this first-order equation from \(\chi(0)=1\) to find
+\begin{align}
+ \abs{\chi(z)-\ee^{-(N+1/2)|z|^2}}
+ &\le 2(1+N)\norm R_1\int_0^t\ee^{-(N+1/2)(t^2-u^2)}\dd u
+ \le C_N\norm R_1 . \label{eq:chi}
+\end{align}
+The integral is bounded by using \(t^2-u^2\ge(t-u)^2\).
+
+For \(w\in\CC\simeq\RR^2\) the classical characteristic function is
+\[
+ \widehat\mu(\xi)=\int\ee^{\im\xi\cdot w}\dd\mu(w),\qquad
+ \chi(z)=\ee^{-|z|^2/2}\widehat\mu(2\ii z,-2\re z).
+\]
+Consequently \(p=0,\ s^2=\alpha\) force \(\widehat\mu(\xi)=\exp(-N|\xi|^2/4)\), which determines \(\mu\). The optimal density is
+\(\dd\mu_N(w)=(\pi N)^{-1}\exp(-|w|^2/N)\dd^2 w\). This identifies the control law in the occupied displacement coordinates. Decoder behavior on unused spaces need not be unique.

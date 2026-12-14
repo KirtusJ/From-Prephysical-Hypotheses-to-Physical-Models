@@ -1,0 +1,64 @@
+\section{A change from separable to entangled}\label{sec:flip}
+
+The input in~\eqref{eq:pair} is invariant under simultaneous parity, exchange and conjugation in the joint number basis. These symmetries follow from the centered real Gaussian covariance with no mixed \(Q,P\) entries. The detector preserves all three by the selection rule and identical local design. The output therefore has the form
+\begin{equation}\label{eq:xstate}
+        \omega=\begin{pmatrix}
+           a&0&0&c\\
+           0&v&e&0\\
+           0&e&v&0\\
+           c&0&0&f
+        \end{pmatrix},
+        \qquad c,e\in\RR .
+\end{equation}
+Here \(v\) is the probability of one prescribed different-bit result. The quantity we will resolve is
+\[
+               \mathcal B=2(c-v)=2\bra\Phi\omega\ket\Phi-1 .
+\]
+It is a maximally entangled state overlap test, with no implication of a Bell inequality violation.
+
+\subsection{Absolute error bounds}
+
+Throughout the finite test
+\(10^{-28}<\delta<2\times10^{-13}\), \(n\le6\delta\), \(u=m\le6.5\delta\) and \(p<10^{-24}\).
+We establish the following bounds before using the sign of \(\mathcal B\),
+\begin{align}
+ |c-s^2m|&\le10^{-4}\delta,&
+ |e|&\le s^2 n+10^{-4}\delta,\notag\\
+ |v-p-bn|&\le10^{-4}\delta .\label{eq:errors}
+\end{align}
+
+Equation~\eqref{eq:wick} gives \(\E(T)_2\le507\delta^2\) and \(\Prob(T\ge3)\le 5492.5\delta^3\). Thus projection to \(T\le2\) has trace error below \(150\delta^{3/2}\). The same error bounds every output entry by contractivity. On this projection the rotation rule leaves only \(11,00\) for the coherence \(c\). Its coefficient is \(s^2\) by reality and~\eqref{eq:gain}. For \(e\) the only input entry is \(10,01\) or its conjugate, with the same coefficient. Using the actual fourth moment,
+\[
+ |\rho_{11,00}-m|
+    \le\sqrt{2n(n^2+m^2+\ell^2)}
+       <39\delta^{3/2},\qquad
+ |\rho_{10,01}-\ell|\le507\delta^2 .
+\]
+The last estimate follows by restricting the first mixed moment to the complement of \(T=1\), as in Section~\ref{sec:upperpair}. The two coherence errors are bounded by \(190\delta^{3/2}<10^{-4}\delta\).
+
+For \(v\) only diagonal entries contribute in the projection. The single-particle probability for either specified mode alone lies between \(n-507\delta^2\) and \(n\). The probability of \(T=2\) is at most \(254\delta^2\). Writing \(v'\) for the projected result, one has
+\begin{align*}
+ (1-2n)p(1-p)+(n-507\delta^2)b(1-p)
+       &\le v',\\
+ v'&\le p+bn+254\delta^2 .
+\end{align*}
+For the upper bound the excitation in the designated mode costs at most \(p\) whenever that input is empty, and at most \(b\) for its one-particle term. The lower bound keeps vacuum and the relevant one-particle term. Restoring the tail, the possible downward error is at most
+\[
+       150\delta^{3/2}+507\delta^2+3np+p^2 .
+\]
+This is below \(10^{-4}\delta\) using \(p<10^{-24}\) and the lower bound on \(\delta\). This proves~\eqref{eq:errors}.
+
+\subsection{Testing the entire partial transpose}
+
+Since \(m-n=\delta/2\), equations~\eqref{eq:gain} and~\eqref{eq:errors} imply \(c>|e|\). Positivity of \(\omega\) gives \(af\ge c^2\), so after partial transpose the block containing \(e\) is positive. The other block has eigenvalues \(v\pm c\). Thus in this case the overlap detects every entangled output,
+\begin{equation}\label{eq:criterion}
+       \omega\ \text{is entangled}\quad\Longleftrightarrow\quad
+       \mathcal B>0,\qquad E(\omega)=\log(1+\max(0,\mathcal B)).
+\end{equation}
+This equivalence uses the structure of the state. It would fail for a general fixed overlap test on arbitrary qubit pairs.
+
+Finally,
+\begin{equation}\label{eq:margin}
+           0.4955\delta\le \mathcal B+2p\le0.5000\delta .
+\end{equation}
+Indeed the central expression is \(s^2\delta+2(s^2-b)n\) with absolute error at most \(0.0004\delta\). Use \(0.49935\le s^2\le0.49939\) and~\eqref{eq:gain}. In the spin-two test, \(p>\delta\) for \(P\le48\) and \(p<0.2\delta\) for \(P\ge50\) among the tested counts. The scalar and electromagnetic tests satisfy the second condition throughout. This proves the table and, importantly, proves separability in the three failing cases. Failure to see a positive overlap excess alone would have been insufficient.

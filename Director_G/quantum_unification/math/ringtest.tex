@@ -1,0 +1,28 @@
+\section{Checking the cancellation on three rings}\label{sec:ringtest}
+
+A small test of~\eqref{eq:correction} uses three radii and different angular counts. The rows below give squared radius, angular count and \emph{tilted} mass \(a_i\). The probability of an entire ring is \(a_i\ee^{t_i}/Z\), \(Z=\sum_i a_i\ee^{t_i}\), spread evenly over its angles.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ring & \(t_i\) & Angles & \(a_i\)\\
+\midrule
+Inner & \(1/4\) & 26 & \(7/10\)\\
+Inner & \(9/4\) & 26 & \(1/25\)\\
+Outer & \(9\) & 111 & \(10^{-8}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take \(J=2\). Write \(m_j=\sum_i a_i t_i^j\), \(r_0=0,\ r_j=m_j/m_{j-1}\) for positive \(j\). Apart from the common factor \(\ee^{-t/2}/\sqrt{j!}\), the angular coefficient of \(w_j\) is \(t^{(j-1)/2}(t-r_j)\).
+
+At \(l=j-1+26n\), \(3\le l\le109\), add to that coefficient on the outer ring a harmonic of index \(l\), with amplitude
+\[
+           -\frac{\sum_{i=1,2} a_i t_i^{(l+j-1)/2}(t_i-r_j)}
+                        {a_3\,3^l}.
+\]
+There are four corrections in each of three rows. Multiplying by the corresponding vacuum coefficient and summing the three radial terms gives zero exactly. At every other index through 109 the overlap already vanishes. This can be checked in rational arithmetic because the relevant powers are integral.
+
+The relative squared norm added to each row is below \(1.21\times10^{-9}\). The cost rounds to \(0.84428\) quanta. Equation~\eqref{eq:sum} gives \(0.59766<s<0.59770\). To bound the omitted coherence, only indices \(l\ge26\) can again overlap one of the three ground rows. Use \(\sum_{l\ge26}p_l\le p_{26}/(1-9/27)\) and Cauchy--Schwarz.
+
+\lab{Failure test.} With the corrections, \(p\le p_{110}/(1-9/111)<5\times10^{-82}\). Without them the contribution of index 25 alone exceeds \(4.36\times10^{-19}\). Reversing the correction signs increases that contribution to more than \(1.74\times10^{-18}\). These are bounds on probabilities in the stipulated channel with exact zeros. The comparison gives no assurance of comparable accuracy from laboratory control electronics.
+
+\clearpage

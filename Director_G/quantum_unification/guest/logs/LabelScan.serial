@@ -1,0 +1,662 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (11680 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x2969000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 265 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 25 timer periods; the timer took the processor back 25 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 52 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 21 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (11680 bytes, SHA-256 ea0a3905e465eab41a63919f0bdc2ab49c3520af3037e5e6411a967f5ce0f4bf)
+Q6 node 11142330
+Q6 mass 45896467394996
+Q6 node 59446605
+Q6 mass 41700083077212
+Q6 node 149636816
+Q6 mass 11337338207404
+Q6 node 288757178
+Q6 mass 1039919745315
+Q6 node 491873371
+Q6 mass 26101720281
+Q6 node 799143699
+Q6 mass 89854791
+Q6 norm 49999999830158264
+Q6 norm 49999999830158320
+Q6 norm 50000000124020376
+Q6 norm 50000000124021560
+Q6 norm 49999999847990600
+Q6 norm 49999999848004536
+Q6 norm 49999999985974376
+Q6 norm 49999999986062280
+Q6 norm 50000000131772408
+Q6 norm 50000000132184752
+Q6 norm 50000000226362160
+Q6 norm 50000000227922752
+Q6 norm 50000000267482992
+Q6 norm 50000000272376360
+Q6 norm 50000000228999008
+Q6 norm 50000000243321240
+Q6 norm 50000000111208968
+Q6 norm 50000000143272104
+Q6 norm 49999999966516576
+Q6 norm 50000000027885096
+Q6 norm 49999999835738320
+Q6 norm 49999999950081424
+Q6 angles 44
+Q6 fraction 1455016406361
+Q6 fraction 1455016408174
+Q6 fraction 20324847221971
+Q6 fraction 20324847249648
+Q6 fraction 141004739832653
+Q6 fraction 141004740044018
+Q6 fraction 646354550856312
+Q6 fraction 646354551937447
+Q6 fraction 2197588384291797
+Q6 fraction 2197588388430123
+Q6 fraction 5897231490753695
+Q6 fraction 5897231503299490
+Q6 fraction 12973607002848318
+Q6 fraction 12973607036353682
+Q6 fraction 23979456929540580
+Q6 fraction 23979457009313219
+Q6 fraction 37830060894283985
+Q6 fraction 37830061063283113
+Q6 fraction 51400673987830984
+Q6 fraction 51400674311755751
+Q6 fraction 60305733986619255
+Q6 fraction 60305734554665850
+Q6 fraction 1435704539443
+Q6 fraction 1435704542663
+Q6 fraction 20165100612253
+Q6 fraction 20165100660612
+Q6 fraction 140354996753924
+Q6 fraction 140354997120458
+Q6 fraction 644629644837308
+Q6 fraction 644629646680992
+Q6 fraction 2194246654067032
+Q6 fraction 2194246661038171
+Q6 fraction 5892238588240240
+Q6 fraction 5892238609424014
+Q6 fraction 12967704933880773
+Q6 fraction 12967704987522626
+Q6 fraction 23973938605541869
+Q6 fraction 23973938726407654
+Q6 fraction 37826155952339938
+Q6 fraction 37826156199124591
+Q6 fraction 51398972386966013
+Q6 fraction 51398972830435438
+Q6 fraction 60306012415839761
+Q6 fraction 60306013143133764
+Q6 angles 46
+Q6 fraction 1447574058901
+Q6 fraction 1447574060730
+Q6 fraction 20263342365409
+Q6 fraction 20263342393805
+Q6 fraction 140754718694006
+Q6 fraction 140754718912394
+Q6 fraction 645691026558796
+Q6 fraction 645691027674080
+Q6 fraction 2196303162553678
+Q6 fraction 2196303166706377
+Q6 fraction 5895311452408607
+Q6 fraction 5895311465303701
+Q6 fraction 12971337496848129
+Q6 fraction 12971337531020639
+Q6 fraction 23977335076613220
+Q6 fraction 23977335156333506
+Q6 fraction 37828559454705264
+Q6 fraction 37828559628675686
+Q6 fraction 51400019771864427
+Q6 fraction 51400020102664729
+Q6 fraction 60305841107972213
+Q6 fraction 60305841677084690
+Q6 fraction 1435704263670
+Q6 fraction 1435704266970
+Q6 fraction 20165098327343
+Q6 fraction 20165098377605
+Q6 fraction 140354987451758
+Q6 fraction 140354987832112
+Q6 fraction 644629620086833
+Q6 fraction 644629622026360
+Q6 fraction 2194246606065996
+Q6 fraction 2194246613275879
+Q6 fraction 5892238516124746
+Q6 fraction 5892238537988762
+Q6 fraction 12967704848539226
+Q6 fraction 12967704904268864
+Q6 fraction 23973938524211418
+Q6 fraction 23973938650570995
+Q6 fraction 37826155894166791
+Q6 fraction 37826156146914476
+Q6 fraction 51398972356075745
+Q6 fraction 51398972808454782
+Q6 fraction 60306012416674756
+Q6 fraction 60306013151884113
+Q6 angles 48
+Q6 fraction 1443003739763
+Q6 fraction 1443003741655
+Q6 fraction 20225536511230
+Q6 fraction 20225536540586
+Q6 fraction 140600948551026
+Q6 fraction 140600948778195
+Q6 fraction 645282803559077
+Q6 fraction 645282804672442
+Q6 fraction 2195512293920082
+Q6 fraction 2195512298237742
+Q6 fraction 5894129808898598
+Q6 fraction 5894129822411221
+Q6 fraction 12969940685944575
+Q6 fraction 12969940720615686
+Q6 fraction 23976029084626196
+Q6 fraction 23976029167940984
+Q6 fraction 37827635298447970
+Q6 fraction 37827635476511760
+Q6 fraction 51399617074705232
+Q6 fraction 51399617406366393
+Q6 fraction 60305907015024627
+Q6 fraction 60305907593357290
+Q6 fraction 1435704159190
+Q6 fraction 1435704162618
+Q6 fraction 20165097461157
+Q6 fraction 20165097513834
+Q6 fraction 140354983920089
+Q6 fraction 140354984318101
+Q6 fraction 644629610689463
+Q6 fraction 644629612685278
+Q6 fraction 2194246587751993
+Q6 fraction 2194246595298014
+Q6 fraction 5892238488658227
+Q6 fraction 5892238511481281
+Q6 fraction 12967704815579359
+Q6 fraction 12967704873568442
+Q6 fraction 23973938492423677
+Q6 fraction 23973938622291298
+Q6 fraction 37826155870630350
+Q6 fraction 37826156129373966
+Q6 fraction 51398972344580082
+Q6 fraction 51398972805916717
+Q6 fraction 60306012410760143
+Q6 fraction 60306013161561254
+Q6 angles 50
+Q6 fraction 1440194645097
+Q6 fraction 1440194647070
+Q6 fraction 20202286005024
+Q6 fraction 20202286035372
+Q6 fraction 140506347484315
+Q6 fraction 140506347709692
+Q6 fraction 645031608751918
+Q6 fraction 645031609925792
+Q6 fraction 2195025584116046
+Q6 fraction 2195025588651121
+Q6 fraction 5893402560090127
+Q6 fraction 5893402573758882
+Q6 fraction 12969080974172211
+Q6 fraction 12969081010471830
+Q6 fraction 23975225251216633
+Q6 fraction 23975225335887351
+Q6 fraction 37827066473565887
+Q6 fraction 37827066652688549
+Q6 fraction 51399369199503729
+Q6 fraction 51399369540785168
+Q6 fraction 60305947574019486
+Q6 fraction 60305948157871854
+Q6 fraction 1435704119538
+Q6 fraction 1435704123126
+Q6 fraction 20165097132200
+Q6 fraction 20165097186541
+Q6 fraction 140354982576942
+Q6 fraction 140354982990694
+Q6 fraction 644629607106178
+Q6 fraction 644629609196044
+Q6 fraction 2194246580702171
+Q6 fraction 2194246588655221
+Q6 fraction 5892238478045993
+Q6 fraction 5892238501630945
+Q6 fraction 12967704802482164
+Q6 fraction 12967704862252293
+Q6 fraction 23973938478903553
+Q6 fraction 23973938613308156
+Q6 fraction 37826155857543935
+Q6 fraction 37826156125431909
+Q6 fraction 51398972336277694
+Q6 fraction 51398972808767328
+Q6 fraction 60306012401727000
+Q6 fraction 60306013171267505
+Q6 angles 52
+Q6 fraction 1438467131400
+Q6 fraction 1438467133421
+Q6 fraction 20187982481213
+Q6 fraction 20187982511821
+Q6 fraction 140448137278468
+Q6 fraction 140448137516429
+Q6 fraction 644877023367459
+Q6 fraction 644877024576279
+Q6 fraction 2194726040573652
+Q6 fraction 2194726045140629
+Q6 fraction 5892954957986081
+Q6 fraction 5892954972136984
+Q6 fraction 12968551831803409
+Q6 fraction 12968551868932770
+Q6 fraction 23974730493252499
+Q6 fraction 23974730579567221
+Q6 fraction 37826716355892366
+Q6 fraction 37826716539575103
+Q6 fraction 51399216628474715
+Q6 fraction 51399216974572727
+Q6 fraction 60305972529820209
+Q6 fraction 60305973123650060
+Q6 fraction 1435704104454
+Q6 fraction 1435704108218
+Q6 fraction 20165097006510
+Q6 fraction 20165097064050
+Q6 fraction 140354982064441
+Q6 fraction 140354982497803
+Q6 fraction 644629605709880
+Q6 fraction 644629607875595
+Q6 fraction 2194246577994077
+Q6 fraction 2194246586121458
+Q6 fraction 5892238473724418
+Q6 fraction 5892238498002105
+Q6 fraction 12967704796578219
+Q6 fraction 12967704858469164
+Q6 fraction 23973938473564798
+Q6 fraction 23973938611219075
+Q6 fraction 37826155851473225
+Q6 fraction 37826156127226663
+Q6 fraction 51398972324522429
+Q6 fraction 51398972817250893
+Q6 fraction 60306012390719861
+Q6 fraction 60306013183677580
+Q6 angles 54
+Q6 fraction 1437404406148
+Q6 fraction 1437404408217
+Q6 fraction 20179181361614
+Q6 fraction 20179181393726
+Q6 fraction 140412315210980
+Q6 fraction 140412315458287
+Q6 fraction 644781885493676
+Q6 fraction 644781886730008
+Q6 fraction 2194541681327171
+Q6 fraction 2194541686086982
+Q6 fraction 5892679466258197
+Q6 fraction 5892679480962432
+Q6 fraction 12968226148069173
+Q6 fraction 12968226186031050
+Q6 fraction 23974425968152098
+Q6 fraction 23974426057385122
+Q6 fraction 37826500857954472
+Q6 fraction 37826501044908600
+Q6 fraction 51399122718471040
+Q6 fraction 51399123068788637
+Q6 fraction 60305987895113109
+Q6 fraction 60305988490766448
+Q6 fraction 1435704098712
+Q6 fraction 1435704102604
+Q6 fraction 20165096958685
+Q6 fraction 20165097017168
+Q6 fraction 140354981864310
+Q6 fraction 140354982308037
+Q6 fraction 644629605176313
+Q6 fraction 644629607410263
+Q6 fraction 2194246576907925
+Q6 fraction 2194246585307528
+Q6 fraction 5892238471780782
+Q6 fraction 5892238497032302
+Q6 fraction 12967704793910321
+Q6 fraction 12967704858095996
+Q6 fraction 23973938468680274
+Q6 fraction 23973938612943690
+Q6 fraction 37826155845548103
+Q6 fraction 37826156128731952
+Q6 fraction 51398972317218635
+Q6 fraction 51398972821230843
+Q6 fraction 60306012384729095
+Q6 fraction 60306013188934041
+Q6 angles 56
+Q6 fraction 1436750509629
+Q6 fraction 1436750511777
+Q6 fraction 20173765290014
+Q6 fraction 20173765322889
+Q6 fraction 140390269107343
+Q6 fraction 140390269354613
+Q6 fraction 644723331648228
+Q6 fraction 644723332938079
+Q6 fraction 2194428211886246
+Q6 fraction 2194428216772068
+Q6 fraction 5892509903923951
+Q6 fraction 5892509918857625
+Q6 fraction 12968025690477330
+Q6 fraction 12968025729907684
+Q6 fraction 23974238533670651
+Q6 fraction 23974238624559392
+Q6 fraction 37826368216544063
+Q6 fraction 37826368406329280
+Q6 fraction 51399064917914181
+Q6 fraction 51399065271850409
+Q6 fraction 60305997347186157
+Q6 fraction 60305997951419700
+Q6 fraction 1435704096489
+Q6 fraction 1435704100509
+Q6 fraction 20165096939555
+Q6 fraction 20165097000757
+Q6 fraction 140354981782222
+Q6 fraction 140354982245767
+Q6 fraction 644629604954460
+Q6 fraction 644629607265123
+Q6 fraction 2194246576344031
+Q6 fraction 2194246585128798
+Q6 fraction 5892238470665023
+Q6 fraction 5892238497025216
+Q6 fraction 12967704792065870
+Q6 fraction 12967704858395122
+Q6 fraction 23973938465568334
+Q6 fraction 23973938614139793
+Q6 fraction 37826155841532916
+Q6 fraction 37826156132662589
+Q6 fraction 51398972317255424
+Q6 fraction 51398972827642538
+Q6 fraction 60306012375808014
+Q6 fraction 60306013195928776
+Q6 angles 58
+Q6 fraction 1436348115764
+Q6 fraction 1436348117977
+Q6 fraction 20170432080803
+Q6 fraction 20170432114206
+Q6 fraction 140376700615141
+Q6 fraction 140376700873484
+Q6 fraction 644687293081559
+Q6 fraction 644687294414469
+Q6 fraction 2194358372815777
+Q6 fraction 2194358377786629
+Q6 fraction 5892405538984488
+Q6 fraction 5892405554474426
+Q6 fraction 12967902309755132
+Q6 fraction 12967902349544234
+Q6 fraction 23974123167422651
+Q6 fraction 23974123259686268
+Q6 fraction 37826286575710295
+Q6 fraction 37826286767883342
+Q6 fraction 51399029339696777
+Q6 fraction 51399029700601840
+Q6 fraction 60306003162544696
+Q6 fraction 60306003772360289
+Q6 fraction 1435704095609
+Q6 fraction 1435704099757
+Q6 fraction 20165096931813
+Q6 fraction 20165096994999
+Q6 fraction 140354981747417
+Q6 fraction 140354982229116
+Q6 fraction 644629604818709
+Q6 fraction 644629607236140
+Q6 fraction 2194246576043818
+Q6 fraction 2194246585104246
+Q6 fraction 5892238469982045
+Q6 fraction 5892238497326965
+Q6 fraction 12967704791333628
+Q6 fraction 12967704859486936
+Q6 fraction 23973938464782107
+Q6 fraction 23973938615951837
+Q6 fraction 37826155838158335
+Q6 fraction 37826156135466158
+Q6 fraction 51398972310474433
+Q6 fraction 51398972832900342
+Q6 fraction 60306012371674303
+Q6 fraction 60306013207022960
+Q6 angles 60
+Q6 fraction 1436100472235
+Q6 fraction 1436100474480
+Q6 fraction 20168380633052
+Q6 fraction 20168380668198
+Q6 fraction 140368349544995
+Q6 fraction 140368349812423
+Q6 fraction 644665111833283
+Q6 fraction 644665113183452
+Q6 fraction 2194315387316764
+Q6 fraction 2194315392482020
+Q6 fraction 5892341302880960
+Q6 fraction 5892341318660306
+Q6 fraction 12967826367968060
+Q6 fraction 12967826408923273
+Q6 fraction 23974052159627232
+Q6 fraction 23974052252567852
+Q6 fraction 37826236325914990
+Q6 fraction 37826236522689907
+Q6 fraction 51399007439879136
+Q6 fraction 51399007802309937
+Q6 fraction 60306006742418135
+Q6 fraction 60306007357830518
+Q6 fraction 1435704095225
+Q6 fraction 1435704099565
+Q6 fraction 20165096928374
+Q6 fraction 20165096994295
+Q6 fraction 140354981730078
+Q6 fraction 140354982227997
+Q6 fraction 644629604766309
+Q6 fraction 644629607261444
+Q6 fraction 2194246575883882
+Q6 fraction 2194246585221586
+Q6 fraction 5892238469807330
+Q6 fraction 5892238497733147
+Q6 fraction 12967704790249203
+Q6 fraction 12967704860072039
+Q6 fraction 23973938462400139
+Q6 fraction 23973938617918843
+Q6 fraction 37826155835997644
+Q6 fraction 37826156140848228
+Q6 fraction 51398972304028076
+Q6 fraction 51398972837898128
+Q6 fraction 60306012359446572
+Q6 fraction 60306013214731847
+Q6 angles 62
+Q6 fraction 1435948058806
+Q6 fraction 1435948061178
+Q6 fraction 20167118021679
+Q6 fraction 20167118057870
+Q6 fraction 140363209586887
+Q6 fraction 140363209858038
+Q6 fraction 644651459453012
+Q6 fraction 644651460849455
+Q6 fraction 2194288929915005
+Q6 fraction 2194288935181415
+Q6 fraction 5892301765400734
+Q6 fraction 5892301781540691
+Q6 fraction 12967779626593256
+Q6 fraction 12967779667910879
+Q6 fraction 23974008453306536
+Q6 fraction 23974008549893471
+Q6 fraction 37826205394863341
+Q6 fraction 37826205594494303
+Q6 fraction 51398993958913277
+Q6 fraction 51398994328341937
+Q6 fraction 60306008945121154
+Q6 fraction 60306009569891937
+Q6 fraction 1435704095033
+Q6 fraction 1435704099533
+Q6 fraction 20165096925975
+Q6 fraction 20165096994663
+Q6 fraction 140354981722481
+Q6 fraction 140354982231100
+Q6 fraction 644629604737358
+Q6 fraction 644629607302456
+Q6 fraction 2194246575706848
+Q6 fraction 2194246585295500
+Q6 fraction 5892238469268021
+Q6 fraction 5892238498113336
+Q6 fraction 12967704789035618
+Q6 fraction 12967704861696781
+Q6 fraction 23973938460470514
+Q6 fraction 23973938620666989
+Q6 fraction 37826155830165294
+Q6 fraction 37826156143080690
+Q6 fraction 51398972296977422
+Q6 fraction 51398972843006616
+Q6 fraction 60306012351059634
+Q6 fraction 60306013222504843
+Q6 angles 64
+Q6 fraction 1435854252584
+Q6 fraction 1435854255020
+Q6 fraction 20166340904236
+Q6 fraction 20166340940714
+Q6 fraction 140360045983636
+Q6 fraction 140360046264288
+Q6 fraction 644643056463941
+Q6 fraction 644643057896165
+Q6 fraction 2194272645421004
+Q6 fraction 2194272650815087
+Q6 fraction 5892277430193627
+Q6 fraction 5892277446496715
+Q6 fraction 12967750856783539
+Q6 fraction 12967750898946359
+Q6 fraction 23973981551923856
+Q6 fraction 23973981649196307
+Q6 fraction 37826186357272378
+Q6 fraction 37826186559767331
+Q6 fraction 51398985663065600
+Q6 fraction 51398986036773455
+Q6 fraction 60306010295605573
+Q6 fraction 60306010926006691
+Q6 fraction 1435704094953
+Q6 fraction 1435704099549
+Q6 fraction 20165096925559
+Q6 fraction 20165096995239
+Q6 fraction 140354981709860
+Q6 fraction 140354982238714
+Q6 fraction 644629604678431
+Q6 fraction 644629607322130
+Q6 fraction 2194246575598128
+Q6 fraction 2194246585537315
+Q6 fraction 5892238469046424
+Q6 fraction 5892238498686107
+Q6 fraction 12967704787945707
+Q6 fraction 12967704862463829
+Q6 fraction 23973938458028132
+Q6 fraction 23973938621902760
+Q6 fraction 37826155825743525
+Q6 fraction 37826156148586562
+Q6 fraction 51398972292119098
+Q6 fraction 51398972853200881
+Q6 fraction 60306012343859137
+Q6 fraction 60306013231544688
+Q6 fail 0
+Research ended DONE: exit 0 after 0 s; 2651 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 258 pages at the end, 0 of them the display's, 0 both writable and executable; 264 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

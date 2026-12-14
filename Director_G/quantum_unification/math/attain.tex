@@ -1,0 +1,47 @@
+\section{How to attain the energy bound}\label{sec:attain}
+
+Use the quadratures \(Q=a+a^\dagger,\ P=(a-a^\dagger)/\im\), and set
+\[
+     F=(Q,P)^\tpose,\qquad
+     S=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Thus \([F_i,F_j]=2\im S_{ij}\) and the vacuum covariance is \(I\). Use two control coordinates \(X_1,X_2\) with conjugate momenta \(B_1,B_2\) satisfying \([X_i,B_j]=\im\delta_{ij}\). Prepare independent centered minimum uncertainty Gaussians,
+\[
+  \operatorname{Var}X_i=N/2,\qquad
+  \operatorname{Var}B_i=1/(2N),
+\]
+with vanishing symmetric position--momentum covariances. Multiplication by this initial wave function identifies the register in~\eqref{eq:layer} with the usual coordinate realization. The unitary
+\[
+              U=\exp(\im X^\tpose F)
+\]
+implements \(D(-X_2+\im X_1)\). This is the simultaneous coupling of the Arthurs--Kelly model, up to canonical changes of variables~\cite{roy}. We retain a quantum degree of freedom of the apparatus.
+
+Since the commutator expansion terminates,
+\[
+       U^\dagger F U=F-2SX,\qquad U^\dagger B U=B+F-SX .
+\]
+These relations can also be checked on Schwartz test functions. With \(c=1/N\) decode the following pair of observables on the register alone,
+\begin{equation}\label{eq:receiver}
+ Y=\frac{B+(1+c)SX}{\sqrt{1+c}},\qquad
+ U^\dagger Y U=\frac{F+B+cSX}{\sqrt{1+c}} .
+\end{equation}
+The two entries of \(Y\) have commutator \(2\im\). Complete them to a symplectic basis of the two probe modes, implement the corresponding Gaussian unitary and keep that oscillator. The pair \(F_0=(B+cSX)/\sqrt c\) has the same commutator and a centered Gaussian vacuum law. It is independent of the input. Thus the output characteristic function is that of
+\[
+               \sqrt\alpha\,F+\sqrt{1-\alpha}\,F_0.
+\]
+The Weyl relations give the channel identity on all inputs, also in the presence of an untouched reference. This is the quantum-limited attenuator~\cite{weedbrook}. Preserve numbers 0 and 1 coherently and reset each higher number to 0 with a separate Kraus operator. The resulting qubit has \(p=0,\ b=s^2=\alpha\).
+
+\subsection{Relation to known channel constructions}
+
+Tracing out the register in~\eqref{eq:layer} for \(\mu_N\) adds classical Gaussian displacement noise. Holevo gives that dilation explicitly~\cite{holevo}. The register receives its complementary channel. Another way to anticipate~\eqref{eq:receiver} is to use the decomposition of additive noise into a vacuum attenuator of transmissivity \(1/(1+N)\) followed by quantum-limited gain \(1+N\)~\cite{noh}. The unused beam splitter output has transmissivity \(\alpha\) from the original input up to a phase. Equation~\eqref{eq:receiver} specifies where to find such a mode in the coordinate apparatus. The upper bound~\eqref{eq:row} optimizes over the whole displacement family, including non-Gaussian controls and decoders.
+
+\subsection{Two simple failures}
+
+With only one field quadrature, the discarded oscillator makes the channel to the register a measure-and-prepare channel. Indeed the spectral resolution of that quadrature gives a probability measure on real outcomes. The state output to the register is the corresponding mixture of displaced probe states. Such an intervention cannot transfer entanglement to separate records. This agrees with the obstruction for a single product generator~\cite{sim}. The two commuting control coordinates in~\eqref{eq:receiver} multiply \emph{noncommuting} field observables.
+
+A second failure persists even with both quadratures. For a law on \(M<\infty\) distinct points \(z_i\) write the vacuum output in oscillator number components,
+\begin{equation}\label{eq:uj}
+ u_j(z)=\frac{\ee^{-|z|^2/2}z^j}{\sqrt{j!}},\qquad
+     V\ket0=\sum_{j\ge0}u_j\otimes\ket j .
+\end{equation}
+If \(p=0\), every \(W_1u_j\) vanishes. The first \(M\) such vectors \(u_j\) span the whole register by the Vandermonde determinant. Thus \(W_1=0\). This proves the remaining assertion of Theorem~1. The determinant may be arbitrarily small. To obtain a count of settings for approximate readout we must also handle that instability.

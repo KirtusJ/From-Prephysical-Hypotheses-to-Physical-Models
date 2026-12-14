@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How many coherent settings does a detector need?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}DETECTOR\enspace / \enspace Q6}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}The cost of writing a quantum record}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sine}{\operatorname{sin}}
+\newcommand{\sthat}{\widehat{\sigma}}
+\newcommand{\tpose}{\mathsf T}
+\newcommand{\Wm}{\mathcal W}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Neg}{E_{\rm out}}
+\newcommand{\Dom}{E_{\rm dom}}
+\newcommand{\Bell}{E_{\rm Bell}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\npos}{n_{+}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\In}{\mathsf I}
+\newcommand{\KM}{\mathsf K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Wit}{\mathsf W}
+\newcommand{\Sch}{\mathsf S}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{jade}#1}}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\bD}{\mathsf D}
+\newcommand{\gph}{\mathsf G}
+\newcommand{\Io}{\mathbf 1}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries The qubit is the small part\par}
+
+A detector that ends with a single qubit may have to hold hundreds of control settings in superposition on the way there. Why should the register that writes a record be so much larger than the record itself?
+
+We study a particular way of writing it. A control displaces one oscillator by an amount that depends on its label. The outgoing oscillator is lost. The detector must make a qubit from the control alone. Every run counts. The labels have to interfere for the record to carry quantum information.
+
+\medskip
+\parttitle{TWO COSTS CAN BE PULLED APART}
+The mean energy added to the oscillator in its ground state limits how much of a transition the detector can preserve. In units of one excitation, a budget of one lets the detector preserve a fraction approaching one half of the squared transition amplitude as false counts vanish.
+
+The number of labels limits how rarely the detector can give a false count at a useful response. Any fixed finite set of labels fails if the probability of a false count must be exactly zero. Allow even a very small error and the situation changes. A second, very lightly populated circle of control settings can cancel many false amplitudes at once.
+
+\medskip
+\parttitle{WHAT THIS DOES TO A VACUUM SIGNAL}
+In an application to a free field we can vary the number of angles on six circles while keeping the energy fixed. In one spin-two example, 48 angles per circle give a separable pair of qubits and 50 give an entangled pair. At 64 angles the pair is still extremely fragile. Losing coherence in a whole local register with probability of order \(10^{-27}\) per run suffices to remove the entanglement in this particular noise model.
+
+\medskip
+\parttitle{SCOPE}
+The label count is a size for one prescribed kind of intervention. The analysis assumes ideal access to the selected mode and permits an arbitrary local quantum circuit after the interaction. It leaves the cost of implementing that interaction, the reproducibility of such weak effects and the origin of the quantum laws themselves open.
+
+\medskip
+\parttitle{READING PATHS}
+Sections~\ref{sec:bill}--\ref{sec:attain} explain the intervention and the energy bound. For the number of coherent settings, the lower bounds in Sections~\ref{sec:grid} and~\ref{sec:circlelower} address two different failures. Section~\ref{sec:rings} meets both constraints with one construction. Section~\ref{sec:ringtest} checks its cancellation mechanism. Sections~\ref{sec:interfere} and~\ref{sec:binary} allow interference between pulses and count binary interactions.
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\medskip
+\clearpage
+\input{math/bill}
+\input{math/portcost}
+\input{math/attain}
+\input{math/phasegrid}
+\input{math/circlelower}
+\begingroup\linespread{1.06}\selectfont
+\input{math/rings}
+\input{math/ringtest}
+\endgroup
+\input{math/interfere}
+\input{math/squarepulse}
+\input{math/division}
+\input{math/portpair}
+\input{math/fixture}
+\input{math/alias}
+\input{math/flip}
+\input{math/layernoise}
+\input{math/gridtest}
+\begingroup\linespread{1.02}\selectfont
+\input{math/limits}
+\input{math/layerchecks}
+\endgroup
+\input{math/layerrefs}
+\end{document}

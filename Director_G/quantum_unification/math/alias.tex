@@ -1,0 +1,62 @@
+\section{When the angular harmonics return}\label{sec:alias}
+
+Let \(m_j=\sum_i \beta_i t_i^j\), \(r_0=0\), \(r_j=m_j/m_{j-1}\) for \(j\ge1\). Then
+\[
+      p_j=\frac{m_j}{Z_*j!},\qquad
+      v_j=\frac{m_{j+1}-r_jm_j}{Z_*j!}.
+\]
+Here \(v_0=m_1/Z_*\). The vacuum false probability in row \(j\) and outgoing oscillator number \(l\) is
+\[
+      a_{jl}=q_0^2 p_j \frac{|\br{w_j,u_l}|^2}{v_j^2}.
+\]
+The angular sum is zero unless \(l\equiv j-1\pmod P\). At \(l=j-1\ge0\) the radial subtraction gives zero. For all the remaining possibilities \(l=j-1+kP,\ k\ge1\), direct summation gives
+\begin{equation}\label{eq:alias}
+      \br{w_j,u_l}=
+       \frac{\sum_i\beta_i t_i^{(l+j-1)/2}(t_i-r_j)}
+                  {Z_*\sqrt{j!l!}} .
+\end{equation}
+Even \(P\) makes the exponent integral. Hence \(Z_*a_{jl}\) and \(a_{jl}/p_l\) are rational.
+
+\subsection{Absolute false probabilities}
+
+Sum the first two returns for each row. Subsequent contributions together are at most \(p_{3P-1}/(1-8/(3P))\), since the whole excited effect is a contraction and \(t_i<8\). For each exponential in \(Z_*\) the sum through order 79 is a lower bound. Add the order-80 term divided by \(1-t_i/81\) for an upper bound.
+\begin{center}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+Angles \(P\) & Settings & Interval for \(p\) & Helicity two\\
+\midrule
+44 &264 & \((8.12500,8.12501)\,10^{-25}\)& PPT\\
+46 &276 & \((2.36559,2.36560)\,10^{-26}\)& PPT\\
+48 &288 & \((6.36084,6.36085)\,10^{-28}\)& PPT\\
+50 &300 & \((1.58376,1.58377)\,10^{-29}\)& NPT\\
+52 &312 & \((3.66068,3.66069)\,10^{-31}\)& NPT\\
+54 &324 & \((7.87369,7.87370)\,10^{-33}\)& NPT\\
+56 &336 & \((1.57955,1.57956)\,10^{-34}\)& NPT\\
+58 &348 & \((2.96194,2.96195)\,10^{-36}\)& NPT\\
+60 &360 & \((5.20233,5.20234)\,10^{-38}\)& NPT\\
+62 &372 & \((8.57523,8.57524)\,10^{-40}\)& NPT\\
+64 &384 & \((1.32899,1.32900)\,10^{-41}\)& NPT\\
+\bottomrule
+\end{tabular}
+\end{center}
+PPT means the partial transpose is positive semidefinite. NPT means it has a negative eigenvalue. Section~\ref{sec:flip} proves the classification. For qubit pairs PPT is equivalent to separability~\cite{hhh}. The listed settings are a constructive scan, with no minimality claim at this distance.
+
+\subsection{The other two calibration tests}
+
+For \(j\le10\) the contribution to the transition is \(q_0 p_j\), and to \(b\) it is \(q_0^2 p_j\). For \(10<j<P\) the vector \(t_j\) has angular index \(j-1\) and cannot activate any excited row. Uniformly across the scan the squared tail norms for the two inputs obey
+\begin{align*}
+  \sum_{l\ge43}p_l &\le p_{43}/(1-8/44)<6\times10^{-21},\\
+  \sum_{l\ge44}\norm{t_l}^2
+  &\le\frac{2\cdot44\,p_{43}+2\cdot45\,p_{45}}{1-1/5}
+      <6\times10^{-19}.
+\end{align*}
+For the second line use the shifted bound from Section~\ref{sec:rings}. The ratios of successive terms \(l p_{l-1}\) and \((l+1)p_{l+1}\) are at most \(8(l+1)/l^2\) and \(8/(l+1)\), respectively. The product of the two actual tail bounds before decimal relaxation is below \(10^{-38}\), so the possible correction to \(s\) is below \(10^{-19}\). This gives
+\begin{equation}\label{eq:gain}
+           0.70665<s<0.70667,\qquad
+           0.49960<b<0.49962.
+\end{equation}
+The small difference \(b-s^2\) cannot be dropped in a test where \(n\) can exceed the signal scale \(\delta\).
+
+\subsection{An exact selection rule}
+
+For \(\theta=2\pi/P\), input rotation by \(\ee^{\im\theta a^\dagger a}\) shifts the control angles by one grid point, with a common outgoing field rotation. On control wave functions the shift acts as \(f(z)\mapsto f(\ee^{-\im\theta}z)\). The two rows of \(K_j\) therefore acquire phases \(\ee^{-\im j\theta}\) and \(\ee^{-\im(j-1)\theta}\). The residual effect is invariant. Hence the channel intertwines the input rotation with the output rotation \(\diag(1,\ee^{\im\theta})\). In particular, input number differences must match output differences modulo \(P\). Reflection across the real axis of the displacement plane also carries complex conjugation of the input matrix to complex conjugation of the output. All the radial coefficients are real.

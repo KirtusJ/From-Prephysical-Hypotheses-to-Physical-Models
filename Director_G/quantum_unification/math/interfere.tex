@@ -1,0 +1,103 @@
+\section{What if the paths interfere between pulses?}\label{sec:interfere}
+
+There is a way around the model of Section~\ref{sec:bill}. Mix the controls, return to the oscillator and use different labels for the next pulse. Different histories can now implement the same final displacement, and the coefficients of different displacements need not be orthogonal. A bound on the number of paths would say little about the dimension of this control. We can nevertheless bound the number of \emph{distinct net displacements} needed, even with no energy restriction.
+
+\subsection{The enlarged class}
+
+Write \(T\) for the entire excited row, a contraction from one oscillator to a Hilbert space times that oscillator,
+\begin{equation}\label{eq:contraction}
+                 T\psi=\sum_{i=1}^M d_i\otimes D(z_i)\psi .
+\end{equation}
+The vectors \(d_i\) are arbitrary subject to contraction. Set
+\(p=\norm{T\ket0}^2,\ b=\norm{T\ket1}^2\).
+A sequence of \(k\) interactions, each applying one of two fixed displacements conditional on a detector projection and its complement, has this form with \(M\le2^k\). Indeed, purify all local processing and expand the product. The Weyl relation combines the displacements along each path, with its phase absorbed in the vector \(d_i\). Combine identical net displacements. Detector operations between interactions can be arbitrary. The alternatives of each interaction must be fixed globally for that interaction. A variable displacement chosen by a whole classical history may require more alternatives. Conditional displacement gates and qubit rotations are studied, for example, in~\cite{ecd}.
+
+\lab{Proposition.} For every \(c>0\) there exists a finite \(C_c\) such that for \emph{all} contractions~\eqref{eq:contraction} with \(b\ge c^2\),
+\begin{equation}\label{eq:unrestricted}
+                 \log(1/p)\le M\log M+C_c M.
+\end{equation}
+This uses neither a minimum separation nor a bound on incoming or outgoing displacement sizes. It also applies to \(s\ge c\) since \(s^2\le b\). It is stronger in this respect than the elementary disk argument, which controls a coherence under an energy budget. The proof below retains its interpolation idea. Two new difficulties are arbitrarily high escaping occupation and cancellations between vector coefficients.
+
+\subsection{A moving oscillator window}
+
+For \(w\in\CC\) use \(T_w=(I\otimes D(-w))T\). Let \(\|\cdot\|_{\rm win}\) be the vector \(L^2\) norm in \(\dd^2 w/\pi\). For oscillator vectors \(u,v\), the displacement orthogonality relation gives
+\begin{equation}\label{eq:window}
+             \norm{\bra u T_w\ket v}_{\rm win}=\norm u\,\norm{T v}.
+\end{equation}
+In this notation the bra acts only on the oscillator. To see the relation, for a scalar output wave function \(\phi\), the integrand is the squared modulus of the inner product with a translated and modulated copy of \(u\). With \(w=(q+\im r)/\sqrt2\), \(D(w)u(x)=\ee^{\im r(x-q/2)}u(x-q)\). Integrate first in \(r\) by Plancherel with measure \(\dd r/(2\pi)\), then in \(q\) to get \(\norm u^2\norm\phi^2\). Start on Schwartz functions and extend by density. Sum over the auxiliary components. This is the usual Moyal identity~\cite{moyal}.
+
+For a scalar function \(f\), write \([f]_w\) for \(T_w\) with the \(i\)-th term multiplied by \(f(z_i-w)\), keeping the Weyl phase in that term. Use Fourier convention
+\[
+ \widehat f(\xi)=(2\pi)^{-2}\int f(t)\ee^{-\im\xi\cdot t}\dd^2t,\qquad
+ f(t)=\int\widehat f(\xi)\ee^{\im\xi\cdot t}\dd^2\xi .
+\]
+This convention is for the present argument. For \(f(t)=\ee^{\im\xi\cdot t}\), the modified operator equals
+\[
+           (I\otimes D(a_\xi))T_w D(-a_\xi),\qquad
+                 a_\xi=(-\xi_2+\im\xi_1)/2 ,
+\]
+since the Weyl conjugation phase is \(2\ii(a_\xi\bar t)\). For any continuous \(f\) given by an integrable Fourier density we therefore have the \emph{pointwise} estimate
+\begin{equation}\label{eq:pointmult}
+                   \norm{[f]_w}\le\norm{\widehat f}_1 .
+\end{equation}
+It remains true for \(f=f_w\) separately at each \(w\). In particular for unit vectors \(u,v\) the window norm of the matrix element is bounded by the window norm of \(w\mapsto\norm{\widehat f_w}_1\). One may integrate on vectors throughout, using Bochner integrals. Only the finite-dimensional span of the \(d_i\) is needed for the auxiliary output.
+
+\subsection{A cutoff that costs no energy}
+
+Take a smooth compactly supported \(\chi\) on the plane equal to one near zero, \(\chi_R(t)=\chi(t/R)\). We claim
+\begin{equation}\label{eq:wc}
+      \norm{\bra0(T_w-[\chi_R]_w)\ket1}_{\rm win}\le C/R .
+\end{equation}
+For an individual Fourier character, subtract the original expression by first changing the bra and then the input. By~\eqref{eq:window} and contraction, the window norm of the difference is at most
+\[
+       \norm{(D(-a_\xi)-I)\ket0}+
+       \norm{(D(-a_\xi)-I)\ket1}\le C|\xi| .
+\]
+The last inequality follows by integrating the generator along the displacement for these two fixed number states. The displaced bra acts \emph{after} the translation by \(-w\). Thus no energy estimate on \(T\ket1\) occurs. Now \(\int\widehat\chi_R=1\) and \(\int|\xi|\,|\widehat\chi_R(\xi)|\dd^2\xi=O(1/R)\). Minkowski's inequality proves~\eqref{eq:wc}.
+
+Write \(F(t)=\bar t\chi_R(t)\). Since \(\bra0D(t)\ket1=-\bar t\bra0D(t)\ket0\), the cutoff component is \(-\bra0[F]_w\ket0\). It remains to approximate this multiplier by polynomials in \(t\) at the translated nodes, with small error in the window norm.
+
+\subsection{Controlling the exceptional set}
+
+For \(B>1\), use a single function on the original, untranslated plane,
+\[
+ U(a)=M^{-1}\sum_{i=1}^M\log^-|a-z_i|,
+ \qquad E(a)=\min(1,\max(0,U(a)/B-1)).
+\]
+Set \(E=1\) at the nodes. The function is compactly supported and Lipschitz for each finite configuration, since it is constant on neighborhoods of the nodes. We need estimates independent of the configuration. In ordinary area measure,
+\begin{equation}\label{eq:energyclip}
+       \abs{\supp E}\le\pi/(2B),\qquad
+       \int|\nabla E|^2\dd^2 a\le2\pi/B .
+\end{equation}
+The area estimate is as in Section~\ref{sec:circlelower}. In distributions, \(-\Delta\log^-|a|\) is \(2\pi\) times the point mass at zero minus arc length on the unit circle, by radial integration by parts. Pair the translated average with \(E\). The left side becomes \(\int\nabla E\cdot\nabla U=B\int|\nabla E|^2\), while the point terms give \(2\pi\) and the subtracted circle terms are nonnegative. This pairing is justified by smoothing \(E\), which is constant near the logarithmic singularities.
+
+Use Cauchy--Pompeiu~\cite[Theorem 2.26]{mortini} in its compact support form,
+\[
+ F(t)=\frac1\pi\int\frac{\bar\partial F(v)}{t-v}\dd^2v,\qquad
+           \bar\partial=(\partial_1+\im\partial_2)/2.
+\]
+Split the density by \(E(w+v)\) and \(1-E(w+v)\). For the first piece put
+\(H_w(v)=E(w+v)\bar\partial F(v)\), and let \(g_w\) be its Cauchy transform. With \(H^1\) the \(L^2\) Sobolev space with one derivative, Fubini and~\eqref{eq:energyclip} give
+\[
+       \int\norm{H_w}_{H^1}^2\dd^2w\le C_R/B .
+\]
+The fixed compact support in \(v\) gives the useful bound
+\begin{equation}\label{eq:singular}
+               \norm{\widehat g_w}_1\le C_R\norm{H_w}_{H^1}.
+\end{equation}
+Indeed divide \(\widehat H_w\) by the symbol of \(\bar\partial\), of modulus \(|\xi|/2\). On the unit disk use \(\norm{\widehat H_w}_\infty\le C_R\norm{H_w}_2\) and local integrability of \(1/|\xi|\). Outside use Cauchy--Schwarz on \(|\xi||\widehat H_w|\) and \(|\xi|^{-2}\), and Plancherel. The resulting inverse Fourier transform is continuous, decays at infinity and solves the same equation as the Cauchy integral. Their difference is entire and vanishes at infinity, hence is zero. One can mollify the difference to see this directly for distributional solutions. Equations~\eqref{eq:pointmult} and~\eqref{eq:singular} now bound the cost of the first piece by \(C_R/\sqrt B\) in window norm.
+
+\subsection{Finishing the estimate}
+
+In the second piece, \(U(w+v)\le2B\) wherever the weight is nonzero. Use the polynomial~\eqref{eq:diskpol} for the nodes \(z_i-w\) and pole \(v\). The same subset bound gives coefficients at most \(C_{R,B}^M\) after integrating against the second density. The coefficients are measurable in \(w\) by the integral formula, taking the integrand as zero where the weight vanishes. The multiplier agrees exactly at every translated node. For each \(j\),
+\[
+        \bra0[t^j]_w\ket0=\sqrt{j!}\,\bra j T_w\ket0 .
+\]
+By~\eqref{eq:window} the right side has window norm \(\sqrt{j!p}\). Adding the estimates yields
+\[
+      c\le\sqrt b\le C/R+C_R/\sqrt B+
+                      M C_{R,B}^M\sqrt{(M-1)!\,p}.
+\]
+Choose \(R\) and then \(B\) to make the first two terms together at most \(c/2\). This proves~\eqref{eq:unrestricted}, even for very uneven and highly interfering paths.
+
+\clearpage

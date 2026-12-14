@@ -1,0 +1,78 @@
+\section{The price of a quiet register}\label{sec:circlelower}
+
+Now only require \(s\ge c>0\), independent of \(L\). A determinant bound using the minimum distance between the labels would be inconclusive. Nor can we simply place all labels in a fixed disk. A setting used very rarely may have an arbitrarily large displacement.
+
+\subsection{What the decoder has to distinguish}
+
+In addition to \(u_j\) in~\eqref{eq:uj}, use the components of \(V\ket1\),
+\[
+             t_j=\sqrt j\,u_{j-1}-\bar z u_j,\qquad u_{-1}=0 .
+\]
+These identities hold in \(L^2(\mu)\). Since \(W_0,W_1\) are contractions,
+\begin{align}
+ p&=\sum_{j\ge0}\norm{W_1u_j}^2,&
+ b&=\sum_{j\ge0}\norm{W_1t_j}^2,&
+ s&=\Big|\sum_{j\ge0}\br{W_0u_j,W_1 t_j}\Big|. \label{eq:sum}
+\end{align}
+The tail of the last sum on \(j\ge H\) has modulus at most \(\sqrt{N/H}\). Indeed \(\sum j\norm{u_j}^2=\nu\) and \(\sum\norm{t_j}^2=1\). Take \(H\) fixed with \(\sqrt{N/H}<c/4\).
+
+The analytic part of \(t_j\) is already a vacuum component. The only new function is \(\bar z\). On finitely many points interpolation recovers it exactly, but the coefficients can be large. We instead prove an approximate interpolation bound uniform in the configuration.
+
+\subsection{A disk estimate}
+
+\lab{Lemma.} Given \(H<\infty\) and \(\eta>0\), there is a constant \(A\ge1\) with the following property. On any \(M\) distinct points \(z_1,\ldots,z_M\in\CC\) there exists a polynomial \(q\) of degree at most \(M-1\), every coefficient bounded by \(A^M\), such that
+\[
+        \max_{i,\,0\le j<H}\abs{u_j(z_i)(\bar z_i-q(z_i))}\le\eta .
+\]
+
+\lab{Proof.} With area measure divided by \(\pi\), angular integration of the geometric series gives
+\[
+  \int_{|w|\le R}\frac{1}{z-w}\frac{\dd^2 w}\pi
+       =\begin{cases}
+        \bar z,& |z|\le R,\\
+        R^2/z,& |z|>R.
+        \end{cases}
+\]
+The point singularity is integrable. For \(|z|>R\) the replacement error is at most \(|z|\). Take \(R\ge1\) large enough to make the weighted error at most \(\eta/2\) for every \(j<H\).
+
+Let \(\log^- x=\max(0,-\log x)\) and discard the part \(E\) of the disk where
+\[
+               M^{-1}\sum_{i=1}^M\log^-\abs{w-z_i}>B .
+\]
+The normalized area \(a_E\) is at most \(1/(2B)\), since the integral of each summand over the plane is \(2\int_0^1 r\log(1/r)\dd r=1/2\). Splitting the kernel at distance \(\sqrt{a_E}\) from \(z\) bounds the discarded integral in modulus by \(3\sqrt{a_E}\) uniformly in \(z\). Choose \(B\) so this is at most \(\eta/2\) and use \(|u_j|\le1\).
+
+For every retained \(w\), the polynomial
+\begin{equation}\label{eq:diskpol}
+ q_w(z)=\frac{1-\prod_{i=1}^M\big(1+(z-w)/(w-z_i)\big)}{z-w}
+\end{equation}
+interpolates \((z_i-w)^{-1}\). Bound it on \(|z|=1\) by expanding the numerator, cancelling \(z-w\) first. Each nonempty subset of \(b\) factors contributes at most
+\((1+R)^{b-1}\ee^{BM}\), because the product of the reciprocal distances in any subset is at most \(\ee^{BM}\). Summing and using Cauchy's coefficient bound gives at most \((2+R)^M\ee^{BM}\) per coefficient. Integrate \(q_w\) over the retained part of the disk. The extra factor \(R^2\) can be absorbed in \(A^M\). This proves the lemma.
+
+\subsection{Consequences for a false count}
+
+Set \(\eta=c/(4H)\). For \(j<H\), replace \(\bar z u_j\) in~\eqref{eq:sum} by \(q u_j\). The total change in the partial sum has modulus at most \(H\eta\). If \(q(z)=\sum_\ell q_\ell z^\ell\), the new terms satisfy
+\[
+ \norm{W_1(q u_j)}
+ \le \left(\sum_{\ell=0}^{M-1}
+            |q_\ell|^2\,\frac{(\ell+j)!}{j!}\right)^{1/2}\sqrt p
+ \le \sqrt M\,A^M \sqrt{(M+H)!}\sqrt p .
+\]
+The remaining term \(\sqrt j\,W_1u_{j-1}\) has norm at most \(\sqrt H\sqrt p\). We obtain
+\[
+       c/2\le H\big(\sqrt H+\sqrt M\,A^M\sqrt{(M+H)!}\big)\sqrt p .
+\]
+In particular, as \(p\) tends to zero,
+\begin{equation}\label{eq:factorial}
+          \log(1/p)\le M\log M+O_{N,c}(M).
+\end{equation}
+One can use \((M+H)!\le(M+H)^{M+H}\) here. This proves the other lower bound in Theorem~2, including the leading constant one. Both nearly coincident settings and remote, low-weight points were allowed throughout.
+
+\subsection{A first upper bound and its limitation}
+
+At radius \(\sqrt t\) with \(0<t\le N\), take \(M\ge2\) equally spaced phases. Send the constant Fourier mode of the control to ground and the mode of index \(-1\) to excited with a common auxiliary state. Send the rest to ground with distinct auxiliary states. On vacuum, excitation first occurs at \(j=M-1\), giving
+\[
+      p=\ee^{-t}\sum_{q\ge1}\frac{t^{qM-1}}{(qM-1)!}.
+\]
+Up to a phase the \(j=0\) term in \(s\) is \(\sqrt t\,\ee^{-t}\). Other contributions have \(j\ge M\), hence vanish in the limit. This gives the leading count~\eqref{eq:mmin} for \(c<\sqrt t\,\ee^{-t}\) by Stirling's formula. When \(N=1\) the best limiting amplitude in this construction is \(1/\sqrt{2\ee}\), below \(1/\sqrt2\). Using several circles with \(M\) angles each would multiply the leading cost. The next construction avoids that factor.
+
+\clearpage

@@ -1,0 +1,58 @@
+\section{What the detector pays for}\label{sec:bill}
+
+Consider one harmonic mode with annihilation operator \(a\), number states \(\ket j\), vacuum \(\ket0\) and displacements
+\[
+        D(z)=\exp(z a^\dagger-\bar z a),\qquad \ket z=D(z)\ket0 .
+\]
+The label \(z\) is complex. Fix a probability law \(\mu\) on \(\CC\) and the isometry from the mode to a control register and the mode,
+\begin{equation}\label{eq:layer}
+ (V\psi)(z)=D(z)\psi,\qquad
+     V\psi\in L^2(\mu)\otimes\cH_{\rm mode}.
+\end{equation}
+Discard the mode. Decode the register into one qubit by any trace preserving quantum channel. Denote the full channel to the qubit by \(\cE\).
+
+For a discrete law the initial register has amplitudes \(\sqrt{\mu_z}\) in an orthonormal label basis. The interaction applies \(D(z)\) without changing that label. A label-dependent phase can be absorbed in the decoder. Multiple labels giving the same displacement can be grouped into one normalized vector. The same description accommodates an entangled local auxiliary system. Purify the preparation, give the purification to the decoder and group again. Conversely the scalar register in~\eqref{eq:layer} is itself allowed. For a continuous label the constant initial function is cyclic on its occupied multiplication space.
+
+The model thus permits a coherent program of displacements, including several pulses with the same conserved labels. The Weyl product rule combines them into one displacement and a register phase. It excludes returning to the mode after mixing different labels. Each setting here is a distinct branch inside one trial. The number of trials, the final memory size and the precision of the controls are separate resources.
+
+\subsection{Costs and tests}
+
+Fix \(0<N<\infty\). Require
+\[
+ \nu=\int |z|^2\dd\mu(z)\le N,\qquad
+ M=\#\supp\mu,\qquad \alpha=\frac N{1+N}.
+\]
+The first quantity is the added mean occupation on vacuum input. We call it the energy in units of one quantum of this oscillator. Arbitrary free decoder resources are permitted. In particular \(N\) places no bound on the work done by a clock, on intermediate pulse amplitudes, or on the physical energy of a field smearing.
+
+Use the following three input tests in a fixed output basis,
+\begin{align}
+ p&=\bra1\cE(\ket0\bra0)\ket1, &
+ b&=\bra1\cE(\ket1\bra1)\ket1,\notag\\
+ s&=\abs{\bra1\cE(\ket1\bra0)\ket0}. \label{eq:s}
+\end{align}
+These are a false count, an excitation probability and a transition amplitude, respectively. The last can be read by process tomography on the two-dimensional input subspace. A large \(b\) alone says little about coherence. We consider deterministic readout without conditioning on success.
+
+\subsection{Results}
+
+\lab{Theorem 1 (energy).} At \(p=0\) the largest possible \(s^2\) is \(\alpha\). The control law attaining it is unique, a centered circular Gaussian with mean squared radius \(N\). There exists a decoder giving the full pure-loss channel of transmissivity \(\alpha\) before reducing to a qubit. With any finite \(M\), \(p=0\) forces a constant ground-state output. For all laws and decoders,
+\[
+                   s^2\le\alpha+2\sqrt{p/(1+N)} .
+\]
+
+\lab{Theorem 2 (settings).} Write \(M_{\min}(L,c)\) for the smallest number of settings under the energy budget with \(p\le\ee^{-L}\) and \(s\ge c\). Use natural logarithms. For any fixed \(0<c<\sqrt\alpha\),
+\begin{equation}\label{eq:mmin}
+ M_{\min}(L,c)=(1+o(1))\,\frac L{\log L},\qquad L\to\infty .
+\end{equation}
+For \(K\to\infty\) and \(K\le L\), the smallest number with \(p\le\ee^{-L}\) and \(s^2\ge\alpha-\ee^{-K}\) has order
+\begin{equation}\label{eq:joint}
+                  \Theta_N\left(\frac L{\log L}+K^2\right).
+\end{equation}
+The upper bound also has \(|b-\alpha|, |s^2-\alpha|\le\ee^{-K}\). When \(K=O(\log L)\), the leading constant in~\eqref{eq:mmin} still suffices for these demands.
+
+\lab{Theorem 3 (transfer).} For one matched oscillator pair specified in Section~\ref{sec:division}, each laboratory using a single layer with budget \(N\) can retain a fraction \(\alpha+o(1)\) of the leading logarithmic negativity at large distance. This fraction is optimal in that setting. Any fixed positive fraction needs at least \((1-o(1))L/\log L\) settings on each side for \(L\) the negative log of the leading signal. This count suffices even to approach the optimum.
+
+\lab{Theorem 4 (multiple pulses).} Even if arbitrary detector gates mix paths between binary controlled displacements, the fewest binary interactions giving \(p\le\ee^{-L}\) at a fixed \(0<s_{\rm target}<1\) have count \(\log_2(L/\log L)+O(1)\). The lower bound uses no energy assumption. With \(s_{\rm target}<\sqrt\alpha\) the upper bound can still use a single conserved set of labels with budget \(N\).
+
+The first two theorems are oscillator results. The third depends on explicit covariance conditions, which can be tested separately. For a laboratory confined to a spacelike region an oscillator satisfying those conditions can itself be demanding to access.
+
+\clearpage

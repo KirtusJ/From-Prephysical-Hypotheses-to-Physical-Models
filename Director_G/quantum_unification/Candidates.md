@@ -50,3 +50,13 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Challenges.** Keeping only a single scalar matrix entry overestimates the decay rate by about 18%. Continuing an observed pattern of individual Bessel zeros gives the wrong answer at spin two. The first correction changes a leading-order estimate at 8.125 radii by more than a factor of five. [Independent calculations](math/certify.tex) bound the full score there. A communication line could allow an arbitrarily larger score, so operational isolation matters.
 
 **Standing.** A conditional bound and an existence result for finite records. Free spin two refers to radiative modes on the given spacetime. Dynamics of the apparatus, nonlinear gravitational constraints, state selection, statistical independence of preparations and the origin of the quantum law remain separate obligations.
+
+## Q6 • Stipulated oscillator access
+
+**Given.** One oscillator, an independent local control and an arbitrary decoder operating on the control only. A label selects a displacement. Its squared magnitude is the added occupation in the vacuum test. The mode and the probability law are supplied.
+
+**Question.** Can a qubit retain the leading quantum correlation without a large coherent program? In a single conserved layer the largest exactly quiet squared transition is \(N/(1+N)\) at mean occupation budget \(N\), attained by a Gaussian law. Any finite set of settings must tolerate a nonzero false probability to get a transition. The [finite construction](math/rings.tex) and the [rank bound](math/phasegrid.tex) separate the two accuracy costs.
+
+**Adversarial change.** Mix the branches between queries. They need no longer be orthogonal. A [contraction argument](math/interfere.tex) still requires many distinct net displacements, without an energy assumption. With a fixed pair of choices for each query, [binary control](math/squarepulse.tex) matches this cost in query count up to a constant additive term. In contrast, a [resonant exchange](math/limits.tex) can give perfect transfer in a different interaction class. Outgoing vacuum occupation alone cannot impose the single-layer law there.
+
+**Standing.** [The matched pair](math/portpair.tex) retains an asymptotically optimal fraction in the specified single-layer class. The [dephasing test](math/layernoise.tex) concerns unflagged independent complete label measurements. Actual implementation energy and detector dynamics, a credible preparation and observation, and an account of why these quantum laws hold are open.

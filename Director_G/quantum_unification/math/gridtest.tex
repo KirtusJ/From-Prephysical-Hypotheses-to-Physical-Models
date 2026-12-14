@@ -1,0 +1,76 @@
+\section{Eight or ten binary interactions}\label{sec:gridtest}
+
+Instead of taking the asymptotic cutoff constants in Section~\ref{sec:binary}, we can test~\eqref{eq:gridgram} directly at finite size. This also tests whether a qubit pair can retain a substantial fraction at \(d=65/8\) with few interactions. All three weights use the same detector.
+
+\subsection{Two fully specified grids}
+
+Let the side length in nodes be \(H\). The two coordinates independently range over \(x=g a\) with \(a\) an odd integer, \(-H<a<H\). Use
+\[
+    \begin{gathered}
+    d(x)=\left\lfloor10^{80}\exp(-2.00001x^2)\right\rfloor,\qquad
+    \beta(z)=d(\re z)d(\ii z),\\
+    \mu_z=\beta(z)\ee^{|z|^2}/Z,\quad Z=\sum_z\beta(z)\ee^{|z|^2}.
+    \end{gathered}
+\]
+The law factors into the two coordinates. In the table, \(m\) counts vacuum components suppressed exactly, \(J\) is the last enforced transition component and \(\gamma\) is the coefficient in~\eqref{eq:gridgram}. The last column gives a larger coefficient for which that same requirement is impossible.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Interactions & \(H\) & \(2g\) & \(m\) & \(J\) & \(\gamma\) & Rejected\\
+\midrule
+8 &16 & \(11/20\)&96&17&0.702&0.703\\
+10&32 & \(1/3\)&116&26&0.70710&0.70711\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lab{Interaction schedule.} For each axis condition the \(j\)-th displacement on one binary digit of the address, \(0\le j<\log_2 H\). The choices are \(\pm g2^j\) on that axis. Use the two axes in sequence. The known diagonal Weyl phase is removed before~\eqref{eq:gridread}. The preparation can require correlations among the bits within an axis. Making an arbitrary amplitude vector on these registers and implementing the decoder are excluded from the interaction count.
+
+\subsection{A test without an inverse}
+
+Write \(\xi=z/g\). Use columns \(X_k(\xi)=\xi^k,\ 0\le k<m\), and \(Y_j(\xi)=\bar\xi\,\xi^j,\ 0\le j\le J\). Let \(X_0^{[J]}\) denote the first \(J+1\) columns of \(X\). Use the unnormalized inner product weighted by \(\beta\), absorbing the weights in all Gram matrices. Condition~\eqref{eq:gridgram} is equivalent to positivity of
+\begin{equation}\label{eq:schur}
+  \begin{pmatrix}
+       X^*X & X^*Y\\
+       Y^*X & Y^*Y-(\gamma/g)^2(X_0^{[J]})^* X_0^{[J]}
+  \end{pmatrix}.
+\end{equation}
+Indeed the Gaussian amplitude is absorbed exactly in the tilted masses, and the column powers of \(g\) and factorials are positive congruences. Minimizing over the coefficients of \(X\) effects the projection. This also explains why a negative eigenvalue excludes that value of \(\gamma\) for this set of exact mapping constraints. It says nothing about different decoders with other constraints.
+
+Quarter-turn symmetry gives four separate real blocks. In block \(l\) retain the \(X_k\) for \(k\equiv l\pmod4\) and \(Y_j\) for \(j-1\equiv l\pmod4\). Imaginary parts cancel by reflection. To reproduce the test, scale each row and column by an inverse power of two using its original squared monomial norm. Multiply by \(2^{132}\), floor entries symmetrically and subtract the block dimension times the identity. Entry errors below one have norm at most that dimension. All four lower matrices are positive definite for each accepted \(\gamma\). With the shift added instead, the four upper matrices have negative indices \((1,0,0,1)\) and \((7,7,6,7)\), respectively, for the rejected values. The signs use integer elimination. The floors in \(d(x)\) are checked from positive Taylor bounds on the reciprocal exponentials.
+
+\subsection{Output guarantees}
+
+Compute \(P_J=\sum_{j\le J}p_j,\ B_J=\sum_{j\le J}\norm{t_j}^2\) by radial sums. Then
+\[
+ \begin{split}
+ |s-\gamma P_J|&\le\sqrt{(1-P_J)(1-B_J)},\\
+ \gamma^2 P_J\le b&\le\gamma^2P_J+1-B_J,\qquad
+ p\le\frac{p_m}{1-\max|z|^2/(m+1)} .
+ \end{split}
+\]
+The first two follow from~\eqref{eq:gridread} on all low components, and Cauchy--Schwarz on the rest. The final bound is a positive Poisson tail with the actual weighted first term. No optimization in floating point enters these bounds.
+
+The contraction in Section~\ref{sec:binary} is real under reflection and intertwines the angular characters with a one-step shift. Its positive ground complement commutes with the rotations. Thus the selection rule of Section~\ref{sec:alias} holds modulo four. This suffices for~\eqref{eq:errors}, since through total number two, differences in \([-2,2]\) can match \(0,\pm1\) modulo four only at those very differences. All calibration bounds below follow from the exact grid check.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & 8 interactions & 10 interactions\\
+\midrule
+Control labels & 256 & 1,024\\
+Added occupation & \(<1\)& \(<1\)\\
+\(p\) upper bound & \(2\times10^{-33}\) & \(2\times10^{-37}\)\\
+\(s\) & \((0.701985,0.702010)\)& \((0.70709996,0.70710003)\)\\
+\(b\) & \((0.492802,0.492841)\)& \((0.49999040,0.49999052)\)\\
+\(\mathcal B/\delta\) lower bound & 0.4916 & 0.4995\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last line use
+\[
+ \frac{\mathcal B}{\delta}\ge
+       s^2+12\min(0,s^2-b)-0.0004-2p/\delta .
+\]
+This bound uses \(\delta>10^{-28}\). The underlying lower bounds before shortening are \(0.4916609\) and \(0.4995885\), so the displayed shortened bounds hold also for \(E(\omega)/(-\log\lambda)\) by \(\delta<2\times10^{-13}\) and the elementary logarithm inequalities. An ideal and precisely shaped intervention is still a premise. The closeness of the rejected gains illustrates how a small change in a requested amplitude can invalidate even the channel construction.
+
+\clearpage

@@ -1,0 +1,69 @@
+\section{A detector on six circles}\label{sec:fixture}
+
+Now fix \(d=65/8\) and use \emph{one} lowest angular component. The test below has no outer correction ring. It deliberately leaves finite recurrences of the angular harmonics. We will resolve their effect on entanglement.
+
+\subsection{Bounding the input occupation at this distance}
+
+Use \(r=1/8\). For \(x=rK\), let \(\lambda(x)=\tanh(8\pi x)\). The following centers for \(x_*=rK_{h,1}\) have interval radius \(2\times10^{-12}\) from~\cite[Section 11]{q5}. The last column encloses \(\delta=1-\lambda(x_*)\).
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Field & \(h\)& Center & \(\delta\)\\
+\midrule
+Scalar &1 &0.599137747645& \((1.66663,1.66664)\,10^{-13}\)\\
+Electromagnetic &2 &0.950898493207& \((3.49056,3.49057)\,10^{-21}\)\\
+Helicity two &3 &1.294702464248& \((1.09055,1.09056)\,10^{-28}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For precision we state the extra estimate needed in this study. Write the Gram operator of~\cite[Sections 5 and 9]{q5} as \(G(\lambda)=T^*(I-\lambda J_0)^{-1}T\), with \(J_0(k)=\tanh(\pi k)\). At the crossing \(G(\lambda_*)v=v\) for a unit vector \(v\). The normalization in that study gives
+\[
+   j_*=\br{v,G'(\lambda_*)v},\qquad
+   n=1/(2j_*)-\delta/2 .
+\]
+Indeed \(f=(I-\lambda_* J_0)^{-1}Tv\) has \(\br{f,J_0 f}=j_*\) and \(\br{f,TT^* f}=1\). Its two real components rescaled by \(\sqrt{2/j_*}\), with a momentum sign choice, give \(\tr C=2/j_*\).
+
+At \(x_-\) the lower interval endpoint less \(10^{-3}\), put \(\lambda_-=\lambda(x_-)\). The rational replay tests
+\begin{equation}\label{eq:secant}
+          \norm{G(\lambda_-)}\le0.996,\qquad
+          0<\lambda_*-\lambda_-<0.052\delta .
+\end{equation}
+For the first inequality compress to 24 columns, bound the discarded trace on the frequency side by the column tail in~\cite[Section 11]{q5}, and test the shifted compression by integer congruence with the tail subtracted. The tail is below \(10^{-9}\). For the second, the ratio \((1-\lambda_-)/\delta\) is at most \(\exp(16\pi(x_*-x_-))\). Use the two endpoints before exponentiating. The replay also repeats the two original inertia checks for each bracket. These estimates rely on the analytic reduction in Q5.
+
+The scalar function \(\br{v,G(\lambda)v}\) is convex, since every integrand is a nonnegative multiple of \(1/(1-\lambda t)\) with \(|t|\le1\). Its left secant bounds its derivative from below. Thus
+\[
+       0.004\le j_*\,0.052\delta,\qquad
+       0\le n\le6\delta,\qquad  m\le6.5\delta .
+\]
+
+\clearpage
+\subsection{Specifying the readout}
+
+Use the following integers. Put \(A=10^8,\ B=10^{14}\). Ring \(i\) has squared radius \(t_i=a_i/A\), tilted mass \(\beta_i=d_i/B\) and actual probability \(\mu_i=\beta_i\ee^{t_i}/Z_*\) with \(Z_*=\sum_i \beta_i\ee^{t_i}\). On each ring take \(P\) equally spaced angles starting at zero. We test the even counts from 44 through 64. The register size is \(6P\).
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Ring & \(a_i\) & \(d_i\)\\
+\midrule
+1& 11142330 & 45896467394996\\
+2& 59446605 & 41700083077212\\
+3& 149636816 & 11337338207404\\
+4& 288757178 & 1039919745315\\
+5& 491873371 & 26101720281\\
+6& 799143699 & 89854791\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \(J=10\) and the orthogonal vectors \(u_j,w_j\) of Section~\ref{sec:rings}. The mean occupation added is between \(0.99991266473\) and \(0.99991266474\). For \(0\le j\le10\),
+\[
+        0.49999999< v_j/p_j <0.50000001 .
+\]
+These are checks on the specified rational data, independent of how the nodes were chosen.
+
+Put \(q_0=707/1000\). Use eleven Kraus rows from the control to the qubit,
+\begin{equation}\label{eq:kraus}
+        K_j=\ket0\bra{e_j}
+             -q_0\,\frac{\sqrt{p_j}}{v_j}\ket1\bra{w_j}.
+\end{equation}
+Here \(e_j=u_j/\sqrt{p_j}\). Send the residual positive effect to ground with separate auxiliary states. The normalization inequalities guarantee positivity since \(q_0^2=0.499849\). All labels, including the rare ones, are coherent before applying these rows. Identical apparatuses act on the two modes in the bases of~\eqref{eq:pair}.

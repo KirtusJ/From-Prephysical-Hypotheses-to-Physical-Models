@@ -1,0 +1,49 @@
+\section{Losing phase information in the detector}\label{sec:noise}
+
+Fix \(P=64\). Each detector has 384 control labels. A local fault, independently with probability \(x\) at each laboratory, dephases the entire register in the label basis immediately before decoding. Dephasing means erasing all off-diagonal entries and keeping the diagonal probabilities. It can model an unobserved measurement of the displacement label.
+
+The oscillator trace gives the same diagonal probabilities for every input since each conditional displacement is unitary. The faulty channel is therefore a replacement by a fixed state. It also removes correlations with any untouched reference. The replacement is diagonal by rotation symmetry. Its excited probability \(q\) is a decoder property, \emph{not} the false probability \(p\) of the coherent operation. Directly, with the weights of Section~\ref{sec:fixture},
+\[
+ q=\sum_i\mu_i\sum_{j=0}^{10}
+      \frac{q_0^2 p_j\,\beta_i t_i^{j-1}(t_i-r_j)^2}
+           {64\,Z_*\,j!\,v_j^2}.
+\]
+Here the \(j=0\) factor \(t_i^{-1}(t_i-r_0)^2\) is \(t_i\). The diagonal element on a label is computed in the orthonormal basis, accounting for its probability \(\mu_i/64\) inside the norm. The replay gives \(0.02374<q<0.02375\).
+
+Write \(y\) for the excited probability in either fault-free output marginal. Since the number vacuum probability of the local input is at least \(1-n\), its trace norm distance from vacuum is at most \(2\sqrt n\) by purifying and normalizing the vacuum projection. Thus \(0\le y\le p+2\sqrt n<10^{-5}\). Both marginals are diagonal by parity. Combining the four fault alternatives gives
+\begin{equation}\label{eq:noise}
+ \mathcal B(x)=(1-x)^2\mathcal B(0)
+       -2x(1-x)(q+y-2qy)-2x^2q(1-q) .
+\end{equation}
+Both off-diagonal entries in~\eqref{eq:xstate} acquire the same factor \((1-x)^2\), so the overlap criterion still applies, including the diagonal endpoint. As a function of the odds \(x/(1-x)\), \(\mathcal B(x)/(1-x)^2\) is a strictly decreasing quadratic on the nonnegative half-line.
+
+Here \(p<1.33\times10^{-41}\), so~\eqref{eq:margin} gives
+\(
+         0.495\delta<\mathcal B(0)<0.501\delta .
+\)
+The unique loss of entanglement at \(x=x_*\) satisfies
+\begin{equation}\label{eq:fault}
+                         10.4\delta<x_*<10.6\delta .
+\end{equation}
+For the lower end, \((1-x)^2>0.9999\) and the weighted combination \((1-x)(q+y-2qy)+xq(1-q)\) is at most \(0.02376\). Use \(0.9999\cdot0.495>2\cdot10.4\cdot0.02376\). For the upper end the mixed term alone suffices since \(0.501<2\cdot10.6\cdot0.02374\).
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input at \(d=65/8\) & Fault-free \(\mathcal B(0)\) & Critical probability \(x_*\)\\
+\midrule
+Scalar & \((8.249,8.350)\,10^{-14}\) & \((1.733,1.767)\,10^{-12}\)\\
+Electromagnetic & \((1.727,1.749)\,10^{-21}\) & \((3.630,3.701)\,10^{-20}\)\\
+Helicity two & \((5.398,5.464)\,10^{-29}\) & \((1.134,1.157)\,10^{-27}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses one matched pair. Entries are conservative outer brackets. The result quantifies a specific failure of the register, independently of any readout statistics gathered after the two qubits have been made.
+
+\subsection{What the threshold measures}
+
+The threshold is extremely low because even an occasional complete dephasing can produce a count at order \(q\) in an otherwise nearly empty mode. Independent faults at the two sites cost probability of order \(x\), even if a simultaneous two-sided fault is much less likely. Postponing the same dephasing until the label register is discarded would make it irrelevant by no-signalling.
+
+An erasure with a trusted flag, a small random phase per label, a coherent calibration drift, common faults at both sites and a dephasing of the output qubit are different experiments. Equation~\eqref{eq:fault} makes no tolerance claim for them. It gives neither a universal engineering threshold nor a statement about the fault rate of an existing instrument.
+
+\clearpage

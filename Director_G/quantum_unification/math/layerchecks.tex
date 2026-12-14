@@ -1,0 +1,53 @@
+\section{Replay and formal verification}\label{sec:checks}
+
+\subsection{Host arithmetic}
+
+From the directory containing \texttt{Layer.tex}, use Python 3.11 or later with its standard library.
+\begin{verbatim}
+python -IBO checks/layer.py
+python -IBO checks/outer.py
+python -IBO checks/binary.py
+python -IBO guest/check_layer.py
+\end{verbatim}
+The first three accept \texttt{--save} followed by a JSON path. Run \texttt{checks/replay.py} for comparison with the stored results and the other studies. Executed checks raise exceptions even in optimized mode.
+
+\begin{itemize}
+\item \texttt{layer.py} uses the first-crossing tests in \texttt{diamonds.py}, bounds the secant, evaluates the rational factors in~\eqref{eq:alias} and brackets the exponential normalizations. It checks the inputs and arithmetic for all three fields at the eleven angular counts. It uses the analytic estimates on the low-number components.
+\item \texttt{outer.py} constructs the twelve correction coefficients at the three specified radii and checks every overlap through oscillator index 109 for each of three rows. Reversing the sign and omitting the correction both leave an excessive overlap.
+\item \texttt{binary.py} checks the tilted grid weights, the four real blocks of~\eqref{eq:schur} at each accepted and rejected amplitude, the residual probabilities and the resulting margins. The choices of grid spacings and gains followed numerical exploration. These deterministic tests certify particular examples. They do not confer a sampling interpretation or an assertion of optimal finite parameters.
+\end{itemize}
+
+\subsection{A different computation in PCP-OS}
+
+The freestanding C application \texttt{guest/LabelScan.c} ran in the x86-64 UEFI guest. It uses the same six input pairs of integers. It forms directed intervals for moments of \(t/8\) at scale \(10^{17}\), calculates adjacent moment ratios and cancels factorials before computing the fraction \(a_{jl}/p_l\). In detail put
+\(H_k=\sum_i\beta_i(t_i/8)^k\), \(d_j=r_j/8\) and \(s_0=(j+l-1)/2\). Then
+\[
+  g_j=8(H_{j+1}/H_j-d_j),\qquad
+  \frac{a_{jl}}{p_l}
+      =8q_0^2\frac{(H_{s_0+1}-d_j H_{s_0})^2}{H_jH_l g_j^2}.
+\]
+Here \(g_j=v_j/p_j\), so the ratios are well conditioned on the selected data. Each multiplication uses a double-width product and explicit integer division, with guards before the indicated quotients. The application outputs bounds for eleven gains and \(11\times11\times2=242\) returning harmonics. A first arithmetic scale of \(10^{16}\) was too coarse for the chosen width requirement. The final log is from the higher precision run.
+
+The host verifier computes the unscaled Fock expressions in rational arithmetic and checks coverage, interval widths, the angular split, status, expected input rows including the Lean table, and eight deliberate alterations of the recorded evidence. It derives the absolute false counts using the host bounds for the radial normalization and tail. The guest does not evolve a physical detector. It shares the parent computer, definitions and fixtures. Its run offers an implementation comparison, with no independent clock calibration, resource certification or protection from a faulty host.
+
+\subsection{Lean coverage}
+
+The repository gives the pinned Lean 4.19.0 and Mathlib procedure in \texttt{checks/verify\_lean.py}. It compiles the sources in a clean temporary directory and checks the selected declarations' printed dependencies. The main replay compares the resulting receipt to the sources. That comparison does not recompile Lean.
+
+\begin{itemize}
+\item \texttt{OneLayer} proves the energy inequality, residual bound and equality implication for real inner product spaces under the stated row constraints. For the application take the real inner product after choosing the phase of the transition.
+\item \texttt{FinitePort} proves a vector-valued Vandermonde estimate. If the first \(M\) unscaled vector moments \(\sum_i z_i^j v_i\) have norm at most \(\eta\), then
+\[
+    \norm{v_i}\prod_{k\ne i}|z_i-z_k|
+                \le\eta\prod_{k\ne i}(1+|z_k|).
+\]
+In particular the zero-moment result is exact. Apply it to the images of the weighted individual labels. Its deteriorating denominator is why the analytic lower bounds above are needed.
+\item \texttt{PhaseGrid} proves the rank requirement for an arbitrary complex moment table under a quadratic gap and an entrywise perturbation. The continuum estimate of the gap is supplied by Section~\ref{sec:grid}.
+\item \texttt{SquareWeights} verifies the shift of a finite square sum, the logarithmic edge inequality and its telescoping to~\eqref{eq:gridweight} in the first quadrant, using the totalized real logarithm at zero to omit the self term. The Lagrange argument and approximation of the continuous integrals are analytic.
+\item \texttt{LabelGrid} uses kernel reduction on integer formulas for the gain tests, first angular returns, a normalization sum and tail inequalities. In units of \(10^{-60}\) it floors each of eleven unnormalized contributions and allows eleven units for the sum. The host separately evaluates the first two returns and infinite remainder.
+\item \texttt{SmallPair} checks the scalar consequences of the secant, the score and orientation bounds, the two probability regimes and the inequalities in the dephasing test. Its hypotheses include the analytic errors and calibration intervals.
+\end{itemize}
+
+The oscillator representation, distributional estimates, Gram construction, field identification and reduction of the detector to qubits have written proofs. There is no claim that the complete argument, executable environment or an experimental implementation has been formally verified.
+
+\clearpage

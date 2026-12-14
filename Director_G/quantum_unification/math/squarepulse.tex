@@ -1,0 +1,113 @@
+\section{The cost in binary interactions}\label{sec:binary}
+
+Write \(L=\log(1/p_{\rm max})\), where \(p_{\rm max}\) is an allowed false probability. Fix a required amplitude \(0<c<1\). A binary interaction has the two displacement alternatives of Section~\ref{sec:interfere}. All operations on the local detector are free, including allocating extra qubits. Only interactions with the mode are counted.
+
+\lab{Theorem 4.} To attain \(s\ge c,\ p\le\ee^{-L}\), the smallest number of binary interactions is
+\begin{equation}\label{eq:binary}
+                  \log_2(L/\log L)+O_c(1).
+\end{equation}
+The upper construction keeps a conserved set of labels. In fact, for any fixed budget \(N>0\) and any fixed \(q>0\), the same count up to \(O_{N,q}(1)\) permits
+\[
+       p\le\ee^{-L},\qquad \nu\le N,\qquad
+       |s^2-\alpha|+|b-\alpha|=O_{N,q}(L^{-q}).
+\]
+The lower bound is immediate from \(M\le2^k\) and~\eqref{eq:unrestricted}. An equally spaced circle does not in general have an efficient expression as sums of binary choices. For the upper bound we construct a square grid and show it stays accurate for the unusually high polynomial degrees needed to suppress false counts.
+
+\subsection{A bound inside a square grid}
+
+Write \(G_n=\{a+\im b:a,b\in\mathbb Z,\ |a|,|b|\le n\}\). If \(P\) is an analytic polynomial of degree less than \((2n+1)^2\), then
+\begin{equation}\label{eq:grid}
+                 \max_{|z|\le0.71}|P(z)|\le C\max_{w\in G_n}|P(w)|
+ \qquad(n\ge1),
+\end{equation}
+where \(C\) is an absolute constant. Only the central unit square will be needed.
+
+To prove it, let \(\Phi(z)=\prod_{w\in G_n}(z-w)\) and \(D(a,b)=|\Phi'(a+\im b)|\). By symmetry it suffices to treat \(0\le a,b\le n\). For \(a<n\), cancel all common differences between the two grids viewed from adjacent nodes. Only two boundary columns remain,
+\[
+  \log\frac{D(a+1,b)}{D(a,b)}
+    =\frac12\sum_{j=-n}^n\log
+       \frac{(n+a+1)^2+(b-j)^2}{(n-a)^2+(b-j)^2}.
+\]
+The numerator exceeds the denominator by \((2n+1)(2a+1)\), and is at most \(2(2n+1)^2\). Using \(\log x\ge 1-1/x\), the step contributes at least \((2a+1)/4\). Summation on both axes shows
+\begin{equation}\label{eq:gridweight}
+                D(a,b)/D(0,0)\ge\exp((a^2+b^2)/4).
+\end{equation}
+The Lagrange coefficient at zero is
+\[
+ \frac{\Phi(z)}{z\Phi'(0)}=\prod_{\rm orbits}\left(1-\frac{z^4}{w^4}\right)
+\]
+with one representative per quarter-turn orbit off zero. It is uniformly bounded on the stated disk because \(\sum_{w\ne0}|w|^{-4}\) converges on the planar lattice. The other Lagrange coefficients are bounded by this same constant times \((0.71/0.29)\exp(-|w|^2/4)\) by~\eqref{eq:gridweight}. The sum is bounded, proving~\eqref{eq:grid}.
+
+\subsection{Choosing the detector}
+
+Let \(H\) be the smallest power of two with \(H^2\ge32L/\log L\), and put
+\[
+    n=H/8,\qquad m=(2n+1)^2,\qquad
+    R^2=C_0\log L,\qquad h=8R/H .
+\]
+We use large \(L\). Make a symmetric \(H\)-by-\(H\) square of nodes of spacing \(h\), with coordinates \(h(i-(H-1)/2)\) on each axis. Apply binary displacements with alternatives \(\pm h\,2^j/2\) along each axis for \(0\le j<\log_2 H\). A phase depending solely on the chosen bits is undone on the register. Thus \(2\log_2 H\) interactions implement any law on this grid, with the bits held coherent.
+
+Put \(N'=N-L^{-q-2}>0\) and probabilities proportional to \(\exp(-|z|^2/N')\). We use this law only for the asymptotic proof. The constants below are chosen in order. Let \(J=\lceil B\log L\rceil\) with \(B\) large enough that \((J+1)^2\alpha^J=O(L^{-q-4})\). We require high absolute accuracy on finitely many low moments and much weaker control on the remaining analytic directions.
+
+For the grid inner product put
+\[
+ U_j=u_j,\qquad V_j=\bar z u_j,\qquad
+ \mathcal U=\operatorname{span}\{U_0,\ldots,U_{m-1}\},\qquad
+ Z_j=(I-P_{\mathcal U})V_j .
+\]
+Let \(G_U,G_Z\) be the two Gram matrices for \(0\le j\le J\). If
+\begin{equation}\label{eq:gridgram}
+                         G_Z\succeq \gamma^2 G_U ,
+\end{equation}
+there is a contraction \(A\) sending \(Z_j\) to \(-\gamma U_j\), and zero on the orthogonal complement of the span of the \(Z_j\). Indeed~\eqref{eq:gridgram} is precisely the test on all linear combinations, including any relations. Take
+\begin{equation}\label{eq:gridread}
+             W_0=(I-A^\dagger A)^{1/2},\qquad W_1=A .
+\end{equation}
+Then \(W_1 U_l=0,\ W_0 U_l=U_l\) for \(l<m\), and \(W_1t_j=\gamma U_j\) for \(j\le J\). This construction requires neither mutually orthogonal monomials on the grid nor groups of equally spaced angular settings.
+
+\subsection{Estimating the projected Gram matrix}
+
+Here is the approximation detail behind~\eqref{eq:gridgram}. Fix an error exponent \(D_0\) as large as needed after \(B,N,q\). Choose \(C_0\) sufficiently large after \(D_0\). Denote the continuous circular Gaussian of mean occupation \(N'\) by \(\mu_{N'}\). Use a smooth radial cutoff \(\psi(z/R)\) equal to one up to radius \(R\), zero from \(3R/2\), between zero and one. Define
+\[
+ W_j'=V_j-\beta_j U_{j-1},\qquad
+ \beta_j=\frac{\br{U_{j-1},V_j}_{\rm cut}}
+                 {\norm{U_{j-1}}_{\rm cut}^2},\qquad
+ \dd\mu_{\rm cut}=\psi(z/R)\dd\mu_{N'} .
+\]
+At \(j=0\) omit the subtraction. By angular integration \(W_j'\) is orthogonal in this cut measure to \(\ee^{-|z|^2/2}P(z)\) for every analytic polynomial \(P\), without a degree limit.
+
+Write \(\alpha'=N'/(1+N')\) and \(d_j=(1-\alpha')(\alpha')^j\). The following estimates in the grid norm hold uniformly for \(i,j\le J\),
+\begin{align}
+ \nu&=N'+O(L^{-D_0}),\notag\\
+ \br{U_i,U_j}&=d_i\delta_{ij}+O(L^{-D_0}),\qquad
+ \br{W_i',W_j'}=\alpha'd_i\delta_{ij}+O(L^{-D_0}),\notag\\
+       \norm{P_{\mathcal U}W_j'}&=O(L^{-D_0}). \label{eq:gridest}
+\end{align}
+The last bound is the sensitive one. Its projection space grows much faster than \(J\).
+
+\lab{Tails.} Both continuous and discrete contributions outside radius \(R\) cost arbitrarily small inverse powers of \(L\) by increasing \(C_0\). In these comparisons multiply discrete unnormalized sums by \(h^2/(\pi N')\). On the grid there are \(H^2\) terms with \(|z|^2\le32R^2\). For the continuous comparison integrate a Gaussian times a fixed power of \(1+|z|\). This suffices since \(|U_j|\le1\), \(|V_j|\le|z|\). In the cut ratio the uncut denominator is \(d_{j-1}\), bounded below by \(L^{-C_1}\) for a constant \(C_1\) depending only on \(B,N\). The continuous subtraction coefficient differs from \(\sqrt j\,\alpha'\) by an arbitrarily small inverse power. Thus \(|\beta_j|\le 2\sqrt{J+1}\). We can require the same tail accuracy for squared norms, including the extra powers lost on taking square roots.
+
+\lab{Interior.} Test the projection against any \(F(z)=\ee^{-|z|^2/2}P(z)\) of unit grid norm with \(\deg P<m\). Then \(|P|\le L^{C_2}\) at every grid point, since the smallest tilted mass has a polynomial lower bound from \(|z|^2\le32C_0\log L\). For \(|z|\le2R\), center a translated subgrid of half-width \(n\) on the nearest node. It fits in the square for all large \(L\). The target lies within \(h/\sqrt2\) of that center. Equation~\eqref{eq:grid} gives the same polynomial bound up to a constant throughout \(|z|\le2R\). By Cauchy's estimate on circles of radius one, each fixed-order derivative of \(P\) on \(|z|\le3R/2\) is bounded by \(C_k L^{C_2}\). The exponent is independent of the derivative order \(k\). The same reasoning applies to \(z^j/\sqrt{j!}\), since it has modulus at most \(\exp(|z|^2/2)\).
+
+\lab{Quadrature.} For a smooth compactly supported function \(f\), the shifted infinite square sum with cell area \(h^2\) differs from its integral by at most
+\[
+      C_k h^k\sum_{|\beta|=k}\norm{\partial^\beta f}_1,\qquad k>2 .
+\]
+Indeed periodize \(f\) with period \(h\) in both coordinates. Integration by parts in the larger frequency coordinate bounds the nonconstant Fourier coefficients by a summable multiple of \(|l|^{-k}\) for lattice index \(l\ne0\), giving the estimate uniformly in the shift. Our cut sums equal these infinite sums. For the density of \(\br{F,W_j'}_{\rm cut}\) the derivative norms are bounded by \(C_k L^{C_3}\), with \(C_3\) independent of \(k\), by the interior estimates. For fixed \(k\) any powers of \(\log L\) can be bounded by \(C_k L\). Since \(h=O(\log L/\sqrt L)\), choose \(k\) last to give the desired error. The cut integral is zero. Outside the cutoff use Cauchy--Schwarz with \(\norm F=1\) on the grid and the small tail of \(W_j'\).
+
+Applying the same quadrature and tail estimates first to the normalization and mean, and then to the low Gram entries, proves~\eqref{eq:gridest}. For the continuous uncut Gram matrices use~\eqref{eq:variance} and the geometric moments. Taking the supremum over unit \(F\) gives the projection assertion.
+
+\subsection{Counting the pulses}
+
+Since \(Z_j=(I-P_{\mathcal U})W_j'\), equation~\eqref{eq:gridest} gives
+\[
+        \norm{G_Z-\alpha' G_U}_{\op}\le C(J+1)L^{-D_0}.
+\]
+The smallest eigenvalue of \(G_U\) is at least \(\tfrac12\min_{j\le J}d_j\) for \(D_0\) sufficiently large, and the minimum decreases at most polynomially with exponent fixed before \(D_0\). Choose \(D_0\) so that~\eqref{eq:gridgram} holds with \(\gamma^2=\alpha'-L^{-q-1}\), and \(\nu\le N\).
+
+By~\eqref{eq:gridread}, the low contributions to \(s,b\) are \(\gamma\sum_{j\le J}p_j,\gamma^2\sum_{j\le J}p_j\). The shifted moment estimate of Section~\ref{sec:rings} applies using the first two lines of~\eqref{eq:gridest} and the geometric tail. In detail,
+\(\sum_{j\ge J}j p_j=O((J+1)(\alpha')^J+J^2 L^{-D_0})\) by subtracting the known low moments from the mean. This bounds the tails of both sets of squared input components up to a constant, so their cross sum is of the same order by Cauchy--Schwarz. Thus both response errors are \(O(L^{-q})\).
+
+Finally \(m\ge2L/\log L\), while \(\max |z|^2\le32C_0\log L\). The same factorial estimate as~\eqref{eq:poisson} starting at \(m\) gives \(p\le\ee^{-L}\) for sufficiently large \(L\). The construction uses \(2\log_2 H=\log_2(L/\log L)+O(1)\) binary interactions. For a target amplitude strictly below one choose \(N\) with \(\alpha>c^2\). This proves Theorem~4.
+
+The asymptotic design uses very large constants. Its substantive conclusion is that counting binary interactions gives a different answer from counting distinguishable paths, even allowing full interference in the lower bound. Section~\ref{sec:gridtest} tests much smaller grids by direct matrix inequalities.

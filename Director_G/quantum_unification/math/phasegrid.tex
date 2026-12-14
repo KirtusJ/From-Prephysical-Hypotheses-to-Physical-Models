@@ -1,0 +1,52 @@
+\section{The price of approaching the optimum}\label{sec:grid}
+
+Suppose \(p\le\ee^{-L}\) and \(s^2\ge\alpha-\ee^{-K}\) with \(1\le K\le L\). Equations~\eqref{eq:traceR} and~\eqref{eq:chi} imply
+\begin{equation}\label{eq:classical}
+ \abs{\widehat\mu(\xi)-\exp(-N|\xi|^2/4)}
+            \le C_N\exp\left\{\frac{|\xi|^2}8-\frac K4\right\}.
+\end{equation}
+Here and below constants with subscript \(N\) may change. Only frequencies in a growing disk are useful. A rank argument on that disk suffices. We use the trigonometric moment method of Ma, Wu and Yang~\cite{ma}, in a normalization where a single period gives a direct lower bound.
+
+\subsection{How many frequencies can remain independent?}
+
+For a positive integer \(k\) take the \(k^2\) points
+\[
+             \xi_i=i/\sqrt k,\qquad i\in\{0,\ldots,k-1\}^2 .
+\]
+The matrix \(T_{ij}=\widehat\mu(\xi_j-\xi_i)\) has rank at most \(M\) for a law on \(M\) settings, since it is a sum of \(M\) rank-one matrices. Let \(G\) denote the matrix for \(\mu_N\). For every complex vector \(v\),
+\begin{align*}
+ v^*Gv
+ &=\int\Big|\sum_i v_i\ee^{\im \xi_i\cdot w}\Big|^2\dd\mu_N(w)\\
+ &\ge \frac{\ee^{-2\pi^2 k/N}}{\pi N}
+     \int_{[-\pi\sqrt k,\pi\sqrt k]^2}
+                    \Big|\sum_i v_i\ee^{\im \xi_i\cdot w}\Big|^2\dd^2w
+ = \frac{4\pi k}N\ee^{-2\pi^2 k/N}\norm v^2 .
+\end{align*}
+On the other hand \(\norm{T-G}_{\op}\le C_N k^2\exp(k/4-K/4)\) by~\eqref{eq:classical} and the maximum entry bound. Choose \(k=\lfloor c_N K\rfloor\) with \(c_N>0\) small enough that
+\[
+                    c_N(1/4+2\pi^2/N)<1/4 .
+\]
+For large \(K\) the perturbation is smaller than the quadratic lower bound, so \(M\ge k^2\). This proves the \(K^2\) part of~\eqref{eq:joint}. No upper bound on the largest individual displacement has been used.
+
+This argument never estimates a continuous density by an atomic measure in total variation. Such measures are mutually singular even if a detector sees almost no difference between them. The information used is a finite set of Fourier averages. Its size must increase with the required accuracy of the response.
+
+\clearpage
+\subsection{A related approximation problem}
+
+Let \(\rho_N=\int\ket z\bra z\dd\mu_N(z)\), the thermal state with mean occupation \(N\). How many positive-weight coherent states are needed to approximate it to trace norm \(\eps\)? For fixed \(N>0\) the order is \(\log^2(1/\eps)\).
+
+For the lower bound, a mixture within \(\eps\) matches all Weyl expectations within \(\eps\), since the Weyl operators are unitary. Use the grid again, replacing \(\ee^{-K/4}\) by \(\eps\) in~\eqref{eq:classical}. Equivalently, heterodyne detection on a coherent mixture measures a classical Gaussian location mixture with fixed nonzero noise. Measurement contracts trace distance. The multivariate total variation bound of~\cite[Proposition 11]{ma} already gives the requisite lower order for this comparison.
+
+For an upper bound keep the first \(J+1\) thermal populations up to exponentially small errors using the radial rule of Section~\ref{sec:rings}, with any angular count exceeding \(J\). The upper left block is diagonal and uses \(O_N(J^2)\) settings in all. The discarded mass is \(O_N(\ee^{-c_N J})\). For a projection \(P\) losing mass \(u\),
+\begin{equation}\label{eq:gentle}
+           \norm{\rho-P\rho P}_1\le 2\sqrt u .
+\end{equation}
+Indeed purify \(\rho\), project the purification and subtract the two dyads in two steps. Their vector difference has norm \(\sqrt u\). This proves the order by taking \(J\) proportional to \(\log(1/\eps)\). The construction can meet the same mean occupation budget.
+
+\lab{Why ordinary matrix rank would miss a factor.} In number coordinates the thermal populations are \((1-\alpha)\alpha^j\). An arbitrary density matrix of rank at most \(M\) can approximate \(\rho_N\) with trace norm error \(2\alpha^M\), by conditioning on numbers below \(M\). This error is optimal. The support projection of a rank-\(M\) competitor catches at most \(1-\alpha^M\) of the thermal mass, by maximizing its overlap with the decreasing sequence of eigenvalues. Testing that projection and its complement gives the reverse bound.
+
+Thus ordinary rank of order \(\log(1/\eps)\) suffices, while a mixture of coherent states needs order \(\log^2(1/\eps)\). The restriction on the vectors in a decomposition costs a full logarithmic factor. The detector inherits the more restrictive behavior only because near equality in~\eqref{eq:row} constrains the distribution of displacements.
+
+Coherent constellations for approximating Gaussian inputs to communication channels have a substantial literature, including the Cartesian Gauss--Hermite designs in~\cite{lrs}. A positive mixture of projectors is also a different object from a superposition of coherent state vectors as in~\cite{cc}. For the detector, the additional task is to keep the readout almost exactly quiet on vacuum. An approximation to the outgoing oscillator state alone does not solve that problem.
+
+\clearpage

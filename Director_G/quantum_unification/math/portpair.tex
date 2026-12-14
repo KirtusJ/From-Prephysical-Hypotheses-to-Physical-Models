@@ -1,0 +1,73 @@
+\section{Proof of the transfer fraction}\label{sec:upperpair}
+
+\subsection{Expansion with a uniform remainder}
+
+Put \(u=n+\delta/2\), \(T=a_A^\dagger a_A+a_B^\dagger a_B\) and let \(\Pi_0=\ket{00}\bra{00}\). For either state, centered Gaussian factorization, or equivalently differentiation of the normally ordered characteristic function, gives
+\begin{equation}\label{eq:wick}
+ \E (T)_k\le 2^k(2k-1)!!\,u^k,\qquad
+ (T)_k=T(T-1)\cdots(T-k+1).
+\end{equation}
+Expand into \(2^k\) normally ordered words, one for each choice of modes. Each pairing in such a word is bounded by \(u\) per contraction. Project to \(T\le2\). By~\eqref{eq:gentle} and~\eqref{eq:wick} the trace error is \(O(u^{3/2})\). Global number parity eliminates the block between odd and even \(T\).
+
+In the projected state the \(T=2\) diagonal block has trace \(O(u^2)\). The \(T=1\) block has diagonal entries \(n+O(u^2)\) and off-diagonal entry \(\ell+O(u^2)\), since the omitted first moments are bounded by \(\E[T\Io_{T\ge2}]\le\E(T)_2\), using Cauchy--Schwarz also for the mixed moment. The vacuum entry is \(1-2n+O(u^2)\). The entries in column \(00\) at \(11,20,02\) are
+\[
+                  (m,\ell/\sqrt2,\ell/\sqrt2)+O(u^{3/2})
+\]
+for \(\rho_{AB}\), with \(m\) replaced by \(n\) for \(\sigma\). For example
+\[
+ |\rho_{11,00}-m|
+ \le\sqrt{(1-\br{\Pi_0})\br{N_A N_B}},
+ \qquad N_i=a_i^\dagger a_i ,
+\]
+by bounding the expectation of \((I-\Pi_0)a_A a_B\). Use \(a_i^2\) for the other two entries. Thus
+\begin{align}
+ \norm{\rho_{AB}-\Pi_0}_1&=O(u), \label{eq:vacdiff}\\
+ \rho_{AB}-\sigma
+ &=\tfrac\delta2(\ket{11}\bra{00}+\ket{00}\bra{11})
+                               +O_1(u^{3/2}),\label{eq:sub}
+\end{align}
+where \(O_1\) denotes a trace norm bound. All constants here are independent of the channels. Under~\eqref{eq:occupation}, \(u^{3/2}=o(\delta)\).
+
+\subsection{A useful output forces a quiet vacuum response}
+
+After local unitary changes of basis write the qubits' responses to their respective ground states as \(\diag(1-p_i,p_i)\), \(0\le p_i\le1/2\), for \(i=A,B\). Each channel is still admissible. By~\eqref{eq:vacdiff} the actual output \(\omega\) differs in trace norm from this product by at most \(C u\). The same estimate up to a constant holds after partial transpose, by finite dimensionality.
+
+Suppose \(E(\omega)\ge c\delta\) for fixed \(c>0\). Then
+\begin{equation}\label{eq:forced}
+                   p_i=O_c(u^2/\delta),\qquad i=A,B .
+\end{equation}
+To see this for \(i=A\), use the transpose on \(B\) and write the result in blocks according to \(B\). Both diagonal blocks are positive semidefinite because the transpose leaves them unchanged. The upper block is at least \((p_A/2-Cu) I\). The off-diagonal block has norm \(O(u)\). If \(p_A\ge4Cu\), completing the square in the upper component gives a lower bound \(-C' u^2/p_A\) on the whole matrix. The sum of absolute negative eigenvalues is at most four times this magnitude, so \(\log\norm{\omega^\Gamma}_1\le 8C'u^2/p_A\). The other case is covered by \(u\ge\delta/2\). Exchange the laboratories for \(p_B\). This argument also handles arbitrary rotations of the chosen qubit basis.
+
+\subsection{Bounding what survives}
+
+For either local map put \(X=\cE(\ket1\bra0)\). In the row representation its second column is \(O(\sqrt p)\) by Cauchy--Schwarz, and its trace is zero. Choose excited-state phases so that
+\[
+                         X=s\ket1\bra0+O_1(\sqrt p).
+\]
+Apply the two product channels to~\eqref{eq:sub}. The separable image of \(\sigma\) has positive partial transpose and trace one. The leading difference after partial transpose is
+\[
+         \tfrac\delta2 s_A s_B(\ket{10}\bra{01}+\ket{01}\bra{10})
+\]
+up to \(o_1(\delta)\), by~\eqref{eq:forced}. The displayed operator has trace norm \(\delta s_A s_B\). The triangle inequality gives
+\[
+                     E(\omega)\le\delta s_A s_B+o(\delta).
+\]
+Equations~\eqref{eq:forced} and~\eqref{eq:row} bound \(s_A s_B\) by \(\alpha+o(1)\). This proves the upper bound, since any sequence beating it would have a subsequence meeting the positive fraction hypothesis. On such a hypothesis each \(s_i\) is bounded below by a positive constant. Also \(p_i\le C_c(1+D)^2\ee^{-D}\). Equation~\eqref{eq:factorial} forces at least \((1-o(1))D/\log D\) labels in each register.
+
+\subsection{Attaining the bound without selecting trials}
+
+Use the same finite detector on each side, with the construction of Section~\ref{sec:rings} at \(L=D+4\log D,\ K=3\log D\). Thus \(p\le\delta D^{-4}\) and \(|s^2-\alpha|+|b-\alpha|=O(D^{-3})\). Here use its original output basis, adjusting just the excited phase. Define
+\[
+       \ket\Phi=(\ket{00}+\ket{11})/\sqrt2,\qquad
+       \mathcal B(\omega)=2\bra\Phi\omega\ket\Phi-1 .
+\]
+The partial transpose of \(2\ket\Phi\bra\Phi\) is a swap of norm one. Hence \(\norm{\omega^\Gamma}_1\ge1+\mathcal B(\omega)\). Directly from the expansion,
+\begin{equation}\label{eq:bellpass}
+             \mathcal B(\omega)=2s^2m-2bn+
+                    O(p+u\sqrt p+u^{3/2}) .
+\end{equation}
+For clarity, the score is twice the real \(11,00\) coherence minus the two different-bit probabilities. Ground response has excited probability \(p\) and off-diagonal magnitude at most \(\sqrt p\), so its product contributes \(O(p)\). Each single excitation contributes \(-b+O(\sqrt p)\) per unit weight. For \(X\) use its form above, valid without diagonality of the ground response. The \(10,01\) term then has zero leading contribution. The \(20,00\) and \(02,00\) terms involve a single-site traceless operator \(\cE(\ket2\bra0)\) with second column \(O(\sqrt p)\) and a ground response on the other side. Their score per unit coefficient is \(O(\sqrt p)\). These observations give~\eqref{eq:bellpass} also when the local state is squeezed.
+
+Since \(m-n=\delta/2\), the result is \(\mathcal B(\omega)=\alpha\delta+o(\delta)\). Taking the logarithm proves the lower bound of Theorem~3. The finite counts have the claimed leading constant. Qubits can carry the leading signal, while the number of coherent displacements required to write them diverges.
+
+\clearpage

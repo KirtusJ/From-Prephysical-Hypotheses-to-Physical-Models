@@ -1,0 +1,76 @@
+\section{Cancelling false amplitudes on an outer ring}\label{sec:rings}
+
+The purpose of the outer ring is to resolve a conflict. The detector needs a range of radii to approach the best response. At a single radius an angular grid is an efficient way to push false counts out to very high oscillator numbers. We will spend most of the angular resolution at just one extra radius. Its probability mass can be exponentially small in the number of radial moments to be preserved.
+
+\subsection{Orthogonal components of the transition}
+
+Let \(t=|z|^2\) and use a radial measure with uniform phases on each nonzero ring, sampled at more than \(J+1\) equally spaced angles. Denote
+\[
+  p_j=\norm{u_j}^2=\E\frac{\ee^{-t}t^j}{j!},\qquad
+  w_j=\bar z u_j-\sqrt j\,\frac{p_j}{p_{j-1}}u_{j-1},\quad 0\le j\le J .
+\]
+Here and below drop terms with \(j-1\) at \(j=0\). We use laws with \(p_j>0\). The \(u_j\) have angular indices \(j\), and \(w_j\) have indices \(j-1\). Equal indices between the two families occur only for \(u_{j-1},w_j\). Their inner product is zero by construction, since \(\br{u_{j-1},\bar z u_j}=\sqrt{j}\,p_j\). At \(z=0\) the only nonzero entries can have index 0, consistent with the same argument. The two families together are pairwise orthogonal. Write
+\begin{equation}\label{eq:variance}
+           v_j=\norm{w_j}^2=(j+1)p_{j+1}-j\frac{p_j^2}{p_{j-1}} .
+\end{equation}
+For \(\mu_N\) the law of \(t\) is exponential of mean \(N\), giving \(p_j^*=(1-\alpha)\alpha^j\) and \(v_j^*=\alpha p_j^*\).
+
+The decoder sends the unit vectors \(e_j=u_j/\sqrt{p_j}\) and \(w_j/\sqrt{v_j}\) to \(\ket0\ket j\) and \(-\ket1\ket j\), respectively, with the second register an auxiliary output. Send the orthogonal remainder to ground with separate auxiliary states. This is an isometry. Since \(t_j\) equals \(-w_j\) plus a multiple of \(u_{j-1}\), the contribution through \(J\) to the transition amplitude is \(\sum_{j\le J}\sqrt{p_jv_j}\). It approaches \(\sqrt\alpha\) on the Gaussian law. The problem is that \(W_1u_l\) may be nonzero for \(l>J\) as angular indices begin to repeat.
+
+\subsection{A finite radial quadrature}
+
+Here are choices with bounds uniform in a large integer \(J\), with \(N\) fixed. All constants in this construction may depend on \(N\).
+
+\begin{enumerate}
+\item Truncate the exponential radial law at \(BJ\), sending its tail to the origin. Each \(p_j\) changes by at most \(\exp(-BJ/N)\). This does not increase the mean. Reproduce \(t,\ee^{-t}t^j/j!\) for \(0\le j\le J+1\) in expectation by a probability on at most \(J+4\) points of \([0,BJ]\). This follows by the finite-dimensional convex hull theorem. The moment curve is compact, so the mean lies in its convex hull, and an affine dependence removes a point whenever more than \(J+4\) are used.
+\item Put mass \(\gamma=\ee^{-D J}\) at \(t_o=4BJ\). Multiply the preceding law by \(1-\gamma(1+t_o/N)\) and put the residual mass \(\gamma t_o/N\) at zero. For sufficiently large \(J\) these weights are nonnegative. The mean is at most \((1-\gamma(1+t_o/N))N+\gamma t_o\le N\).
+\item Give every inner nonzero ring \(P=\lceil A J\rceil\) angles and the outer ring \(H\ge P\) angles. Use the same zero of phase. The integers \(P,H\) need no common divisor larger than one.
+\end{enumerate}
+
+Choose \(B/N,D>4+2|\log\alpha|\). Changes to each \(p_j\) from the radial operations are bounded by \(\ee^{-BJ/N}+2\gamma(1+t_o/N)\). Dividing by \(p_j^*\) gives exponentially small relative errors through \(J+1\). In~\eqref{eq:variance} the two terms for the reference law are \((j+1)\alpha p_j^*\) and \(j\alpha p_j^*\). Thus even after subtraction the relative errors in \(v_j\) are exponentially small through \(J\). In particular \(v_j>0\).
+
+\subsection{One new harmonic for each unwanted overlap}
+
+Take \(P>2J+3\). For \(J<l<H-1\), let \(o_l\) be the restriction of \(u_l\) to the outer ring normalized to unit norm. Distinct \(l\) in this interval give orthogonal vectors. All are orthogonal to the low \(u_j,w_j\), since their angular indices modulo \(H\) avoid \(-1,0,\ldots,J\). This explains the exclusion of \(H-1\).
+
+Replace \(w_j\) by
+\begin{equation}\label{eq:correction}
+ \wt w_j=w_j-
+       \sum_{J<l<H-1}
+       \frac{\br{u_l,w_j}}{\norm{u_l\Io_{\rm outer}}}\,o_l .
+\end{equation}
+Then \(\br{u_l,\wt w_j}=0\) for \(0\le l<H-1\). For the added indices the overlap in the numerator comes entirely from inner rings, and only when \(l\equiv j-1\pmod P\). Hence the sets of nonzero corrections for different \(j\) are disjoint. This preserves orthogonality of all decoder rows.
+
+Let \(\wt v_j=\norm{\wt w_j}^2\). By Cauchy--Schwarz and the two radial cutoffs,
+\begin{align}
+ 0\le\frac{\wt v_j-v_j}{v_j}
+ &\le\sum_{l\ge P-1}
+       \frac{(BJ)^l/l!}{\gamma\,\ee^{-4BJ}(4BJ)^l/l!}
+ \le \frac43\,\ee^{(D+4B)J}4^{-(P-1)} .\label{eq:costring}
+\end{align}
+The first possible nonzero term has \(l\ge P-1\). Choose \(A>2\) large enough that \(A\log4>D+4B+2\). The sum is now exponentially small even with no upper cutoff on \(H\).
+
+\subsection{Decoder quality and total count}
+
+Use the same isometry with \(\wt w_j/\sqrt{\wt v_j}\) in place of \(w_j/\sqrt{v_j}\). By~\eqref{eq:sum} the contributions for \(j\le J\) are
+\[
+       s_{\le J}=\sum_{j=0}^J\frac{\sqrt{p_j}\,v_j}{\sqrt{\wt v_j}},
+       \qquad b_{\le J}=\sum_{j=0}^J\frac{v_j^2}{\wt v_j}.
+\]
+They differ from \(\sqrt\alpha,\alpha\) by \(O_N(\ee^{-c_N J})\) for some \(c_N>0\). For the first sum the omitted part has modulus bounded by \(\sqrt{\sum_{j>J}p_j}\), exponentially small by the low moment estimates. For the second use \(\norm{t_j}^2\le 2j p_{j-1}+2(j+1)p_{j+1}\). The tail of \(\sum j p_j\) is exponentially small beyond \(J\), since the total mean is at most \(N\) and the low moments match the geometric law. The shift by one costs only a polynomial factor. This also controls the absolute error in \(s^2\) and \(b\).
+
+For \(m=H-1>8BJ\), vacuum excitation satisfies
+\begin{equation}\label{eq:poisson}
+ p\le\sum_{l\ge m}p_l
+      \le 2\frac{(4BJ)^m}{m!}
+      \le 2(4\ee BJ/m)^m .
+\end{equation}
+The first inequality uses the exact zeros in~\eqref{eq:correction}. Choose \(J=\lceil C_N(K+1)\rceil\) with \(C_N\) large so the response errors are at most \(\ee^{-K}\). Take \(m\) a sufficiently large constant times \(J^2+L/\log L\), rounded up. Then \(\log(m/(4\ee BJ))\ge \tfrac12\log m-O_N(1)\), so~\eqref{eq:poisson} is at most \(\ee^{-L}\). The total cost is \(M\le (J+4)P+1+H\), proving~\eqref{eq:joint}.
+
+For \(K=O(\log L)\) one may take \(J\) proportional to \(\log L\) and
+\[
+          m=\left\lceil\frac{L}{\log L-3\log\log L}\right\rceil.
+\]
+Indeed \(\log(m/(4\ee BJ))\ge\log L-2\log\log L-O_N(1)\) for large \(L\). The inner cost \(O_N(J^2)\) is lower order. This proves~\eqref{eq:mmin} and the remaining assertions of Theorem~2.
+
+The construction gives no optimal leading coefficient for the \(K^2\) term. It assumes exact weights, phases and interference. A seldom occupied branch can be critical to the result.

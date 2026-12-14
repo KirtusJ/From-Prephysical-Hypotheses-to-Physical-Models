@@ -1,0 +1,57 @@
+\section{A pair of spacelike laboratories}\label{sec:division}
+
+For the application it is important to specify the input before optimizing the readout. An excellent response on a vacuum-to-one transition can still destroy a weak entangled signal. The excitation probability \(b\) matters as well.
+
+\subsection{The pair and the score}
+
+In the order \(Q_A,P_A,Q_B,P_B\), take a centered Gaussian state \(\rho_{AB}\) with covariance
+\begin{equation}\label{eq:pair}
+ \begin{pmatrix}
+     \lambda I+C & C Z\\
+     C Z & \lambda I+C
+ \end{pmatrix},\qquad
+ C=\diag(c_1,c_2),\quad Z=\diag(1,-1),\quad
+ \lambda=1-\delta\in(0,1).
+\end{equation}
+Use symmetrized covariance, vacuum variance one and \([Q_i,P_i]=2\im\). Require physicality. In the sum and difference coordinates the two single-mode covariances have determinants \(\lambda(\lambda+2c_i)\). Consequently
+\[
+             c_i\ge(\lambda^{-1}-\lambda)/2\ge\delta.
+\]
+With \(\ell=(c_1-c_2)/4\) the number and pair moments are
+\begin{align}
+ n&=\br{a_A^\dagger a_A}=\br{a_B^\dagger a_B}
+    =(c_1+c_2)/4-\delta/2,\notag\\
+ m&=\br{a_A a_B}=n+\delta/2,\quad
+ \br{a_A^\dagger a_B}=\br{a_A^2}=\br{a_B^2}=\ell,\quad |\ell|\le n.
+ \label{eq:pairmom}
+\end{align}
+The logarithmic negativity is \(E(\rho)=\log\norm{\rho^\Gamma}_1\) with partial transpose on one system. For the input it is \(-\log\lambda=\delta+O(\delta^2)\). Indeed after the momentum flip and the same sum and difference transformation the two symplectic eigenvalues are \(\lambda\) and \(\sqrt{(\lambda+2c_1)(\lambda+2c_2)}>1\). Apply the Gaussian formula~\cite{vw}.
+
+Consider a family \(\delta\downarrow0\), write \(D=\log(1/\delta)\), and suppose
+\begin{equation}\label{eq:occupation}
+                         n=O((1+D)\delta).
+\end{equation}
+Use independent local instances of~\eqref{eq:layer}, each with raw budget \(N\), and arbitrary local decoders to one qubit each. There are no shared auxiliaries, communications or trial selection. Each apparatus may depend on the family member. Theorem~3 asserts
+\[
+          \sup E((\cE_A\otimes\cE_B)\rho_{AB})
+                          =(\alpha+o(1))\delta .
+\]
+It also asserts the label count of Section~\ref{sec:bill} with \(L=D\). The vacuum used to calibrate each channel is the number vacuum of its chosen mode. The laboratory input has small, generally nonzero occupation \(n\).
+
+\subsection{Where the pair comes from}
+
+In the previous study~\cite{q5}, two open double cones of radii \(R\) have spatial center distance \(dR\) at equal time, \(d>2\). The input is the Minkowski vacuum of a free, massless real scalar, electromagnetic field strength or helicity-two curvature field in \(3+1\) dimensions. In each lowest angular component one matched canonical pair obeys~\eqref{eq:pair}. With \(h=1,2,3\), respectively, and \(d=r+1/r,\ 0<r<1\), that study gives
+\[
+        \lambda=\tanh(\pi K_{h,1}),\qquad
+        K_{h,1}=a_h d+O(d^{-1}),\qquad
+        n=O(\delta/r).
+\]
+Here \(a_h\) is the first positive \(a\) such that the operator on \(L^2(0,a)\) with kernel \(2I_{2h-1}(4\sqrt{xy})\) has norm one. To six decimals \(2\pi a_h\) is \(3.777491,6.018830,8.212511\). Thus \(D=2\pi a_h d-\log2+O(d^{-1})\). One needs asymptotically at least \(2\pi a_h d/\log d\) coherent settings per laboratory to keep a fixed positive fraction in one pair, in the sense of a lower limit on the ratio.
+
+The field calculation enters only through the specified inputs and the numerical threshold test below. The oscillator proof does not assume the mode is isolated by passive hardware. The optimized pair depends on the geometry. A different extraction using other modes jointly is outside the upper bound.
+
+\subsection{A comparison with exactly the same local states}
+
+Set \(\lambda'=1,\ C'=C-\delta I\) in~\eqref{eq:pair}. The new covariance has exactly the same local blocks. Since \(C'\succeq0\), a classical centered Gaussian displacement with quadrature covariance \(C'\) on the first vacuum and its \(Z\)-reflection on the second produces the new state \(\sigma\). It is separable. The only change in~\eqref{eq:pairmom} is \(m\mapsto m-\delta/2=n\). The next proof tracks this small difference without treating the larger local noise as entanglement.
+
+\clearpage

@@ -50,7 +50,13 @@ modules={
 'ConeBound':'recurrence halving budget pressure',
 'ConeRayleigh':'pair schur gap_lt low high four',
 'GaussianOrder':'positive_step exp_one exp_gram price kernel_ratio',
-'PairedEvidence':'tensor wins filter_product fidelity filter_corners success mgf'}
+'PairedEvidence':'tensor wins filter_product fidelity filter_corners success mgf',
+'OneLayer':'response leakage residual exact_ceiling rigidity',
+'SmallPair':'occupation bounds oriented positive negative survives erased',
+'LabelGrid':'normalizations first_three last_eight normalization_sum beyond',
+'PhaseGrid':'vanishing perturb count',
+'FinitePort':'recurrence propagated selected rigid',
+'SquareWeights':'shift edge step axis growth'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

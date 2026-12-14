@@ -39,3 +39,9 @@ P3, P8 and P12 still require a common dynamics. A field may have suitable correl
 P3, P6 and P10 have a quantitative example of how a stipulated spacetime geometry and set of local observables constrain a finite record. The [two-cone calculation](math/fold.tex) needs a vacuum, the free massless observable net and precise causal boundaries. The [best score](math/coneanswer.tex) optimizes over arbitrary local channels. A prescribed normalization such as Newton's constant can be absorbed into ideal field smearing. Actual apparatus cannot be assumed to have this freedom.
 
 P11 needs a measurement model with finite stress and energy, a specified preparation count and alternatives that could be rejected. The [count bounds](math/evidence.tex) concern independent vacuum pairs and specified test access. P7, P8 and P12 remain open even if the mathematical model is accepted. There is still no dynamics deriving clocks and detectors together with a curved geometry and its quantum matter.
+
+## Q6 • Controls that can write the record
+
+The [interaction count](math/squarepulse.tex) is a conditional advance on specifying an intervention and its memory. A finite control can encode the calculated fraction in one qubit. The argument treats normalized modes and exact detector amplitudes as available. It does not derive the modes, the accuracy of the control, an independent clock or probabilities. The [failure example](math/layernoise.tex) makes the accuracy issue material.
+
+For P11, a modal energy must be translated into a cost in physical time and space. Identify the currents implementing the required displacements and the stress that carries them. A proof in a free-field representation alone leaves P7, P8 and P12 open.
