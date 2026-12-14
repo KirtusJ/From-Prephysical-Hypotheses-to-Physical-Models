@@ -82,7 +82,12 @@ modules={
 'WaveProduct':'move_box product_jet diagonal split low_cos low_sin cross',
 'PairPlane':'det virtual differentials total_zero degrees',
 'LimitStencil':'annihilator reduce collapse',
-'PulseCopies':'off_diagonal independent advantage testing gaussian'}
+'PulseCopies':'off_diagonal independent advantage testing gaussian',
+'SignDimension':'small_volume choose_scales halfstep zero_dimension',
+'WidthBudget':'tails step forward power_gap tail_step backward',
+'SignInverse':'stabilize branches reach signed_digit',
+'SignResolution':'ordered_cost sublinear three_patch error_budget',
+'TimeWaves':'pass van lower diagonal distribute top independent'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

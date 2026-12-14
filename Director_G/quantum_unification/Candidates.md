@@ -84,3 +84,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Construction.** [One terminal reference](math/multiplex.tex) and a finite list of real tests encode moments. The outputs are simultaneous correlations. Reading cost counts real expectations. Run cost counts independent preparations. The classical [stress-carrying version](math/stressprobe.tex) has a constrained initial slice and a different preparation. It can use the same tests.
 
 **Challenge.** A nonsingular local derivative can coexist with [two distinct histories giving the same data](math/pulsefold.tex). An altered two-pulse polynomial passes most grid points yet loses rank for coincident first positions. The full construction uses global separation as well as derivative rank. Neither estimate is uniform over preparations or collapsing centers. An unknown preparation capable of reproducing different responses under a fixed measurement design would challenge the interpretation, even if it kept its initial stress fixed.
+
+## Q8.C • Stipulated real scalar magnitude
+
+**Given.** A smooth real function on a compact flat domain, all derivatives bounded by one sequence, one prescribed squared magnitude, finitely many stable observations. The physical example is zero initial displacement of a canonical massless scalar with fixed squared normal velocity. The mathematics does not infer the field law from that energy.
+
+**Allowed variation.** Signs on independent components, with no probability assigned a priori. A mechanism capable of choosing even infinitely many signs with a specified joint law is a substantive extra hypothesis. For an instrument with sufficiently independent linear response, one common profile can deliver a ball if the derivative criterion permits. Different settings require a joint rank calculation when a single input must serve across them.
+
+**Diagnostic.** Zero upper box dimension can coexist with full Assouad dimension and exact finite symbol emulation after amplification. A profile of a single real component cannot be replaced silently by a two-component field of fixed length. A rotation of the latter can supply a continuous family even for a constant magnitude. Keeping the subsequent gravitational signal fixed remains a separate test.

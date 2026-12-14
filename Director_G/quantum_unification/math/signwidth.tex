@@ -1,0 +1,59 @@
+\section{Why the two tests agree}\label{sec:width}
+
+We prove the precise relation for \(M_j^{1/j}\to\infty\), including \(R=\infty\) on the divergent side:
+\begin{equation}\label{eq:costeq}
+     \sum_{j\ge1}(j/m_j)^d<\infty
+           \quad\Longleftrightarrow\quad
+     \sum_{n\ge1}R(n\log 2)^d<\infty .
+\end{equation}
+The implication from right to left is already forced by two constructions. Mark every order for one coordinate in Section~\ref{sec:attain}. This gives an interval under a stable reading, contradicting Section~\ref{sec:root} if the left side diverges. Neither section used \eqref{eq:costeq}.
+
+\turn{A smaller sequence with controlled growth}
+For the other direction define
+\[
+  \nu_n=\min_{1\le i\le n}m_i(n/i)^3,\qquad
+  D_0=1,\quad D_n=\prod_{j=1}^n\nu_j,\qquad
+  v_n=n/\nu_n.
+\]
+The \(\nu_n\) are nondecreasing since each old candidate increases and the new \(m_n\) is at least \(m_{n-1}\). Also \(\nu_n\le m_n\), so \(D_n\le m_n^n\le M_n\). For \(j\le n\) we have \(\nu_n/\nu_j\le(n/j)^3\) by retaining a minimizer at \(j\).
+
+Put \(v_0=0\) and \(x=(n-1)/n\). Directly from the minimum,
+\[
+        v_n=\max\{b_n,x^2 v_{n-1}\},\qquad
+        v_{n-1}\ge x b_n .
+\]
+We claim
+\begin{equation}\label{eq:widthstep}
+   (n+1)v_n^d\le(n-1)v_{n-1}^d+(d+2)b_n^d .
+\end{equation}
+For the second entry of the maximum use \((n+1)x^{2d}\le n-1\). For the first, \((n-1)v_{n-1}^d\ge nx^{d+1}b_n^d\ge(n-1-d)b_n^d\) by Bernoulli's inequality. This proves the claim.
+
+\clearpage
+\turn{Summing the cost of the tails}
+Sum \eqref{eq:widthstep} through a finite cutoff. Dropping a nonnegative endpoint leaves \(\sum v_n^d\le(d+2)\sum b_n^d\) with the same cutoff. Now set \(T_n=\sum_{j=n}^N1/\nu_j\), \(T_{N+1}=0\). We have
+\[
+  2n(T_n^d-T_{n+1}^d)
+         \le 2d v_n T_n^{d-1}
+         \le T_n^d+(2d v_n)^d .
+\]
+The second inequality follows by comparing \(2d v_n\) with \(T_n\). Summing in \(n\) gives
+\[
+             \sum_{n=1}^N T_n^d\le (2d)^d\sum_{n=1}^N v_n^d .
+\]
+Monotone convergence proves the infinite version, so we may now use \(T_n\) for the infinite tails. In particular each tail is finite.
+
+\paragraph{Returning to \(M\).}
+Put subscripts on \(\Omega,U,R\) to specify the sequence. Since \(D_j\le M_j\),
+\[
+      \Omega_D\ge\Omega_M,\qquad U_D\le U_M,\qquad R_D\ge R_M .
+\]
+Using the controlled ratios gives
+\[
+          \Omega_D(\nu_n)
+                  \le 3\sum_{j=1}^n\log(n/j)\le 3n.
+\]
+Thus \(U_D(3n)\ge\nu_n\). Equation~\eqref{eq:R} applied to \(D\) bounds \(R_M(3n)\le R_D(3n)\le v_n+T_{n+1}\). These upper bounds have summable \(d\)-th powers. Monotonicity transfers convergence from spacing \(3\) to spacing \(\log2\), since each interval of length \(3\) contains a bounded number of those sample points. This completes \eqref{eq:costeq} and Theorem~1.
+
+The auxiliary exponent \(3\) is used to make the summation elementary. It is independent of the spatial dimension and has no physical significance.
+
+\clearpage

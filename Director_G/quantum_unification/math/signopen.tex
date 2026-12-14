@@ -1,0 +1,67 @@
+\section{A common profile for nonlinear instruments}\label{sec:open}
+
+Assume \(\sum_{n\ge1}R(n\log2)^d<\infty\). Let \(s\) vary over a compact metric space \(S\), and let \(F_s\) be maps to \(\RR^m\) on a common \(C^r\) neighborhood of zero, \(r\) finite. Subtract \(F_s(0)\). Assume joint continuity, continuous differentiability in the input and
+\begin{equation}\label{eq:kernels}
+       DF_s(v)h=\int_{\tor}g_s(v,x)h(x)\dd x,\qquad
+       \sup_{s,x}|g_s(v,x)-g_s(0,x)|_\infty\longrightarrow0
+\end{equation}
+as \(\|v\|_{C^r}\to0\). Here \(g_s(0,x)\) is jointly continuous in \(s,x\). Assume its values on a prescribed open patch span \(\RR^m\) for each \(s\). The assumption controls small localized inputs in proportion to \emph{mass}. A bound only in the \(C^r\) operator norm at zero need not give \eqref{eq:kernels}.
+
+\clm{Theorem 8. A uniform ball and a measurable choice}
+There is one admissible nonnegative \(p\), supported in the patch, and a radius \(b>0\) such that
+\[
+          [-b,b]^m\subset F_s(\Ss_p)
+                    \qquad\text{for every }s\in S.
+\]
+A choice \(q(s,y)\in\Ss_p\) attaining \(y\) can be made jointly Borel measurable. All the inputs can be made arbitrarily small in any prescribed finite collection of smooth norms, at the expense of radius.
+
+\paragraph{The quantifiers.}
+The magnitude is common. Signs can depend on the requested vector and the instrument. If several settings must use the \emph{same} signs, concatenate their outputs before applying the theorem and check the joint rank. Surjectivity for each setting separately would be insufficient. There can be no continuous choice on a nontrivial ball by Lemma~3.
+
+\clearpage
+\turn{Step 1. Select finitely many locations}
+For each \(s\) choose \(m\) points giving independent columns. This persists on an open neighborhood of \(s\). Compactness gives a finite union of distinct points \(x_1,\ldots,x_J\) whose column matrix
+\[
+               A_s=[g_s(0,x_1)\ \cdots\ g_s(0,x_J)]
+\]
+has full row rank for all \(s\). The right inverse \(B_s=A_s^T(A_s A_s^T)^{-1}\) is continuous. Use induced supremum norms and choose \(\beta>0\) with \(\beta\sup_s\|B_s\|\le1\).
+
+\turn{Step 2. Give each location a small adjustable mass}
+Choose an integer \(L\) and a tolerance \(\delta>0\) with
+\[
+              \sup_s\|A_s\|/L+J\delta\le\beta/2 .
+\]
+Take disjoint small neighborhoods of the \(x_i\) so that on neighborhood \(i\), for every sufficiently small partial sum \(v\),
+\[
+                       |g_s(v,x)-g_s(0,x_i)|_\infty\le\delta
+\]
+uniformly in \(s\). This follows from \eqref{eq:kernels} and compactness.
+
+At level \(n\ge0\) use \(L\) disjoint bumps at each location, each with mass \(t_n/L\), \(t_n=\lambda 2^{-n}\). All supports are disjoint across levels and locations. Apply Lemma~7 first at masses \(2^{-n}\) with finitely many copies per level, then multiply by \(\lambda/L\). The packing is fixed before reducing \(\lambda>0\). The sum of all the positive bumps is the desired \(p\). Take \(\lambda\) so small that every partial sum with coefficients in \([-1,1]\) stays in the chosen neighborhood of zero.
+
+By using signs, the possible net masses at one location at level \(n\) are \(t_n\) times the grid \(-1,-1+2/L,\ldots,1\). Any coefficient in \([-1,1]\) is within \(1/L\) of a grid point.
+
+\clearpage
+\turn{Step 3. Correct the residual}
+Start with \(v_0=0\). For a target \(|y|_\infty\le\beta\lambda\), maintain
+\[
+                |y-F_s(v_n)|_\infty\le\beta t_n .
+\]
+The vector \(z=B_s(y-F_s(v_n))/t_n\) lies in \([-1,1]^J\). Round componentwise to the grid, obtaining \(z'\). Use the corresponding signs at this level and call their sum \(h_n\). Set \(v_{n+1}=v_n+h_n\). The integral of \(h_n\) in neighborhood \(i\) is \(t_nz'_i\), and its absolute integral is \(t_n\). Integrating \eqref{eq:kernels} on the segment from \(v_n\) to \(v_{n+1}\) gives
+\[
+  |F_s(v_{n+1})-F_s(v_n)-t_n A_s z'|_\infty
+                       \le J\delta t_n .
+\]
+Since \(t_n A_s z=y-F_s(v_n)\), the new residual is at most
+\[
+             t_n(\|A_s\|/L+J\delta)\le\beta t_{n+1}.
+\]
+No sign from an earlier level is changed.
+
+\paragraph{Passage to the limit.}
+The partial sums converge smoothly by Lemma~7. Every bump has a sign in the limit. Disjoint support gives \(q^2=p^2\), including the accumulation set. Continuity gives \(F_s(q)=y\). Choose a fixed rounding convention at ties and the positive signs first at each location. Every finite step is Borel in \(s,y\), hence so is the limit in the metrizable smooth topology. This proves Theorem~8 with \(b=\beta\lambda\).
+
+\paragraph{Linear readings.}
+For linearly independent continuous weights, the columns of their value vector span on the full domain. Otherwise a nonzero linear combination vanishes identically. The singleton parameter case therefore supplies the promised linear instruments. Section~\ref{sec:width} verifies the convergence hypothesis directly from \(S_d\).
+
+\clearpage

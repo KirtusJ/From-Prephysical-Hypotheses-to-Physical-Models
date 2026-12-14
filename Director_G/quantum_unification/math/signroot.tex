@@ -1,0 +1,45 @@
+\section{A direct proof of the zero bound}\label{sec:root}
+
+The weights in \eqref{eq:bounds} may jump between orders. A large derivative allowance at order \(j\) is of little help if later orders are tightly constrained. We record the interpolation used to handle this.
+
+\clm{Lemma 4. Bounded lines}
+Suppose \(|f|\le L\), \(|f^{(k)}|\le LD^k\) on the entire real line, with \(L,D>0\). For \(1\le j\le k\),
+\[
+                 |f^{(j)}|\le 2L(\ee^2 D)^j .
+\]
+The estimate is uniform in both orders.
+
+\paragraph{Proof.}
+Center at zero and take \(a=k/(\ee D)\). The degree \(k-1\) Taylor polynomial \(P\) of \(f(az)\) has supremum at most \(2L\) on \([-1,1]\), since \(k!\ge(k/\ee)^k\). For \(|w|\ge1\) the function
+\[
+               w^{-k}P\big((w+w^{-1})/2\big)
+\]
+is holomorphic up to infinity and bounded by \(2L\) on the unit circle. For any \(z\) one can choose a root of \(w+w^{-1}=2z\) with \(1\le |w|\le |z|+\sqrt{1+|z|^2}\le \ee^{|z|}\). Thus \(|P(z)|\le2L\ee^{k|z|}\). Cauchy's estimate on radius \(j/k\), followed by \(j!\le j^j\), gives the assertion for \(j<k\). The last order was given.
+
+\turn{Application to the field}
+Lift a unit speed line through any point of the torus. Its order \(k\) derivative is bounded by \(C B^k M_k\), \(B=\sqrt d A\), by the multinomial theorem. Apply the lemma with \(D=B M_k^{1/k}\) and take the infimum over \(k\ge j\). On every such line
+\begin{equation}\label{eq:line}
+              |f^{(j)}|\le 2C(\ee^2 Bm_j)^j.
+\end{equation}
+
+\clearpage
+\turn{A Taylor cover}
+If the roots of \(M\) do not tend to infinity, the \(m_j\) are bounded. Taylor expansion from any flat point then vanishes identically along every line, by \eqref{eq:line} and factorial decay of the remainder. This proves the exceptional assertion in Section~\ref{sec:problem}. It includes zero infima.
+
+Otherwise all \(m_j>0\). Assume there is a nonempty flat set. At any point of a component beyond the first \(j\), take a shortest segment from that set. The Taylor polynomial of order \(j-1\) vanishes at the initial end. Its remainder at the other end obeys
+\[
+       |p(x)|\le 2C\frac{(\ee^2 Bm_j\rho_{j+1})^j}{j!}
+                    \le 2C\left(\ee^3 B\frac{\rho_{j+1}}{b_j}\right)^j .
+\]
+Within each of the \(2^j\) sign classes, \eqref{eq:stable} and the unit volume now bound the diameter of the readings by
+\begin{equation}\label{eq:taylor}
+          4CD\left(\ee^3 B\frac{\rho_{j+1}}{b_j}\right)^j.
+\end{equation}
+
+\paragraph{End of the divergent case.}
+Fix \(a>0\). When \(S_d=\infty\), the factor in parentheses tends to zero on a subsequence by Section~\ref{sec:components}. The sum of the \(a\)-th powers of the covering diameters is at most \(2^j\) times the \(a\)-th power of \eqref{eq:taylor}. It tends to zero on that subsequence, with diameters tending to zero. Thus every positive-dimensional Hausdorff measure vanishes.
+
+\paragraph{Stability needed here.}
+This part still works with a fixed positive Hölder exponent in \eqref{eq:stable}. It also works for Lipschitz dependence in any fixed \(C^r\) norm using finite-order interpolation and a uniform bound at order \(2r+2\) for \(q-q'\). Apply Lemma~4 to the difference along lines, then polarize. The sharper precision theorem below uses \eqref{eq:stable} as written.
+
+\clearpage

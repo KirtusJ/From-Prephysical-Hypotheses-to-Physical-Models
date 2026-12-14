@@ -1,0 +1,60 @@
+\section{Full local detail with zero average}\label{sec:windows}
+
+A record of \(n\) nearly useless digits could be followed by a long run of useful ones. Does this require making a new profile for each run? The answer is no, even for the nonlinear devices above.
+
+\clm{Theorem 9. Sparse blocks of fine structure}
+Assume just \(R(t)<\infty\) and the instrument hypotheses of Section~\ref{sec:open}. Let integer blocks \([n_i,n_i+k_i)\) be ordered and disjoint, \(k_i\to\infty\). Suppose
+\begin{equation}\label{eq:blocks}
+ \sum_i k_i R(n_i\log 2)^d<\infty,\qquad
+                  \sum_{j\le i}k_j=o(n_i).
+\end{equation}
+Such blocks always exist, since \(R(t)\to0\). One profile gives zero upper box dimension for each \(E_{p,s}=F_s(\Ss_p)\), yet the following property holds for all \(s\). Set \(t_i=\lambda 2^{-n_i}\) for a fixed small \(\lambda>0\). For every \(y\in E_{p,s}\), within distance \(C_3t_i\) of \(y\) there is a set of readings approximating every point of a cube of radius \(\beta t_i\) to error \(\beta t_i 2^{-k_i}\). Constants are independent of \(s,i,y\).
+
+\paragraph{Proof.}
+Take the construction of Theorem~8, retaining only layers in the blocks. The first condition in \eqref{eq:blocks} permits the packing. For a given preparation freeze all signs outside block \(i\), zero out that block and call the result \(v\). Apply the correction step starting at \(v\) for exactly \(k_i\) layers, targeting the cube about \(F_s(v)\). The same estimates apply there. Restoring the signs makes a complete input. Comparing any two fillings costs at most \(4Jt_i\) in \(L^1\), hence \(C_3t_i\) in readings by the uniform bound in \eqref{eq:kernels}. This proves the local assertion.
+
+\clearpage
+\paragraph{Whole-set and local dimensions.}
+Through order \(n\) the number of signs used is \(o(n)\) by the second condition. The uncounted tail changes readings by at most \(C_4 2^{-n}\). Thus the upper box dimension is zero.
+
+In contrast the Assouad dimension is \(m\). It is the infimum of the exponents \(\gamma\) for which every portion of the set in a ball of radius \(b\) can be covered by \(O((b/a)^\gamma)\) balls of radius \(0<a<b\), uniformly at small scales~\cite{assouad}. Indeed take \(b=C_3t_i\), \(a=\beta t_i2^{-k_i}\), enlarging \(C_3\) if needed. An \(a\)-cover of that portion, expanded to radius \(2a\), covers the target cube, requiring at least \(2^{m(k_i-1)}\) balls by volume. No exponent below \(m\) works. The ambient space supplies the upper bound.
+
+\turn{A fixed center for a prescribed joint measurement}
+For one fixed instrument with \(F(0)=0\), we can arrange that the approximated cubes all contain a cube centered at zero of radius \(\beta t_i/2\). Its \(m\) channels may already include a list of settings. We now allow the magnitude profile to depend on this preselected instrument. It will be the same at all precisions.
+
+Choose \(L\) even and make \(2J\delta\le\beta/2\) in Step 2. Reserve \(m\) further disjoint small sites with independent columns by perturbing a full-rank subset of the original locations slightly, then shrinking the neighborhoods. Place there nonnegative smooth bumps \(a_j\) of mass one satisfying \eqref{eq:bounds}, using Lemma~7 and rescaling. Take the sites so small that the matrix of columns \(DF(0)a_j\) is invertible.
+
+\clearpage
+\turn{Balancing the background}
+Fix a baseline with half the signs positive at each occupied level and site. Write it as \(\lambda v_*\), with \(v_*\) independent of \(\lambda\). The finite-dimensional implicit function theorem applied at \((0,0)\) gives \(z_j(\lambda)=O(\lambda)\) such that
+\[
+           F\left(\lambda v_*+\sum_j z_j(\lambda)a_j\right)=0 .
+\]
+Add \(\sum_j|z_j(\lambda)|a_j\) to the magnitude and keep their baseline signs fixed for this construction. Choose \(\lambda>0\) sufficiently small for the same derivative estimates throughout. The extra finite signs do not affect the zero box dimension.
+
+When all signs are at baseline, removing block \(i\) changes the reading by at most \(2J\delta t_i\). To see this, integrate the derivative along the removal segment. At each location its constant column integrates to zero by exact mass balance in the block. The remaining columns cost at most \(\delta\) times the total absolute mass, at most \(2Jt_i\). This proves the centered assertion. The small correction bumps handle the nonlinear offset once for all blocks.
+
+\turn{How long can the useful stretches be?}
+For Gevrey \(1<s\le1+1/d\) put \(\alpha=d(s-1)\). A cube approximated as in Theorem~9 forces
+\[
+        m k_i-O(1)\le \HH(n_i+k_i+O(1))=o((n_i+k_i)^\alpha)
+\]
+by the volume comparison and \eqref{eq:powercost}. Hence \(k_i=o(n_i^\alpha)\), including at \(\alpha=1\). Conversely any prescribed integer \(k(n)\to\infty\) of this smaller order can be attained along a subsequence. Choose \(n_i\) successively so large that \(k(n_i)n_i^{-\alpha}\le2^{-i}\), all earlier lengths sum to at most \(2^{-i}n_i\) and the blocks are disjoint. These choices give \eqref{eq:blocks}. This is a subsequence assertion. The average information gained per doubling still tends to zero.
+
+\clearpage
+\clm{Corollary 10. A digitized law can agree exactly}
+For the centered construction, rescale the readings by
+\[
+                         L_i=\frac{4k_i}{\beta t_i}.
+\]
+In these units every point of \([-2k_i,2k_i]^m\) can be approximated to error \(4k_i2^{-k_i}\). Consider a digitizer with coordinatewise bins, with finite thresholds from \(-k_i\) to \(k_i\), gaps at least \(16k_i2^{-k_i}\), and two outer overflow bins per coordinate. For all sufficiently large \(i\), every joint bin has a representative attained by \(L_iF(q)\) for the same fixed profile.
+
+\paragraph{Proof.}
+Target the midpoint for each bounded coordinate bin and \(\pm3k_i/2\) for the unbounded ones. The stated error stays strictly within all the chosen bins. Choose one attained preparation for each joint symbol. Any law on the finite symbols can now be realized exactly by randomizing over these preparations. If multiple settings were stacked in the vector, drawing once before the setting choice also gives the prescribed marginals. This requires a consistent joint distribution on the requested symbols.
+
+\paragraph{What can still disagree.}
+The preparation law may change with \(i\). Multiplication by \(L_i\) is a known gain here, and one must justify any physical reading of that gain. The undigitized law at each \(i\) lives on a set of box dimension zero, even after rescaling. Its total variation distance from a law with a density remains one. A fixed list of digital outcomes, however finely resolved, is a different observation.
+
+These facts coexist even for classes in which \emph{every} admissible profile has zero-dimensional analog readings. They show why ideal analog separation alone supplies little guidance on the resolution needed for a uniform physical test.
+
+\clearpage

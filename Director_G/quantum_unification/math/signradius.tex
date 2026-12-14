@@ -1,0 +1,51 @@
+\section{The cost of a visible amplitude}\label{sec:radius}
+
+Assume \(M_j^{1/j}\to\infty\) from now on. Join the points \((j,\log M_j)\) by their lower convex hull, and write \(\log L_j\) for its height at the integers. Starting at order zero, each next vertex can be taken as the last index of minimum slope from the current one. The minimum is attained since \(\log M_j/j\to\infty\). Successive slopes increase, and every intermediate point lies above its chord. This constructs the hull and shows that its slopes tend to infinity.
+
+\paragraph{The field respects the hull.}
+Let \(a<j<k\) lie between consecutive vertices \(a,k\). Apply Lemma~4 to the derivative of order \(a\) along a lifted line, using order \(k-a\) and
+\[
+    L=C B^a M_a,\qquad
+    D=B(M_k/M_a)^{1/(k-a)} .
+\]
+We get \(|f^{(j)}|\le2C(\ee^2 B)^j L_j\). At vertices this follows directly. Dividing the function by \(2C\) and rescaling its variable by \(1/(\ee^2 B)\) gives a function \(g\) with \(|g^{(j)}|\le L_j\) for all \(j\).
+
+\turn{Three equivalent descriptions of the cost}
+Set \(\mu_j=L_j/L_{j-1}\) for \(j\ge1\). These ratios increase weakly to infinity. A supporting line touches a vertex, so replacing \(M\) by \(L\) leaves \(\Omega\) unchanged. Maximizing term by term gives
+\[
+  \Omega(u)=\sum_{j\ge1}\log_+(u/\mu_j),\qquad
+  \log_+v=\max(0,\log v).
+\]
+At \(u=U(t)\) put \(k=\#\{j:\mu_j\le u\}\ge1\). Then \(L_k=u^k\ee^{-t}\). Changing variables \(z=\Omega(v)\) in \eqref{eq:omega} and integrating the nonnegative terms gives
+\begin{equation}\label{eq:R}
+       R(t)=\int_u^\infty\frac{\#\{j:\mu_j\le v\}}{v^2}\dd v
+         =\frac{k}{u}+\sum_{j>k}\frac1{\mu_j}.
+\end{equation}
+In particular, finiteness at one positive level implies finiteness at every positive level.
+
+\clearpage
+\clm{Lemma 5. Visibility requires space}
+If \(g\) is flat at zero, \(|g^{(j)}|\le L_j\) on \([0,r]\), and \(|g(r)|\ge \ee^{-t}\), \(t>0\), then \(R(t)\le 3\ee r\).
+
+\paragraph{Derivative levels.}
+Use Bang's inequality in the form of Nazarov, Sodin and Volberg~\cite{bang}. Define the continuous function
+\[
+          B_g(x)=\max_{j\ge0}\frac{|g^{(j)}(x)|}{\ee^j L_j}.
+\]
+Continuity follows from the uniform tail bound \(\ee^{-j}\). For any positive integer \(l\) and any two points in the interval,
+\begin{equation}\label{eq:bang}
+ B_g(x+h)\le\max\{B_g(x),\ee^{-l}\}\exp(\ee\mu_l|h|).
+\end{equation}
+Indeed, for \(j<l\), expand the derivative of order \(j\) to the remainder of order \(l-j\). Use \(L_{j+a}/L_j\le\mu_l^a\) up to that order, bounding the remainder with \(L_l\). Summing the exponential series gives \eqref{eq:bang}. The higher orders are already small. In rising from zero to \(\ee^{-b}\) for an integer \(b\ge0\), the successive first crossings of \(\ee^{-l},\ee^{1-l}\), \(l>b\), therefore require total length at least \(\sum_{l>b}1/(\ee\mu_l)\).
+
+\paragraph{Finding the right level.}
+Use \(k,u\) from \eqref{eq:R}. Flat Taylor expansion forces, somewhere on the segment,
+\[
+  \frac{|g^{(k)}|}{\ee^k L_k}
+     \ge\frac{k!\ee^{-t}}{\ee^k L_k r^k}
+     \ge\left(\frac{k}{\ee^2 r u}\right)^k
+     \ge\exp(-\ee r u).
+\]
+The last step minimizes \(x\log(x/(\ee^2 r u))\) over \(x>0\). Also \(k!\le(ru)^k\) by the derivative bound, so \(k\le\ee r u\). Take \(b=\lceil\ee r u\rceil\). Since \(1\le k\le b\le2\ee r u\), the first \(b\) terms in \(\sum_j1/\max(u,\mu_j)\) cost at most \(2\ee r\). The remaining terms cost at most \(\ee r\) by the crossings. Apply the crossing estimate to \(B_g\) itself. Its maximum already includes the normalized \(k\)-th derivative, so no index shift of the weights is involved. This proves the lemma.
+
+\clearpage

@@ -1,0 +1,50 @@
+\section{Making one sign fit}\label{sec:bumps}
+
+Suppose \(R(t)<\infty\). We need nonnegative smooth functions of prescribed mass, obeying a common derivative bound and fitting into disjoint small cubes. The width must be controlled at \emph{the actual mass level}. Multiplying that level by a dimension-dependent constant could lose the conclusion.
+
+\clm{Lemma 7. A bump of mass \(\ee^{-t}\)}
+For all sufficiently large \(t\), there is a nonnegative smooth \(P_t\) on \(\RR^d\) of integral \(\ee^{-t}\), supported in a cube of side at most \(2R(t)+C_2t^{-2}\), with
+\begin{equation}\label{eq:derbump}
+     \|\partial^\alpha P_t\|_\infty
+                  \le 2^j t^{-4} L_j,\qquad j=|\alpha|\ge0.
+\end{equation}
+
+\paragraph{Construction.}
+Fix \(a=2d+4\), put \(z=t-a\log t>0\), \(u=U(z)\). Convolve uniform probability measures on centered \(d\)-cubes of sides
+\[
+                  h_0=t^{-2},\qquad
+                  h_i=1/\max(u,\mu_i),\quad i\ge1 .
+\]
+These sides sum to \(t^{-2}+R(z)\). The convolution is well defined as the law of a sum of independent bounded vectors with absolutely summable radii. Multiply its density by \(\ee^{-t}\).
+
+Each coordinate derivative of the uniform probability on a cube of side \(h\) is a signed measure of variation \(2/h\), by the two faces. For a derivative of total order \(j\) differentiate the factors \(1,\ldots,j\) once apiece in the required directions. Factor zero has density bounded by \(t^{2d}\). At least one extra undifferentiated cube remains, so convolution gives continuity by translation in \(L^1\). This distributional calculation at every order gives a smooth function. Since
+\[
+ \prod_{i=1}^j\max(u,\mu_i)\le L_j\exp(\Omega(u))=L_j\ee^z ,
+\]
+we obtain \eqref{eq:derbump}. The construction spends the factor \(\ee^z\) just once across all coordinates.
+
+\clearpage
+\turn{Recovering the width at the correct level}
+If \(U(z)>t^3\), monotonicity gives
+\[
+           R(z)-R(t)\le (t-z)/U(z)
+                         \le a(\log t)t^{-3}.
+\]
+Otherwise let \(k=\#\{i:\mu_i\le U(z)\}\). Then
+\[
+       t-a\log t=\Omega(U(z))\le
+             k\log(t^3/\mu_1).
+\]
+For large \(t\), \(k\ge c_1 t/\log t\) for a constant \(c_1>0\). Retain these \(k\) terms when increasing \(U(z)\) to \(U(t)\). This gives
+\[
+     0\le\log\frac{U(t)}{U(z)}
+                   \le\frac{a\log t}{k}=o(1).
+\]
+Thus \(U(t)\le2U(z)\) eventually. The sum of reciprocal maxima in \eqref{eq:R} then gives \(R(z)\le2R(t)\). These two cases prove the asserted width, including for sequences with large jumps.
+
+\clm{Packing rule}
+Let \(t_i\) be an unbounded increasing list, allowing a bounded number of repeats, with at most a fixed number in any unit interval. If \(\sum_i R(t_i)^d<\infty\), the bumps fit in any given open patch, after a single common spatial shrink and translations. Indeed the sum of the \(d\)-th powers of their side lengths is finite. Finitely many early masses can use scalar multiples of one later bump.
+
+Choose a cube in the patch. Shrink all supports at once, with inverse volume scaling to preserve masses. Round the required sides up to dyadic subcube sizes, allowing a margin, so that the sum of rounded volumes is strictly less than the cube volume. Place in decreasing size. Earlier dyadic cubes occupy entire cells at each next size, so a free cell exists. The enclosed supports are disjoint. The shrink changes only \(C,A\) in \eqref{eq:bounds}. By \eqref{eq:derbump} and \(\sum_i t_i^{-4}<\infty\) for the late masses, all signed sums, including partial sums, converge in every smooth seminorm and share one derivative estimate.
+
+\clearpage

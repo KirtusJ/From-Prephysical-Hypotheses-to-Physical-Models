@@ -1,0 +1,49 @@
+\section{Power laws and the critical case}\label{sec:power}
+
+Consider the Gevrey bound \(M_j=(j!)^s\), \(s>0\). The roots are increasing and comparable to \(j^s\). For \(s\le1\), \(\sum1/\mu_j=\sum j^{-s}\) diverges. A nonzero field leaves only its overall sign. For \(s>1\), \(m_j\asymp j^s\) gives
+\[
+            S_d<\infty\quad\Longleftrightarrow\quad
+            d(s-1)>1 .
+\]
+Comparability \(\asymp\) here and below means two fixed positive multiplicative bounds.
+
+\paragraph{Sharper information for \(s>1\).}
+Take \(k=\lfloor u^{1/s}\rfloor\). Then
+\[
+       \Omega(u)=k\log u-s\log(k!)
+                    =s u^{1/s}+O(\log u)\qquad(u\to\infty)
+\]
+by Stirling's formula. Consequently \(U(t)\sim(t/s)^s\) and \(R(t)\sim s^s t^{1-s}/(s-1)\). With \(\alpha=d(s-1)>0\), the exact cost condition, up to fixed constants, becomes
+\begin{equation}\label{eq:powercost}
+       \sum_{n\ge1}\frac{\Delta\HH(n)}{n^\alpha}<\infty
+         \quad\Longleftrightarrow\quad
+       \sum_{n\ge1}\frac{\HH(n)}{n^{1+\alpha}}<\infty .
+\end{equation}
+Expand \(\HH(n)-\HH(0)\) as a sum of increments and exchange nonnegative sums. The tail from \(j\) of \(n^{-1-\alpha}\) is comparable to \(j^{-\alpha}\). By monotonicity, terms from \(n\) to \(2n\) in the right series bound a positive multiple of \(\HH(n)n^{-\alpha}\). Thus \(\HH(n)=o(n^\alpha)\).
+
+For \(0<\alpha\le1\), even the upper box dimension vanishes, since that dimension is \(\limsup \HH(n)/n\). For \(\alpha>1\) the cost allows full linear growth, attained on a box by Section~\ref{sec:attain}.
+
+\clearpage
+\turn{In three spatial dimensions}
+At \(s=4/3\), \(\alpha=1\). Each fixed profile has zero upper box dimension in any stable finite set of outputs. Even so, the metric entropy can grow almost linearly. For any \(\eta>0\), a single smooth integral can realize
+\[
+                \HH(n)=\frac{n}{(\log n)^{1+\eta}}+O(1).
+\]
+Take the displayed profile from a sufficiently late index, making a bounded initial adjustment to obey the increment conditions. Equation~\eqref{eq:powercost} holds by the integral test and Theorem~2 applies. In contrast, a growth rate bounded below by a positive multiple of \(n/\log n\) at every late order would make the series diverge.
+
+\turn{A second borderline}
+Use instead
+\[
+     M_j=(j!)^{1+1/d}\big(\log(\ee+j)\big)^{\beta j}
+              \quad(\beta\in\RR).
+\]
+The roots are comparable to the eventually increasing sequence \(j^{1+1/d}(\log j)^\beta\), so their tail infima have that same order. The series for \(S_d\) has the convergence behavior of
+\[
+                         \sum_{j\ge2}\frac1{j(\log j)^{\beta d}}.
+\]
+Interior is attainable for \(\beta>1/d\). Equality stays on the zero-dimensional side. In particular a pure power label alone cannot handle all near-critical envelopes.
+
+\paragraph{What this changes in an inference.}
+A compact zero-dimensional output set has Lebesgue measure zero. Any probability law supported on it has total variation distance one from a law with a density in \(\RR^m\). The separating event here depends on the profile and the readings. That statement gives no single decision rule for unknown profiles. It also does not survive arbitrary rounding or detector noise. The entropy estimates explain why finite resolution deserves a separate calculation.
+
+\clearpage

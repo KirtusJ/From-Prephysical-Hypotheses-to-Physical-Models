@@ -69,6 +69,7 @@ def main():
     run(['guest/check_split.py'])
     run(['guest/check_readings.py'])
     run(['guest/check_nodes.py'])
+    run(['guest/check_signs.py'])
     if a.delft:run(['checks/delft.py',str(a.delft.resolve())],'delft')
     else:print('SKIP Delft raw rows. Pass --delft for that comparison.')
     print('PASS selected checks, including serial interpretation. No fresh guest in this step.')

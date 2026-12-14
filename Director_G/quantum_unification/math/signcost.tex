@@ -1,0 +1,38 @@
+\section{Counting only the signs that matter}\label{sec:cost}
+
+If \(\sum 1/\mu_j=\infty\), Lemma~5 prohibits any nonzero value reachable by a line from a flat point. This proves the remaining exceptional assertion. Suppose instead \(R<\infty\) and \(Z\) is nonempty and proper.
+
+\paragraph{Changing units.}
+For \(c\ge0\) we have \(\Omega(\ee^c U(t))\ge t+c\) by retaining one maximizing order \(k\ge1\). Hence \(U(t+c)\le\ee^c U(t)\) and
+\begin{equation}\label{eq:shiftR}
+                   R(t+c)\ge\ee^{-c}R(t).
+\end{equation}
+This elementary control of additive shifts is important for irregular weights. A multiplicative change of the argument could be more expensive.
+
+\turn{A component enters the count once}
+At precision \(n\ge1\), ignore components on which \(|p|<2^{-n}/(2+2D)\) throughout. With signs fixed on the remaining components the output diameter is at most \(2^{-n}\), by \eqref{eq:stable}. Each remaining component contains a point visible at that threshold. After the normalization in Section~\ref{sec:radius}, it is visible at level \(t=n\log2+c\) with a constant \(c\ge0\) independent of \(n\). A shortest segment from \(Z\) has rescaled length at most \(\ee^2 B\rho_i\). Lemma~5 and \eqref{eq:shiftR} imply
+\[
+       \rho_i\ge c_0R(n\log2),\qquad c_0>0 .
+\]
+Define \(J(n)\) to be the number of components satisfying this last inequality and set \(J(0)=0\). The count is finite and nondecreasing. At most \(2^{J(n)}\) cubes are needed, giving \(\HH(n)\le J(n)\) for \(n\ge1\). Writing \(w_n=R(n\log2)^d\), charge each newly counted component only at its first index. Then
+\[
+                 \sum_{n\ge1} w_n\Delta J(n)
+                 \le c_0^{-d}\sum_i\rho_i^d <\infty .
+\]
+
+\clearpage
+\turn{From a count to a bound on information}
+There is a small trap here. A pointwise bound on the cumulative count need not bound each increment. For any sequence \(A\) with \(A(0)=0\),
+\begin{equation}\label{eq:abelsum}
+ \sum_{n=1}^N w_n\Delta A(n)=
+     w_N A(N)+\sum_{n=1}^{N-1}(w_n-w_{n+1})A(n).
+\end{equation}
+Every coefficient on the right is nonnegative. Use \(A=\HH-\HH(0)\) and compare with \(J\). This proves \eqref{eq:cost}. The argument also shows that adding a bounded perturbation to a nondecreasing profile, while preserving monotonicity, cannot change whether its cost is finite.
+
+\clm{Corollary 6. A divergent cost excludes positive dimension}
+If \(\sum_n w_n=\infty\), then \(\liminf_{n\to\infty}\HH(n)/n=0\). Indeed, an eventual lower bound \(\HH(n)\ge an\), \(a>0\), would give \(\HH(n)-\HH(0)\ge an-C_1\) for all positive \(n\). Equation~\eqref{eq:abelsum} would force the cost to be at least \(a\sum_{n=1}^N w_n-C_1 w_1\) at cutoff \(N\). Along a subsequence with \(\HH(n)=o(n)\), the \(2^{\HH(n)}\) cubes have total diameter to any positive power tending to zero. Thus the Hausdorff dimension vanishes.
+
+\paragraph{Why a second proof?}
+The direct argument in Section~\ref{sec:root} gives the threshold from the original derivative sequence. The present proof prices every increase of resolution. In particular \eqref{eq:cost} distinguishes some zero-dimensional sets from others. That extra information becomes relevant for an instrument with a finite display. We next show by construction that the accounting is sharp.
+
+\clearpage

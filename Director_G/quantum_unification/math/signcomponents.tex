@@ -1,0 +1,38 @@
+\section{Where can a sign change?}\label{sec:components}
+
+Set \(Z=\{x:\partial^\alpha p(x)=0\ \text{for every }\alpha\}\), including \(\alpha=0\). It is closed. The components \(V_i\) of its complement are open and at most countable.
+
+\clm{Lemma 3. One independent sign per component}
+Every member of \(\Ss_p\) is obtained by choosing \(q=\sigma_i p\) on each \(V_i\), with \(\sigma_i=\pm1\), and zero on \(Z\). All choices obey \eqref{eq:bounds} with the same constants. The sign product maps homeomorphically onto \(\Ss_p\) in the smooth topology.
+
+\paragraph{Necessity.}
+On \(\{p\ne0\}\) the ratio \(q/p\) is locally a sign. This set is dense in the complement of \(Z\), since an open set of zeros is flat. Near any point of that complement take a connected neighborhood on which one derivative \(\partial^\alpha p\) never vanishes. The continuous ratio \(\partial^\alpha q/\partial^\alpha p\) takes values in \(\{1,-1\}\) on the dense subset, hence is constant there and throughout the neighborhood. This fixes \(q\) even across a zero of finite order. The signs therefore agree on a component.
+
+\paragraph{Sufficiency.}
+Extend each signed derivative by zero on \(Z\). At \(z\in Z\), Taylor's formula bounds its absolute value near \(z\) by \(O(|x-z|^2)\). Induction shows that these extensions are the continuous derivatives of \(q\). The same argument permits coefficients in \([-1,1]\) in place of signs, giving useful partial sums.
+
+\paragraph{Topology.}
+For each derivative order and tolerance, the compact set where a derivative has magnitude at least that tolerance meets only finitely many components, by a finite subcover. Agreement on them controls the smooth seminorm. This proves continuity. Each component contains a nonzero value and thus determines its sign. Compactness gives the inverse. In particular a continuous choice of signs over a connected ball would be constant.
+
+\clearpage
+\turn{The spatial restriction}
+Two cases are immediate. If \(Z=\varnothing\), connectedness gives just the two global signs. If \(Z=\tor\), the preparation is zero. Otherwise define the inradii
+\[
+               \rho_i=\sup_{x\in V_i}\dm(x,Z).
+\]
+The distance is also the distance to the component boundary. A shortest path leaving \(V_i\) must pass through \(Z\). Each component therefore contains an open ball of radius at least \(\rho_i/2\). The volume of such a ball is bounded below by a fixed multiple of \(\rho_i^d\), using the bounded diameter of the torus. These balls are disjoint. Consequently
+\begin{equation}\label{eq:packing}
+                    \sum_i\rho_i^d<\infty .
+\end{equation}
+Sort the radii in decreasing order, appending zeros if necessary. The set of signs on the first \(j\) components divides the preparations into at most \(2^j\) classes. In each class the difference is supported on components of inradius at most \(\rho_{j+1}\).
+
+\turn{Why an estimate on one region is too weak}
+In three dimensions \(\rho_j=O(j^{-1/3})\) follows from the total volume. At the critical derivative exponent, inserting only that estimate in the Taylor bound below gives a constant raised to the \(j\)-th power. It might even grow. The stronger fact is that \(\rho_j=o(j^{-1/3})\). Indeed, the last half of the first \(j\) summands of \eqref{eq:packing} dominate \(\lfloor j/2\rfloor\rho_j^3\), and their sum tends to zero.
+
+For irregular weights it may suffice to find a subsequence. Whenever \(\sum b_j^d=\infty\) with positive finite \(b_j\), one necessarily has
+\[
+                    \liminf_{j\to\infty}\rho_{j+1}/b_j=0.
+\]
+Any eventual positive lower bound would contradict \eqref{eq:packing}. This comparison uses all the regions that must fit into the same space, including those too small to resolve individually.
+
+\clearpage

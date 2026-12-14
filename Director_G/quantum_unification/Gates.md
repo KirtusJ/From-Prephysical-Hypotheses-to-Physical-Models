@@ -63,3 +63,11 @@ On the records side the [inverse theorem](math/lightreach.tex) identifies part o
 The [count of real estimates](math/finiteproblem.tex) and the [cost in repeated preparations](math/copycount.tex) put operational conditions on access to the geometry. Those conditions are hypotheses. The assumed Gaussian state, aperture, independently prepared copies and known clock remain physical inputs. The [adverse control](math/pulsefold.tex) defeats one design even with ideal readings.
 
 A [second version](math/stressprobe.tex) makes the probe part of a constrained classical solution. This addresses a consistency question beyond test fields. It leaves open the physical origin of that matter action, joint quantum dynamics for gravity and the readout, and the selection of an individual record. A useful next challenge is whether finite responses can identify the geometry if the initial stress is fixed but the field preparation is only partly known.
+
+## Q8.C • What a hidden input can reproduce
+
+**Pass on the stipulated real field.** Fix one velocity magnitude pointwise, on a compact flat domain. Each component of the complement of the all-derivatives-zero set can carry a sign. The total volume restricts the information in these signs. There is a [threshold for interior](math/signwidth.tex) under the stated response assumptions. The exact [information curve](math/signattain.tex) is realized to bounded error with fixed patch integrals.
+
+**Challenge the inference.** Zero-dimensional readings can still approximate full boxes at arbitrarily many isolated ranges of precision. With [specified gain and digitization](math/signwindows.tex) they can match any symbol law on those displays. In the centered version the profile can depend on the preselected joint instrument, and the probability distribution can change between experiments at different gains. A claimed discriminator has to price those choices. A continuously chosen inverse is impossible, even where a measurable assignment works.
+
+**Open physics.** For a gravitational comparison, verify initial constraints, matter content, a common action and the actual map to the readings. Check whether the calibrated gain has a physical implementation. Equality of initial stress alone does not give equality throughout a slab. No sector of quantum gravity follows from a regularity class.

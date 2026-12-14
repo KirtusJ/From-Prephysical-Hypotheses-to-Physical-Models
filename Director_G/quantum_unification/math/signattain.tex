@@ -1,0 +1,39 @@
+\section{Realizing a prescribed information curve}\label{sec:attain}
+
+Choose \(m\) separated patches once. In each choose an inner cube and a smooth sensor weight \(a_l\) equal to one on that cube, zero outside the patch. Use the same map \(F_l(q)=\int a_l q\) for every profile below.
+
+\paragraph{Which bits to place.}
+Write \(A(n)=\lfloor K(n)\rfloor\). Then \(A(0)=0\), \(0\le\Delta A(n)\le m\), and the weighted cost is finite by \eqref{eq:abelsum}. At each \(n\ge1\), mark \(\Delta A(n)\) distinct coordinates, for example the first ones. For each mark on coordinate \(l\), place in its inner cube a bump of mass \emph{exactly} \(2^{-n}\). This is allowed by Lemma~7 and the packing rule with \(t=n\log2\). Take \(p\) to be their sum.
+
+\paragraph{No extra signs.}
+The bumps can be taken positive throughout the interiors of their support cubes. A finite convolution of at least two cubes is positive on the interior of its summed cube, by overlap. For any interior point of the infinite sum, take sufficiently many factors that subtracting any remaining tail still leaves an interior point of the finite sum. Averaging then preserves strict positivity. Use the same type of bump for any early exceptions. All derivatives vanish off the open cubes, by convergence of the derivative series. Thus each mark supplies exactly one independent sign, even at an accumulation of cubes.
+
+\paragraph{Counting prefixes.}
+The \(2^{A(n)}\) prefixes through \(n\) have remaining absolute tail at most \(2^{-n}\) per coordinate. They give a cover at that radius. Fix the same tail in all of them. Distinct prefixes differ in some coordinate by at least \(2^{1-n}\), since the signed binary sums there are distinct and lie on a translate of that lattice. At most \(2^m\) can lie in one closed cube of radius \(2^{-n}\). Hence
+\[
+            A(n)-m\le\HH(n)\le A(n).
+\]
+This finishes Theorem~2. It also covers a bounded \(K\).
+
+\clearpage
+\turn{A small example in two channels}
+Place signs in channel one at every order and channel two only at even orders. Up to \(n=6\) the allocation reads
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Order & 1 & 2 & 3 & 4 & 5 & 6\\ \midrule
+First channel & 1 & 1 & 1 & 1 & 1 & 1\\
+Second channel & 0 & 1 & 0 & 1 & 0 & 1\\
+Bits through that order & 1 & 3 & 4 & 6 & 7 & 9\\
+Number of prefixes & 2 & 8 & 16 & 64 & 128 & 512\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the pattern is continued forever, the first reading fills \([-1,1]\). The second ranges over signed sums of \(4^{-j}\), \(j\ge1\). It misses an open interval around zero because \(1/4>\sum_{j\ge2}4^{-j}\). The readings are independent in the sense of free choices. Their joint entropy is \(3n/2+O(1)\). No probabilistic independence has been assumed.
+
+\turn{What the choice of sensor buys}
+When every coordinate is marked at every step, the same construction gives \([-1,1]^m\). It works whenever \(\sum_n R(n\log2)^d\) converges. Multiplying \(p\) by a small constant shrinks the box and can make any finite set of initial derivative norms arbitrarily small.
+
+The exact count used the plateaus of the sensor weights. A locally invertible smooth transformation of those \(m\) outputs still changes entropy by only \(O(1)\) on a sufficiently small box, by two Lipschitz estimates. An instrument with arbitrary spatial weights, or one which evolves its input before reading it, need not have plateaus or this factorization. We next give a separate, robust proof of interior for that case.
+
+\clearpage

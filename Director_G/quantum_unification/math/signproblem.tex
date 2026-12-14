@@ -1,0 +1,57 @@
+\section{The question and the results}\label{sec:problem}
+
+Two preparations of the same real scalar may agree in energy even at points where their velocities are opposite. A future instrument can retain that difference. We ask which \emph{sets of readings} remain possible once the initial magnitude has been fixed everywhere.
+
+\turn{One profile throughout an experiment}
+Use a flat torus \(\tor=(\RR/\mathbb Z)^d\), \(d\ge1\), with its ordinary volume. Write \(M_0=1\) and take any positive numbers \(M_j\). A real smooth profile \(p\) is admissible if some finite \(C,A>0\) give
+\begin{equation}\label{eq:bounds}
+  \|\partial^\alpha p\|_\infty\le C A^j M_j
+       \qquad (j=|\alpha|\ge0).
+\end{equation}
+The object available to an instrument \(F\) with \(m\ge1\) real outputs is
+\[
+  E_p=F(\Ss_p),\qquad
+  \Ss_p=\{q\in C^\infty(\tor,\RR):q^2=p^2\}.
+\]
+All equalities of fields here are pointwise. One \(p\) serves at every precision. Upper bounds allow any map on these preparations satisfying
+\begin{equation}\label{eq:stable}
+  |F(q)-F(q')|_\infty\le D\|q-q'\|_{L^1}.
+\end{equation}
+There is no condition on the size of \(D<\infty\) for a fixed profile.
+
+\clm{Theorem 1. The sharp threshold}
+Put
+\[
+ m_j=\inf_{k\ge j} M_k^{1/k},\qquad b_j=j/m_j,\qquad
+ S_d=\sum_{j\ge1} b_j^d
+\]
+with \(j/0=\infty\). If \(S_d=\infty\), every \(E_p\) satisfying \eqref{eq:stable} has Hausdorff dimension zero. If \(S_d<\infty\), a single \(p\) can give an open ball in \(E_p\) for any prescribed finite number of independent smooth integral readings. The same statement holds for the nonlinear families specified in Section~\ref{sec:open}.
+
+\clearpage
+\turn{How to measure the remaining freedom}
+Use closed cubes of radius \(2^{-n}\) in the supremum norm, with centers anywhere in \(\RR^m\). Only the size is dyadic. Let \(N_n(E)\) be the minimum number covering a nonempty bounded set \(E\) and let
+\[
+   \HH(n)=\log_2 N_n(E_p),\qquad
+   \Delta\HH(n)=\HH(n)-\HH(n-1).
+\]
+Each cube splits into \(2^m\) smaller cubes. Thus \(0\le\Delta\HH(n)\le m\). This is metric entropy in bits. There is no sampling law.
+
+Suppose \(M_j^{1/j}\to\infty\). Define for \(t>0\)
+\begin{equation}\label{eq:omega}
+ \Omega(u)=\sup_{j\ge0}\log\frac{u^j}{M_j},\qquad
+ \Omega(U(t))=t,\qquad R(t)=\int_t^\infty\frac{\dd z}{U(z)}.
+\end{equation}
+Here \(\log\) means natural logarithm. The inverse is unique above level zero. If \(R\) is infinite, or the roots of \(M\) fail to tend to infinity, there are at most two preparations.
+
+\clm{Theorem 2. Precision and space}
+When \(R\) is finite, every profile and stable instrument satisfy
+\begin{equation}\label{eq:cost}
+        \sum_{n\ge1}\Delta\HH(n)\,R(n\log 2)^d<\infty .
+\end{equation}
+Conversely, let \(K(0)=0\), \(0\le\Delta K(n)\le m\), and suppose \eqref{eq:cost} holds for \(K\). There is an admissible \(p\) for which
+\[
+                 \HH(n)=K(n)+O(1)\qquad(n\to\infty).
+\]
+One fixed bank of \(m\) smooth patch integrals works for every such \(K\). The additive bound may depend on the chosen profile. Section~\ref{sec:width} relates the two criteria. In particular the weighted cost permits a full bit per step precisely when \(S_d<\infty\).
+
+\clearpage

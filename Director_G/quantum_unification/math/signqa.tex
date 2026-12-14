@@ -1,0 +1,37 @@
+\section{Challenges and verification}\label{sec:qa}
+
+\paragraph{A continuous inverse would contradict the sign lemma.}
+Yes. The ball theorem makes a measurable selection with jumps. Smooth dependence of the output on the initial field is compatible with discontinuous dependence of the chosen field on a desired reading. One cannot infer a continuously tunable encoder from Theorem~8.
+
+\paragraph{A very small profile might work at every regularity.}
+Even an arbitrarily large fixed \(A\) or \(C\) in \eqref{eq:bounds} cannot defeat the divergent series. Each costs a constant in the argument. Letting the profile, constants or instruments change with the requested precision is a different experiment. In particular every \emph{finite} list of desired bits fits into finitely many disjoint smooth bumps in a nonquasianalytic class if the constants may depend on the list.
+
+\paragraph{A continuum might come from two components alone.}
+For a single real scalar at most four choices are possible on two nonflat components. For a two-component velocity, \(p(x)(\cos\theta,\sin\theta)\) has the same length for all \(\theta\). A single nonzero linear reading of the first component can then fill an interval even when \(p\) is constant. The number of real fields and the meaning of the measured component matter.
+
+\paragraph{Can later observations distinguish the fields?}
+A fixed pointwise energy does not force the subsequent stress tensors of propagating fields to remain equal. Different regions can interact after propagation. Section~\ref{sec:open} requires the instrument to be specified. A device reading only \(q^2\) is constant on every sign orbit. A device measuring signed amplitudes with full response rank may have interior. Nothing here establishes the rank of a particular gravitational instrument.
+
+\paragraph{Can this prove a quantum state?}
+No Born rule, quantum commutation relation or gravity law occurs in the proof. A comparison with a quantum law must specify the prepared alternatives, the observable algebra, the resolution and the settings available to a common preparation.
+
+\clearpage
+\turn{What was checked formally}
+Four Lean files address different links in the argument. The inputs of each statement are part of its scope. The accompanying verifier asks Lean for the dependencies of 18 selected declarations across these four files.
+
+\paragraph{\texttt{SignDimension.lean}.}
+From a summable packing bound, divergence of the competing costs and a family of binary covers with Taylor-type diameters, Lean checks the small-ratio subsequence and the conclusion \(\dim_{\rm H}=0\) in a metric space. It uses Mathlib's Hausdorff measure and dimension. The Taylor interpolation and the construction of the covers on the torus are written arguments.
+
+\paragraph{\texttt{SignResolution.lean}.}
+Ordered weighted sums, sublinear behavior along a subsequence, the three-patch linear right inverse and a rounding budget are verified. The hypotheses on the weights stand in for the radius analysis. The derivative-level estimate and the infinite convolution remain analytic proofs.
+
+\paragraph{\texttt{WidthBudget.lean}.}
+The one-step inequality for the smaller growth sequence, finite forward and backward summations, and the tail power inequalities are checked. The passage to infinite tails and the relation to the convex hull use the written proof in Section~\ref{sec:width}.
+
+\paragraph{\texttt{SignInverse.lean}.}
+Given an extendible family of partial choices with continuous observation, shrinking residual and permanently settled coordinates, Lean constructs an infinite branch attaining the target. A scalar signed correction is also checked. The verified existence implication does not by itself give the Borel rule or the nonlinear estimates.
+
+\turn{Where to inspect the inputs}
+The study directory contains the main \texttt{FixedMagnitude.tex} source, the section files, the four Lean sources under \texttt{lean/}, a compiler receipt in \texttt{checks/lean.json}, and the guest source, serial output and checker under \texttt{guest/}. The project replay compares source and receipt data. A separate command runs the compiler. Neither is an independent review of the whole manuscript.
+
+\clearpage

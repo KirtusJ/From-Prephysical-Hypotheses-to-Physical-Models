@@ -1,0 +1,53 @@
+\section{A finite experiment in PCP-OS}\label{sec:finite}
+
+The aim was to catch errors in the correction step when the sensor changes and has nonlinear cross terms. Three clusters of signed masses have totals \(U,V,W\). Set \(s\in[0,1]\) and use
+\[
+ F_s(U,V,W)=\left(
+     U+W+\frac{VW}{64},\quad
+     (1-s)V+sW+\frac{U^2-W^2}{64}\right).
+\]
+These totals can be implemented by three patch integrals. The linearization at zero has the right inverse
+\[
+                 B_s(a,b)=(a-sb,(1+s)b,sb).
+\]
+This choice uses the third cluster when the second ceases to influence the linear part at \(s=1\).
+
+\turn{One step with 96 signs}
+At step \(j\) take \(t=2^{-j}\) and a residual \((a,b)\) of supremum norm at most \(t/2\). Round each component of \(B_s(a,b)/t\) to the nearest sixteenth, ties away from zero. Each lies in \([-1,1]\). A rounded value \(k/16\) is the mean of 32 signs with \(16+k\) positive. Add \(t\) times the rounded vector to the totals. All totals before and after have absolute value at most \(2\), by the geometric sum.
+
+Linear rounding costs at most \(2t/32\). A product changes by at most \(4t\) and the difference of squares by at most \(8t\). Thus the residual after the step satisfies
+\[
+                  \|e_{\rm new}\|_\infty
+               \le (2/32+8/64)t < t/4 .
+\]
+This closes the induction for every real target in the half-unit square. The implementation exercises a finite grid and stops after 14 steps.
+
+\paragraph{Removal test.}
+If \(W\) is unavailable and fixed to zero, the second reading at \(s=1\) becomes \(U^2/64\). Every strictly negative second target is then impossible. The count below follows directly from this obstruction.
+
+\clearpage
+\turn{Receipts and independent arithmetic}
+The x86-64 UEFI guest ran \texttt{guest/Q8C\_Signs.c} on nine settings \(s=h/8\), \(0\le h\le8\), and all targets \((i/16,l/16)\) with \(-8\le i,l\le8\). Mass units were \(2^{-17}\), reading units \(2^{-40}\). The host program \texttt{guest/check\_signs.py} recomputes each change with rational fractions. It compares the emitted summaries, including an order-sensitive modular checksum of positive counts.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Setting & Largest \(2\|e_{\rm new}\|_\infty/t\) & Largest final error\\
+\midrule
+\(0\) & 0.062500 & 0\\
+\(1/2\) & 0.130371 & \(5.816\times10^{-6}\)\\
+\(3/4\) & 0.131714 & \(7.609\times10^{-6}\)\\
+\(1\) & 0.124634 & \(7.218\times10^{-6}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The largest final error over all 2,601 trials was \(8\,366\,665/2^{40}\). There were 36,414 steps, 1,699 rounding ties and 136 targets ruled out by the removal test. That last number counts targets with negative second coordinate at \(s=1\). It does not claim that all the remaining targets are attainable after removal.
+
+\paragraph{Adverse checks.}
+The checker rejects ten modified records, including a changed process exit, a mismatched executable digest and changed numerical summaries, also when the serial digest and extracted rows are updated together. A checksum can collide. These are comparisons against specific faults. The guest and the host run on one parent machine and share a mathematical design.
+
+\paragraph{Boundary.}
+The finite experiment exercises arithmetic, rounding, normalization and the loss of one channel. It does not test an infinite convolution, a smooth field evolution or an actual measuring device.
+
+\clearpage
