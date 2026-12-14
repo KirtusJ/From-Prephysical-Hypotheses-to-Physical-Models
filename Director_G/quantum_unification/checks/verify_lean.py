@@ -22,7 +22,9 @@ modules={
 'OneHistory':'history_lower primary_attain primary_lower small_attain small_lower power_cap',
 'RayChain':'ray_invariant ray_no_return colorAlt colorMatches even_formula strict_error',
 'TritTest':'table robust witness',
-'SixSlots':'sixth slots'}
+'SixSlots':'sixth slots',
+'PanelForty':'one_sign forty forty_stability',
+'RandomWidth':'prime_hit both_hits cost_cases collision_tail random_coordinate necessary_tail level_mixture'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):
@@ -75,5 +77,5 @@ def main():
             print(mod,len(records),'PASS',flush=True)
     result['total']=sum(len(m['axioms']) for m in result['proofs'].values())
     print('PASS',len(modules),'files,',result['total'],'selected declarations')
-    if a.save:a.save.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    if a.save:a.save.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
 if __name__=='__main__':main()

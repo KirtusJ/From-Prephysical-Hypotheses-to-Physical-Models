@@ -1,0 +1,55 @@
+\section{Unpredictability under a broad distribution of controls}
+\label{sec:typical}
+
+The previous lower bounds used a suffix correlated with the prefix. Could a fixed finite classical memory nevertheless predict the wave device accurately on typical independent commands? We specify the sampling law, since choosing only diagonal commands would make that question trivial.
+
+Let \(d\ge3\) and take the finite reversible menu of Section~\ref{sec:stream} on \(d\) coordinates. Draw a word of length \(N\) with independent letters. At each slot, every letter including the identity has probability at least \(\beta>0\), uniformly over slots and horizons. These probabilities can vary with the slot and horizon. Write \(X\) for the final ray of a fixed initial ray, \(p_j(X)=|X_j|^2\) for a unit representative, and \(q_j\) for the simulator probabilities for that word after averaging its independent coins.
+
+\paragraph{Theorem.}
+At every fixed finite width, for every sequence of such controllers,
+\[
+ \liminf_{N\to\infty}\mathbb E_{\rm word}\operatorname{TV}(p,q)
+ \ \ge\ (1-1/d)^d.
+\]
+The uniform predictor attains equality in the limit. For \(d=3\) this gives \(8/27\), compared with \(2/3\) for worst words. The conclusion holds with a common almost surely finite random ceiling as well. These are errors of the response distributions. They do not refer to the probability of guessing a single measured outcome.
+
+\subsection{An orbit cannot fit in the memory}
+
+For context see work on bounded-width programs \cite{branching} and convergence of compact group walks \cite{varju}. We need joint control of the final ray and the simulator state. The marginal distribution of the ray alone would not supply that.
+
+Use any finite-dimensional continuous unitary representation \(\rho\) of the projective unitary group with no invariant vector except zero. The projected menu generates a dense subgroup by Section~\ref{sec:access}. This compact group is connected, since it is an image of \(SU(d)\), whose diagonalized elements can be joined to the identity by continuously turning on eigenangles summing to zero.
+
+From any unit vector \(v\) in the representation space there are at least \(M+1\) different images \(\rho(w)v\) on words of length exactly \(M\). Indeed, the identity makes the reachable sets nested. Growth must be strict until the orbit is infinite. If it ever stops, all generators preserve one finite set and so does the closure. The continuous orbit of a connected group inside that set would be a single point.
+
+Fix the simulator seed. For each state \(s\) keep the vector
+\[
+  z_s=\mathbb E_{\rm past}\!\left[{\bf1}_{\{\text{state}=s\}}\rho(G)v\right],
+\]
+where \(G\) is the product to date, most recent operation on the left. The sum \(\sum_s\|z_s\|\) cannot grow, by independence of the next letter, unitarity and the triangle inequality. From a single entering state, an \(M\)-slot block partitions its words according to at most \(M\) exit states. Its norm ratio, for a unit entering vector \(a\), is
+\[
+  \sum_b \left\|\sum_{w\in b}\Pr(w)\rho(w)a\right\|.
+\]
+All weights are positive. Equality to one would require identical unit vectors within each nonempty part by strict convexity of the Hilbert ball, contradicting the orbit bound. There are only finitely many partitions. The allowed probabilities form a compact set, as does the sphere. The ratio has a common maximum \(\gamma<1\) for this representation, menu, \(\beta\) and \(M\). For multiple entering states the triangle inequality gives the same contraction by summing their individual estimates. Iterating yields \(\sum_s\|z_s\|\le\gamma^{\lfloor N/M\rfloor}\). Arbitrary slot and horizon dependence of the tables has already been allowed.
+
+\subsection{From contraction to a sharp risk}
+
+Let \(\nu\) be Haar probability on rays. For every continuous function \(h\) of a ray and every output \(j\),
+\begin{equation}\label{eq:decorrelate}
+  \mathbb E[h(X)q_j]-\nu(h)\mathbb E[q_j]\longrightarrow0 .
+\end{equation}
+To see this use first monomials in entries of the rank-one projector \(xx^\dagger\). Degree \(k\) monomials are matrix coefficients on the \(k\)-fold tensor power of conjugation on matrices with their Hilbert--Schmidt inner product. Split off the invariant subspace by averaging the group action. The invariant term gives the constant Haar mean by transitivity. The complement has the contraction just proved. For each seed the final readout is a bounded coefficient on each state, so weighting by that response and averaging over seeds preserves the vanishing error. Polynomial approximation follows by Stone--Weierstrass, since projector entries separate rays and are closed under conjugation as a collection. Summing \eqref{eq:decorrelate} over \(j\) gives ordinary weak convergence to \(\nu\). With a random ceiling, truncate at \(M\), take \(N\) to infinity and then send \(M\) to infinity.
+
+For a Haar ray the squared components are uniform on the simplex \cite{simplex}. Indeed normalize independent circular Gaussian coordinates. Their squared magnitudes are independent exponentials of equal rate and changing variables to their sum and proportions gives a constant density in the proportions. Thus \(\nu(p_j>t)=(1-t)^{d-1}\) for \(0\le t\le1\). Equation~\eqref{eq:decorrelate} extends to the indicator of \(p_j>t\) for \(0<t<1\) by continuous upper and lower approximation, since the boundary has zero measure and \(0\le q_j\le1\).
+
+Choose \(t=1/d\). The maximum over events defining TV dominates the event consisting of coordinates with \(p_j>t\). Therefore
+\[
+ \liminf_N\mathbb E\operatorname{TV}(p,q)
+ \ \ge\ \sum_{j=1}^d \nu\big[(p_j-t)_+\big]
+ \ =\ d\int_t^1(1-u)^{d-1}\,du=(1-t)^d.
+\]
+Here the separate terms involving \(\mathbb E q_j\) need not converge. Their coefficients are equal and their sum is fixed. The uniform predictor realizes that event exactly. This proves the theorem.
+
+The same decoupling recovers the worst-word wave obstruction by taking the disjoint caps \(p_j>t\) for \(t>1/2\). On their union, predictability of the high coordinate is at most \(1/d+o(1)\) on average, with ideal mass at least \(t\). Each fixed cap has positive limiting measure. Take the long-word limit before sending \(t\) to one. Conversely, the discontinuous three-label law tends towards uniform at large denominator level. A finite set of bounded-level rays has vanishing probability under weak convergence to a nonatomic law. The uniform predictor consequently has mean error tending to zero for that law. For \(P_\theta\) the corresponding sharp limiting mean error is \(\theta(2/3)^3\) by the same indicator test and the triangle inequality.
+
+\paragraph{Limits.}
+The contraction constants can be extremely small in effectiveness as memory grows. No finite sample complexity for an experiment is inferred. A controller allowed side access to previous words, or a predictable input distribution lacking full support, can evade the argument. Noise that mixes the physical state towards uniform can also eliminate the obstruction. A coin-averaged output vector may encode a word in very small real differences. Equation~\eqref{eq:decorrelate} concerns its use as a probability law, and makes no general assertion about decoding that vector with infinite precision.

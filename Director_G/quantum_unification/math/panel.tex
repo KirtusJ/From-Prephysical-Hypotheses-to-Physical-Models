@@ -61,3 +61,61 @@ The first four numeric columns are sums of absolute coefficients. Multiply by th
 
 \paragraph{Formal scope.}
 \texttt{Cross.lean}, \texttt{MarkedSums.lean}, \texttt{RouteMixture.lean} and \texttt{FinitePanels.lean} give the general algebraic implication under the stated normalized columns and simultaneous comparison premises. Each finite set of requested tests may have its own two reading functions. The code uses the filter of increasingly inclusive finite sets, with no hypothesis of convergence. It proves the mixture conclusion and the separate marker and independence identities. The compilation of arbitrary probe sets to a physical circuit, the resource counts and the error estimate are outside those formal statements. The 338-label replay is one explicit arithmetic instance.
+
+\subsection{A smaller circuit and a sharp error coefficient}
+
+The general probe method spends labels to test identities that we can bypass in this particular circuit. We can keep the same first five ticks and finish in five more. The following construction fits in 40 labels and needs no comparison between different continuations.
+
+\paragraph{A direct circuit.}
+Fix one marker sign. Write \(R\) for its raw \(G\) entry and \(a,b,c\) for the readings of its three roots \(A,B,G\) at tick five. Thus \(R_+=2G\) and \(R_-=d_0G\). A multiplier in the next table specifies a polynomial multiplying \(R\). The symbols \(A,B,G\) still denote the polynomials defined at tick three.
+
+During ticks six through eight split every \(G\) descendant with a blank. On each \(A,B\) root, split one designated line per tick and leave the surplus idle. At tick nine split that line once more. At tick ten let one of those two final children idle. These two reference outputs per sign are \(AR,BR\), since the idle polynomial is \(G\). Their probabilities under the exact comparisons are \(a/16,b/16\).
+
+For tick nine use the eight copies of \(R\), each of mass \(c/8\), as follows. A line called marked receives one extra \(s\). Carry out the same instructions at both signs except in the final row. All unused wires idle.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operation at tick nine & Output multipliers & Individual readings\\
+\midrule
+Idle one copy & \(G\) & \(c/8\)\\
+Mix one marked and one plain & \(G,\ s+t\) & \(c/8,\ c/8\)\\
+Split two copies with blanks & four copies of \(1\) & \(c/16\) each\\
+Mix two more at the plus sign only & \(2,\ d_0\) on \(R_+\) & \(x_+,\ x_-\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row uses equality to the first. The last row gives the two raw entries \(2R_+,2R_-\), because \(d_0R_+=2R_-\). Its conserved total is \(x_++x_-=c_+/4\).
+
+At tick ten, for each sign, make the following ordered mixes, marking the first input of the last row. The occurrence of \(2\) refers to the corresponding last-row output above. The symbol \(y\) denotes a common reading within this sign.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input multipliers & Output multipliers & Block equation\\
+\midrule
+\(G,\ 1\) & \(A,\ B\) & \(a/16+b/16=c/8+c/16\)\\
+\(s+t,\ 1\) & \(B,\ s+2t\) & \(b/16+y=c/8+c/16\)\\
+\(s,\ 2\) & \(A,\ s+2t\) & \(a/16+y=c/16+x\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence \(a+b=3c\) and \(2a=c+16x\). Summing over the signs gives \(c_++c_-=1/4\) and \(d_C=4c_-\). Substitution recovers all three equations in \eqref{eq:short}. The occupied widths including the initial source are \(1,2,3,3,6,6,12,20,32,40,40\).
+
+\paragraph{What is sharp.}
+With the same absolute error convention, impose all within-stage comparisons of equal raw entries before and after the simultaneous marks, exact probabilities under marking and blank insertion, normalization and the block tests on this one executed circuit. Write \(P_A,P_G\) for the original tick-three readings. Then
+\[
+ \left|P_A+\frac{d_C}{2}-\frac58\right|\le\frac{2283}{8}\epsilon,\qquad
+ \left|P_G-\frac14\right|\le\frac94\epsilon.
+\]
+The multipliers are sharp to first order on this finite list of tests. They do not incorporate constraints from other possible continuations or errors in the control grammar. At \(10^{-5}\) the first error bound is \(0.00285375\). A scheduling mismatch adds the same \(\sigma/2\) when transferring \(d_C\) to the separate marker. The earlier 338-label estimate was conservative, so the ratio of the two displayed guarantees does not establish the ratio of two optimal sensitivities.
+
+To verify sharpness, subtract the strictly positive count solution on every recorded occupied wire. Let \(E\) be the 11 normalization rows and \(D\) the stack of 112 block and 149 distinct equality rows. For each target row \(h\), the certificate gives rational vectors \(u,v,w\) with
+\[
+ D^\mathsf{T}u+E^\mathsf{T}v=h,\quad
+ Ew=0,\quad \|Dw\|_\infty\le1,\quad h^\mathsf{T}w=\|u\|_1 .
+\]
+The first identity gives the upper bound for either sign. Adding or subtracting \(\epsilon w\) from counting gives the matching lower examples. Positivity holds in both directions at least through \(\epsilon=3/4814\) for \(A\) and \(3/1069\) for \(G\), using separate witnesses. All arithmetic after certificate search is rational. The checker reconstructs the polynomials, rows, targets and inequalities from the circuit.
+
+\paragraph{A missing mark.}
+Omit just the \(s\) in the second row of the tick-nine table on the plus side. Keep the marker dark. Two explicit nonnegative tables then pass every remaining exact test with \(P_A=0\) and \(P_A=3/4\), respectively. These assignments concern the damaged finite comparison. They cannot be extensions satisfying the full original law on all circuits. The checker rejects them on the intended circuit.
+
+See \texttt{checks/panel40.py} and \texttt{checks/panel40.json} for each signed coefficient, both adverse records and mutation checks. \texttt{PanelForty.lean} proves the last-step implication and a stability statement for the compressed equations. The individual wire constraints, the changed circuit and the sharp coefficients are verified by the rational checker.

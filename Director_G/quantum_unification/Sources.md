@@ -46,3 +46,10 @@ No withdrawal or retraction notice seen on the consulted excerpts. I did not che
 * [de Gois, Santos and Vieira](https://arxiv.org/pdf/2609.04182), Sections B.2–5 and overview of the qutrit protocol. [Castellano, Sekatski and Brunner](https://arxiv.org/pdf/2610.19060), version 2, Theorems 1–2 and Appendix A. Read as preprints. These results concern different restrictions on one-way communication, with heavy tails in alphabet size distinct from an unbounded expected number of bits. They motivate a further question about countable preparations. No theorem about the finite grammar follows from their abstract.
 
 No retraction or withdrawal flag seen in the inspected records. The literature screen is selective. It cannot establish priority.
+
+## Random memory and typical words
+
+* [MIT 6.856, Lecture 11, Fingerprinting](https://courses.csail.mit.edu/6.856/current/Notes/n11-fingerprint.html). Checked the random-prime checksum argument as background. In this investigation the menu has unbounded horizon, and each prime is used for two different residue maps.
+* [Bennett, Martin, O’Bryant and Rechnitzer, Explicit bounds for primes in arithmetic progressions](https://arxiv.org/pdf/1802.00085), first page and Theorem 1.2. The quoted upper envelope for the Chebyshev function in residue class 1 modulo 4 is sufficient for an explicit mean bound. The finite arithmetic script accepts that estimate as an input.
+* [Ablayev, Moore and Pollett, Quantum and Stochastic Branching Programs of Bounded Width](https://arxiv.org/pdf/quant-ph/0201139) and [Varjú, Random walks in compact groups](https://arxiv.org/pdf/1209.1745) for problem context. I consulted the statements of scope. The present joint contraction argument treats a single left-to-right pass, independently drawn letters and an unrestricted external slot index.
+* [Życzkowski and Sommers, Induced measures in the space of mixed quantum states](https://arxiv.org/pdf/quant-ph/0012101), Section II. Inspected the uniform-simplex statement. A change of variables from independent exponentials supplies the calculation used here.

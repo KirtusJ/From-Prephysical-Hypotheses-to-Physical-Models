@@ -1,0 +1,99 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162F3C}
+\definecolor{jade}{HTML}{006959}
+\definecolor{quiet}{HTML}{465D69}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Which probabilities survive a change of controls?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}FOUNDATIONS\enspace / \enspace Q1}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Record probabilities and sequential memory}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Reading guide}{guide}
+{\fontsize{24}{27}\selectfont\bfseries A guide to the investigation\par}
+A receiver can answer a question about a complete sequence using one of three messages. Can the same three states track the sequence while it is still arriving? In one of the models below, even a million states fail a uniform accuracy target. Yet an apparatus drawn at random before the run can meet it with fewer than 38 states on average.
+
+\textbf{How the problem arises.} We start one step earlier, by asking what law the receiver has to match. In the first experiment, routes carry two counts of marks. A 40-label comparison tests what one calibration implies for three outputs. Under stated comparisons we obtain a family containing simple counting and the squared-amplitude law. In a second experiment we stipulate cancellation. The possible readings then depend on the number of available outputs. Three labels admit an arithmetic rival, while four give a sharp test. Tracking this rival separates several meanings of memory.
+
+\textbf{Scope.} These are conditional results. We assume probabilities for records, specify which controls remain available and test alternative rules. A calculation of their consequences cannot establish which primitives exist or why one outcome is observed.
+\begingroup
+\small\setlength{\parskip}{1pt}
+\renewcommand{\contentsname}{Sections}
+\tableofcontents
+\endgroup
+\clearpage
+\parttitle{I\quad POSITIVE ROUTES}
+\input{math/routes}
+\input{math/panel}
+\clearpage
+\parttitle{II\quad CANCELLATION AS A PREMISE}
+\input{math/probability}
+\input{math/finite}
+\input{math/four}
+\clearpage
+\parttitle{III\quad CONTROL AND MEMORY}
+\input{math/access}
+\input{math/tree}
+\input{math/stream}
+\input{math/variable}
+\input{math/typical}
+\clearpage
+\parttitle{IV\quad RECORDS AND EXPERIMENTS}
+\input{math/pulses}
+\input{math/history}
+\input{math/bell}
+\clearpage
+\phantomsection\pdfbookmark[1]{Findings and boundaries}{limits}
+\section*{Findings and boundaries}
+\textbf{When to use which answer.} A probability for an untouched block of records can be conserved without identifying the mechanism inside it. In particular, a calibration in one arrangement can fail to transport to another. A finite panel of tests bounds deviations only under its stated error model. The signed formulation assumes that a pair of opposite contributions can be discarded. Treating this as a theorem of the raw grammar would skip the decisive physical hypothesis.
+
+\textbf{A three-coordinate comparison.} The following values refer to unrestricted word length, input-independent shared randomness and the same finite menu with identity. Error is total variation after averaging the coins. The last row assumes independent commands of uniformly positive probabilities, and gives the best limiting mean error.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Question & Arithmetic rival & Squared law\\
+\midrule
+One cut, exact classical alphabet & 3 & at least 4\\
+Finite cap, infimum of worst error & \(1/3\) & \(2/3\)\\
+Attained with a deterministic cap & no & yes\\
+Attained with finite mean width & yes & yes\\
+Mean error on long random words & 0 & \(8/27\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Physical reading.} The distinctions would matter to an experiment only after constructing a gate, a memory boundary, a clock and a calibrated output. In particular, information about a control can persist in the apparatus outside the counted message. An ideal approximation to a unitary matrix is meaningful for the continuous response. The arithmetic rival shows why it cannot be assumed sufficient for every rule. The Bell records are a retrospective test of specific conditional predictions.
+
+\textbf{Reproducibility.} The companion directory contains Lean statements with a compiler receipt, host calculations, integer programs run in PCP-OS, recorded guest output and checkers. Each covers the explicitly named implications or finite enumerations. Host and guest share a machine. No software result establishes independence of physical devices. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/codex/quantum-unification/Director_G/quantum_unification}{working directory} links the source guide, decision record, sources and test instructions. Use the same Git revision as this copy.
+
+\textbf{Contributions.} Kirtus Justus directs the research program and holds scholarly responsibility. OpenAI Codex developed and checked this working study. Separate Codex analyses supplied a balanced-block counterexample and the representation argument behind Section~\ref{sec:typical}. Google Gemini in Neon mode independently recovered the coloring approach and suggested the geometric mixture in Section~\ref{sec:variable}. We corrected the conditioning and the level error estimate. The modular construction with finite mean is a separate calculation. This supplement is under review.
+\clearpage
+\phantomsection\pdfbookmark[1]{References}{refs}
+\input{math/references}
+\end{document}

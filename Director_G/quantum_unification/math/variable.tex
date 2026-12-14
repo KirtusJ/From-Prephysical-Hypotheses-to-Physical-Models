@@ -1,0 +1,84 @@
+\section{A different answer if the memory budget can vary}
+\label{sec:variable}
+
+Suppose the apparatus draws a positive integer \(W\) from an input-independent seed before the run. It can depend on that draw when programming the device, then keep at most \(W\) states between slots. The distribution of \(W\) is the same at every horizon. We charge the states of the selected machine. The seed and the hardware menu are free, and the seed is never updated with input information. Error is still measured on the averaged output. This changes one quantifier in the question.
+
+\paragraph{Result.}
+For the three-label alternative the optimum error is \(1/3\), attained with \(\mathbb E W<38\) and all positive moments of \(W\) finite. No deterministic cap on \(W\) suffices. For the squared law the optimum remains \(2/3\). The following cost belongs to a particular construction. We do not claim it is minimal.
+
+Indeed a draw exceeding \(M\) can be replaced by an arbitrary output at TV cost at most \(\tau_M=\Pr(W>M)\). The deterministic-cap lower bounds of Section~\ref{sec:stream} therefore also bound the random-width optimum from below in the limit. More precisely, in the shift argument, condition on \(W\le M\) and bound the output difference on its complement by one. At error \(1/3\) we need
+\begin{equation}\label{eq:tail}
+   \tau_M\ \ge\ 4^{-\operatorname{lcm}(1,\ldots,M)}/3
+\end{equation}
+for the alternative. This establishes unbounded support but permits rapid tail decay.
+
+\subsection{First construction and a factor of two}
+
+Choose \(H=h\) with probability \(2^{-h}\), \(h=1,2,\ldots\), and use the short-ray recognizer of Section~\ref{sec:stream} with the smallest odd modulus strictly above \(2\cdot2^{h/2}\). At a basis ray every draw has error exactly \(1/3\). For minimum denominator level \(K\ge1\), define \(z=2^{1-K}\). The distance from the true law to uniform is \(z/3\), since two entries have the value \(r_K\) and one has \(r_{K-1}\). In particular using \(2^{-K}/3\) here would miss a factor of two. With probability \(z\) the draw recognizes the ray and costs \(z/6\). On the rest, the distance is at most \((1+z)/3\). Convexity bounds the averaged error by
+\[
+    (1-z)(1+z)/3+z^2/6=1/3-z^2/6.
+\]
+This attains the threshold, though the allocated width of this recognizer is of order \(2^{3H}\), with infinite mean.
+
+\subsection{Second construction using small prime tests}
+
+We need much less information than the full lift of a short ray. It is enough to recognize every basis ray and to control the probability of a false indication of each particular axis. This is a form of modular fingerprinting \cite{fingerprint}. The test distribution must work at every future denominator level.
+
+List the primes \(p\equiv1\pmod4\) in increasing order. For each prime list both substitutions for the symbol \(i\) as a square root of \(-1\) in \(\mathbb F_p\), putting the smaller representative first. These are distinct by cyclicity of \(\mathbb F_p^\times\). We call these \emph{tests}, and write \(p_j\) for the prime of test \(j\), now repeated twice. Each test defines a ring homomorphism on \(\mathbb Z[i,1/2]\). At test \(j\), if we have reached it, stop and select it with probability \(1-1/p_j\), otherwise continue. The chance of going past \(j\) tests is \(1/\prod_{a=1}^j p_a\). This rule terminates almost surely.
+
+Given the chosen test, execute the entire word as projective transformations of the plane over \(\mathbb F_p\). Every gate remains invertible since its inverse has entries in the same ring. Nonzero vectors stay nonzero. The plane has
+\[
+   W=(p^3-1)/(p-1)=p^2+p+1
+\]
+states. If the final point lies on a coordinate axis \(b\), in the sense that it is the projective point of \(e_b\), output \((e_b+u)/2\) with \(u=(1/3,1/3,1/3)\). Else output \(u\). Basis rays always give the right axis and have error \(1/3\).
+
+\paragraph{False positives.}
+Fix a nonbasis ray of minimum level \(K\ge1\). Write its primitive Gaussian numerators as \(a_0,a_1,a_2\), with squared norms summing to \(2^K\). Fix an output coordinate \(b\). One can choose a nonzero \(a_c\), \(c\ne b\), with norm \(N\le2^{K-1}\). For \(K=1\) take a nonzero entry of norm one. For \(K\ge2\) all three entries are nonzero, so take the smaller norm outside \(b\).
+
+Each test indicating axis \(b\) must annihilate \(a_c\), hence its prime divides \(N\). If both tests at that prime indicate \(b\), subtracting the two evaluations shows that both real and imaginary integer components of \(a_c\) vanish modulo \(p\), so \(p^2\) divides \(N\). The product \(D\) of all the indicating primes, counting both tests when applicable, therefore divides \(N\).
+
+The test weights decrease with index. The mass of any set of \(r\) indices is at most that of the first \(r\), and its product of primes at least the corresponding initial product. Thus the probability \(m_b\) of missing \(b\) is at least \(1/D\), including the case \(D=1\). In particular \(m_b\ge2^{1-K}\). The simulated coordinate \(q_b\) and its target \(t_b\) satisfy
+\[
+  1/6\le q_b\le (2-m_b)/3,\qquad
+  (1-2^{1-K})/3\le t_b\le 1/2 .
+\]
+Consequently \(|q_b-t_b|\le1/3\) for every \(b\), the required TV bound on three labels. Marginal control of each coordinate is essential here. We did not require one test to reject all false axes at once.
+
+\paragraph{Cost.}
+Write \(\vartheta(x;4,1)=\sum_{p\le x,\,p\equiv1\ (4)}\log p\) with each prime used once. The selected prime \(P\) obeys the exact tail law
+\[
+ \Pr(P>x)=\exp[-2\vartheta(x;4,1)].
+\]
+The progression estimate of Bennett et al.\ \cite[Thm.~1.2]{bennett} gives \(\log\Pr(W>m)\sim-\sqrt m\). Thus even \(\mathbb E \exp(c\sqrt W)\) is finite for \(0<c<1\). Truncating to width \(M\) and using a constant output on larger draws gives an upper bound \(1/3+\exp(-(1+o(1))\sqrt M)\) for large \(M\). Considerable space remains between this estimate and \eqref{eq:tail}.
+
+For a check on the mean, sum the first twelve prime contributions exactly. Charge the remaining mass up to \(X=8\cdot10^9\) at width \(X^2+X+1\). Above \(X\) the explicit progression bound in \cite{bennett} gives \(\vartheta(n;4,1)\ge n/4\). Hence
+\[
+ \mathbb E[W\,{\bf1}_{P>X}]
+ \le\sum_{n=X}^\infty 3(n+1)^2\Pr(P>n)
+ \le\sum_{n=X}^\infty 12n^2\,3840/n^5
+ \le\frac{23040}{(X-1)^2},
+\]
+using the degree-five term \(x^5/5!\) of the exponential expansion. This puts \(\mathbb E W\) between \(37.1098115416\) and \(37.1098115417\).
+
+\paragraph{Failure and checks.}
+Taking only \(p=5,\ i\mapsto2\) fails on \((-3-i,1+2i,1)/(1+i)^4\). The first two entries vanish in the test and the third is nonzero. The predicted mass \(2/3\) exceeds the true \(5/16\) by \(1/3+1/48\). The script \texttt{checks/random\_width.py} includes this adverse case, finite-plane gate checks, the mean interval conditional on the cited estimate and the TV bound on 16,383 rays through level six. \texttt{RandomWidth.lean} checks the single and double integer divisibility identities, the finite-list miss inequality by recursion, the conditional coordinate estimate, the arithmetic of \eqref{eq:tail} and the level-mixture bound. Its inputs include the cost bound. It does not certify prime distribution or the infinite random process.
+
+This mathematical resource model permits a library of arbitrarily large devices that can be selected before the controls arrive. An apparatus with fixed physical capacity has a different constraint. A small mean does not make the worst-case capacity finite.
+
+\subsection{A finite ceiling for part of the interpolation}
+
+Use the same random test on \(P_\theta\) and replace the axis response at \(b\) by mass \(1-R\) at \(b\) and \(R/2\) on each other coordinate, where \(R=R(\theta)\) from Section~\ref{sec:stream}. Keep the uniform response on a miss of all axes. This attains \(R\) for every \(\theta\). For \(1/4\le\theta\le1\) a \emph{single} test at \(p=5\) suffices, with 31 states. This statement supplies a sufficient interval. We do not settle its optimal endpoint.
+
+Basis rays have error \(R\). Level one always misses every axis since both unit entries survive. Its distribution is a permutation of \((1/2,1/2,0)\) and its error \(1/3\). At level \(K\ge2\), write \(t_b\) for the mixed target, \(n_b\) for the norm of its numerator and \(s=(1-\theta)/3\). The formula for \(r_k\) gives
+\[
+ t_b=s+2^{-K}(\theta n_b+s d_b),\qquad
+ |d_b|\le 2,\quad n_b\ge |d_b|,\quad 2^K-n_b\ge2 .
+\]
+Here \(|d_b|=1\) at the two odd norms and \(2\) at the even one. If \(\theta\ge1/4\) then \(\theta\ge s\), giving \(t_b\in[s,1-2s]\). Every possible output coordinate is in \([R/2,1-R]\). The bounds \(R\ge (1-s)/2\) and \(R\ge(2-4s)/3\) give the claim even if the response selects a wrong axis.
+
+If \(\theta<1/4\) then \(R=(1-s)/2\). The output \(q_b\) satisfies
+\[
+ q_b\le1-R-(2/3-R)m_b,\qquad
+ t_b\ge s-(s-\theta)2^{1-K}.
+\]
+Since \(m_b\ge2^{1-K}\) and \(2/3-R\ge s-\theta\), we obtain \(q_b-t_b\le R\). Conversely \(q_b\ge R/2\). At \(K=2\), both laws have coordinates at most \(1/2\). At \(K\ge3\), the alternative has coordinates at most \(3/8\), hence \(t_b\le3/8+5\theta/8\le3R/2\). This proves the reverse inequality. The capped lower bounds for \(P_\theta\) extend to this random model by truncation, as before.

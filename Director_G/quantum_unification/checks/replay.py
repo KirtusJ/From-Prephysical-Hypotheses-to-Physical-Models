@@ -39,7 +39,8 @@ def main():
     ap.add_argument('--delft',type=Path,help='directory with unmodified run1.zip and run2.zip from 4TU')
     a=ap.parse_args()
     sources()
-    for file,result in [('short_panel','panel'),('bell','bell'),('tree','tree'),('stream','stream')]:
+    for file,result in [('short_panel','panel'),('panel40','panel40'),('bell','bell'),('tree','tree'),('stream','stream'),
+                        ('random_width','random_width')]:
         run([f'checks/{file}.py'],result)
     run(['guest/check_blank.py'])
     run(['guest/check_ternary.py'],'ternary')
