@@ -1,0 +1,84 @@
+\section{How small can the observable change be?}\label{sec:hunstable}
+
+We return to the exact reference of Section~\ref{sec:hcal} with \(\xi\ne1/6\) and the entire exterior aperture above the threshold. The high-frequency estimates for uniqueness do not imply stability. The following construction compares \emph{two actual solutions} at each step, so higher-order scattering must be controlled.
+
+\turn{Theorem 9. No general local pairwise Hölder bound}
+Fix any integer \(p>2\). There are pairs of positive-Ricci perturbations tending to the seed in \(C^2\), with
+\begin{align}
+ \norm{a_{+,k}-a_{-,k}}_\infty&\ge c\, k^{-p},\nonumber\\
+ \norm{\cK_{+,k}-\cK_{-,k}}_{C^m(\overline N\times\overline D)}
+             &\le C_{m,M,p}\, k^{-M}
+                         \qquad\text{for every fixed }m,M .
+                         \label{hsmall}
+\end{align}
+Here the second norm is for the spatial kernel on the two separated patches only. There is even one smooth one-selector theory on a compact selector interval for which no choice of positive Hölder exponent and finite \(m\) bounds the first norm by a constant times that power of the second for all pairs near the seed. The statement does not rule out a weaker modulus, or a better estimate at a particular point.
+
+\paragraph{Construction.}
+Choose a fixed real \(b\in C^\infty_c(\cC)\), nonzero at \((t_*,x_*)\). Set
+\[
+       a_{\pm,k}=t[1\pm k^{-p}b(t,x)\cos(k(t-t_*))].
+\]
+Evaluation at \((t_*,x_*)\) gives the first inequality. The \(C^2\) change is \(O(k^{2-p})\), so the metric class is respected. Only the sign changes between the two candidates at frequency \(k\).
+
+\paragraph{Why not just linearize?}
+In a single history two oppositely oscillating factors can combine to produce a low-frequency response. Such a term could exceed the first variation by many orders of magnitude. Here every term of even degree cancels between the two histories. We show that every remaining fixed degree is small to arbitrary order, uniformly in the two measured locations.
+
+\clearpage
+\turn{Proof of the kernel estimate}
+Fix a remote point \(y\). By \eqref{hcross} the kernel difference in its first argument is the final field difference for free terminal input \((C(\cdot,y),0)\). Insert a common spatial cutoff equal to one near the closed \(B\)-ball and zero near \(\overline D\). This leaves the incoming wave on \(\cC\) unchanged. Its smoothness and all fixed derivative bounds, including derivatives in \(y\), are now uniform. Indeed the vacuum kernel is smooth off the diagonal by Section~\ref{sec:hbad} and the finite-temperature difference is analytic.
+
+Write \(u=k^{-p}b\cos(k(t-t_*))\). For either sign \(\sigma=\pm1\) the potential is
+\[
+   V_{\sigma,k}=(1-6\xi)
+     \frac{\sigma(\Boxw u+2t^{-1}\da_t u)}{1+\sigma u}.
+\]
+For each fixed spatial derivative order it is \(O(k^{2-p})\) uniformly in time. On the fixed slab the operation
+\[
+     v\ \longmapsto\ \int_{t_1}^t S(t-s)V_{\sigma,k}(s)v(s)\dd s
+\]
+has that same bound on \(C_t H_x^l\) for any fixed nonnegative integer \(l\), by the spatial product rule and the uniform \(H^l\) bound on \(S\). The coefficient perturbations vanish outside the active interval. The bound also applies to \(y\) derivatives of the solution because the potential is independent of \(y\).
+
+Fix the desired \(m,M\) and take \(l>m+3/2\). Iteration from the common free input can be stopped after sufficiently many factors with tail \(O(k^{-M})\) by a geometric series. In each of the finitely many terms expand the denominators to sufficiently high degree in \(\sigma u\). Their remainders obey the same target bound, since \(\norm u_{C^l_x}=O(k^{-p})\) and the numerator is \(O(k^{2-p})\). Sobolev embedding and the uniform parameter estimates control the required kernel norm. These truncations use no growing number of time derivatives as \(k\to\infty\).
+
+\clearpage
+Every remaining monomial in the difference has odd total degree \(d\) in the signed oscillation, counting each derivative of that oscillation as one factor. If the ordered interaction times are \(s_1,\ldots,s_r\), expand all sines and cosines. The time integral has the form
+\[
+   k^a\int_{s_1<\cdots<s_r}
+     \exp\left(\im k\sum_{j=1}^r n_j(s_j-t_*)\right)
+          G(s_1,\ldots,s_r)\dd s_1\cdots\mathrm d s_r .
+\]
+Here \(a\) is bounded above at fixed degree. Each of the \(d\) oscillations contributes \(+1\) or \(-1\) to a frequency \(n_j\). Thus \(\sum n_j\) is odd and in particular nonzero. All time dependence of coefficients other than the displayed phases is smooth and independent of \(k\).
+
+\paragraph{Avoiding boundary terms.}
+Keep each difference \(s_{j+1}-s_j>0\) fixed and translate all the times together. Intermediate free propagators depend only on differences. The last propagator \(S(T-s_r)\) and the first free input can be differentiated any fixed number of times by taking sufficiently many spatial derivatives of the smooth amplitudes. Uniform bounds extend up to zero time differences. At each vertex there is a compactly supported smooth factor. Thus the common translation lies in a bounded interval and its integrand extends smoothly by zero. The remaining differences lie in a bounded simplex.
+
+Integrating by parts along this translation gains a factor \(1/(k|\sum n_j|)\) at each step. This direction is tangent to every boundary \(s_j=s_{j+1}\), so no new term there appears. Taking more than \(a+M\) derivatives suffices. The argument applies unchanged to the finite output and reference derivatives. Summing the finitely many monomials and using the earlier tail estimates proves \eqref{hsmall}.
+
+\paragraph{An important restriction.}
+Placing the reference inside the footprint would destroy the cutoff argument. Near-coincident singularities of a kernel measured on one patch may retain information that is arbitrarily weak between separated patches. The estimate is specific to the observations at issue.
+
+\clearpage
+\turn{Putting the sequence in one matter law}
+Use selector values \(s_j=2^{-j}\) and \(-s_j\), with disjoint neighborhoods of half-width \(2^{-j-3}\), for \(j\ge1\). Choose a smooth bump of unit height with support strictly inside \((-1,1)\) and absolute value at most one. Center and rescale copies in those neighborhoods.
+
+At step \(j\), take \(p_j=j+3\). Choose \(k_j\ge 2^j\) so large that the signed pair at \(s=\pm s_j\) satisfies
+\[
+       \norm{\cK_{+,k_j}-\cK_{-,k_j}}_{C^j}
+                              \le k_j^{-j p_j} .
+\]
+This is possible by first fixing \(p_j\) and applying \eqref{hsmall} with \(M>j p_j\). Also keep each metric uniformly close enough to the seed in \(C^2\) for strictly positive Ricci. Multiply each signed \emph{change} by its selector bump and use the unchanged seed elsewhere.
+
+For \(r\) selector derivatives and spatial and temporal derivatives of total order at most \(l\), the change on the \(j\)th pair of neighborhoods is bounded by
+\[
+                   C_{r,l}2^{jr} k_j^{l-p_j}.
+\]
+It tends to zero faster than every fixed power of \(2^{-j}\). Consequently the sum is smooth and flat at the accumulation value \(s=0\). It defines a single family on a neighborhood of \([-1,1]\), to which Theorem 2 applies. For any fixed \(m\) and \(\alpha>0\), the ratio of the metric discrepancy to the \(\alpha\) power of the kernel discrepancy is bounded below, for \(j\ge m\), by
+\[
+                         c\,k_j^{(\alpha j-1)p_j}.
+\]
+This becomes arbitrarily large. Theorem 1 assures that the denominator is nonzero for distinct factors under full exterior coverage. \(\square\)
+
+\paragraph{What is still possible.}
+On the compact image of the specified family, the inverse for factors is continuous by compactness and injectivity, in the uniform metrics on both sides. The theorem concerns the rate. A fixed repertoire of slower pulses with well-conditioned responses may permit substantially stronger estimates than the ones available on a class with ever finer oscillations.
+
+\clearpage

@@ -1,0 +1,66 @@
+\section{Reconstructing the missing velocity}\label{sec:hlate}
+
+The main theorem did not need both blocks of the final Cauchy map. There is nonetheless a useful situation where a measured wave profile determines its velocity by an isometry. The result applies to arbitrary smooth sources, independently of the potential model.
+
+\turn{Theorem 5. A late wave is a graph}
+For \(j\in C^\infty_c(\cC)\), let \(u\) be the retarded solution of \(\Boxw u=j\), with data \((q,p)\) at \(T\). If \(T-t_2\ge R\), every such pair lies on a single graph \(p=\mathcal U q\) and
+\begin{equation}
+                      \norm{p}_2=\norm{\nabla q}_2 .\label{hequip}
+\end{equation}
+The result includes differences of such pairs. The waiting condition is sharp for this source class. It concerns the complete spatial profile \(q\) of the radiated difference.
+
+\paragraph{Proof by plane integration.}
+Lift to \(\RR^3\). The free retarded kernel is supported on the light sphere. In our range there are no overlapping torus images. Plane integration turns the equation into the one-dimensional forced wave equation, so
+\[
+ \cR q(s,n)=\frac12\int\int_{s-(T-t)}^{s+(T-t)}
+               \cR j(t,u,n)\dd u\dd t .
+\]
+For \(s>0\) the upper limit exceeds \(R\) on the time support. For \(s<0\) the lower limit is below \(-R\). Differentiating in \(T\) and in \(s\) gives
+\[
+        \cR p(s,n)=-\sgn(s)\da_s\cR q(s,n).
+\]
+Near \(s=0\) both sides vanish by compact support, even at the threshold. Thus
+\[
+           \da_s\cR p=-\sgn(s)\da_s^2\cR q .
+\]
+The Fourier slice identity and Plancherel give \(\norm{\da_s\cR p}_2^2=8\pi^2\norm p_2^2\) and \(\norm{\da_s^2\cR q}_2^2=8\pi^2\norm{\nabla q}_2^2\) using ordinary area measure on \(S^2\). This proves \eqref{hequip} and determines \(p\).
+
+\clearpage
+\turn{The isometry and its domain}
+In detail, for the convention \(\widehat f(\xi)=\int\ee^{-\im \xi\cdot x} f(x)\dd x\), the slice at \((\sigma,n)\) equals \(\widehat f(\sigma n)\). Polar coordinates cover each nonzero \(\xi\) twice as \(\sigma\) ranges over \(\RR\). The factors \(\im\sigma\) and \(-\sigma^2\) in the two transforms give exactly the preceding constants. The two normalized transforms
+\[
+  D_0=(8\pi^2)^{-1/2}\da_s\cR,\qquad
+  D_1=(8\pi^2)^{-1/2}\da_s^2\cR
+\]
+extend onto the odd and even subspaces, respectively, of \(L^2(\RR\times S^2)\), for simultaneous reversal of \(s,n\). To see surjectivity, recover \(\widehat f(\sigma n)\) on \(\sigma>0\) by dividing the transformed data by the indicated multiplier and normalization. Parity supplies the negative frequencies, and the same norm calculation gives membership in \(L^2\) or \(\dot H^1\).
+
+Thus \(D_0^{-1}(-\sgn s)D_1\) extends the physical graph map to a unitary \(\dot H^1(\RR^3)\to L^2(\RR^3)\) on the lift. The formula with \(\da_s\cR p\) defines this extension. Differentiating a discontinuous sign inside the expression for general \(q\) could otherwise add a spurious distribution at zero. A general input to this extension need not be emitted by a source in the cylinder. Compare the broader relation between radiation fields and energy equipartition in \cite{baskin}.
+
+\paragraph{Sharpness.}
+If \(0<T-t_2<R\), choose a nonzero free wave with terminal data \((0,p)\) in a very small central ball. Multiply it by a time cutoff which switches smoothly from zero to one just before \(t_2\). Choose the radius plus the interval from the start of the switch to \(T\) strictly smaller than \(R\), with the switch after \(t_1\). The forcing is then compactly supported in \(\cC\) by backward propagation, yet the final field vanishes and the velocity does not. The same construction interchanges the two components. \(\square\)
+
+\clearpage
+\turn{Corollary 6. Recovering a full symplectic map}
+Suppose \(T-t_2\ge R\). Write \(\cW\) for the linear space of all pairs in Theorem 5. Let \(K_i\) be symplectic bijections on smooth torus data with
+\[
+             \operatorname{ran}(K_i-I)\subset\cW .
+\]
+If the terminal field blocks on all \((q,0)\) agree, then \(K_1=K_2\).
+
+Indeed, \((K_1-K_2)(q,0)\in\cW\) has vanishing field, so it is zero by Theorem 5. For arbitrary \(v\) put \(w=K_2^{-1}K_1v\). The symplectic products of \(v,w\) with each \((q,0)\) agree because the two maps agree on those inputs. Hence \(v,w\) have equal velocity. But
+\[
+                   v-w=(K_2-I)w-(K_1-I)v\in\cW .
+\]
+Its field has zero gradient by \eqref{hequip}. A spatial constant in \(\cW\) is zero since the lift has support in a proper ball. Thus \(v=w\).
+
+\paragraph{Where to put the sensors.}
+For \eqref{hmap} the range condition holds by the retarded source representation. In three spatial dimensions the possible field and velocity differences lie in the spherical region
+\[
+                   T-t_2-R < |y| < B
+\]
+by Huygens propagation and the compact support margins. Observing this entire region with the remote reference suffices for the block assumption by Lemma 3. When \(T-t_2<2R\), part of this region can be \emph{inside} the original ball. Theorem 1 for potentials needs only the exterior, using the additional structure of the equation. The abstract graph proof alone would not justify that smaller aperture.
+
+\paragraph{A precise stability distinction.}
+Recovering the emitted velocity from the complete emitted profile costs exactly one gradient. Recovering that profile as a response to specified inputs from remote correlations still used continuation. And reconstructing a source from its radiation is another problem. An arbitrary source of the form \(\Boxw b\) for \(b\in C^\infty_c(\cC)\) leaves zero terminal data. The potential theorem used many effective inputs.
+
+\clearpage

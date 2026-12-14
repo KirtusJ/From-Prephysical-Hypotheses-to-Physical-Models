@@ -1,0 +1,84 @@
+\section{Which points can be recovered?}\label{sec:hreach}
+
+We give two proofs of the support step. The first is elementary and covers the ball in Theorem 1. The second also works for connected apertures with recesses that no exterior plane can probe.
+
+\turn{Exterior of a compact convex set}
+Let \(K\subset\RR^3\) be compact convex with nonempty interior, \(O=\RR^3\setminus K\), and \(H(n)=\max_{y\in K} y\cdot n\) for unit \(n\). Put \(F=F_1-F_2\). Denote its spatial plane integral by
+\[
+    \cR F(\tau,s,n)=\int_{n^\perp}F(\tau,sn+z)\dd z .
+\]
+All integrals use the compact lift. For \(s>H(n)\), every point \(y\cdot n=s\) belongs to \(O\). Integrate \eqref{hnullrays} over that plane. Translating a plane along \(\theta\) changes its intercept by \(\tau\alpha\), where \(\alpha=\theta\cdot n\). Hence
+\begin{equation}
+             \int\cR F(\tau,s+\alpha\tau,n)\dd\tau=0
+        \quad (s>H(n),\ -1<\alpha<1).\label{hplanes}
+\end{equation}
+Differentiate \(j\) times in \(\alpha\) at any fixed interior slope. We obtain
+\[
+      \da_s^j\int\tau^j\cR F(\tau,s+\alpha\tau,n)\dd\tau=0 .
+\]
+The integral is compactly supported in \(s\). A polynomial on an unbounded half-line with this property vanishes there, including the case \(j=0\) by \eqref{hplanes}. Every moment in \(\tau\) is thus zero at each such \(s,\alpha\). Compact support and polynomial density give pointwise vanishing. Varying the slope now yields
+\begin{equation}
+         \cR F(\tau,p,n)=0\qquad p>H(n)-|\tau| .
+         \label{hprojection}
+\end{equation}
+We have separated the times before undoing the spatial plane integrals. The argument requires the same equation at neighboring slopes. One light direction would not suffice.
+
+\clearpage
+\turn{Undoing the spatial plane integrals}
+For fixed \(\tau,n\), use graph coordinates on nearby planes. At any \(s>H(n)-|\tau|\), equation~\eqref{hprojection} implies
+\[
+    \int_{n^\perp} F\big(\tau,(s-v\cdot z)n+z\big)\dd z=0
+          \quad\text{for all }v\in n^\perp\text{ sufficiently small}.
+\]
+Indeed, the unit normal and intercept become \((n+v)/|n+v|\) and \(s/|n+v|\). The inequality persists by continuity of \(H\). The surface Jacobian is a constant factor. Differentiating by any multi-index \(\gamma\) at zero gives, up to a sign,
+\[
+       \da_s^{|\gamma|}\int_{n^\perp}z^\gamma F(\tau,sn+z)\dd z=0 .
+\]
+Again compact support makes the moments themselves zero throughout this half-line. Density on a common compact box in the plane gives \(F(\tau,sn+z)=0\) for all \(z\).
+
+For \(\tau<0\) this proves recovery of the potential at every point with
+\begin{equation}
+               n\cdot x+|\tau|>H(n) \quad\text{for some unit }n .
+               \label{hconvex}
+\end{equation}
+The closed ball of radius \(|\tau|\) around \(x\) is contained in \(K\) exactly when all reverse weak inequalities hold, by separation for closed convex sets. Thus \eqref{hconvex} agrees with \eqref{visible}. For a ball of radius \(R\) it reduces to the simple criterion
+\begin{equation}
+                     |x|+T-t>R .\label{hball}
+\end{equation}
+
+\paragraph{Independence of the argument.}
+Only integration, differentiation of compact smooth data and polynomial density entered this inversion after \eqref{hnullrays}. In particular the support of the perturbation can have arbitrary structure within the cylinder. The convexity restriction here concerns the region excluded from the near aperture. No analyticity of the spacetime history was assumed.
+
+\clearpage
+\turn{Arbitrary connected exterior aperture}
+For the full statement we use Stefanov's Minkowski support theorem \cite[Theorem 2.1]{support}. Its hypotheses can be checked in the coordinates \((\tau,x)\). The function \(F\) has compact support, hence the support satisfies his slower-than-light expansion condition. The weight is the analytic constant one. The family of light rays parametrized by \(O\times S^2\) is open and connected. It has a member disjoint from the support since \(O\) is unbounded. Equation~\eqref{hnullrays} says that the transform vanishes on this family. The theorem implies that none of these lines meets the support.
+
+For \((t,x)\in\cV_O\) there is a \(y\in O\) closer to \(x\) than \(T-t\), and also a point farther away. The continuous distance function has connected image, so some \(y_*\in O\) has \(|y_*-x|=T-t\). Its null line in the appropriate direction contains \((t-T,x)\). This proves \(V_1=V_2\) in \(\cV_O\). Conversely, intersection of the sphere with an open set implies the strict distance inequality since the radius is positive.
+
+\turn{Return to the metric}
+If \((t,x)\) is visible, its whole backward cone within the cylinder is visible. Indeed \(|x-x'|\le t-t'\) implies
+\[
+       \dm(x',O)\le |x'-x|+\dm(x,O)<T-t'.
+\]
+The factors solve the same linear equation there, with the same past values. Uniqueness in a domain of dependence gives \(a_1=a_2\) there. Outside the cylinder both the values and the equation are already fixed. Only the interval from \(t_1\) is needed, and the size of the torus excludes any other lift of the cylinder in this argument.
+
+Conversely, if \(a_1=a_2\) in \(\cV_O\) then the potentials agree there by smoothness. For each measured near point, any influence from the cylinder lies in this region. Even a point on its incoming characteristic sphere is included by openness of \(O\). The remote point is untouched. Finite propagation therefore gives identical measured data. This proves the equivalence in Theorem 1.
+
+\clearpage
+\turn{Sharp timing for the sphere}
+At \(T-t_2=R\) the strict inequality in \eqref{hball} holds throughout the open cylinder. Waiting longer preserves it. If \(T-t_2<R\), put \(\gamma=R-(T-t_2)>0\). In the nonempty part of \(\cC\) given by
+\[
+                   |x|<\gamma/2,\qquad t_2-t<\gamma/2
+\]
+we have \(|x|+T-t<R\). Put a smooth compact nonzero bump there and make it sufficiently small in \(C^2\). Both signs in the endpoint example of Section~\ref{sec:hext} meet the positive Ricci requirement. The scalar data agree identically at every exterior location, for every common preparation, by causality alone. This proves sharpness within one fixed law chosen for that pair and wait. A known restricted family may be identifiable sooner.
+
+\turn{An example of an aperture with limited coverage}
+An open half-space \(O=\{y_1>d\}\) gives the rule \(x_1+T-t>d\). The additional moment argument above for compact convex exclusions used a continuous support function in all directions. Here the analytic support theorem proves recovery right up to this planar boundary. A point far to the opposite side can remain hidden after a central point has become visible.
+
+\paragraph{No need to travel faster than light.}
+Correlations of the incident field reach outside the pulse's future. That makes the untouched patch a useful reference, although its marginal law is identical for every history. The near reading is necessary and depends only on its causal past. The experiment also requires collecting records from different places before the inference can be made. The label \(T\) denotes the spacelike slice on which the measurements are made.
+
+\paragraph{How to falsify the scope.}
+An unobserved collar in the near aperture, an error in the coupling or a change in the state can all alter the inference. For example, equality of two factors outside a ball does not specify how a massive internal clock has evolved. The comparisons here are at equal exterior reference coordinates, chosen where the metric is known. Absolute time in another realization must be related to these coordinates before applying the reach criterion.
+
+\clearpage

@@ -1,0 +1,60 @@
+\section{Erasing the field correlations}\label{sec:hbad}
+
+Assume \(I_\omega<\infty\). We give the negative parts of Theorems 4 and 7. The construction is on the torus, for each prescribed pair of regions. It is useful to retain strong spectral control during the proof. Set
+\[
+                w(s)=\omega(s)+\sqrt{s}.
+\]
+It has the same hypotheses and still has finite integral. Say that a function on one or two copies of the torus has a \emph{weighted Fourier bound} if its absolute Fourier coefficients sum against \(\exp(\lambda\sum_j w(|k_j|))\) for some \(\lambda>0\), one frequency vector per copy. Reducing \(\lambda\) absorbs any polynomial. Products preserve the bound by subadditivity. This convention will apply to kernels as well as functions.
+
+\turn{Cutoffs with a plateau}
+We detail the estimate because ordinary smooth cutoffs do not guarantee it. Start with the indicator of a small neighborhood of a given closed set. Smooth along each coordinate by successive convolutions with uniform probability measures on intervals of half-width \(4\cdot 2^{-j}\). At scale \(j\ge J\) use
+\[
+                  n_j=\left\lceil 20w(\sqrt6\,2^{j+1})+j^2\right\rceil
+\]
+copies in each coordinate. The total displacement in a coordinate is bounded by \(4\sum_{j\ge J} n_j 2^{-j}\). This tends to zero with increasing \(J\) by comparison of the integral with its dyadic sums. The product measure exists as the law of an absolutely converging sum of bounded independent variables. Take \(J\) large enough to preserve a plateau of one and the desired exterior support.
+
+The first distributional derivative of one normalized box has total variation \(2^j/4\). Differentiate different boxes at the same scale for \(m\le n_j\) derivatives in one coordinate. Every other factor is a probability measure. The resulting cutoff has
+\[
+                     \norm{\da_i^m\chi}_\infty\le(2^j/4)^m .
+\]
+This also proves smoothness, using arbitrarily many boxes for arbitrarily many derivatives. The same estimates apply in a chosen coordinate of a product of cutoffs on distinct copies.
+
+\clearpage
+\turn{Localizing the vacuum kernel}
+The field covariance \(C_*\) has a real analytic kernel off the diagonal. Indeed it is translation invariant, and the harmonic extension in Lemma 3 applied to a point mass has normal derivative supported at the pole on the base. Even reflection off that pole gives a weak harmonic extension there. This reasoning is valid distributionally, including the linear extension of the constant mode. The dependence is only on \(x-y\). The momentum kernel for the pure reference, \(P_*=\tfrac14 C_*^{-1}\), is \(-\Delta C_*\) plus a constant kernel, so it too is analytic off the diagonal.
+
+For separated cutoffs \(\chi_U,\chi_V\) and either kernel \(K\), form
+\[
+                    M(x,y)=\chi_U(x)\chi_V(y)K(x,y).
+\]
+On their support, analyticity gives derivative bounds \(M_0 D^m m!\) in each coordinate for \(K\). For a joint frequency whose largest component in absolute value is in \([2^j,2^{j+1})\), take \(m=n_j\) derivatives along that component. By Leibniz's rule the derivative norm is at most
+\[
+                     M_0(2^j/4+D n_j)^{n_j}.
+\]
+Since \(n_j 2^{-j}\to0\), integration by parts bounds each such coefficient by a fixed multiple of \(2^{-n_j}\) for large \(j\). This pays for the \(O(2^{6j})\) coefficients and the indicated weights, also for the cutoffs themselves.
+
+\paragraph{Composition rule.}
+If \(S\) has a weighted kernel and \(J\) is bounded on \(L^2\), then \(S J S\) has a weighted kernel. For example each matrix entry in a Fourier basis is bounded by \(\norm J\) times the row and column \(\ell^2\) norms of \(S\). Summing with the weights costs at most the square of the weighted absolute sum. Inserting fixed polynomially bounded frequency multipliers next to either copy of \(S\) also works after decreasing the exponent.
+
+These estimates hold in a real sine and cosine basis as well, since changing between the two bases only mixes frequencies of equal length in pairs.
+
+\clearpage
+\turn{A positive correction with a negative cross term}
+For Theorem 4 take the closed ball \(|x|\le B\) and the closure of \(D\). For Theorem 7 take any prescribed \(A,D\) with separated closures and add a third closed cube \(E\) with nonempty interior disjoint from both closures. There is room in the intervening open gap. Use mutually disjoint weighted cutoffs equal to one on neighborhoods of all selected closed sets.
+
+For each unordered pair of selected sets \(U,V\), expand the kernel
+\[
+       \chi_U(x)\chi_V(y) C_*(x,y)=\sum_{i,j} h_{ij} e_i(x)e_j(y)
+\]
+in the real orthonormal Fourier basis. Add to the free field coordinate independent real standard normals times
+\begin{equation}
+       |h_{ij}|^{1/2}\,[\chi_U e_i-\sgn(h_{ij})\chi_V e_j] .
+       \label{hshift}
+\end{equation}
+Take the random shifts independently of the original state. Their covariance \(S\) is positive semidefinite. Each contribution has a weighted kernel after summation. Indeed the weighted absolute sum for \(\chi_U e_i\) is at most a constant times \(\ee^{\lambda w(k_i)}\) by subadditivity. Taking \(\lambda\) sufficiently small covers the two factors in each tensor square using the bound for \(h_{ij}\). This also gives finite added mean free energy, since two spatial derivatives are affordable.
+
+Now \(X=C_*+S\) has zero cross kernel between every selected pair. At \(x\in U,y\in V\) the cross contribution from \eqref{hshift} is exactly \(-\sum h_{ij} e_i(x)e_j(y)\). All irrelevant terms vanish by support. The independent noise can be implemented mathematically as a mixture of coherent displacements. It changes neither the canonical commutator nor the symmetrized mixed block.
+
+This proves the adverse part of Theorem 4. The transpose of every measured near output field test has both input components supported in the near ball. Its covariance with a remote field test is zero, even after scattering. The same preparation works for every \(V\). The momentum cross block has yet to be treated for a globally pure state.
+
+\clearpage

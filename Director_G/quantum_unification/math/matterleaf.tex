@@ -1,0 +1,81 @@
+\section{One matter law for many metrics}\label{sec:hmatter}
+
+Consider a map \(Y=(X,u)\) from spacetime to a Riemannian target. The four components \(X^a\) label events. A spatial component can take values on a circle. The remaining components \(u^I\) are scalar fields whose initial values select a history. With signature \((-+++)\), the action is
+\begin{equation}
+ S=\int\!\left(\frac{\mathrm{Scal}(g)}{16\pi}
+       -\frac12\,g^{ab}H_{AB}(Y)\da_aY^A\da_bY^B\right)\mathrm d\vol_g .
+ \label{hsigma}
+\end{equation}
+Let \(M_{ab}=H_{AB}\da_aY^A\da_bY^B\). The stress tensor is \(M_{ab}-g_{ab}\tr_g M/2\). In four dimensions the Einstein equation is equivalent to
+\[
+                \Ric(g)_{ab}=8\pi M_{ab}.
+\]
+We use the curvature convention in which the derivative terms of \(\Ric_{ab}\) are \(\da_c\Gamma^c_{ab}-\da_b\Gamma^c_{ac}\).
+
+For a \emph{single} metric, taking the target tensor proportional to the desired Ricci tensor in the reference coordinates is the geometric sigma-model construction of Vasilić \cite{vas}. We need an entire family as solutions of the \emph{same} law. Merely inserting a parameter into the target and declaring it a constant scalar in each solution leaves a field equation to check.
+
+\turn{Theorem 2. Simultaneous realization}
+Let \(g_s\) be a smooth family of Lorentzian metrics on a common reference manifold \(M\), parametrized by \(s\) in an open subset of \(\RR^d\). In the model \eqref{hsigma} on the product target, a positive definite \(H\) supporting
+\[
+              (g,X,u)=(g_s,\mathrm{id}_M,s)
+\]
+for every \(s\) exists exactly when \(\Ric(g_s)\) is positive definite as a covariant bilinear form everywhere. The statement compares \(\Ric(v,v)\) for every real nonzero vector \(v\) with zero. It says nothing about the signs of eigenvalues after raising an index with \(g_s\). Where the prescribed family is independent of \(s\) on an open region the target can be taken there as a product with a Euclidean factor.
+
+\clearpage
+\turn{Construction and necessity}
+Write the \(XX\) block as \(A\), the \(uX\) block as \(B_{Ia}\) and the \(uu\) block as \(D\). Here the matrix \(B_{Ia}\) is unrelated to the scalar radius \(B\). Necessarily
+\[
+                     A_{ab}(X,s)=\frac1{8\pi}\Ric(g_s)_{ab}(X).
+\]
+This proves necessity. Assume it is positive definite. Differentiate the family of connections at the same event \(X\), writing \(C_I{}^a{}_{bc}=\da_I\Gamma(g_s)^a{}_{bc}\). The derivative is a tensor because differences of connections are tensors. With all metric operations in the next expression taken in \(g_s\), put
+\begin{align}
+  b_I^a &=\frac{1}{16\pi}
+       \left(g^{bc} C_I{}^a{}_{bc}-g^{ab} C_I{}^c{}_{bc}\right),
+      & B_{Ia}&=g_{ab}b_I^b ,\label{hflux}\\
+  D&=\id+B A^{-1} B^{\mathsf T}. \label{hD}
+\end{align}
+All entries are smooth functions on the target, specified once. A variation of the \emph{dynamical} spacetime metric in the action does not vary \(H\). The reference tensors in \eqref{hflux} are constitutive data.
+
+On tangent vectors \((v,w)\), the target quadratic form is
+\[
+ A\left(v+A^{-1}B^{\mathsf T}w,v+A^{-1}B^{\mathsf T}w\right)+|w|^2>0
+\]
+unless \(v=w=0\). No small bound on the selector derivatives of the metric is needed. If the family is locally independent of \(s\), then \(C_I=0\) there and \eqref{hflux}--\eqref{hD} give the promised product.
+
+\paragraph{Freedom in the law.}
+One may add a divergence-free vector to each \(b_I\), or replace \(\id\) in \eqref{hD} by any smooth positive definite matrix. Either choice keeps all the prescribed solutions. Predictions for other initial states can change. This freedom already prevents inference of the full matter law solely from the geometries of these solutions.
+
+\clearpage
+\turn{The selector equations}
+For any target index \(A\), write the Euler expression
+\begin{equation}
+ E_A=\nabla_a(H_{AB}\nabla^aY^B)
+          -\tfrac12(\da_A H_{BC})\nabla_aY^B\nabla^aY^C .\label{hE}
+\end{equation}
+On the proposed solution the selector equation reads
+\begin{equation}
+            \nabla_a b_I^a=\tfrac12 g^{ab}\da_I A_{ab} .\label{hbalance}
+\end{equation}
+By the variation identity for Ricci \cite{carroll},
+\[
+   \da_I\Ric_{ab}=\nabla_c C_I{}^c{}_{ab}-\nabla_b C_I{}^c{}_{ac}.
+\]
+Metric compatibility moves both contractions through the derivatives. Contraction with \(g^{ab}/(16\pi)\) gives exactly \eqref{hbalance}. In this contraction the parameter derivative acts on the covariant Ricci tensor alone. Differentiating the curvature scalar instead would give an extra term.
+
+\turn{The reference equations}
+Differentiating the stress tensor and commuting the scalar second derivatives gives
+\[
+               \nabla^a T_{ab}=E_A\da_bY^A .
+\]
+The left side vanishes by the contracted Bianchi identity and the already satisfied Einstein equation. Since \(\da_b u^I=0\) and \(\da_b X^a=\delta_b^a\), all four reference equations follow. This completes the proof of Theorem 2.
+
+\paragraph{A failure of the diagonal choice.}
+With \(B_{Ia}=0\) the right side of \eqref{hbalance} must vanish. For a conformal variation \(\da_I g=2\sigma g\) in four dimensions,
+\[
+ C_I{}^a{}_{bc}=\delta^a_b\da_c\sigma+\delta^a_c\da_b\sigma
+                      -g_{bc}\nabla^a\sigma,\qquad
+ g^{ab}\da_I\Ric_{ab}=-6\nabla_a\nabla^a\sigma .
+\]
+A nonzero variation compactly supported between time slices of our slab cannot solve the homogeneous wave equation with zero past data. For such a continuous family the mixed block does real work.
+
+\clearpage

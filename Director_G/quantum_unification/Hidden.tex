@@ -1,0 +1,137 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Which waves reveal a hidden change in spacetime?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.17}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}HIDDEN GEOMETRY\enspace / \enspace Q8}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Which waves reveal a hidden change in spacetime?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\tv}{\boldsymbol{\theta}}
+\newcommand{\light}{\mathcal L}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\ad}{\mathsf{abs}}
+\newcommand{\rc}{\mathsf C}
+\newcommand{\vR}{\mathsf R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sm}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\clos}{\operatorname{cl}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries A history that light misses\par}
+
+Suppose a ball of space expands and contracts differently for a short time. The exterior geometry never changes in response. Afterward even the inside has returned to its usual evolution. Is there any way to tell what happened?
+
+\medskip
+\parttitle{FIRST MAKE THE EXAMPLE CONSISTENT}
+In general relativity one cannot freely adjust the metric and leave the matter equations unexamined. We construct one matter law that allows a whole family of such histories. The matter has positive kinetic energy. Its initial state carries a choice that the initial geometry does not reveal. We build the possible histories into the law, so this example is better at testing inferences than explaining the origin of matter.
+
+\medskip
+\parttitle{CHANGE THE KIND OF WAVE}
+Source-free electromagnetic waves miss all of these changes. A massless scalar wave with minimal coupling can reveal every one. Compare its field values at two places at the same time. One place is within reach of the disturbance and one is still beyond it. The remote reading tells us something about the wave that went in. A whole set of these comparisons can recover the disturbance even though the paths of light stayed the same.
+
+\medskip
+\parttitle{THE CLOCK SETS A SHARP LIMIT}
+Place the near sensors outside the ball and read them all at once. If a light signal has had time to travel one radius since the disturbance ended, the specified correlations determine the whole history. Read sooner and a small late change near the center can be completely invisible.
+
+\medskip
+\parttitle{WHAT COULD FOOL THE OBSERVER}
+The argument uses exact expectations for a continuum of smooth measurements. Even a very small tolerance changes the problem. We exhibit signals smaller than every fixed power of the geometry change along a sequence of pairs. We also show how to erase every measured correlation by changing the incoming state.
+
+\medskip
+\parttitle{WHAT THIS SAYS ABOUT QUANTUM PHYSICS}
+The scalar can be a quantum field on each classical spacetime. An ordinary classical Gaussian field gives the same observations. This calculation cannot establish the quantization of the field or the geometry. The free waves are test probes whose own gravity is neglected.
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12}{14.25}\selectfont}
+\normalsize
+\input{math/hiddenresult}
+\input{math/matterleaf}
+\input{math/exterior}
+\input{math/calibrated}
+\input{math/harmonic}
+\input{math/oddrays}
+\input{math/lightreach}
+\input{math/frequencygap}
+\input{math/lastsphere}
+\input{math/occupation}
+\input{math/weightcut}
+\input{math/badreference}
+\input{math/hiddenlimits}
+\input{math/rapidloss}
+\input{math/hiddenqa}
+\input{math/hiddenrefs}
+\end{document}

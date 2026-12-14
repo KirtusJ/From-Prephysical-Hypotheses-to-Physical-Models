@@ -16,6 +16,8 @@ Working research supplement to [From Prephysical Hypotheses to Physical Models](
 
 [Q7. How much field energy does a vacuum detector need? (PDF)](output/pdf/Q7%20-%20How%20much%20field%20energy%20does%20a%20vacuum%20detector%20need.pdf) · [Typesetting source](Energy.tex)
 
+[Q8. Which waves reveal a hidden change in spacetime? (PDF)](output/pdf/Q8%20-%20Which%20waves%20reveal%20a%20hidden%20change%20in%20spacetime.pdf) · [Typesetting source](Hidden.tex)
+
 **Opening question.** Can one specified physical dynamics explain quantum probabilities, stable classical records, matter and dynamical spacetime? The first calculations ask which probability and memory claims actually follow from a finite set of operations. They leave the physical origin of those operations open.
 
 [Checkpoint log](Checkpoints.md) · [Stipulated candidates and controls](Candidates.md) · [Program obligations](Gates.md) · [External grounding](Sources.md)
@@ -66,9 +68,13 @@ An [energy bound](math/portcost.tex) and [settings bound](math/circlelower.tex) 
 
 [Charge the mean energy deposited in the field](math/budget.tex) by each laboratory, allowing the register to choose any local pulse. In this one-layer model, keeping a fixed fraction of the available logarithmic negativity costs energy growing linearly with the separation at fixed radius. [Why the ideal mode is expensive](math/clockspectrum.tex) explains why simply using Q5’s best mode fails. [Sharpness](math/tails.tex) requires correcting even the tails of its time profile. [Losing access near the boundary](math/efficiency.tex) can cost an exponential factor. The source, control and clock remain external.
 
+### Reading a hidden change in spacetime
+
+A [single law for gravity and matter](math/matterleaf.tex) admits many geometries with identical exterior and initial geometry. Source-free electromagnetic test waves see none of the conformal changes. The [exterior theorem](math/hiddenresult.tex) gives the exact region identifiable by a different wave. A reference outside causal reach and a near aperture are read on one slice. [Which preparation errors matter?](math/frequencygap.tex) The answer connects the inverse problem to a [two-mode entanglement test](math/occupation.tex) and [a pure counterexample](math/badreference.tex). Exact recovery can be [severely unstable](math/rapidloss.tex).
+
 ## Running the checks
 
-Work from this directory. Python 3.11 or later, standard library for the small replays. The first command does not download data. Use the second to include the public raw measurements. The third rebuilds the selected Lean proofs from a prepared Mathlib checkout. Substitute your local paths.
+Work from this directory. Python 3.11 or later, standard library for the small replays. Install SymPy (tested at 1.14.0) for the Q8 matrix check. The first command does not download data. Use the second to include the public raw measurements. The third rebuilds the selected Lean proofs from a prepared Mathlib checkout. Substitute your local paths.
 
 ```text
 python -IBO -X utf8 checks/replay.py
@@ -80,13 +86,13 @@ Use the unmodified data ZIP from [Delft 1](https://data.4tu.nl/v2/articles/12703
 
 [Lean report](checks/lean.json) gives exact declarations, foundation dependencies and source hashes. The compiler was Lean 4.19.0 at `6caaee842e94` with [Mathlib c44e0c8](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). The proof build assumes this checkout and its built dependencies. A report match alone is weaker than a compiler run. The mathematical identification of a physical protocol is outside these proofs.
 
-The guest checkers read the recorded output and test inconsistent copies. Repeating the eight PCP-OS runs is a separate optional experiment. Use `python -IBO guest/run.py BlankPort --work /path/to/work` and repeat with `Ternary`, `ThinCells`, `TidalPair`, `QutritPair`, `ConePair`, `LabelScan` and `EnergyCost`. Supply `--out` for a separate directory and `--bin` for the LLVM bin directory if needed. This requires a matching PCP-OS research disk, linker script and firmware in `work/vm`, the QEMU x86-64 executable in `work/tools/qemu`, matching Windows LLVM tools, and PyFatFS. The runner checks the scientific image and linker-script hashes before using a disposable disk. The VM runs offline. Neither its state nor the parent hardware is an independent calibration authority.
+The guest checkers read the recorded output and test inconsistent copies. Repeating the nine PCP-OS runs is a separate optional experiment. Use `python -IBO guest/run.py BlankPort --work /path/to/work` and repeat with `Ternary`, `ThinCells`, `TidalPair`, `QutritPair`, `ConePair`, `LabelScan`, `EnergyCost` and `FieldSplit`. Supply `--out` for a separate directory and `--bin` for the LLVM bin directory if needed. This requires a matching PCP-OS research disk, linker script and firmware in `work/vm`, the QEMU x86-64 executable in `work/tools/qemu`, matching Windows LLVM tools, and PyFatFS. The runner checks the scientific image and linker-script hashes before using a disposable disk. The VM runs offline. Neither its state nor the parent hardware is an independent calibration authority.
 
 ## Reading and rebuilding the study
 
-Q1 through Q7 have separate section numbering. In the article on pulse memory, the article number 05 belongs to the earlier records project. Its public review packet predates the later local working articles. The relevant table and contracts are given here.
+Q1 through Q8 have separate section numbering. In the article on pulse memory, the article number 05 belongs to the earlier records project. Its public review packet predates the later local working articles. The relevant table and contracts are given here.
 
-Run `python -IBO -X utf8 checks/compose.py` for Q1, `python -IBO -X utf8 checks/compose_records.py` for Q2, `python -IBO -X utf8 checks/compose_gravity.py` for Q3, `python -IBO -X utf8 checks/compose_capture.py` for Q4, `python -IBO -X utf8 checks/compose_cones.py` for Q5, `python -IBO -X utf8 checks/compose_layer.py` for Q6 or `python -IBO -X utf8 checks/compose_energy.py` for Q7 with Tectonic on PATH, PyMuPDF and ReportLab. The first run can fetch TeX packages. The white-paper layout uses named Latin Modern files from the TeX bundle. The build checks the TeX log, page labels, references and link targets after inserting the cover. PDF byte identity across hosts is not assumed. The authoring check used ReportLab 5.1.3 and PyMuPDF 2.2 as reported by its VersionBind attribute.
+Run `python -IBO -X utf8 checks/compose.py` for Q1, `python -IBO -X utf8 checks/compose_records.py` for Q2, `python -IBO -X utf8 checks/compose_gravity.py` for Q3, `python -IBO -X utf8 checks/compose_capture.py` for Q4, `python -IBO -X utf8 checks/compose_cones.py` for Q5, `python -IBO -X utf8 checks/compose_layer.py` for Q6, `python -IBO -X utf8 checks/compose_energy.py` for Q7 or `python -IBO -X utf8 checks/compose_hidden.py` for Q8 with Tectonic on PATH, PyMuPDF and ReportLab. The first run can fetch TeX packages. The white-paper layout uses named Latin Modern files from the TeX bundle. The build checks the TeX log, page labels, references and link targets after inserting the cover. PDF byte identity across hosts is not assumed. The authoring check used ReportLab 5.1.3 and PyMuPDF 2.2 as reported by its VersionBind attribute.
 
 The finite linear programs can be rediscovered using `python -IBO -X utf8 checks/panel40.py --solve` with SciPy. Different optimal certificates can occur. The standard-library replay uses exact fractions to check the stored data directly. The short circuit has 112 block comparisons and 149 equality constraints. Mutation checks include changing coefficients and restoring the omitted control on the adverse records. The mean in the prime construction uses an explicit external number-theory bound identified in the study and [source log](Sources.md).
 
@@ -99,3 +105,5 @@ For Q5 the [Gram matrix](checks/diamonds.py) and [complex determinant](checks/pe
 For Q6, the [six-ring calculation](checks/layer.py) and [PCP-OS computation](guest/LabelScan.c) use different moment normalizations. The [host validator](guest/check_layer.py) checks the returned intervals. The [outer ring](checks/outer.py) and [binary grids](checks/binary.py) each have successful and deliberately failing controls. [Replay scope](math/layerchecks.tex) specifies the formal boundaries.
 
 For Q7, [inverse costs in PCP-OS](guest/EnergyCost.c) are compared with the [host series](checks/retained.py). [Trial pulses](checks/frontier.py) are evaluated by directed arithmetic and a separate midpoint rule. To search again with NumPy, run `python -IBO -X utf8 checks/search_pulses.py` for a fresh candidate table on stdout. The solver can be sensitive to precision. The replay requires only the stored integers, checked from scratch. See [verification and limits](math/energyqa.tex).
+
+For Q8 the [PCP-OS shear test](guest/FieldSplit.c) and [symbolic verifier](guest/check_split.py) test pure covariance matrices with and without independence. The [scope of the checks](math/hiddenqa.tex) separates the finite identities, the written proofs and early formal work on a finite experiment.

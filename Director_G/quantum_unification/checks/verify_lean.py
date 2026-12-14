@@ -61,7 +61,19 @@ modules={
 'SignedRows':'compare absorb uniform_output signed_input',
 'EnergyTangent':'slope_ratio logs tangent',
 'EnergyAllocation':'inverse pair cancelled small combine split',
-'BoundaryValue':'collapse variation boundary_limit'}
+'BoundaryValue':'collapse variation boundary_limit',
+'LeafMetric':'palatini selectorEquation blocks positive',
+'VisibleCone':'sphere heredity blocked earliest hidden_core no_wrap',
+'LateSymplectic':'vertical reconstruct',
+'RemoteRead':'recover read cancel',
+'InitialFrame':'flow_bound momentum energy energy_flow',
+'ConformalPulse':'rescale ambiguous potential cancellation moment fixed_input null_input',
+'PulseBound':'displacement channel tighter_pair mid_identity central paired_probe',
+'SmallReadout':'onto coverage scaled',
+'CommonProfile':'glue realize',
+'FourierControl':'shells transfer partials',
+'PairWitness':'reversed one_pair rank_loss',
+'PureBridge':'shear inverse complex_structure weighted separate'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

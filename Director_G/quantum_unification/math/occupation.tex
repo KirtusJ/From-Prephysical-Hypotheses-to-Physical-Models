@@ -1,0 +1,85 @@
+\section{What changes if velocities are accessible?}\label{sec:hoccupation}
+
+The scalar-only data admit a classical interpretation. Full canonical data ask a different question. In the same model we can determine when spectral decay forces \emph{quantum} correlations between every two open regions.
+
+Work on the free slice. Assume the canonical commutation relations in a regular state with distributional two-point function, finite second moments on smooth tests and centered fields. Centering here means subtracting the means, including in the occupation count. Real mode indices \(j\) label a spatial orthonormal basis with frequency \(k_j\). On nonconstant modes write
+\[
+ a_j=\frac{k_j q_j+\im p_j}{\sqrt{2k_j}},\qquad
+ n_j=\br{a_j^\dagger a_j}.
+\]
+Hold the zero mode to finite second moments only. Suppose for some \(c>0\) that
+\begin{equation}
+           \sum_{k_j>0} k_j\,\ee^{c\omega(k_j)} n_j <\infty .
+           \label{henergy}
+\end{equation}
+
+\turn{Theorem 7. A boundary for entanglement}
+If \(I_\omega=\infty\), the state meets the hypothesis of Theorem 4. In addition, for any two disjoint nonempty open patches \(A,D\) and any one smooth canonical pair supported in \(A\), some single smooth canonical pair in \(D\) gives a two-mode covariance violating the uncertainty test after partial transposition. This entails entanglement, including for states whose statistics are not Gaussian.
+
+If \(I_\omega<\infty\), for each two prescribed patches with positively separated closures there exists a \emph{globally pure} Gaussian state satisfying \eqref{henergy} whose restrictions to the two patches are exactly a product. It has smooth corrections to the reference covariance. We give a construction for that pair using a spare region of the same field.
+
+\paragraph{Meaning of a mode.}
+A pair can mix the field and its velocity with different test functions. Its members have commutator \(\im I\). There is no restriction on the resolution, normalization cost or complexity of those tests. The claim concerns a partner chosen for a given state and pair. It does not assert entanglement of two preassigned detectors \cite{ubiquity}. Scalar-only correlations do not implement this test.
+
+\clearpage
+\turn{From occupation to a decay bound}
+Use the Hilbert inner product antilinear on the left. Pairings between spatial distributions and tests remain bilinear. Write \(Z\Omega\) for the vector of a centered linear observable in the state's two-point Hilbert space, so \(\br{Z\Omega,W\Omega}=\br{Z^\dagger W}\). One can instead quotient the positive two-point form by null vectors and complete. Only second moments enter. The commutator used below is the form commutator on test fields.
+
+For a fixed real \(Z\), the ordered pairing with \(q_j\) is
+\[
+  \br{Z q_j}=\frac{\br{[Z,a_j^\dagger]}+
+                      \br{Z a_j}+\br{a_j^\dagger Z}}{\sqrt{2 k_j}} .
+\]
+The first term alone is the ordered reference covariance for nonzero modes. Symmetrizing cancels the common commutator contribution to the imaginary part. Each of the remaining terms in the numerator has modulus at most \(\norm{Z\Omega}\sqrt{n_j}\). This proves \eqref{hweight} by \eqref{henergy}, including an arbitrary finite change on the constant mode. The argument works in real sine and cosine bases as well as a complex spatial Fourier basis.
+
+\turn{Density of local linear field vectors}
+Suppose a vector \(\eta_0\) in the closed complex span of all smooth linear field vectors is orthogonal to their local span in \(D\). Then the distributions
+\[
+              h=\br{\eta_0,q(\cdot)\Omega},\qquad
+              g=\br{\eta_0,p(\cdot)\Omega}
+\]
+vanish there. The notation indicates the test-function arguments of the distributions. Continuity follows by Cauchy--Schwarz and the distributional two-point hypothesis. For \(r=g-\im H h\), the nonconstant coefficients obey
+\[
+              |r_j|^2\le 2 k_j n_j\norm{\eta_0}^2,
+\]
+since \(p_j-\im k_j q_j=-\im\sqrt{2k_j}\,a_j\). On \(D\) one has \(Hh=\im r\). Unlike \eqref{hpertcov}, these distributions can be complex and \(Hh\) need not be smooth.
+
+\clearpage
+For any test \(\rho\) compactly supported in \(D\), consider the distributional pairing
+\begin{equation}
+        \br{H\ee^{\im sH}h-\cos(sH)\im r,\rho} .\label{hlocalwave}
+\end{equation}
+Its cosine term with data \(Hh-\im r\) vanishes near \(s=0\) by finite speed. Its other term is \(-\im\,\da_s\br{\cos(sH)h,\rho}\) and vanishes for the same reason. The polynomial growth of the coefficients of \(h\) is absorbed by the smooth test. Only \(r\) contributes at negative frequencies and \eqref{henergy} supplies the weight. The gap theorem of Section~\ref{sec:hgap} again gives a zero measure, now possibly complex. Equivalently, take real and imaginary parts of the measure using the symmetric gap in \(s\).
+
+At frequency \(-k<0\) the coefficient is \(-\im\br{\Pi_k r,\rho}/2\). At \(+k\) it is \(k\br{\Pi_k h,\rho}-\im\br{\Pi_k r,\rho}/2\). At zero it is \(-\im\br{\Pi_0 r,\rho}\). Applying the argument to every \(\rho\) and using analyticity of each finite eigenfunction sum gives \(r=0\) and \(h=\Pi_0h\). Since this constant vanishes on \(D\), \(h=0\) and \(g=0\). Orthogonality to the global span forces \(\eta_0=0\). This proves density.
+
+\paragraph{Relation to cyclicity theorems.}
+The Reeh--Schlieder property concerns the orbit of a vector under an entire local algebra. Analytic microlocal conditions and consequences of cyclicity for distillability are developed in \cite{reh,verch}. Here the proof needs only the local complex span of \emph{linear} fields inside the global linear span. In a general state this need not exhaust the representation space. The oscillator occupation condition makes the spectral gap method available even at the logarithmic boundary \eqref{hlog}.
+
+The frequency calculation explains why high frequencies matter in this result. An uncontrolled tail in the negative half of the auxiliary spectrum would leave an interval of vanishing wave data insufficient for this deduction.
+
+\clearpage
+\turn{A witness involving just two modes}
+Let \(Q_A,P_A\) be the specified pair. By density, for every \(\epsilon>0\) there are real local linear observables \(X,Y\) in \(D\) such that
+\[
+    \norm{(Q_A-\im P_A+X+\im Y)\Omega}^2 <\epsilon .
+\]
+Use \([X,Y]=\im s I\), \(U=Q_A+X\), \(V=-P_A+Y\), and \(v=\br{U^2+V^2}\). The two ordered norms give
+\begin{equation}
+             0\le v-s+1<\epsilon,\qquad 0\le v+s-1.
+             \label{hordered}
+\end{equation}
+Taking \(\epsilon<2\) forces \(s>1-\epsilon/2>0\). Hence \(X/\sqrt{s},Y/\sqrt{s}\) form a canonical pair. The coefficients in the test are correspondingly multiplied by \(\sqrt{s}\). The normalization cost can be large.
+
+Partial transposition on \(A\) reverses its symplectic form in the covariance test \cite{simon}. It leaves the \(D\) term unchanged. The first ordered expression becomes
+\[
+                         v-s-1<\epsilon-2<0 .
+\]
+A positive partially transposed state with finite second moments cannot give this value. Equivalently, every separable state obeys \(v\ge 1+|s|\) by the local uncertainty inequalities and convexity of the variance bound. This direction does not require Gaussianity. One can formulate the partial transpose test using the bounded Weyl characteristic function, by reversing \(P_A\) and differentiating the positive-type condition to second order. This avoids interpreting unbounded field products as bounded operators.
+
+\paragraph{After the pulse.}
+The remote field \emph{and} velocity tests in \(D\) pull back to themselves. Every measured canonical pair in the near patch pulls back by a symplectic map to a smooth pair commuting with the remote tests. Thus the same density proof works after the pulse. The field-only inverse theorem has no such operational requirement for the velocities.
+
+The existence proof supplies neither a uniform lower bound on entanglement nor an efficient recipe for the partner. The next construction shows what becomes possible when the occupation tail is allowed to decay more slowly.
+
+\clearpage

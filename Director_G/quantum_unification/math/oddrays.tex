@@ -1,0 +1,83 @@
+\section{Two directions from one field measurement}\label{sec:hray}
+
+Write \(\tau=t-T\). For \(q\) prescribed at \(T\), let \(v\) be the solution of the perturbed equation with the \emph{past} data of the free wave having terminal data \((q,0)\). Let \(v_0\) be that free wave. For any free solution \(u\) with terminal data \((0,p)\), the solution \(w=v-v_0\) has zero past data and \(\Boxw w=Vv\). Integrate the time derivative of \(\int(\da_t w\,u-w\,\da_tu)\dd x\). This gives
+\begin{equation}
+         -\br{p,(A_V-I)q}=\int_{\cC} V v u\dd x\dd t .
+         \label{hgreen}
+\end{equation}
+In particular the left side is known whenever \(p\) is supported in \(N\). The notation \(p\) here denotes a test in a mathematical identity. The observer still measures only field values.
+
+Choose a unit vector \(\theta\), an arbitrary \(b\in C^\infty_c(N)\) and a real frequency \(k\to+\infty\). By bilinearity complex inputs in the proof are allowed. Set
+\begin{equation}
+       q=\chi(x)\ee^{-\im k\theta\cdot x},\qquad
+       p=k\,b(x)\ee^{\im k\theta\cdot x},\label{hplane}
+\end{equation}
+where \(\chi=1\) near the closed \(B\)-ball and has compact support inside \(2B\). There is no lattice restriction on \(k\). The cutoffs give smooth periodic data, and on \(\cC\) finite propagation gives exactly
+\[
+                   v_0=\ee^{-\im k\theta\cdot x}\cos(k\tau).
+\]
+
+\turn{First error estimate}
+With \(S(d)=\sin(d|D_x|)/|D_x|\) the free velocity propagator, its constant mode being \(d\), we have a uniform bound \(S(d):H^{-1}\to L^2\) on bounded time intervals. For a smooth compact amplitude \(a_0\) in the chart,
+\[
+   \norm{\ee^{\pm\im k\theta\cdot x}a_0}_{H^{-1}}
+       \le C k^{-1}\big(\norm{a_0}_{L^2}+\norm{\nabla a_0}_{L^2}\big).
+\]
+This follows by one integration by parts along \(\theta\) against an \(H^1\) test.
+
+\clearpage
+The retarded integral for \(w\) is the sum of terms with \(Vv_0\) and \(Vw\). The first is \(O(k^{-1})\) in \(L^2\) uniformly in time by the preceding estimate. For the second, multiplication by \(V\) is bounded on \(L^2\). The integral inequality
+\[
+     \norm{w(t)}_2\le C/k+C\int_{t_0}^t\norm{w(s)}_2\dd s
+\]
+therefore proves \(v=v_0+O_{L^2}(k^{-1})\) uniformly. No assumption that \(V\) is weak has been made.
+
+\turn{Second error estimate}
+A suitable approximation to \(u\) is
+\begin{equation}
+ u_*=\frac{\ee^{\im k\theta\cdot x}}{2\im}
+  \left[\ee^{\im k\tau} b(x+\tau\theta)
+       -\ee^{-\im k\tau} b(x-\tau\theta)\right].
+ \label{htransport}
+\end{equation}
+Between \(t_1\) and \(T\) the translated supports stay in \(2B\). At \(T\), \(u_*=0\) and \(\da_t u_*-p\) is a smooth amplitude times the high-frequency exponential, of order \(1\) in \(L^2\). The transport directions in \eqref{htransport} cancel all terms of order \(k^2\) and \(k\) in \(\Boxw u_*\). The remaining terms have amplitudes with uniformly bounded spatial derivatives. Thus both the terminal derivative mismatch and the forcing are \(O(k^{-1})\) in \(H^{-1}\). The same propagator estimate backward gives
+\[
+                    u=u_*+O_{L^2}(k^{-1})
+\]
+uniformly. This is why a terminal velocity of size \(k\) in \eqref{hplane} gives a useful field solution of order one.
+
+\paragraph{Taking the limit.}
+On \(\cC\), replace \(vu\) by \(v_0u_*\) in \eqref{hgreen}, with integrated error \(O(k^{-1})\) by Cauchy--Schwarz. The opposite spatial phases cancel. Two terms have temporal frequencies \(\pm2k\) and integrate to zero in the limit against the smooth compact amplitude. The other two terms have no rapid phase at all.
+
+\clearpage
+\turn{The odd extension}
+We obtain a measurable limiting pairing
+\begin{align}
+ \lim_{k\to\infty}-4\im\br{p,(A_V-I)q}
+   &=\int V(t,x)\big[b(x+\tau\theta)-b(x-\tau\theta)\big]\dd x\dd t
+      \nonumber\\
+   &=\int b(y)\int_{-\infty}^{0}
+       \big[V(T+\tau,y-\tau\theta)\nonumber\\
+   &\hspace{38mm}{}-V(T+\tau,y+\tau\theta)\big]\dd\tau\dd y .
+ \label{hlinepair}
+\end{align}
+Here \(V\) is the compact lift extended by zero. For \(\tau<0\) let \(F(\tau,x)=V(T+\tau,x)\), and reflect oddly across zero. There is a gap at zero because \(T>t_2\). Then the inner pairing on the right of \eqref{hlinepair} is
+\[
+               \light F(y,-\theta)
+             =\int_{\RR} F(\tau,y-\tau\theta)\dd\tau .
+\]
+This is the integral along one complete light ray of a \emph{single} compactly supported function. The reflection belongs to the inversion procedure. It is not a second physical pulse.
+
+Since \(b\) was arbitrary, equal data imply
+\begin{equation}
+             \light (F_1-F_2)(y,\theta)=0
+        \quad (y,\theta)\in O\times S^2 .\label{hnullrays}
+\end{equation}
+For \(y\in N\) this follows from \eqref{hblock} and \eqref{hlinepair}. For \(|y|\ge B\) it follows from the support of the lifted pulses, without any measurements there.
+
+\paragraph{Why keep the reflected term?}
+It is tempting to regard the late field as a one-directional signal. For short waits, both signs in the cosine in \(v_0\) matter. Discarding either would change the transform. Keeping the sign difference yields a full light-ray transform in an auxiliary spacetime and permits a sharp result even when the observer reads early.
+
+The procedure amplifies measured pairings by \(k\) and requires increasingly oscillatory tests. Its logical use in a uniqueness proof carries no uniform guarantee of useful signal size.
+
+\clearpage

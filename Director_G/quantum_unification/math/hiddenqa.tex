@@ -1,0 +1,41 @@
+\section{Checks and limits of verification}\label{sec:hchecks}
+
+\turn{A test that can pass for the wrong reason}
+Global purity alone cannot tell whether the two patches have been separated. The executable test starts with a field covariance whose inverse couples them. It changes a sign in the proposed cure and demands that this version \emph{stay pure} while failing separation.
+
+Use twice the covariance in this test. For block sizes \(m,m,m,2m\), let
+\[
+ L_0=\begin{pmatrix}I&0&0&0\\0&I&0&0\\F&G&I&0\\0&0&0&U\end{pmatrix},
+ \quad X_0=L_0L_0^\top,\qquad Y_0=X_0^{-1}.
+\]
+The first two patches have zero field cross block and momentum cross block \(F^\top G\). Use the rows of \(U^{-1}\) on the last patch for the spare vectors. Split \(-F^\top G\) by triangles as in \eqref{hrows} using \(d_i=1\) and form \(K\). Check directly that
+\[
+ M=\begin{pmatrix} X_0& X_0 K\\ K X_0&Y_0+K X_0 K\end{pmatrix},
+ \quad M J_0 M=J_0,\qquad J_0=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
+\]
+Check every entry of the four cross blocks. The adverse version reverses the cancellation term. It doubles the original momentum cross block.
+
+\paragraph{Results.}
+The PCP-OS guest ran four seeds at each \(m=1,\ldots,6\), in both versions. All 24 intended cancellations and 24 sign controls passed. Some small cases repeat. A host implementation using symbolic matrices checked the 199 reported rows, including trace, discrepancy norms and modular matrix checksums. The verifier rejected nine changed records even with Python assertions disabled. Source, serial output and replay are in \texttt{guest/FieldSplit.c}, \texttt{guest/logs/} and \texttt{guest/check\_split.py}.
+
+Both executions rely on the same host environment. A checksum does not prove matrix equality. The test targets the implementation and the choice of control. It gives no estimate of convergence in the infinite-dimensional construction.
+
+\clearpage
+\turn{What the proof assistant covers}
+The repository includes Lean 4 sources and declaration-level axiom reports. The following is a guide to selected obligations. The assumptions in the files are part of each result.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item \texttt{LeafMetric} checks the traced variation algebra and block positivity used to construct the target. \texttt{InitialFrame} includes bounds on energy flow and the constraint algebra for adding a scalar.
+\item \texttt{ConformalPulse} checks the scalar rescaling and identities for a special pulse. \texttt{VisibleCone} encodes reach, the timing threshold and a margin for lifting to the torus.
+\item \texttt{RemoteRead} and \texttt{LateSymplectic} handle linear recovery and the logic of reconstructing a missing block. \texttt{FourierControl} checks steps involving shells and weighted estimates.
+\item \texttt{PairWitness} covers the sign reversal and two-mode test. \texttt{PureBridge} proves the symplectic shear identity, the initial complex structure algebra and a finite-sum cancellation with the requisite pairings assumed.
+\item \texttt{PulseBound}, \texttt{SmallReadout} and \texttt{CommonProfile} concern the companion finite experiment. They check error arithmetic, local coverage and gluing of finite laws under a specified map. They supply no extra premise for the continuum inverse result here.
+\end{itemize}
+
+\turn{What remains on the page}
+The proofs require differential geometry, wave propagation, support and gap theorems, and control of infinite series. These arguments are given in ordinary mathematics with external results identified where invoked. We have no end-to-end formalization.
+
+The strongest conclusion concerns ideal data under an explicit preparation condition. In a physical experiment one would still have to establish that condition, the coupling and the clock, and obtain a useful noise margin on a restricted family. Neither the formal checks nor the construction establish that nature chooses this matter law.
+
+\clearpage

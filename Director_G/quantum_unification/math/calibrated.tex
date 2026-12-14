@@ -1,0 +1,47 @@
+\section{One common preparation}\label{sec:hcal}
+
+All terminal data are pairs \((q,p)=(\psi,\da_t\psi)\) on the torus. To specify a past state, start with the following \emph{free} terminal state and propagate it back to \(t_0\) by the free equation. This is a prescription that can be made without knowledge of the pulse. Propagation through the actual pulse then gives the measured state.
+
+Use the real \(L^2\) pairing \(\br{f,g}=\int f g\dd x\), extended bilinearly for complex tests. The terminal free covariance has no symmetrized \(qp\) term. In an orthonormal real Fourier basis write its field and momentum covariances as \(C\) and \(P\). For frequency \(k=2\pi|n|/L>0\), \(n\in\mathbb Z^3\), set
+\begin{equation}
+ C_k=\frac{1}{2k}\coth(\beta k/2),\qquad
+ P_k=k^2 C_k,\qquad 0<\beta\le\infty .
+ \label{hhcov}
+\end{equation}
+At \(\beta=\infty\) take the factor \(\coth\) to be one. For the normalized spatial constant take independent positive variances
+\[
+                 C_0=c_0,\qquad P_0=p_0,\qquad c_0p_0\ge1/4 .
+\]
+This mode evolves as a free particle. There is no normalizable free ground state for its position, and no appeal here to a thermal equilibrium state of the whole zero-frequency system \cite{zero}. The lower bound on the product of variances is required for the quantum state. The harmonic argument below also works for a classical preparation with zero constant-mode variance.
+
+\turn{Quantum reading of the prescription}
+The change \(\phi\mapsto\psi\) preserves the symplectic form since the pair of terms in \(\da_t a\) cancels in the antisymmetric pairing.
+\[
+ \int a^2(\phi_1\da_t\phi_2-\phi_2\da_t\phi_1)\dd x
+       =\int(\psi_1\da_t\psi_2-\psi_2\da_t\psi_1)\dd x .
+\]
+For each real mode the covariance plus \(i/2\) times the canonical skew matrix is positive semidefinite by \(C_kP_k\ge1/4\). The forms are finite on smooth tests. They therefore define a centered quasifree state of the canonical fields \cite{quasi}. Only commuting field variables are read at \(T\).
+
+\clearpage
+\turn{Classical reading}
+Assign ordinary independent real Gaussian coefficients with exactly these variances. Their polynomial growth gives random distributions, for instance by summing the expected squared negative Sobolev norms at sufficiently large order. Linear propagation preserves Gaussianity. The output covariance equals the symmetrized quantum covariance. Every finite simultaneous field distribution is identical in the two descriptions. This is a statement about distributions of smeared variables. Almost sure finite classical energy is neither required nor implied.
+
+\subsection{The map whose field block is visible}
+Let \(U_V(t,s)\) propagate Cauchy data from \(s\) to \(t\) under \eqref{hscalar}. Define
+\begin{equation}
+     K_V=U_V(T,t_0)U_0(t_0,T),\qquad
+     (K_V(q,p))_q=A_V q+B_V p .\label{hmap}
+\end{equation}
+It is a real symplectic bijection on smooth pairs. Its transpose on tests preserves smoothness, by the same symplectic identity or by backward wave propagation. In particular, \(A_V^*\) denotes the ordinary field transpose. Each of these symbols refers to propagation here, independently of the target blocks of Section~\ref{sec:hmatter}.
+
+\paragraph{Localization.}
+Every causal path from the support of \(V\) to the final slice ends in \(|y|<B\). The same ball suffices when propagating terminal free data back to the pulse. Consequently the difference \(K_V-I\) has output there and annihilates smooth pairs vanishing there. These facts follow by writing the difference as the retarded free solution with source \(V\psi\). There is positive room at the boundary by compact support. The size condition on \(L\) precludes images of the pulse in any of these calculations.
+
+In particular at a remote test \(g\) the output field equals the free \(q(g)\). Using the zero cross covariance gives the central identity
+\begin{equation}
+           \cK_a(f,g)=\br{A_V^* f,Cg}.
+           \label{hcross}
+\end{equation}
+The remote probe is also the input reference. Its usefulness depends on the spatial correlations in \(C\), even though the coefficient \(P\) has disappeared.
+
+\clearpage

@@ -68,3 +68,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Challenge.** Can many modes or rare, very expensive choices avoid a loss of signal at fixed energy? The [signed comparison](math/correction.tex) and [vacuum term](math/transmission.tex) give uniform control even when individual amplitudes diverge. [Resolving the crossing](math/window.tex) and [charging the surviving directions](math/edgecost.tex) give the upper bound. The [half-plane variation](math/halfplane.tex) and [compact approximation](math/tails.tex) match it to leading order. Retaining the intensity alone while discarding its phase can give a false candidate.
 
 **Standing.** A conditional cost law for the stipulated class. A source with an intervening change of coherent label can lie outside it. Physical work, memory preparation, pulse accuracy, metric response and the existence of appropriate dynamical matter remain separate questions.
+
+## Q8 • One dynamical law with many possible histories
+
+**Stipulation.** Choose Einstein gravity on a toroidal slab, a Riemannian target for scalar matter, scalar coordinates and a selector. Use [the target construction](math/matterleaf.tex) for an entire family of conformal metrics. The stress obeys the dominant energy condition. A test field is treated separately.
+
+**Challenge.** The conformal class fixes null paths and the source-free Maxwell field. Does this make the geometry operationally invisible? For a minimally coupled scalar the rescaling leaves a potential. [Keeping both reflected terms](math/oddrays.tex) lets an exterior covariance recover that potential in the exact visible region. Conversely, an early read misses a whole open region. A [modified preparation](math/weightcut.tex) can make all these cross correlations disappear. Even [global purity](math/badreference.tex) is insufficient.
+
+**Standing.** Retain the construction for tests of inference. It supplies no principle choosing the target. Both the quantum and classical random-field readings explain the stipulated data. The continuum recovery is unstable. The next physical question is what remains with finite data and a scalar carrying its own stress.

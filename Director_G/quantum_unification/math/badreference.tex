@@ -1,0 +1,91 @@
+\section{Purity with two independent restrictions}\label{sec:hpure}
+
+We now require independence also for momenta. Purity here concerns the state on the entire field. For perspective, Sanders \cite{sanders} constructs separable quasifree Hadamard states for spacelike separated regions and gives quantitative energy estimates in a massive Minkowski model. Our question concerns complete independence on two separated parts of a compact slice, global purity and a specified weight in the mode occupations.
+
+\turn{The starting pure covariance}
+Use the construction with three regions. Keep \(X=C_*+S\) as the field covariance but now replace the momentum covariance by \(P'=\tfrac14 X^{-1}\) with zero symmetric mixed block. These operations are legitimate on smooth functions. Indeed \(T_*=C_*^{-1/2} S C_*^{-1/2}\) is positive with a weighted kernel. As an identity on smooth inputs,
+\[
+ X^{-1}=C_*^{-1/2}
+    [I-T_*+T_*(I+T_*)^{-1}T_*]C_*^{-1/2}.
+\]
+The middle factor is the bounded inverse of \(I+T_*\), and the composition rule proves that \(P'-P_*\) has a weighted kernel. Multiplication by \(X\) on either side gives the identity for the indicated inverse. All relevant operators preserve smooth tests.
+
+The diagonal covariance is pure. On real test pairs the complex structure is
+\[
+           J(f,g)=\big(-(2X)^{-1}g,2Xf\big).
+\]
+It squares to minus the identity and the canonical symplectic pairing of \(v\) with \(Jw\) equals twice the covariance of \(v,w\). Thus the canonical positivity bound is attained in its dual norm for every direction, the purity criterion in \cite{quasi}.
+
+\paragraph{Why the first cancellation is insufficient.}
+The kernel of \(P'\) between \(A,D\) need not vanish. Inverting \(X\) can couple these sets through the rest of the system. We correct this cross term by a symplectic operation. The spare cube is part of the original torus. No additional field will be traced out.
+
+\clearpage
+\turn{A real symmetric shear}
+Find smooth real functions \(u_l,v_l\), with \(v_l\) supported in \(E\) and \(\br{v_i,Xv_j}=\delta_{ij}\), such that on \(A\times D\)
+\begin{equation}
+                 \sum_l u_l(x)u_l(y)=-P'(x,y).
+                 \label{hdecomp}
+\end{equation}
+We construct them below with a weighted summable kernel
+\[
+                 K=\sum_l(v_l\ot u_l+u_l\ot v_l)
+\]
+where \(v\ot u\) here denotes the integral kernel \(v(x)u(y)\). Transform the field generators by \((q,p)\mapsto(q,p+Kq)\) in the canonical algebra. Equivalently transform test pairs by \((f,g)\mapsto(f+Kg,g)\). Symmetry makes this symplectic, with inverse obtained by changing the sign. Hence purity is preserved. The new covariance matrix is
+\begin{equation}
+           \begin{pmatrix}
+            X&XK\\ KX&P'+KXK
+           \end{pmatrix}.\label{hfinalcov}
+\end{equation}
+On \(A,D\), both \(v_l\) and \(Xv_l\) vanish because of the spare-cube cancellation. Thus the mixed blocks vanish between the two patches. For the bottom-right block only the terms \(\br{v_i,Xv_j}\,u_i\ot u_j\) of \(KXK\) survive there, so \eqref{hdecomp} cancels the last cross term.
+
+\paragraph{Independence.}
+All four cross blocks vanish. The cross symplectic form vanishes by the separation. The Gaussian Weyl characteristic function therefore factors for arbitrary such local test pairs, giving product restrictions. After the pulse the same argument applies between the near and remote data when \(A\) includes the complete footprint and \(D\) is untouched. The common near marginal can still change as a function of the pulse. Cross independence says nothing by itself about the distinguishability of those marginals.
+
+The construction needs summability even when the required weight grows nearly linearly. A separate spare mode for every matrix entry could lose too much decay.
+
+\clearpage
+\turn{Two spare modes per spatial mode}
+Expand \(-\chi_A(x)\chi_D(y)P'(x,y)\) in a real orthonormal Fourier basis \((e_i)\) sorted by nondecreasing frequency \(k_i\). Denote the coefficient matrix by \(M\). It has a weighted bound by the preceding estimates. Split it into entries with \(j\le i\) and \(j>i\). In the first triangle, each nonzero row gives one function
+\begin{equation}
+    u_i=d_i\chi_A e_i+d_i^{-1}\chi_D\sum_{j\le i} M_{ij}e_j,\qquad
+    d_i=\sqrt{\max_{j\le i}|M_{ij}|}.
+    \label{hrows}
+\end{equation}
+A zero row contributes zero. For the other triangle do the same for columns with \(i<j\), interchanging the two patch labels. The products on \(A\times D\) give exactly \eqref{hdecomp}. List the two functions belonging to each maximum index consecutively, allowing zeros. For some \(\lambda_0>0\), \(d_i\) and every \(|M_{ij}|/d_i\) in \eqref{hrows} are bounded by \(C\ee^{-\lambda_0 w(k_i)}\). Each corresponding \(u_l\) is made from \(O((1+k_i)^3)\) weighted cutoff modes of frequency at most \(k_i\).
+
+\turn{Providing the spare modes}
+Choose a subcube of side \(L/m\) for an integer \(m\) large enough to sit within \(E\). Choose a weighted cutoff \(\zeta\) supported in \(E\) and equal to one on this cube. Take its product with the real trigonometric basis on the subcube, extended periodically and normalized on the cube. The products are globally smooth. Orthonormalize these vectors in frequency order for the positive pairing \(\br{v,Xv'}\) by ordinary Gram--Schmidt. This gives the \(v_l\), retaining support in \(E\).
+
+Every prefix is independent by restriction to the small cube. By elementary lattice point counting the largest carrier frequency used through either slot of index \(i\) is at most \(C_1(1+k_i)\), where \(C_1\) can depend on the subcube. Indeed a ball of radius \(s\) on either lattice contains between two fixed multiples of \((1+s)^3\) points. The construction only doubles the number of slots.
+
+\clearpage
+\turn{A bound on the orthogonalization}
+For a combination \(v\) of cutoff carriers through frequency \(b\) with coefficient vector \(a\),
+\[
+        \norm v_2\ge\norm a_2,\qquad
+        \norm v_{H^1}\le C(1+b)\norm a_2 .
+\]
+The first estimate uses the small cube. The second uses orthogonality on the whole torus before multiplication by the fixed cutoff. In particular
+\[
+   \br{v,C_*^{-1}v}\le C'\norm v_2\norm v_{H^1}
+                  \le C''(1+b)\norm a_2^2 .
+\]
+Consequently
+\[
+        \br{v,Xv}\ge\br{v,C_*v}
+        \ge \frac{\norm v_2^4}{\br{v,C_*^{-1}v}}
+        \ge \frac{\norm a_2^2}{C''(1+b)}
+\]
+for nonzero vectors. Thus the coefficients in each normalized spare vector cost at most a polynomial in \(1+k_i\).
+
+\paragraph{Summing the shear.}
+For a sufficiently small positive \(\lambda\), the weighted absolute Fourier sum of \(\zeta e\) for a carrier of frequency \(b\) is at most \(C_\lambda\exp(\lambda w(b))\), by subadditivity. The same holds for the other cutoffs. The contribution of a slot of index \(i\) to the weighted kernel norm of \(K\) is therefore bounded by
+\[
+   C(1+k_i)^N\exp\!\left(-\lambda_0 w(k_i)
+                   +\lambda w(k_i)+\lambda w(C_1(1+k_i))\right).
+\]
+Subadditivity bounds the last weight by a fixed multiple of \(1+w(k_i)\). Choose \(\lambda\) small enough to leave at least half the original decay. Since \(w(s)\ge\sqrt{s}\), summation is absolute. All changes in \eqref{hfinalcov} now have weighted kernels, including the factors of \(C_*\) in the mixed terms.
+
+Finally \(2k_j n_j=\br{p_j^2}+k_j^2\br{q_j^2}-k_j\) for the centered state. The pure reference cancels the final term. Weighted summability with a slightly smaller exponent proves \eqref{henergy}. This finishes Theorem 7. The argument bounds finiteness. It does not estimate an affordable cost for a thin gap.
+
+\clearpage

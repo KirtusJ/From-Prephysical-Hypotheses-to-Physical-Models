@@ -65,6 +65,7 @@ def main():
     run(['checks/retained.py'],'retained')
     run(['checks/frontier.py'],'frontier')
     run(['guest/check_energy.py'])
+    run(['guest/check_split.py'])
     if a.delft:run(['checks/delft.py',str(a.delft.resolve())],'delft')
     else:print('SKIP Delft raw rows. Pass --delft for that comparison.')
     print('PASS selected checks, including serial interpretation. No fresh guest in this step.')

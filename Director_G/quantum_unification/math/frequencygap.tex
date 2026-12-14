@@ -1,0 +1,71 @@
+\section{What if the incoming state is only partly known?}\label{sec:hgap}
+
+In this section \(H=\sqrt{-\Delta_x}\) denotes the flat spatial frequency operator. Fix a reference covariance \(C_*\) given by \eqref{hhcov} with \(\beta=\infty\) and any positive constant-mode variance. We permit unknown correlations between the incoming field and its velocity. As before all preparation data are expressed on the \emph{free} final slice.
+
+Let \(\omega:[0,\infty)\to[0,\infty)\) be continuous, nondecreasing and concave with \(\omega(0)=0\). For each smooth real test pair \((a,b)\), assume that the symmetrized covariance against a field test \(g\) has the form
+\begin{equation}
+    \cov\big(q(a)+p(b),q(g)\big)
+       =\br{C_*a+r_{a,b},g}. \label{hpertcov}
+\end{equation}
+The unknown real correction is a distribution on the whole torus. Assume that for some \(\lambda>0\) and finite \(M,d>0\), possibly dependent on the pair,
+\begin{equation}
+         |\widehat r_{a,b}(k)|\le M(1+|k|)^d
+            \ee^{-\lambda\omega(|k|)},\qquad k\in(2\pi/L)\mathbb Z^3 .
+            \label{hweight}
+\end{equation}
+This requirement concerns the reference leg. The tests on the other leg may have arbitrarily rich spatial content.
+
+\turn{Theorem 4. A sharp class of tolerable preparation errors}
+Define
+\[
+                  I_\omega=\int_1^\infty
+                       \frac{\omega(s)}{1+s^2}\dd s .
+\]
+If \(I_\omega=\infty\), identical cross data imply identical factors on \(\cV_O\) for known \(\xi\ne1/6\), \emph{even for two different unknown preparations} obeying \eqref{hpertcov}--\eqref{hweight}. If \(I_\omega<\infty\), there is a single Gaussian preparation in the class, obtained by adding finite-mean-energy random shifts to the reference state, for which the entire cross data vanish for every factor. The latter statement concerns the data \eqref{hdata} only. Local variances or direct tests of the preparation could expose the change.
+
+\clearpage
+\turn{Proof for a divergent integral}
+For fixed \(f\) let \(h=(A_{V_1}^*-A_{V_2}^*)f\). Equality of the data gives
+\[
+                  h=0,\qquad C_*h=r \quad\hbox{on }D ,
+\]
+where \(r\) is a difference of the two unknown corrections evaluated on \((A_{V_i}^*f,B_{V_i}^*f)\). It obeys \eqref{hweight} with the lesser exponent. For any real \(\rho\in C^\infty_c(D)\) form the auxiliary signal
+\[
+ F(s)=\br{\ee^{\im s H}h,\rho}
+                +2\im\,\frac{\mathrm d}{\mathrm ds}\br{\cos(s H)r,\rho}.
+\]
+The real part vanishes near zero by finite propagation for the wave equation. For the imaginary part use
+\[
+      \sin(s H)h=-2\,\frac{\mathrm d}{\mathrm ds}\cos(s H)C_*h ,
+\]
+including the constant mode where both sides vanish. Finite propagation gives \(F=0\) on an interval about zero.
+
+The signal has the representation \(F(s)=\int\ee^{\im s x}\dd\mu(x)\) for a finite discrete measure. At negative frequencies only \(r\) contributes. Wave propagation here acts on distributions by transposition. The polynomial bound and extra derivative multiplier are harmless because the Fourier coefficients of \(\rho\) decay rapidly. Thus
+\[
+   \int K(x)\dd|\mu|(x)<\infty,\qquad
+   K(x)=2\exp\big(\lambda\omega(\max(-x,0))\big).
+\]
+Concavity gives subadditivity and hence \(|\omega(a)-\omega(b)|\le\omega(|a-b|)\). Thus \(\log K\) is uniformly continuous on the line. Its integral against \((1+x^2)^{-1}\dd x\) diverges. By the de Branges gap theorem in \cite[Theorem 9]{gap}, \(\mu=0\).
+
+In particular \(\br{\cos(sH)h,\rho}=0\) for all \(s\). Uniqueness of the Fourier transform of a finite measure gives \(\br{\Pi_k h,\rho}=0\) for every distinct frequency, including zero. Each eigenspace projection \(\Pi_k h\) is a finite trigonometric sum and vanishes on \(D\) since \(\rho\) was arbitrary. Thus \(h=0\) everywhere. The conclusion now follows from \eqref{hblock} onward. The other direction of Theorem 4 is proved in Section~\ref{sec:hbad}.
+
+\clearpage
+\turn{Examples and a shorter analytic argument}
+Exponential spectral decay qualifies by taking \(\omega(s)=s\). This case includes the difference of finite-temperature and vacuum field covariances at fixed positive \(\beta\), with any allowed choice on the zero mode. It also includes arbitrary changes involving only finitely many Fourier modes, even in the mixed covariance. Temperature can thus be unknown without blocking the recovery implication. Additional local data in Section~\ref{sec:hanti} address estimation of the temperature itself.
+
+For the exponential case one can see the result without the gap theorem. Extend \(C_*h\) harmonically as in Lemma 3. The analytic function \(r\) has an even harmonic extension \(\cosh(sH)r\) for small \(s\), by exponential decay. On \(D\) the extensions have identical values and normal derivatives at zero. They coincide throughout a thin connected slab by the argument of Lemma 3. Their normal derivatives at zero now agree everywhere, giving \(h=0\).
+
+\paragraph{Logarithmic boundary.}
+For \(\alpha>0\) take
+\begin{equation}
+      \omega_\alpha(s)=\int_0^s\frac{\mathrm du}{\log^\alpha(\ee+u)} .
+      \label{hlog}
+\end{equation}
+This is increasing and concave and is asymptotic to \(s/\log^\alpha s\), by differentiation of the comparison function. Hence \(\alpha=1\) still gives recovery. Every \(\alpha>1\) permits the adverse preparation. So does every power \(\omega(s)=s^\gamma\) with \(0<\gamma<1\).
+
+\paragraph{Quantifiers.}
+Failure for a class means it contains a common adversarial state. Many particular preparations in that class remain useful. Conversely a class with a divergent integral can contain very large errors in finitely many modes. This result tolerates them for \emph{exact uniqueness}. It gives no continuity in their size and makes no claim that a finite data set can test the required behavior at arbitrarily high frequencies.
+
+The integral criterion is related to Ingham-type uniqueness results for spatial Fourier coefficients \cite{ing}. The argument here puts a gap into an auxiliary time signal. Only its negative frequencies need control because the term that carries \(h\) has one sign of frequency.
+
+\clearpage

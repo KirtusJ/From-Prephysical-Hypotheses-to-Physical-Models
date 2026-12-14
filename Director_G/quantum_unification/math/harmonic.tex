@@ -1,0 +1,49 @@
+\section{The remote field reveals a whole operator}\label{sec:hanti}
+
+\turn{Lemma 3. A support property of the calibrated covariance}
+If \(h\) is smooth and both \(h\) and \(Ch\) vanish on a common nonempty open set, then \(h=0\).
+
+\paragraph{Proof.}
+Extend \(Ch\) harmonically in a further coordinate \(s\ge0\). For finite \(\beta\), put \(d=\beta/2\) and for nonzero spatial modes take
+\[
+      U_k(s)=\frac{\cosh(k(d-s))}{2k\sinh(kd)}h_k,\qquad 0\le s\le d.
+\]
+For \(\beta=\infty\) take \(U_k(s)=\ee^{-ks}h_k/(2k)\). In either case set \(U_0(s)=(c_0-s/2)h_0\). The extension is smooth up to the base and satisfies
+\[
+      (\da_s^2+\Delta_x)U=0,\qquad U(0)=Ch,\qquad \da_s U(0)=-h/2 .
+\]
+The last equation includes the constant mode. No condition at \(d\) is needed for this mode. Extend by zero across the open patch where both traces vanish. Integration by parts shows that this extension is weakly harmonic there. Harmonic functions are real analytic in the interior. The zero patch therefore propagates throughout the connected open slab by analytic continuation. The derivative trace gives \(h=0\). \(\square\)
+
+\turn{Recovering the block on the aperture}
+Suppose the two observed kernels agree. For every fixed near test \(f\), define
+\[
+                     h=(A_{V_1}^*-A_{V_2}^*)f .
+\]
+By localization \(h\) vanishes on \(D\). By \eqref{hcross} and symmetry of \(C\), \(Ch\) vanishes there as well. Lemma 3 gives
+\begin{equation}
+          \br{f,A_{V_1}q}=\br{f,A_{V_2}q}
+        \quad\text{for every smooth }q .\label{hblock}
+\end{equation}
+Thus one preparation with a continuum of references determines part of a response map that ordinarily would require varying the initial data. This is an exact uniqueness argument. Continuing harmonic data from a patch can be extremely unstable.
+
+\clearpage
+\turn{What else must be calibrated?}
+The premise is weaker than a known value of every covariance in the state. For example, a change in \(P\) compatible with a valid Gaussian state and zero symmetrized \(qp\) covariance is invisible in \eqref{hcross}. A nonzero mixed covariance can contribute the extra term involving \(B_V^* f\). A remote probe then generally sees a different operator.
+
+\paragraph{Recovering temperature from a reserved patch.}
+If \(\beta,c_0\) are unknown within the stated family, measure in addition the field covariances with \emph{both} tests in \(D\). This is extra data. They give \(C\) there without any perturbation. Any two candidate free covariances differ by an analytic translation-invariant kernel. Indeed, their nonconstant Fourier coefficients differ by an exponentially decaying sequence since the vacuum parts cancel. Equality on \(D\times D\) forces this difference to vanish everywhere. The constant component gives \(c_0\), and any nonzero frequency fixes \(\beta\) by strict monotonicity and its endpoint. This argument does not test whether the family itself was correct.
+
+\paragraph{A general criterion.}
+For a known field covariance with zero mixed term, the proof needs the implication
+\[
+      \supp h\subset\overline{B_B(0)},\quad
+      (Ch)|_D=0\quad\Longrightarrow\quad h=0
+\]
+on the possible transpose differences. A spatial white-noise classical input with field covariance \(C=I\) has no such property. Its near and remote readings are uncorrelated for every \(V\). Section~\ref{sec:hbad} gives a stronger control that even retains the short-distance singularities of the quantum preparation.
+
+\paragraph{Comparison.}
+Passive inverse problems often ask which independent illuminations are encoded in one covariance. Müller and Hohage \cite{passive} study two-surface correlations for a time-harmonic wave equation. Our reference is causally untouched and our recovery of \(A_V\) uses a specific harmonic continuation in the covariance.
+
+The remaining issue is why a single field block on this patch suffices, given that we have neither controlled nor measured the other terminal component.
+
+\clearpage
