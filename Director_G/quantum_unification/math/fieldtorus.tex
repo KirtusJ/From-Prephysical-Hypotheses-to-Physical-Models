@@ -1,0 +1,39 @@
+\section{Four fields defeat the whole metric}\label{sec:fieldtorus}
+
+Consider the planar shell of integer \(k=(u,v)\) with \(u^2+v^2=\lambda>0\), with third entry zero. Use one representative per sign pair. For weights \(w\) impose
+\begin{equation}
+ w_k\ge0,\qquad \sum w_k=1,\qquad
+ \sum w_k k k^T=\tfrac{\lambda}{2} I_2 .
+ \label{eq:fieldshell}
+\end{equation}
+Now \(a_1=a_2=a\), \(a_3=b\) and every nonzero amplitude uses the same time function \(F\) with \(\dot F(0)=c\). Write \(A=\dot a/a\), \(B=\dot b/b\). The reduced system is
+\begin{align*}
+ H&=2A+B,\qquad \ddot F+H\dot F+\lambda a^{-2}F=0,\\
+ \dot A+HA&=\kappa\lambda F^2/(2a^2),\qquad
+ \dot B+HB=0 .
+\end{align*}
+Equation~\eqref{eq:fieldshell} ensures the missing off-diagonal equations. These are exact expanding solutions of Section~\ref{sec:fieldexpansion}. Only \(\lambda,c,\kappa\) enter the evolution with our common initialization.
+
+\clm{Theorem 7. Distinct preparations with a common future}
+At \(\lambda=25\), take the rows of either matrix
+\[
+ P=\begin{pmatrix}5&0\\0&5\end{pmatrix},
+ \qquad Q=\begin{pmatrix}3&4\\-4&3\end{pmatrix}
+\]
+with equal weights. Both obey \eqref{eq:fieldshell}. Their functions \(S_{tt}=\dot F^2\), \(S_{11}=S_{22}=25F^2/2\) agree, with every other component zero. In particular the entire metrics agree for all future time. Nevertheless no spatial diffeomorphism and fixed internal isometry make the initial velocities agree, even after padding.
+
+\clearpage
+\turn{Why the distinction survives changes of labels}
+Both initial maps have the same image, a product of two orthogonal circles of radius \(c/\sqrt 2\). Each map onto this torus induces a homomorphism on first integral homology represented by its matrix with a zero third column. Changing the labels in space or on the image induces invertible changes of basis. Thus the quotient of the target lattice by the image lattice must be preserved.
+
+For \(P\) that quotient is \(\ZZ_5\oplus\ZZ_5\). For \(Q\) the index is \(25\), and a column is primitive, giving a cyclic group of order \(25\). Indeed the entries \(3,-4\) are relatively prime, so an integral basis change makes this column the first unit vector. The groups have different exponents. The cover illustrates the same distinction using the spatial translations that preserve the two phases.
+
+\turn{The number of alternatives is unbounded}
+At fixed integer \(s\ge1\) put \(\lambda=25^s\). For \(0\le j\le s\), identify one planar vector with the Gaussian integer
+\[
+ z_j=5^{s-j}(3+4\im)^j
+\]
+and pair it with its quarter turn. Both have squared length \(\lambda\). The greatest common divisor of the matrix entries is \(5^{s-j}\). To check this, any common prime divides the norm, and the real and imaginary parts of \((3+4\im)^j\) for \(j\ge1\) are \(3,4\) modulo five by induction. For \(j=0\) the remaining factor is one. Divisibility of the image lattice by a common integer is invariant under either integral basis change. Thus one metric has at least \(s+1\) inequivalent four-field preparations.
+
+On the plane without spatial periods one could undo a rotation by changing the axes. Even on a square torus, reflecting \((2,1),(1,-2)\) into \((2,-1),(1,2)\) would give a spurious pair under spatial relabeling. This is why the winding test matters.
+\clearpage

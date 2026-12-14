@@ -92,3 +92,9 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Allowed variation.** Signs on independent components, with no probability assigned a priori. A mechanism capable of choosing even infinitely many signs with a specified joint law is a substantive extra hypothesis. For an instrument with sufficiently independent linear response, one common profile can deliver a ball if the derivative criterion permits. Different settings require a joint rank calculation when a single input must serve across them.
 
 **Diagnostic.** Zero upper box dimension can coexist with full Assouad dimension and exact finite symbol emulation after amplification. A profile of a single real component cannot be replaced silently by a two-component field of fixed length. A rotation of the latter can supply a continuous family even for a constant magnitude. Keeping the subsequent gravitational signal fixed remains a separate test.
+
+## Q8.D • Reconstructing matter and testing the reconstruction
+
+**Retain conditionally.** In classical Einstein gravity with the specified massless scalars and zero displacement, [known field counts and unknown counts require different evidence](math/fieldproblem.tex). The curve argument is sharp even when the competitor may have many extra directions. The four-field case admits identical whole metrics at different winding. [Local deformation transport](math/fieldsurface.tex) leaves the occurrence of exactly two regular local classes open.
+
+**Defeat the stronger inference.** The same common metric can support a different active dimension. Supplying a connected noise kernel of matter adds data. The resulting displaced-state signal has a classical simulation at spacelike separation. Arbitrary classical tensor noise is more permissive than a fixed number of underlying classical fields. A test rejecting only the latter requires that qualification.

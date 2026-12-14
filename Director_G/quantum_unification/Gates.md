@@ -71,3 +71,9 @@ A [second version](math/stressprobe.tex) makes the probe part of a constrained c
 **Challenge the inference.** Zero-dimensional readings can still approximate full boxes at arbitrarily many isolated ranges of precision. With [specified gain and digitization](math/signwindows.tex) they can match any symbol law on those displays. In the centered version the profile can depend on the preselected joint instrument, and the probability distribution can change between experiments at different gains. A claimed discriminator has to price those choices. A continuously chosen inverse is impossible, even where a measurable assignment works.
 
 **Open physics.** For a gravitational comparison, verify initial constraints, matter content, a common action and the actual map to the readings. Check whether the calibrated gain has a physical implementation. Equality of initial stress alone does not give equality throughout a slab. No sector of quantum gravity follows from a regularity class.
+
+## Q8.D • Matter compatible with the metric
+
+For P3, P7, P8 and P10 the [expanding solutions](math/fieldexpansion.tex) pass a stronger test of physical consistency. The agreement persists with classical backreaction, a fixed action and a whole future geometry. Changing the [number of active fields](math/fieldcount.tex) need not alter that geometry. Even where a velocity is fixed up to internal congruence, the [inverse can lack uniform stability](math/fieldstability.tex).
+
+At P11 an exact jet is an idealization. A proposed signal using [separated matter fluctuations](math/fieldnotes.tex) also occurs in a classical Gaussian comparison. The [new quadratic test](QuadraticTest.md) imposes a common law across settings, known gain and a rank constraint on the competitor. The outstanding step for P12 is still one dynamics of matter, geometry and the means of observation. A blind spot in an inverse problem is compatible with a predictive forward theory.

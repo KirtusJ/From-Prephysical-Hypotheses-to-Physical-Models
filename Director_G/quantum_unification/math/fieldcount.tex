@@ -1,0 +1,52 @@
+\section{Counting the alternatives exactly}\label{sec:fieldcount}
+
+Let \(4J\) be the number of signed lattice points on the circle of squared radius \(\lambda\), with \(J>0\). To a sign pair \(k=\pm(a,b)\) associate
+\[
+ q_k=(a^2-b^2,2ab).
+\]
+This doubles the angle. The \(2J\) points \(q_k\) are distinct on the circle of radius \(\lambda\) and come in antipodal pairs. Each pair comes from orthogonal directions before doubling. The constraint \eqref{eq:fieldshell} becomes
+\[
+ \sum w_k=1,\qquad \sum w_k q_k=0,\qquad w_k\ge0 .
+\]
+
+\clm{Proposition 9. Feasible supports}
+For a fixed marking there are no one-direction solutions. Exactly \(J\) two-direction supports work, each with equal weights. For \(3\le p\le 2J\) the number of supports with exactly \(p\) positive weights is
+\begin{equation}
+ \binom{2J}{p}-2J\binom{J}{p-1}.
+ \label{eq:fieldsupport}
+\end{equation}
+A binomial coefficient above range is zero. On each feasible support of size \(p\ge3\), the weights form a relatively open convex set of dimension \(p-3\).
+
+\textbf{Proof.} Any three distinct points on the circle are affinely independent. Thus positivity of all selected weights is possible exactly when zero lies in the interior of their convex hull. Indeed an interior point can be perturbed a little away from the centroid, then recovered by mixing back a small amount of the centroid. This gives every vertex positive weight.
+
+A bad subset lies in a closed semicircle by planar separation. In cyclic order it has a gap of at least \(\pi\). This gap is unique since at least three points were chosen. Specify the point after the gap, then choose \(p-1\) of the next \(J\) points, including the option of the antipode. Subtracting those subsets gives \eqref{eq:fieldsupport}. Affine independence of three columns gives the dimension.
+\clearpage
+\turn{The smallest counts}
+Four or five available components permit just the orthogonal pairs. Up to spatial relabeling, these give
+\[
+ \frac{J+\epsilon}{2}\quad\text{classes},\qquad
+ \epsilon=\begin{cases}
+ 1&\lambda\text{ is a square or twice a square},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Indeed quarter turns already preserve each pair, and reflection fixes only a pair on the axes or diagonals. With six or seven components, three-direction solutions can appear, but their weights are fixed on each support. Eight is the first count permitting a continuous family if \(J\ge2\). Take the union of two antipodal pairs and vary the fraction assigned to the first. The finite relabeling group leaves a continuum.
+
+\turn{The case on the cover}
+At \(\lambda=25\) there are twelve signed points, so \(J=3\). The complete list by active count is as follows, before spatial relabeling.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Active components & 4 & 6 & 8 & 10 & 12\\
+\midrule
+Feasible supports & 3 & 2 & 9 & 6 & 1\\
+Dimension per support & 0 & 0 & 1 & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example take \((5,0),(3,4),(3,-4)\) with weights \(14/64,25/64,25/64\). The off-diagonal sum vanishes and both diagonal sums are \(800/64\). The initial velocity spans six dimensions. No repeated or inactive component is needed to obtain the same metric with more than four fields.
+
+The maximum active count here is twelve. Theorem~8 excludes every additional active direction for this fixed model, even with no prior bound on the finite number of components. Allowing extra fields which remain identically zero would remove a bound on the nominal count.
+\clearpage

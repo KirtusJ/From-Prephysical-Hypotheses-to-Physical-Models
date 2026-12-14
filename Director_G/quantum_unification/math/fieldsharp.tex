@@ -1,0 +1,43 @@
+\section{The last derivative is necessary}\label{sec:fieldsharp}
+
+Take only axial wavevectors \((j,0,0)\), \(j\ge0\). Then the spatial stress is diagonal for all \(t\). Use \(a=a_1,\ b=a_2=a_3\), longitudinal rate \(A\), transverse rate \(B\), and \(c=1,\ \kappa=6\). Initially \(A=B=1\). For any \(m\ge1\), define a signed measure of squared frequencies on \(\{0,1,4,\ldots,m^2\}\) by
+\[
+ \mu_+-\mu_-=
+ \frac{1}{2^{2m-1}}\sum_{\ell=0}^{2m}
+  (-1)^{2m-\ell}\binom{2m}{\ell}\,\delta_{(\ell-m)^2} .
+\]
+The two terms on the left are its positive and negative parts, each a probability law by the even and odd binomial sums. Folding the symmetric frequencies adds equal signs. Each positive frequency costs two fields and the zero mode costs one. The law containing \(m^2\) costs \(m+1\) fields, the other \(m\). This counts actual independent components by trigonometric orthogonality.
+
+For \(\delta M_j=\int \lambda^j(\mu_+-\mu_-)(\diff\lambda)\),
+\begin{equation}
+ \delta M_j=0 \quad (0\le j<m),\qquad
+ \delta M_m=(2m)!/2^{2m-1}.
+ \label{eq:fieldmom}
+\end{equation}
+This is the forward difference of order \(2m\) on the monomial of degree \(2j\) at \(-m\), times the displayed normalization. Each difference lowers the degree by one and multiplies the leading coefficient by the old degree.
+
+\turn{Example}
+At \(m=2\) one list uses squared frequencies \(0,4\) with weights \(3/4,1/4\). The other uses only the squared frequency \(1\). Both have the same angular speed. One curve is a small circle on a two-sphere, the other a great circle. Their common metric data extend through order five.
+\clearpage
+\clm{Proposition 6. First difference of the metric}
+Subtract the metric for \(\mu_-\) from that for \(\mu_+\). Then
+\[
+ \delta S_{xx}=(-1)^{m-1}t^{2m}+O(t^{2m+1}),\qquad
+ \delta(a^2)=\frac{12(-1)^{m-1}t^{2m+2}}{(2m+1)(2m+2)}
+       +O(t^{2m+3}).
+\]
+All lower metric coefficients agree.
+
+\textbf{Proof.} First feed both lists a common trial metric with unit initial scale factors. For squared frequency \(\lambda\) the wave equation gives
+\[
+ [t^j]F_\lambda\ \text{of degree at most }\lfloor(j-1)/2\rfloor
+ \text{ in }\lambda,\quad j\ge1 .
+\]
+At \(j=2l+1\) the leading term is \((-\lambda)^l/(2l+1)!\). Indeed the only way to raise degree at every two steps is to use \(-\lambda F_\lambda/a^2\) with the constant coefficient of \(a^{-2}\). The rate term loses one step. Hence \([t^j]\lambda F_\lambda^2\) has degree at most \(\lfloor j/2\rfloor\). At \(j=2m\) its top coefficient is
+\[
+ (-1)^{m-1}\frac{2^{2m-1}}{(2m)!}
+\]
+by the odd binomial sum. Integrate over the weights and use \eqref{eq:fieldmom}.
+
+The coupled recursion is triangular. At order \(j\), the stress uses wave coefficients only through \(j-1\) since \(F(0)=0\). The rate equations use the current stress and previous rates to give coefficients at \(j+1\), then the scale equations give degree \(j+2\). Induction makes the trial comparison valid through the first differing stress term. Integrating \(6\delta S_{xx}\) into \(A\) and then \(2\delta A\) into \(a^2\) gives the coefficient above. The transverse rate has no direct source difference. With \(m=N-1\), or \(m=N\) against an unrestricted rival, this proves sharpness.
+\clearpage

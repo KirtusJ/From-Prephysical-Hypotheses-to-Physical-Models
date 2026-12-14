@@ -1,0 +1,28 @@
+\section{What the checks can establish}\label{sec:fieldcheck}
+
+\turn{Two ways to calculate the leading difference}
+For the pairs in Proposition~6, the program \texttt{Q8D\_Jets.c} evolves the wave amplitudes, velocities, two expansion rates and \(Z=a^{-2}\) in ordinary Taylor coefficients modulo \(1\,000\,000\,007\). The recurrence only divides by integers between 1 and 49. Each has an inverse modulo this prime. At every order it tests the Hamiltonian constraint. It checks all lower agreements for \(Z\) and the opposite of the displayed leading gap in \(a^2\).
+
+The PCP-OS guest ran the calculation for \(m=1,\ldots,23\) in a disposable x86-64 UEFI session. Its serial record reports 23 pairs, 10,097 mode updates and 3,726 checks. A nonzero residue certifies a difference of the corresponding exact rational numbers if the recurrence and computation are correct. A zero residue alone cannot prove equality.
+
+The separate \texttt{check\_jets.py} uses products of squared node differences to construct the absolute weights. Before division by \(D=2^{2m-1}\), they are
+\[
+ \frac{(2m)!}{\prod_{0\le k\le m,\ k\ne j}|j^2-k^2|}.
+\]
+Splitting the factors into differences and sums gives the folded binomial coefficients. Rescale time by \(t=D u\), use derivatives instead of Taylor coefficients and sum with product-rule binomials. The scale clears denominators in the evolution, so arbitrary precision integers suffice. Both \(a^2\) and \(Z\) are evolved, their product is checked and the leading differences are tested as integers before reduction. The residues also reproduce the guest ledger.
+
+Nine alterations of status, executable identification or reported results were rejected. The guest depends on the host for compilation, emulation and evidence collection. The scripts use the same physical equations. Neither test is an independent laboratory calibration.
+
+\clearpage
+\turn{A count with an adverse example}
+The script \texttt{shells.py} enumerates 4,169 represented positive squared radii through 15,625. It tests 364,520 nonzero chord sums with the shell held fixed. Its three-dimensional control reproduces the collision at the end of Section~\ref{sec:fieldshell}.
+
+For radii squared through 625, the script enumerates all 20,721 nonempty supports. It generates positive balances from antipodal pairs and triangles with strictly positive barycentric coordinates, then takes unions. This procedure is exact. If the constraint columns of a positive balance are dependent, move in a kernel direction until a weight hits zero on each side. Express the original as a convex combination of those smaller balances and iterate. Conversely a positive average realizes their union.
+
+The procedure finds 12,653 feasible supports. One initial hand count on the shell 25 included all fifteen four-direction subsets. The enumeration disagreed. Six of them span only a closed semicircle with the origin on its boundary. The nine remaining supports agree with \eqref{eq:fieldsupport}. Keeping that failure visible distinguishes a strict support from a list in which some proposed fields are inactive.
+
+\turn{Scope of the Lean checks}
+Eight Lean files cover forty selected declarations. \texttt{GramCongruence} treats an indexed family with a common Gram kernel and \texttt{AnalyticGram} treats propagation of scalar kernel identities. \texttt{MetricJets} checks Taylor algebra, squared norms and contractions. \texttt{CurveMoments} checks the centered differences and alternation. \texttt{EinsteinRates} checks the constraint derivative, focusing and leading coefficient conversion. \texttt{PlanarShell} and \texttt{WindingPair} check circle, weight and divisibility algebra. \texttt{ShapeCircle} addresses the algebra of the normal and line equations.
+
+The partial formalization assumes its differential identities where stated. The Sobolev theory, geometric continuation and full theorems in this paper remain mathematical arguments in prose. The repository records separate compiler, guest and replay evidence.
+\clearpage

@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How many scalar fields can a metric distinguish?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}SCALAR GEOMETRY\enspace / \enspace Q8.D}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}How many scalar fields can a metric distinguish?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\tv}{\boldsymbol{\theta}}
+\newcommand{\light}{\mathcal L}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\ad}{\mathsf{abs}}
+\newcommand{\rc}{\mathsf C}
+\newcommand{\vR}{\mathsf R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sm}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\clos}{\operatorname{cl}}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\sk}{\mathfrak S_k}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\clm}[1]{\turn{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\per}{\operatorname{per}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries Reading matter from a metric\par}
+
+Suppose every point of an expanding universe has the same initial energy density. Its matter consists entirely of real massless scalar fields. Give an observer the exact spacetime metric, with a specified initial slice on which the fields vanish. Can the observer infer which way the fields started moving?
+
+\medskip
+\parttitle{WHEN THE ANSWER IS UNIQUE}
+For one, two or three fields with analytic initial velocities, the metric determines those velocities up to a common rotation or reflection in field space. With three fields it may take six time derivatives of the metric. To exclude a rival with extra active fields can take eight. These orders refer to whole spatial functions measured in normal time.
+
+\medskip
+\parttitle{TWO HISTORIES WITH THE SAME GEOMETRY}
+Four fields suffice to defeat even an observer who knows the entire future metric. The dots on the cover show a difference in how the initial velocities repeat across space. No change of spatial labels removes it. The same expanding geometry can even support four, six, eight, ten or twelve independent field components.
+
+\medskip
+\parttitle{WHAT THE ORDER COUNTS}
+If the directions of the initial velocities trace a curve, the derivative test works for any finite number of components. Each step recovers one more derivative of that curve. A pair of explicit universes can force the observer to use the very last step. An exact count of possible histories in a different family explains how a surface can defeat the test.
+
+\medskip
+\parttitle{WHERE THE CONCLUSION STOPS}
+Smooth preparations can conceal information that analytic preparations reveal. Even on the analytic class exact recovery may be unstable. The results concern classical solutions with gravitational backreaction. They do not assume that an experiment can supply exact metric derivatives, or that quantum stress fluctuations are known.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12.65}{15.55}\selectfont}
+\normalsize
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\SO}{\mathrm O}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diff}{\mathrm d}
+\input{math/fieldproblem}
+\input{math/fieldjet}
+\input{math/fieldrank}
+\input{math/fieldcurve}
+\input{math/fieldexpansion}
+\input{math/fieldsharp}
+\input{math/fieldtorus}
+\input{math/fieldshell}
+\input{math/fieldcount}
+\input{math/fieldsurface}
+\input{math/fieldstability}
+\input{math/fieldcheck}
+\input{math/fieldnotes}
+\end{document}

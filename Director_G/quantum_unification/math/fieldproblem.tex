@@ -1,0 +1,51 @@
+\section{What the observer receives}\label{sec:fieldproblem}
+
+Let \(g\) have signature \((-+++)\). On a connected spacelike Cauchy surface \(\Sigma\), start \(N\) real scalar fields at zero with normal velocity \(p:\Sigma\to\RR^N\). Assume the Einstein equations without a cosmological constant. All matter consists of these canonical, minimally coupled, massless fields with zero potential. In units with \(c=1\) write \(\kappa=8\pi G>0\). The equations are
+\begin{equation}
+ S_{\mu\nu}:=\kappa^{-1}\Ric_{\mu\nu}(g)
+   =\da_\mu\Phi\cdot\da_\nu\Phi,
+ \qquad \Box_g\Phi=0 .
+ \label{eq:fieldlaw}
+\end{equation}
+Indeed the stress tensor is \(S-\tfrac12 g\,\tr_g S\). The dot uses a positive definite internal metric. An unknown source on the right or a wrong value of \(\kappa\) changes the inference.
+
+Follow the future unit normals and transport the initial spatial labels. In a normal neighborhood,
+\[
+ g=-\diff t^2+h(t),\qquad K=\tfrac12\dot h(0),
+ \qquad \Phi(0)=0,\quad \dot\Phi(0)=p .
+\]
+The constraints on \((h_0,K)\), with \(h_0=h(0)\), are
+\begin{equation}
+ R(h_0)+(\tr K)^2-|K|^2=\kappa |p|^2,
+ \qquad \Div K-\diff\tr K=0 .
+ \label{eq:fieldconstraint}
+\end{equation}
+Here \(R(h_0)\) is the spatial scalar curvature and all contractions in the constraints use \(h_0\).
+
+\turn{Marking and resolution}
+Compare solutions with the same marked surface and time orientation. The data \(\jet_\ell\) give all tensors \(\da_t^j h(0,\cdot)\), \(0\le j\le\ell\), as exact spatial functions. Thus \(\jet_1\) is the geometric Cauchy data. Spatial differentiation of these functions is allowed. A single worldline sampled \(\ell\) times would be a much weaker instrument.
+
+\clearpage
+\turn{What counts as the same preparation}
+The active field count is the dimension of \(\Span p(\Sigma)\). We allow one constant orthogonal change of basis, padding by zero components for comparisons between dimensions. Equivalently, require equality of the Gram kernels \(p(x)\cdot p(y)\) for all \(x,y\). To see sufficiency, send each finite combination of the first velocities to the corresponding combination of the second. The squared norm is unchanged, so the map is well defined and extends by orthonormal bases.
+
+\clm{Theorem 1. Sharp orders at small field counts}
+Suppose the two velocities are real analytic for a common analytic structure on \(\Sigma\). Smooth metrics suffice. In the table, the left data column assumes both active counts are at most \(N\). The right bounds only the first. Entries give the least sufficient normal order \(\ell\ge1\), uniformly for the indicated class.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\(N\)& Both bounded & Second unrestricted\\
+\midrule
+1 & 1 & 4\\
+2 & 4 & 6\\
+3 & 6 & 8\\
+4 or more & Whole slab insufficient & Whole slab insufficient\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Restricted class.} If the angular map \(p/|p|\) has rank at most one wherever defined, the finite pattern continues. For \(N\ge2\) the two orders are \(2N\) and \(2N+2\). The rank condition on the first member then forces the same bound on the second at order four.
+
+Sections~\ref{sec:fieldjet}--\ref{sec:fieldcurve} give sufficiency and Sections~\ref{sec:fieldexpansion}--\ref{sec:fieldtorus} prove sharpness. All lower examples solve the coupled equations. The comparison concerns the matter reconstruction given the dynamics. A failure of reconstruction can coexist with uniqueness of evolution from complete initial data. No restriction on the global spatial topology beyond the Cauchy assumptions is needed for the upper bounds. The lower examples use a compact torus.
+\clearpage

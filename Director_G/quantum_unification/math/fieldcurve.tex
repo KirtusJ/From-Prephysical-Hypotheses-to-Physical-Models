@@ -1,0 +1,64 @@
+\section{A curve can demand every derivative}\label{sec:fieldcurve}
+
+Suppose the angular rank is one on the patch. Use arclength \(s\) of the common one-dimensional metric, so that
+\(p=\rho f(s)\), \(|f|=|f'|=1\). Write \(q=|\diff s|_{h_0}^2>0\) and
+\[
+ G_{ij}(s)=f^{(i)}(s)\cdot f^{(j)}(s),\qquad i,j\ge0 .
+\]
+The main point is to recover these inner products from the gravitational data, using only the curve as an intermediate object.
+
+\clm{Lemma 4. One new squared norm at each step}
+If \(\jet_{2m+2}\) agrees, then \(G_{ij}=\tilde G_{ij}\) for \(i+j\le 2m\), for \(m\ge1\). In particular both families of derivatives through order \(m\) have identical Gram matrices on the interval.
+
+\textbf{Proof.} Use \(\delta\) for the first quantity minus the second. At a fixed total \(k=i+j\), suppose all lower differences vanish. Differentiating the previous equalities gives
+\[
+ \delta G_{i+1,k-1-i}+\delta G_{i,k-i}=0,\qquad 0\le i<k .
+\]
+Symmetry makes every odd total vanish. If \(k=2l\), the differences are \((-1)^{i-l}\delta G_{ll}\). In particular every entry with odd first index has the same sign multiplier. The iteration starts with \(G_{00}=1\). The unit speed normalization settles total two.
+
+The wave equation supplies the sign pattern with the relevant indices. The highest derivative of the curve in \(\da_i\Phi_{2a+1}\) occurs in
+\begin{equation}
+ \rho q^a (\da_i s)\, f^{(2a+1)} .
+ \label{eq:fieldtop}
+\end{equation}
+All remaining terms are linear combinations of lower derivatives with the same coefficients for both maps.
+\clearpage
+To check \eqref{eq:fieldtop}, \(\Phi_1\) has leading term \(\rho f\). In a time derivative of the wave equation giving \(\Phi_{j+2}\), the term \(\Delta\Phi_j\) adds at most two curve derivatives. In \(\Delta(d f^{(b)}(s))\) the highest curve term is \(d q f^{(b+2)}\). Time derivatives falling on the Laplacian use lower \(\Phi\) indices. The term with \(H\) uses at most \(\Phi_{j+1}\). Induction gives order at most \(j-1\) for \(\Phi_j\) and at most \(j-2\) for positive even \(j\), with the indicated principal term at odd indices. Spatial differentiation gives \eqref{eq:fieldtop}.
+
+Compare the \(2l\)th derivatives of \(S_{ij}\) for \(2\le l\le m\). Terms involving \(\Phi_0\) vanish. By the lower equalities only odd pairs of principal terms can contribute. Thus
+\begin{align}
+ \delta(\da_t^{2l} S_{ij}|_0)
+  &=(-1)^{l-1}2^{2l-1}\rho^2 q^{l-1}
+        (\da_i s)(\da_j s)\,\delta G_{ll}.
+ \label{eq:fieldinduct}
+\end{align}
+The binomial coefficients over the odd indices sum to \(2^{2l-1}\). The metric data make the left side zero. Contract with the inverse initial metric. Every scalar factor except \(\delta G_{ll}\) is nonzero. This proves the lemma.
+
+\turn{A direct three-field check}
+In three dimensions a unit-speed curve on the unit sphere has
+\(f''=-f+k(f\times f')\), with signed geodesic curvature \(k\).
+Equation~\eqref{eq:fieldinduct} at \(l=2\) therefore gives the coefficient
+\(-8\rho^2 q\,s_i s_j\) on \(\delta(k^2)\), with \(s_i=\da_i s\). A second check follows from \eqref{eq:fieldWr}. The component of \(\Delta p\) orthogonal to \(f,f'\) has squared length \(\rho^2 q^2 k^2\). A third check uses
+\[
+ \da_t^4 S_{tt}|_0=6|\Phi_3|^2+8\Phi_2\cdot\Phi_4+2p\cdot\Phi_5 .
+\]
+The leading curve orders in the first and last terms are \((2,2)\) and \((0,4)\). The middle term has total at most two. The same antidiagonal identity gives \(+8\rho^2 q^2\) on \(\delta(k^2)\). All three calculations recover the modulus. A reflection can change the sign.
+\clearpage
+\turn{Closing the frame}
+On a smaller interval let \(k\) be the number of successive independent columns starting at \(f\), up to the bound \(N\) on the first map. Choose \(k\) maximal on the interval, then work where it is attained. Put \(F=(f,f',\ldots,f^{(k-1)})\). The next derivative \(f^{(k)}\) lies in their span there. Its coordinates solve
+\[
+ (F^T F)c=F^T f^{(k)}.
+\]
+The right side uses total derivative order at most \(2k-1\).
+
+If \(k<N\), Lemma~4 with \(m=N-1\) gives the identical system and zero squared residual for the second map. If \(k=N\) and both active counts are at most \(N\), the second frame is already full in its active space. In this case the single entry of order \(2k-1\) follows by differentiating \(G_{k-1,k-1}\) and halving. All entries of smaller order are known. Again the residual is zero.
+
+For a second count with no upper bound we must also show that the next column lies in this span. The data at \(m=N\) suffice, since its squared residual is
+\[
+ G_{kk}-(F^Tf^{(k)})^T(F^TF)^{-1}(F^Tf^{(k)}).
+\]
+An initial orthogonal match of the columns now persists by uniqueness of the common linear frame equation, whose last column is \(F c\). This proves the asserted curve bounds. The reasoning is consistent with the derivative invariants studied by \hyperref[sec:fieldnotes]{Gutkin}, with the unit position itself serving as the first column here.
+
+\turn{Consequence}
+The cases \(N=2,3\) have angular rank at most one and two respectively. Lemma~3 treats the additional two-dimensional case. Together with the rank-zero argument this proves all finite upper entries in Theorem~1. We next construct solutions that require those orders.
+\clearpage

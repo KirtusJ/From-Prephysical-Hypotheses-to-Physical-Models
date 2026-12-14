@@ -1,0 +1,63 @@
+\section{Two derivatives hidden in the curvature}\label{sec:fieldjet}
+
+Use \(J=\sqrt{\det h}\), \(H=\da_t\log J\) and \(\Delta=\Delta_{h_0}\) with the sign of the usual sum of second derivatives. Then
+\[
+ \ddot\Phi+H\dot\Phi=\Delta_{h(t)}\Phi .
+\]
+Write \(\Phi_j=\da_t^j\Phi|_0\). The first three derivatives are \(p\),
+\(-H_0p\) and
+\begin{equation}
+ \Phi_3=\Delta p+(H_0^2-\dot H_0)p .
+ \label{eq:field3}
+\end{equation}
+There is no derivative of the spatial Laplacian in this expression since it acts on the initial zero map.
+
+\clm{Lemma 2. What orders four and six supply}
+In addition to \(|p|^2\) from the constraints, \(\jet_4\) fixes the tensor
+\[
+ A_{ij}=\da_i p\cdot\da_j p=\tfrac12\da_t^2 S_{ij}|_0 .
+\]
+The data \(\jet_6\) also fix
+\[
+ T_{ij}=(\Hess_{ij}p)\cdot\Delta p,
+ \qquad \tr T=|\Delta p|^2 .
+\]
+Here the Hessian uses the spatial connection in each real component. To prove this, differentiate the product in \eqref{eq:fieldlaw} four times. With \(p_i=\da_i p\) the result at the slice is
+\[
+ 4(p_i\cdot\da_j\Phi_3+p_j\cdot\da_i\Phi_3)
+       +6\,\da_i\Phi_2\cdot\da_j\Phi_2 .
+\]
+Every term involving a scalar multiple of \(p\) in \(\Phi_2,\Phi_3\) is known from \(A, |p|^2\) and \(p\cdot p_i=\da_i |p|^2/2\), together with the metric data. The remainder divided by four is
+\(C_{ij}=p_i\cdot\da_j\Delta p+p_j\cdot\da_i\Delta p\).
+\clearpage
+The divergence of the first tensor gives a known one-form
+\[
+ L_i=\nabla^j A_{ji}-\tfrac12\nabla_i\tr A=p_i\cdot\Delta p.
+\]
+Differentiating this last identity shows that
+\begin{equation}
+ 2T_{ij}=\nabla_i L_j+\nabla_j L_i-C_{ij}.
+ \label{eq:hesscontraction}
+\end{equation}
+This uses only spatial differentiation of data already supplied. Ricci curvature costs two derivatives of the metric, which accounts for the gap between the stated orders and those for \(S\).
+
+\turn{An independent way to recover the trace}
+Let \(F=|\Phi|^2\). The full metric fixes \(F\) by uniqueness for
+\[
+ \Box_g F=2\tr_g S,\qquad F|_0=\dot F|_0=0 .
+\]
+For the local calculation, differentiating this equation through order four at the slice recovers the Taylor coefficients of \(F\) through degree six. Define
+\[
+ b(t,x)=\int_0^t\frac{J(0,x)}{J(u,x)}\dd u,
+ \qquad W=b\dot\Phi-\dot b\Phi .
+\]
+Since \(J\dot b\) is constant in time,
+\(\da_t(JW)=J b\Delta_{h(t)}\Phi\). The right side starts with
+\(J(0,x)t^2\Delta p\), so \(W=t^3\Delta p/3+O(t^4)\). In particular
+\begin{equation}
+ |\Delta p|^2=9[t^6]\big(b^2 S_{tt}
+          -b\dot b\,\dot F+\dot b^2F\big).
+ \label{eq:fieldWr}
+\end{equation}
+The notation \([t^j]\) extracts the ordinary Taylor coefficient. The first term needs \(S_{tt}\) only through degree four since \(b(0)=0\). This gives a second calculation of the same scalar even at a zero of \(p\).
+\clearpage

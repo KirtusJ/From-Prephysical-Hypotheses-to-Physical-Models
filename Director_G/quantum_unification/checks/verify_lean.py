@@ -87,7 +87,15 @@ modules={
 'WidthBudget':'tails step forward power_gap tail_step backward',
 'SignInverse':'stabilize branches reach signed_digit',
 'SignResolution':'ordered_cost sublinear three_patch error_budget',
-'TimeWaves':'pass van lower diagonal distribute top independent'}
+'TimeWaves':'pass van lower diagonal distribute top independent',
+'GramCongruence':'preserve single common',
+'AnalyticGram':'signs global',
+'MetricJets':'spatialTrace curveFourth contraction second third sixth eigen curvature',
+'CurveMoments':'times lower leading centered same separate anti',
+'EinsteinRates':'waveEnergy propagate focus decay onset',
+'PlanarShell':'proj chord twice projective variance affine',
+'WindingPair':'length residues distinguish content',
+'ShapeCircle':'normal freeTrace solve lift fixed'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

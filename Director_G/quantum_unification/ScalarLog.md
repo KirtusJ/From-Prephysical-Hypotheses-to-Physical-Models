@@ -41,3 +41,7 @@ Put each mode along $x$, with zero displacement and total initial speed one. Use
 3. Ask whether separated quantum stress correlations recover scalar information hidden from the mean. Track the distinction between a known state of the fluctuations, an unknown state and an actual gravitational instrument. A conditional reconstruction of free quantum matter would still leave the gravitational dynamics and the origin of the state open.
 
 There is no experimental claim or identification of a unique theory here. Related physical context includes [Krongos and Torre on geometrization](https://arxiv.org/abs/1503.06311), [Smolić on symmetry inheritance](https://arxiv.org/abs/1501.04967) and [Donos and Gauntlett on spatial phases with homogeneous sources](https://arxiv.org/abs/1311.3292).
+
+## 19:59 · Where the tests landed
+
+The [32-page working study](output/pdf/Q8D%20-%20How%20many%20scalar%20fields%20can%20a%20metric%20distinguish.pdf) now contains the curve proof, shell classification, regular-patch analysis and smooth instability example. The rank-two surface argument gives a local alternative. The existence of a coupled example with exactly two regular local classes remains open. [Summary of the two assessments](Disposition-Q8D.md) and [the next test](QuadraticTest.md) record why an apparent stress signal by itself cannot support the broader physical claim. In the shell count, an initial manual expectation of fifteen four-direction supports at squared frequency 25 failed. Requiring every selected weight to be strictly positive leaves nine.

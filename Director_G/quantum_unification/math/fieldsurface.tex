@@ -1,0 +1,59 @@
+\section{Why the fourth field is different}\label{sec:fieldsurface}
+
+For four components on both sides, angular ranks zero, one and three are rigid from a finite number of derivatives under the hypotheses of Theorem~1. Rank two has one normal direction in the three-sphere. A surface can sometimes bend in that direction without changing anything the metric sees.
+
+\turn{A test on the initial surface}
+Use \eqref{eq:fieldframe} on a regular patch and write \(B_{ab}=b_{ab}n\), where \(n\) is a unit surface normal in \(S^3\). Set \(h_b=D^{ab}b_{ab}\). The normal parts of \(\Hess_{ij}p\) and \(\Delta p\) are
+\[
+ \rho\, b_{ab}\,s_i^a s_j^b n,\qquad \rho h_b n .
+\]
+Every radial or tangent contraction between the remaining parts follows from the common \(\rho,s,m,h_0\) and their derivatives. Lemma~2 therefore determines \(h_b b\) by subtracting those parts from \(T\), dividing by \(\rho^2\) and using a right inverse to \(\diff s\). Contracting with \(D\) determines \(h_b^2\). Wherever \(h_b\ne0\) this fixes \(b\) up to normal sign.
+
+A common first and second form up to this sign fixes the immersion locally. Indeed \eqref{eq:fieldframe} and
+\(\da_a n=-b_{ab}m^{bc}f_c\)
+are a linear system for the columns \(f,f_1,f_2,n\). Align them once and integrate along paths. A nonzero \(h_b\) on any such patch therefore gives global congruence for analytic velocities.
+
+The obstruction requires \(D^{ab}b_{ab}=0\) everywhere on the regular patch. In a frame making \(D\) the identity this forces \(\det b\le0\). The Gauss equation \(\det b=(K_m-1)\det m\) implies that \(K_m=1\) forces \(b=0\) pointwise. A nontrivial ambiguity must have a patch with \(K_m<1\).
+
+\clearpage
+\clm{Proposition 10. Local alternatives at regular points}
+For this result assume a real analytic solution near a nonzero initial velocity. Suppose the angular map, continued across the slice, has constant rank two on a spacetime neighborhood with initial spatial rank two. Work on a small regular quotient disk with \(K_m<1\). Compare solutions there with the same marked metric. Up to a common orthogonal map the local possibilities consist of one class, two classes or a circle of classes. This lists possible cardinalities. We leave occurrence of exactly two for the coupled equations open.
+
+\turn{From spacetime to the disk}
+Write \(\Phi=t\rho(t,x)u\), with \(\rho>0\), \(|u|=1\). The analytic function \(F=|\Phi|^2\) is known, as in Section~\ref{sec:fieldjet}. These assertions are local in the domain of dependence of the data, which we may shrink. Thus \(w=t\rho\) is common. For \(t\ne0\) the angular form \((S-\diff w\otimes\diff w)/w^2\) is common, and it extends across the slice. As before take a common quotient \(u=f(s)\). Use now
+\[
+ D^{ab}=g^{-1}(\diff s^a,\diff s^b).
+\]
+At the slice \(u_t=0\) by \(\Phi_2=-H_0p\), so \(D\) is positive definite there and on a smaller neighborhood. If instead the spacetime angular rank reaches three on any open set, alignment there by the local sphere isometry already gives rigidity by analytic continuation.
+
+In \(\Box_g(w f(s))\) the radial and tangent coefficients involve only \(w,g,s,m\). The sole remaining equation is
+\[
+ D^{ab} b_{ab}=0
+\]
+at every point of each fiber. Conversely any immersion of \(m\) satisfying these equations gives the same angular form and solves the wave equation, hence gives the same Einstein source. An allowed \(b\) must satisfy both Gauss and Codazzi,
+\(\nabla^m_a b_{bc}=\nabla^m_b b_{ac}\).
+They suffice on a disk. Commuting the two derivatives of the frame equations gives exactly these conditions, so the linear system integrates from one orthonormally matched frame with preserved inner products.
+\clearpage
+\turn{Transport of one unoriented line}
+Take \(D\) along one local section of the quotient and use a smooth local frame normalizing it to the identity. The trace and determinant conditions now take the form
+\[
+ b=r\begin{pmatrix}\cos\theta &\sin\theta\\
+                 \sin\theta&-\cos\theta\end{pmatrix},\qquad
+ r=\sqrt{(1-K_m)\det m}>0 .
+\]
+The determinant uses the current frame. Changing the normal changes \(\theta\) by \(\pi\). In the two Codazzi equations, order the left sides as \(\nabla_1 b_{21}-\nabla_2 b_{11}\) and \(\nabla_1 b_{22}-\nabla_2 b_{12}\). The coefficient of \((e_1\theta,e_2\theta)\) is
+\[
+ r\begin{pmatrix}\cos\theta&\sin\theta\\
+                  \sin\theta&-\cos\theta\end{pmatrix}.
+\]
+Everything else is linear in \(\cos\theta,\sin\theta\), including the connection terms of the varying frame. Inversion therefore gives
+\(\diff\theta=\alpha x^2+\beta xy+\gamma y^2\)
+with one-forms \(\alpha,\beta,\gamma\), \(x=\cos\theta,\ y=\sin\theta\). This is precisely the equation for the line of a nonzero vector transported by the matrix one-form
+\[
+ \begin{pmatrix}-\beta/2&-\gamma\\
+                 \alpha&\beta/2\end{pmatrix},
+\]
+as seen by computing \(x\,\diff y-y\,\diff x\) on the unit circle.
+
+A line at one point determines at most one solution by path uniqueness. Two distinct solutions are independent at every point, so the trace constraints from the other points in each fiber have the same kernel on symmetric forms. Three solutions force transport around every loop to fix three distinct real lines. A projective linear transformation doing so is the identity. Every starting line then transports independently of path, yielding a circle of solutions. A line field on a disk lifts to an oriented choice, and the frame argument integrates it. This proves the proposition. Rotating the two wavevectors of Section~\ref{sec:fieldtorus} together gives such a local circle with the spatial labels fixed. Singularities, periods and global single-valuedness impose separate tests.
+\clearpage

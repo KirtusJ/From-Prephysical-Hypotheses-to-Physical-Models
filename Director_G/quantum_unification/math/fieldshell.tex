@@ -1,0 +1,43 @@
+\section{All smooth rivals for the planar examples}\label{sec:fieldshell}
+
+The last construction made a special ansatz. A rival need not respect it. In this family the first six normal derivatives of the metric actually force the ansatz up to a constant orthogonal map.
+
+\clm{Theorem 8. Complete list at a planar metric}
+Fix one solution of \eqref{eq:fieldshell} with \(c>0\). Among all smooth finite multiplets in \eqref{eq:fieldlaw} with the same marked initial surface, zero displacement and the same \(\jet_6\), the preparations up to internal congruence correspond exactly to the weight lists in \eqref{eq:fieldshell}. Each positive weight costs two active components. All lists evolve with the common metric.
+
+\textbf{Proof.} Write \(u=p/c\) for any rival. Its magnitude is one. Lemma~2 and the given solution imply
+\[
+ \da_3 u=0,\qquad (\da_i u\cdot\da_j u)_{i,j=1,2}
+     =\tfrac\lambda2 I_2,\qquad |\Delta u|^2=\lambda^2 .
+\]
+The spatial Laplacian here is flat. Applying it to \(|u|^2=1\) gives \(u\cdot\Delta u=-\lambda\). Thus
+\begin{equation}
+ \abs{\Delta u+\lambda u}^2=\lambda^2-2\lambda^2+\lambda^2=0 .
+ \label{eq:fieldeigen}
+\end{equation}
+In particular even a smooth rival has a finite Fourier series supported on the same planar shell. This step is where gravity restricts the inverse problem to the geometry of a spherical immersion.
+
+Write \(u=\sum_{k}z_k\exp(\im k\cdot x)\) over the full signed shell with \(z_{-k}=\overline{z_k}\). Extend the dot product complex bilinearly. For any nonzero \(v\), the coefficient of \(v\) in \(u\cdot u\) is zero, so
+\[
+ \sum_{k+l=v} z_k\cdot z_l=0 .
+\]
+\clearpage
+\turn{What planarity buys}
+A pair on this circle with sum \(v\ne0\) has midpoint \(v/2\). Each endpoint is on the line \(k\cdot v=|v|^2/2\), which meets the circle in at most two points. This fixes the unordered pair, including the repeated case. Consequently \(z_k\cdot z_l=0\) whenever \(k+l\ne0\).
+
+In particular \(z_k\cdot z_k=0\), so its real and imaginary parts are orthogonal with equal length. Different unsigned directions use mutually orthogonal real planes, by comparing both \(l\) and \(-l\). Combining conjugate modes gives the real representation
+\[
+ u=\sum_{k\bmod\pm}\sqrt{w_k}
+      \big(e_k\cos(k\cdot x)+f_k\sin(k\cdot x)\big)
+\]
+with an orthonormal family \(e_k,f_k\) for the positive weights. The two normalization conditions are precisely \eqref{eq:fieldshell}. A basis change matches any two realizations with identical weights. Conversely the Gram function
+\[
+ u(x)\cdot u(y)=\sum_{k\bmod\pm}w_k \cos(k\cdot(x-y))
+\]
+recovers the weights. The common solution follows from the evolution already constructed and Cauchy uniqueness up to isometry.
+
+\turn{Scope of the count}
+Allowing any diffeomorphism of the initial torus has a limited additional effect. The angular metrics of both maps have kernel in the third direction. Their equality after pullback forces the first two components of the coordinate change to be independent of the third and to be a Euclidean local isometry. Its lift is affine by preservation of the flat connection. Periodicity gives an integral orthogonal matrix, hence a signed permutation. Translations are absorbed by internal rotations. This finite action on weights gives exactly the extra identifications.
+
+In three spatial frequency dimensions the chord argument fails. The four vectors \((\pm1,0,1),(0,\pm1,1)\) lie on one sphere and give two pairs with sum \((0,0,2)\). The planar restriction in \eqref{eq:fieldeigen} is essential to this proof.
+\clearpage

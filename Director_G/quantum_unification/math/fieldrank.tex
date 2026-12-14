@@ -1,0 +1,43 @@
+\section{The angle and its active dimension}\label{sec:fieldrank}
+
+If \(p\equiv0\), \eqref{eq:fieldconstraint} settles the problem. Otherwise choose a patch with \(\rho=|p|>0\), and write \(p=\rho u\), \(u\) unit. From \(\jet_4\) we know the positive semidefinite form
+\[
+ \gamma_{ij}=\da_i u\cdot\da_j u
+    =\rho^{-2}(A_{ij}-\da_i\rho\,\da_j\rho).
+\]
+Thus both maps have the same derivative kernel and rank. Restrict to a smaller patch where the rank \(d\) is constant and maximal. By the constant rank theorem there are submersion coordinates
+\(s=(s^1,\ldots,s^d)\) with connected local fibers on which \(u\) is constant. The second map is constant along these same fibers. Write
+\[
+ u=f(s),\qquad \tilde u=\tilde f(s),\qquad
+ \gamma=m_{ab}(s)\,\diff s^a\diff s^b .
+\]
+Both \(f\) and \(\tilde f\) are isometric immersions of the same metric \(m\) into unit spheres.
+
+For \(d=0\) they are constant. This settles comparisons with one active field against any finite rival using \(\jet_4\). If both counts are at most one, the magnitude alone gives a constant choice of relative sign on a nonzero patch.
+
+\turn{Why a patch suffices}
+Whenever a single orthogonal transformation matches the velocities on a nonempty open patch, analytic continuation of the component differences matches them on the connected surface. This applies after padding the smaller target by zeros. No analytic extension of a chosen polar angle through a zero is needed. For a common spacetime, uniqueness of the wave equation then matches the fields with the same transformation throughout the domain of dependence.
+
+\clearpage
+\clm{Lemma 3. Saturated angular rank}
+Suppose \(d\ge2\) and the first velocity takes values in at most \(d+1\) dimensions. Then \(\jet_6\) suffices against any finite analytic rival. If the second count has the same bound, \(\jet_4\) suffices here.
+
+Indeed \(f\) is a local isometry onto an open part of a unit \(d\)-sphere. With both dimensions bounded, a local isometry of unit spheres is the restriction of an orthogonal map. Align the point and derivative by orthonormal frames and use uniqueness of geodesics in a normal ball.
+
+For larger rivals use the second fundamental form \(B\) in the unit sphere and the positive matrix
+\[
+ D^{ab}=h_0^{-1}(\diff s^a,\diff s^b).
+\]
+In \(\Delta p\), the normal component to the sphere and the components tangent to the image are fixed in moving frames by \(\rho,s,h_0,m\). This follows from
+\begin{equation}
+ f_{ab}=-m_{ab} f+\Gamma^c_{ab}(m) f_c+B_{ab}.
+ \label{eq:fieldframe}
+\end{equation}
+The remaining component is \(\rho D^{ab}B_{ab}\). It vanishes for the first map, so Lemma~2 forces the same for the other.
+
+Choose coordinates at the point with \(D^{ab}=\delta^{ab}\). The Gauss equation and the intrinsic curvature \(+1\) give, for every \(a<b\),
+\[
+ \sm{B_{aa},B_{bb}}-|B_{ab}|^2=0 .
+\]
+Twice the sum is \(\abs{\sum_a B_{aa}}^2-\sum_{a,b}|B_{ab}|^2\). The trace vanishes, hence \(B=0\). By \eqref{eq:fieldframe} the span of the position and first derivatives stays fixed. This returns the comparison to the local isometry argument, even when the second target was much larger.
+\clearpage

@@ -1,0 +1,53 @@
+\section{Exact expanding solutions}\label{sec:fieldexpansion}
+
+Use the three-torus \((\RR/2\pi\ZZ)^3\), spatial coordinates \(x_i\), and the spatially homogeneous Bianchi I metric
+\[
+  g=-\diff t^2+\sum_{i=1}^3 a_i(t)^2\diff x_i^2,\qquad
+  A_i=\dot a_i/a_i,\qquad H=\sum_i A_i .
+\]
+For a nonzero wavevector \(k\in\ZZ^3\), put two real components in their own coordinate plane,
+\[
+  \sqrt{w_k}\,F_k(t)\big(\cos(k\cdot x),\sin(k\cdot x)\big).
+\]
+A zero vector uses a single real component \(\sqrt{w_0}F_0(t)\). Use finitely many positive weights totaling one and no duplicated directions up to sign. Set \(F_k(0)=0,\ \dot F_k(0)=c>0\). The initial field velocities have norm \(c\).
+
+Each pair has vanishing mixed time-space product. The spatial stress in \eqref{eq:fieldlaw} is \(\sum_k w_k F_k^2 k k^T\). We will use lists for which this matrix stays diagonal. Put
+\[
+ X_i=a_i^{-2}\sum_k w_k k_i^2 F_k^2,\qquad
+ V=\sum_k w_k\dot F_k^2 .
+\]
+Direct substitution in the wave and spatial Einstein equations gives
+\begin{align}
+ \ddot F_k+H\dot F_k+
+   \Big(\sum_i k_i^2 a_i^{-2}\Big)F_k &=0,\nonumber\\
+ \dot a_i=A_i a_i,\qquad \dot A_i+H A_i&=\kappa X_i .
+ \label{eq:fieldflows}
+\end{align}
+Indeed \(\Gamma^0_{ii}=a_i\dot a_i\), \(\Gamma^i_{0i}=A_i\) without summation, and \(\Ric_{ii}/a_i^2=\dot A_i+H A_i\). These equations include the response of the geometry to the fields.
+
+\clearpage
+\turn{Constraint and the remaining equation}
+Choose \(a_i(0)=1,\ A_i(0)=c\sqrt{\kappa/6}\). The constraint
+\[
+ \mathcal C=H^2-\sum_i A_i^2-\kappa\Big(V+\sum_i X_i\Big)=0
+\]
+holds initially. Differentiating the wave energy gives
+\[
+ \da_t\Big(V+\sum_i X_i\Big)=-2H V-2\sum_i A_i X_i .
+\]
+Consequently \(\dot{\mathcal C}=-2H\mathcal C\). Its vanishing and the rate equations imply
+\[
+ -\dot H-\sum_i A_i^2=\kappa V ,
+\]
+which is the remaining time-time equation. The mixed components are zero. We check the spatial off-diagonal equations separately for each family.
+
+\clm{Lemma 5. The examples persist for all future time}
+Local existence and analyticity follow from the analytic system \eqref{eq:fieldflows} on positive scale factors. On any interval of existence \(A_i\exp(\int_0^t H)\) is nondecreasing. Thus each \(A_i\) stays positive, and \(H\) decreases with \(\dot H\le-H^2/3\). These bounds keep every scale factor between one and \(\exp(H(0)t)\) in the future. The constraint bounds \(V\), hence each \(\dot F_k\). No variable can escape a compact subset of the allowed domain in finite future time. The solution continues.
+
+There is also future causal geodesic completeness. Spatial translations conserve \(p_i=a_i^2\diff x_i/\diff\lambda\) along each affinely parameterized geodesic. With the usual normalization,
+\[
+  (\diff t/\diff\lambda)^2=\epsilon+\sum_i p_i^2/a_i^2
+  \le \epsilon+\sum_i p_i^2,\quad \epsilon\in\{0,1\}.
+\]
+A finite affine interval stays in a bounded time interval with bounded velocities. Ordinary geodesic continuation then excludes a finite future endpoint. No past completeness is assumed.
+\clearpage
