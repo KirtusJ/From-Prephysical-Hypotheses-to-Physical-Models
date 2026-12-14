@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\newcommand{\paperid}{03}
+\newcommand{\shortname}{What does a returning record certify?}
+\input{layout}
+\begin{document}
+\opening{What does a returning record certify?}{A source can regain all its coherence after its marker has displayed the wrong sign with certainty. We ask what endpoint measurement would certify the label during storage. For controlled write and return swaps, the probability of finding the marker blank after return, conditional on the source sign, gives exactly its pre-return correctness. A calibrated bound on the angle moved by each label then gives a sharp lower bound at every intervening step. The bound is attained by one sequence of planar rotations. We characterize the jointly feasible blank rates and visibilities under branch-dependent storage. Even two lower limits, on the overall blank rate and visibility, yield a sharp bound for a rare label of known weight. For noisy storage we characterize exactly when an angle bound holds for every input.}
+
+\section{A perfect return with a wrong intermediate answer}
+
+Write a binary sign into a marker, leave it for 254 steps and reverse the writing interaction. Compare identity storage with a rotation through $\pi/254$ per step in the real plane of the two label amplitudes. At step 127 the marker in the second run points to the opposite label. At step 254 both label vectors have acquired the same minus sign. In both experiments the return operation restores a blank marker and the source has full normalized visibility.
+
+A reader who must interpret the original labels would fail at the midpoint of the second run. A reader who knows the rotation could still distinguish the two states perfectly. That distinction is central to using interference as a diagnostic of a stored record. Quantum erasure and path marking concern the overlap of alternatives [1,2,6]. Here the additional object is a fixed, calibrated question asked at a particular storage step.
+
+\para{Model}Let $\ket{s}_S$, $s\in\{+,-\}$, be orthogonal source states. The marker contains an orthonormal triple $\ket b,\ket+,\ket-$, where $b$ denotes blank. At each of the two contacts the joint unitary is
+\[
+ C=\sum_s \ket{s}\!\bra{s}_S\otimes C_s,\qquad
+ C_s:\ \ket b\longleftrightarrow\ket s .
+\]
+Each $C_s$ fixes the orthogonal complement. The initial state is
+$(a_+\ket+_S+a_-\ket-_S)\otimes\ket b$ with nonzero amplitudes and unit norm. Source labels are conserved. After writing, the conditional marker starts at $\psi^s_0=\ket s$. During storage it obeys $\psi^s_{j+1}=U^s_{j+1}\psi^s_j$ for $n$ unitary steps. These operators may depend on the branch.
+
+\para{The question}What lower bound on $p^s_j=|\ip{s}{\psi^s_j}|^2$ follows from measurements made only after return and a calibration of the allowed steps? This is the probability for a read on a run stopped at $j$. We assign no sequence of simultaneously observed intermediate values to an unprobed run.
+
+\newpage
+\section{Which endpoint did the apparatus measure?}
+
+Write $\phi_s=C_s\psi^s_n$. The normalized source visibility is the magnitude of the final off-diagonal matrix element divided by $|a_+a_-^*|$. After tracing out the marker this gives $V=|\ip{\phi_-}{\phi_+}|$. A single quadrature generally gives only a lower bound.
+
+\para{Proposition 1. Conditional blank return}For each sign, let $B_s$ denote the final probability of blank conditional on that sign. Then
+\[
+ B_s=|\bra b C_s\ket{\psi^s_n}|^2=p^s_n,\qquad
+ V\le \sqrt{B_+ B_-}+\sqrt{(1-B_+)(1-B_-)} .
+\]
+Indeed $\bra b C_s=\bra s$. Splitting each $\phi_s$ along the blank and its orthogonal complement gives the inequality by Cauchy--Schwarz. The first identity uses only the return contact. The bound on $V$ uses the pure conditional states in the model.\proofend
+
+The blank and source sign can be measured jointly after the final contact on a separate ensemble from the interference read. Alternatively prepare known signs under the same conditional dynamics. An average blank frequency generally constrains only $|a_+|^2 B_+ + |a_-|^2 B_-$. A branch with small prior probability can be unreliable even when the average is high.
+
+With visibility as well, write $\alpha_s=\arccos\sqrt{B_s}$. Proposition 1 gives $V\le\cos(\alpha_+-\alpha_-)$. Hence
+\[
+ |B_+-B_-|=|\sin(\alpha_++\alpha_-)\sin(\alpha_+-\alpha_-)|\le\sqrt{1-V^2}.
+\]
+For the mean $\bar B$ above, $|B_s-\bar B|\le |a_{-s}|^2\sqrt{1-V^2}$. At $V=1$ either branch has blank probability $\bar B$, even for very unequal priors.
+
+\para{Corollary 1. When visibility suffices}Suppose the two pre-return markers lie in the sign plane. Write the pre-return states as $u_+\ket+ + v_+\ket-$ and $u_-\ket-+v_-\ket+$. After return the two error components occupy orthogonal signs. Thus $V=|u_+u_-|$. If the same two-dimensional unitary acted on both branches, equality of the moduli of its diagonal entries gives $B_+=B_-=V$. More generally $V^2=B_+B_-\le B_s$, so even branch-dependent storage gives $\alpha_s\le\arccos V$. This use of $V$ requires independent control of leakage at the endpoint.
+
+\para{Counterexample. Full visibility with no blank returns}Use the common storage operator $L=C_+C_-$, applying the rightmost factor first. On the triple it sends $b\mapsto -$, $-\mapsto+$ and $+\mapsto b$. The plus branch therefore ends at $C_+\ket b=\ket+$ and the minus branch at $C_-\ket+=\ket+$. Both give the same final marker and hence $V=1$, although $B_+=B_-=0$.
+
+Conversely, if both $B_s=1$, each returned marker is a phase times $\ket b$. Hence $V=1$ even if a relative phase displaces the fringe.
+
+\para{Small steps}For a chosen total angle $T$, use $n$ equal rotations by $T/n$ about $(1,1,1)/\sqrt3$ in the direction of $L$. The product $W$ commutes with $L$, so $C_+W\ket+=C_+WL\ket-=C_-W\ket-$. Hence $V=1$. Each diagonal of a rotation through $t$ is $(1+2\cos t)/3$. At $T=\pi/2$ both blank rates are $1/9$. In a separate run with $T=2\pi/3$ the product is $L$ and both rates vanish. The per-step ray angle tends to zero with $n$, while its sum tends to $(2\pi/3)\sqrt{2/3}>\pi/2$ in the latter case.
+
+\newpage
+\section{A sharp bound at all storage steps}
+
+\para{Theorem 1}Fix one branch and suppress its superscript. Suppose $\psi_0=\ket s$ and $|\bra s U_\ell\ket s|\ge\cos d$ for $\ell=1,\dots,n$, with $0\le d\le\pi/2$. Write $\alpha=\arccos\sqrt{B_s}$. Necessarily $\alpha\le nd$. At every integer $0\le j\le n$,
+\[
+ \boxed{\quad p_j\ge\cos^2\!\left(\min\left\{\pi/2,\ jd,\ \alpha+(n-j)d\right\}\right).\quad}
+\]
+For every feasible $\alpha$ a single sequence of allowed unitaries attains equality at all the specified times for this branch.
+
+\para{Proof}Let $r_j=\arccos|\ip{s}{\psi_j}|$. For $a=\arccos|\bra s U_{j+1}\ket s|$, decompose $U_{j+1}^\dagger\ket s$ and $\psi_j$ along $\ket s$ and its orthogonal complement. The reverse triangle inequality gives
+\[
+ \cos r_{j+1}\ge \cos a\cos r_j-\sin a\sin r_j=\cos(r_j+a).
+\]
+Consequently $r_{j+1}\le r_j+d$. The inverse step satisfies the same diagonal bound, so $|r_{j+1}-r_j|\le d$. Sum from $r_0=0$ and backward from $r_n=\alpha$. The range of a ray angle supplies the third constraint. This proves the bound in any finite dimension.
+
+The scalar envelope is the McShane--Whitney upper extension from the two endpoints [5,9], capped at $\pi/2$. The remaining question is whether storage can realize it.
+
+For equality let $h_j$ be the minimum in the box. Its three arguments change by at most $d$ per step, hence so does their minimum, even when two bounds cross between grid points. Feasibility gives $h_0=0$ and $h_n=\alpha$. Rotate by the signed increment $h_{j+1}-h_j$ in a fixed real plane, available in dimension at least two, through $\ket s$ and a perpendicular unit vector. Extend by the identity. The accumulated angle at step $j$ is $h_j$. This constructs the whole extremal path.\proofend
+
+\fig{storage}{.91}{Conditional sign correctness for $n=254$. Both solid curves end at one. The dashed line is the worst allowed path with $B_s=1$ and $d=0.004$ radians. The orange rotation exceeds this calibration. Lines connect integer samples.}
+
+\newpage
+\section{Can both histories attain the bound together?}
+
+Interference relates the branches. Can the same endpoint data and two worst-case paths arise together? We allow separate branch unitaries with the same return contact.
+
+\para{Theorem 2. Joint feasibility}Suppose $n\ge1$ and the marker has the orthonormal triple of Section 1. Let $B_+,B_-,V\in[0,1]$, fix step limits $d_s\in[0,\pi/2]$ and put
+\[
+ \alpha_s=\arccos\sqrt{B_s},\qquad
+ A=\sqrt{B_+B_-},\qquad R=\sqrt{(1-B_+)(1-B_-)} .
+\]
+The endpoint data can arise under the two branchwise calibrations if and only if
+\[
+ \boxed{\quad\alpha_s\le n d_s\ \ (s=+,-),\qquad
+              \max\{0,A-R\}\le V\le A+R.\quad}
+\]
+For every feasible triple there is a single controlled experiment attaining the two lower envelopes of Theorem 1 at every storage step.
+
+\para{Necessity}The step conditions follow from Theorem 1. In the returned marker overlap the component along blank has magnitude $A$, while the contribution from the perpendicular subspace has magnitude at most $R$. The triangle and reverse triangle inequalities give the claimed range.
+
+\para{Sufficiency}For $R>0$ set $c=(V-A)/R$. The asserted range implies $-1\le c\le1$. Choose orthonormal $e,f$ perpendicular to blank, and set
+\[
+ u_+=e,\qquad u_-=c e+\sqrt{1-c^2}\,f,\qquad
+ \phi_s=\sqrt{B_s}\ket b+\sqrt{1-B_s}\,u_s .
+\]
+The returned overlap is exactly $V$. When $R=0$ the interval forces $V=A$ and any two perpendicular-to-blank unit vectors suffice.
+
+Pulling back through the swap gives $C_s\phi_s=\cos\alpha_s\ket s+\sin\alpha_s C_su_s$. The second direction is perpendicular to $\ket s$. In this plane rotate through the successive signed increments of the envelope from Theorem 1. The final vector is the required preimage even when $\alpha_s=0$. For each step the direct sum controlled by the two source projections is unitary. The two planes can overlap because the source labels are orthogonal.\proofend
+
+\para{A stronger calibration}The characterization still holds if every step on either branch must meet both label limits. Let $L$ index the larger limit and $o$ the other. Choose $u_L=\ket L$ and $u_o=c\ket L+\sqrt{1-c^2}\ket o$ (take $c=0$ if $R=0$). Branch $L$ then rotates in the $L,b$ plane and fixes $\ket o$. The other branch rotates through $|\delta|\le d_o$ in a real plane and acts identically outside. Its diagonal on $\ket L$ is $1-c^2(1-\cos\delta)\ge\cos d_o\ge\cos d_L$. This last inequality uses the ordering of the limits. No bound on blank is required.
+
+\para{Why the storage model matters}For $B_+=B_-=1/2$ every visibility in $[0,1]$ is possible once $nd_s\ge\pi/4$. Under a common sign-plane unitary Corollary 1 forces $V=1/2$. The theorem makes no claim that a common storage process or a prescribed Hamiltonian realizes every triple.
+
+\newpage
+\section{A sharp inference from two lower limits}
+
+Suppose only the overall blank frequency and one interference measurement are available. Conditional blank rates may be difficult to estimate on a rare branch. Page 2 bounds the difference between those rates. We can exploit the overall blank level as well.
+
+\para{Corollary 2}Under the branch-dependent storage of Theorem 2 let $w=|a_s|^2\in(0,1)$ be the known weight of the branch of interest, and let $o$ denote the other branch. Suppose the only endpoint constraints are simultaneous lower limits $\bar B\ge m$ and $V\ge v$, with $m,v\in[0,1]$. Define
+\[
+ c_i=\min\{\pi/2,n d_i\},\qquad \theta=\arccos v,\qquad
+ F(a)=w\cos^2 a+(1-w)\cos^2\max\{0,a-\theta\}.
+\]
+Take the largest $a_*$ in $[0,\min(c_s,c_o+\theta)]$ with $F(a_*)\ge m$. Then the sharp lower bound for the chosen branch at each step $j$ is
+\[
+ \boxed{\quad p^s_j\ge
+ \cos^2\min\{\pi/2,\ j d_s,\ a_*+(n-j)d_s\}.\quad}
+\]
+The same experiment attains all these minima for that branch. The worst experiment can differ when the branch of interest changes.
+
+\para{Proof}Fix $\alpha_s=a$. Since $V\le\cos(a-\alpha_o)$, the other angle must be at least $b=\max\{0,a-\theta\}$. Its step budget requires $b\le c_o$. The largest possible average blank probability at this $a$ is therefore at most $F(a)$.
+
+Conversely, if $a$ satisfies the two tests, use $\alpha_o=b$ and take the upper endpoint $V=\cos(a-b)$ from Theorem 2. This attains $F(a)$ and respects the visibility limit. Thus $\{a\in[0,\min(c_s,c_o+\theta)]: F(a)\ge m\}=[0,a_*]$. Indeed $F$ is continuous, $F(0)=1$, and $F$ decreases strictly because $w>0$. Use the right endpoint if it passes, or solve one monotone equation. Theorem 1 gives the displayed bound by monotonicity in $a$. The joint construction at $a_*$ attains it.\proofend
+
+\para{A branch of weight one tenth}Let $w=0.1$, $m=0.9512$, $v=0.96$, and suppose both angular budgets reach $\pi/2$. The average alone gives $B_s\ge0.512$. The difference bound on page 2 raises this to $0.6992$. The sharp answer is $0.8$. Indeed, take $\cos a=2/\sqrt5$ and $\sin\theta=0.28$. The other blank rate is $(2\cdot0.96+0.28)^2/5=0.968$, giving $F(a)=0.9512$ exactly.
+
+\para{When visibility helps}Compute the largest angle $a_0$ with $v=0$. The bound on $B_s$ improves if and only if $a_0>c_o+\theta$ or $F(a_0)<m$. The angle cap can bind by itself. For example, if $c_o=m=0$ and $c_s=\pi/2$, a positive visibility limit cuts $a_*$ to $\theta$.
+
+If the weight is uncertain, minimize the bound over its allowed range. Exact visibility or upper limits can further restrict the angles. A common storage unitary can prevent attainment. An unconditional average and a lower limit on visibility also require a common preparation across the two ensembles. The argument uses the pure-marker assumptions of Theorem 2.
+\newpage
+\section{What a second measurement would settle}
+
+Simultaneous lower limits on $B_s$ and an upper limit on $d$ give a conservative bound. At $B_s=1$, $n=254$ and $d=0.004$, a stopped read has correctness at least $\cos^2(127d)=0.763385\ldots$ throughout. Complete inversion at the midpoint of an even interval with perfect blank return needs $d\ge\pi/n$. The common rotation on page 1 attains this threshold. These are angles in Hilbert space. A bound in energy or seconds needs additional dynamics [3].
+
+\para{Loss of distinguishability}Use pure markers, branchwise unitaries on the marker alone and correct endpoints. Put $m_j=\min(j,n-j)$ and $a_s=m_j d_s$. The label rays start orthogonal. By the triangle inequality for the ray angle [7] their separation at step $j$ is at least $\pi/2-\theta_j$, where $\theta_j=\min\{\pi/2,a_++a_-\}$. With priors $w,1-w$ the optimal success probability for the marker alone is [4,8]
+\[
+ P_{\rm opt}=\tfrac12\big(1+\sqrt{1-4w(1-w)|\ip{\psi_j^-}{\psi_j^+}|^2}\big)
+ \ge \tfrac12\big(1+\sqrt{1-4w(1-w)\sin^2\theta_j}\big).
+\]
+With equal priors and common limit $d$ this gives $P_{\rm opt}\ge\cos^2(\min\{m_jd,\pi/4\})$. Once the rays can coincide, only guessing is guaranteed. For $n=8$ and $d=\pi/4$, rotate both labels inward by $\pi/4$ on step one, hold and undo on step eight. At step four the success is $1/2$, although $\cos^2(4d)=1$.
+
+\para{Sharpness}Under branchwise limits rotate each label inward by cumulative angle $\theta_j d_s/(d_++d_-)$, using identity if the denominator vanishes. Each increment has magnitude at most $d_s$. The angles sum to $\theta_j$ at every step and vanish at both endpoints. This attains equality simultaneously, even for odd $n$. The full branches remain orthogonal through the source.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Storage, without a midpoint archive & Midpoint $p^s_j$ & $B_s$ & $V$\\\midrule
+Identity & 1 & 1 & 1\\
+Common rotation, total $\pi$ & 0 & 1 & 1\\
+Opposite rotations and reversal & $1/2$ & 1 & 1\\
+Single cycle $L$ at the last step & 1 & 0 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Experimental distinctions}Use separate runs for final interference, the joint blank and branch read, and truncated intermediate tests. In the first two rows a faithful permanent copy of the midpoint basis label yields orthogonal archive states. With no later archive interaction it forces final visibility to zero. A label copy need not distinguish coincident markers. No result selects an individual outcome.
+
+\para{A reset passes a one-sided test}Take a fixed branch and three steps. Rotate its label through $\pi/4$ twice in the same plane and direction, then replace every marker input by that label. The sequence of correct-label probabilities is
+\[
+ 1,\quad 1/2,\quad 0,\quad 1 .
+\]
+Each operation in isolation returns the correct label with probability at least $1/2$ on a correct input. A trusted return still gives $B_s=1$. Substitution of $d=\pi/4$ into Theorem 1 would predict $p_2\ge1/2$. The reset violates unitarity and allows unrestricted transfer from failure to success. The endpoint identity survives while the backward bound fails.
+
+\newpage
+\section{Which calibration survives noise?}
+
+Take one step, with environment and any retained memory included. Let $W$ be an isometry from the joint input space into the joint output space. Let $P,P'$ be the corresponding projections for a correct label, acting as the identity on ignored factors. For any input state $\rho$, define the input and output angles by
+\[
+ \cos^2 r=\tr(P\rho),\qquad \cos^2 r'=\tr(P'W\rho W^\dagger),
+ \qquad 0\le r,r'\le\pi/2 .
+\]
+
+\para{Theorem 3. Exact uniform calibration}The least $d\in[0,\pi/2]$ for which $|r'-r|\le d$ holds for every joint input is
+\[
+ d_*=\arcsin\max\left\{\|(I-P')WP\|_{\op},\ \|P'W(I-P)\|_{\op}\right\}.
+\]
+The same constant works with an arbitrary untouched reference.
+
+\para{Proof}A pure input entirely in the success subspace has $r=0$. Thus its output failure amplitude must be at most $\sin d$. Taking the supremum gives the first norm bound. Testing pure inputs in the failure subspace gives the second because $r=\pi/2$. A zero subspace contributes zero.
+
+Conversely, purify the input and tensor each operator with the reference identity. This preserves both norms. For a purified vector $\psi$, the output success component from $P\psi$ has norm at least $\cos d_*\cos r$, by isometry. The component from $(I-P)\psi$ can cancel at most $\sin d_*\sin r$. Interchanging success and failure gives the companion inequality. Together,
+\[
+ \cos r'\ge\cos(r+d_*),\qquad \sin r'\ge\sin(r-d_*) .
+\]
+Consequently $|r'-r|\le d_*$, including when one constraint is vacuous.\proofend
+
+Equivalently $\sin d_*=\|P'W-WP\|_{\op}$. The difference is $P'W(I-P)-(I-P')WP$. Its two terms have orthogonal input supports and orthogonal output ranges, so its norm is the larger of their norms.
+
+For a unitary step and $P=P'=\ket s\!\bra s$ both norms equal $\sqrt{1-|\bra s U\ket s|^2}$, by the row and column norms. Theorem 1 therefore uses exactly this one-step calibration. For the reset on page 6 the second norm is one.
+
+\para{A noisy two-state example}Let $W$ map a correct input to a correct output with probability $1-p$ and an incorrect input to a correct output with probability $q$. Implement this by an isometry with mutually orthogonal environment flags for each input and output pair, using amplitudes equal to square roots of the transition probabilities. Then $d_*=\arcsin\sqrt{\max(p,q)}$. With $p=0$ the correct input alone is unchanged for every $q$, even when $q=1$ permits a complete reset.
+
+The necessity statement ranges over all joint inputs. A protocol confined to a known set of reachable states could have a smaller angle change. Transfer norms on the full space supply a sufficient calibration in that case.
+\newpage
+\section{Using experimental limits}
+
+Along a sequence use the same projection for the output of step $\ell$ and the input of step $\ell+1$. Let $p^s_j$ denote its probability at time $j$ in the state conditional on $s$. Suppose step $\ell$ has a calibrated angle limit $d_\ell$ as in Theorem 3. If the return effect pulled back to the final storage space differs from the correct-label projection by at most $\epsilon_s$ in operator norm, a lower confidence limit $L_s\in[0,1]$ on the observed conditional blank probability gives $p^s_n\ge L_s-\epsilon_s$.
+
+For a perfect write, whenever all calibrations and limits hold jointly,
+\[
+ p^s_j\ge\cos^2\!\min\left\{\pi/2,\ \sum_{\ell\le j}d_\ell,\
+ \arccos\sqrt{\max(0,L_s-\epsilon_s)}+\sum_{\ell>j}d_\ell\right\}.
+\]
+Sum the angle bounds forward from the write and backward from the endpoint. The formula also makes sense for a perfect return contact and an exact value of $B_s$. In that case the envelope remains attainable for a single branch with unequal step limits whenever $\arccos\sqrt{B_s}\le\sum d_\ell$. The minimum changes by at most $d_\ell$ across step $\ell$, so the rotations in Theorem 1 still work.
+
+\para{What must be calibrated}Allocate failure probabilities across the endpoint estimates and step limits and apply the union bound. A sequence of observed success frequencies on one prepared input does not give an operator-norm bound on the entire joint input space. An apparatus with inaccessible memory requires either separate control of that memory or a justified restriction on reachable inputs.
+
+\para{Methods and acknowledgments}Kirtus Justus directed the program. OpenAI Codex developed the analysis and replay. Google Gemini contributed the blank control and conditional-marker challenge. Anthropic Claude reviewed sharpness and supplied the two-label calibration construction. The accompanying Lean modules \texttt{ReturnRing} and \texttt{BlankReturn} check angular inequalities, accumulation and explicit rotations. The \texttt{InverseBlank} module checks the scalar elimination, strict decrease under a monotonicity hypothesis and the numerical example. The general unitary proof and operational interpretation are given here. Independent reviews supplied the visibility-difference bound, the noisy-step test and the capped discrimination correction. All examples are theoretical.
+\paperrefs
+\refitem{1}{M. O. Scully and K. Drühl, \href{https://doi.org/10.1103/PhysRevA.25.2208}{Quantum eraser}, Phys. Rev. A 25, 2208 (1982).}
+\refitem{2}{P. D. D. Schwindt, P. G. Kwiat and B.-G. Englert, \href{https://arxiv.org/abs/quant-ph/9908072}{Quantitative wave-particle duality and non-erasing quantum erasure}, Phys. Rev. A 60, 4285 (1999).}
+\refitem{3}{S. Deffner and S. Campbell, \href{https://arxiv.org/abs/1705.08023}{Quantum speed limits}, J. Phys. A 50, 453001 (2017).}
+\refitem{4}{A. Chefles, \href{https://arxiv.org/abs/quant-ph/0010114}{Quantum state discrimination}, Contemp. Phys. 41, 401--424 (2000).}
+\refitem{5}{G. Aronsson, M. G. Crandall and P. Juutinen, \href{https://users.jyu.fi/~peanju/preprints/tour.pdf}{A tour of the theory of absolutely minimizing functions}, Bull. Amer. Math. Soc. 41, 439--505 (2004).}
+\refitem{6}{B.-G. Englert, \href{https://doi.org/10.1103/PhysRevLett.77.2154}{Fringe visibility and which-way information. An inequality}, Phys. Rev. Lett. 77, 2154 (1996).}
+\refitem{7}{W. K. Wootters, \href{https://doi.org/10.1103/PhysRevD.23.357}{Statistical distance and Hilbert space}, Phys. Rev. D 23, 357 (1981).}
+\refitem{8}{C. W. Helstrom, \href{https://doi.org/10.1016/S0019-9958(67)90302-6}{Detection theory and quantum mechanics}, Information and Control 10, 254--291 (1967).}
+\refitem{9}{E. J. McShane, \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{Extension of range of functions}, Bull. Amer. Math. Soc. 40, 837--842 (1934).}
+\end{document}

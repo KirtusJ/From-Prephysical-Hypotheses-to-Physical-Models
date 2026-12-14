@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\newcommand{\paperid}{05}
+\newcommand{\shortname}{Memory between two pulse sequences}
+\input{layout}
+\begin{document}
+\opening{How much memory must pass between two pulse sequences?}{Eight initial controls and twenty-eight subsequent controls on a four-level system define a binary response table. With free shared classical randomness, the least quantum dimension reproducing the polarity-averaged table is three. The least classical alphabet has four symbols. These costs also hold for each fixed pair of pulse polarities. A score combining pairs and triples of coordinates gives lower bounds. For the converse, two explicit encodings and a randomized correction reproduce even the eighty cells absent from the score. Verified matrix enclosures connect this statement to finite square pulses for every repeatable initial sign ensemble independent of the settings. With a common random polarity the costs persist throughout a one percent calibration interval, even where a proposed statistical test loses power. If the initial sign can instead be generated after the row is known and kept from the receiver, one classical bit suffices to reproduce the product table.}
+
+\section{The information crossing one boundary}
+
+A spin and a four-level system can have identical static polarization curves [1] yet give very different sign agreement after a delay [2]. A comparison between two chosen Hamiltonians leaves a natural question open. How small could \emph{any} successful simulator be if all information retained between controls were counted?
+
+We work in the prepare-and-measure framework [3,4,12,13]. An encoder receives a row $r$, sends one message, and a receiver supplied with a column $v$ gives a binary answer. A classical message is a symbol from a fixed finite alphabet. A quantum message is a density matrix of fixed finite dimension. Shared classical randomness is free and independent of the choices. Local randomness and arbitrary binary measurements are allowed. The parties share no entanglement. There is no other communication.
+
+In the physical realization the two stages meet at time 8. The initial sign $s$ is read before either choice. The scorer knows it and may make it public. Its distribution is arbitrary. For each $s$ the initial state is any fixed ensemble supported on its eigenspace. The setting pair is independent of the joint history through that read, including the sign and device randomness. The receiver gets the message and the second setting. The encoder receives no advance information about that setting. At time 16 a final sharp read gives $s'$. The binary answer is $ss'$.
+
+\para{Scope}We seek the exact cost of the conditional means of this answer at all choices of $r,v$, averaged over the common polarity specified in Section 4. Section 7 treats fixed pairs. These means determine the binary laws for the product sign. One may condition on a known $s$ or pool over it. Simulating the raw $s'$ for a hidden $s$ is a different task. The decoder can depend on the specified table. A later choice of measurement is essential here. A receiver with one fixed readout faces a different communication task [5]. The classical simulation literature also treats restricted input families and average communication costs [9]. The resource here is the maximum alphabet size or Hilbert dimension for one fixed table.
+
+\newpage
+\section{A score that excludes three classical symbols}
+
+Take the eight rows $r=\pm e_i$ for $1\le i\le4$. The columns $v\in\{0,\pm1\}^4$ have $k=2$ or $3$ nonzero coordinates, with the first nonzero entry positive. We write $k(v)=k$. There are 12 pair columns and 16 triple columns. For the conditional mean table $C$ put
+\[
+ S(C)=\frac{1}{384}\sum_{r,v}w_k(r\cdot v)C_{rv},
+ \qquad w_2=6,\quad w_3=1,\quad Z_{rv}=\frac{r\cdot v}{\sqrt k}.
+\]
+There are 48 scored pair cells and 96 scored triple cells. The denominator is $6\cdot48+96$. The remaining 80 cells have zero coefficient. The target $Z$ has score $3/(4\sqrt2)+1/(4\sqrt3)$.
+
+\para{Theorem 1}Suppose a binary table on these inputs satisfies
+\[
+ S(C)>2/3,\qquad \max_{r,v}|C_{rv}-Z_{rv}|\le 1/80 .
+\]
+Its minimum classical alphabet has four symbols, and its minimum quantum dimension is three. The first inequality alone excludes classical trits and qubits. The second alone supplies both upper bounds.
+
+Section 4 verifies the hypotheses for the pooled pulse table. Section 5 constructs the matching simulators.
+
+\para{Classical lower bound}Condition on shared randomness. By linearity take deterministic encoders and decoders. For each message $z$ form the vector
+\[
+ a_i=\mathbf 1\{\text{row }{+e_i}\text{ sends }z\}
+       -\mathbf 1\{\text{row }{-e_i}\text{ sends }z\}.
+\]
+The optimal receiver takes the sign of $a\cdot v$ for message $z$. Ties give zero contribution. The sums of absolute values depend only on the number $h$ of nonzero $a_i$, since a column and its negative have the same absolute contribution. A pair support contributes two if it meets the $h$ axes and zero otherwise. For a triple meeting $0,1,2,3$ axes the four absolute values sum to $0,4,4,6$, respectively. For three axes this counts one magnitude three and three magnitudes one. Summing over supports gives
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$h$ &0&1&2&3&4\\\midrule
+Pair sum &0&6&10&12&12\\
+Triple sum &0&12&16&18&24\\
+Weighted contribution $f(h)$ &0&48&76&90&96\\\bottomrule
+\end{tabular}
+\end{center}
+Each row pair contributes at most two to the total of the $h$'s. Since $f(h)\le14h+48$, three symbols yield at most $(14\cdot8+3\cdot48)/384=2/3$. Send the two opposite rows on each axis to the ordered symbol pairs $(0,1),(1,2),(2,0),(0,1)$. The degrees are $3,3,2$ and equality holds. Pairs alone would fail. This trit strategy scores $34/48>1/\sqrt2$ in that block.
+
+\newpage
+\section{A qubit with arbitrary preparation and readout}
+
+\para{Reduction}At fixed shared randomness let $x_i\in\R^3$ be half the difference between the Bloch vectors for $+e_i$ and $-e_i$. Then $\|x_i\|\le1$. The mean of a binary detector on a Bloch vector $a$ has form $b_v+y_v\cdot a$ with $\|y_v\|\le1$. The bias $b_v$ cancels between opposite rows. Maximizing over each $y_v$ gives
+\[
+ S(C)\le (6P+T)/192,\qquad
+ P=\sum_{k(v)=2}\Big\|\sum_i v_i x_i\Big\|,\quad
+ T=\sum_{k(v)=3}\Big\|\sum_i v_i x_i\Big\|.
+\]
+The pair block has the signed-sum geometry of the CHSH$(n)$ family [6]. Here information can flow from the first stage to the second. For an upper bound, separate convexity permits replacing each $x_i$ by a unit vector without decreasing $6P+T$. Indeed an interior point is a mixture of two antipodal unit vectors.
+
+\para{The dimensional constraint}Put $c_{ij}=x_i\cdot x_j$ and $u=\sum_{i<j}c_{ij}^2$. The frame operator $F=\sum_i x_i x_i^\top$ has trace 4 in dimension three. Thus
+\[
+ 4+2u=\tr(F^2)\ge (\tr F)^2/3=16/3,\qquad u\ge2/3 .
+\]
+For a pair let $p=\|x_i+x_j\|+\|x_i-x_j\|$ and $y=\sqrt{1-c_{ij}^2}$. Squaring gives $p^2=4+4y$. Over the six unordered pairs $\sum y^2=6-u$, and Cauchy--Schwarz twice gives
+\[
+ P^2\le 6(24+4\sqrt{6(6-u)})\le 6(24+4\sqrt{32}),\qquad P<16.727 .
+\]
+
+\para{Why the triples help}Write $t$ for each of the 16 triple lengths. The sum of their squares is 48. For one support, the four values of $t^2-3$ are twice the signed sums of its three inner products with zero or two minus signs. The cross terms cancel on squaring and summing. Each pair is in two supports, so
+\[
+ 32u=\sum(t^2-3)^2
+ \le \tfrac{112}{5}\sum(t-\sqrt3)^2
+ =\tfrac{112}{5}(96-2\sqrt3\,T).
+\]
+Here $0\le t\le3$ implies $(t+\sqrt3)^2\le(3+\sqrt3)^2<112/5$. Thus
+\[
+ T\le\frac{96-(64/3)(5/112)}{2\sqrt3}<27.44,\qquad
+ S(C)<\frac{6(16.727)+27.44}{192}<\frac23 .
+\]
+These bounds survive averaging. Retaining the exact pair bound and $(3+\sqrt3)^2$ in the triple estimate gives $S<0.66560$.
+
+\newpage
+\section{A finite-pulse realization}
+
+Use $H=0\oplus\left(\begin{smallmatrix}3&1\\1&1\end{smallmatrix}\right)\oplus2$ and $Q=X\oplus X$, with $X$ Pauli $X$. The two sequences each last 8 model time units and each contains six square pulses of width $d=0.020$. Free evolution lasts only between pulse edges. For the current entry $p$ of $(1,1,-1,1,-1,1)$ the pulse propagator is
+\[
+ \exp[-i(dH+bp\,\pi Q/2)].
+\]
+A single independent fair $b=\pm1$ multiplies both sequences. We use model units with $\hbar=1$. Here $X$ exchanges the two basis states. We retain drift during pulses, a relevant issue in multipulse sensing [7]. Appendix A fixes the centers.
+
+\para{Design}In the ordering $(0,3\mid1,2)$ the port exchanges two blocks. For every word, the pulse centers satisfy $\sum_{j=1}^{3}(c_{2j}-c_{2j-1})=4000$ ticks. In the instantaneous limit the six exchanges therefore give 4000 ticks under each free Hamiltonian. The blocks have the same determinant. Removing a common phase yields two $SU(2)$ matrices $(V,W)$ for the first word and $(V',W')$ for the second. An initial sign vector $(a,sa)/\sqrt2$ gives mean product $\operatorname{Re}(a^\dagger V^\dagger V'^\dagger W'W a)$. The Hermitian part of an $SU(2)$ matrix is scalar. This mean is therefore
+$\frac12\operatorname{Re}\tr[(VW^\dagger)^\dagger(V'^\dagger W')]$, an inner product of unit quaternions. Fitting the first directions to signed orthogonal axes in four real dimensions and the second to normalized sums motivates $Z$. The finite-width calculation uses the printed settings directly.
+
+\para{Finite-width test}Let $U_{rvb}$ include both words and write
+\[
+ O_{rv}=\tfrac12\sum_b U_{rvb}^\dagger Q U_{rvb},\qquad
+ K=\tfrac1{384}\sum_{r,v} w_k(r\cdot v)O_{rv}.
+\]
+For a normalized first state $\rho_s$ in the sign sector, the predicted mean is $s\,\tr(\rho_s O_{rv})$. In the original ordering $J_s$ has columns $(1,s,0,0)^\top/\sqrt2$ and $(0,0,1,s)^\top/\sqrt2$. For any first state in this sign space the score lies between the extreme eigenvalues of $sJ_s^\dagger KJ_s$. The interval calculation gives, for both signs,
+\[
+ \operatorname{spec}(sJ_s^\dagger KJ_s)\subset(0.67322,0.67386),\qquad
+ \max_{r,v}\|sJ_s^\dagger O_{rv}J_s-Z_{rv}I\|_{\op}<0.011 .
+\]
+We evaluated the exponentials with complex balls at 160-bit precision. For Hermitian $2\times2$ compressions with diagonal $x,y$ and upper entry $z$, bound the eigenvalues by the enclosed center $(x+y)/2$ plus or minus an upper bound on $\sqrt{((x-y)/2)^2+|z|^2}$. This calculation covers every initial ensemble fixed before the choices. The companion code checks each inequality directly.
+
+\para{Why the missing cells matter}The experiment used to estimate $S$ never has to sample an orthogonal row and column. A simulator of the full table must answer on these inputs too. The next construction uses their measured or calculated means individually.
+\newpage
+\section{Matching every cell}
+
+\para{Symmetrization}Share a uniform signed permutation $g$ of four axes. Feed $gr$ to the encoder. Write $gv=\sigma v'$ with $v'$ canonical, and multiply the decoder's answer on $v'$ by $\sigma$. This is a rule for transforming a strategy. It requires no oddness assumption on the target data. Each block score is invariant since $(gr)\cdot v'=\sigma(r\cdot v)$ and canonicalization permutes columns of a fixed size. If $r\cdot v=0$, pair $g$ with $g\circ n$, where $n$ flips every axis in the support of $v$. Then $nr=r$ and $nv=-v$. The inputs to the original strategy are unchanged and the output multiplier reverses, so these cells average to zero. Flipping just the row axis would fail for a biased decoder. On nonzero entries, permutations move the distinguished axis and support to any other such position. Sign flips then match the entries up to the output sign. The averaged means are $\beta_k(r\cdot v)$, where $\beta_k$ is the original signed sum divided by the number of nonzero cells in the block.
+
+\para{Four symbols}Use the ordered pairs $(0,1),(1,2),(2,3),(3,0)$ and the optimizing decoder in Section 2. All four degrees equal two. Therefore $\beta_2=40/48$ and $\beta_3=64/96$.
+
+\para{Three levels}On the basis $0,1,2$ let $D=(X_{01},Y_{01},Z_{02},Z_{12})$, the Pauli matrices on the indicated ordered pairs and zero on the third level. For $r=\pm e_i$ send the eigenstate of $D_i$ with the indicated eigenvalue. The projector difference is $D_i$. Measure the sign of $A_v=\sum_i v_i D_i$, answering fairly on its kernel. Each column contributes $\tr|A_v|$ to the signed sum. For $v=(x,y,p,q)$ the eigenvalues are
+\[
+ (p+q)/2\ \pm\sqrt{(p-q)^2/4+x^2+y^2},\qquad -(p+q).
+\]
+Summing absolute values gives $\beta_2=(14+4\sqrt2+8\sqrt5)/48$ and $\beta_3=1/2+\sqrt2/12$. Both encodings satisfy $\beta_k>20/(19\sqrt{k})$ in each block.
+
+\para{Exact correction}With probability $19/20$ run the symmetrized encoding, retaining its answer with probability $20/(19\sqrt{k}\,\beta_k)$ and giving a fair answer otherwise. This branch contributes exactly $Z$ including its selection probability.
+
+On the remaining shared branch select a uniform unordered pair of the eight rows using common randomness. Send which member matches, or a third symbol for neither. Three orthogonal states or three classical symbols suffice. On a match the receiver knows both indices and generates a sign with mean $80(C_{rv}-Z_{rv})$, of magnitude at most one. On a miss give a fair sign. Every trial counts. The correction contributes
+\[
+ (1/20)(2/8)\,80(C_{rv}-Z_{rv})=C_{rv}-Z_{rv}.
+\]
+Thus both simulators reproduce the full table under the same resource rules as the lower bounds. This proves Theorem 1.\proofend
+
+\newpage
+\section{What the test can certify}
+
+\fig{cell-errors}{.97}{Operator-norm discrepancy from the signed target in each cell, maximized over both first signs. The independently diagonalized matrices give a maximum of about 0.01027. The rigorous comparison uses the enclosures of Section 4. The 80 cells absent from the score are included.}
+
+\para{Sampling the score}Draw the row uniformly. After the first stage a trusted selector chooses a column containing the row axis with probability $w_k/48$ for each eligible column. This is normalized since each row participates in six pairs and twelve triples. Deliver only the column. The settings are correlated with each other and independent of device randomness. The trusted selector must conceal the row, its seed and any other timing cues. Average $(r\cdot v)ss'$ on the selected trials. Its expectation is $S(C)$. A prespecified local failure gives score zero. Section 9 explains the locality requirement. To estimate all 224 cells, use a separate full-support design.
+
+For devices with memory require fresh choices on every trial. Conditional on the past, allow arbitrary shared classical information and enforce the same communication bound. At a fixed threshold of 0.670, two million trials give a one-sided null probability below $1.50\times10^{-5}$ if every history has conditional mean at most $2/3$. The lower-tail probability is below $3.58\times10^{-5}$ if each conditional mean is at least 0.6732. For a score in $[-1,1]$ the centered conditional moment generating function is bounded by $\exp(\lambda^2/2)$ [8]. Iteration over the history [11] and optimization give $\exp(-N\Delta^2/2)$ for one-sided deviation $\Delta$. Loss or drift that invalidates either mean bound invalidates its numerical guarantee.
+
+\para{A controller can carry the answer}On a fraction $q$ of trials independent of the inputs, let the receiver learn the row. It can then achieve score one. Use the optimal trit strategy otherwise. This gives $2/3+q/3$. At $q=0.01$ it reaches the proposed threshold. All prefix-dependent routes across the boundary must be included, even a field or controller that retains a setting. A prescribed field independent of the choices acting on a single spin is covered by the qubit bound.
+
+The score tests lower bounds. The matching upper constructions address the particular theoretical conditional means. Observing a score above threshold would neither establish the exact table nor count the levels of an underlying material system. There are no laboratory observations in this study.
+
+\newpage
+\section{What if the polarities are fixed?}
+
+\para{Theorem 2}Use the nominal widths and areas in Section 4. Choose any fixed prefix and suffix multipliers $(b_1,b_2)\in\{\pm1\}^2$. For each such pair and each allowed fixed initial ensemble the exact costs are again three quantum levels and four classical symbols. They remain exact for any binary table differing from that table by at most $0.004$ per entry. A common encoder in each class suffices for all four pairs if the receiver is told the pair as part of the column.
+
+With $(b_1,b_2)=(+1,+1)$ and $s=-1$, cell P5/S6 has maximum absolute deviation $0.081209\ldots$ from $Z$ over sign states. The repair in Section 5 does not cover that error. Instead we use the freedom to give two different rows the same conditional answer.
+
+\para{Column sets}Index rows by $i=1,\ldots,8$ with unit vectors $f_i$ in $\R^8$. Let $E$ contain the 24 unordered pairs of rows on different axes. Define
+\[
+ \mathcal Z_a=\left\{a\sum_{\{i,j\}\in E}u_{ij}(f_i+f_j): |u_{ij}|\le1\right\}.
+\]
+The coefficients may depend on the column and the specified table. Write $d_i=r_i\cdot v$ and let $C_v$ be the whole column, including zero-weight rows. We will verify
+\[
+ C_v\in\mathcal Z_{1/6},\qquad C_v-t_k d\in\mathcal Z_{1/24},
+ \qquad t_2=0.57,\quad t_3=0.45 .
+\]
+
+\para{Classical decoder}Relabel the rows uniformly by the 384 signed permutations in Section 5 and use the four-symbol cycle. Each symbol groups two rows on distinct axes. Each edge occurs in 64 of the 384 matchings, by symmetry or direct enumeration. From the relabeling and symbol the receiver knows the edge and can give mean $u_{ij}$. This realizes the first set with no extra message.
+
+\para{Quantum decoder}Keep the same relabeled qutrit preparations. On levels 0 and 1 use the matrix sign of the upper block of $A_{v'}$, multiplied by the output sign $\sigma$ and an attenuation. With zero on level 2 and without attenuation the average is $\gamma_k d$ by Section 5. Summing only the first two absolute eigenvalues there gives $\gamma_2=(4+4\sqrt2+8\sqrt5)/48$ and $\gamma_3=(32+8\sqrt2)/96$. These exceed the chosen $t_k$ by just $0.00386\ldots$ and $0.00118\ldots$, respectively. Attenuate by $t_k/\gamma_k<1$.
+
+Exactly two relabeled rows, the negative states of $Z_{02}$ and $Z_{12}$, occupy level 2. Their preimages form each edge 16 times among the 384 relabelings. Put $u_{ij}$ on level 2 in the original output convention, with no additional sign flip. The two blocks of the resulting observable $B$ are contractions, so $(I\pm B)/2$ are binary effects. This adds the second set to $t_kd$. The receiver can assign the edge mean without learning which row was sent.
+
+\newpage
+\section{A finite certificate uniform in the first state}
+
+\para{Support inequalities}For a real eight-vector $z$, convex separation gives
+\[
+ z\in\mathcal Z_a\quad\Longleftrightarrow\quad
+ y\cdot z\le a h(y)\ \ \text{for all }y,\qquad
+ h(y)=\sum_{\{i,j\}\in E}|y_i+y_j| .
+\]
+Each independent coefficient gives one absolute value. For $u\ge0$ put $y_i(u)=\operatorname{sgn}(y_i)\mathbf1_{\{|y_i|>u\}}$. Integration gives $y=\int_0^\infty y(u)\,du$ and $h(y)=\int_0^\infty h(y(u))\,du$. For opposite signs the common interval cancels, leaving the difference of lengths. Equal signs add. The same identity holds for the one-norm. Thus the $3^8-1=6{,}560$ nonzero ternary directions suffice.
+
+\para{Quantifiers}Fix a polarity pair, sign $s$ and column. With $U_i$ the corresponding two-word propagator for row $i$, put $B_i=sJ_s^\dagger U_i^\dagger Q U_i J_s$. Use $(a,t)=(1/6,0)$ or $(1/24,t_k)$. The required check is
+\[
+ \lambda_{\max}\!\left(\sum_i y_i B_i\right)-t\,y\cdot d+0.004\|y\|_1\ \le\ a h(y).
+\]
+A single density matrix is used in all eight expectations. The eigenvalue bounds the expectation of the sum in that state. Take expectations first. Apply the layer argument to the scalar column, whose pairing is linear in $y$. No eigenvalue linearity is required. Different initial ensembles may require different decoder coefficients. Mixing the two signs preserves the inequalities. There is no claim of a common decomposition of noncommuting operators. The positive term charges every allowed perturbation.
+
+\para{Integer certificate}The companion calculation propagates both input columns with 192-bit complex balls. With $D=6{,}000{,}000$ each Pauli coefficient of $B_i$ is enclosed within $1/D$ of an integer divided by $D$. Write the integer sum as $R_0 I+\vec R\cdot\vec\sigma$. Its scaled spectral error is at most $(1+\sqrt3)\|y\|_1$. For every case the program verifies
+\[
+ L=D\big(a h(y)+t\,y\cdot d-0.004\|y\|_1\big)-R_0-3\|y\|_1>0,\qquad
+ L^2\ge\|\vec R\|^2 .
+\]
+There are $4\cdot2\cdot28\cdot2\cdot6{,}560=2{,}938{,}880$ comparisons. For each pair and sign, compressing the score as in Section 4 gives $S>0.67172$. The absolute score weights sum to one, so even after a reduction by $0.004$ the score exceeds $2/3$. Sections 2 and 3 give the lower bounds. This proves Theorem 2.\proofend
+
+The theorem uses a fixed pair or one known to the decoder. For a revealed pair the encoder and its relabeling are unchanged. Only the column coefficients vary. A hidden polarity available only to a sender would define a different task.
+
+\newpage
+\section{Calibration and the limits of the prediction}
+
+\para{Pulse area}Multiply every signed area in Section 4 by the same factor, leaving width and centers fixed. With the common fair polarity the extremal scores over the allowed initial ensembles are as follows. The entries are rounded to six decimal places from interval calculations.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Area factor & Minimum score & Maximum score\\\midrule
+$0.980$ & 0.656025 & 0.662612\\
+$0.990$ & 0.668032 & 0.670587\\
+$0.995$ & 0.671494 & 0.672816\\
+$1.000$ & 0.673228 & 0.673854\\
+$1.010$ & 0.671164 & 0.672657\\\bottomrule
+\end{tabular}
+\end{center}
+
+A one percent shortfall leaves the minimum above the trit ceiling of $2/3$ but below the decision threshold of $0.670$. At two percent even the maximum falls below $2/3$. Losing this witness does not produce a smaller simulator. Section 10 gives a uniform result on the one percent interval. A fractional area error and a uniform change in table entries are different promises.
+
+\para{Power is a separate question}The conditional alternative of $0.6732$ in Section 6 was chosen for the nominal pooled protocol. Theorem 2 only guarantees a score above $0.67172$ before perturbations. In particular the fixed-pair conclusion alone gives no such power guarantee. For independent zero-scored losses at rate $\ell$, a mean $\mu$ is reduced to $(1-\ell)\mu$. At the worst nominal pooled mean the loss rate that reaches $0.670$ is about $0.48\%$. The rate that reaches $0.6732$ is only about $0.0042\%$.
+
+\para{A scoring loophole}A deterministic optimal trit strategy has mean $2/3$ with scores $\pm1$, so one sixth are negative. A joint filter seeing the row and the result can mark negatives totaling $1/250$ of all trials as failures. Zero scoring raises the mean to $2/3+1/250>0.670$. The filter has used information unavailable to a local decoder. A valid experiment must fix the trial count in advance, retain raw outcomes and impose a local failure rule independent of any joint inspection. A local zero score is equivalent in expectation to a fair binary answer.
+
+\para{Previous experiments}Earlier experiments [10,17] tested dimension bounds, including qutrits versus classical trits. Our task specifies the pulses, bounds both resources from below and constructs matching simulations of the complete response table. Section 16 tests a different allocation of the same settings.
+\newpage
+\section{A continuous interval of pulse areas}
+
+\para{Theorem 3}Multiply all twelve signed pulse areas by the same factor $\lambda$. Keep the widths, centers, drift and common fair polarity of Section 4. Throughout $0.99\le\lambda\le1.01$ the complete table costs exactly three quantum levels and four classical symbols for every admissible initial ensemble. The following are uniform lower bounds.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+Maximum $|\lambda-1|$ & $0.0001$ & $0.003$ & $0.007$ & $0.010$\\
+Score strictly above & $0.67320$ & $0.67235$ & $0.67027$ & $0.66798$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\includegraphics[width=.97\linewidth]{intervals.pdf}\end{center}\vspace{-7pt}
+{\small\color{quiet}\textbf{Figure 2.} Values at 65 area factors. The curves join samples to guide the eye. At the left endpoint the worst score exceeds the trit ceiling but misses the decision threshold. The right panel shows where the simple repair of Section 5 ceases to certify an upper bound.\par}
+
+\para{Proof. Between nodes}For each pulse exponential the first and second derivatives in operator norm are bounded by $\pi/2$ and $(\pi/2)^2$. Differentiating inserts the area generator between unitary factors and integrates over the unit interval. Two insertions give twice an integral over an ordered triangle of area $1/2$. Free factors are constant. The product rule on twelve pulses gives $\|U'\|_{\op}\le6\pi$ and $\|U''\|_{\op}\le36\pi^2$.
+
+Fix the input state and sign. Differentiating the expectation of $sU^\dagger QU$ twice gives $|f''|\le2(36\pi^2)+2(6\pi)^2=144\pi^2$. Averaging over polarity and forming the score preserve this bound. For a cell or score on an interval of width $\Delta$, the deviation from linear interpolation is at most
+\[
+ \varepsilon_\Delta=144\pi^2\Delta^2/8=18\pi^2\Delta^2.
+\]
+Indeed the error vanishes at each end and is trapped between the parabolas $\pm72\pi^2 x(\Delta-x)$ by convexity, with $x$ measured from the left end. We interpolate expectations for the same state at both ends. There is no smoothness assumption on an optimized eigenvalue.
+\newpage
+\section{From discrete checks to complete simulations}
+
+\para{Proof of Theorem 3, continued}In millionths of $\lambda-1$ take the union of the grids $-10000,-9500,\ldots,10000$ and $-1500,-1400,\ldots,1500$. The largest spacing is $1/2000$, so $\varepsilon_\Delta<1/20000$. At each node average the two observables of equal polarity before compressing to the input sign sector. Apply the test of Section 8 with $1/20000$ in place of $0.004$. Both support inequalities hold with this allowance in every direction. This takes
+\[
+ 65\cdot 2\cdot28\cdot2\cdot6{,}560=47{,}756{,}800
+\]
+integer comparisons. For either decoder and a fixed column subtract the constant baseline, zero or $t_k d$. For each direction $y$, both endpoint projections are at most $a h(y)-\|y\|_1/20000$. Their convex average obeys the same bound. Interpolation can add at most $\varepsilon_\Delta\|y\|_1$. This proves membership for every intermediate column, including rows outside the score.
+
+For each interval take the smaller endpoint score bound over both signs and subtract $\varepsilon_\Delta$ for that spacing. Taking minima on the four stated ranges gives the table on page 10. Even the last bound exceeds $2/3$. This completes the lower and upper bounds simultaneously.\proofend
+
+\para{When the simpler construction suffices}Through $|\lambda-1|\le0.003$ the same procedure, adding the interpolation error to the upper bound on cell deviation, gives less than $0.01190$. Section 5 alone gives both simulators there. At $\lambda=0.990$ the worst cell differs by more than $0.032$. This explains the use of the edge decoders on a wider interval.
+
+\para{Allowed fluctuations}The score constraint and the two column sets are convex. A mixture of allowed tables with weights independent of the inputs therefore has the same exact costs. Each component must still use one common factor for the entire sequence. A controller choosing the factor after learning the row could carry extra information across the boundary. Section 18 allows different errors by pulse position. Uncertain centers and variable widths remain outside the result.
+
+\para{A possible experiment}One can first vary the common amplitude on a calibration sample, then fix the controls and trial count before collecting fresh data. A score above the classical ceiling with a prespecified error rate would challenge the smaller-message models only under the isolation assumptions of Section 6. The upper bounds pertain to the predicted full table. Establishing them for experimental data would require information about the other cells as well.
+
+\para{Two orders to distinguish}The same data format can describe two different experiments. Here $M$ denotes the message, and a separate recorder computes $ss'$.
+\begin{center}
+\small\begin{tabular}{@{}lll@{}}\toprule
+& Sections 1--11 & Sections 12--13\\\midrule
+Before choosing $r$ & Record $s$ & Share a random seed\\
+After choosing $r$ & Send $M$ & Record $s$ privately and send $M$\\
+After choosing $v$ & Give $s'$ & Give $s'$\\\bottomrule
+\end{tabular}
+\end{center}
+Both experiments may use a shared seed chosen before the settings. In the first, a known $s$ can be included in that seed. In the second, $s$ must stay hidden from the receiver. The difference is whether a device can use knowledge of $r$ when making the first record.
+\newpage
+\section{Does a fair first sign certify that it came first?}
+
+Suppose both recorded signs are fair at every setting. Could one verify from the full joint distribution that the first sign was recorded before the row was chosen? The next construction shows why a trusted time order matters.
+
+\para{A different communication task}Give the sender $r=\sigma e_i$ before it reports $s$ to an isolated recorder. The receiver gets $v$ and the message, with \emph{no access} to $s$. Allow shared classical randomness independent of settings and no shared entanglement. The two devices output signs with fair marginals and prescribed product means $C$. The recorder computes the product. This is a problem of simulating correlations with communication [14,15]. It counts only the message reaching the receiver. A public late sign would itself be another channel.
+
+\para{Proposition 1}One classical bit is necessary and sufficient in this task for each table of Theorems 2 and 3. For a symmetric preparation of the pooled experiment, the two orders can give exactly the same joint law of the recorded signs at all 224 settings.
+
+\para{No message}After fixing the shared seed and local coins the first sign is a function of the row. Write $a_i=(s(+e_i)-s(-e_i))/2$. Optimizing the second sign bounds the numerator of $S$ by $2\sum_v w_k|a\cdot v|$. A convex function on the cube attains a maximum at a vertex. There $h=4$ in Section 2, so $S\le2(6\cdot12+24)/384=1/2$. All the tables in question exceed this. Without communication, local quantum randomness gives no further advantage in the absence of shared entanglement.
+
+\para{One bit for the target}Share four independent fair signs $R_i$ and a uniform matching of the four axes into two pairs, with a common ordering of the pairs. Select the branch by a shared coin. With probability $13/15$ output $s=\sigma R_i$ and send the index of the pair $\{i,j\}$. The receiver takes the sign of $R_i v_i+R_j v_j$, breaking ties fairly. Both outputs are fair. Off the support of $v$ the product has zero mean. On it, the partner is active with probability $(k-1)/3$. An active partner halves the mean. Thus the correlation is $(r\cdot v)\beta_k$ with
+\[
+ \beta_2=5/6,\qquad\beta_3=2/3.
+\]
+Keep that answer with probability $15/(13\sqrt{k}\,\beta_k)$, giving a fair answer otherwise. The branch weight was chosen so both probabilities are at most one, including $15\sqrt3/26$ for triples. This contributes exactly $Z$ after weighting.
+
+\para{One bit for the residual}On the other $2/15$ of trials use fresh shared signs, output $s=R_i$ and send $\sigma$. For this orientation and column define
+\[
+ x_i=\tfrac{15}{2}\big(C_{\sigma e_i,v}-Z_{\sigma e_i,v}\big).
+\]
+It remains to produce a binary reply of conditional mean $f(R)$ such that $f$ is odd, $|f|\le1$ and $\mathbb E[R_i f(R)]=x_i$ for all four axes. Oddness ensures a fair second sign. The receiver does not need the index $i$.
+\newpage
+\section{An exact test for the residual decoder}
+
+\para{Lemma}Such a reply exists if and only if
+\[
+ |x_i|+|x_j|\le1\quad(i\ne j),\qquad \sum_i |x_i|\le3/2 .
+\]
+\para{Proof}The possible vectors form a compact convex set. In direction $y$ its support is $\mathbb E|y\cdot R|$, attained by the sign with mean zero at ties. Testing signed indicators of two or four coordinates gives the stated inequalities. For sufficiency reflect and permute coordinates to write $y=(a,b,c,d)$ with $a\ge b\ge c\ge d\ge0$. It suffices by separation to bound $y\cdot x$ by the value of an allowed reply in each case.
+
+If $a\ge b+c+d$, use the pair bounds on $x_1+x_j$ and $x_1\le1$. They give at most $a$, attained by $R_1$.
+
+Otherwise, if $a+d\ge b+c$, let $t=(b+c+d-a)/2\in[0,d]$. Then
+\[
+ y=t\mathbf1+\sum_{j=2}^4(y_j-t)(e_1+e_j).
+\]
+The bound is $a+t/2$. Use $R_1$ except when all other signs oppose it, in which case reverse it. This gives correlations $(3,1,1,1)/4$ and attains the bound.
+
+In the remaining case subtract $d\mathbf1$. The first three remaining coordinates satisfy the triangle inequalities. They are a nonnegative combination of the three pair indicators, with weights of the form $(a+b-c-d)/2$ and its cyclic permutations. This gives $(a+b+c)/2$, attained by majority on the first three signs.\proofend
+
+\para{Checking the pulse tables}A uniform cell error from $Z$ of at most $1/20$ suffices. The interpolation calculation in Section 11 gives less than $0.03268$ throughout the pooled interval. For a fixed polarity pair, put $e_i'=C_{\sigma e_i,v}-Z_{\sigma e_i,v}$. In each column and orientation the sum of any two absolute residuals is below $0.12375$ and the sum of all four is below $0.17725$. To check this, sum the four residual matrices of Section 8 with coefficients in $\{0,\pm1\}$ supported on two or four axes, then bound the largest eigenvalue. The state is common to all four terms. There are $4\cdot2\cdot28\cdot2\cdot(24+16)=17{,}920$ tests. The limits before scaling are $2/15$ and $1/5$, so both bounds suffice even with $0.0042185$ added per entry. This proves the communication claim.
+
+\para{Identical observations}Set $J=\operatorname{diag}(1,-1,-1,1)$. Then $JHJ=H$ and $JQJ=-Q$. Use equal first-sign probabilities, $\rho_-=J\rho_+J$ and the final sharp $Q$ read. Conjugation flips both the common polarity and the final sign. Averaging over polarity gives equal conditional product means for both initial signs. Thus both tasks give $\Pr(s,s'\mid r,v)=(1+ss'C_{rv})/4$. This equality need not hold given the polarity or for arbitrary initial instruments. Indeed $s=\sigma R_i$ is fair for each row but can reveal $\sigma$ given the masks and $i$. Fair marginals cannot replace the pre-setting read of Section 1.\proofend
+
+\para{Numerical check}For $\psi_+=(1,1,2i,2i)^\top/\sqrt{10}$ and $\psi_-=J\psi_+$, the replay constructs the odd reply functions and sums over the masks at $\lambda=0.99,1,1.01$. All $2688$ pooled joint probabilities agree within $10^{-12}$. For fixed positive polarities at nominal area the product means still match, while one joint probability differs by more than $0.01$.
+\newpage
+\section{Choosing which settings to sample}
+
+Return to the original order. The first sign is recorded before the settings. A change in the relative frequency of pairs and triples can improve the test without changing the physical controls. It also clarifies which of the two resource bounds is most sensitive to error.
+
+\para{Weights}Let $P_C,T_C$ be the sums of $(r\cdot v)C_{rv}$ over pair and triple columns, respectively. Write
+\[
+ S_{a,b}=\frac{aP_C+bT_C}{48a+96b},\qquad
+ S=S_{6,1},\quad R=S_{16,3},\quad A=S_{1,0},\quad B=S_{2,1}.
+\]
+The new score $R$ gives triples $3/11$ of the total probability, up from $1/4$. Triples help exclude a trit. Too much weight on them loses the qubit exclusion. We seek a useful allocation, without claiming it is optimal.
+
+\para{Classical limits}The row counts in Section 2 give the following single-symbol contributions to the two numerators.
+\begin{center}
+\begin{tabular}{@{}lrrrrrl@{}}\toprule
+Support $h$ &0&1&2&3&4& Upper bound\\\midrule
+$16$ and $3$ &0&132&208&246&264&$38h+132$\\
+$2$ and $1$ &0&24&36&42&48&$6h+24$\\\bottomrule
+\end{tabular}
+\end{center}
+Since $\sum h\le8$, three symbols give $R\le700/1056=175/264$ and $B\le120/192=5/8$. Both are attained by the encoder with counts $3,3,2$ in Section 2.
+
+\para{Quantum limits}The argument of Section 3 works for any nonnegative weights. Its tightened moment bounds give
+\[
+ A\le P/24<16.727/24,\qquad
+ R\le\frac{2(16P+3T)}{1056}<\frac{699.904}{1056}<\frac{175}{264}.
+\]
+The last gap is small. Substituting the coarser triple estimate $T<27.47$ would not suffice. A mixture of qubit and trit strategies with weights independent of the fresh settings also satisfies the trit limit on $R$.
+
+\para{Pulse predictions}Compute each score by changing the coefficients of $K$ in Section 4 and using exactly the same controls and common fair polarity. Section 10 applies without changing the remainder because the absolute coefficients still sum to one. Lower bounds uniform over the indicated ranges and initial sign ensembles are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Maximum $|\lambda-1|$ & $S$ & $R$ & $A$ & $B$\\\midrule
+$0.0001$ & $0.67320$ & $0.6702657$ & $0.70559$ & $0.64082$\\
+$0.0100$ & $0.66798$ & $0.66508059$ & $0.69996$ & $0.63600$\\\bottomrule
+\end{tabular}
+\end{center}
+Every entry is rounded down. Two matrix calculations, one propagating forward and one assembling the factors from the final edge, agree on all four minima at all 65 nodes to within $2\times10^{-15}$. Both use the same library for ball arithmetic.
+\newpage
+\section{How much can the tables change?}
+
+\para{Corollary}Fix a table in the family specified below and allow arbitrary changes in all 224 sign means up to the indicated absolute error in each cell. The perturbed means must remain in $[-1,1]$. In each case the two exact costs remain three levels and four symbols.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}\toprule
+Reference table & Error & Lower bounds from\\\midrule
+Fixed polarity pair, nominal area & $0.0042185$ & $S$ alone\\
+Common fair polarity, $|\lambda-1|\le0.01$ & $0.00300$ & $A$ and $B$ separately\\
+Same interval, also excluding mixtures & $0.00220$ & $R$ alone\\\bottomrule
+\end{tabular}
+\end{center}
+The error is in a conditional product mean. An error in the probability of a positive product is half as large. No distribution of errors is assumed.
+
+\para{Proof of the lower bounds}A perturbation of size $\eta$ moves each normalized score by at most $\eta$. For a fixed pair, $0.67172-0.0042185>2/3$. For the pooled experiment,
+\[
+ 0.69996-0.003>16.727/24,\qquad 0.63600-0.003>5/8 .
+\]
+Thus one score excludes every qubit model and another excludes every trit model. This reasoning alone does not rule out mixing the two classes. At the smaller radius the single bound $0.66508-0.00220>175/264$ excludes their convex hull. Using the original $S$ bound alone gives only $0.00130$ as a convenient pooled tolerance.
+
+\para{Matching upper bounds}Use $D=6{,}000{,}000$, $n=\|y\|_1$ and the rounded coefficients in Section 8. Before charging the perturbation define
+\[
+ L_0=D\big(a h(y)+t\,y\cdot d\big)-R_0-3n .
+\]
+For each nonzero direction the largest integer charge $j$ per unit of $n$ preserving both $L_0-jn>0$ and $(L_0-jn)^2\ge\|\vec R\|^2$ is
+\[
+ j=\left\lfloor \frac{L_0-\max\{1,\lceil\sqrt{\|\vec R\|^2}\rceil\}}{n}\right\rfloor .
+\]
+Minimizing over the indicated families gives these scaled units.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Four symbols & Three levels & Required\\\midrule
+All four nominal pairs & $238659$ & $25311$ & $25311$\\
+All pooled nodes & $366091$ & $164803$ & $300+18000$\\\bottomrule
+\end{tabular}
+\end{center}
+The pooled charge reserves $300$ units for interpolation and $18000$ for the error. The nominal charge is $D(0.0042185)$. These are sufficient radii for the specified decoders. Failure of an integer inequality one unit later would limit the certificate alone.\proofend
+\newpage
+\section{Two fixed sample designs}
+
+\para{Choose one plan before the data}In the pooled experiment record $s$ before the settings and use a trusted selector after the first control. Draw a uniform row and, given its axis, assign probability $4/33$ to each of six eligible pair columns and $1/44$ to each of twelve eligible triple columns. Only the column and allowed message are delivered after the first stage. Apply the isolation conditions of Section 6. The trial wins if $(r\cdot v)ss'=1$. Its probability is $(1+R)/2$.
+
+Fix the trial count in advance. Every trial counts. If a final answer fails locally, substitute an independent fair binary reply before scoring. Any first-read fallback must precede both settings. A joint filter or a new attempt until success changes the test. The row precedes the first control. Draw settings by the specified law even conditional on the device state and prior history. The devices may adapt to the past, including choosing a trit or qubit strategy before each trial. At the boundary the only shared resource besides the allowed message is classical randomness. In particular a quantum system stored across trials must not supply shared entanglement or an uncounted channel.
+
+\para{Error probabilities}Under the smaller-message hypothesis the conditional win probability is at most $p_0=439/528$ on every history. Under the respective alternatives it is at least $p_1$ on every history, including losses. Reject the smaller-message hypothesis at $k$ or more wins out of $N$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$|\lambda-1|$ at most & $p_1$ & $N$ & $k$ & False rejection & Miss\\\midrule
+$0.0001$ & $0.83513$ & $800\,000$ & $666\,640$ & $4.2920$ & $5.2543$\\
+$0.0100$ & $0.83254$ & $9\,000\,000$ & $7\,487\,900$ & $5.2940$ & $4.7875$\\\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are binomial upper bounds in units of $10^{-6}$, displayed to the nearest $0.0001$ in those units. Each unrounded bound is below $10^{-5}$. These are two separate designs. They do not authorize combining two tests, optional stopping or selecting the threshold after inspecting outcomes.
+
+\para{Why binomial tails apply}Generate the conditional win at step $j$ by comparing a fresh uniform variable to its conditional probability. Comparing the same variable to $p_0$ gives independent Bernoulli trials whose count dominates the actual count under the null. At $p_1$ the order reverses under the alternative. This argument can also be made by induction on binary histories [16]. The physical trials need not be independent.
+
+\para{Efficiency matters}Section 14 gives sufficient means for the ideal controls. Independent erasure with fair replacement multiplies the mean by the success rate. The rounded lower bounds still imply the displayed alternatives at loss rates of eight and $0.8$ parts per million, respectively. These are conservative allowances for retaining these particular numbers. With larger losses or uncertain state preparation, a new effective mean and power calculation are needed. The table excludes the cost of calibration.
+\newpage
+\section{What is gained by reallocating trials?}
+
+Is the improvement due solely to replacing the concentration bound in Section 6? To isolate the sampling change, compare against \emph{any} decision based only on the ordered binary wins under the original sampling rule, including a randomized decision. Require both error probabilities to be at most $10^{-5}$ throughout the same ideal pulse family and smaller-message models.
+
+\para{Hard cases for the original rule}A trit repeating the strategy of Section 2 on independent settings wins with probability $p=5/6$. At nominal area, take a sign state minimizing $S$ in Section 4, repeated independently. The win probability is above $p$ and below $q=0.836615$. For the wider interval take the minimizing state at $\lambda=0.99$ and use $q=0.83402$. These upper roundings make the alternative easier to distinguish by a win threshold.
+
+\para{A lower bound for every decision}For a string with probabilities $u,v$ under the two simple laws, rejecting with probability $z$ contributes $uz+v(1-z)\ge\min(u,v)$ to the sum of errors. The minimizing rule rejects when the likelihood ratio exceeds one. For $q>p$ its logarithm increases with the count $j$ as
+\[
+ j\log(q/p)+(N-j)\log\big((1-q)/(1-p)\big).
+\]
+Thus a threshold is optimal for this sum. The minimum for the true alternative is at least the minimum for the rounded one, since every threshold's miss probability decreases as the win probability increases.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Pulse factor & Original trials & First count above ratio one & Error sum above\\\midrule
+$1$ & $925\,000$ & $772\,356$ & $2.124\times10^{-5}$\\
+$0.99$ & $20\,000\,000$ & $16\,673\,538$ & $3.733\times10^{-5}$\\\bottomrule
+\end{tabular}
+\end{center}
+Both sums already exceed $2\times10^{-5}$. A procedure for a shorter sample could ignore later observations. Hence these are lower bounds on the required lengths for the original win sequence. The new plans use fewer than $800/925$ and $9/20$ of those required lengths, respectively. This comparison says nothing about procedures that keep the setting labels, use a different statistic or collect other calibration data.
+
+\para{Numerical method}For a binomial variable at parameter $p$ compute the first mass of the upper tail using log gamma functions. The ratio to the next mass from count $j$ is $(N-j)p/((j+1)(1-p))$. In every upper tail used here the ratio starts below one and decreases. Sum successive masses with ball arithmetic and enclose the remaining tail by a geometric series of size below $10^{-18}$. For a miss, count failures starting at $N-k+1$. The calculation also checks the likelihood crossing on both adjacent counts.
+
+A rejection would challenge the stipulated smaller-message models. The matching simulations and the late-sign alternative concern full response laws. The trial count alone cannot establish those laws or verify the causal order.
+\newpage
+\section{Twelve calibration errors need not be equal}
+
+Do pulse positions have to share a single calibration error? A controller may assign each of its twelve pulses its own amplitude correction. The important restriction is which information is available to that controller.
+
+\para{Theorem 4}Keep the common fair polarity and all other assumptions of Theorem 3. Multiply the signed area of pulse $j$ in the concatenated sequence by $1+x_j$, where $x\in[-0.01,0.01]^{12}$. Use the same vector at every setting, independent of the input state. The full table still costs exactly three levels and four symbols. Its scores satisfy
+\[
+ S>0.66714484,\quad R>0.66422640,\quad A>0.69915,\quad B>0.63503 .
+\]
+The two costs persist under additional absolute error $0.00219$ per sign mean. Input-independent mixtures of the reference tables are allowed.
+
+\para{Proof. Why corners suffice for lower bounds}Fix a sign and let $F(x)$ denote any one of the four Hermitian score matrices on its two-dimensional initial space. For a multi-index $\alpha$,
+\[
+ \|\partial^\alpha F(x)\|_{\op}\le\pi^{|\alpha|}.
+\]
+Each parameter occurs once in a word pair. For $m$ derivatives of a pulse exponential the $m!$ orders cancel the simplex volume $1/m!$, leaving a bound $(\pi/2)^m$. Differentiating the two factors in $U^\dagger Q U$ distributes each insertion in two ways. Compression, polarity averaging and normalized absolute weights preserve the bound. It also applies to each individual cell.
+
+\para{Checking the curvature}Write $D_j$ for the central second difference divided by $h^2$ in coordinate $j$, with $h=0.0002$. Set $A_j=D_j F(0)$ and $B_{jk}=(D_j F(h e_k)-D_j F(-h e_k))/(2h)$. These approximate the respective second and third derivatives with errors at most
+\[
+ e_2=\pi^4h^2/12,\qquad e_3=e_2/h+\pi^5h^2/6.
+\]
+Apply Taylor's formula to unit-vector expectations. The first term of $e_3$ charges both second-difference errors. The second term is the central first-difference remainder applied to the exact second derivative. Another Taylor expansion, now along the segment from zero to $x$, gives
+\[
+ \lambda_{\max}(\partial_{jj}F(x))\le
+ \lambda_{\max}(A_j)+e_2+0.01\sum_{k=1}^{12}(\|B_{jk}\|_{\op}+e_3)
+ +\tfrac12\pi^4(0.12)^2 .
+\]
+The last term uses $\|x\|_1\le0.12$. All 48 right sides for the positive sign lie below $-1.11$. Conjugation by $J$ exchanges sectors and polarities at the same $x$. Each fixed-state score is therefore concave in each coordinate. Taking the endpoint chord successively bounds it below by a convex combination of the corner values.
+\newpage
+\section{Where the twelve-area argument stops}
+
+\para{Checking the corners}The replay uses complex balls at 192-bit precision. It assembles 64 prefixes and 64 suffix choices of calibration for each word, using the polarity symmetry for the other sign. The minima over all $4096$ endpoint vectors and allowed states are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Score & $S$ & $R$ & $A$ & $B$\\\midrule
+Minimum, rounded & $0.66714484$ & $0.66422640$ & $0.69915461$ & $0.63503956$\\\bottomrule
+\end{tabular}
+\end{center}
+The unrounded bounds give Theorem 4. For example, a pattern attaining the displayed minimum of $S$ to this precision multiplies both halves, in order, by
+\[
+ (0.99,1.01,0.99,1.01,0.99,0.99).
+\]
+The limits on $A$ and $B$ remain above $16.727/24$ and $5/8$ after subtracting $0.00219$. A smaller perturbation of $0.00134$ also preserves the single $R$ witness against mixtures of the two resource classes.
+
+\para{All 224 entries}The columns require a second argument. The cell functions need not be concave. Interpolate them successively in each coordinate. The interpolation maps are averages of norm one in the supremum norm. By telescoping the twelve errors, the fixed-state entry differs from the interpolated value by at most
+\[
+ 12\pi^2(0.02)^2/8 <0.005922 .
+\]
+At every corner both decoder inequalities of Section 8 pass with a charge of $0.024$ per entry, more than $0.005922+0.00219$. With the same interpolation weights across all rows, the margin transfers to every column by convexity. Both lower and upper bounds survive averaging with common input-independent weights.\proofend
+
+The calculation checks $4096\cdot28\cdot2\cdot6560=1{,}504{,}706{,}560$ signed inequalities in one sign sector. Opposite directions are evaluated together by taking the absolute value of the scalar residual before subtraction. Conjugation by $J$ gives the other sector. The scale $D$ and rounding charge are those of Section 8.
+
+\para{Changing just one setting}In the pattern above, change only the second multiplier of prefix P6 to $0.99$. For the initial state $J_-(2,i)^\top/\sqrt5$ one finds $S=0.6666136571\ldots<2/3$. The original score can no longer certify the cost for that state.
+
+For this same altered table the minimum of $R$ over \emph{all} allowed states exceeds $0.66361715>175/264$. Both decoder inequalities also pass directly. Thus the exact costs survive this change. Here $R$ still excludes mixtures with $0.00073$ additional error. The minima $A>0.69857925$ and $B>0.63447752$ certify both costs separately with $0.00162$ error. The larger radii for common vectors do not follow. Arbitrary setting-dependent calibration remains open. Neither sample plan of Section 16 is justified on the whole box by these bounds.
+\newpage
+\section*{Appendix A\quad Pulse centers and reproduction}
+
+Every entry below is an integer center in ticks of 0.001 measured from the start of its own half. One half lasts 8,000 ticks. Each pulse runs from ten ticks before its center to ten ticks after it. The prefix order is $+e_1,-e_1,\ldots,+e_4,-e_4$. Suffix columns run first over pairs and then triples, with supports in increasing lexicographic order. Fix the first supported sign positive and enumerate the remaining signs lexicographically with $+$ before $-$. The label P denotes prefix and S denotes suffix.
+\begin{center}
+\small\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.015}
+\begin{tabular}{@{}lrrrrrr@{\hspace{13pt}}lrrrrrr@{}}
+\toprule
+ID&1&2&3&4&5&6& ID&1&2&3&4&5&6\\\midrule
+P1&489&1419&1915&3122&3634&5497&S11&569&2349&3784&4521&5390&6873\\
+P2&1518&3294&4240&5269&5981&7176&S12&576&2166&2743&3539&4214&5828\\
+P3&340&1255&1929&4381&5397&6030&S13&426&1724&2748&3497&5080&7033\\
+P4&907&1945&2749&3364&4361&6708&S14&424&1438&2695&3621&5296&7356\\
+P5&692&1599&2095&3159&4860&6889&S15&928&2729&3446&4785&5648&6508\\
+P6&580&2175&4335&5378&6472&7834&S16&944&2012&2709&3488&4725&6878\\
+P7&961&3407&3913&4362&4816&5921&S17&595&1555&2389&3358&5344&7415\\
+P8&775&2054&3121&4738&5883&6987&S18&1946&3095&3840&5042&5826&7475\\
+S1&675&2157&3724&4780&5902&7364&S19&580&1158&1613&4588&6745&7192\\
+S2&674&2324&3467&4988&5952&6781&S20&800&1781&2493&4595&5959&6876\\
+S3&476&2590&3456&4275&6388&7455&S21&788&1981&2681&4887&5923&6524\\
+S4&984&2323&3510&4432&5369&7108&S22&2185&3096&3622&4659&5373&7425\\
+S5&1029&2726&3779&4252&5426&7256&S23&766&1910&3230&4789&6000&7297\\
+S6&2199&3165&4200&5902&6345&7677&S24&313&2013&4124&5167&6521&7778\\
+S7&467&2503&3471&4864&5706&6277&S25&492&2072&2505&3903&5214&6236\\
+S8&1221&1911&2806&4446&5694&7364&S26&1926&3061&3631&5416&6087&7167\\
+S9&457&2021&2472&4333&5729&6304&S27&568&2163&4366&5356&5940&7355\\
+S10&2485&4298&5081&5912&6347&7703&S28&1194&2133&3057&4237&5265&7146\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Independent checks}The interval calculation reads all 216 centers from a separate integer file and checks the ordering and free times. A fixed-point C calculation on PCP-OS and a host build agreed on 233 rows, covering one classical bound, eight score matrix rows and 224 cells. The reported matrix entries agree with the independent comparison within $0.74\times10^{-6}$. The C calculation is a check on implementation. The bounds in Theorems 2 and 3 use the ball and integer calculations.
+
+The largest possible rounded Pauli component in Section 8 has magnitude at most $D+1$. Each sum involves at most eight such components. Since $h(y)\le48$, $|y\cdot d|\le8$ and $t\le0.57$, the magnitude of $L$ is below $130$ million. Both its square and the sum of three squared components fit signed 64-bit integers.
+\newpage
+\section*{Verification and acknowledgments}
+
+The six Lean modules report 47 selected declarations. \texttt{Crossed}, \texttt{EdgeProof} and \texttt{DecoderCheck} cover frame and scalar bounds, sign cancellation, repair arithmetic, reduction to ternary directions and convex separation. \texttt{PulseCertificate} connects assumed integer checks to scalar decoders. \texttt{Allocation} treats the refined moments, weighted bounds and conditional count recursion. \texttt{LateSign} verifies the support estimate, tolerances, mixing and fair-law algebra. The physical reductions, specific encodings, derivative estimates, likelihood comparison and numerical execution remain separate arguments.
+
+Kirtus Justus directed the program. OpenAI Codex designed the paired controls, derived bounds, constructed simulators and developed the interval, late-sign and trial analyses. Anthropic Claude identified the classical obstruction for pairs alone and reviewed the arguments and challenged the timing assumption. Independent technical reviews proposed the edge decoders, the support test, the twelve-area proof and the P6 challenge. The calculations here were recomputed for these controls. The work builds on the collaborations acknowledged in [1,2].
+
+\paperrefs\fontsize{9.25}{10.0}\selectfont\setlength{\parskip}{2pt}
+\refitem{1}{K. Justus, \href{https://kirtusj.github.io/scarlett/scarlett/publications/static-response-curvature/manuscript.pdf}{What does static response curvature establish about a quantum system?} (2026).}
+\refitem{2}{K. Justus, \href{https://kirtusj.github.io/scarlett/scarlett/publications/timed-port-readout/manuscript.pdf}{Finite-duration port-coupled readout, universal calibrated-delay discrimination, and classical Markov clock obstructions} (2026).}
+\refitem{3}{R. Gallego et al., \href{https://arxiv.org/abs/1010.5064}{Device-independent tests of classical and quantum dimensions}, Phys. Rev. Lett. 105, 230501 (2010).}
+\refitem{4}{J. I. de Vicente, \href{https://arxiv.org/abs/1809.02414}{A general bound for the dimension of quantum behaviours in the prepare-and-measure scenario}, J. Phys. A 52, 095304 (2019).}
+\refitem{5}{P. E. Frenkel and M. Weiner, \href{https://arxiv.org/abs/1304.5723}{Classical information storage in an $n$-level quantum system}, Commun. Math. Phys. 340, 563--574 (2015).}
+\refitem{6}{D. Ostrev, \href{https://arxiv.org/abs/1506.00607}{The structure of optimal and nearly-optimal quantum strategies for non-local XOR games}, arXiv:1506.00607 (2015).}
+\refitem{7}{M. Loretz et al., \href{https://arxiv.org/abs/1412.5768}{Spurious harmonic response of multipulse quantum sensing sequences}, Phys. Rev. X 5, 021009 (2015).}
+\refitem{8}{W. Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, JASA 58, 13--30 (1963).}
+\refitem{9}{S. Schlösser and M. Kleinmann, \href{https://arxiv.org/abs/2603.01255}{Bounding the classical cost of simulating quantum behaviors in the prepare-and-measure scenario} (2026).}
+\refitem{10}{M. Hendrych et al., \href{https://arxiv.org/abs/1111.1208}{Experimental estimation of the dimension of classical and quantum systems}, Nature Phys. 8, 588 (2012).}
+\refitem{11}{K. Azuma, \href{https://doi.org/10.2748/tmj/1178243286}{Weighted sums of certain dependent random variables}, Tohoku Math. J. 19, 357--367 (1967).}
+\refitem{12}{N. Brunner et al., \href{https://doi.org/10.1103/PhysRevLett.100.210503}{Testing the dimension of Hilbert spaces}, Phys. Rev. Lett. 100, 210503 (2008).}
+\refitem{13}{S. Wehner, M. Christandl and A. C. Doherty, \href{https://doi.org/10.1103/PhysRevA.78.062112}{Lower bound on the dimension of a quantum system given measured data}, Phys. Rev. A 78, 062112 (2008).}
+\refitem{14}{D. Bacon and B. F. Toner, \href{https://arxiv.org/abs/quant-ph/0208057}{Bell inequalities with auxiliary communication}, Phys. Rev. Lett. 90, 157904 (2003).}
+\refitem{15}{B. F. Toner and D. Bacon, \href{https://arxiv.org/abs/quant-ph/0304076}{The communication cost of simulating Bell correlations}, Phys. Rev. Lett. 91, 187904 (2003).}
+\refitem{16}{D. Elkouss and S. Wehner, \href{https://arxiv.org/abs/1510.07233}{(Nearly) optimal P-values for all Bell inequalities}, arXiv:1510.07233 (2015).}
+\refitem{17}{J. Ahrens et al., \href{https://arxiv.org/abs/1111.1277}{Experimental device-independent tests of classical and quantum dimensions}, arXiv:1111.1277 (2011).}
+\end{document}

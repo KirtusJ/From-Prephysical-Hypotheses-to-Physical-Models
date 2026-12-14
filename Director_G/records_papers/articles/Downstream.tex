@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\newcommand{\paperid}{04}
+\newcommand{\shortname}{Identical records and different responses to a bit flip}
+\input{layout}
+\begin{document}
+\opening{Identical records and different responses to a bit flip in a reversible lattice}{Consider a binary field on the integer line with a known reversible evolution. An observer sees every bit on a right half-line for all future times. The boundary shifts at the first report. We construct four preparations with the same observed history and two identical reports. They realize every combination of the hidden source bit and the response of a report to a specified source flip. Two extra readings at one adjacent site distinguish the four cases. At this site all four agree from row 32 onward. Moving one site left every two rows permits recovery indefinitely. A second construction gives equal reports with different responses. We prove equality for all future times by combining finite propagation with exact translations of isolated disturbances.}
+
+\section{What does a repeated answer tell the observer?}
+
+An observer sees two reports of zero, sees the register return once between them and again later and is later told that the earlier source bit was zero. Did the first report depend on that bit? If the complete initial state is available, a known deterministic law makes this a calculation. We ask whether any amount of later observation in a specified region can resolve the ambiguity under one fixed reversible law.
+
+Let $X_t(i)\in\{0,1\}$, $i,t\in\Z$. Write $\oplus$ for exclusive or and $\lor$ for inclusive or. The local rule acts simultaneously at all sites.
+\begin{equation}
+ X_{t+2}(i)=X_t(i)\oplus X_{t+1}(i)
+ \oplus\big(X_{t+1}(i-1)\lor X_{t+1}(i+1)\big).
+ \label{rule}
+\end{equation}
+The state at time $t$ is the adjacent pair $(X_t,X_{t+1})$. Given the next pair, the same exclusive or recovers $X_t$ site by site. Every pair of binary rows defines a two-sided history. No probability law or privileged initial pair is needed.
+
+We use the second-order construction in [4], also described for two-dimensional automata in [1]. The local Boolean term is the elementary rule 54 function. Equation \eqref{rule} specifies which evolution is meant. In particular the reversible lattice gas studied by Klobas and Prosen [2] uses alternating even and odd updates. We import no particle dynamics or conservation statements from that model.
+
+\para{Access and intervention}The distinction between observation and intervention is standard in causal inference [3]. We fix the entire update and compare initial states differing in a single specified coordinate. The observer has no intervention channel. The question concerns an individual response, with no population average. The time cut matters. Holding the second initial row fixed when changing the first generally changes the past obtained by backward iteration.
+
+\para{Results}Sections 2--4 give all four explanations of a single observed history and prove permanent ambiguity. Sections 5 and 6 separate the two reports. Section 7 follows the moving information. Section 8 gives verification details and limits.
+
+\newpage
+\section{One observed history with four explanations}
+
+Define the source $S=X_0(2)$ and the two reports $Y=X_{30}(9)$, $Z=X_{240}(9)$. For an initial pair $(x,y)$ define
+\[
+ D_Y(x,y)=Y(x,y)\oplus Y(x\oplus e_2,y),
+\]
+where $e_2$ is one at site 2 and zero elsewhere. Fixing all of $y$ is part of the intervention. Define $D_Z$ with $Z$ in place of $Y$. The observed region is
+\[
+ \mathcal O=\{(t,i):0\le t<30,\ i\ge5\}\ \cup\ \{(t,i):t\ge30,\ i\ge-13\}.
+\]
+The observer knows the coordinates and sees every bit there, including the two reports. The source itself lies outside $\mathcal O$.
+
+\para{Theorem 1}One restriction to $\mathcal O$ has $Y=Z=0$ and admits every combination of $(S,D_Y)$. In this construction $D_Z=D_Y$ and at times 168 and 426 the adjacent pair on sites $-11$ through 29 agrees with preparation A at time zero.
+
+\para{Construction}Start with the row pair $G$ of spatial period six. At site $i$ read bit $i\bmod6$ of 38 in the first row and of 11 in the second, counting from the least significant bit at index zero. A mark $(j,u,v)$ toggles the bits of masks $u,v$ in the two rows starting at $j$, with bit $k$ acting at $j+k$. Combine all marks by exclusive or. Denote the pair update by $U$. On the background $U^6G=G$, by direct evaluation of six sites.
+
+Use a common mark $(20,15,0)$ and exactly one further mark per preparation. Denote preparation A by $M$. The last column gives the entire pair at time 30 as a change to $M$.
+\begin{center}
+\begin{tabular}{@{}ccclccr@{}}\toprule
+ & $S$ & $D_Y=D_Z$ & Initial extra mark & $Y$ & $Z$ & Extra mark at 30\\\midrule
+A & 0 & 0 & $(2,15,0)$ & 0 & 0 & none\\
+B & 0 & 1 & $(-1,78,23)$ & 0 & 0 & $(-20,64,64)$\\
+C & 1 & 0 & $(-5,1395,470)$ & 0 & 0 & $(-20,98,47)$\\
+D & 1 & 1 & $(-5,1555,194)$ & 0 & 0 & $(-20,42,107)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{What remains ambiguous}Since $Y$ is observed, deciding whether $S=Y$ is equivalent to recovering $S$. Revealing $S$ still leaves the two possibilities for $D_Y$. In particular A and B both start with $S=0$ and have different responses. The comparison between A and B involves several changed bits. Each intervention within a row changes just one.
+
+\para{Corollary 1. A short window of access}Restrict the preparations to A--D. Two additional bits suffice to recover $(S,D_Y)$ exactly. At the site just beyond the new boundary read
+\[
+ (u,v)=(X_{30}(-14),X_{31}(-14)).
+ \qquad S=u\oplus v,\quad D_Y=v .
+\]
+No single extra bit suffices. If access to this site begins at row 32, even its entire subsequent history adds no distinction among A--D.
+
+\newpage
+\section{Finite checks on the integer line}
+
+\para{Finite part}Use a periodic interval from $-1200$ through $1199$, with origin at array index 1200. All initial perturbations, including those in Section 5, lie between $-324$ and $185$. One step on row pairs has radius one. Through row 601 the deviations cannot reach either edge. The box length is a multiple of six, so the computed trajectories in this interval, completed by the evolving background outside, are exact on the line for that time range.
+
+\para{Proof of Theorem 1, finite part}Apply \eqref{rule} to each of A--D and separately to the same pair with bit 2 of the first row toggled. Reading site 9 at rows 30 and 240 gives the table. In the unmodified runs every bit on $\mathcal O$ agrees through row 55. At times 168 and 426 the adjacent pair on sites $-11$ through 29 equals $M$ there. These local equalities include both rows of the pair.
+
+\fig{histories}{.98}{The top panels show differences from A in orange, with the field of observation shaded green. The bottom panels compare each initial pair with its own single-bit intervention. Dark pixels indicate a change. Each square marks site 9 at row 30. Only B and D change there. Time increases downward. The simulated window displays a finite part of the proof.}
+
+The four full pairs at time 30 differ from $M$ by exactly the marks on page 2. The pair $M$ returns after six ticks. At time 54 the same three extra marks start at $-32$ instead of $-20$. Foreground differences outside the observed half-line are allowed. What prevents them from returning?
+
+\newpage
+\section{Why no later observation resolves the ambiguity}
+
+Call the sites where either row of a pair differs from its background the support of that disturbance. The distance between two supports is the minimum absolute difference of their site indices.
+
+\para{Separation lemma}At a block boundary let a field differ from a background on finitely many groups whose supports have pairwise distances greater than $2T$. For a radius-one update, through the next $T$ steps every output site depends on an initial interval meeting at most one group. Consequently its value equals that of the background or the evolution with that single group present.
+
+\para{Proof}At step $k$ the dependency interval is contained in $[i-k,i+k]$. For $k\le T$ its diameter is at most $2T$. Matching the initial data throughout this interval suffices by induction on the number of steps. No linear superposition rule is being assumed.\proofend
+
+\para{Translation certificate}Read the first two rows of each column below as a pair of masks on the bare background $G$. Each entry records differences from the corresponding row of the evolving background, with bit zero at site $-44$. These 31-bit windows contain the entire isolated disturbance. From site $-32$ through at most $-26$ initially, its twelve-step cone lies within $[-44,-14]$.
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rrrr|rrrr@{}}\toprule
+Tick & B & C & D & Tick & B & C & D\\\midrule
+0 &262144&401408&172032&7&32768&52224&17408\\
+1 &262144&192512&438272&8&16384&25088&10752\\
+2 &131072&88064&202752&9&16384&12032&27392\\
+3 &131072&208896&69632&10&8192&5504&12672\\
+4 &65536&100352&43008&11&8192&13056&4352\\
+5 &65536&48128&109568&12&4096&6272&2688\\
+6 &32768&22016&50688&13&4096&3008&6848\\\bottomrule
+\end{tabular}
+\end{center}
+To reproduce a column, toggle the first two masks on $G$, apply \eqref{rule} and take differences from the unmarked evolution. Applying the nonlinear update to the differences alone would give a different test. The last pair equals the initial pair shifted six sites left.
+
+At time 54 the nearest stationary mark starts at 2, giving distance at least $28>24$. The lemma applies with $T=12$. Translations by six preserve the background phase. The middle pattern repeats, the extra disturbance moves left and the distance grows. Within each block the extra disturbance reaches at most $-26+12=-14$. The observed region starts at $-13$. Induction proves that the observed histories coincide forever, completing Theorem 1.\proofend
+
+\para{Proof of Corollary 1}At site $-14$ the unmarked pair at time 30 is $00$. Reading bit six of the masks on page 2 gives $00,11,10,01$ in order. These give the decoder stated there. A single bit has only two values for four required answers with identical original observations. Direct iteration gives equality at site $-14$ from row 32 through 54. From each block start the remaining zero to eleven steps can reach at most $-26+11=-15$. The next block starts farther left. This proves the last claim.\proofend
+
+\newpage
+\section{When the second report behaves differently}
+
+\para{Theorem 2}There are two preparations with the same observed history and $Y=Z=1$ for which $D_Y=1$ in both cases and $D_Z$ differs. In particular equal reports need not respond equally to a source flip.
+
+\para{Construction}Keep $G$ and the same intervention. For the next family put
+\[
+ A_j=(j,1,1),\quad F_j=(j,3,6),\quad M_0=(2,15,0),\quad M_1=(3,0,15).
+\]
+For each setting $w=0,1$ and history type $h=0,1$, include $A_{13},A_{118},(21,0,15),(182,15,0)$ and, if $w=1$, also $A_{-32}$. Add $F_{-324+6h}$ and $F_{-108+6h}$. The table gives the last mark and the resulting bits.
+\begin{center}
+\begin{tabular}{ccclccccc}
+\toprule
+$w$&$h$& &Last mark&$S$&$Y$&$Z$&$D_Y$&$D_Z$\\\midrule
+0&0&&$M_0$&0&0&0&0&0\\
+0&1&&$(-1,78,23)$&0&0&0&1&1\\
+1&0&&$M_1$&1&1&1&1&1\\
+1&1&&$(1,3,61)$&0&1&1&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Reading the table}For $w=0$ even knowledge of the source leaves the two responses undetermined. For $w=1$ both histories originally give $(Y,Z)=(1,1)$. After a flip the first gives $(0,0)$ and the second gives $(0,1)$. Thus knowing the entire observed history and the response of the first report still leaves the response of the second report undetermined. The comparison for $w=1$ does not hold $S$ fixed.
+
+\para{Finite checks}Apply \eqref{rule} to each specified pair and to its one-bit intervention for both reports. For each $w$, compare the unmodified rows site by site. The rightmost disagreement before row 30 is at site 4 for $w=0$ and 2 for $w=1$. From row 30 through 601 every disagreement lies at or to the left of $-14$. At times 168 and 426 the pair on sites $-11$ through 29 equals $G$ with marks $M_w,(20,15,0)$, restricted to those sites.
+
+To reproduce the rightmost disagreement, take exclusive or between the two factual rows for the chosen $w$. For a nonzero result subtract 1200 from the index of its most significant set bit. Maximize separately on the two time intervals. The interventions enter the report columns only. Requiring agreement of the intervened histories would be a different test.
+
+\para{Before separation}Nothing requires the initial marks to retain an identity or follow their isolated velocities while the dependency regions intersect. For $w=h=1$ the following checks give the outermost differing sites relative to $G$ and the number of toggles in each row. The file \texttt{transit.csv} gives all differing sites every twelve ticks for all four runs.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Pair time & 120 & 300 & 480 & 600\\\midrule
+Leftmost site & $-198$ & $-176$ & $-266$ & $-326$\\
+Rightmost site & 185 & 185 & 338 & 458\\
+Counts in the two rows & 16, 16 & 15, 14 & 16, 16 & 12, 16\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Separated groups in the second construction}
+
+\begingroup\renewcommand{\fig}[3]{\begin{center}\includegraphics[width=#2\linewidth]{#1.pdf}\end{center}\vspace{-7pt}{\small\color{quiet}\textbf{Figure 2.} #3\par}}
+\fig{film}{.89}{The two unmodified histories with $w=0$. Orange marks disagreements. Green shows the observed region. Time increases downward as in Figure 1. The right panel enlarges the change of boundary at row 30. The point $Y$ is the first report. The plot covers a finite interval only.}\endgroup
+
+\para{State at row 600}Iteration of the full nonlinear rule to $(600,601)$ gives $G$ plus exactly three groups. The following table also gives their displacements after twelve steps when each group is evolved by itself on $G$.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{.67\linewidth}r@{}}
+\toprule
+Group & Marks & Shift\\\midrule
+Left & $A_{-284},A_{-182}$, also $A_{-326}$ if $w=1$ and $A_{-293}$ if $h=1$ & $-6$\\[2pt]
+Middle & $M_w,(20,15,0),(177,0,15)$ & 0\\[2pt]
+Right & $F_{246-6w},F_{462-6w}$ & $+12$\\\bottomrule
+\end{tabular}
+\end{center}
+The shifts specify the whole pair, with no unlisted disturbance. The background has also returned. All identities in this table require just twelve additional steps on isolated groups.
+
+Apply the lemma with $T=12$. At time 600 the largest left coordinate is $-182$. The middle group lies between 2 and 180 and the right group begins at 240 or 246. All separations exceed 24. The shifts are multiples of the background period six, and the background returns after twelve steps. Translation invariance therefore permits the same isolated calculation at the next block. The gaps never shrink.
+
+Induction supplies the three groups at every subsequent block time on the integer line. The middle and right groups coincide between histories at fixed $w$. The left group, the only one that can differ, stays at or to the left of $-182$ at block times. Even a twelve-site excursion cannot reach $-13$. Thus the observed region agrees within every block. Together with the finite certificate this proves Theorem 2.\proofend
+
+\newpage
+\section{Following the hidden information}
+
+The fixed sensor in Corollary 1 misses its opportunity after two steps. A different observer can recover both answers after an arbitrarily long delay. The distinction is spatial access.
+
+\para{Corollary 2. The closest distinguishing site}For any integer $k\ge0$ put
+\[
+ t_k=30+2k,\qquad x_k=-14-k,\qquad
+ (u,v)=(X_{t_k}(x_k), X_{t_k+1}(x_k)).
+\]
+Under the four-preparation promise, every site strictly to the right of $x_k$ agrees across A--D in these two rows. The pair at $x_k$ determines
+\[
+ S=u\oplus v,\qquad
+ D_Y=\begin{cases}v& k\text{ even},\\1-u& k\text{ odd}.\end{cases}
+\]
+\begin{center}
+\begin{tabular}{@{}rrcccc@{}}\toprule
+Rows & Site & A & B & C & D\\\midrule
+$30,31$ & $-14$ & 00 & 11 & 10 & 01\\
+$32,33$ & $-15$ & 11 & 00 & 10 & 01\\
+$34,35$ & $-16$ & 00 & 11 & 10 & 01\\
+$36,37$ & $-17$ & 11 & 00 & 10 & 01\\\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Proof}For $0\le k<12$ apply the finite calculation of Section 3. The displayed two codes alternate. Every paired reading strictly to the right agrees, including sites between the moving coordinate and the original boundary.
+
+For $k\ge12$ write $k=12+6h+r$ with $0\le r<6$. The relevant block begins at $54+12h$. The three extra disturbances have by then moved $6h$ sites left from their locations at row 54. The separation lemma lets us use the isolated masks in Section 4 for the next $2r$ ticks.
+
+In rows $2r,2r+1$ of that table the largest differing bit index across all preparations and both rows is $18-r$. Its coordinate before the block translation is $-44+18-r=-26-r$. Restore the periodic background at that coordinate. The six pairs give the two displayed codes alternately. Translation by $-6h$ preserves the background phase and the parity of $k$. The resulting site is $-26-r-6h=x_k$. All common marks agree to its right. Reading the codes gives the two formulas.\proofend
+
+\para{An observation budget}Allow access to $b$ additional sites to the left of the original boundary $-13$, beginning with rows $30+2k,31+2k$. Recovery is possible if and only if $b\ge k+1$. If the strip is too narrow, every subsequent pair is farther away. This claim presumes the original observations and no earlier extra reading. The sites track a distinguishing pattern in the given rule. They do not establish the motion of an identifiable physical particle.
+\newpage
+\section{Scope and verification}
+
+\para{Preparation assumptions}For Theorem 1 any admissible family containing A--D suffices, with the flip defined by the same law on initial pairs. The intervened pairs need not themselves occur as factual preparations. A protocol independently certifying the input may exclude some alternatives.
+
+\para{Why the cut matters}In each paired comparison, extending the late region one more site to the left would expose a difference at $-14$. Corollary 1 uses a known four-element family. Its extra two bits do not decode arbitrary initial states. On a finite periodic device the left-moving marks can wrap around. The infinite-line proof gives no permanent concealment guarantee on that device.
+
+\para{From a packed calculation to a statement on $\Z$}The companion Lean modules from \texttt{Counterfactual} through \texttt{Moving} check the bit update and the finite identities by kernel reduction. The line model stores a pair of bits at each integer. The initial data agree with the packed pair on $[-500,500]$ and with the periodic background elsewhere. The checker verifies that all other sites in the packed box already have their background values.
+
+For sites in $[-1200,1199]$ and at most 600 pair updates, every dependency lies in $[-1800,1800]$. On that wider interval the periodic extension of the box agrees with the line input. Sites outside the box cannot yet be affected. This justifies using the finite results at the start of the induction.
+
+The formal proof splices the isolated evolutions at fixed cuts. For Theorem 1 the left piece and middle pattern have a common background for twelve sites on both sides of the cut at $-13$. For Theorem 2 the cuts are $-50$ and 210. The pieces move apart at successive block boundaries. The Lean theorems verify agreement even at times between those boundaries. The intervention on the line toggles only the first bit of the pair at site 2.
+
+\para{Independent simulation}A guest running the PCP-OS operating system evolved all four initial pairs and their interventions. A separate host calculation using the eight-entry truth table agreed on all 123,392 exported cells, covering sites $-40$ to 23 through row 240 in eight runs. The finite picture illustrates the trajectories. The indefinite claim rests on the proof above.
+
+{\small\para{Methods and acknowledgments}Kirtus Justus directed the program. Google Gemini supplied the reversible model studied here. Anthropic Claude proposed the intervention test and reviewed the separation argument. Independent reviews supplied the four preparations and the moving-site decoder. OpenAI Codex developed the second family, formalized both arguments and prepared the text.}
+\paperrefs
+\refitem{1}{V. J. Peridier, \href{https://content.wolfram.com/sites/13/2019/03/18-1-2.pdf}{Basic schemes for reversible two-dimensional cellular automata}, Complex Systems 18(1), 2008.}
+\refitem{2}{K. Klobas and T. Prosen, \href{https://arxiv.org/abs/2004.01671}{Space-like dynamics in a reversible cellular automaton}, SciPost Phys. Core 2, 010 (2020).}
+\refitem{3}{J. Pearl, \href{https://doi.org/10.1214/09-SS057}{Causal inference in statistics. An overview}, Statistics Surveys 3, 96--146 (2009).}
+\refitem{4}{T. Toffoli and N. Margolus, \href{https://people.csail.mit.edu/nhm/cam-book.pdf\#page=154}{Cellular Automata Machines}, MIT Press (1987), Chapter 14, Eq. (14.2).}
+\end{document}
