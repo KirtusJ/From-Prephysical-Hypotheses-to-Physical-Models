@@ -1,0 +1,71 @@
+\section{Time sampling of the derivative fields}\label{sec:local}
+
+For one species suppress the index and put
+\[
+      Z=(V,X,M)=(\dr_t\phi,\nabla\phi,\mu\phi).
+\]
+Omit the last entry when $\mu=0$. Sums over components include all Cartesian entries. The spacelike kernels $W_{ij}(x,y)=\langle Z_i(x)Z_j(y)\rangle$, now with indices ranging over all fields, are real by local commutativity. Wick's rule gives
+\begin{equation}\label{eq:wick}
+         C(x\,;y)=\tfrac12\sum_{i,j} W_{ij}(x,y)^2 .
+\end{equation}
+This is where centering and quasifreeness are important. A connected four-point function of the fundamental fields could otherwise cancel some of the squares. Equation~\eqref{eq:wick} makes exact zeros linear constraints on all the cross kernels. It also makes \eqref{eq:weak} sufficient for the averaged kernels to vanish there in the distributional limit, by Cauchy--Schwarz.
+
+\subsection{A positive remainder}
+
+Let $g$ be real, smooth and compactly supported in $I$, put $g_\alpha(t)=g(t)e^{\im\alpha t}$, and use the transform $\widehat g(v)=\int e^{-\im vt}g(t)\dd t$. Use $\Omega$ for a vector implementing the state in its representation. The vectors
+\[
+       A_{j,g}(\alpha,\xx)=Z_j(g_\alpha,\xx)\Omega
+\]
+are well defined after time smearing. Indeed the vacuum part has a rapidly decreasing spectral factor for fixed $\alpha$, even after spatial derivatives, and the difference kernel is smooth. Equivalently one may take the norm limit of spatial mollifications. For any fixed coefficients $a_j\ge0$ write
+\begin{equation}\label{eq:rem}
+ P_{a,g}(\xx)=\frac1\pi\int_0^\infty\sum_j a_j
+            \norm{A_{j,g}(\alpha,\xx)}^2\dd\alpha,\qquad
+ Q_{a,g}=P_{a,g}^{\rm vac}.
+\end{equation}
+The vacuum number is finite. The time-axis identity used in quantum inequalities \cite{fe,few} gives
+\begin{equation}\label{eq:identity}
+ P_{a,g}(\xx)= Q_{a,g}+
+       \int g(t)^2\sum_j a_j\langle :\!Z_j^2\!:(t,\xx)\rangle\dd t .
+\end{equation}
+For a direct proof, the subtracted kernel of each component is smooth and symmetric in the two time arguments. Its contribution to the squared norm is even in $\alpha$ and rapidly decreasing. Integrate over the whole real axis with denominator $2\pi$ and use Fourier inversion. This argument fixes both the sign of the modulation and the factor of two.
+
+Write $P_{\rho,g}$ for weights $1/2$ on every component, and $P_{Y,g}$ for weights $1,1/3,0$ on velocity, each gradient, and mass. For instance with $\omega=\sqrt{|\kk|^2+\mu^2}$ and $\dd\nu=\dd^3\kk/(2\pi)^3$, the vacuum contribution of one field to the former is
+\begin{equation}\label{eq:vacrem}
+ Q_{\rho,g}=\int \omega q_g(\omega)\dd\nu,\qquad
+ q_g(\omega)=\frac{1}{2\pi}\int_0^\infty|\widehat g(\omega+\alpha)|^2\dd\alpha .
+\end{equation}
+For the pressure problem \eqref{eq:identity} bounds $P_{Y,g}$ pointwise for every fixed $g$, independently of $E_L$. For the separate question of a sampled density budget, a bound on a single spatial average of $P_{\rho,g}$ will suffice.
+
+\subsection{Local control from a time window}\label{sec:windowcontrol}
+
+Here and below uniform local estimates refer to translates of a fixed bounded set with room for its causal dependence region. We give some details because a bound on a subtracted density at one instant would not be a positive norm bound.
+
+For a component with $a_j>0$, the commutator shows that
+$\norm{A_{j,g}(-\alpha,\xx)}^2-\norm{A_{j,g}(\alpha,\xx)}^2$
+equals the vacuum difference. Its absolute value for $\alpha\ge0$ is $O_g((1+\alpha)^3)$ by the vacuum integral, using the three-dimensional measure and at most one power of $\omega$ from the field factors. Thus the squared norms on the full frequency line integrated against $(1+|\alpha|)^{-6}$ are bounded by $C_g(1+P_{a,g}(\xx))$. On a smaller interval where $g$ does not vanish, expand $f/g$ in Fourier modes. Cauchy--Schwarz gives
+\begin{equation}\label{eq:point}
+       \norm{Z_j(f,\xx)\Omega}
+       \le C_g\norm{f/g}_{H^3(\RR)}
+                         (1+P_{a,g}(\xx)^{1/2})
+\end{equation}
+for tests supported there. Complex tests are allowed.
+
+Under the pointwise $Y$ bound, any compact time support inside $I$ is available by choosing the larger window appropriately. At fixed modulation the smeared derivative fields obey
+\[
+       \Delta A_{j,g}(\alpha,\xx)= Z_j(g_\alpha''+\mu^2g_\alpha,\xx)\Omega .
+\]
+The prime here differentiates the whole modulated test. Applying the interior elliptic estimate for the Laplacian on nested balls of fixed radii, followed by Sobolev embedding, bounds any fixed number of spatial derivatives uniformly on the inner ball. One can see the estimates componentwise in an orthonormal basis, squaring and summing before embedding. Alternatively the estimate for an interior cutoff follows from the Fourier bound for $1-\Delta$, localizing the first derivatives by integration by parts. For $s$ fixed the estimates through spatial order $s$ have at most polynomial growth in $|\alpha|$, with exponent depending on $s$ but independent of how many times the unmodulated $g$ was differentiated.
+
+For $\mu>0$ spatial derivatives of $X$ recover the last field by
+$\mu^2\phi=\operatorname{div} X-\dr_t V$.
+This supplies a polynomial estimate also for $B_g=\phi(g_\alpha,\xx)\Omega$. More is true at positive high frequency. From
+\begin{equation}\label{eq:descent}
+          \im\alpha B_g=-A_{V,g}-B_{g'}
+\end{equation}
+iterate $n$ times, where $n$ exceeds the polynomial exponent for $B$ by at least two. Each velocity term has bounded squared integral on the positive half-line by \eqref{eq:identity}, also with derivatives of $g$. The final remainder is bounded by $C_g\alpha^{-2}$ for $\alpha\ge1$. Hence
+\begin{equation}\label{eq:tailB}
+            \int_K^\infty\norm{B_g}^2\dd\alpha\le C_g K^{-2},\qquad K\ge1.
+\end{equation}
+The estimates are uniform on interior cubes at each fixed positive mass. It follows that $P_{\rho,g}$ is bounded there. Choosing $\int g^2=1$ in \eqref{eq:identity} shows that $E_L$ is bounded, even if the effective cosmological constant was allowed to vary. No inverse power of a vanishing mass is used.
+
+Finally, bounds on spacetime tests inside a nonempty window give distribution bounds on Cauchy data at any fixed time a bounded distance away. To see this, propagate the compact Cauchy test data by the adjoint equation and insert a time switch from zero to one inside the window. Applying the wave operator to the switched solution produces a spacetime test there with the required symplectic pairing \cite{bar,khavkine}. Its support enlarges by a fixed amount and each fixed test seminorm is bounded by finitely many seminorms of the original data. This follows also by differentiating the explicit sine propagator used in Section~\ref{sec:front}. Apply this argument to each component of $Z$, which itself solves the Klein--Gordon equation. It gives uniform finite-order distribution bounds on all unit cubes of the interior, including a Cauchy slice at an end of the interval. These bounds do not imply a uniform pointwise estimate at that slice.

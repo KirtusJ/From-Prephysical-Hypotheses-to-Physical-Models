@@ -1,0 +1,40 @@
+\section{Time dependence of pressure}\label{sec:spectra}
+
+\subsection{Admissibility}
+
+In a spatially homogeneous state average under rotations and, when the condition holds on the full interval, under complex-conjugate time reversal about its midpoint. These are operations on two-point functions. The linear equal-time zeros on the kernels, the energy and the mean stress condition are preserved. In midpoint coordinates $H=0$ at $t=0$. This last step is \emph{not} used for data on the initial slice alone.
+
+For midpoint data even the weak version of \eqref{eq:slab} gives a sharper support bound. The limiting $D_t$ is of type at most one for every interior $t$, by compact support of the averaged derivative correlations. By \eqref{eq:evolution},
+$D_t=\cos(2t\sqrt{k^2+\mu^2})D$.
+Outside a fixed horizontal strip in the complex $k$-plane the modulus of the multiplier is bounded below by $c_t\exp(2|t|\,|\Imag k|)$ for each fixed $t\ne0$. Use a branch with $\sqrt{k^2+\mu^2}=k+O(1/k)$ near infinity and the hyperbolic sine bound on the complex cosine. In the strip the original type estimate is polynomial. Division and intersection of supports for $0<|t|<\min(T,1)/2$ therefore give
+\begin{equation}\label{eq:type}
+           \supp\check D\subset\{|\rr|\le\delta\},\qquad
+           \delta=\max(0,1-T).
+\end{equation}
+A check denotes inverse spatial transform. If the support is just the origin then $D$ is polynomial and \eqref{eq:control} with finite energy forces $D=0$.
+
+We will also use the converse for smooth competitors. Suppose $H=0$, $F,D$ are real even entire functions of types at most $1,\delta$, respectively, $G=wF+D$, and \eqref{eq:det} holds. Require $F-1/(2\omega)$ and $D$ to decrease rapidly with all derivatives at infinity. These define a quasifree Hadamard state by the Cauchy commutator and positive covariance criterion. The vacuum difference is smooth, including at zero mass because $1/k$ is locally integrable in three dimensions. For $T<1$ the two-point function of the field has spatial transform
+\begin{equation}\label{eq:full}
+        c_{t-s}F+s_t s_sD-\tfrac{\im}{2}s_{t-s},
+        \qquad c_t=\cos(t\omega),\quad s_t=\sin(t\omega)/\omega .
+\end{equation}
+By finite propagation the first term is supported after inversion within radius $1+|t-s|$, the second within $\delta+|t|+|s|<1$, and the third within $|t-s|$. Derivatives preserve these zeros on the open exterior, giving \eqref{eq:separated}. The same argument with $D=0$ works at every duration. This is the support criterion of \cite{range}.
+
+\subsection{Spectral formula and regularity}
+
+For each species the subtracted velocity spectrum is $e+D_t/2$. The subtracted gradient trace has spectrum $k^2(e-D_t/2)/w$. Hence the homogeneous value of $3Y$, as a time distribution, is
+\begin{align}
+     3Y_{\rm h}(t)&=J_{\rm h}+\sum_i S_i(t),\label{eq:null}\\
+     J_{\rm h}&=\sum_i\int (4-\mu_i^2/w_i)e_i\,\dd\nu,\qquad
+         3E_{\rm h}\le J_{\rm h}\le4E_{\rm h},\label{eq:J}\\
+     S_i(t)&=\int\left(1+\frac{\mu_i^2}{2w_i}\right)
+          \big\{D_i\cos(2\omega_i t)-2\omega_i H_i\sin(2\omega_i t)\big\}\dd\nu .
+          \label{eq:osc}
+\end{align}
+The ratios with numerator $\mu_i^2$ are taken as zero for zero mass. The time origin is the slice used for the spectra. The integral for $S_i$ is always defined after smooth compact time testing. At positive mass its last multiplier is spatially nonlocal. Omitting it would change the cancellation used in Section~\ref{sec:short}.
+
+We record an endpoint estimate. Extend the scalar-variable $e(k)$ evenly to the real line. It belongs to $L^1$ by finite energy and continuity near zero. It is also bounded. Indeed $2e+\omega=G+wF$ is reproduced by convolution with a Schwartz function whose transform equals one on a neighborhood of $[-1,1]$. The convolution of $e$ is bounded and the error in reproducing $\omega$ is bounded by the absolute first moment of the kernel, since $\omega$ is Lipschitz. Thus \eqref{eq:control} yields
+\begin{equation}\label{eq:half}
+               \int_1^\infty k\big(|D(k)|^2+4w|H(k)|^2\big)\dd k<\infty.
+\end{equation}
+As a distribution on $\RR^3$, $\check D$ has Sobolev order $-1/2$. We cannot infer a continuous boundary value. In particular the indicator of a ball is allowed by this estimate.

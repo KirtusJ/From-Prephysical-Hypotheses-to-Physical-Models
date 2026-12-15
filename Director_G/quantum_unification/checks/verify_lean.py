@@ -153,7 +153,13 @@ modules={
 'GapResidues':'phase modulus realNode splitSquare num denominator simplifyWeight interpolation',
 'GapContraction':'compress shifted cancellation costRange mixDet geometric mix',
 'GapPanels':'divisor squareDisk diskSum tail moment positiveExact',
-'GapBeam':'boundary stencil sumByParts relation norm total closed residual sharp'}
+'GapBeam':'boundary stencil sumByParts relation norm total closed residual sharp',
+'FlatRatio':'slope den_slope den_pos slope_bound weight_bound upper_den product_sinh tangent direction geometry ratio_lower strict_third excludes_balance',
+'FlatStress':'null trace vacuum_shift flat_sign mode stationary escaped endpoint time_scale',
+'FlatPrepare':'det_identity sufficient low added_cost annulus adjustment reserve',
+'FlatProfile':'unit divided first_image pressure_image higher zero_mass mismatch mass_operator',
+'FlatMotion':'diff_vector diff_massive difference scale triangle transverse circle_front edge',
+'FlatWindow':'mode_bound determinant sample strict'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

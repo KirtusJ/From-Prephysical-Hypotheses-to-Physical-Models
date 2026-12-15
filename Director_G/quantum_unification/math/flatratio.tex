@@ -1,0 +1,57 @@
+\section{Energy comparison at positive mass}\label{sec:ratio}
+
+Let
+\begin{equation}\label{eq:den}
+     L(x)=x\cosh x\sinh x+x^2-2\sinh^2x,\qquad
+     \gamma=\frac{x\mu^3}{4\pi L(x)},\qquad x=\mu/2.
+\end{equation}
+Here $L(x)>0$ on $x>0$ since $L(0)=L'(0)=0$ and $L''=4\sinh x(x\cosh x-\sinh x)>0$.
+
+\begin{lemma}[Cost of the boundary value]\label{lem:cost}
+In the preceding common-mass limit,
+\begin{equation}\label{eq:costineq}
+          E_{\rm h}\ge N E_*(\mu)-\gamma D(\im\mu),
+\end{equation}
+where $E_*(\mu)$ is the homogeneous stationary infimum for one field and unit separation.
+\end{lemma}
+\begin{proof}
+We specify the dependency on the preceding study. For each field of positive mass use the entire-function quadrature of \cite[Sections~4, 5 and 7]{range} for $k^2(k^2+\mu^2)$. In its notation the energy minus $E_*$ is a sum with positive weights of $F+D_i/(2w)-1/(2\omega)$ on real quadrature nodes, minus $\gamma_\mu(\mu)D_i(\im\mu)$. The first expression is nonnegative by \eqref{eq:control}. Substituting $R=1/2$ in that coefficient gives \eqref{eq:den}. This proves \eqref{eq:costineq} for smooth data by summation.
+
+For finite-energy data use the smooth approximation in \cite[Section~8]{range}. The anomalous symbol first becomes $r^{-1}D_i(rk)$ for $r\uparrow1$. It is then mixed with a fixed smooth competitor using entire weight $W((1-r)k)$ with $W(0)=1$. In particular the value at $\im\mu$ converges, and the approximating energies converge with the same support constraints. This justifies the inequality at the regularity of \eqref{eq:half}. We require no attainment of $E_*$.
+\end{proof}
+
+\begin{lemma}\label{lem:ratio}
+For $b=\sqrt{3/2}$ the required profile satisfies
+\begin{equation}\label{eq:ratio}
+  -\frac{\gamma D(\im\mu)}J
+  =\frac{2xe^x\big(b\cosh(bx)\sinh x-\cosh x\sinh(bx)\big)}
+          {L(x)\big(b\cosh(bx)+\sinh(bx)\big)}
+  \ \ge\ \frac{4(b-1)}{b+1}\ >\ \frac13 .
+\end{equation}
+The middle lower bound is the limit of the ratio as $x\to\infty$.
+\end{lemma}
+\begin{proof}
+The equality follows from \eqref{eq:Jq} and \eqref{eq:imvalue}. We give a real-variable proof of the inequality, also verified in the supplied Lean file. Write $s=\sinh x$, $c=\cosh x$, $S=\sinh(bx)$ and $C=\cosh(bx)$. First
+\begin{equation}\label{eq:Lbound}
+                  L(x)c\le xs(sc-x).
+\end{equation}
+Indeed the difference of right and left divided by $e^x$ is
+$s^2-x^2-e^{-2x}s(xc-s)$. The following two estimates prove it nonnegative:
+\[
+       xc-s\le(2+x)(s-x),\qquad (2+x)s\le e^{2x}(s+x).
+\]
+For the first, the derivative of the right minus the left is
+$s-x+(e^x-1-x)(1-e^{-x})\ge0$, with zero initial difference. For the second use $2+x\le e^{2x}+e^x$ and $s\le xe^x$.
+
+Next, $z\cosh z\ge\sinh z$ for $z\ge0$ implies
+$xy\sinh(x+y)\ge(x+y)\sinh x\sinh y$ by addition of angles. Set $y=(b-1)x$. Expanding $\sinh(bx-x)$ gives
+\[
+     (bCs-cS)s\ge (b-1)S(cs-x),\qquad
+     (bC+S)s\le(bc+s)S .
+\]
+Finally $(b+1)ce^x-2s(bc+s)=(c-s)((b+1)c+2s)>0$. Insert these estimates and \eqref{eq:Lbound} in the quotient in \eqref{eq:ratio}. Its lower bound is $4(b-1)/(b+1)$, which exceeds $1/3$ because $b>13/11$. The limit follows by taking the leading exponentials.
+\end{proof}
+
+Combining the lemmas gives $E_{\rm h}>J/3$, contrary to \eqref{eq:J} and \eqref{eq:required}. Thus a sequence of increasingly large cubes with durations approaching $1/2$ and the stated errors tending to zero is impossible for any fixed list of identical masses. This yields the strict margin of Theorem~\ref{thm:common}. Indeed if admissible sequences existed at fixed durations arbitrarily near $1/2$ from below, choose a diagonal sequence on increasing compact subintervals. One may test the spatial zeros on a countable dense set of times and an exhaustion of separated annuli. The uniform distribution estimates give continuity of the limiting Cauchy distributions in time and extend support to all intermediate times. Positive square controls on the annuli suffice by \eqref{eq:wick}. This argument gives no numerical value for the margin.
+
+The proof uses a common frequency at each momentum. With distinct masses, \eqref{eq:central} would be a sum of different evolutions. An equation for the sum of the initial profiles cannot be inferred by replacing their masses by an average.

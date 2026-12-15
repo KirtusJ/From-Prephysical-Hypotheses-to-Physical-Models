@@ -1,0 +1,75 @@
+\section{Limits of local preparations}\label{sec:compact}
+
+We first obtain a homogeneous two-point function. We never replace the original density covariance by that of a mixture of states. The linear averaging is on $W$ after using \eqref{eq:wick}.
+
+\subsection{Averaging the location}
+
+Fix $\chi$ as in \eqref{eq:weak}. Average the translated $W$ on both legs over a common translation $\XX$ with weight $\chi_L(\XX)$. The preceding estimates bound the result uniformly on each fixed compact set of spacetime tests, including compactly smeared Cauchy data. Take one subsequence for both spacetime and Cauchy data by convergence on a countable dense set and use the seminorm bounds to extend to all tests. Free propagation of each compact spacetime test to the slice preserves compact support, so both limits describe the same solution. Products of two tests suffice. For example, on a pair of compact boxes extend a test by zero to larger boxes and use a Fourier series with cutoff factors on both legs. Its coefficients decay faster than the polynomial bounds on products of modes. This also shows uniform finite order for the two-variable distributions.
+
+A fixed spatial translation of the test moves the weight by $O(L^{-4})$ uniformly over a volume $O(L^3)$. The limit is translation invariant. The same argument allows the weight to be placed at the midpoint of the two positions when using relative-coordinate tests. More explicitly, average with $\chi_L(\XX)$ against a smooth unit integral test of the common offset from $\XX$, and then replace this weight convolution by $\chi_L$ itself. All errors on a fixed relative-coordinate compact set tend to zero by the same derivative bounds. The limit is positive on linear combinations of field tests, has the vacuum commutator and obeys the free equations. Take the rotational average on spatial coordinates and components. None of this requires the limiting state to be Hadamard.
+
+For the separate density-budget problem suppose only that
+\begin{equation}\label{eq:budget}
+      L^{-3}\int_{Q_L}P_{\rho,g}(\xx)\dd^3\xx
+\end{equation}
+is bounded for one $g$ of unit $L^2$ norm. Use \eqref{eq:point} in a subinterval where $g\ne0$ and integrate in space. Squared vector norms on a translated unit box are bounded by a test seminorm squared times one plus the integral of $P_{\rho,g}$ on a fixed enlargement. The Cauchy test argument has the same form. Averaging in $\XX$ counts each spatial point with bounded multiplicity. Cauchy--Schwarz on the two legs gives the distribution bounds and the same translation error after averaging. This version uses only the uniform cube budget, with constants depending on the smooth interior weight.
+
+\subsection{Compact initial correlations}
+
+At a time with \eqref{eq:weak}, the limiting equal-time kernels have support in $|\rr|\le1$. This holds component by component by \eqref{eq:wick}. All their spatial transforms are entire by the distributional Paley--Wiener theorem \cite{pw}. In particular they have no spectral point mass at zero. For one field let $k=|\kk|$, $w=k^2+\mu^2$ and $\omega=\sqrt w$. At nonzero momentum let $F,G$ be the displacement and velocity spectra and $H$ the real symmetrized cross spectrum, in that order. Our spatial transform has phase $e^{-\im\kk\cdot\rr}$. After rotation averaging the spectra are real and radial. At positive mass the mass component gives the displacement. At zero mass use the gradient components, whose covariance tensor on punctured momentum space takes the form $k_a k_b F$ by the curl constraint. Continuity and the different approach directions force the tensor at zero to vanish. Its radial trace is even and analytic, so division by $k^2$ is removable. The mixed tensor has the factor $\im k_a$ times a radial scalar, recovered by the corresponding odd division on one axis. This reasoning does not require convergence of the undifferentiated massless field.
+
+Thus $F,G,H$ are even entire functions of the scalar $k$, each of type at most one. Here type at most $r$ means a growth bound $C(1+|k|)^n\exp(r|\Imag k|)$ for complex $k$. Conversely an even entire function of this type gives a radial transform with support radius at most $r$. Indeed the extension in complex momentum is by the square root of the sum of coordinate squares, whose imaginary part has modulus at most the length of the imaginary part of the vector. See \cite{range,pw}. All these claims are for a diagonal species block. Cross-species terms are unnecessary in the mean stress.
+
+Positivity on tests away from zero and the commutator imply pointwise
+\begin{equation}\label{eq:det}
+      F,G>0,\qquad FG-H^2\ge\tfrac14.
+\end{equation}
+The inequalities persist at zero by continuity. Put
+\begin{equation}\label{eq:e}
+       e=\tfrac12(G+wF-\omega),\qquad D=G-wF .
+\end{equation}
+Then
+\begin{equation}\label{eq:control}
+       e\ge0,\qquad D^2+4wH^2\le4e(e+\omega).
+\end{equation}
+The free evolution gives, with elapsed time $t$ from the chosen slice,
+\begin{align}
+       G_t+wF_t&=G+wF,\notag\\
+       D_t=G_t-wF_t&=D\cos(2\omega t)-2\omega H\sin(2\omega t).
+         \label{eq:evolution}
+\end{align}
+In particular no singular energy at zero momentum has been excluded by an assumption about the states.
+
+\subsection{The local energy lower bound}\label{sec:localcost}
+
+Let $E_i=\int e_i\dd\nu$ and $E_{\rm h}=\sum_i E_i$. We now show that these are finite whenever the spatially sampled costs are bounded. Convolve each component in space with a nonnegative radial smooth mollifier $h_\epsilon$ of integral one and compact support. At each fixed modulation $\alpha$ the squared norm of this smeared vector passes to the spatial limit. Before the limit it is bounded by the same convolution of the squared norms, by convexity. Average and then apply Fatou on the positive half-line. Shifting the smooth spatial weight by the mollifier has error $o(1)$ using either the pointwise estimates or \eqref{eq:budget}.
+
+For one limiting species, summing the full list of component kernels at fixed momentum gives
+\begin{equation}\label{eq:sum}
+       \sum_j W_{jj}(t,s\,;\kk)
+         =\omega e^{-\im\omega(t-s)}+2e\cos\big(\omega(t-s)\big).
+\end{equation}
+The two terms depending on the sum of times cancel in the trace over velocity, gradients and mass. Substitution in \eqref{eq:rem}, with density weights and $\int g^2=1$, gives
+\[
+ \int |\widehat h_\epsilon|^2
+             \big\{\omega q_g(\omega)+e\big\}\dd\nu.
+\]
+Here one uses
+$\int_0^\infty (|\widehat g(\alpha+\omega)|^2+
+|\widehat g(\alpha-\omega)|^2)\dd\alpha=2\pi$.
+Apply Fatou once more as $\epsilon\downarrow0$, sum over species, and cancel the finite vacuum terms. In particular, for flat solutions with $E_L\to E$,
+\begin{equation}\label{eq:loss}
+                       0<E_{\rm h}\le E .
+\end{equation}
+Strict positivity follows already from compactness of the initial kernels. If a species had zero integrated energy, \eqref{eq:control} would give $D=H=0$ and $G=\omega/2$ on the real axis. This is incompatible with an even entire $G$. At positive mass its square would have simple complex zeros, and at zero mass it has a cusp. We have proved strict positivity for every species.
+
+\begin{corollary}[Density measured inside the laboratory]\label{cor:local}
+Fix a real time test $g$ of unit $L^2$ norm supported in $I$. In a cube require \eqref{eq:slab} and minimize
+\[
+       L^{-3}\int_{Q_L}\!\int g^2(t)\langle\rho(t,\xx)\rangle\,\dd t\,\dd^3\xx
+\]
+over centered quasifree Hadamard states, without the gravitational equation. As $L\to\infty$ the infimum tends to the sum of the homogeneous infima of \cite{range}, also with \eqref{eq:separated} in place of \eqref{eq:slab}. Infinite limits are allowed.
+\end{corollary}
+\begin{proof}
+For the lower bound take a subsequence at a finite lower limit. The budget \eqref{eq:budget} is bounded. The argument above gives $E_{\rm h}+\sum_i Q_{\rho,g,i}$ at most $\|\chi\|_\infty$ times the limiting budget. At every fixed interior time the limiting derivative kernels are supported in the unit ball. Average with complex-conjugate time reversal about the midpoint, which preserves energy and zeros. The finite-energy variational characterization and smoothing lemma of \cite[Sections~3 and 8]{range} now bound each $E_i$ below by the corresponding smooth homogeneous infimum. We recall the support argument in Section~\ref{sec:spectra}. Let $\|\chi\|_\infty$ tend to one by choosing weights with shrinking relative collars, and subtract the vacuum terms. Products of smooth homogeneous competitors give the reverse bound for both observations. No normality assumption in a global vacuum representation is needed.
+\end{proof}

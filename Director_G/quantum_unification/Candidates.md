@@ -162,3 +162,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q14.B · 15 December 2026 UTC
 
 **Retain with an energy qualification.** The separated zero data persist at finite expected total energy on every bounded laboratory. The [volume limit](math/gapaverage.tex) rules out a bounded energy per volume at zero mass over a full light-crossing time of the separation. Above zero mass there is a [positive infimum](math/gapformula.tex) with explicit dependence on the product of separation and mass. The [shorter interval](math/gapscaling.tex) permits time-dependent preparations. No lower bound for arbitrary separable states or experimental detector is inferred. A test of the local stress condition is needed before any extension to a dynamical geometry.
+
+### Q14.C · 15 December 2026 UTC
+
+**Retain the ambiguity on a short interval.** The [construction](math/flatshort.tex) solves the entire flat semiclassical mean equation in a common vacuum convention for any finite collection of finite nonempty mass lists. At arbitrarily large volume the [initial zeros](math/flatstatement.tex) alone forbid an exact interval reaching half the light travel time across the separation. The [endpoint](math/flatfront.tex) uses exact zeros and an exact mean equation. A [stronger stability statement](math/flatratio.tex) for one common mass needs zeros throughout the interval. Failure of this particular ambiguity at long duration does not establish uniqueness of the inverse problem.

@@ -1,0 +1,52 @@
+\section{Computational checks and scope}\label{sec:tests}
+
+\subsection{Numerical size of the comparison}
+
+Table~\ref{tab:ratio} gives outward enclosures of the coefficient of $J$ in the energy comparison. In the table $\mu=m d$ is dimensionless and the value at infinity is a limit. For comparison the massless time-window constant $8/(3\pi^2)$ lies between $0.270189823$ and $0.270189824$.
+
+\begin{table}[ht]
+\centering
+\caption{Bounds for $-\gamma D(\im\mu)/J$ in \eqref{eq:ratio}.}\label{tab:ratio}
+\small
+\begin{tabular}{rrr}
+\toprule
+$\mu$ & Lower bound & Upper bound\\
+\midrule
+$1/1024$ & 31457278.929181684 & 31457278.929181685 \\
+$1/16$ & 7678.967237630 & 7678.967237631 \\
+$1/4$ & 479.078281658 & 479.078281659 \\
+$1$ & 29.445055544 & 29.445055545 \\
+$4$ & 1.974457302 & 1.974457303 \\
+$16$ & 0.538772865 & 0.538772866 \\
+$64$ & 0.431020861 & 0.431020862 \\
+$\infty$ & 0.404082057 & 0.404082058 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation \texttt{checks/flat\_ratio.py} uses Arb ball arithmetic \cite{arb} at 384 bits. It compares the closed expression with power series for the radial integrals and separately with the residue formula of \cite{range}. To reproduce the integral calculation set $U(z)=\sinh(z)/z$, $x=\mu/2$ and
+\[
+     y=1+\frac{x^2}{2}\int_0^1 v e^{-xv} U(bxv)\dd v,\qquad
+     z=\int_0^1 v^2 U(bxv)U(xv)\dd v.
+\]
+The desired value is $x^4 z/(L(x)y)$. Integrate the power series of the two products through degree $n=320$. The coefficients are rational since only even powers of $b$ occur. Each product has absolute degree-$j$ term at most $A^j/j!$ for $0\le v\le1$, with $A=9x/4$ because $1+b<9/4$. Bound the remainder before the external factors by $2A^{n+1}/(n+1)!$ since $n\ge2A$. The series for $L$ has terms $(j/4-1)(2x)^j/j!$ for even $j\ge6$. The same geometric comparison with the additional factor $j$ gives remainder at most $2(2x)^{n+1}/n!$. The replay checks the printed digits and the association of each row with its mass. The numerical table is unnecessary for the proof of the inequality.
+
+\subsection{Independent coordinate calculations}
+
+The radial series convention is $\sum_n c_n r^{2n}/(2n+1)!$, under which the spatial Laplacian shifts $c_n$ to $c_{n+1}$. Write $u=\mu^2$, $v=3u/2$. The core of \eqref{eq:core} satisfies $c_0=0$, $c_{n+1}=vc_n+j u^n$. Thus the coefficients of $(-\Delta+u)C_j$ are $-jv^n$ and those of $(-\Delta+v)C_j$ are $-ju^n$. Under the evolution $\dr_t^2=\Delta-u$ all positive even time derivatives of the latter vanish in the core. Here $t$ denotes the propagation time, equal to twice the observation time.
+
+The program \texttt{guest/Q14C\_Pressure.c} forms Cartesian derivatives of the core through order sixteen, scaled by $17!!$. It applies the Cartesian Laplacian and the time recurrence, then contracts derivatives along $(1,1,1)$. A second channel omits the extra mass contribution in the pressure. For $u=0,2,4,6$, $j=1,2$ and $n+l\le7$ the expected derivatives of spatial order $2n$ and time order $2l$ are respectively
+\[
+ -\frac{17!!\,j\,3^n}{2n+1}\,u^n\one_{\{l=0\}},
+ \qquad
+ -\frac{17!!\,j\,3^n}{2n+1}\,v^n(v-u)^l .
+\]
+The host derives these from the radial solution and uses arbitrary-precision integers. In the guest the core coefficients have modulus at most $2n\,9^{n-1}$ for $n\ge1$. A Cartesian entry of radial order $n$ has an extra factor bounded by $17!!$, by the odd double factorial formula for the spherical moments. The two channels at successive time steps retain the displayed radial powers. Within each directional sum the signs agree. These bounds keep the partial sums, Laplacians and products within signed 64-bit range. The host comparison checks this range as well.
+
+The PCP-OS UEFI run and the host agreed on 576 integers. The omission changed all 168 positive-mass rows with $l>0$. The massless control alone would have missed the error. The host verifier rejected 291 altered records and six altered prediction columns. The emulator, compiler and host share infrastructure. This checks the finite recurrence and transport of results, with no claim of independent hardware calibration.
+
+\subsection{Formalization and assistance}
+
+The six \texttt{Flat} modules have 49 selected Lean declarations. \texttt{FlatRatio} proves the hyperbolic inequality for all positive arguments and the conditional contradiction. \texttt{FlatProfile} verifies the radial recurrence at all orders. \texttt{FlatStress}, \texttt{FlatPrepare} and \texttt{FlatMotion} check identities and bounds for stress, the covariance determinant, frequency differences and the two distances. \texttt{FlatWindow} proves the integral inequality for a general measure given the modal, integrability and balance hypotheses. The passage from quantum field theory to those hypotheses, the distributional limits and the boundary propagation argument remain analytic proofs.
+
+OpenAI Codex prepared the analysis, manuscript and checks under the research direction of Kirtus Justus. Gemini reviewed selected time-sampling, massless boundary and spherical integration questions. Claude reviewed the short-interval construction and examined the order of limits at the endpoint. An additional OpenAI model reviewed the positive-mass profile and the frequency split. These were focused mathematical challenges. They supply neither experimental confirmation nor independent peer review of the full manuscript.

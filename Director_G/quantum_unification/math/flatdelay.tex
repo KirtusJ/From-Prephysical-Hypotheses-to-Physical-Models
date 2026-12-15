@@ -1,0 +1,25 @@
+\section{Propagation beyond the initial separation}\label{sec:delay}
+
+We turn to Theorem~\ref{thm:duration}. Take the initial slice as $t=0$. At first suppose only the weak versions of the mean and initial covariance conditions. In the spatial limit $F,G,H$ for each species are entire of type at most one. The anomalous term $S_i$ now contains both terms of \eqref{eq:osc}. There is no reason for the input to be time symmetric.
+
+\begin{lemma}\label{lem:analytic}
+With these initial spectra, $S_i$ is represented on $t>1/2$ by a real analytic function that extends analytically to a neighborhood of $1/2$ from the right. Its translates tend to zero as distributions at late times.
+\end{lemma}
+
+\begin{proof}
+For $s>0$, the spatial kernel of $\sin(s\omega)/\omega$ in three dimensions is
+\begin{equation}\label{eq:sine}
+ P_\mu(s,\rr)=\frac{\delta(s-r)}{4\pi r}
+    +\one_{\{r<s\}}\,B_\mu(s^2-r^2),\qquad r=|\rr|,\qquad
+ B_\mu(z)=-\frac{\mu J_1(\mu\sqrt z)}{4\pi\sqrt z}.
+\end{equation}
+Here $J_1$ is the ordinary Bessel function, with the entire series in $z$ and the zero-mass limit understood. To check the normalization, the spherical term gives unit initial velocity and zero displacement. The regular term has $B_\mu(0)=-\mu^2/(8\pi)$, so its cone derivative cancels the mass term on the sphere. In the interior $4zB_\mu''+8B_\mu'+\mu^2B_\mu=0$ by the series \cite{bessel}. This verifies the sine kernel by uniqueness. The cosine is its derivative.
+
+Take two time derivatives of \eqref{eq:osc}. This removes the denominator $w$, leaving polynomials in $w$ times $D\cos(2\omega t)$ or $H\sin(2\omega t)/\omega$ with the corresponding powers of $w$. Their inverse input kernels are compactly supported within the initial unit ball. For $2t>1$ the sphere is outside that ball and the full interior series acts on a fixed compact distribution. This defines an analytic function extending across $2t=1$ from the right, since the series and all required derivatives converge locally uniformly. Taking two primitives proves the first assertion, allowing the affine integration terms. We do not assert that the distribution on the other side is this continuation.
+
+Testing a translate of $S_i$ against a smooth compact time function contributes a rapidly decreasing factor at frequencies $\pm2\omega$. After angular integration the remaining density is integrable with respect to $\dd k$ by \eqref{eq:control} and local boundedness. The substitution $k\mapsto\omega$ gives an integrable density in frequency, including at the lower endpoint. The Riemann--Lebesgue lemma proves the second assertion.
+\end{proof}
+
+If $T>1/2$, \eqref{eq:required} gives $\sum_iS_i=-J$ on the nonempty interval $(1/2,T)$. Analyticity extends the equality to every $t>1/2$, whereas the late-time translate limit forces $J=0$. This contradicts $E>0$. The argument does not require identical masses, pressure separated by species, time reversal or exact zeros at any second time. It proves the weak assertion of Theorem~\ref{thm:duration}.
+
+When $T=1/2$ and the state itself is homogeneous and Hadamard, $\sum_i S_i$ is smooth in time. All derivatives from the left of its difference from the prescribed constant vanish at $1/2$. The right analytic continuation has those derivatives and the same contradiction follows. For limits of spatially inhomogeneous preparations the statement about smoothness is unavailable. Sections~\ref{sec:signs} and \ref{sec:front} prove the exact endpoint without making that substitution. We first present a distinct argument that gives more stability for one common mass.

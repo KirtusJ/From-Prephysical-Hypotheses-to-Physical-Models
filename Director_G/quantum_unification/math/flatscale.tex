@@ -1,0 +1,30 @@
+\section{An upper bound on massless density at fixed duration}\label{sec:scale}
+
+Work with $N$ massless fields and the weak full-interval hypotheses. Use midpoint coordinates and the time-reversal average. In \eqref{eq:required} now $J=4E$. Take a real, even, nonnegative smooth density $f$ compactly supported in $(-T,T)$, with unit integral. Test in the variable $\tau=2t$ and set $h(k)=\widehat f(k)$. We have
+\[
+       4E=-\sum_i\int h D_i\,\dd\nu,\qquad |h|\le1 .
+\]
+The determinant inequality \eqref{eq:control} implies pointwise
+\begin{equation}\label{eq:windowmode}
+       -2 hD_i\le (4+h^2)e_i+k h^2.
+\end{equation}
+Indeed $2|hD_i|\le4|h|\sqrt{e_i(e_i+k)}$ and the squared difference estimate follows from $(2\sqrt{e_i}-|h|\sqrt{e_i+k})^2\ge0$. Write $a=E-E_{\rm h}$. Integrating gives
+\begin{equation}\label{eq:windowint}
+       3E+5a+\sum_i\int (1-h^2)e_i\,\dd\nu
+                   \le \frac{N}{2\pi^2}\int_0^\infty k^3 |h(k)|^2\dd k.
+\end{equation}
+
+\subsection{Choice of the time average}
+
+The radial weight in the last integral is the one for four Euclidean dimensions. This is a Fourier estimate, with no extra physical direction. Take a smooth radial probability density $v$ compactly supported in the open ball of radius $T$ in $\RR^4$, and use its first-coordinate marginal for $f$. Its transform restricted to that axis is $h$. Four-dimensional Plancherel and the unit sphere area $2\pi^2$ give
+\[
+      \frac{1}{2\pi^2}\int_0^\infty k^3|h(k)|^2\dd k
+        =4\int_{\RR^4}|v|^2 .
+\]
+Within this family the infimum is the reciprocal ball volume times four, by Cauchy--Schwarz. Take smooth approximations in $L^2$ and $L^1$ to uniform measure with density $2/(\pi^2 T^4)$ on the ball, first shrinking the ball and then convolving with a nonnegative radial mollifier. On the left of \eqref{eq:windowint} dominated convergence applies. The limiting marginal is
+\[
+        f_*(\tau)=\frac{8}{3\pi T}\left(1-\tau^2/T^2\right)_+^{3/2}.
+\]
+Its transform has modulus strictly below one at every $k>0$ because no nonconstant exponential is constant on an interval of positive density. Since $E_{\rm h}>0$, the last integral on the left of \eqref{eq:windowint} is strictly positive in this limit. It follows that $3ET^4<8N/\pi^2$.
+
+This proves \eqref{eq:window} and completes Theorem~\ref{thm:common}. In physical units the product is $E_{\rm phys}(dT)^4$. The proof gives the optimal weight in the indicated four-dimensional averaging family for the right side alone. We do not identify the sharp density constant. The strict inequality retains a positive term depending on the state, and \eqref{eq:windowmode} may also have slack. The construction in Section~\ref{sec:short} establishes the power of the duration without claiming the displayed constant is attainable.

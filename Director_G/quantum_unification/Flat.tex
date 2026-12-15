@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Spatial decorrelation and mean stress in flat semiclassical gravity},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.082}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Spatial decorrelation and mean stress}
+\fancyhead[R]{\small\color{note}Q14.C}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tl}{\widetilde}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dk}{\frac{\dd^3\mathbf k}{(2\pi)^3}}
+\newcommand{\vac}{\mathsf v}
+\newcommand{\cothop}{\operatorname{coth}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\epss}{\mathsf e}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\rr}{\mathbf r}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\XX}{\mathbf X}
+\newcommand{\Rr}{\mathfrak R}
+\newcommand{\pr}{\mathsf p}
+\newcommand{\dr}{\partial}
+\newcommand{\im}{\mathrm i}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q14.C\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{22.6}{27.2}\selectfont\bfseries\raggedright
+Spatial decorrelation and mean stress\\
+in flat semiclassical gravity\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus \quad\textperiodcentered\quad 15 December 2026\par}
+\vspace{16pt}
+\noindent{\large\bfseries Abstract\par}
+\noindent
+Can different quantum fields give the same mean source for gravity and the same spatially separated correlations of energy density? We consider finite lists of minimally coupled free real scalar fields in four dimensions. The metric is classical and the states are centered, quasifree and Hadamard. We use Minkowski vacuum subtraction throughout.
+
+For any finite collection of candidate mass lists we construct a common flat solution on a short open time interval with a negative cosmological constant. All connected energy-density correlations of order at least two vanish when each spatial distance exceeds a fixed separation plus the corresponding light travel distance. The lists may differ in the number of fields. A common additional field gives examples with nonzero observed correlations.
+
+There is a restriction on duration. Suppose that the connected density covariance vanishes beyond the specified distance on the initial slice alone. In arbitrarily large cubes the mean stress cannot sustain flatness for half the light travel time across that distance. This includes preparations without spatial symmetry. A separate argument gives a strict margin for a common mass when correlations are constrained throughout the interval. For massless fields the required energy density also has an upper bound proportional to the inverse fourth power of the duration.
+
+The proofs use time averages of positive two-point forms, the propagation of compactly supported Cauchy correlations and a comparison between pressure and excitation energy. We distinguish the exact spatial boundary from limits in which a thin layer of correlations can accumulate there.
+
+\vfill
+\noindent{\small\color{note}The equation for the mean stress is an assumption. The conclusions concern the specified observations and supply no quantum equation for the metric. Section~\ref{sec:tests} records the verification and its scope.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\medskip
+\input{math/flatstatement}
+\input{math/flatlocal}
+\input{math/flatcompact}
+\input{math/flatspectrum}
+\input{math/flattrace}
+\input{math/flatshort}
+\input{math/flatdelay}
+\input{math/flatprofile}
+\input{math/flatratio}
+\input{math/flatsigns}
+\input{math/flatfront}
+\input{math/flatscale}
+\input{math/flattests}
+\input{math/flatdiscussion}
+\input{math/flatrefs}
+\end{document}

@@ -111,3 +111,7 @@ At P2, P3 and P8, [energy-density correlations](Channel.md) determine the local 
 ### Q14.B
 
 The [energy cost](Range.md) of eliminating all separated correlations links the readout assumptions at P8 and P11 to the consistency of the geometry at P3. Energy positivity in the vacuum representation controls the spatial average in the large-volume limit, under precise free-field and separation hypotheses. The distribution of the renormalized local stress is a separate question. It is not established that any of the minimizing states can source the stipulated geometry. Treating their sampled mean stress as a constraint would test a semiclassical equation. It would still leave the quantum status of the metric and the physical origin of the preparation and readout unresolved.
+
+### Q14.C
+
+In the [flat calculation](Flat.md) the mean equation at P3 is now imposed jointly with the separated measurements at P8 and P11. Short examples are possible with an effective negative cosmological term and positive energy. Time-dependent field covariance keeps the total pressure constant at the required negative value. This leaves open whether expanding solutions with other effective cosmological terms can give the same limited observations. The metric is classical throughout this calculation. The equation omits gravitational response to stress fluctuations.

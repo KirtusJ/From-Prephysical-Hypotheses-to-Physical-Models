@@ -1,0 +1,70 @@
+\section{Observation, equation and results}\label{sec:model}
+
+Consider the inverse problem of identifying a field theory by its energy-density correlations on a known spacetime. On a fixed background some of this information can be lost when observations have a minimum separation \cite{channel}. A gravitational equation supplies a further test. For the same metric and fixed gravitational couplings, the candidate states must give the same renormalized mean stress, including its spatial components. We impose this test in Minkowski spacetime. The restriction to flat geometry makes it possible to exhibit states that pass it and to give an obstruction that depends on the duration.
+
+\subsection{Conventions}
+
+Take a fixed nonempty finite list of masses $m_i\ge0$. The real fields $\phi_i$ satisfy the free Klein--Gordon equations with canonical commutators and minimal coupling. Different species commute. Their state may have correlations between species. We work with centered quasifree Hadamard states \cite{khavkine}. We use signature $(-,+,+,+)$ and set $c=\hbar=1$. The metric equation on the observed slab is
+\begin{equation}\label{eq:ein}
+       G_{ab}+\Lambda g_{ab}=\kappa\langle T_{ab}\rangle,\qquad
+       \kappa=8\pi G_{\rm N}>0.
+\end{equation}
+Here $G_{ab}$ denotes the Einstein tensor. Fix the prescription in which the Minkowski vacuum of each species has zero stress. Local curvature terms vanish on our flat regions. A different constant stress convention would require a corresponding change of $\Lambda$ \cite{ren,moretti}. Only the effective constant in this convention has a sign assigned below.
+
+In an inertial frame put $\rho=T_{00}$ and $p=\sum_{a=1}^3T_{aa}/3$. Thus
+\begin{align}
+ \rho&=\tfrac12\sum_i:\!\big((\dr_t\phi_i)^2+|\nabla\phi_i|^2+m_i^2\phi_i^2\big)\!:,\label{eq:rho}\\
+ Y&=\langle\rho+p\rangle
+    =\sum_i\left\langle:\!(\dr_t\phi_i)^2+\tfrac13|\nabla\phi_i|^2\!:\right\rangle .
+       \label{eq:Y}
+\end{align}
+Colons mean vacuum subtraction. On a flat solution the required density is $E_{\rm phys}=-\Lambda/\kappa$, with $\langle p\rangle=-E_{\rm phys}$ and $Y=0$. Zero flux and isotropic pressure are also required. For the obstructions it suffices to test the density and $Y$. All constructions satisfy the full equation.
+
+Measure length and time in units of a fixed spatial distance $d>0$, set $\mu_i=m_i d$, and use dimensionless coordinates and fields from here on unless indicated. Densities in these units are the physical densities multiplied by $d^4$. Write $I$ for an open time interval of dimensionless length $T$. Let
+\[
+     C(t,\xx\,;s,\yy)=\langle\rho(t,\xx)\rho(s,\yy)\rangle
+            -\langle\rho(t,\xx)\rangle\langle\rho(s,\yy)\rangle .
+\]
+This is smooth at spacelike separation. We distinguish three observations:
+\begin{align}
+   C(0,\xx\,;0,\yy)&=0 \quad \text{for }|\xx-\yy|>1,\quad I=(0,T),
+                  \label{eq:initial}\\
+   C(t,\xx\,;t,\yy)&=0 \quad \text{for }|\xx-\yy|>1,\quad t\in I,
+                  \label{eq:slab}\\
+   C(t,\xx\,;s,\yy)&=0 \quad \text{for }|\xx-\yy|>1+|t-s|,\quad t,s\in I.
+                  \label{eq:separated}
+\end{align}
+In \eqref{eq:initial}, $0$ denotes the initial Cauchy slice. No additional delay or observation of the pressure is built into this covariance. The equation constrains the pressure.
+
+\subsection{Statements}
+
+The constructions are on all of space. The obstructions concern a sequence of cubes $Q_L=(-L/2,L/2)^3$ as $L\to\infty$ with both positions in the same cube. The field equations, vacuum commutator and smooth vacuum difference are required on these regions, with Cauchy restrictions at the initial time. It suffices to have them on the flat interiors with the standard local Cauchy algebra. In particular one can work throughout with states of the Minkowski field. All uses of continuation from a Cauchy slice take place by free propagation in a smaller cube. They impose no gravitational equation outside the specified region.
+
+\begin{theorem}[Common flat solutions]\label{thm:short}
+Fix a finite collection of finite nonempty mass lists and $\kappa>0$. For each sufficiently large dimensionless total density $E$, there exists $T_0>0$ such that every list admits a spatially homogeneous, isotropic state solving \eqref{eq:ein} with $\Lambda=-\kappa E/d^4$ on $|t|<T_0/2$. All lists satisfy \eqref{eq:separated} there. For each list, every connected density correlation of order at least two vanishes at events satisfying that separation pairwise. The same conclusion holds for an arbitrarily prescribed negative $\Lambda$ in the stated convention if the physical distance $d$ can be chosen sufficiently large.
+\end{theorem}
+
+\begin{theorem}[Observation time]\label{thm:duration}
+No fixed list admits solutions of \eqref{eq:ein} in arbitrarily large cubes satisfying \eqref{eq:initial} if $T\ge1/2$. The constant $\Lambda$ may vary with $L$. For $T>1/2$ this remains impossible with the weak errors specified below. At $T=1/2$ the first assertion uses the exact condition \eqref{eq:initial} and the exact equation.
+\end{theorem}
+
+\begin{theorem}[One mass and stability]\label{thm:common}
+If every field has the same mass, there is an $\epsilon>0$ depending on the list in separation units for which even the weak version of \eqref{eq:slab} is impossible in growing cubes of duration $T>1/2-\epsilon$. When all $N$ masses are zero, any limiting constant density $E$ of the flat solutions under \eqref{eq:slab} must satisfy
+\begin{equation}\label{eq:window}
+               0<E T^4<\frac{8N}{3\pi^2}.
+\end{equation}
+The upper bound also holds with the stated weak errors. At fixed separation and large $E$ the exponent in $T=O(E^{-1/4})$ is attained by a family of examples.
+\end{theorem}
+
+For the weak tests we allow $\langle\rho\rangle=E_L+o(1)$ and $Y=o(1)$ locally uniformly in time, uniformly in the growing cube, where $E_L$ is constant on the slab. We need no a priori bound on $E_L$. For $I=(0,T)$ and \eqref{eq:initial} replace the exact zero by
+\begin{equation}\label{eq:weak}
+ \int \chi_L(\XX)\int_K C(0,\XX+\rr/2\,;0,\XX-\rr/2)\,\dd^3\rr\,\dd^3\XX
+       \longrightarrow 0 ,
+\end{equation}
+for compact $K\subset\{|\rr|>1\}$. Here $\chi_L=L^{-3}\chi(\,\cdot\,/L)$, with $\chi$ any fixed nonnegative smooth function of integral one compactly supported in $Q_1$. For \eqref{eq:slab} use the same condition at each fixed interior time. For varying lengths take intervals centered at zero and require the estimates on compact subintervals of the limiting interval. No rate or finite experimental tolerance is implicit in these statements.
+
+\subsection{Context}
+
+The existence of product states at a positive separation is studied by Sanders \cite{separable}. Related state preparation methods are given by Fewster \cite{prep}. For the scalar energy-density covariance, the previous calculation \cite{range} treats the infimum of global free energy per laboratory volume without the mean gravitational equation. In Section~\ref{sec:localcost} we recover this cost using time-sampled density inside the laboratory. We use the positive forms underlying worldline quantum energy inequalities \cite{fe,few,lectures}. The null contraction is sampled in time on timelike lines. Bounds for averages \emph{along} null geodesics would be a different matter \cite{fr}.
+
+Work on the semiclassical Einstein equation in cosmology includes the existence results of Meda, Pinamonti and Siemssen \cite{meda}. Here the geometry sought is exactly flat on an interval and the unknown is the state subject to spatial correlation conditions. No prescription is offered for continuing a self-consistent cosmology through the ends of this interval. A description that also makes the metric respond to fluctuations, as in stochastic gravity \cite{noise}, would pose further conditions.

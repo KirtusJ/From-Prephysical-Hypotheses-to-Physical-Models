@@ -1,0 +1,51 @@
+\section{The limiting profile at a common mass}\label{sec:profile}
+
+Suppose a sequence with the weak form of \eqref{eq:slab} and the mean conditions has duration tending to $1/2$. Work with the midpoint as time zero. All fixed compact subintervals of $(-1/4,1/4)$ are eventually available. We obtain the limiting spectra as before and take the time-reversal average. Each $H_i=0$. Now $D=\sum_i D_i$ has inverse $d_0=\check D$ supported in $|\rr|\le R=1/2$ by \eqref{eq:type}, and satisfies \eqref{eq:half}. Write
+\[
+         A=(1+\mu^2/(2w))D,\qquad a_0=\check A .
+\]
+Here the assumption of a common mass permits a single propagation equation. Equations~\eqref{eq:required} and \eqref{eq:osc} give
+\begin{equation}\label{eq:central}
+       \int A(k)\cos(\tau\omega)\dd\nu=-J,\qquad |\tau|<R,\qquad \tau=2t .
+\end{equation}
+
+\subsection{Inversion on the interior}
+
+For a radial distribution $f$ write $v_f$ for its odd one-dimensional reduction. On ordinary functions $v_f(r)=rf(|r|)$. Precisely, if $\zeta_o$ is the odd part of a test $\zeta$,
+\[
+      \langle v_f,\zeta\rangle=
+      (2\pi)^{-1}\langle f,\zeta_o(|\rr|)/|\rr|\rangle .
+\]
+This is regular at the origin. With our conventions $\widehat v_f(k)=k\widehat f(k)/(2\pi\im)$ by radial Fourier inversion, also in distributions by smooth regularization. Let $V(\tau,r)$ be the one-dimensional cosine evolution of $v_{a_0}$, with multiplier $\cos(\tau\omega)$. As distributions in $\tau$,
+\[
+      V(\tau,0)=0,\qquad \partial_r V(\tau,0)=-J\quad(|\tau|<R).
+\]
+The second equality follows by differentiating the one-dimensional inverse transform, giving exactly the integral in \eqref{eq:central}. These traces are defined since testing in $\tau$ produces rapid decay in $k$.
+
+Use $r$ as the evolution variable in
+$\partial_r^2 V=\partial_\tau^2 V+\mu^2 V$.
+The sign of the last term has changed relative to the usual time evolution, with no change of characteristic speed. Uniqueness in the diamond $|\tau|+|r|<R$ gives $V=-J\sinh(\mu r)/\mu$, with value $-Jr$ at zero mass. To justify this for distributions, convolve in $\tau$ with a unit mollifier of radius $\varepsilon$, use uniqueness for the resulting smooth equation on the smaller diamond, and take the limit on the initial $\tau=0$ slice. The cosine evolution is continuous into spatial distributions. Consequently
+\begin{equation}\label{eq:ainterior}
+             a_0(r)=-J u_\mu(r)\quad (r<R).
+\end{equation}
+
+\subsection{Possible boundary terms}
+
+At zero mass $d_0=a_0$. For positive mass, apply $-\Delta+\mu^2$ to \eqref{eq:ainterior}. This yields
+$(-\Delta+3\mu^2/2)d_0=0$ on the interior. By elliptic regularity its regular radial solution has the form $-q u_{b\mu}$ with $b=\sqrt{3/2}$. The same representation holds at zero mass with $q=J$.
+
+In either case the difference from the interior profile cut off sharply at $R$ is a distribution on the sphere. The odd reduction belongs to $H^{-1/2}(\RR)$ by \eqref{eq:half}, as does the difference since the truncated profile is in $L^2$. The reduction of that difference is supported at $\{-R,R\}$. If nonzero, it would be a finite linear combination of delta derivatives there. Its Fourier transform has leading term a power of $k$ times a nonzero trigonometric polynomial. On fixed positive fractions of the successive periods this violates the weighted squared integrability, already logarithmically for a delta. Hence
+\begin{equation}\label{eq:truncation}
+                d_0(r)=-q u_{b\mu}(r)\one_{\{r<R\}} .
+\end{equation}
+The proof excludes a surface mass, while allowing a jump. For $\mu=0$ it gives $D(0)=-4\pi J R^3/3=-\pi J/6<0$. But $D_i(0)=G_i(0)>0$ by \eqref{eq:det}. This settles the zero-mass case.
+
+For $\mu>0$ evaluate $a_0$ at zero using the Yukawa kernel $e^{-\mu r}/(4\pi r)$ of $(-\Delta+\mu^2)^{-1}$. Its normalization follows by the radial equation and unit flux of the singular part. With $x=\mu R$ we obtain
+\begin{align}
+ J&=q\left(1+\frac{\mu^2}{2}\int_0^R r e^{-\mu r}u_{b\mu}(r)\dd r\right)
+       =q e^{-x}\big(\cosh(bx)+\sinh(bx)/b\big),\label{eq:Jq}\\
+ -D(\im\mu)&=4\pi q\int_0^R r^2u_{b\mu}(r)u_\mu(r)\dd r\notag\\
+   &=\frac{8\pi q}{\mu^3}\big(\cosh(bx)\sinh x-\cosh x\sinh(bx)/b\big).
+             \label{eq:imvalue}
+\end{align}
+Both integrals can be checked by differentiation in the upper endpoint. In particular $q>0$. A negative value at imaginary momentum does not by itself contradict positivity of a massive covariance. We next compare it with the available excitation energy.

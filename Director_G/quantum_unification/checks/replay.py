@@ -116,6 +116,8 @@ def main():
     run(['checks/density.py'],'density')
     run(['checks/gap_cost.py'],'gap_cost')
     run(['guest/check_range.py'],'range_guest')
+    run(['guest/check_pressure.py'],'pressure_guest')
+    run(['checks/flat_ratio.py'],'flat_ratio')
     run(['checks/gap_tables.py'])
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')

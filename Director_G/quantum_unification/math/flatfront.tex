@@ -1,0 +1,69 @@
+\section{The outer wavefront at half the light travel time}\label{sec:front}
+
+Use $\XX$ for the initial midpoint and $\rr$ for the initial difference. Put the cutoffs $h_L$ on the input kernel as in Section~\ref{sec:signs}. We analyze the other part $C_L$ of \eqref{eq:two}. In a homogeneous calculation define $N_{\rm h}$ by the opposite high signs acting on the subtracted limiting spectra. This is a finite constant. Indeed at opposite spatial momenta the two time phases cancel and the physical high modes with opposite signs give the normal part, proportional to $e$ times a bounded multiplier. To see this, on nonzero momentum use the two Cauchy coefficients $(\phi\pm\im V/\omega)/2$. Their opposite-sign covariance after vacuum subtraction is $e/(2w)$. Each factor of $Z$ supplies at most $\omega$. Write $C_{\rm h}=Y_{\rm h}-N_{\rm h}$ as a distribution in time.
+
+\begin{lemma}\label{lem:jet}
+For every integer $n\ge0$, under the exact initial zeros,
+\begin{equation}\label{eq:jet}
+        C_L\ \longrightarrow\ C_{\rm h}\quad\text{in time distributions},
+  \qquad \lim_{L\to\infty} C_L^{(n)}(T)=C_{\rm h}^{(n)}(T+),\quad T=1/2 .
+\end{equation}
+The right-hand derivatives are those of the analytic continuation from $t>T$ in Lemma~\ref{lem:analytic}. The limits use the subsequence of Section~\ref{sec:compact}.
+\end{lemma}
+
+\begin{proof}
+We detail the kernels and limiting operations. In each matrix entry the spatial test acting on the initial pair has terms
+\begin{equation}\label{eq:pair}
+ \int\chi_L(\XX+\mathbf z)\,
+       U_a(t,\mathbf z-\rr/2)U_b(t,\mathbf z+\rr/2)\,\dd^3\mathbf z
+\end{equation}
+with the appropriate signs or low factors. Here $U_a,U_b$ denote spatial convolution kernels. This is a distribution in the two input positions, obtained by duality from the two propagators on separate variables. Freezing the spatial weight means replacing $\chi_L(\XX+\mathbf z)$ by $\chi_L(\XX)$. Below the errors in a fixed number of smooth seminorms are $O(L^{-4})$, with arbitrarily rapid decay in $|\rr|$ when needed. Paired with initial data on the two cutoff supports, they tend to zero. In fact the local two-leg distribution bounds are uniform on pairs of unit cubes, by Cauchy--Schwarz on the separate vector bounds. There are $O(L^3)$ midpoint cells and the relative-coordinate weights are summable.
+
+\subsection*{Smooth tests and the region away from the front}
+
+In momentum variables put $\kk_1=\kk+\pp/2$ and $\kk_2=-\kk+\pp/2$. The common spatial momentum $\pp$ has weight $\widehat\chi(L\pp)$ up to reflection and a unit phase depending on $\XX$. Freezing evaluates the other multiplier at $\pp=0$. With a smooth compact time test the two equal high signs have a rapidly decreasing factor at frequency $\omega_1+\omega_2$. For a low leg $|\kk|\le 2+|\pp|/2$. Thus after relative Fourier inversion the kernels are smooth in $\rr$ with rapid decay and seminorms growing at most polynomially in $\pp$, including one $\pp$ derivative. These bounds follow by differentiating in momentum, since every high leg is cut off away from zero and $U_0$ is smooth. Freezing costs at most a constant times
+\[
+              \int |\pp|(1+|\pp|)^m|\widehat\chi(L\pp)|\,\dd^3\pp
+                    =O(L^{-4}).
+\]
+Spatial derivatives in $\XX$ introduce further powers of $\pp$. The same statements hold with fixed time derivatives after time testing. Pair the frozen test with the spatial limit, first on compact relative sets and then with rapidly decreasing tails. This gives distributional convergence in \eqref{eq:jet}. At $\pp=0$ the component contraction is rotationally invariant, so taking the rotational average in the spatial limit had no effect.
+
+For fixed $t$ near $T$ the corresponding estimates for $C_L$ hold away from $|\rr|=2t$. Here is the high-frequency argument. On $|\kk|\gg1+|\pp|$, the gradient in $\kk$ of $\omega_1+\omega_2$ is $2\kk/|\kk|+O((1+|\pp|)/|\kk|)$. On compact regions separated from the front, the phase including the spatial factor therefore has gradient bounded away from zero once $|\kk|\ge C(1+|\pp|)$ for large enough $C$. On a dyadic shell, repeated integration by parts gains arbitrarily many inverse powers of the shell radius. Each prescribed derivative in $t$ or $\rr$ costs at most one power. At large $|\rr|$ the gradient gives additional inverse powers of $|\rr|$. On the complementary bounded-frequency region the same smooth seminorms are polynomial in $1+|\pp|$, using ordinary Fourier estimates and a smooth partition. This proves the stated freezing estimate away from the front. For the opposite high signs the gradient of the frequency difference is $O((1+|\pp|)/|\kk|)$ instead. Their kernels and the corresponding freezing errors are therefore smooth near $|\rr|=2t>0$. The singular part of $C_L$ there can be computed using the \emph{full} product of propagators.
+
+\subsection*{The product near the largest separation}
+
+For the full product, first use $P_\mu$ of \eqref{eq:sine} on both legs with independent positive times $t_1,t_2$ near $T$. Spatial and time derivatives then produce \eqref{eq:U}, the derivatives being taken on the input variables and the two times before restriction to equal times. Write $r=|\rr|$ and
+\[
+        a=|\mathbf z-\rr/2|,\qquad b'=|\mathbf z+\rr/2|.
+\]
+The volume element in these two distances and the transverse angle is $ab'\,\dd a\,\dd b'\,\dd\vartheta/r$. The axial coordinate and squared transverse radius are
+\[
+        \frac{b'^2-a^2}{2r},\qquad
+        \frac{((a+b')^2-r^2)(r^2-(a-b')^2)}{4r^2}.
+\]
+These formulas follow from subtracting the two squared distances. Work only near $r=t_1+t_2$, away from $r=0$ and $r=|t_1-t_2|$. For a smooth weight, its angular integral is smooth in the squared transverse radius up to zero. Taylor expansion in the two transverse coordinates cancels the odd powers on the circle. Taylor expansion to arbitrarily high even order with remainder gives the derivative bounds, with finitely many derivatives of the weight for each fixed order. Local frames of the transverse plane suffice.
+
+On the support of the two kernels we have $a\le t_1$, $b'\le t_2$, $a+b'\ge r$. In a sufficiently small front neighborhood the two distances are bounded away from zero, and the other triangle constraint is automatic. For the product of the two spherical terms, evaluation at $a=t_1$, $b'=t_2$ gives the angular integral divided by $16\pi^2 r$ times $\one_{\{r<t_1+t_2\}}$. This formula is distributional through the tangency, by changing variables and integrating also in the times. For one spherical term one integrates on an interval of length $t_1+t_2-r$. For two regular terms the deficits $t_1-a,t_2-b'$ range over the positive triangle with sum at most $t_1+t_2-r$. Rescaling to a fixed interval or triangle shows that all three contributions have the form
+\[
+       \one_{\{r<t_1+t_2\}}\,A(t_1,t_2,\XX,\rr)
+\]
+with $A$ smooth up to the front from inside. Differentiation gives a term of this form and finitely many derivatives of a delta on the front. Restriction to equal times is regular in this description since the defining function is $2t-r$. The same description holds after any fixed time derivatives.
+
+The smooth amplitudes and their derivatives are controlled by finitely many derivatives of the spatial weight on a bounded set of offsets. Replacing the weight by $\chi_L(\XX)$ incurs an $O(L^{-4})$ error in those seminorms by the mean value theorem, including differentiation of the weight in $\XX$. Together with the smooth opposite-sign estimate above, this accounts for the whole kernel of $C_L$ near the front.
+
+\subsection*{Pairing at the endpoint}
+
+Use a smooth partition of the relative variable near and away from $r=1$. Near one, split $B_L$ into the original kernel and the subtracted vacuum, with their spatial cutoffs. The vacuum is smooth on this region of distinct initial points. Its pairing with the complete differentiated expression, including the surface terms, converges with the frozen weight in the ordinary smooth sense. Away from coincident initial points the smooth vacuum difference makes the original kernel smooth for each $L$. Every component pair vanishes on $r>1$ by \eqref{eq:initial} and \eqref{eq:wick}. Hence every one of its derivatives vanishes on the sphere. No uniform bound on these derivatives is used.
+
+At $t=T$ every surface term therefore gives zero against that original kernel. In the interior term one can use any smooth extension of the amplitude from $r\le1$ through the sphere. For a finite seminorm bound a continuation of matching finite order suffices. For instance reflect the radial coordinate through the endpoint with finitely many positive dilation factors and coefficients solving the Vandermonde system for the required derivatives, and insert a cutoff. Use order strictly larger than the uniform distribution order on the compact patch. The extension preserves the freezing bound. The smooth cutoffs $h_L$ are one on the frozen measurement region for bounded relative separation. Pairing the extended amplitude now converges by Section~\ref{sec:compact}. The limit is independent of the extension, even for an initial distribution carrying a surface term.
+
+For $t>T$ the entire support $r\le1$ of the limiting original kernel lies strictly inside the front. Differentiation from that side at $T$ gives exactly the same extended smooth amplitudes on the support, including their boundary jets. For $t>T$ near $T$ these pairings are smooth in $t$. By the time-tested result their sum, including the vacuum and the part away from the front, represents the same distribution $C_{\rm h}$ obtained spectrally. This proves \eqref{eq:jet}. We have not interchanged a limit from $t<T$ with a weak limit of initial data. For example a smooth layer converging to a surface measure can invalidate precisely that interchange.
+\end{proof}
+
+\subsection{Completion of Theorem~\ref{thm:duration}}
+
+Pass to a further subsequence on which $N_L(T)$ converges. By Lemma~\ref{lem:slow} the limit of $N_L(t)$ is the same constant $n_0$ on each bounded time interval and all its positive-order derivatives tend to zero. Since $Y_L$ vanishes in $(0,T)$, the distributional part of \eqref{eq:jet} and \eqref{eq:defect} give
+\[
+           n_0-N_{\rm h}=4a/3.
+\]
+For each individual $L$ all derivatives of $Y_L$ at $T$ vanish, since the free continuation is smooth there after subtraction. By \eqref{eq:jet}, the analytic function $3Y_{\rm h}(t)+4a$ for $t>T$ has zero right value and every right derivative zero at $T$. It extends analytically across $T$ from this side, so it vanishes for every $t>T$. Equivalently $\sum_i S_i(t)=-J$. The late-time distributional limit of Lemma~\ref{lem:analytic} contradicts $J>0$. This proves the endpoint for any fixed finite mass list. It does not supply the uniform slack obtained for a common mass with observations on the full interval.

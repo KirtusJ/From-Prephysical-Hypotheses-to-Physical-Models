@@ -1,0 +1,41 @@
+\section{Stress carried by the limiting state}\label{sec:trace}
+
+It would be incorrect to identify the mean stress of the spatial limit simply by taking a coincident-point value. A bounded amount of energy can move to arbitrarily high frequencies. We show that the difference has vanishing trace under the assumptions used here. This is a fixed-background statement about the averaged quantities. It is distinct from a gravitational high-frequency limit of varying metrics such as \cite{burnett}.
+
+\begin{prop}\label{prop:defect}
+Assume the mean constraints with the allowed weak errors and \eqref{eq:weak} on a slice. Pass to a subsequence as above with $E_L\to E$. In the open time interval, as distributions,
+\begin{equation}\label{eq:defect}
+       3Y_{\rm h}=-4a,\qquad a=E-E_{\rm h}\ge0.
+\end{equation}
+Consequently, writing $J=J_{\rm h}+4a$,
+\begin{equation}\label{eq:required}
+              \sum_i S_i(t)=-J,\qquad
+              3E\le J\le4E,\qquad E>0.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We work with the trace $-\langle\rho\rangle+3\langle p\rangle=3Y-4\langle\rho\rangle$. For each species its subtracted squares have weights $1,-1,-2$ on velocity, each gradient and mass. Use \eqref{eq:identity} by linearity, first at finite $L$. Fix a real compact time window $g$.
+
+For bounded $\alpha$, the spatial averages of the diagonal products of the time-smeared fields converge to those of the limiting two-point function. To see this, first keep the two spatial arguments separate and test them smoothly. Then approximate evaluation at zero relative separation by mollification. The spatial derivative estimates of Section~\ref{sec:windowcontrol} bound the error uniformly on the bounded modulation interval. They follow for the two-leg products by Cauchy--Schwarz. This proves convergence also after integrating over that interval.
+
+We next bound the trace contribution from $\alpha>K$. In this proof use $V,X,B$ for the vector-valued smears of velocity, gradient and displacement at $g_\alpha$, and primes for smears with $g'$ in place of $g$. The equations give
+\[
+    \nabla V=-\im\alpha X-X',\qquad
+    \operatorname{div}X=-\im\alpha V-V'+\mu^2B ,
+\]
+with the last term omitted at zero mass. Take the inner product conjugate linear in its first argument. Integrating $\langle\nabla V,X\rangle$ against $\chi_L$ by parts gives
+\begin{align*}
+  \im\alpha\!\int\!\chi_L(\norm{X}^2-\norm{V}^2)
+   &=\int\!\chi_L\big(\langle X',X\rangle+\langle V,V'\rangle
+                           -\mu^2\langle V,B\rangle\big)\\
+   &\quad-\int\!\nabla\chi_L\cdot\langle V,X\rangle .
+\end{align*}
+These integrals are in space. Divide by $\im\alpha$ and integrate in $\alpha>K$. The modulus is bounded by $C_g/K$, using Cauchy--Schwarz, \eqref{eq:identity} for $Y$ at $g$ and $g'$, \eqref{eq:tailB}, $\int\chi_L=1$ and $\int|\nabla\chi_L|=O(L^{-1})$. The mass square in the trace has a tail $O_g(K^{-2})$. The vacuum terms have rapidly decaying tails. Thus the trace passes to the limit even though the positive energy terms separately might not.
+
+For clarity, applying the half-line integral to the limiting spectra really gives the time-sampled trace of \eqref{eq:null}. One can first restrict to a bounded momentum range. The normal terms after vacuum subtraction are bounded in the integrated expression by a constant times $e$. Each oscillating term contains a product of a factor $\widehat g(\alpha+\omega)$ and a factor at $\alpha-\omega$, up to conjugation. Its absolute integral over $\alpha\ge0$ decreases faster than any inverse power of $\omega$ before multiplication by the polynomially bounded spectra. At small $k$ the ratios in \eqref{eq:null} are bounded. Therefore the cutoffs can be removed, and the even-frequency identity for the symmetric difference applies. This reasoning does not assume a smooth limiting vacuum difference.
+
+The left side of the trace comparison on the cubes tends to $-4E\int g^2$. The right side is the time test of $3Y_{\rm h}-4E_{\rm h}$ against $g^2$. Polarizing in $g$ gives every smooth compact test, by taking one factor equal to one on the support of the other. This proves \eqref{eq:defect}. Equations~\eqref{eq:J} and \eqref{eq:loss} imply \eqref{eq:required}.
+\end{proof}
+
+Equation~\eqref{eq:defect} allows a pressure difference $a/3$ along with the energy difference $a$. In particular a weak limit under the flatness constraint need not itself have $Y_{\rm h}=0$. The sign and constancy in \eqref{eq:required}, rather than equality of the individual stresses, are what we need.

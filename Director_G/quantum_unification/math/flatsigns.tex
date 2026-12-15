@@ -1,0 +1,72 @@
+\section{Separation of the two frequency signs}\label{sec:signs}
+
+It remains to prove the exact endpoint of Theorem~\ref{thm:duration} for spatially varying preparations and arbitrary masses. Take $T=1/2$, use \eqref{eq:initial} exactly and work with $I=(0,T)$. The mean equation holds pointwise, hence for each interior weight $\chi_L$, throughout this interval. The spatially averaged $Y$ and all its time derivatives therefore vanish at $T$ by smoothness of the individual subtracted kernels. We need to identify what this implies for the \emph{right} derivatives after taking a spatial limit. Smoothness at that endpoint need not be uniform.
+
+The following two sections give details of this step. There are two different singular regions. A product of two propagators can concentrate near zero initial separation, or when two wavefronts meet at the largest possible separation. We first isolate the terms that can be singular at zero separation. Their nonconstant time dependence is small after spatial averaging.
+
+\subsection{Cauchy propagation with a spatial cutoff}
+
+Use the vector $Z$ of Section~\ref{sec:local} separately for each mass. Its first time derivative is
+\[
+       A(\dr_{\xx})Z=(\operatorname{div}X-\mu M,\;\nabla V,\;\mu V).
+\]
+Omit the last coordinate and the corresponding mass term at $\mu=0$. With $A(\kk)$ its spatial Fourier symbol, use the componentwise Cauchy propagator
+\begin{equation}\label{eq:U}
+       U(t,\kk)=\cos(\omega t)I+\frac{\sin(\omega t)}{\omega}A(\kk).
+\end{equation}
+The expression is smooth at zero momentum. Take nested interior cutoffs with separations of order $L$, all obtained by scaling fixed smooth functions. The smallest region contains $\supp\chi_L$. Choose an outer cutoff $h_L$ supported strictly inside the cube and one on all the smaller regions with a margin of order $L$. Apply \eqref{eq:U} to $h_L Z(0)$. On the smaller regions this gives the actual solution for bounded times in the physical slab and free continuation for other fixed times. We set both Cauchy data by this formula. We do not claim that the truncated vector satisfies the differential constraints of the original vector through the cutoff transition.
+
+Fix a radial smooth cutoff $\theta$ zero for $k\le1$ and one for $k\ge2$. Decompose the multiplier as
+\begin{align}
+       U&=U_++U_-+U_0,\qquad U_0=(1-\theta)U,\notag\\
+       U_\pm&=e^{\mp\im t\omega}\theta P_\pm,\qquad
+       P_\pm=(I\pm\im A/\omega)/2 .\label{eq:split}
+\end{align}
+The high signs are conjugate on real data. The algebraic split is exact without assuming $P_\pm$ are projections on arbitrary vectors. In particular one cannot substitute the first-order matrix exponential on unconstrained data at the spatial cutoff.
+
+Let $B_L$ be the initial two-point kernel of $Z$ minus its vacuum value, multiplied on each leg by $h_L$. It is smooth with compact support for each $L$. The pairing for the spatial mean of $Y$ is obtained by applying $U$ on both legs, setting the two output positions equal and integrating against $\chi_L$. We include the component weights of \eqref{eq:Y}. Write it as
+\begin{equation}\label{eq:two}
+       Y_L(t)=N_L(t)+C_L(t).
+\end{equation}
+Here $N_L$ includes the two opposite high signs, $U_+\otimes U_-$ and $U_-\otimes U_+$. The remainder $C_L$ contains the equal signs and all terms with a low factor. These names in Sections~\ref{sec:signs}--\ref{sec:front} refer to contributions to a mean, not to density covariance. Add the species at the end.
+
+\begin{lemma}\label{lem:slow}
+For every fixed integer $n\ge0$ and bounded time range,
+\[
+                \sup_t |\dr_t^n N_L(t)|=O_n(L^{-n}).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the following localization observation several times. The high multipliers in \eqref{eq:split}, with any fixed number of spatial and temporal derivatives, have smooth kernels decreasing faster than any power at distances large compared with the bounded times. For example, on a dyadic shell $k\asymp K$ the phase $\kk\cdot\xx\mp t\omega$ has gradient of length at least $|\xx|/2$ there. Rescale the shell and integrate by parts $j$ times to bound the kernel by $C_j K^{3+l}(K|\xx|)^{-j}$ for derivative order $l$. Sum with $j$ arbitrarily large. The low multiplier is smoothing. Acting on data at distance at least $cL$, these tails give $O(L^{-M})$ for every fixed $M$, also in fixed smooth seminorms, whenever the data have uniform local distribution bounds or polynomial growth of their seminorms. This follows by summing over unit cubes. We use the same argument for additional high cutoffs. The compactly supported vector data $h_L Z(0)\Omega$ have such bounds by Section~\ref{sec:windowcontrol}. Their images under these multipliers have at most polynomial bounds as tempered distributions, uniformly on bounded times.
+
+We claim that on a large inner region
+\begin{equation}\label{eq:controlled}
+         u_L=\theta(D_x)P_+(D_x)h_L Z(0)\Omega,\qquad
+         \|u_L\|_{L^2_{\xx}(\HH)}=O(L^{3/2}),
+\end{equation}
+where $D_x=-\im\nabla$ and $\HH$ is the Hilbert space of the implementing vector. The sign is essential. Choose real $g$ compactly supported in $(0,T)$ with $\int g=1$. Apply
+\[
+       \theta(D_x)\int g(t)e^{\im t\omega(D_x)}U(t,D_x)h_L Z(0)\Omega\,\dd t .
+\]
+By \eqref{eq:U} this equals $u_L$ plus a term with multiplier $\theta\widehat g(-2\omega)P_-$. The latter is smoothing and uniformly bounded pointwise by local control. On the inner region one may replace the evolved data under the integral by $b_L Z(t)\Omega$, with $b_L$ supported well inside the plateau of $h_L$ and itself one on a larger region than the inner region. Finite propagation gives equality where $b_L=1$. The remaining contribution is rapidly small by the localization observation, because its source is at distance of order $L$.
+
+To bound the replacement take the spatial transform $F_g(\alpha,\kk)$ of $b_L(\xx) Z(g_\alpha,\xx)\Omega$. By Plancherel,
+\[
+    \int\dd\nu\int_0^\infty
+       \big(\|F_g\|^2+\|\dr_\alpha F_g\|^2\big)\dd\alpha=O(L^3).
+\]
+Indeed use \eqref{eq:identity} with the density weights at $g$ and $tg$, whose remainders are bounded by Section~\ref{sec:windowcontrol}. The squared value of a Hilbert-valued $H^1$ function at any point of the positive half-line is bounded by the integral of its squared norm plus that of its derivative. Integrate the derivative of the squared norm toward infinity and use $2ab\le a^2+b^2$. This controls $F_g(\omega(\kk),\kk)$ in $L^2(\dd\nu)$. The graph substitution is therefore justified and proves \eqref{eq:controlled}. The vacuum satisfies the same bound.
+
+For use in a global Fourier estimate take a further cutoff $c_L$ supported where \eqref{eq:controlled} holds and equal to one on a neighborhood of the measurement region of width comparable to $L$. Replace $u_L$ by
+\[
+              \sigma(D_x)c_L u_L,
+\]
+where $\sigma$ is a smooth bounded high cutoff equal to one on $\supp\theta$, vanishing near zero. Its global norm is $O(L^{3/2})$. The difference of the half-wave evolutions on the measurement region is an off-region term from $(1-c_L)u_L$, with multiplier $\sigma e^{-\im t\omega}$. It is rapidly small in every fixed smooth seminorm. This remains sufficient for products with the other leg, which has polynomial distribution bounds. One can first do this with smoothed fields. For each fixed $L$ the controlled sign is smooth on the cutoff plateau: the smooth subtracted kernel has this property, and in the vacuum the uncut positive sign annihilates the vector, leaving only a smooth off-region term. The same conclusion follows by differentiating the vacuum-subtracted norm kernel. Thus the replacements agree at the level of the original smeared products upon removing regularization.
+
+In the ordering with $U_+$ on the right the opposite-sign contribution is a squared vector norm integrated with the spatial weight, minus the corresponding vacuum expression. The subtracted kernel is symmetric, hence the reverse ordering gives the same result. The unsubtracted reverse ordering separately has no such estimate. With the global representatives the Fourier kernel for the $n$th time derivative is bounded in modulus by
+\[
+            |\kk-\kk'|^n\,|\widehat\chi(L(\kk-\kk'))|,
+\]
+because $|\omega(\kk)-\omega(\kk')|\le|\kk-\kk'|$. Its integral in either momentum is $O_n(L^{-3-n})$. Cauchy--Schwarz or the convolution inequality, with the two global $L^2$ bounds, now gives $O_n(L^{-n})$. The estimate is for a common variation of the two output times. The chosen $g$ and cutoff margins are fixed. The norm bound concerns the initial vector, so the final estimate also holds outside $\supp g$.
+\end{proof}
