@@ -1,0 +1,56 @@
+\section{Which statements transfer to a regulated wave?}
+\label{sec:limit}
+There are two limits. One grows the number of observed particles. The other justifies using the period average for the specified reduced Hamiltonian. Here is one sufficient way to take them together.
+
+Keep \(K\ge3\) odd positive wave numbers \(1,\ldots,2K-1\), with both directions and polarizations. Use the Hamiltonian
+\[
+ \tfrac12\int_0^{2\pi}\left(
+ p^{\mathsf T}G^{-1}p+z_x^{\mathsf T}G z_x+
+ |z|^2/(4T^2)\right)\dd x .
+\]
+Here \(G\) is the target metric with radial eigenvalue one and transverse eigenvalue \((\sinh r/r)^2\), \(r=|z|/\sqrt{\kappa T}\). Form products before compression to a total particle ceiling \(N\), and remove the instantaneous vacuum scalar. In this section \(G\) is a matrix, unrelated to the hidden difference charge.
+
+\turn{A bound with particle dependence}
+Let \(A= (2\pi)^{-1}\sum_{n<2K,\ n\ {\rm odd}} n^{-1}\), \(B=K^2/(2\pi)\), \(m\ge1\), \(N\ge m\). Use \(\widehat A=1+A\). For \(T\ge C_\kappa(m+5)\widehat A\), the interaction-picture evolution differs from~\eqref{eq:gate}, on input number at most \(m\), by at most
+\begin{equation}\label{eq:late}
+        C_\kappa (m+5)^4 K^4\widehat A^2/T
+\end{equation}
+in operator norm, uniformly for \(T_f\ge T\). This deliberately loose estimate suffices here.
+
+We spell out the number dependence in the program's \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/03f7dac39ced2b1a83983352851cb940f131c181/Director_G/quantum_unification/Limits.md}{fixed-input estimate}. A linear field with variance \(v\) increases particle number by at most one and has norm at most \(2\sqrt{(m+1)v}\) on these inputs. At each point \(z\) has component variance \(A\), while \(p,z_x\) have component variance \(B\).
+\clearpage
+
+\turn{Estimating the comparison}
+In the free picture at area \(u\ge T\) write the perturbation as \(V_I(u)/u+R_I(u)\). On inputs up to \(m+4\), with \(n=m+5\), the bounds are
+\[
+ \|V_I\|\le C_\kappa n^2 B\widehat A,\qquad
+ \|R_I\|\le C_\kappa n^3 B\widehat A^2/u^2 .
+\]
+The first counts four fields. For the second, use the transverse expansion through the quartic term. The scalar remainder in \(G^{-1}\) is bounded by a constant times \(r^4\) globally. In \(G\) allow an extra \(\exp(2r)\). Factoring out the squared local angular currents leaves a radial multiplier commuting with each current. Bound the remaining radial powers by expanding the real exponential in the norm estimate. For a fixed initial power \(j\), iterating the linear bound costs at most
+\(C^{j+l}(n\widehat A)^{(j+l)/2}\sqrt{(j+l)!}\)
+at power \(j+l\), using even coordinate moments to bound radial norms. After extracting the first \(j\) powers the series converges uniformly by \(u\ge C_\kappa n\widehat A\) and the \(l!\) denominator. The mass term and vacuum subtractions obey the same bounds.
+
+The oscillating part \(V_I-\bar V\) has a periodic primitive with norm \(O_\kappa(n^2 B\widehat A)\) on inputs up to \(m\). It raises the ceiling by at most four. In the unitary comparison integral, integrate that derivative against \(1/u\) by parts. The averaged trajectory stays in the input sector. Boundary and scalar derivative terms cost \(O_\kappa(n^2 B\widehat A/T)\). Differentiating either evolution costs at most
+\[
+ C_\kappa\left(n^4 B^2\widehat A^2/T+
+                        n^5 B^2\widehat A^3/T^2\right).
+\]
+The direct remainder integral costs \(O_\kappa(n^3 B\widehat A^2/T)\). This proves~\eqref{eq:late} without an assumption on the unknown evolved particle count.
+\clearpage
+
+\turn{An example path}
+Keep the two measured frequencies and \(k\) fixed, with \(s=O(M)\). A hidden state has expected particle count at most \(E\) in the frequency units used here. If we restrict it to at most \(M^4\) particles, the discarded probability is \(O(M^{-3})\). Even retaining coherence between different hidden numbers, the difference in observed trace norm after either evolution is \(O(M^{-3/2})\) by the projection bound.
+
+Take \(N\ge 4M+M^4\) and
+\[
+              T\ge M^{18} K^4\log^2(\mathrm eK).
+\]
+Then~\eqref{eq:late} on the retained input is \(O_\kappa(M^{-2})\). The bound holds also with a purifying reference. The combined error in bounded observables is \(o(1/M)\). This is smaller than the order in Theorem 5 throughout its stated lower-bound range. In a finite ceiling comparison, a permitted hidden input must fit with the observed \(4M\) quanta. For an upper construction one may move the removed hidden probability to vacuum, preserving the budget.
+
+The lower witnesses extend by zero outside their local number sectors. For an upper comparison the ideal separable candidate embeds in those sectors. Thus the comparison does not require discarding a trial on which the occupation has changed.
+
+\turn{What this does not establish}
+This is a sufficient sequence of regulators. It gives no uniform ultraviolet limit. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/03f7dac39ced2b1a83983352851cb940f131c181/Director_G/quantum_unification/Timing.md}{earlier timing study} found a different regime where even the free-vacuum survival test fails. Nor does a bound on a state difference preserve the equality cases of PPT or exact separability. Theorems 1 through 4 refer to the averaged family.
+
+The word energy in the prices refers to the free mode sum in a chosen normalization at preparation. No equality to a local gravitational stress tensor, energy billed to measuring apparatus or conserved energy of general cosmological spacetimes has been assumed.
+\clearpage

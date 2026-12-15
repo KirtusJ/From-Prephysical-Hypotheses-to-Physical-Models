@@ -1,0 +1,42 @@
+\section{The interaction and its observers}
+\label{sec:setup}
+A frequency separates the two parties. They are modes on the same spatial circle. Each contains two directions of motion. In each direction there are two polarizations. An observer who reads only two frequencies must allow for the gravitational interaction with the other ones.
+
+\turn{Where the phase comes from}
+Use vacuum Gowdy gravity on a three-torus, with area time \(T\), base period \(2\pi\) and positive normalization \(\kappa\). Take geodesic normal coordinates for the hyperbolic shape of the symmetry orbits about a square torus. A half-period shift combined with the order-two action on shape that negates these coordinates selects the odd spatial frequencies. The remaining continuous constraint requires zero total spatial momentum.
+
+For conventions and the calculation below see the program's
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/03f7dac39ced2b1a83983352851cb940f131c181/Director_G/quantum_unification/Vacuum.md}{period average}. In free normalization, let \(z\) be the scaled two-component field and \(p\) its momentum. Write \(u\wedge v=u_1v_2-u_2v_1\). The first nonlinear term of the Hamiltonian is \(V/T\), with
+\[
+ V=\frac{1}{6\kappa}\int_0^{2\pi}
+        [(z\wedge z_x)^2-(z\wedge p)^2]\dd x .
+\]
+On free waves, space and time averaging separate the two traveling phases. The average is \(-J_L J_R/(2\pi\kappa)\) up to a fixed scalar. Each \(J\) counts positive minus negative helicities in its direction across all retained frequencies. We set \(\hbar=1\).
+
+This paper takes the resulting interaction-picture unitary
+\begin{equation}\label{eq:gate}
+ U=\exp(\im\theta J_LJ_R),\qquad
+ \theta=\log(T_f/T)/(2\pi\kappa)
+\end{equation}
+as the exact object to study. Section~\ref{sec:limit} specifies a regime transferring bounded predictions to the regulated dynamics. This transfer does not preserve exact zeros.
+\clearpage
+
+\turn{Inputs and admissible noise}
+Select distinct frequencies \(A,B\). In each direction at each frequency put \(M\ge1\) bosons into one linear polarization. In the circular basis this is the symmetric product of \(M\) copies of the \(+1\) eigenstate of Pauli \(X\). Helicity is Pauli \(Z\). Our notation \(L,R\) now denotes the two sums of observed helicities, each over \(2M\) spins. The number in each direction is fixed, so each party has zero spatial momentum.
+
+Prepare the remaining frequencies independently of \(A,B\), with zero total momentum. Allow an arbitrary state there. When it is traced out, only the joint probabilities of its directional charges \(h_L,h_R\) enter. Indeed, orthogonal charge sectors have zero cross trace. The observed unitary conditional on a charge pair is
+\[
+ U_h=\exp[\im\theta(L+h_L)(R+h_R)] .
+\]
+A phase depending on \(h\) alone disappears. The two linear terms give rotations shared across the two labels.
+
+Let \(k\) be the smallest available unread frequency. Free wave energy is measured above the vacuum. The odd wave numbers imply
+\begin{equation}\label{eq:pay}
+ h_L\equiv h_R\pmod 2,\qquad
+ E/k\ \ge\ 2\,\E\max(|h_L|,|h_R|).
+\end{equation}
+The two directions have the same free energy because their momenta cancel. In either direction the number of particles has the parity of this integer energy, and the helicity sum has the parity of the particle count. Each particle costs at least \(k\). Conversely, for any pair of equal parity put \(\max(|h_L|,|h_R|)\) particles at \(k\) in each direction and choose the signs to attain both sums. Mixing these preparations attains equality. A finite number cutoff must accommodate the chosen support.
+
+\turn{Two observation rules}
+Full local access means all operators on each label. Restricted access retains only operators invariant under exchange of directions and simultaneous flip of both helicities, independently on each side. These actions commute. Their local average, called the twirl below, gives the same predictions as restricting the measurements. We do not impose invariance under all continuous polarization rotations.
+\clearpage

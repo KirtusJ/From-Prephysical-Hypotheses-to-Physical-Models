@@ -1,0 +1,71 @@
+\section{What these count settings approach}
+\label{sec:gauss}
+The finite calculation used exact rotations. A separate limit explains why a family of count tests works and specifies how to change the axes with the population. At each label sum Pauli operators over the two batches and define
+\[
+ Q_+=\frac{\sum Z}{\sqrt{2M}},\qquad
+ P_+=-\frac{\sum Y}{\sqrt{2M}},\qquad
+ c=2t,\quad \nu=\sqrt{1+c^2}.
+\]
+The minus sign gives \([Q_+,P_+]=2\im\sum X/(2M)\). Put
+\[
+ x=\sqrt\nu\, Q_+,\qquad p=(P_+-cQ_+)/\sqrt\nu .
+\]
+For \(z>0\) and \(0<d<\pi/2\), set \(\beta_\pm=\pi/4\pm d/2\). Use \(C,D\) defined respectively by the minus and plus angles in
+\[
+        \cos[\sqrt z\,(x\cos\beta_\pm+p\sin\beta_\pm)] .
+\]
+The exponential inside each real part factors into identical single-spin rotations. This is the measurement rule of Section~\ref{sec:counts}.
+
+\turn{Theorem 8. A finite list of count settings suffices}
+For fixed \(t,z,d\), let \(\theta=t/M\) and \(s=o(\sqrt M)\). Uniformly over the allowed hidden laws the score~\eqref{eq:score} tends to
+\begin{equation}\label{eq:limit}
+ \frac{\ee^{-\nu z}}2\left[
+ \cosh(cz)-\cosh(\nu z)+\sinh(\nu z\cos d)\sin(z\sin d)
+ \right].
+\end{equation}
+For example \(t=\pi/4,\ z=1,\ d=\pi/5\) gives a value in \((0.0312,0.0313)\). The count angles here need not optimize the finite system. At small populations an asymptotic choice can even give the opposite sign.
+
+The unread charges change a pure branch from its noiseless version by at most \(|\theta|\sqrt{2M(h_L^2+h_R^2)}\) in vector norm, after a scalar phase is removed. This follows from \(|\ee^{\im u}-1|\le |u|\) and the original binomial variances. The mean effect therefore vanishes by the first moment alone.
+\clearpage
+
+\turn{Justifying the fluctuation limit}
+For one batch write \(q=\sum Z/\sqrt M,\ p_0=-\sum Y/\sqrt M\). In the product input the expectation of an ordered product of \(\exp(\im(a_jq+b_jp_0))\) is a single-spin expectation raised to \(M\). Multiplication to second order gives the one-spin factor
+\[
+ 1-\frac{|\sum_j v_j|^2}{2M}
+   -\frac{\im}{M}\sum_{j<l}v_j\wedge v_l+O(M^{-3/2}),
+ \quad v_j=(a_j,b_j).
+\]
+Indeed \(Z(-Y)=\im X\). The limit is that of one vacuum mode with \([q,p_0]=2\im\) and both variances one, by the Weyl product formula. The four independent batches give four such modes.
+
+There is also a quadratic phase acting on the vector. In the four commuting \(q\) coordinates this is one fixed bounded continuous function \(F\) of modulus one. Approximate \(F\) in \(L^2\) of standard Gaussian measure by a finite linear combination of characters. These are dense by uniqueness of Fourier transforms of finite measures. For a fixed approximation, the squared errors converge by the ordinary central limit theorem, since the squared difference is bounded and continuous. Matrix elements of each approximant converge by the preceding product calculation. The observables have bounded norm. Taking the approximation error to zero proves convergence with the quadratic phase present.
+
+\turn{The sign in the readout}
+For the sum and difference modes at each label the phase splits into opposite shears. Its sum part is
+\[
+ \exp\left[\im t(Q_{+,A}+Q_{+,B})^2/2\right].
+\]
+This adds \(c(Q_{+,A}+Q_{+,B})\) to each \(P_+\) in the Heisenberg picture. Thus in \(x,p\) each local symmetrized covariance is \(\nu I\). The cross block has diagonal zero and off-diagonal \(c\). The difference modes are spectators for these settings.
+\clearpage
+
+\turn{Evaluating the score}
+Write \(C\) for the first cosine and \(D\) for the second as before. The Gaussian characteristic function and the sum \(\beta_-+\beta_+=\pi/2\) give
+\[
+\begin{aligned}
+   \avg{C\ot D}=\avg{D\ot C}&=\ee^{-\nu z}\cosh(cz),\\
+   \avg{C^2}=\avg{D^2}&=\ee^{-\nu z}\cosh(\nu z).
+\end{aligned}
+\]
+Inside one label the two exponents do not commute. In their given order the Weyl multiplier for two positive signs is \(\exp(-\im z\sin d)\). Averaging the four sign choices yields
+\[
+        \avg{CD}=\ee^{-\nu z}
+           \cosh(\nu z\cos d+\im z\sin d).
+\]
+Inserting these three quantities proves~\eqref{eq:limit}. The positive contribution comes entirely from the imaginary part. Replacing the ordered rotations by commuting versions would lose it.
+
+\turn{Checks on the interpretation}
+The first two moments of the transverse variables \(Y,Z\) alone lose their inter-party correlations after local independent helicity flips. The count score remains sensitive to higher moments. No assertion about every longitudinal spin observable follows from this observation.
+
+At \(t=0\) the state is separable for every population and every hidden preparation. At \(d=0\) the two observables coincide and the commutator vanishes. In both cases a positive score would signal a problem with the calculation or the assumptions of the test.
+
+The limit also has a directional weakness. To leading order it observes the displacement of the sum mode from \(h_L+h_R\). A large difference charge can go almost unseen by these axes. Insensitivity to some noise directions does not give uniform protection from all of them.
+\clearpage

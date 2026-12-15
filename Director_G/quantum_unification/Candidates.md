@@ -128,3 +128,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Reject the inference from small radiation to complete return.** For arbitrarily rapid sign alternation the emitted displacement can vanish while the unwrapped scalar phase diverges. At a [fixed finite number of cumulative phases](math/echoalphabet.tex) the two tests cannot both pass on the prescribed continuum of source coordinates. With an unknown clock dilation in an interval even two values of the common component suffice for an [obstruction](math/echoclock.tex) under the specified frequency-independent controls.
 
 **Preserve the physical distinction.** An inverse free rotation is allowed in the short loop. It is absent in both obstructions. The next test needs to derive the coupling, scalar, pulse and return tests in a single dynamical model.
+
+## Q12 · Unread waves
+
+**Retain a conditional price for lost information.** In the [averaged wave](math/polmodel.tex), the exact energy price at the tuned time is linear in the occupation. The price of approaching the separable set to a fixed small tolerance scales as its square root. This second order of growth survives two local label ambiguities. [A single score](math/poldata.tex) can lose its force much sooner.
+
+**Reject a proposed counterexample.** Averaging over an unknown interaction time within a fixed positive interval does not suppress the grid test for an independent broad Gaussian. The [follow-up computation](Polarization.md) also separates an unshifted grid from a bounded random translation in two-sided exponential noise. The uniform lower bound under arbitrary time and charge correlations at higher costs remains open.
+
+**Preserve the apparatus question.** The count test accepts separable preparations if one control bit leaks in advance. The readout and independence assumptions need a physical origin. The result cannot by itself decide what produces the gravitational interaction.

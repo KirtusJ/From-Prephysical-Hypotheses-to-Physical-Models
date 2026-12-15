@@ -115,7 +115,12 @@ modules={
 'CreatorEstimate':'cross creator pairScale',
 'VisitAlgebra':'parity odd widths moments forced scaling',
 'VisitClock':'noFlat hasSlope moments flat3 duty',
-'VisitAnalytic':'bounded rectangle vertical realOnRay endpoints uncertainty'}
+'VisitAnalytic':'bounded rectangle vertical realOnRay endpoints uncertainty',
+'SpinRows':'same split flat obstruction openBox shift closedBox',
+'SpinDFT':'orth invert uniform',
+'SpinCharge':'parityPeriod evenRoot sameParityLaw',
+'SpinAngle':'zero flip absolute multiples reach edge supported endpoints erase',
+'SpinBudget':'evenSquares oddSquares oddTotal evenTotal price sharp'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

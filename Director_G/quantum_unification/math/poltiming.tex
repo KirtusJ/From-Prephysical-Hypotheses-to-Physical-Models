@@ -1,0 +1,62 @@
+\section{What if the clock reading varies?}
+\label{sec:timing}
+To finish Theorem 5, twirl the witness locally. This leaves the value on the twirled state unchanged and preserves nonnegativity on separable states. Trace duality gives the lower bound. The tensor sums also describe a measurement. Split each local factor into Hermitian real and imaginary parts and randomize over the finitely many terms with known weights. The score is bounded independently of \(M\). These local observables require coherent combinations of different charge counts.
+
+\turn{Theorem 6. No timing tag at bounded scaled cost}
+Allow \(t\) to vary arbitrarily within a fixed interval \([a_0,b_0]\subset(0,\infty)\), even correlated with the charges. If \(s\le C\sqrt M\) for fixed \(C\), the distance of the locally twirled mixture from the separable set is bounded below by a positive constant for all large \(M\). No per-trial observation of \(t\) is needed.
+
+Use the grid with \(w\) asymptotic to \(\gamma\sqrt M\) and \(a,g\) asymptotic to \(\sqrt M\). Make each offset a sum of eight independent uniform draws on the multiples of four in
+\([-L\sqrt M,L\sqrt M]\), where \(L=\gamma^{-1/2}\). For lag \(r\) among \(2a,g,g+w,g-w\), the single-draw characteristic function has magnitude bounded by
+\[
+    \frac{1}{(2\lfloor L\sqrt M/4\rfloor+1)|\sin(4\theta r)|}
+       \le C_1/L
+\]
+by the geometric sum and \(a_0>0\). Thus all unwanted terms together are \(O(\gamma^4)\), uniformly in \(t\) and the charges.
+
+For lag \(w\), every shift phase is \(O(\sqrt\gamma)\). The surviving sine squared is between positive constants times \(\gamma^2\). Replacing the hidden cosine by one costs \(O(\gamma^3 C)\) in the averaged form, using the unconditional first moment. Choose \(\gamma\) small before taking \(M\) large. The bounded-weight argument still works, with constants depending on \(C,a_0,b_0\). This proves the claim.
+\clearpage
+
+\turn{What information a coarse tag can supply}
+Suppose the experiment returns a tag \(\widehat t\in[a_0,b_0]\) with \(|t-\widehat t|\le\eta\) on each trial. Assume the tag is available before measurement choices and that the separable comparison holds conditional on the tag.
+
+Design the shifts in~\eqref{eq:notches} at \(\widehat t\). For each required zero use \(r_0\) independent copies of the offset that supplies it, where \(r_0\) is a fixed positive integer. At an unwanted lag each relevant cosine is Lipschitz in \(t\) with a uniform constant, since the lag and the shift are both \(O(\sqrt M)\). Its average vanishes at the tag. Multiplication therefore bounds the residual by \(O_{r_0}(\eta^{r_0})\).
+
+All supports still fit inside a fixed multiple of the central region. Shrink \(\gamma\) and \(b_t\) uniformly, allowing dependence on \(r_0,a_0,b_0\). At the retained lag the averaged negative magnitude is at least a constant times \(r_M(s)\). As before the unconditional mean controls the cost of replacing the hidden cosine by one, now with an absolute error of at most \(C_2\gamma^3 r_M(s)\) against a main term of order \(\gamma^2 r_M(s)\). Hence the order of the lower estimate persists if
+\[
+                         \eta^{r_0}=o(r_M(s)).
+\]
+The bound concerns a score using the tag, and need not hold for the state after the tag is thrown away.
+
+\clearpage
+
+\turn{A class that needs no tag even at higher cost}
+Let \(B=s/(2\sqrt M)\to\infty\), with \(s\le bM\) for a sufficiently small constant \(b>0\), and write \(h=H/\sqrt M\). At each trial require the following additional bound for the conditional characteristic function, uniformly for \(1/2\le |r|\le3\) at almost every \(t\):
+\[
+         \left|\E\left[\ee^{2\im t r h}\mid t\right]\right|
+                  \le C_3 B^{-2}.
+\]
+Then the order \(M/s^2\) lower bound holds on the unlabelled mixture. This extra hypothesis is essential to the following proof.
+
+Use \(a,g\) asymptotic to \(\sqrt M\), and \(w\) rounded down from \(\gamma\sqrt M/B\) as before. Take both offsets independently uniform on multiples of four in \([-L\sqrt M,L\sqrt M]\). All four unwanted lags divided by \(\sqrt M\) are in the indicated range. Their total contribution is \(O(C_3/(L B^2))\) by the single-draw estimate and conditioning on \(t\). The main term is negative of order \(\gamma^2/B^2\). Indeed the shift at this lag has phase \(O(L\gamma/B)\), and replacing the hidden cosine by one costs \(O(\gamma^3/B^2)\) by the mean bound. First choose \(\gamma\) small, then \(L\) large and fixed, then \(b\) small enough for rounding. This gives the stated order by the same bounded witness.
+
+For example take \(h_L=h_R=H\) independent of \(t\) and \(\Pr(H=j)\) proportional to \(q^{|j|}\) on the integers with \(q=\exp(-1/(B\sqrt M))\). Then \(\E|H|=1/\sinh(1/(B\sqrt M))\le B\sqrt M\). Its characteristic function at \(u=2tr/\sqrt M\) is
+\[
+       \frac{(1-q)^2}{(1-q)^2+4q\sin^2(u/2)}.
+\]
+It satisfies the additional bound, since \(|u|\) is between two positive constants times \(1/\sqrt M\).
+\clearpage
+
+\turn{A proposed counterexample and why it fails}
+One concern was that averaging over an octave of times might automatically hide the signal in sufficiently broad noise. We can check this directly for one proposed distribution using the continuous version of the filtered kernel. Work in scaled coordinates and take \(1\le t\le2\). Let \(h\) be a centered Gaussian of standard deviation \(B\) independent of \(t\). Its absolute first moment is below \(B\).
+
+Take the grid at \(U=V=0\), \(a=g=1,\ w=1/(8B)\), with no random offsets. At a nonzero lag \(r\) the hidden factor is \(\exp(-2B^2t^2r^2)\). For \(B\ge1\) all unwanted lags have absolute value at least \(7/8\), so their total contribution is \(O(\exp(-49B^2/32))\). The remaining term at each \(t\) is
+\[
+              -8\sin^2(t/(8B))\,\exp(-t^2/32).
+\]
+This is negative of order \(1/B^2\) even after arbitrary time averaging. A Cauchy law, also suggested, fails the first-moment requirement. These are checks on possible counterexamples. The integer example on the preceding page belongs to the wave model itself.
+
+Neither a bounded number of nodes nor a bounded spatial support places a uniform frequency cutoff on the dependence on \(t\). The exponent also contains the unbounded charge. Individual tests that fail on some choices of time and charge need not fail on a common law. Establishing the existence of a law that defeats all tests would require a separate argument.
+
+\turn{Open case}
+For \(\sqrt M\ll s\ll M\), a timing interval with no tag still allows the upper estimate by choosing a fixed time inside it. Theorem 6 does not give the matching lower order in that case. Its constants deteriorate if \(C\) is allowed to grow. The fixed-time calculation also cannot simply remove a different local unitary in every member of an unlabelled mixture.
+\clearpage

@@ -1,0 +1,55 @@
+\section{When erasure is exact}
+\label{sec:erase}
+Write \(x,y\in\{0,\ldots,M\}^2\) for the numbers of positive helicities in the two directions at \(A,B\). Define
+\[
+ m=(M,M),\quad j=x+y-m,\quad Q=2M,\quad \alpha=4\theta .
+\]
+Then \((L,R)=2j\). The one-party amplitude is
+\[
+ b_x=2^{-M}\sqrt{\binom{M}{x_1}\binom{M}{x_2}}>0 .
+\]
+Put \(\varphi(j)=\exp(\im\alpha j_1j_2)\) and
+\[
+ f(d)=\E\exp[\im\alpha(d_1h_R+d_2h_L)/2].
+\]
+The observed density entry at \((x,y),(x',y')\) is
+\begin{equation}\label{eq:rho}
+ b_x b_y b_{x'} b_{y'}\,
+ \varphi(j)\overline{\varphi(j')}\, f(j-j') .
+\end{equation}
+
+\turn{Theorem 1. A full-access criterion at every angle}
+The following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item The observed state is separable across the two frequencies.
+\item It has positive semidefinite partial transpose (PPT).
+\item For all integer \(d\) with \(|d_i|\le Q\), except the four corners \(|d_1|=|d_2|=Q\), a nonzero \(f(d)\) requires both \(\alpha d_i\in 2\pi\ZZ\).
+\item Deleting \(\varphi\) leaves every entry unchanged.
+\end{enumerate}
+Every separable state is PPT by transposing each second local factor. If the third condition holds, the exponent difference is \(\alpha(d_1j_2+j'_1d_2)\) with \(d=j-j'\). At a corner \(j'=-j\), so the difference is zero as well. Deleting the chirp leaves a mixture of product rotations of the initial state. It remains to prove that PPT forces condition 3.
+\clearpage
+
+\turn{Why the missing entries must vanish}
+Apply the invertible local filter with diagonal \(1/b_x\) on each side. We use a congruence to check positivity. Its conditioning makes it unsuitable as a quantitative test. In the partial transpose the arguments of the two chirps are
+\[
+ u=x+y'-m,\qquad v=x'+y-m,\qquad
+ d=u-v=(x-y)-(x'-y').
+\]
+All entries within a fixed \(x-y\) block are one. In a positive semidefinite matrix any two such rows agree everywhere, since the difference of their basis vectors has zero quadratic form.
+
+Shift both \(x,y\) by the same integer vector \(e\). This preserves \(d\), and changes the ratio of the chirps by
+\[
+                  \exp[\im\alpha(e_1 d_2+e_2 d_1)] .
+\]
+If \(|d_1|\le Q-1\), we may realize \(d_1\) with \(x_1,y_1\) in \([0,M-1]\) and \(x'_1,y'_1\) in \([0,M]\). The difference of the two integer difference intervals fills \([1-Q,Q-1]\). Now \(e=(1,0)\) is legal, so nonzero \(f(d)\) implies \(\alpha d_2\in2\pi\ZZ\). Interchanging the coordinates proves the other condition throughout the interior.
+
+\turn{The edge that cannot be translated}
+Suppose \(|d_1|=Q\) and \(|d_2|<Q\). The surviving translation gives \(\alpha Q=2\pi n\). If \(d_2=0\) we are done. Otherwise move \(d_1\) to zero and \(d_2\) towards zero by \(Q\), crossing the origin. Both components are now interior. The character multiplier for this move is
+\[
+           \exp[\im\pi n(\pm h_R\pm h_L)]=1
+\]
+by equal parity. The interior result applies, and \(\alpha Q\in2\pi\ZZ\) transfers the conclusion back. The opposite edge follows by exchanging coordinates. This proves the theorem.
+
+The argument uses every occupied local amplitude. A preparation with missing entries, or applying local symmetry averaging before this test, changes the question.
+\clearpage

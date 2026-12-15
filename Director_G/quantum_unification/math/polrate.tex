@@ -1,0 +1,19 @@
+\section{The cost of hiding to a fixed accuracy}
+\label{sec:rate}
+Let \(\rho_\mu\) be the output for hidden law \(\mu\), and \(\calT\) the independent local symmetry average from Section~\ref{sec:setup}. Measure distance using the full trace norm, whose maximum on pairs of states is two. For the dimensionless energy budget \(s\) define
+\[
+ d_M(s)=\inf_{\mu}\inf_{\sigma\in\sep}\|\rho_\mu-\sigma\|_1,\qquad
+ d_M^{\rm inv}(s)=\inf_{\mu}\inf_{\sigma\in\sep}\|\calT\rho_\mu-\sigma\|_1 .
+\]
+In each infimum \(\mu\) ranges over admissible charge laws with \(2\E_\mu\max(|h_L|,|h_R|)\le s\), and \(\sigma\) ranges over separable states. Twirling is local and contracts trace norm. A separable comparison in the second problem can itself be taken invariant.
+
+\turn{Theorem 5. Two-sided estimate}
+Fix \(t>0\) and \(\theta=t/M\). There are positive constants \(c_t,C_t,b_t\), independent of the law and \(M\), such that for all sufficiently large \(M\) and \(0\le s\le b_t M\),
+\begin{equation}\label{eq:main}
+ c_t\,r_M(s)\le d_M^{\rm inv}(s)\le d_M(s)\le C_t\,r_M(s),
+ \quad r_M(s)=\min\{1,M/s^2\}.
+\end{equation}
+Use \(r_M(0)=1\). For each fixed power of \(M\) the upper bound also extends up to that power, with a constant allowed to depend on it. The lower bound comes from uniformly bounded local score functions. Their magnitudes may depend on \(t\). It does not promise a practical number of trials.
+
+For small fixed tolerance the cost grows as \(\sqrt M\). In fact to achieve vanishing distance it is necessary and sufficient that \(s/\sqrt M\to\infty\). For a shrinking target \(\varepsilon\) with \(M\varepsilon\to\infty\), the required budget is of order \(\sqrt{M/\varepsilon}\). We do not extrapolate this formula to exact erasure. Section~\ref{sec:anglescale} shows why such an extrapolation would fail.
+\clearpage

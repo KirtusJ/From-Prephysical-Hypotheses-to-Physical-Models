@@ -225,3 +225,15 @@ Neon's two replies to the Q10.1 measurement question came through different inte
 [Mathematical and physical assessment](review/Disposition.pdf) · [Reproduction](review/README.md)
 
 The clearest mathematical result to retain is the pair of distinct analytic matter preparations with a common future geometry. The leading physical test concerns the averaged gravitational wave. The new calculation in the assessment asks how much unobserved wave energy can erase a particular two-frequency prediction. The thresholds differ between full access and locally symmetry-invariant access. A prior interpolation formula failed an overlap check. The [exact comparison](review/check_charges.py) retains the failure. The effect uses a stipulated readout in one symmetry sector. The parent construction remains open.
+
+## Q12 · 15 December 2026 UTC
+
+[Q12. How much wave energy hides entanglement? (PDF)](output/pdf/Q12%20-%20How%20much%20wave%20energy%20hides%20entanglement.pdf) · [Working notes and challenges](Polarization.md) · [Source](Polarization.tex)
+
+**Question.** Can a natural preparation in the torus model entangle two frequencies when unobserved frequencies have nonzero energy? Compare three different failures. A count test can fail, the state can be hard to distinguish from a separable state, or the state can actually be separable.
+
+**Decision.** Retain all three distinctions in the averaged model. At eight quanta per direction and frequency a particular test can lose its signal at $1.03391777\ldots$ energy units. The minimum for exact separability is $21.25$. The [large-population proof](math/polshifts.tex) works with only a first moment. The [transfer estimate](math/polscales.tex) controls bounded predictions along one regulator path. Exact equality cases remain properties of the averaged unitary.
+
+**Adversarial checks.** Restored the one-sided boundary using simultaneous charge parity, and checked what changes [without parity](Polarization.md). Broad Gaussian noise failed to hide the negative grid value. An unshifted grid can nevertheless have the wrong sign under two-sided exponential noise. The shifted comparison and adverse setting leak are separate from the source calculations. [Scope and attribution](math/polreview.tex) distinguish model assistance from verification.
+
+**Archives.** The Lean compiler processed 112 source files and 564 selected declarations, including 28 in five new files. The guest spin recursion and host multinomial computation agree on 16 modular evaluations via compressed summaries. The [exact host calculation](guest/check_polar.py) retains the full integer coefficients during the test, compares 512 allowed classes and rejects 22 altered guest records. [Independent spin matrices](checks/polar_axes.py) enclose five of the scores, including a maximally adverse charge. These tests use a common parent computer. Two clean builds of the 37-page study agreed, with 57 hyperlinks and 18 bookmarks. SHA-256 `2264693b2d96078d37829e746470090f2d5640cfcda8b02d36dd05f0b41b77ef`. No observations of gravitational waves are reported.

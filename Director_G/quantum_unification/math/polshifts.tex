@@ -1,0 +1,40 @@
+\section{How the eight coefficients work}
+\label{sec:shifts}
+For an offset \(P\) put \(B_P(r)=\E\cos(2\theta Pr)\). Choose
+\begin{equation}\label{eq:notches}
+ B_{Q'}(2a)=0,\qquad B_P(g)=B_P(g+w)=B_P(g-w)=0 .
+\end{equation}
+The second term of~\eqref{eq:grid} then vanishes in the averaged form. At \(u=u'\) this follows from the row sums, and otherwise from the first zero. In the first term equal columns cancel. Apart from those, the last three zeros leave only the four ordered pairs of columns at separation \(\pm w\).
+
+For lag \(w\) the sum over the two rows on both sides contributes
+\((\ee^{-\im\theta aw}-\ee^{\im\theta aw})^2=-4\sin^2(\theta aw)\)
+times a common phase. The surviving column pairs have positive coefficient products. Taking both signs and the factor \(1/2\) in the kernel gives the exact answer
+\begin{equation}\label{eq:gridanswer}
+ -8\sin^2(\theta aw)\, F(w)\cos(2\theta u_0w)\, B_P(w).
+\end{equation}
+
+\turn{Fitting the offsets on the charge lattice}
+Take \(a,g\) to be positive multiples of four asymptotic to \(\sqrt M\). To set a zero at positive \(r\asymp\sqrt M\), round \(\pi/(4\theta r)\) down and up to multiples of four. With each magnitude give either sign equal weight. The two cosines straddle zero for large \(M\), so a convex mixture has the required zero. An exact lattice point needs only that magnitude. Add independent offsets for the three zeros of \(P\), so their characteristic functions multiply. All shifts are \(O_t(\sqrt M)\). No continuum of translation settings is needed.
+\clearpage
+
+\turn{A negative value uniformly over the unread law}
+Choose \(w\) by rounding down to a multiple of four from
+\[
+                   \gamma \min(\sqrt M,M/s)
+\]
+with a small positive \(\gamma=\gamma(t)\). Take \(b_t\le\gamma/8\). For large \(M\) and \(s\le b_tM\) the rounded value retains at least half its size. Restrict each of \(x_0,y_0,D_A,D_B\) to absolute value at most \(\sqrt M/4\) and the allowed parity. Choosing \(\gamma\) sufficiently small makes \(B_P(w)\) and \(\cos(2\theta u_0w)\) at least \(1/2\). The offset bound can be chosen independently of \(\gamma\) once \(w\le g/3\).
+Also
+\[
+       1-F(w)\le 2\theta w\,\E|H|\le\theta w s\le t\gamma.
+\]
+Finally \(\theta aw\asymp_t w/\sqrt M\) is small. Thus~\eqref{eq:gridanswer} is at most \(-c_t r_M(s)\).
+
+\turn{Why the normalized witness stays bounded}
+For each grid use the vector with coefficients \(c_i/[b(x_i,D_A)b(y_i,D_B)]\). Transpose its projector on \(B\). Sum over the Cartesian product of all allowed base labels in the above central boxes with weight \(1/M^2\) per pair, then average the shifts. There are order \(M^2\) pairs, so the negative order just proved is retained.
+
+For fixed offsets and \(i,j\) this sum factors as a tensor product. On the first side it maps each \((x_j,D_A)\) to \((x_i,D_A)\) with weight
+\[
+                 1/[M b(x_i,D_A)b(x_j,D_A)] .
+\]
+The second side has the reversed map, by transposition. Each map is a translation of distinct source labels to distinct target labels with uniformly bounded weights. Its operator norm is bounded. Summing 64 tensors and taking averages preserves a constant bound.
+\clearpage

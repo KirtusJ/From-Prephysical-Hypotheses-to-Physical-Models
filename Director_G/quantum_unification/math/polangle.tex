@@ -1,0 +1,41 @@
+\section{Why a slight detuning can cost so much}
+\label{sec:angle}
+Write \(\|u\|_\circ=\min_{n\in\ZZ}|u-2\pi n|\). Let \(\delta\) be the smallest strictly positive number in
+\begin{equation}\label{eq:small}
+ \big\{\|d\alpha\|_\circ:1\le d<Q\big\}
+       \ \cup\ \big\{\|Q\alpha/2\|_\circ\big\},
+ \qquad Q=2M .
+\end{equation}
+If this set contains only zero, put \(\delta=\infty\).
+
+\turn{Theorem 3. Cost at an arbitrary angle}
+There are positive absolute constants \(c,C\) such that
+\[
+      c/\delta\le\price_M(\theta)\le C/\delta .
+\]
+In particular the price is zero at \(\alpha\in2\pi\ZZ\). Here and throughout we treat the energy budget as a mean, with no fixed upper bound on the number of hidden particles.
+
+\turn{Lower bound}
+Put \(H=(h_L+h_R)/2\), \(G=(h_L-h_R)/2\). They are arbitrary integers and \(\max(|h_L|,|h_R|)=|H|+|G|\).
+For \(d<Q\) in~\eqref{eq:small} with positive distance, both \(f(d,d)\) and \(f(d,-d)\) must vanish. These are the characteristic functions of \(H,-G\) at \(d\alpha\). Since \(|1-\ee^{\im u}|\le |u|\), each vanishing requires mean absolute value at least \(1/\|d\alpha\|_\circ\).
+
+If instead the final member of~\eqref{eq:small} wins with value below \(\pi\), positive distance means \(Q\alpha\notin2\pi\ZZ\). Then \(f(Q,0)=0\), requiring \(\E |h_R|\ge1/\delta\). In a tie at \(\pi\) use \(d=1\), since \(\alpha\) cannot be a multiple of \(2\pi\) when \(\delta\) is finite. These arguments permit \(c=2\).
+
+Keeping \(Q\alpha/2\) rather than \(Q\alpha\) in the final entry matters. A small distance from \(Q\alpha\) to an odd multiple of \(2\pi\) need not make this edge expensive.
+\clearpage
+
+\turn{Upper bound}
+Take \(H,G\) independently with the same integer law. Require its characteristic function to vanish outside \(\|u\|_\circ<\delta/5\), with mean absolute value at most \(C/\delta\). To construct it choose a fixed nonnegative, even Schwartz density \(p\) whose Fourier transform in angular frequency is supported inside \((-1/5,1/5)\). One can square the inverse transform of a nonzero real even smooth bump supported in \((-1/10,1/10)\), and normalize. Give integer \(n\) mass \(\delta p(\delta n)\). Poisson summation gives total mass one and the required support. Summing the rapidly decreasing envelope gives the moment bound for \(0<\delta\le\pi\).
+
+If \(f(d)\ne0\), both
+\[
+         \|(d_1+d_2)\alpha/2\|_\circ,\quad
+         \|(d_1-d_2)\alpha/2\|_\circ
+\]
+are less than \(\delta/5\). Thus \(\|d_i\alpha\|_\circ<2\delta/5\). Every interior coordinate must be exactly resonant by~\eqref{eq:small}. If \(|d_1|=Q>|d_2|>0\), the integer \(Q-|d_2|\) is interior and its distance after multiplication by \(\alpha\) is less than \(\delta\), hence zero. This forces resonance at \(Q\) too. When \(d_2=0\), use the final entry of~\eqref{eq:small}. Exchanging coordinates finishes the argument by Theorem 1.
+
+\turn{Attainment and a discontinuity}
+A bounded mean cost makes the probability laws tight on the countable lattice. Along a minimizing sequence a weak limit preserves the bounded character constraints and cannot increase the limiting cost. There is also a finite optimizer. Preserve the real and imaginary parts of the finitely many required coefficients, total mass and mean cost by positive cubature. See Section~\ref{sec:review}.
+
+At \(\alpha=0\) every state in this calculation stays a product. At nonzero \(\alpha\) tending to zero, the exact erasure cost diverges even for fixed \(M\). Meanwhile the vacuum output tends continuously to a product. Exact membership and observational proximity can have opposite behavior.
+\clearpage

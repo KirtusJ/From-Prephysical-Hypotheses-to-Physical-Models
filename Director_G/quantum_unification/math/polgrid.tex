@@ -1,0 +1,49 @@
+\section{A witness with no shared orientation}
+\label{sec:grid}
+Why should a lower bound survive the removal of both directional and helicity labels? We use coherences in two different directions of the table of charges. One changes the sum of the two parties' coordinates and one changes their difference.
+
+\turn{A local change of coordinates}
+For a single label write the observed directional charges as \(l,r\) and put
+\[
+          x=(l+r)/2,\qquad D=(l-r)/2 .
+\]
+We now use \(x,y\) for the first coordinates of the two parties, and \(D_A,D_B\) for the second. The allowed pairs satisfy
+\[
+         |x|+|D_A|\le M,\qquad x+D_A\equiv M\pmod 2
+\]
+and likewise for \(B\). The local symmetry group permits independent sign flips of \(x,D_A\). In this basis the amplitudes are
+\[
+       b(x,D)=2^{-M}
+       \sqrt{\binom M{(M+x+D)/2}\binom M{(M+x-D)/2}}.
+\]
+They are even in each coordinate separately. For any fixed \(C\), on allowed coordinates of size at most \(C\sqrt M\) they lie between positive constants times \(M^{-1/2}\). This follows from the central binomial coefficient and the product of the successive ratios through \(O(\sqrt M)\) positions. The constants may depend on \(C\).
+
+Keep \(D_A,D_B\) fixed on each matrix element. Their phase cancels since the total product in~\eqref{eq:gate} is
+\[
+             (x+y+H)^2-(D_A+D_B+G)^2.
+\]
+The law may correlate \(H,G\). No factorization is used. The two independent flips of \(x,y\) will symmetrize \(H\) and exchange the roles of the total and the difference.
+\clearpage
+
+\turn{The kernel that remains}
+Write \(u=x+y,\ v=x-y\). Transpose at \(B\) and divide out the four positive amplitudes. Relative to primed coordinates the kernel of the twirled state is
+\begin{align}
+ K&=\tfrac12\ee^{\im\theta(u+u')(v-v')}F(v-v')\nonumber\\
+   &\quad+\tfrac12\ee^{\im\theta(v+v')(u-u')}F(u-u'),
+   \qquad F(r)=\E\cos(2\theta Hr).\label{eq:grid}
+\end{align}
+Indeed before the twirl the two arguments of the square are \(x+y'+H\) and \(x'+y+H\). Subtraction gives \(v-v'\) and addition gives \(u+u'+2H\). Flipping both parties replaces \(H\) by \(-H\). Flipping the second exchanges \(u,v\). The \(D\)-coordinate flips do not change the answer.
+
+\turn{Eight coefficients}
+Choose a base \(x_0,y_0\). Set \(u_0=x_0+y_0,\ v_0=x_0-y_0\). Use two independent real random offsets \(P,Q'\), each a symmetric law on multiples of four. All spacings below are also multiples of four. With \(U=u_0+P,\ V=v_0+Q'\), take the grid
+\[
+ \begin{array}{c|rrrr}
+     &V&V+w&V+g&V+g+w\\ \hline
+ U-a & +1&+1&-1&-1\\
+ U+a & -1&-1&+1&+1
+ \end{array}
+\]
+where \(0<2w<g\). Denote these coefficients by \(c_i\). Every pair \((u_i,v_i)\) gives \(x_i=(u_i+v_i)/2,\ y_i=(u_i-v_i)/2\) of the required parity. For large \(M\) we work in a fixed multiple of the central \(\sqrt M\) region.
+
+The quadratic form \(\sum_{i,j}c_i c_j K_{ij}\) must be nonnegative for separable states after applying the same filter. Both the offset average and the use of many base points will preserve that inequality.
+\clearpage

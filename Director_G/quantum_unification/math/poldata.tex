@@ -1,0 +1,67 @@
+\section{An exactly checked population of eight}
+\label{sec:eight}
+Use \(M=8\), \(\theta=\pi/32\), and the rotations
+\[
+ U=\frac{218 I+21\im(2Z-Y)}{223},\qquad
+ V=\frac{218 I+21\im(-Z-2Y)}{223}.
+\]
+The axes are perpendicular and \(218^2+5\cdot21^2=223^2\). The parameters were selected after numerical exploration. The test is one feasible design. We do not claim optimality among count tests.
+
+\turn{Theorem 7. The first possible loss of certification}
+Let \(W_h\) be the score expectation given the hidden charges, and put \(W_0=W_{(0,0)}\). Over the allowed nonzero charges the largest drop per unit energy is
+\[
+          \lambda=\max_h\frac{W_0-W_h}{2\max(|h_L|,|h_R|)} .
+\]
+The exact coefficient comparison described next gives the enclosures
+\[
+\begin{aligned}
+ 0.02067442679&<W_0<0.02067442680,\\
+ 0.01999620023&<\lambda<0.01999620024,\\
+ 1.03391777187&<W_0/\lambda<1.03391777189 .
+\end{aligned}
+\]
+Only \(h=(8,8),(-8,-8)\) maximize the ratio. Consequently every law with \(E/k\le s\) satisfies \(\avg W\ge W_0-\lambda s\). Mixing vacuum with one of these two charges at probability \(s/16\) attains equality for \(0\le s\le16\). The score can first vanish at \(s=W_0/\lambda\).
+
+At the threshold the adverse component has probability about \(6.46\%\). A calculation using only the mean charge could miss it entirely, since an equal mixture of both bad signs has zero mean charge. The smallest energy allowing full separability is \(21.25k\) by Theorem 2. We have not computed the exact price for separability of the locally twirled state at this population.
+\clearpage
+
+\turn{An integer calculation in two implementations}
+Set \(\zeta=\exp(\im\pi/16)\). The observed totals are even, so all relative phases are powers of \(\zeta\), and each hidden charge is periodic modulo 32. Of the \(32^2\) residues exactly 512 have equal parity. Use minimum absolute representatives in the denominator of the drop ratio when the numerator is positive.
+
+For a numerator matrix \(T\) put
+\[
+             P_T(a,b)=T_{00}+T_{01}b+T_{10}a+T_{11}ab .
+\]
+To evaluate \(T_*\otimes R_*\), let \(K_{pq}\) be the coefficient of \(a^p b^q\) in \(P_T^8P_R^8\). The minus-helicity counts in bra and ket are \(p,q\) for the left direction and \(i,j\) for the right. Multiply \(K_{pq} K_{ij}\) by \(\zeta\) raised to
+\[
+ 2[(8-q)(8-j)-(8-p)(8-i)]+(p-q)h_R+(i-j)h_L
+\]
+and sum. This is the individual-spin expansion of the expectation. Divide by \(446^{32}\) when the two matrices have denominators \(223,223\), or \(223^2,1\). Identity constants use the same overall scaling.
+
+The host expands the polynomials by multinomial coefficients and uses \(\im=\zeta^8\), \(\zeta^{16}=-1\). Thus \(16\cdot446^{32}W_h\) has 16 integer coefficients. Paired coefficients give real values using \(2\cos(j\pi/16)\). Three positive half-angle square roots and the cosine recurrence enclose these numbers by outward integer arithmetic at denominator \(2^{170}\). The host compares every allowed residue, checking ties by coefficient equality.
+
+The PCP-OS program adjoins left spins recursively, then sums the right spins conditionally. It evaluates the scaled polynomial at all 16 odd powers of two modulo 65537. At each root the order-sensitive 64-bit summaries over all 1,024 positions agree with the host. This modular check can miss collisions. The certified intervals use the full host integers.
+\clearpage
+
+\turn{A fixed trial count under explicit assumptions}
+Here is a conservative way to interpret the score if the measurements were available. Fix \(N\) in advance and draw fresh private settings after each input has been committed. Under the null, each conditional input given the past is separable. Under the alternative assume conditional mean ideal score at least \(q>0\). Measurement errors may shift either conditional mean by at most \(\epsilon\). The same score range must hold. If \(q>2\epsilon\), thresholding the sample mean at \(q/2\) bounds each error probability by
+\[
+                        \exp[-N(q-2\epsilon)^2/8] .
+\]
+Indeed for each centered increment its conditional log moment generating function has second derivative at most one, being the variance under exponential reweighting of a variable in an interval of length two. Its value and derivative at zero vanish. Induction over trials, exponential Markov and optimization give the bound. See also the analysis of correlated noise by \href{https://arxiv.org/abs/2002.12400}{Dirkse and collaborators}.
+
+For the vacuum under the averaged model one may use \(q=0.020674\). With zero error allowance, 87,000 trials suffice for both error bounds to fall below one percent. Conditional total variation error at most \(\tau\) in the entire trial distribution permits \(\epsilon=2\tau\). This particular guarantee becomes empty at \(\tau\ge q/4\). A bound on a single marginal need not suffice.
+
+\turn{Two failure modes}
+Reversing the order of the two local rotations in the second procedure changes the sign of the commutator contribution. For the specified signal this defeats certification. The mean squared discrepancy in procedure 1 cannot detect the mistake.
+
+Even a single bit of advance information matters. Suppose the source learns the procedure, with no knowledge of the party, assignment or signs. For procedure 1 it prepares every spin in \(+X\). The count scores are independent with common variance
+\[
+ v=\tfrac12[1+(2r^2-1)^{16}]-r^{32},\qquad r=218/223.
+\]
+For procedure 2 it gives each spin Bloch vector \((27,-24,8)/37\). With this one-spin density \(\tau_1\), the expected sine is
+\(
+ m=\tfrac14\sum_{e,f=\pm1}\ii[(\tr(\tau_1 U^e V^f))^{16}]
+\)
+where the power acts on the scalar trace. Exact substitution gives \((m-v)/2>0.08526\), over four times the predicted vacuum score. Both preparations are separable. They may also be locally twirled.
+\clearpage

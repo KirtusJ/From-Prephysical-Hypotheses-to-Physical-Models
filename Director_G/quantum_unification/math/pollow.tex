@@ -1,0 +1,37 @@
+\section{A population-dependent observation time}
+\label{sec:anglescale}
+Let \(\theta=t/M\) for fixed \(t>0\). This \(t\) is a scaled interaction parameter. The final area is \(T_f=T\exp(2\pi\kappa t/M)\).
+
+\turn{Theorem 4. Two regimes of the exact price}
+For \(0<t\le\pi/4\),
+\[
+                   \price_M(t/M)=\frac{2\pi M}{3t}+O_t(1).
+\]
+For \(t>\pi/4\) and \(t/\pi\) rational, the order is \(M\). When \(t>\pi/4\) and \(t/\pi\) is irrational, there are subsequences of order \(M\) and subsequences costing at least a constant times \(M^2\).
+
+\turn{Lower estimate through the endpoint}
+The angle \(t=\pi/4\) was solved exactly. Below it, all nonconstant mixed Fourier coefficients with both coordinate indices of modulus below \(2M\) vanish for the torus law of
+\[
+                   Z=(2t/M)(h_L,h_R)\pmod {2\pi}.
+\]
+This follows from Theorem 1. Convolve each coordinate independently with a circular density proportional to
+\(\left|\sum_{j=0}^{M-1}\ee^{\im j u}\right|^4\).
+The result is exactly uniform because the kernel has degree \(2M-2\). Its mean circular displacement is \(O(1/M)\). Indeed the fourth power has integral at least \(cM^3\) by integration over \(|u|\le 1/M\) and is bounded by \(C\min(M,1/|u|)^4\) for \(0<|u|\le\pi\).
+
+The largest of the two circular distances to zero changes by at most the sum of the displacements. Its uniform mean is \(2\pi/3\), by integrating the tail \(1-(u/\pi)^2\). Since reduction to a circle only decreases distance,~\eqref{eq:pay} gives the required lower estimate.
+\clearpage
+
+\turn{Matching construction below the endpoint}
+Use only even charges \(h_i=2n_i\). Put \(\gamma=4t/M\) and \(P=2\pi/\gamma\). Independently in each direction, draw \(u\) uniformly in \([-P/2,P/2]\). Conditional on \(u\), take \(n\in\ZZ\) with probability
+\[
+                          p(n-u)
+\]
+where \(p\) is a nonnegative Schwartz density with transform supported strictly inside \((-(2\pi-8t),\,2\pi-8t)\). The construction in the preceding section gives such a density. Poisson summation gives total weight one for every \(u\), and \(\E(|n-u|\mid u)\) is uniformly bounded by rapid decrease.
+
+For \(0<|d|\le2M\), the conditional sum of \(\exp(\im\gamma d n)\) has only the zero alias in Poisson summation, since \(|\gamma d|\le8t\). It equals a fixed Fourier coefficient of \(p\) times \(\exp(\im\gamma d u)\), with the transform sign set by convention. Averaging \(u\) removes it exactly. The two integers therefore obey Theorem 1. The cost is at most \(4P/3+O_t(1)\) by comparison with the two continuous uniforms. This is the stated upper estimate.
+
+\turn{Beyond the endpoint}
+Write \(\lambda=\pi/(2t)<2\). The distances inside~\eqref{eq:small} are \(4t/M\) times the distances from integers \(d\) to the lattice \(M\lambda\ZZ\). The final entry is independent of \(M\). For rational \(\lambda\), nonzero distances before scaling have a positive lower bound. Use \(d=1\) for the opposite estimate at large \(M\).
+
+For irrational \(\lambda\), the pigeonhole principle gives infinitely many \(M\) with \(0<|d-M\lambda|\le 1/M\) for some interior \(d\). This gives the quadratic lower subsequence. Only finitely many positive lattice multiples \(jM\lambda\) can approach the interval \([1,2M-1]\). Infinitely many fractional parts of \(M\lambda\) avoid fixed small neighborhoods of the fractions with any of these denominators. Indeed the arbitrarily small nonzero rotation steps just obtained, and their successive multiples, visit every interval. Use Theorem 3 on this second subsequence.
+\clearpage

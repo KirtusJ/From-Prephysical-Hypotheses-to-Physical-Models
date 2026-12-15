@@ -1,0 +1,28 @@
+\section{Precedents, review and reproducibility}
+\label{sec:review}
+\turn{Physical and mathematical precedents}
+\href{https://arxiv.org/abs/gr-qc/0408018}{Garfinkle} gives the two-polarization Gowdy equations and discusses the geometric status of the base coordinates. \href{https://doi.org/10.1002/cpa.20015}{Ringström} studies the expanding problem. We take the odd half-shift sector and quantization prescription as inputs. These classical studies do not endorse that prescription.
+
+\href{https://arxiv.org/abs/1410.3602}{Byrnes and collaborators} use spin coherent states and collective coupling for quantum information processing. \href{https://arxiv.org/abs/1709.03291}{Szymański and Pawłowski} study entanglement under an Ising-like interaction with losses. The disturbance here is a common rotation from unread modes, constrained by a joint energy and parity law. A similar signal on spins in another medium would not identify a gravitational origin.
+
+\href{https://arxiv.org/abs/quant-ph/9604005}{Peres} supplies the necessary transpose condition. Its converse in Theorem 1 uses the finite box and the phase in~\eqref{eq:rho}. \href{https://arxiv.org/abs/quant-ph/0507168}{Hillery and Zubairy} give moment criteria for entanglement of two modes. The use of local Cauchy--Schwarz is familiar. Here the observables are bounded functions of polarization counts with an ordered local correction.
+
+For Poisson summation on Schwartz functions see
+\href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes16.pdf}{Sutherland, Theorem 16.3}. For a positive finite representation of a vector of integrable statistics see
+\href{https://arxiv.org/abs/math/0502473}{Bayer and Teichmann, Corollary 2}. Include the constant statistic to preserve total probability. These inputs concern the stated mathematical tools. No priority claim is made.
+
+\turn{Program context}
+This investigation asks what can be learned when part of the same field that supplies an interaction also acts as an uncontrolled environment. It presupposes unitary dynamics, a tensor product, Born probabilities, a clock and access to specific preparations. Deriving those inputs and identifying them in nature remain separate obligations.
+\clearpage
+
+\turn{Independent challenges}
+OpenAI Codex developed this study for Kirtus Justus's research program. Claude Fable 5.2 identified a general character-averaging obstruction with unrestricted hidden energy and challenged the version with uncertain timing. A variance test suggested there requires more information than a first-moment budget. A local shear depending on a forgotten time cannot simply be removed by one fixed local operation. We retain the open case in Section~\ref{sec:timing}.
+
+Gemini Neon separately reconstructed the boundary argument for Theorem 1 on the uniform-amplitude matrix. In the physical preparation this matrix follows by local filtering. Neon also checked the Gaussian comparison after being given the tilted vectors and pointed out the usefulness of projecting to typical total charges. A further suggested Gaussian obstruction fails the check in Section~\ref{sec:timing}. Neither model reviewed the entire study.
+
+\turn{What the checks cover}
+The source directory is \texttt{Director\_G/quantum\_unification} on the research branch. The Lean modules \texttt{SpinRows}, \texttt{SpinDFT} and \texttt{SpinCharge} cover the positivity argument, discrete inversion and the tuned parity law for a character with the stated kernel. \texttt{SpinAngle} covers the entry identity at every angle given the character and edge period. \texttt{SpinBudget} evaluates the two tail sums and their optimal mixture. Identifying the physical amplitudes, deriving the counts in the sums, the analytic estimates and the physics remain outside those formal statements.
+
+Run \texttt{guest/check\_polar.py} with the archived logs and compare \texttt{checks/polar.json}. A separate \texttt{checks/polar\_axes.py} exponentiates collective spin generators for five charge pairs, tests the offset grid at \(M=960\) and bounds the Gaussian example. A fresh PCP-OS run uses \texttt{guest/run.py} and the separately supplied research disk. Host and guest share the parent computer. Passing the arithmetic checks cannot establish the independence of the emulator, the detector assumptions or laboratory calibration.
+
+Could a finite apparatus inside this dynamics implement the polarization test with settings independent of its source? The example with one leaked bit shows why the last clause matters.
