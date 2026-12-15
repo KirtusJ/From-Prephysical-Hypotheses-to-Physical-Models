@@ -353,3 +353,17 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two local builds produce the same 30-page PDF. A recorded PCP-OS run and separate host algorithms agree on 945 sign-transition rows and 27 lattice counts. The verifier rejects 975 changes to the record and six alterations of predicted columns. The [rational calculation](checks/collective.py) and [table comparison](checks/phase_table.py) include 439 table mutations. The eight new Lean files compiled with 45 selected declarations. Prior results for 172 files were retained after checking source hashes, selections, toolchain and library pin. The combined receipt covers 1,023 declarations in 180 files. These checks have a common computer and do not formalize the continuum proof.
 
 **Next question.** Does the difference in energy generation between ordinary scalar stress and the Gaussian tensor of the same covariance persist when observers have access only to the stress operators, including their products?
+
+## Q15.E · 15 December 2026 UTC
+
+[Linearized curvature and local stress measurements in a finite region](output/pdf/Q15E%20-%20Linearized%20curvature%20and%20local%20stress%20measurements%20in%20a%20finite%20region.pdf) · [Research summary](Flux.md)
+
+**Question.** With a real stress source throughout a linearized curvature equation, can matching all two-point functions justify replacing curvature by a local Gaussian tensor?
+
+**Result.** For the free massless scalars considered here, a compact curvature smearing translates the interior stress. A Gaussian comparison with the same full ordered vacuum covariance commutes with that interior. The difference persists if the interior algebra is generated only by stress. At fixed mean energy the leading response and the diameter correction are sharp, with a limiting distribution of energy deviations. They depend on the operator and spectral assumptions in the [manuscript](Flux.tex).
+
+**Review.** Fable examined the recovery of bilinears, including transversality at the intermediate point. The trace sign was checked separately against the spatial double dual. Sol examined the spectral restriction, folding at unrestricted energy and the domain estimates for the bounded preparation. The parent and guest consultations used the same model family. The preparation estimates control weights on individual constituents before summation over species. We distinguished the operator norm from a norm on the vacuum. A hard spectral cutoff was replaced by a smooth one before taking limits. No independent confirmation by Neon is claimed.
+
+**Checks.** Two builds give the same 30-page PDF. Direct integration with a tail bound and a logarithmic formula agree on 13 examples. The [table check](checks/flux_table.py) rejects 162 single-entry changes. A fresh emulated PCP-OS run and a host comparison agree on 392 tensor contractions and 26 integrations. The [guest checker](guest/check_flux.py) rejects 421 altered records and nine column changes. Eight new Lean files compiled with 55 selected declarations. Checking previous source hashes, toolchain, library and selections gives a combined receipt for 1,078 declarations in 188 files. The analytical proofs exceed the scope of these checks.
+
+**Open issue.** To infer an obstruction in a dynamical theory requires control of the source law, the gravitational constraint and the dressing of interior operations to the same order.

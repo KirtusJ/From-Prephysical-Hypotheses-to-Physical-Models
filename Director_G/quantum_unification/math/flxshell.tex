@@ -1,0 +1,52 @@
+\section{A charge supported on a finite shell}\label{sec:shell}
+
+On each spatial slice take the double dual of the spatial part of the curvature,
+\[
+        S_{ij}=\tfrac14\epsilon_{ikl}\epsilon_{jmn}\RC_{klmn},
+            \qquad i,j=1,2,3,
+\]
+with Euclidean spatial summation, $\epsilon_{123}=1$. These definitions use spacetime distributions, so no restriction of a singular field to a given time is required. The differential identity and contraction give
+\begin{equation}\label{eq:div}
+ \sum_i\dr_i S_{ij}=0,\qquad
+ \sum_i S_{ii}=\tfrac12\sum_{i,j}\RC_{ijij}=-\Ts_{00}.
+\end{equation}
+Indeed $R_{00}=-\sum_i\RC_{i0i0}$ and $R=2R_{00}+\sum_{i,j}\RC_{ijij}$. In particular $\Ts_{00}=-\sum_{i,j}\dr_i(x_j S_{ij})$ where $x_j$ denotes the ordinary spatial coordinate in this formula.
+
+Take real $\alpha\in C_c^\infty((-h,h))$ with integral one. Choose a real spatial cutoff $\chi$ smooth and compactly supported, equal to one on the ball of radius $R_0$ and with gradient supported in a shell outside it. For a chosen margin $d>0$ require
+\begin{equation}\label{eq:buffer}
+                          R_0> r+h+d.
+\end{equation}
+The charge and the shell measurement are the same operator,
+\begin{equation}\label{eq:charge}
+ Q=\Ts_{00}(\alpha\chi)
+      =\sum_{i,j} S_{ij}\big(\alpha(t)x_j\dr_i\chi(\bs)\big),
+                 \qquad V(\lambda)=\exp(\im\lambda Q).
+\end{equation}
+This follows by distributional integration by parts on compact tests. The curvature combination is a single tensor smearing. Equality on the core gives equality of closures. Even for another curvature realization, if the single real smearing extends this matter charge on its core and is self-adjoint, essential self-adjointness fixes it. The formula applies also to the Gaussian model with its corresponding source.
+
+For $|s|\le d$ every point of $D_r+(s,\mathbf0)$ is spacelike to the support of the curvature test in \eqref{eq:charge}. At $(t,\bs)$ in this translated cone the spatial distance to the shell is at least $R_0-|\bs|$ while the time difference is at most $h+|s|+|t-s|$. This proves the assertion using \eqref{eq:buffer}. No large-radius limit is involved.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,
+   line join=round,every node/.style={font=\small}]
+\fill[link!10] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+\fill[note!10] (-4.15,-.48) rectangle (4.15,.48);
+\foreach \i in {-1,1}{
+ \fill[link!29] ({3.22*\i},-.48) rectangle ({4.15*\i},.48);
+ \draw[link] ({3.22*\i},-.48) rectangle ({4.15*\i},.48);
+ \draw[thin,note,dashed] (0,1.95)--({3.7*\i},-1.75);}
+\draw[->,note] (-4.83,0)--(4.88,0) node[right]{$x$};
+\draw[->,note] (0,-1.62)--(0,2.5) node[right]{$t$};
+\draw[line width=.85pt,ink] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+\draw[line width=.85pt,link] (-1,.95)--(0,1.95)--(1,.95)--(0,-.05)--cycle;
+\node[ink] at (-1.38,-.79) {$D_r$};
+\node[link] at (-1.36,1.65) {$D_r+\Delta$};
+\node at (3.65,.78) {Shell};
+\node at (-3.68,.78) {Shell};
+\node[below] at (3.28,-.5) {$R_0$};
+\node[right] at (2.19,.24) {$\alpha\chi$};
+\end{tikzpicture}
+\caption{One spatial section. The charge is smeared across the pale horizontal strip. The equivalent curvature test has support only in the two outer strips. Dashed null lines from the upper tip of the translated region illustrate the margin for a positive shift.}
+\label{fig:charge}
+\end{figure}

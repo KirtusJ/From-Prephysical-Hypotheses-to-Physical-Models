@@ -188,7 +188,15 @@ modules={
 'PhaseWeight':'divided_identity divide_annihilator zero_safe multiply_annihilator zero_weight_bound',
 'PhaseDamping':'sandwich high_sheet low_sheet strict_all damping_gap',
 'PhaseMehler':'square_column root_column fourth_power odd_harmonics alternating_harmonics coefficient intermediate',
-'PhaseLens':'inside_cylinder sweep margin height grid_error'}
+'PhaseLens':'inside_cylinder sweep margin height grid_error',
+'FluxSpeed':'g_deriv b_deriv rise tangent_exists excess_deriv reflect_sin support expected',
+'FluxWedge':'antisymmetric algebraic bianchi general ricci euclideanGram collinear_estimate',
+'FluxCharge':'trace_sign spatial_trace divergence shell locality_obstruction buffer',
+'FluxMoment':'angle_pos tends quotient limit_value finite_test moment_bound law',
+'FluxFold':'argument cosine sine folded_cost fold_control distance near_grid relative_bound',
+'FluxCommutator':'right left square two_squares nested recover',
+'FluxFilter':'on_eigenvector filter_zero filter_one create rotation_plane commutation',
+'FluxSignal':'chord odd_modes shear_norm energy_budget packet_ratio leading choose_cost'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

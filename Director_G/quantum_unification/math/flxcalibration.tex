@@ -1,0 +1,59 @@
+\section{Quantitative and formal checks}\label{sec:calibration}
+
+\subsection{Continuum evaluation of the explicit family}
+For $j=3,4$ and $k=0,1$, write
+\[
+       I_{j,k}=\int_0^\infty u^{j-n}\sin^{2n}(u)\ee^{\im ku}\,\dd u .
+\]
+The table uses $\epsilon_n/n=I_{4,0}/I_{3,0}$, $\rho=I_{3,1}/I_{3,0}$ and
+\[
+       S=2-2\Real\left(1+\frac{1-\rho^2}{n^2\epsilon_n}\right)^{-n^2/2}.
+\]
+We take the positive shift. The last two columns give the squared vacuum response of this one operation and its rescaling by $n$. The limiting slope is approximately $1.44922271$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$&$\epsilon_n/n$&$\Real\rho$&$\Imag\rho$&$S$&$nS$\\
+\midrule
+12&1.29533067&0.26595121&0.94019960&0.11351844&1.36222130\\
+16&1.26519920&0.29563633&0.93684931&0.08667783&1.38684534\\
+32&1.21728199&0.34304275&0.92954689&0.04439888&1.42076409\\
+64&1.19192867&0.36814186&0.92472890&0.02243526&1.43585674\\
+128&1.17887601&0.38106101&0.92198839&0.01127174&1.44278245\\
+256&1.17225194&0.38761570&0.92052967&0.00564870&1.44606693\\
+512&1.16891497&0.39091717&0.91977746&0.00282746&1.44766139\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a finite expression set $d=n-j\ge2$, $a_i=2(i-n)+k$, $c_i=(-1)^i\binom{2n}{i}$. For these even $n$,
+\begin{equation}\label{eq:log}
+ I_{j,k}=
+ \frac{(-1)^d}{4^n(d-1)!}
+  \sum_{a_i\ne0} c_i(-\im a_i)^{d-1}
+           \left(\log|a_i|-\frac{\im\pi}2\sgn a_i\right).
+\end{equation}
+Indeed introduce $\ee^{-\epsilon u}$, $\epsilon>0$, and replace $u^{-d}$ by $u^{s-1}$. For $\Real s>0$ the finite exponential expansion and the gamma integral give
+\[
+     4^{-n}\Gamma(s)\sum_i c_i(\epsilon-\im a_i)^{-s}.
+\]
+The original regularized integral is analytic for $\Real s>-2n$. At $s=1-d$ the finite sum vanishes by the finite difference identity, since $d-1<2n$. Its derivative provides the logarithm and the gamma residue gives the prefactor \cite{Gamma}. Letting $\epsilon$ decrease to zero is justified by absolute integrability at both ends. The term with $a_i=0$, if present, tends to zero because $d>1$.
+
+The host evaluates \eqref{eq:log} by grouping equal absolute frequencies and using exact integer coefficients before interval evaluation of real logarithms and $\pi$ with Arb \cite{Arb}. The computation rejects an unresolved rounding. A second evaluation of the real part using the modulus and argument checks the final complex power. The table uses selected sizes among thirteen from 12 through 512.
+
+A second method uses direct interval quadrature \cite{Integral}. Integrate the entire function $u^j[(11/8)u\,\operatorname{sinc}^2 u]^n\ee^{\im ku}$ from zero to $A$, with $\operatorname{sinc}u=\sin(u)/u$. Starting at four, double $A$ until the absolute tail bound
+\[
+                    \frac{(11/8)^n}{(n-j-1)A^{n-j-1}}
+\]
+is smaller than $2^{-68}$. The common rescaling cancels in the ratios. The two methods use the same arithmetic library and agree at twelve decimal places for all five quantities at the thirteen sizes. All 162 single-entry changes tested in the constants, stored rows and printed rows are rejected.
+
+\subsection{Separate integer and integration checks}
+On an offline x86-64 PCP-OS guest an integer program contracts $U_{ab}U_{cd}$ for fourteen positive null directions, both frequency signs of the second leg and all ordered directions. It checks the Ricci numerator, the differential identity, spatial divergence and the collinear bound. The host predicts the contractions from the stress, the Minkowski dot product and the Euclidean Gram determinant. The 392 cases include 182 timelike sums, 182 spacelike differences and 28 collinear controls. A collinear control tests the vanishing numerator and denominator, never a quotient there.
+
+The guest separately integrates \eqref{eq:temporal} using integer arithmetic with forty fractional bits. It evaluates the sine by reflection and a Taylor polynomial, and sums at spacing $\pi/512$ and $\pi/1024$ out to $8\pi$. A common factor $(11/8)^n$ cancels in each ratio. All 26 discretizations agree with the host in the three ratios rounded to six decimal places. This agreement is empirical for those grids. The interval results above use the infinite-interval formula. The emulator, compiler and comparison depend on the same parent computer. The recorded-output check rejects 421 changes to the records and nine changes to computed columns.
+
+\subsection{Formal scope}
+\label{sec:formal}
+Eight Lean files check 55 selected declarations. The two tensor files treat the wedge contractions, trace sign, shell identity and obstruction to commutation under algebraic and smearing hypotheses. The commutator and filter files check algebraic recovery identities and the filter action on the indicated eigenspaces, given the required inverses. The other four files treat the tangent bound, the passage from coefficient inequalities to the moment constant, the reduction of higher peaks and estimates on signal and energy. The formal files state their premises separately. They do not formalize the full field construction, the Carathéodory--Fejér theorem, the factorization theorem or the proof of asymptotic attainability.

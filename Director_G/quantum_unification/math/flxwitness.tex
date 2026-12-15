@@ -1,0 +1,44 @@
+\section{An explicit operation at fixed energy}\label{sec:witness}
+
+The pair construction attains the correction of order $\delta^2$ relative to the leading response. A simpler family of quadratic phases tests the leading term directly.
+
+\subsection{Quadratic phase on one real mode}
+For one species choose a real derivative smear with positive-frequency vector $u$ of norm one and mean energy $\epsilon=\inner u{\omega u}<\infty$. Use this same mode for each species. Let $X_j=a_j^\dagger(u)+a_j(u)$, $Y=\sum_j X_j^2$ and set
+\[
+    A=\exp\big(\im c(Y-N\Id)\big),\qquad
+    \rho(t)=\inner u{\ee^{\im t\omega}u}.
+\]
+For tests in $D_r$ this is a stress unitary by Lemma~\ref{lem:recover}. The exact formulas are
+\begin{align}
+    \norm{H^{1/2}A\Omega}^2 &=4Nc^2\epsilon ,\label{eq:budget1}\\
+    \inner{A\Omega}{\ee^{\im tH}A\Omega}
+            &=\big[1+4c^2(1-\rho(t)^2)\big]^{-N/2} .\label{eq:exact1}
+\end{align}
+Use the branch continuous from $c=0$, since the quantity in brackets has real part at least one.
+
+For a proof, the action of $\exp(\im c X^2)$ on the vacuum of a single mode gives only even occupation numbers. The coefficient at $2j$ is
+\[
+ (1-2\im c)^{-1/2}\frac{\sqrt{(2j)!}}{j!}
+                   \left(\frac{\im c}{1-2\im c}\right)^j .
+\]
+Indeed integrate $\exp(\im c x^2)$ times $\exp(zx-z^2/2)$ against the unit Gaussian and compare coefficients of the normalized Hermite polynomials. The generating function of the occupation probabilities is $(1+4c^2(1-z^2))^{-1/2}$, by the binomial series. Differentiating at one gives the mean number $4c^2$. A sector of occupation $j$ has mean energy $j\epsilon$ and translation overlap $\rho(t)^j$. Independent species give \eqref{eq:budget1} and \eqref{eq:exact1}. In particular a small nonzero $c$ gives a nonconstant operation with arbitrarily small positive mean energy.
+
+\subsection{A family with compact time support}
+Set $r=|\lambda|=E=1$ and $N=n^2$ with $n\ge6$ even. Thus $\delta=1/n$. On the time axis use the $n/2$th distributional derivative of the $n$-fold convolution of the normalized box on $(-1/n,1/n)$. Its transform up to a constant phase is
+\[
+               \xi^{n/2}\left(\frac{\sin(\xi/n)}{\xi/n}\right)^n .
+\]
+Normalize the derivative-field mode to norm one. The time test is an allowed limit. First contract its support slightly, then smooth in time and space inside $D_1$. Convergence holds in the one-particle norm and with the additional weight $\omega^{1/2}$, by continuity of dilations and dominated convergence after smoothing. Finiteness follows from the density below. The invariant quadratic phase belongs to the algebra by \eqref{eq:fixed}, or by strong convergence of the bounded functions of these Gaussian coordinates on Weyl vectors.
+
+In $u=\xi/n$ the probability density is proportional to
+\begin{equation}\label{eq:temporal}
+              u^3\left(\frac{\sin^2 u}{u}\right)^n,\qquad u>0 .
+\end{equation}
+Its mean is $\epsilon_n/n$ and its characteristic function at one is $\rho_n(1/n)$. The function $\sin^2 u/u$ has the unique positive global maximum at $u_*=\xst/2$, since it is half the ratio $g(2u)/(2u)$. The laws concentrate there. To see convergence also of their means, bound $\sin^2 u/u$ by $1/u$ at infinity and by $u$ near zero. Off a fixed neighborhood of the maximum, separate six factors in the integrand to give an integrable majorant also for the first moment, and bound the remaining power by a constant strictly below the maximum raised to $n-6$. A smaller interval near the maximum gives a denominator with a strictly larger exponential base.
+
+Choose $4Nc^2\epsilon_n=1$. Then $n/\epsilon_n\to1/u_*$ and $\rho_n(1/n)\to\ee^{\im u_*}$. Taking the logarithm in \eqref{eq:exact1} and expanding at this scale gives
+\[
+                 n S(A)\longrightarrow
+                    \frac{1-\cos(2u_*)}{u_*}=m .
+\]
+This supplies a direct check of the first-order coefficient. A single mode in this family is not claimed to attain the finite-size correction.

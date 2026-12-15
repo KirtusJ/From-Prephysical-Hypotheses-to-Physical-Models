@@ -1,0 +1,96 @@
+\section{The correction required by the diameter}\label{sec:limit}
+
+\begin{lemma}\label{lem:fejer}
+If a probability law $\rho$ on $\RR$ has characteristic function supported in $[-2,2]$, then $\int y^2\,\dd\rho(y)\ge\pi^2/4$.
+\end{lemma}
+
+\begin{proof}
+Write $\phi$ for the characteristic function. For $u>0$ the sequence $\phi(ju)$, $j\in\mathbb Z$, is positive definite and vanishes beyond $n=\lfloor2/u\rfloor$ in absolute index. Its trigonometric polynomial is nonnegative, for it is the density relative to normalized arc measure of the law of $uy$ modulo $2\pi$ up to a change of sign. Symmetrize the polynomial and apply the Carathéodory--Fejér bound \cite[Theorem 5]{KR} to its first cosine coefficient. Then
+\[
+              \Real\phi(u)\le\cos\!\left(\frac{\pi}{n+2}\right).
+\]
+Taking $2(1-\Real\phi(u))/u^2$ as $u$ tends to zero gives the result by dominated convergence for finite second moment. An infinite moment needs no argument.
+\end{proof}
+
+\begin{theorem}\label{thm:huy}
+For the unitaries in Section~\ref{sec:support} one has
+\[
+ \liminf_{\delta\downarrow0}
+    \frac{F(b)-S(A)}{q(-\cos a)\delta^2}\ \ge\ \frac{\pi^2}{4}.
+\]
+The assertion holds along arbitrary sequences of systems, unitaries and budgets $0<b\le\infty$. For an infinite budget set $a=\pi$, $q=1$, $F=4$ and use only the integral term of \eqref{eq:deficit}.
+\end{theorem}
+
+\begin{proof}
+It suffices to consider sequences with deficit $O(q\delta^2)$ and $a\to a_0\in[\xst,\pi]$, passing to subsequences as necessary. Use $x=\delta\xi$ and the law $\mu$ of $x$ as above. Fix a smooth cutoff $\chi_0$ between zero and one, equal to one on $[-1/5,1/5]$ and zero off $(-2/5,2/5)$. Near $a$ use the measure
+\[
+         \dd\rho_0(y)=\frac1q\,\chi_0(x-a)\,\dd\mu(x),
+                    \qquad y=(x-a)/\delta ,
+\]
+where the notation denotes a weighted pushforward. Throughout this band $d_a(x)\ge c(x-a)^2$ with a constant independent of $a$, by strict concavity there. Thus $\rho_0$ has bounded second moment. For each $|t|>2$, its Fourier transform tends to zero by \eqref{eq:cut}. Indeed it involves only a phase, the factor $1/q$ and a cutoff of the indicated form, and $p/q=O(1+\delta^{-1})$ by Lemma~\ref{lem:cut} whenever $q<1$.
+
+\emph{First case, $a_0<\pi$.} Eventually $b=qa$ and $g'(a)$ is bounded away from zero. Equation~\eqref{eq:deficit} gives
+\[
+ \int x\,\dd\mu=b+O(q\delta^2),\qquad
+ \int (1-\chi_0(x-a))x\,\dd\mu=O(q\delta^2).
+\]
+For the second estimate $d_a(x)/x$ is bounded below away from the central neighborhood. At infinity this uses the positive slope. At zero it uses $\ell_a(0)\ge0$ and the same slope. The only positive contact of the limiting line lies at $a_0$.
+
+The normalized band mass is bounded because $x$ has a fixed positive lower bound there. The bounded second moment of $\rho_0$ now gives $\int\dd\rho_0=1+O(\delta)$. Pass to a weak limit of these tight measures. It is a probability with characteristic function supported in $[-2,2]$. On compact $y$ intervals
+\[
+    \frac{d_a(a+\delta y)}{(-\cos a)\delta^2}
+                          \longrightarrow y^2
+\]
+uniformly. Restrict the nonnegative integral in \eqref{eq:deficit} to the band, use continuous compact truncations in $y$, and then remove the truncations. Lemma~\ref{lem:fejer} proves the bound, including for budgets approaching zero.
+
+\emph{Second case, $a_0=\pi$.} Now $q=1$ eventually. Spectral mass may escape to arbitrarily high odd multiples of $\pi$. Choose $\chi_1$ smooth between zero and one, zero below $2\pi$, one above $2\pi+1$. Form the second pushforward
+\[
+       \dd\rho_1(y)=\chi_1(x)\,\dd\mu(x),\qquad
+             y=\frac{x-(2j+1)\pi}{\delta}
+       \quad \text{for }2j\pi\le x<2(j+1)\pi.
+\]
+The cutoffs do not overlap. Their combined mass tends to one, since the remaining part is confined to a bounded set away from the zeros of the limiting excess $4-g$. For $x\ge\pi$ the tangent is at least four. Thus on the second band
+\[
+      d_a(x)\ge4-g(x)=2(1-\cos(\delta y))
+                   \ge4\delta^2y^2/\pi^2 .
+\]
+Both measures are tight with bounded second moments. Pass to weak limits for each.
+
+It remains to justify the Fourier support after folding the high frequencies. Given $|t|>2$, choose integers $k$ with $|k\delta-t|\le\delta/2$. At $k\delta$ the transform of $\rho_1$ equals
+\[
+            (-1)^k\int \ee^{\im k\delta\xi}\chi_1(\delta\xi)\,\dd\mu_+(\xi).
+\]
+It tends to zero by \eqref{eq:cut}. The uniform first moment in $y$ lets us replace $k\delta$ by $t$. Therefore the sum of the two limits is a probability with the required Fourier support. On bounded $y$ sets the lower bound $2(1-\cos(\delta y))$ divided by $(-\cos a)\delta^2$ tends to $y^2$, as does the rescaled central excess. Taking compact truncations in the two integrals and applying Lemma~\ref{lem:fejer} to their limiting sum proves the assertion.
+\end{proof}
+
+The proof uses the reflected energy law of $A^*\Omega$, on which no mean energy bound is imposed. A one-sided spectral projection without the smooth cutoffs would not preserve the Fourier support used in this argument.
+
+\subsection{Energy distribution at the optimum}
+
+The second moment in Lemma~\ref{lem:fejer} is a known extremal problem \cite{EGR}. Its equality case yields information about the operation even though the response uses only one expectation.
+
+\begin{corollary}\label{cor:shape}
+Consider the sequences of Theorem~\ref{thm:huy} with normalized deficit tending to $\pi^2/4$. Take $a\to a_0$ along any subsequence. Use the rescaled band $\rho_0$ above when $a_0<\pi$, and $\rho_0+\rho_1$ when $a_0=\pi$. Their densities converge in $L^1(\RR,(1+y^2)\dd y)$ to
+\begin{equation}\label{eq:shape}
+     P_*(y)=\frac{1}{2\pi}\left|
+      \int_{-1}^1\cos(\pi t/2)\,\ee^{-\im ty}\,\dd t\right|^2 .
+\end{equation}
+If only a limiting upper bound $\pi^2/4+\eta$ is available, every limiting probability has total variation distance at most $\sqrt{4\eta/(3\pi^2)}$ from this law.
+\end{corollary}
+
+\begin{proof}
+The limit argument gives a probability with characteristic function supported in $[-2,2]$ and second moment at most $\pi^2/4+\eta$. By the one-dimensional Boas--Kac--Krein factorization \cite[Section 1.1]{EGR}, its density is $|\widehat u|^2/(2\pi)$ for a possibly complex unit vector $u$ in $L^2$ supported in $[-1,1]$. Finite second moment puts its zero extension in $H^1(\RR)$ by Plancherel. Hence $u$ has zero boundary values. The moment is $\norm{u'}_2^2$. The first two Dirichlet eigenvalues on this interval are $\pi^2/4$ and $\pi^2$. The squared norm orthogonal to $u_*(t)=\cos(\pi t/2)$ on the interval is at most $4\eta/(3\pi^2)$. After adjusting a constant phase, apply Cauchy--Schwarz to $|\widehat u-\widehat u_*|\,|\widehat u+\widehat u_*|$. This bounds half the $L^1$ distance of the densities by $\sqrt{1-|\inner{u_*}{u}|^2}$.
+
+We give the convergence argument because weak convergence alone need not control densities. Pass to a subsequence on which the component measures converge weakly. For $\rho_0$, \eqref{eq:cut} and $p/q=O(\delta^{-1})$ give a uniform integrable bound on its transform outside $[-3,3]$, using $j=3$. Inside, use the bounded mass. Fourier inversion and dominated convergence give uniform convergence of the densities.
+
+For $\rho_1$ regard $[-\pi/\delta,\pi/\delta)$ as one period. Its density on that period is given by the absolutely convergent series
+\[
+  \frac{\delta}{2\pi}\sum_{k\in\mathbb Z}
+                \widehat\rho_1(k\delta)\,\ee^{-\im k\delta y},
+\]
+where the transform of a measure uses the positive exponent. Indeed these are its Fourier coefficients, with summability at large $|k\delta|$ from \eqref{eq:cut} and the folding identity. The tail $|k\delta|>3$ tends uniformly to zero by the same bound. On $[-3,3]$ the transforms converge uniformly by weak convergence and the first moment bound. The sums there converge locally uniformly in $y$ to the inverse transform of the limit by Riemann integration. Thus on compact sets both component densities converge.
+
+At $\eta=0$ the limiting sum has the unique density \eqref{eq:shape}. Its second moment exhausts the entire normalized deficit. More explicitly, truncate the two rescaled excess integrals by a continuous cutoff equal to one on $[-R,R]$ and zero off $[-2R,2R]$, between zero and one. Their limiting lower bound is the corresponding truncated second moment. The omitted integrals control the second moments outside $[-2R,2R]$ up to a fixed factor by the uniform quadratic lower bounds on both bands. Taking $R$ to infinity proves uniform tail control along the subsequence. This proves the weighted convergence, and the same argument applies to every subsequence.
+\end{proof}
+
+This result identifies a distribution of deviations in energy measured in units of $1/r$. It neither fixes a state vector nor distinguishes the different odd multiples that were combined in the second case.

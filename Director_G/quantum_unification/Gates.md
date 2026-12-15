@@ -131,3 +131,7 @@ At P7, conservation of a field with the stress covariance does not imply that it
 ### Q15.D
 
 At P8 the [shape of the laboratory](math/phsedges.tex) can change the compactness of sets of states at finite energy while the time interval stays fixed. At P10 the leading [mode count](math/phscount.tex) in the nuclear case is obtained separately for the two time parities. The [finite sign comparison](math/phsspin.tex) at P9 does not identify microscopic degrees of freedom. P7 still requires dynamics shared across scales, and P11 requires a physical identification of the measured algebra, source constraints and precision.
+
+### Q15.E
+
+At P7, the exact linearized Einstein equation and differential Bianchi identity put a [matter translation generator on a shell](math/flxshell.tex). This precludes relative locality to ordinary stress even with [only stress measurements in the central laboratory](math/flxreconstruction.tex). At P8 and P10 the [finite-region correction](math/flxlimit.tex) uses Huygens commutation. The [comparison field](math/flxcovariance.tex) preserves the entire ordered vacuum covariance but loses the generator property. For P11, a vector commutator norm does not establish independent operational control of either region. The argument presupposes a spacetime and a quantum matter theory.

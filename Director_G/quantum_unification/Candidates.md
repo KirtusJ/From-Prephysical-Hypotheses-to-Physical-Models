@@ -182,3 +182,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q15.D · 15 December 2026 UTC
 
 **Retain the time-slab criterion within the generalized free scalar class.** A finite accumulation of masses is compatible with both [compactness and its failure at finite energy](Phase.md). For the stated cylinders, mass completeness decides the distinction and the irreducibility of the slab algebra. The [critical double cone](math/phsdyadic.tex) excludes extending the claim unchanged to every region of the same duration. The fourth power of the energy cutoff is a statement about spectral degrees of freedom. Neither extra physical dimensions nor classical constituents follow from the count.
+
+### Q15.E · 15 December 2026 UTC
+
+**Retain the finite-shell obstruction for a fixed linear equation.** [Both realizations](Flux.md) have positive energy and obey the same tensor identities with their respective sources. One has the original matter translation law and the other has relative locality. They cannot share both properties under the hypotheses. This distinction holds for every finite positive number of species. Agreement of fixed products in the large-species limit permits a substantial response if the energy budget also increases. A nonlinear constraint, a relationally defined observable or an approximate equation with errors on the same energy scale requires an additional calculation.

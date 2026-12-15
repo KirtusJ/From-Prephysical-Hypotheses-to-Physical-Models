@@ -1,0 +1,32 @@
+\section{A curvature with the prescribed source}\label{sec:field}
+
+Take the normally ordered expansion of a two-field product for one species. Use signed lightlike momenta $k,l$ for the phases $\ee^{-\im k\cdot x}$ and $\ee^{-\im l\cdot x}$, so an annihilator has a future momentum and a creator has a past momentum. Include all four sign choices. Define
+\[
+    P=k+l,\qquad U_{ab}=k_a l_b-k_b l_a,\qquad
+    K_{abcd}(k,l)=\frac{U_{ab}U_{cd}}{2k\cdot l}
+                  \quad(k\cdot l\ne0).
+\]
+Use $K$ as the coefficient of this normally ordered product in $\RC$, sum over species and divide by $\sqrt N$. On the remaining measure-zero set assign zero. This construction fixes the homogeneous freedom of the curvature for purposes of the example.
+
+\begin{prop}\label{prop:R}
+The prescription defines a Hermitian operator-valued tempered distribution on $\tid$ with essentially self-adjoint real smearings. It satisfies \eqref{eq:bianchi}.
+\end{prop}
+
+\begin{proof}
+Write $k=\sigma u(1,\mathbf n)$, $l=\tau v(1,\mathbf m)$ with $u,v>0$, $\sigma,\tau=\pm1$ and unit spatial vectors. The following sum is Euclidean over the six components of a two-form,
+\[
+ \sum_{a<b}|U_{ab}|^2
+ =u^2v^2\big(|\mathbf m-\mathbf n|^2+|\mathbf n\times\mathbf m|^2\big)
+ \le4u^2v^2(1-\mathbf n\cdot\mathbf m).
+\]
+Since $|2k\cdot l|=2uv(1-\mathbf n\cdot\mathbf m)$, each $K$ is bounded in absolute value by $2uv$. The estimate includes opposite frequency signs near zero transfer. There is no distributional prescription at the collinear set. The measure change in Lemma~\ref{lem:quadratic} divides by a constant times $\sqrt{uv}$ and spacetime smearing supplies the rapid decay. Symmetry under exchange of legs and simultaneous sign reversal gives Hermiticity. The estimates use finitely many Schwartz seminorms for each required bound and prove temperateness.
+
+The pair symmetries are immediate. The algebraic Bianchi identity follows from simplicity of $U$, and $P\wedge U=0$ gives the differential identity. Finally
+\begin{equation}\label{eq:contract}
+ \eta^{ac}U_{ab}U_{cd}
+             =-(k\cdot l)(k_b l_d+l_b k_d).
+\end{equation}
+Division gives exactly the symmetrized coefficient of the trace reverse of \eqref{eq:T}. The identities hold almost everywhere in the two independent momenta, which suffices after smearing on $\tid$. In particular we did not restrict the kernel as a function to the diagonal $k=-l$.
+\end{proof}
+
+This is a Lorentz covariant field, with the same positive translation representation as the scalars. Its construction uses the matter modes alone. Division by $P^2$ in this kernel is an algebraic operation on null pairs. It does not select retarded initial data or justify a retarded operator inverse on arbitrary sources.

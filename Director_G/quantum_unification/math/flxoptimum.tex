@@ -1,0 +1,32 @@
+\section{Proof of the sharp response law}\label{sec:optimum}
+
+Fix a real normalized pair envelope as in Section~\ref{sec:packets}. For small $\delta$, choose $K$ so that
+\[
+                      \delta\inner v{Hv}=a .
+\]
+Such $K$ exists by continuity in $K$ of the integrals in \eqref{eq:pair} and the first estimate in \eqref{eq:moment}. For instance evaluate at $a/(2\delta)\pm1$ and use the intermediate value theorem. In particular $K\sim a/(2\delta)$ uniformly in $\xst\le a\le\pi$. This choice eliminates a potentially first-order error from a mismatch of the mean.
+
+On the pair, Taylor's formula at its scaled mean gives
+\begin{equation}\label{eq:taylor}
+     \inner v{g(\delta H)v}
+       =g(a)+\cos(a)\delta^2\big(L(h)+o(1)\big)+O(\delta^3) .
+\end{equation}
+The linear term vanishes exactly and the cubic remainder is bounded by a constant times the third absolute central moment times $\delta^3$.
+
+Take $\sin^2\theta=q(1-\delta^3)$. If $\psi=A_\theta\Omega$ is the vector of Lemma~\ref{lem:rotation}, then
+\begin{align}
+ \delta\norm{H^{1/2}\psi}^2
+       &=q(1-\delta^3)\big(a+O(\delta^\infty)\big),\label{eq:budget}\\
+ \inner\psi{g(\delta H)\psi}
+       &=q(1-\delta^3)\big(\inner v{g(\delta H)v}+O(\delta^\infty)\big).
+\end{align}
+Here $O(\delta^\infty)$ means a bound by every positive power with constants depending on the fixed envelope. Both forms vanish on the vacuum. Their cross terms between the pair and the error thus have a factor $\sin^2\theta$, even if $q$ is very small. For the first use $\delta H\le\delta K L$ and the graph estimate, and for the second use boundedness. For sufficiently small $\delta$, \eqref{eq:budget} is at most $qa\le b$. This argument also applies if no energy bound is imposed.
+
+Since $qg(a)=F(b)$, we obtain
+\[
+ \limsup_{\delta\downarrow0}
+   \frac{F(b)-S_N(E,\Delta,r)}{q(-\cos a)\delta^2}\le L(h)
+\]
+along every sequence in Theorem~\ref{thm:cost}. The estimates do not depend on $N$, and $-\cos a$ is bounded away from zero. Taking the infimum over the envelopes and using Lemma~\ref{lem:shape} proves the upper bound on the deficit. For the reverse inequality select unitaries within $o(q\delta^2)$ of the supremum and apply Theorem~\ref{thm:huy}. Together with Proposition~\ref{prop:strict} and the positive example in Section~\ref{sec:witness}, this proves Theorem~\ref{thm:cost}.
+
+The order of the approximations is relevant. The envelope is fixed when the high-frequency limit is taken. The construction does not give a uniform cost in the number of local field smearings as the desired accuracy tends to zero.

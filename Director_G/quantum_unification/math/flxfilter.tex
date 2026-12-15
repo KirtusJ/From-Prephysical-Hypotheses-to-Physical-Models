@@ -1,0 +1,75 @@
+\section{A unitary in the stress algebra}\label{sec:filter}
+
+The next lemma supplies the energy control needed for the lower estimate. A formal replacement of a creation operator by a local field does not suffice. Errors per species in a state preparation could accumulate with $N$.
+
+\begin{lemma}\label{lem:rotation}
+For the unit vector $v$ of Section~\ref{sec:packets}, let $0\le\theta\le\pi/2$. There exists a unitary $A_\theta\in\sM_N(D_1)$ with
+\begin{equation}\label{eq:graph}
+ \norm{L\big(A_\theta\Omega-\cos\theta\,\Omega-\sin\theta\,v\big)}
+          =\sin\theta\, O(K^{-\infty}),
+   \qquad L=1+\dd\Gamma(1+\omega/K) .
+\end{equation}
+This estimate is uniform in $N\ge1$ and $\theta$ at each fixed choice of the finite tensor sum.
+\end{lemma}
+
+\begin{proof}
+\emph{Pair operators.} Define $B^\dagger$ as the pair creation operator
+\[
+ \frac{1}{d_K\sqrt{2N}}\sum_{j,\ell}
+            a_j^\dagger(v_K(h_\ell))a_j^\dagger(v_K(k_\ell)).
+\]
+It satisfies $B^\dagger\Omega=v$, $B\Omega=0$, $Bv=\Omega$. The last identity holds because the two annihilators give a vacuum multiple determined by the norm of $v$. Here $B$ denotes the pair annihilator, separate from the bilinear notation $B(f,g)$.
+
+In the local version $B_{\rm loc}^\dagger$ use the same prefactor and replace each product by
+\[
+       Z_j(h_\ell) Z_j(k_\ell)
+        -\inner{\Omega}{Z_j(h_\ell) Z_j(k_\ell)\Omega}\Id .
+\]
+This is a complex combination of symmetric invariant bilinears and constants. Antisymmetric ordering contributes only a scalar. Subtraction occurs before summing over the species. Without it a scalar term proportional to $\sqrt N$ could spoil uniformity.
+
+Use the auxiliary two by two matrices on two copies of the Hilbert space
+\[
+       D=\begin{pmatrix}0&B^\dagger\\B&0\end{pmatrix},
+    \qquad D_{\rm loc}=\begin{pmatrix}0&B^\dagger_{\rm loc}\\ B_{\rm loc}&0\end{pmatrix}.
+\]
+Adjoints in these definitions refer first to formal adjoints on $\tid$. The symmetric block matrices are essentially self-adjoint there by the quadratic estimates in Lemma~\ref{lem:quadratic}, applied with the finite block multiplicity. We use their closures. The spectral projections of $D_{\rm loc}$ belong to the matrix algebra over $\sM_N(D_1)$: every diagonal copy of a commutant unitary intertwines the symmetric bilinears on their domains, and the weak core argument of \eqref{eq:weak} applies. Time-axis limits preserve that argument by \eqref{eq:axis}.
+
+\emph{Uniform estimates.} Use $L$ also on the direct sum. For $j=0,1,2$ the following bounds, initially on the common core, extend to bounded operators:
+\begin{align}
+ \norm{(\operatorname{ad}_L^j D)L^{-1}}
+           +\norm{(\operatorname{ad}_L^j D_{\rm loc})L^{-1}}&\le C_j ,
+                 \label{eq:ad}\\
+ \norm{(\operatorname{ad}_L^j(D_{\rm loc}-D))L^{-1}}&=O(K^{-\infty}).
+                 \label{eq:diff}
+\end{align}
+Here $\operatorname{ad}_L X=[L,X]$. Indeed the leading creation kernels coincide. In normal order every other kernel contains at least one of the rapidly small annihilation vectors in Section~\ref{sec:packets} or its conjugate, and the scalar is removed. The pair kernels over different species are orthogonal in Hilbert--Schmidt norm and their squared norms add, canceling the factor $1/N$. The one-body number kernel is a direct sum with operator norm at most the largest block norm. Commutation multiplies a kernel by the signed sum of its two weights $1+\omega/K$. Apply the weighted bounds of Section~\ref{sec:packets} to each constituent of each fixed product separately, before taking the finite sum. This controls the mixed terms as well as the pair terms through two commutations, uniformly in $N$. The norm on particle sector $n$ grows at most like $C(n+2)$ by the creation estimates and the elementary bound for $\dd\Gamma$ of a bounded one-body operator. This proves \eqref{eq:ad}--\eqref{eq:diff}.
+
+\emph{Resolvents.} For $J=D$ or $D_{\rm loc}$, $T_j=[L^j,J]L^{-j}$ is uniformly bounded for $j=1,2$. For example $[L^2,J]=2[L,J]L+[L,[L,J]]$. Choose $z>1$ larger than twice all these bounds and put $c=z^2$. Then $(J\pm\im z)^{-1}$ is uniformly bounded in each norm $\norm{L^j\,\cdot}$ for $j=0,1,2$. To check the domain assertion, use
+\[
+        (J\pm\im z)L^{-j}
+                 =L^{-j}(J+T_j\pm\im z)
+\]
+on the core, which is invariant under $L^{-j}$. Closedness extends this identity to $D(J)$. Invert the right factor $J+T_j\pm\im z$ by a norm-convergent Neumann series and apply the resulting identity to data in $D(L^j)$.
+
+The difference $D_{\rm loc}-D$ maps $D(L^2)$ into $D(L)$ with bound $O(K^{-\infty})$ in these norms by \eqref{eq:diff} with $j=0,1$. The resolvent identity on $D(L^2)$ thus gives
+\[
+ \norm{L\big((D_{\rm loc}\pm\im z)^{-1}-(D\pm\im z)^{-1}\big)L^{-2}}
+          =O(K^{-\infty}).
+\]
+All intermediate vectors are in the required domains by the preceding estimates. This bound holds for any fixed polynomial in these resolvents and their matrix blocks, by telescoping.
+
+\emph{Rotation.} Define bounded operators using the indicated blocks of functions of $D$,
+\begin{align}
+ P(D)&=\left[c(1-D^2)(c+D^2)^{-1}\right]_{11},\\
+ C(D)&=(c+1)\left[D(c+D^2)^{-1}\right]_{12}P(D),\qquad
+ X(D)=C(D)-C(D)^* .
+\end{align}
+They are polynomials in the resolvent blocks and constants. In the first copy, $D^2$ acts on $\Omega$ and $v$ with eigenvalues zero and one. In the second copy the vacuum has eigenvalue one for $D^2$. Thus
+\[
+  C(D)\Omega=v,\qquad C(D)v=0,\qquad
+  C(D)^*\Omega=0,\qquad C(D)^*v=\Omega .
+\]
+In particular $\exp(\theta X(D))\Omega=\cos\theta\,\Omega+\sin\theta\,v$.
+
+The unitary $A_\theta=\exp(\theta X(D_{\rm loc}))$ belongs to the stress algebra itself. The matrix indices were only used to define bounded operators in that algebra. The generator is uniformly bounded on $D(L)$ in its graph norm. Its difference from $X(D)$ maps $D(L^2)$ to $D(L)$ with norm $O(K^{-\infty})$. The vectors $\Omega,v$ are uniformly bounded in $D(L^2)$ by \eqref{eq:pair}. Integrating the difference of the exponentials on $\Omega$ from $0$ to $\theta$ therefore costs at most $\theta\,O(K^{-\infty})$ in $D(L)$. As $\theta\le(\pi/2)\sin\theta$, this proves \eqref{eq:graph}.
+\end{proof}

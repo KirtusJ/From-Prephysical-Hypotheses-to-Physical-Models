@@ -1,0 +1,41 @@
+\section{Action of the shell on interior measurements}\label{sec:translation}
+
+\begin{prop}[Finite translations]\label{prop:flow}
+For all $|s|\le d$ and $A\in\sW_N(D_r)$ one has
+\begin{equation}\label{eq:flow}
+            \ee^{\im s\sqrt N Q} A \ee^{-\im s\sqrt N Q}
+                        =\alpha_s(A).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Write $Y=\sqrt N Q$. First take $A=W(f)$ a derivative Weyl operator. For each translated test $f_s$ its commutator with an unsmeared linear field is determined by a smooth classical solution, which is a derivative of the scalar commutator smeared against $f_s$. On the support of $\alpha$ this solution and its derivatives vanish outside $|\bs|<r+h+|s|$. This follows from null-cone support and the defining inequality of $D_r$. Denote by $c_j$ the real shifts in the identity
+\[
+     W(f_s)^* \varphi_j(x) W(f_s)=\varphi_j(x)+c_j(x)\Id .
+\]
+Conjugation of the normal square changes the energy by the spatial integral of the cross terms plus the ordinary classical energy. Both changes occur where $\chi=1$.
+
+More explicitly the change at time $t$ with cutoff removed is
+\[
+ \sum_j\int_{\RR^3}\left[
+  \dot\varphi_j\dot c_j+\nabla\varphi_j\cdot\nabla c_j+
+                 \tfrac12(\dot c_j^2+|\nabla c_j|^2)\Id\right]\dd^3\bs.
+\]
+The Cauchy data of $c_j$ are smooth and compact there. The expression is constant in $t$ by the wave equations and integration by parts. Substituting the positive and negative frequency parts gives $W(f_s)^* H W(f_s)-H$ by the usual displacement of the annihilation and creation operators. In detail, if the annihilation shift is $z$, the resulting terms are $a^\dagger(\omega z)+a(\omega z)+\inner z{\omega z}\Id$, with the species included in the inner product. The integral of $\alpha$ is one. This calculation uses only the change of a quadratic under a displacement, never a restriction of an unsmeared quadratic to a time slice.
+
+It follows that $[Y,W(f_s)]=[H,W(f_s)]$ on $D(L_0)$. The Weyl operators preserve this domain: displacing $L_0$ adds a linear term with one-particle vector $(1+\omega)z$ and a constant, and approximation by finite sectors gives the identity on the graph domain. The corresponding identity for smeared quadratics follows by the same displacement on coherent translates of finite-particle vectors or by truncating their rapidly decreasing sector tails in the graph norm. Thus $W(f_s)=\alpha_s(A)$ solves
+\[
+                 \frac{\dd}{\dd s}\alpha_s(A)=\im[Y,\alpha_s(A)]
+\]
+as forms on $D(L_0)$. Integrate between two times, then approximate both test vectors in the graph norm of $Y$ by vectors in its core $\tid$. The right side in the integrated identity uses only $Y$ on the two external vectors, so it extends to $D(Y)$. Its scalar integrand is continuous. Differentiating the form of $\ee^{-\im sY}\alpha_s(A)\ee^{\im sY}$ on $D(Y)$ now gives zero. This proves \eqref{eq:flow} on the generators. Normality gives it on the generated algebra.
+\end{proof}
+
+In particular, for any central stress unitary, multiplication on the left by $V(\lambda)^*$ gives
+\begin{equation}\label{eq:signal}
+  S(A)=\norm{(A-\alpha_{-\Delta}(A))\Omega}^2
+       =\int_0^\infty g(|\Delta|\xi)\,\dd\mu_A(\xi),
+ \qquad \mu_A(I)=\norm{\Id_I(H)A\Omega}^2 .
+\end{equation}
+There is no assumption that the vacuum is invariant under the shell operation. In the Gaussian theory, locality of the shell and central stress gives $S(A)=0$ for every $A$ of its central algebra. The difference proves Theorem~\ref{thm:two} as soon as nonzero responses are established below.
+
+There is already an obstruction for weak relative locality. For a real stress smear $Z$ inside $D_r$ with $Z\Omega\ne0$, the commutator on $\tid$ satisfies $[Y,Z]=[H,Z]$ by the same local linear-field argument and the product rule. One can first mollify the two legs as in Section~\ref{sec:domain}, leaving room in the margin. The matrix element with ket $\Omega$ and bra $Z\Omega$ equals $\norm{H^{1/2}Z\Omega}^2>0$, since $Z$ is centered and the vacuum is the unique zero mode. Such tests exist by the trace covariance and compact test functions with nonzero Fourier transform on a timelike open set. Consequently a curvature whose shell agrees with $Q$ on this domain cannot commute there, even weakly, with every interior stress smear.

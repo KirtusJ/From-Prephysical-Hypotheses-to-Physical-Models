@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Linearized curvature and local stress measurements in a finite region},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.082}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Linearized curvature and local stress measurements}
+\fancyhead[R]{\small\color{note}Q15.E}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tl}{\widetilde}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dk}{\frac{\dd^3\mathbf k}{(2\pi)^3}}
+\newcommand{\vac}{\mathsf v}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\absq}[1]{\lvert #1\rvert^2}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\im}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sslt}{\mathcal S}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\dr}{\partial}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\aE}{\mathcal E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sB}{\mathcal B}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\rC}{\mathcal C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ep}{\mathrm e}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\om}{\omega}
+\newcommand{\av}{\mathcal V}
+\newcommand{\hf}{\widehat f}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf x}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\RC}{\mathcal R}
+\newcommand{\sW}{\mathcal W}
+\newcommand{\Ts}{\mathsf T}
+\newcommand{\dif}{\nabla}
+\newcommand{\Ord}{\mathrm O}
+\newcommand{\QG}{\mathsf G}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\EA}{\mathcal E}
+\newcommand{\Tt}{\mathscr T}
+\newcommand{\tid}{\mathscr D}
+\newcommand{\gdd}{\mathsf g}
+\newcommand{\epar}{b}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\db}{\mathfrak D}
+\newcommand{\xst}{x_*}
+\newcommand{\ve}{\varepsilon}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q15.E\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{22.6}{27.2}\selectfont\bfseries\raggedright
+Linearized curvature and local stress\\
+measurements in a finite region\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent We ask whether a curvature field obeying the linearized Einstein equation can commute with the matter stress at spacelike separation. We use the canonical stress of $N$ free massless real scalars in the four-dimensional Minkowski vacuum, divided by $\sqrt N$. The equation is imposed as an exact operator identity on this background.
+
+The answer is negative. A smeared curvature on a surrounding shell generates a time translation in a central region. We construct a curvature with the prescribed source and a second, Gaussian curvature with the same entire vacuum two-point function. The Gaussian field commutes at spacelike separation. The distinction persists even for an observer restricted in the central region to the algebra generated by stress measurements.
+
+We determine the small-translation asymptotics of the largest squared vacuum commutator norm with a central unitary under a bound on its mean excitation energy. For a double cone of radius $r$ the first correction to the unrestricted energy bound is of relative order $(\Delta/r)^2$ for a time shift $\Delta$. Its coefficient follows from the absence of a timelike commutator beyond the diameter and is attained asymptotically by a correlated pair of excitations. The result is uniform in the number of species. An explicit family of single-mode operations attains the leading term at fixed energy.
+
+This comparison concerns a linear constraint on quantum fields. It does not prescribe the dynamics of a metric or describe communication between spacelike laboratories.\par
+\vfill
+\noindent{\small\color{note}The formulation of the physical restriction is in Section~\ref{sec:restrictions}. The analytic proofs and the selected formal and numerical checks have different scopes.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\input{math/flxoverview}
+\input{math/flxframework}
+\input{math/flxdomain}
+\input{math/flxfield}
+\input{math/flxcovariance}
+\input{math/flxshell}
+\input{math/flxreconstruction}
+\input{math/flxtranslation}
+\input{math/flxenergy}
+\input{math/flxsupport}
+\input{math/flxlimit}
+\input{math/flxpackets}
+\input{math/flxfilter}
+\input{math/flxoptimum}
+\input{math/flxwitness}
+\input{math/flxcalibration}
+\input{math/flxcomparison}
+\input{math/flxrestrictions}
+\input{math/flxreferences}
+\end{document}

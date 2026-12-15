@@ -1,0 +1,40 @@
+\section{A consequence of timelike commutation}\label{sec:support}
+
+Use $r=1$ as in Section~\ref{sec:framework}. Write $\mu_+$ and $\mu_-$ for the laws of $H$ in $A\Omega$ and $A^*\Omega$, respectively. The law in \eqref{eq:deficit} is the image of $\mu_+$ under $\xi\mapsto\delta\xi$. The following observations hold in any positive-energy system with a unique ground vector, a unitary $A$, and
+\[
+               [A^*,\alpha_t(A)]=0\quad (|t|>2).
+\]
+For our double cone the condition follows directly from the Huygens property, since the two sets then have strictly timelike mutual separation. It does not follow from ordinary spacelike locality alone.
+
+\begin{lemma}[Spectral restriction]\label{lem:cut}
+Let $p=1-|\inner{\Omega}{A\Omega}|^2$. The two measures have the same zero atom $1-p$. Away from zero, $\mu_+$ has a density at most $4p/\pi$. With $b<\infty$ and $\delta\int\xi\,\dd\mu_+\le b$ one has $p\le 8b/(\pi\delta)$.
+
+Let $\chi$ be smooth, bounded, zero near and to the left of zero, with compactly supported derivative. For any integer $j>0$ and $|t|>2$ with $s=(|t|-2)/\delta\ge1$,
+\begin{equation}\label{eq:cut}
+    \left|\int \ee^{\im t\xi}\chi(\delta\xi)\,\dd\mu_+(\xi)\right|
+                             \le C_{\chi,j}\,p\,s^{-j}.
+\end{equation}
+The constants can be taken uniform for translates of one cutoff satisfying the same support restriction.
+\end{lemma}
+
+\begin{proof}
+Subtract the reflection of $\mu_-$ from $\mu_+$, obtaining a signed measure $\sigma$. The atoms at zero cancel by the uniqueness of the vacuum. Its Fourier transform in the positive exponent convention is the vacuum commutator
+\[
+    h(t)=\inner{\Omega}{[A^*,\alpha_t(A)]\Omega}.
+\]
+Thus $h$ is supported in $[-2,2]$ and bounded by $2p$. Fourier inversion gives the density bound on the positive axis. Among measures of mass $p$ with that bound there, the first moment is at least $\pi p/8$, by filling from zero up to $\pi/4$. This proves the assertion also when $p=0$.
+
+In \eqref{eq:cut} we may replace $\mu_+$ by $\sigma$. Multiplication by the cutoff convolves $h$ with the Fourier transform of $\chi(\delta\,\cdot)$ divided by $2\pi$. Off zero this transform has magnitude $|\widehat{\chi'}(u/\delta)|/|u|$, by the derivative identity. Since the evaluation is separated from $[-2,2]$, only that ordinary smooth kernel is used. Its absolute integral over $|u|\ge |t|-2$ is bounded by $C_{\chi,j}s^{-j}$ by rapid decay. Formally one can take the convolution as a distribution with one compact factor. It agrees with the displayed ordinary integral away from the support of $h$. This also proves the claim for cutoffs constant at large positive frequency.
+\end{proof}
+
+\begin{prop}[Strictness at fixed radius]\label{prop:strict}
+For fixed positive $\delta$ and $0<b<\pi$, the vacuum supremum is strictly less than $F(b)$. Even with no energy condition it is strictly less than four.
+\end{prop}
+
+\begin{proof}
+For finite $b$ a maximizing sequence of the scaled probability laws has a weakly converging subsequence by the first moment bound. The limit still obeys the mean bound and has no positive atom, since on the open positive axis the densities are uniformly bounded by $4/(\pi\delta)$. Equality with $F(b)$ for $0<b<\pi$ would require a positive atom at $a$ by \eqref{eq:deficit}, which is impossible.
+
+Without a mean bound suppose $S(A)$ tends to four. Then the expectation of $|\ee^{\im\delta\xi}+1|^2$ tends to zero, so for every fixed integer $k>0$ the expectation of $\ee^{\im k\delta\xi}$ tends to $(-1)^k$. Cutting off $\delta\xi$ smoothly below $\pi/2$ leaves the limit unchanged because the probability there tends to zero. Choose a cutoff equal to one above $\pi/2$ and zero below $\pi/4$. For a sufficiently large fixed $k$, \eqref{eq:cut} gives an upper bound below $1/2$ at $t=k\delta$, a contradiction.
+\end{proof}
+
+To obtain a nonzero response at any positive energy allowance, take a nonconstant bounded unitary $\exp(\im c B(f,f))$ for a nonzero real derivative mode and small real $c\ne0$. It is a finite-mode quadratic phase with mean energy proportional to $c^2$, as verified in Section~\ref{sec:witness}. Its excitation probability is positive. Lemma~\ref{lem:cut} precludes excitation measure supported on the zeros of $g$, proving positivity.

@@ -1,0 +1,30 @@
+\section{Energy bounds and the choice of observable}\label{sec:energy}
+
+The estimate for the response uses one input state $A\Omega$. It is not an energy-constrained distance between arbitrary channels. The upper bound in this section needs only $H\ge0$.
+
+\begin{lemma}[Unrestricted envelope]\label{lem:F}
+The least concave majorant of $g$ on $[0,\infty)$ is $F$ of \eqref{eq:F}. For a probability law of $x\ge0$ with mean at most $b$,
+\[
+              \int g(x)\,\dd\mu(x)\le F(b).
+\]
+For $0<b\le\xst$ the law with weights $1-q,q$ at $0,\xst$ attains the bound. For $b\ge\xst$ a unit mass at $a$ attains it.
+\end{lemma}
+
+\begin{proof}
+The sign of the derivative of $g(x)/x$ on $(0,\pi)$ is the sign of $x-\tan(x/2)$. Strict convexity of the tangent there, its slope at zero and its pole give the unique crossing $\xst\in(\pi/2,\pi)$. For $x\ge\pi$, $g(x)/x\le 4/\pi<m$. Thus the line of slope $m$ from zero majorizes $g$ and is tangent at $\xst$. The proposed continuation is concave because $g''(x)=2\cos x<0$ from $\xst$ to $\pi$ and $g'(\pi)=0$. Jensen's inequality gives the bound and the displayed laws attain it. For $b>\pi$ the same conclusion for a majorant follows also from the infinite sequence of maxima of $g$.
+\end{proof}
+
+For $b>0$ use $a,q$ in \eqref{eq:ab}. The tangent line and its pointwise excess are
+\[
+ \ell_a(x)=g(a)+g'(a)(x-a),\qquad d_a(x)=\ell_a(x)-g(x)\ge0 .
+\]
+Always $\ell_a(b)=F(b)$. For the law $\mu$ of $x=|\Delta|H$ in $A\Omega$ the exact identity is
+\begin{equation}\label{eq:deficit}
+ F(b)-S(A)=g'(a)\left(b-\int x\,\dd\mu\right)+\int d_a(x)\,\dd\mu .
+\end{equation}
+It is important here that both terms are nonnegative.
+
+\subsection{Operator norm versus vacuum response}
+For any $r>0$ and nonzero admissible shift, the supremum of $\norm{[V(\lambda),A]}^2$ in \emph{operator norm} over stress unitaries without an energy restriction is four. Take a smaller cone within $D_r$ whose time translate is strictly timelike to it. For a real derivative test $f$ there, normalize $X_j(f)$ to unit vacuum variance. The coordinates and their translates commute by the Huygens property. Their joint Gaussian law for each species is nonsingular: equality in the covariance bound would force a nonzero one-particle vector with a sharp translation phase. Such an $L^2$ vector cannot be supported on the countable family of spheres where that phase is fixed.
+
+Take $A$ equal to the sign of $B(f,f)-N\Id$, with value one at zero. It belongs to the stress algebra by Lemma~\ref{lem:recover}. The signs at the two times differ with positive probability, so the norm of their difference is two. Equation~\eqref{eq:flow} gives the claim. Positive probability is sufficient for this operator norm argument. The vacuum norm instead weights the event by its probability. A separate restriction on that norm follows from the same Huygens property.

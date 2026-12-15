@@ -1,0 +1,56 @@
+\section{Pairs localized in the double cone}\label{sec:packets}
+
+We now prove attainability using only the stress algebra of the specified matter. The cutoff in Section~\ref{sec:limit} gives a lower limit on the variance of the residual energy about a high carrier. To attain it we correlate the two excitations in time. Independent packets have two contributions to the variance.
+
+\subsection{Time-axis tests}
+Continue to work at $r=1$. For a smooth function supported in $(-1,1)$, smearing $\dot\varphi_j(t,\mathbf0)$ in time is legitimate. Spatial mollification within the cone converges in all one-particle energy norms since
+\begin{equation}\label{eq:axis}
+  \norm{\dot\varphi_j(f,\mathbf0)\Omega}^2
+   =\frac1{4\pi^2}\int_0^\infty \xi^3 |\widehat f(\xi)|^2\,\dd\xi,
+       \qquad \widehat f(\xi)=\int\ee^{\im t\xi} f(t)\,\dd t .
+\end{equation}
+Here the shorthand denotes smearing in the time variable alone. Formula~\eqref{eq:axis} follows by angular integration. Multiplication by higher powers of $\xi$ handles the graph norms. The real and imaginary parts of complex tests are used as real smearings. Local Weyl unitaries pass to the limit strongly.
+
+For $K>1$ define the complex linear field
+\[
+ Z_j(h)=\frac{\sqrt{2\pi}}{\im K^{3/2}}\,
+       \dot\varphi_j(\ee^{-\im Kt}h(t),\mathbf0)
+        =a_j^\dagger(v_K(h))+a_j(w_K(h)).
+\]
+The creation vector has energy distribution
+\[
+    \frac{1}{2\pi}(1+u/K)^3|\widehat h(u)|^2
+                       \Id_{\{u>-K\}}\,\dd u,\qquad u=\xi-K .
+\]
+The annihilation vector involves $\widehat h(-\xi-K)$, so for any fixed nonnegative integers $j_0,M$ its norm after applying $(1+\omega/K)^{j_0}$ is $O(K^{-M})$. The creation vector has bounded norm with these weights. Throughout the construction $O(K^{-\infty})$ means a bound by $C_M K^{-M}$ for every $M$, for fixed smooth envelopes. The constants are independent of $N$.
+
+\subsection{Joint energy distribution}
+Choose a symmetric finite sum $h=\sum_{\ell} h_\ell\otimes k_\ell$ of such time tests, with $\norm h_{L^2((-1,1)^2)}=1$. Let
+\[
+ W_K=\sum_{\ell}v_K(h_\ell)\otimes v_K(k_\ell)
+\]
+in the two-particle space for a single species, and $d_K=\norm{W_K}$. The positive measure before normalization in the residual frequencies $u_1,u_2$ is
+\begin{equation}\label{eq:pair}
+ \frac{|\widehat h(u_1,u_2)|^2}{(2\pi)^2}
+ \prod_{i=1}^2\big[(1+u_i/K)^3\Id_{\{u_i>-K\}}\dd u_i\big].
+\end{equation}
+In particular $d_K\to1$. After division by $d_K^2$ this is the joint law for the normalized symmetric pair. Take the unit vector $v$ which is the sum of these pair vectors over all single-species slots divided by $\sqrt N$. The slots are mutually orthogonal and remain so under translations, so its joint energy law is unchanged.
+
+Take $h$ real. All fixed moments of $H-2K$ on $v$ converge to the moments of $u_1+u_2$ for \eqref{eq:pair} with the weights replaced by one. Convergence follows from rapid decay and the polynomial majorant at $K\ge1$. The limiting mean is zero by reflection. Consequently
+\begin{equation}\label{eq:moment}
+ \inner v{Hv}=2K+o(1),\qquad
+ \operatorname{Var}_{v} H \longrightarrow
+       L(h):=\norm{(\dr_{t_1}+\dr_{t_2})h}_2^2 .
+\end{equation}
+The third absolute central moments are bounded by the fourth moments. These statements are uniform in $N$.
+
+\begin{lemma}\label{lem:shape}
+The infimum of $L(h)$ for the normalized real symmetric finite sums above is $\pi^2/4$.
+\end{lemma}
+\begin{proof}
+Set $u=(t_1+t_2)/2$ and $w=t_1-t_2$. The Jacobian has absolute value one and the indicated derivative is $\dr_u$. At fixed $w$ the available interval has length $2-|w|$. The Dirichlet inequality in that interval gives the lower bound.
+
+For $\epsilon>0$ small take a normalized smooth function compactly supported in $|u|<1-\epsilon$ with derivative norm squared close to $\pi^2/(4(1-\epsilon)^2)$. Such functions approximate the first Dirichlet cosine in the first Sobolev norm by cutting it off near its zeros. Multiply by a normalized real even smooth function supported in $|w|<\epsilon$. This product lies strictly inside the square, is symmetric and has the same derivative cost. Approximate by real finite tensor sums with their first derivatives, using a cutoff Fourier expansion as in Lemma~\ref{lem:recover}. Symmetrize and normalize. Sending $\epsilon$ to zero proves the claim.
+\end{proof}
+
+The vector $v$ is a reference vector. Positive frequency alone need not be available locally, and there is no justification for projecting directly onto the global vacuum in a local unitary. The following construction avoids both operations on the physical input.

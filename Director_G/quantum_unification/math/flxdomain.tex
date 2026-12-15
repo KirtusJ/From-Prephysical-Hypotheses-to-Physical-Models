@@ -1,0 +1,47 @@
+\section{Domains of the quadratic operators}\label{sec:domain}
+
+We give the domain estimates because the charge argument uses exponentials and the stress algebra uses products. Symmetry of a quadratic expression on finite-particle vectors does not by itself justify either step. For related questions with general Hadamard states and a restricted class of tests see Sanders \cite{Sanders}. Here the flat-space momentum kernels permit real tests of either sign.
+
+Let $\tid$ consist of finite-particle vectors with each sector in the domains of all positive integer powers of $1+H$. Set $L_0=1+\dd\Gamma(A_0)$, $A_0=1+\omega$. We use the following form of the commutator theorem \cite[Theorem D.1]{AD}. For a symmetric operator $Y$ on a core for $L_0$, it suffices to have
+\begin{equation}\label{eq:nelson}
+ \norm{Y\psi}\le C\norm{L_0\psi},\qquad
+ |\inner{Y\psi}{L_0\psi}-\inner{L_0\psi}{Y\psi}|
+           \le C\inner{\psi}{L_0\psi}
+\end{equation}
+for essential self-adjointness there. Indeed the first estimate gives the extension to $D(L_0)$ and both estimates hold there by passage to the limit.
+
+\begin{lemma}[Quadratic kernels]\label{lem:quadratic}
+Transfer the one-particle space unitarily to Lebesgue momentum measure. Consider a Hermitian quadratic operator with number kernel $B(\pp,\mathbf l)$ and pair creation kernel $K(\pp,\mathbf l)$, together with its adjoint pair term. A real constant term is allowed. Suppose for every positive integer $j$,
+\begin{align}
+ |B(\pp,\mathbf l)|&\le C_j\sqrt{\omega_p\omega_l}
+                                  (1+|\pp-\mathbf l|)^{-j},\label{eq:schur}\\
+ \norm{(1+\omega_p+\omega_l)^j K}_2&<\infty .
+\end{align}
+Then $\tid$ is invariant and the operator is essentially self-adjoint on $\tid$. The conclusion also holds for finite sums of products of smeared linear fields, of total degree at most two, with one-particle wave functions of all energy moments and Hermitian ordering.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:schur} the ratio $(1+\omega_p)/(1+\omega_l)$ is at most $1+|\pp-\mathbf l|$. The Schur test bounds $BA_0^{-1}$ and the two forms
+\[
+ A_0^{-1/2} B A_0^{-1/2},\qquad
+ A_0^{-1/2} [A_0,B] A_0^{-1/2}.
+\]
+For the latter, $|\omega_p-\omega_l|\le|\pp-\mathbf l|$. Higher positive energy weights on the output are bounded by corresponding input weights with one additional power. These statements are immediate for finite-rank number terms of smooth energy vectors.
+
+For $\dd\Gamma(B)$ square the norm sector by sector. The same-slot terms are bounded by $C\sum_i\inner{\psi}{A_{0,i}^2\psi}$. For distinct slots the tensor product of the bounded sandwiched operators bounds each absolute cross term by $C\inner{\psi}{A_{0,i}A_{0,j}\psi}$. This proves the first estimate with a constant independent of particle number. The commutator form is the sum of the single-slot commutator forms.
+
+The pair term maps sector $n$ to $n+2$ with norm at most $\sqrt{(n+1)(n+2)}\norm K_2$ in the convention with no factor in front of the two creation operators. Commuting it with $L_0$ multiplies the kernel by $2+\omega_p+\omega_l$. Bounding the adjacent-sector form by the sum of the two weighted squared norms proves \eqref{eq:nelson}. The annihilation estimates follow by adjunction and the linear terms have only square-root growth. The same estimates with higher weights give invariance of $\tid$ by distributing powers of total energy over the input and the created particles. Finally $\tid$ is a core by sector and energy truncation.
+\end{proof}
+
+\subsection{Local affiliation and weak commutation}
+
+The stress operators satisfy the lemma. Derivatives contribute a factor of order $\sqrt{\omega}$ in each leg in Lebesgue normalization. The spacetime test has rapid Fourier decay at the total four-momentum for pair creation and at the transfer for the number term.
+
+To see affiliation with $\sW_N(O)$, smooth the two derivative fields separately with real compact mollifiers of shrinking support, subtract their vacuum contraction and smear in $O$. For a fixed smoothing scale approximate the integral on $\tid$ by Riemann sums of symmetric quadratic polynomials in local linear fields. The approximation follows from continuous dependence in the weighted one-particle norms on the translated test. The spectral projections of the linear fields belong to the Weyl algebra in its von Neumann closure. Hence any unitary in its commutant commutes on product domains with the linear fields, and commutes weakly on $\tid$ with these polynomials. As smoothing is removed, the pair kernels converge in the indicated norms by dominated convergence. For the number terms use the common bound \eqref{eq:schur}, first with momentum-truncated inputs, then by density. The strong convergence on $\tid$ suffices for weak commutation of the limit.
+
+More explicitly, for a symmetric essentially self-adjoint $Y$ on $\tid$ and a commutant unitary $U$, the relation
+\begin{equation}\label{eq:weak}
+    \inner{Y\phi}{U\psi}=\inner{\phi}{U Y\psi}
+                  \qquad(\phi,\psi\in\tid)
+\end{equation}
+puts $U\psi$ in $D(Y^*)$ with $Y^*U\psi=UY\psi$. Closing and using $U^*$ gives commutation with every spectral projection. This argument also applies after limits of matrix elements against the bounded operator $U$, provided the vectors on the two sides converge in norm. It never assumes $U\tid\subset\tid$. The species contraction in \eqref{eq:T} is invariant, proving the inclusion from left to right in \eqref{eq:fixed}.

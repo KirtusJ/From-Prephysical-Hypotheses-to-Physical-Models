@@ -1,0 +1,38 @@
+\section{Equality of the curvature two-point functions}\label{sec:covariance}
+
+Let capital indices denote antisymmetric pairs, so $\RC_{AB}=\RC_{abcd}$ for $A=(ab), B=(cd)$. Define
+\[
+ D_{ab,cd}(P)=-P_aP_c\eta_{bd}+P_aP_d\eta_{bc}
+               +P_bP_c\eta_{ad}-P_bP_d\eta_{ac}.
+\]
+
+\begin{prop}\label{prop:cov}
+With the Fourier convention
+\[
+ \inner{\Omega}{\RC_{AB}(x)\RC_{CD}(y)\Omega}
+   =\int\frac{\dd^4P}{(2\pi)^4}\,\ee^{-\im P\cdot(x-y)}\,C_{AB,CD}(P)
+\]
+the density is
+\begin{equation}\label{eq:cov}
+ C_{AB,CD}(P)=\frac{\Id_{\{P^0>0,\ P^2>0\}}}{960\pi}
+           \big(D_{AB}D_{CD}+D_{AC}D_{BD}+D_{AD}D_{BC}\big)(P).
+\end{equation}
+There is a centered Gaussian curvature with this covariance. It obeys the linear identities with its own Einstein tensor and commutes at spacelike separation.
+\end{prop}
+
+\begin{proof}
+Only creation of a pair from the vacuum and annihilation of the pair contribute. Two contractions give a factor of two, and the sum over species cancels the squared normalization. For $s=P^2>0$ the integral
+\[
+ \int (2\pi)^4\delta^4(P-k-l)\,\dd\Pi_k\dd\Pi_l
+\]
+over positive energies is $1/(8\pi)$ in the rest frame. The spatial delta sets $\mathbf l=-\mathbf k$, and the remaining radial delta is $\delta(\sqrt s-2|\mathbf k|)$. The angular law is uniform. There is no singular measure at the null boundary, since collinear pairs have product measure zero.
+
+In this frame $K_{0i0j}=s n_i n_j/4$ where $\mathbf n=\mathbf k/|\mathbf k|$. The components with a spatial pair vanish. The angular fourth moment is the sum of the three Kronecker pairings divided by fifteen, by rotation symmetry and double tracing. As $D_{0i,0j}=s\delta_{ij}$ with the same vanishing of spatial pairs, covariance gives \eqref{eq:cov}. In particular the trace of the source has density $\Id_{\{P^0>0,\ P^2>0\}}s^2/(16\pi)$. In the mass-shell convention this is $s^2\dd s/(32\pi^2)$, as in \cite{Ward} after our normalization.
+
+Use the positive covariance as the inner product of one-insertion vectors, factoring out the null space. The free Bose field on its symmetric Fock space gives the Gaussian curvature $\RC^{\rm g}$. Every homogeneous linear identity of the original curvature gives a zero one-particle vector and hence a zero free field. In particular contraction defines a Gaussian source with the full stress covariance. Its conservation follows from Bianchi.
+
+The scalar indicator in \eqref{eq:cov} is, up to a constant, the two-point density of the normal square of a free massless scalar, by the same pair integral with unit kernel. That local square has zero vacuum commutator at spacelike separation. Applying the even polynomial differential operator in \eqref{eq:cov} preserves this vanishing. For the Gaussian field the entire commutator is central, so the Weyl unitaries of spacelike separated tests commute.
+\end{proof}
+
+\subsection{Fixed products as the number of species increases}
+The source and curvature are both centered sums of independent, identically distributed operator families divided by $\sqrt N$. For each fixed ordered product of smeared fields expand in the species indices. An index appearing once gives zero, indices in distinct classes commute, and all moments of one species exist on $\tid$. For $2k$ factors the pair partitions have coefficient $N(N-1)\cdots(N-k+1)/N^k$, and all remaining terms are $O(N^{-1})$. For $2k+1$ factors the result is $O(N^{-1/2})$. Thus the joint moments of any fixed list tend to the Gaussian moments with the indicated ordering. No bound uniform in the tests or the order of the product follows from this argument.
