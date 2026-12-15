@@ -1,0 +1,45 @@
+\section{Which record has to survive?}
+\label{sec:frame}
+Let \(z\) be a quantum coordinate that is constant during the experiment. In the position representation the system acts separately at each \(z\). Phases that vary with \(z\) can change a superposition. A measurement of the final populations alone would miss this change.
+
+For each \(z\) let \(D,O\) be real orthogonal vectors in a fixed multiplicity space. Write
+\[
+ u=\norm{D}^2,\qquad v=\norm{O}^2,\qquad
+ 0\le u\le U,\qquad 0<a\le v\le b.
+\]
+Upper bounds are finite. The underlying boson space is the symmetric Fock space over the complexification of this multiplicity space tensored with \(L^2(\mu)\). The frequency \(w\) has probability law \(\mu\) on \([0,W]\), with \(\bar w=\int w\dd\mu>0\). We use units in which \(\hbar=1\). Two probes carry Pauli operators \(Z_1,Z_2\). During a contact let \(s\) be one of \(\pm Z_1,\pm Z_2\). Set
+\begin{align}
+ H_0&=\mathrm d\Gamma(w),\qquad h_s=D+sO, \nonumber\\[-4pt]
+ K_s&=H_0+A^\dagger(gwh_s)+A(gwh_s)
+                +g^2\bar w(u+v)I .\label{eq:law}
+\end{align}
+Here \(\mathrm d\Gamma\) denotes differential second quantization. We use \(A\) for a boson annihilator. We interpret the two values of \(h_s\) on the corresponding qubit projections. The coupling \(g>0\) is fixed. In particular, \(u+v\) is the squared length in either sign branch.
+
+The scalar in~\eqref{eq:law} completes a square. For a Weyl displacement \(W(h)=\exp(A^\dagger(h)-A(h))\), the operator on each branch is
+\[
+ K_s=W(gh_s)^\dagger H_0 W(gh_s).
+\]
+This expression specifies the self-adjoint domain. It follows on the exponential domain from the displacement of \(A\), and requires no infrared gap. Dropping the scalar changes what return means.
+\clearpage
+
+\turn{Controls and the standard of comparison}
+Contacts fill the time interval. In between them we allow instantaneous local probe rotations and unconditional passive operations
+\(\exp(\im\mathrm d\Gamma(\varphi(w)))\). They preserve the oscillator number. In the more restrictive version, \(\varphi\) is constant across the band. A contact is counted each time a new positive-duration interval begins. Controls, switches and their timing have no energetic or spatial model here.
+
+For a probe unitary \(V\), compare the actual output with
+\[
+ e^{\im\eta}\,V\psi\otimes|0\rangle
+\]
+on unit inputs \(\psi\otimes|0\rangle\), where \(\psi\) includes the coordinate and arbitrary reference systems. The vacuum \(|0\rangle\) is that of the band. The phase \(\eta\) is independent of \(\psi\), including its coordinate. For a family of possible apparatus settings one such constant may be chosen per setting. We bound the norm of the difference. This tests coherences, including those in a spectator system. The exact loop below works even for an arbitrary incoming boson state.
+
+\turn{Why this particular structure?}
+For example, on a spatial circle let \(z=(z_1,z_2)\) be a real two-component configuration, and take the normalized matrix field
+\[
+ H(z)=\frac1A
+ \begin{pmatrix} z_2^2 & -z_1z_2\\ -z_1z_2 & z_1^2\end{pmatrix},
+ \qquad A>0 .
+\]
+Use the integrated Frobenius inner product. Its diagonal and off-diagonal parts, denoted by \(D\) and \(O\), are orthogonal. Changing the sign of the second component leaves the first part alone and reverses the second. Here \(u+v\) is the spatial mean of \(|z|^4/A^2\), and \(v\) is twice the mean of \(z_1^2z_2^2/A^2\). This explains the model for a possible pair source. Deriving it dynamically and deriving access to its controls are separate physical problems.
+
+In the converse results we ask for success also on configurations where \(v\) is fixed and \(u\) ranges over a genuine interval. A direct integral carrying that interval with full support suffices. An isolated known \(u\) would lead to a different test.
+\clearpage

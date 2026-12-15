@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Can a field mediate a gate and return intact?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}FIELD RETURN\enspace / \enspace Q11B}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Can a field mediate a gate and return intact?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}15 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\tv}{\boldsymbol{\theta}}
+\newcommand{\light}{\mathcal L}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\ad}{\mathsf{abs}}
+\newcommand{\rc}{\mathsf C}
+\newcommand{\vR}{\mathsf R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sm}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\clos}{\operatorname{cl}}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\sk}{\mathfrak S_k}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\clm}[1]{\turn{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\per}{\operatorname{per}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries The cost of giving the field back\par}
+
+A pair of qubits can agree on the result of a gate while leaving the field that supplied it badly disturbed. Even if the field emits no detectable quanta, a phase can remain on an unobserved part of its state. We ask for the return of both parts.
+
+\medskip
+\parttitle{A SIX-CONTACT ANSWER}
+A band of oscillators feels a force with two components. One component is always present. One qubit at a time can change the sign of the other. A quantum coordinate sets both strengths and can be in a superposition. With a particular passive reversal of free rotation, six contacts suffice to make the field return exactly and place a joint phase on the qubits. The strength of the gate can still depend on the coordinate.
+
+\medskip
+\parttitle{WHEN THE STRENGTH IS UNKNOWN}
+Separate rotations of only one qubit suffice to remove that dependence to any desired accuracy on a bounded interval separated from zero. We give an explicit construction and a matching lower bound on the total angle of the elementary gates it uses.
+
+\medskip
+\parttitle{A TEST OF THE APPARATUS}
+If all frequencies receive the same rotation, exact finite return fails for a continuum. A slow phase sweep still gives arbitrarily accurate return on a calibrated band. Two changes defeat this construction and every other one in that control class. One limits the number of distinct phases. The other introduces even a small fixed interval of uncertainty in the clock.
+
+\medskip
+\parttitle{STATUS}
+These are mathematical results for a specified Hamiltonian. The operations are external inputs. No physical field, instrument or gravitational law is identified by these proofs.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+{\linespread{1.10}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12.65}{15.55}\selectfont}
+\normalsize
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\SO}{\mathrm O}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\EM}{\mathsf E}
+\newcommand{\err}{\mathsf D}
+\newcommand{\rms}{\varepsilon}
+\newcommand{\Fh}{\widehat f}
+\newcommand{\Ph}{\widehat p}
+\newcommand{\sh}{\widehat s}
+\newcommand{\vh}{\widehat v}
+\newcommand{\fh}{\widehat h}
+\newcommand{\Pow}{\mathsf P}
+\newcommand{\Bv}{\mathcal B}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_{\mu}}
+\newcommand{\eqq}{\asymp}
+\newcommand{\osc}{\mathcal J}
+\newcommand{\pf}{\mathcal D}
+\newcommand{\uc}{\mathsf U}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sig}{\sigma}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\me}{\mathsf m}
+\newcommand{\cy}{\mathcal Y}
+\newcommand{\pu}{\mathcal U}
+\newcommand{\Rm}{\mathcal R}
+\newcommand{\Cm}{\mathcal C}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\phase}{\mathfrak p}
+\input{math/echoframe}
+\input{math/echoloop}
+\input{math/echosix}
+\input{math/echochirp}
+\input{math/echorate}
+\input{math/echosignal}
+\input{math/echofactor}
+\input{math/echoaction}
+\input{math/echosymbol}
+\input{math/echoalphabet}
+\input{math/echoscale}
+\input{math/echoescape}
+\input{math/echolaws}
+\input{math/echoclock}
+\input{math/echotest}
+\input{math/echoaudit}
+\input{math/echorefs}
+\end{document}

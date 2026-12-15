@@ -1,0 +1,71 @@
+\section{A finite program for a fifteen-fold range}
+\label{sec:test}
+Take the uniform band on \([0,4]\), \(g=1\), \(0\le u\le5\), \(1/3\le v\le5\), \(\tau=\pi/2\). The following finite variant of Theorem 3 uses the six-contact block, never a direct two-qubit command. The certificate is for the entire strength interval.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Signal angle per unit \(v\) before grouping & \(3\pi/32\)\\
+Polynomial signals & 322\\
+Rectangles after grouping & 162\\
+Positive-duration contacts & 972\\
+Local and rectangle phase unit & \(10^{-10}\) radians\\
+Operator norm error with exact return rotations & \(<1.66\,10^{-6}\)\\
+Vacuum vector error with extra rotation errors & \(<1.15\,10^{-5}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\turn{A polynomial chosen for this interval}
+Set \(d=39/200<\sin(\pi/16)\) and let \(T_{40}\) be the Chebyshev polynomial of the first kind. With \(\lambda=2^{-46}\), define
+\[
+ P(t)=T_{40}\left(\frac{1+d^2-2t^2}{1-d^2}\right),\qquad
+ H(y)=(1-\lambda)\frac{\int_0^y P(t)^2\dd t}{D_*},
+ \quad D_*=\int_0^1P(t)^2\dd t .
+\]
+Here \(H\) is odd of degree 161. Its modulus is at most \(1-\lambda\) on \([-1,1]\). For \(d\le y\le1\), \(|P(y)|\le1\), so \(1-H(y)\le\lambda+1/D_*\). At \(\vartheta=3\pi v/32\), \(\sin(2\vartheta)\ge\sin(\pi/16)\). The formulas of Sections~\ref{sec:signal} and~\ref{sec:factor} now apply with \(n=322\). All polynomial integrals in this design use rational arithmetic. The subsequent spectral factor search helps find angles. The certificate does not assume that the search is accurate.
+\clearpage
+
+\turn{Certifying the delivered angles}
+The file \texttt{checks/return\_angles.json} holds 323 local angles, given as integers in units of \(10^{-18}\) radians. In matrix order the proposed product is
+\[
+ \ee^{\im\phi_0 Q}\prod_{j=1}^{322}
+       \left[\ee^{\im\vartheta P}\ee^{\im\phi_j Q}\right].
+\]
+In this formula \(P=Z_1Z_2\) as in Section~\ref{sec:signal}. Compute the first row \((p,r)\) in the basis of Section~\ref{sec:factor} as Laurent polynomials in \(\ee^{\im\vartheta}\). Direct forward multiplication with 640-bit ball arithmetic bounds the sum of the absolute Fourier coefficients of
+\[
+ \re p-\frac1{\sqrt2},\qquad
+ \im\,\ii(r)-\frac{\im H(\sin 2\vartheta)}{\sqrt2}
+\]
+by \(3\,10^{-18}\) for the two differences together. A coefficient sum bounds the supremum norm on the entire circle. Since the squared operator error for the special unitary block is \(2-\sqrt2(\re p+\ii(r))\), the interval bound is
+\[
+ \norm{V-\ee^{\im\pi P/4}}^2
+ \le\lambda+1/D_*+\sqrt2\,(3\,10^{-18})<1.756\,10^{-12}.
+\]
+The unitary identities here refer to products at the exact real angles enclosed by the arithmetic.
+
+\turn{Replaying the short table}
+Exactly zero intervening angles allow neighboring signals to combine into 160 double angles and two singles. The file \texttt{checks/field\_return.json} lists rows \((a_j,k_j,b_j)\). With \(\delta=10^{-10}\), a row denotes
+\[
+ \exp(\im\delta a_j Q)\,
+ \exp\big(\im\,8v\sin(\delta b_j)P\big).
+\]
+Multiply the rows as written, acting on the input from the right. The second factor uses \(p=1,\ q=\exp(\im\delta b_j)\) in Theorem 1. Its programmed angle is the nearest tick to \(\arcsin(3\pi k_j/256)\). A zero group size marks the terminal rotation alone. The sign of a contact is part of the settings, as in Section~\ref{sec:six}.
+\clearpage
+
+\turn{The effect of rounding and a perturbation of the apparatus}
+The error from rounding to these ticks is at most
+\((163+40\cdot162)\delta/2\) by telescoping the product, using \(8v\le40\). Added to the square root of the fine bound it gives the stated \(1.66\,10^{-6}\). Reversing the central local rotation instead gives squared operator error greater than \(1.99\) at \(v=1\). All 162 oscillator rectangles still close in this adverse case.
+
+Now insert after every dressed contact an extra rotation \(\exp(\im\mathrm d\Gamma(e_j(w)))\), with each \(\sup_w|e_j(w)|\le10^{-10}\). In an ideal prefix of a rectangle the coherent parameter has \(D\) coefficient of modulus at most one and \(O\) coefficient of modulus at most three, apart from the shared \(L(w)\). This follows by summing each initial segment of the six steps. The mean number is at most \(2(5+9\cdot5)=100\). For a coherent state of mean number \(n\), the number operator has squared norm on that state equal to \(n^2+n\). The spectral inequality
+\[
+ \norm{(\ee^{\im\mathrm d\Gamma(e_j)}-I)\psi}
+       \le\delta\norm{\mathrm d\Gamma(1)\psi}
+\]
+therefore adds at most \(972\sqrt{10100}\,\delta\) to the vector error on the vacuum. The bound holds on superpositions by the orthogonality of the probe branches inside each rectangle. It is not an operator norm bound for arbitrarily occupied oscillators.
+
+These small tolerances indicate the cost of this particular design. A mismatch in the force, duration, eigenbasis or scalar counterterm is outside the last estimate. The proof gives no laboratory calibration at the quoted precision. It also makes no claim of a shortest robust sequence.
+
+\turn{Reproduction}
+With \texttt{python-flint} installed, run \texttt{python -IBO checks/field\_return.py} in the study directory. The optional \texttt{--reconstruct} repeats the spectral factor search as well. Certification uses the stored fine angles and the forward product. The search and verification share an arithmetic library.
+\clearpage

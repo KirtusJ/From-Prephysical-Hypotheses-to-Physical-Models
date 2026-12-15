@@ -1,0 +1,39 @@
+\section{With vanishing emission the phase can diverge}
+\label{sec:escape}
+There is a useful strengthening. Along histories with bounded \(m\), \(T\to\infty\) and \(R=\Rm(f)\to0\), the unwrapped \(\Cm(f)\) tends to \(-\infty\). This need not be detectable at a single known value of \(u\). The interval of possible values is important.
+
+We prove a quantitative estimate that holds even without restricting \(m\). For a unit-modulus pulse and \(T\ge1\),
+\begin{equation}\label{eq:escape}
+ A_*\ \ge\ c\min\{T,\log^+(1/R)\}.
+\end{equation}
+Choose \(K(z)=z F(z)/(z+\im)\), analytic and bounded in the upper half-plane. Its squared boundary norm with normalized Lebesgue measure is at most \(A_*\), and its integral squared on a fixed positive interior interval of the band is at most \(C R\). Poisson majorization of \(\log|K|\) at \(z=\nu+\im/4\), split between that interval and its complement, gives for \(0<R<1\)
+\[
+ \sup_{|\nu|\le3}|F(\nu+\im/4)|
+       \le C(1+\sqrt{A_*}) R^{c_0}.
+\]
+Indeed the harmonic measures of both pieces are bounded below there. On each apply Jensen to the squared modulus with the conditional Poisson density, which is bounded. Also \(|F(\nu+\im/4)|\le4\) on the whole line by positive-time support.
+
+\turn{A filter localized near the beginning}
+Let \(\chi_L\) be the convolution in frequency of \({\bf1}_{[-2,2]}\) with a Gaussian of variance \(1/L\), divided by its value at zero. For \(L\ge1\),
+\[
+ |1-\chi_L(\nu)|^2\le C a_0(\nu),\quad
+ |\chi_L(\nu+\im y)|\le\ee^{L y^2/2}\chi_L(\nu).
+\]
+Use the uniform derivative bound on \([-1,1]\) for the first inequality and the modulus of the complex Gaussian for the second. The inverse transform \(f_L\) of \(\chi_L F\) therefore satisfies
+\(\norm{f-f_L}_2^2\le C A_*\) on the time line.
+\clearpage
+
+Shift the inverse integral to height \(1/4\). The vertical sides vanish by Gaussian decay and boundedness of \(F\) in the strip for any fixed pulse. Splitting at \(|\nu|=3\) gives
+\[
+ |f_L(t)|\le C\ee^{t/4+L/32}
+ \left[(1+\sqrt{A_*}) R^{c_0}+\ee^{-L/2}\right].
+\]
+Here the tail estimate follows by integrating the Gaussian beyond distance one from \([-2,2]\). Take \(L=c_1\log(1/R)\) with \(c_1>0\) small. If \(A_*>L\),~\eqref{eq:escape} already holds after decreasing its constant. Otherwise the last bound tends uniformly to zero for \(0\le t\le L/4\). On the first \(\min(T,L/4)\) units of the pulse, the original function has modulus one. The squared error is therefore at least \(\min(T,L/4)/4\) for large \(L\). For bounded \(L\) use the earlier endpoint estimate. This proves~\eqref{eq:escape}. Applying Theorem 4 now proves the divergence.
+
+\turn{Two extreme checks}
+A constant force has \(\Cm=-\int\sin(wT)\dd\mu\), which tends to zero on either of the two continuous bands. It still emits, with \(\Rm\to2\). Conversely, rapidly alternating the sign can make the displacement tend to zero while the scalar payment remains. At fixed \(T\), alternating on equal half-cells makes every oscillatory primitive tend uniformly to zero on the band. The double integral vanishes too, so \(\Cm\to-\bar w T\). By taking the cells short enough on each longer interval we obtain histories with arbitrarily small radiation and a large negative phase.
+
+For any fixed finite list of \(u\)'s one can take arbitrarily late durations at which all \(\exp(-\im g^2u\bar w T)\) approach one, by recurrence on a finite torus. Rapid alternation at those durations passes the common-component test. This does not construct the desired joint gate.
+
+The two limits constrain different properties of the field. Restricting attention to the qubits after discarding the field would allow a common \(z\)-dependent phase, because the probes in every branch could leave the same disturbed environment behind.
+\clearpage

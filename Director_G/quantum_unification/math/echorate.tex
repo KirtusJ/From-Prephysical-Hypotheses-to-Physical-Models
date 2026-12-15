@@ -1,0 +1,48 @@
+\section{How a slow rotation pays the scalar term}
+\label{sec:rate}
+For an absolutely continuous \(f\) that vanishes at both ends, two integrations by parts give
+\begin{align}
+ w^2 I_w(f)&=I_w(f')-\int_0^T f'\bar f\dd t
+                              +\im w\int_0^T|f|^2\dd t,\label{eq:ibp}\\
+ w^2 |F(w)|^2&=2\re I_w(f').\nonumber
+\end{align}
+For example the inner integral of \(\overline{f'(r)}\ee^{-\im wr}\) gives its endpoint value plus \(\im w\) times the primitive for \(\bar f\). Integrating the outer derivative then gives~\eqref{eq:ibp}. The sign of the derivative term matters.
+
+Choose a real envelope \(h\) that rises linearly from zero to one over a time \(3L_j/4\), stays at one, then falls symmetrically. Thus \(\int h^2=T-L_j\). For \(f=\ee^{-\im\Omega t}h\),
+\begin{equation}\label{eq:pay}
+ \Cm(f)=-\bar w L_j+\Omega(T-L_j)+\ii\int I_w(f')\dd\mu .
+\end{equation}
+Take \(L=T^{1/3}\) and set
+\[
+ \Omega=\frac{\bar w L}{T-L},\qquad
+ L_0=L,\qquad L_\pm=L\mp\frac{\theta}{g^2(\bar w+\Omega)} .
+\]
+All three ramps fit for large \(T\). The leading terms on the right of~\eqref{eq:pay} are respectively \(0,\theta/g^2,-\theta/g^2\). With the opposite sweep sign the scalar deficit would increase.
+
+\turn{Bounding the terms left over}
+We give a direct estimate that includes the modes near zero. On each of the two ramps the \(L^1\) norm of \(f'\) is bounded by a constant. Its supremum and total variation there are \(O(1/L)\), using \(\Omega L=O(L^2/T)\). Inside one ramp the oscillating primitive is therefore at most \(C\min(1,1/(wL))\), by integration by parts. This also controls the triangle integral restricted to that ramp.
+\clearpage
+
+On the plateau \(f'=-\im\Omega\ee^{-\im\Omega t}\). A primitive on any subinterval is bounded by
+\[
+ C L\min\{1,1/(T|w-\Omega|)\}.
+\]
+Its triangular integral costs at most \(C L^2\min\{1,1/(T|w-\Omega|)\}\). Each term involving two different pieces factors into two integrals. A pair of ramps costs at most the ramp bound. A ramp paired with the plateau costs at most the plateau bound. Consequently,
+\[
+ |I_w(f')|\le C\left[
+ \min\left(1,\frac1{wL}\right)
+ +L^2\min\left(1,\frac1{T|w-\Omega|}\right)\right].
+\]
+The fractions at their poles are understood through the minimum. Both laws have bounded density on a fixed neighborhood of zero. On its complement the denominators are bounded away from zero after removing their factors \(L,T\). Thus
+\begin{equation}\label{eq:rem}
+ \int |I_w(f')|\dd\mu
+ \le C\left(\frac{\log(2L)}L+
+        \frac{L^2\log(2T)}T\right)
+ =O\left(T^{-1/3}\log T\right).
+\end{equation}
+This applies to each of the three envelopes. The displacement norm squared and the phase error are both of this order, uniformly on bounded \(u,v\). For a normalized coherent state,
+\(\norm{|d\rangle-|0\rangle}^2=2(1-\ee^{-\norm d^2/2})\le\norm d^2\).
+The four sign branches are orthogonal. The same bound on vector error works for their superpositions and for entangled references. Taking, for instance, \(\Delta=T^{-3}\) in the finite implementation makes the phase error from discretization \(O(T^{-1})\). This proves Theorem 2.
+
+The proof allows a family of compact laws with the same positive mean, a common upper frequency bound and a uniform density bound near zero. It uses no edge regularity. The estimate is a sufficient rate for one protocol. We have made no optimization over all continuous phase controls. An unbounded number of distinct cumulative rotation angles is a real resource here.
+\clearpage

@@ -1,0 +1,40 @@
+\section{Removing the unknown interaction strength}
+\label{sec:signal}
+Let \(P=Z_1Z_2\), \(Q=X_1\). They square to the identity and anticommute. A returned field can still write a record on the coordinate through the factor \(v\) in~\eqref{eq:gate}. We now remove it. The only additional continuous control used on the qubits is \(\exp(\im\phi Q)\).
+
+\turn{Theorem 3. A robust gate}
+For \(0<a\le v\le b\), define the signal
+\[
+ M(v)=\exp(\im\gamma v P),\qquad\gamma=\frac{\pi}{4b}.
+\]
+For \(0<\epsilon<1/4\) there is a product of \(O((b/a)\log(1/\epsilon))\) such signals interleaved with rotations about \(Q\) that differs from \(\exp(\im\pi P/4)\) by at most \(\epsilon\) in operator norm, uniformly over the interval. Constant multiples of the signal count suffice if a single rectangle has too little area. Explicitly, one may split \(\gamma\) into \(\lceil\gamma/(4g^2 R)\rceil\) equal angles in Theorem 1.
+
+The bound uses a standard idea from quantum signal processing. We give the polynomial and factorization arguments to specify the controls and the rate. No readout of \(z\) is required. Replacing each signal by a vacuum-return operation with error at most \(\eta\) costs at most \(n\eta\) on \(n\) uses. To see this, expand the product difference with ideal factors before the differing factor and actual unitaries after it. Every input to the single-factor error has the ideal vacuum.
+
+\turn{Step 1. A bounded sign polynomial}
+Write \(\vartheta=\gamma v,\ x=\cos\vartheta,\ y=\sin(2\vartheta)\). On the physical interval, \(a/b\le y\le1\) by concavity of sine on the first quadrant. For \(0<d\le1\) there is an odd real polynomial \(H\) of degree \(O(d^{-1}\log(1/\eta))\), bounded by one in modulus on \([-1,1]\), with \(1-H(y)\le\eta\) on \([d,1]\). We use \(d=a/b\) and \(\eta\) a fixed small multiple of \(\epsilon^2\).
+\clearpage
+
+For a proof convolve \(\sgn\cos t\) on the circle with a positive kernel proportional to
+\[
+ \left(\frac{\sin(mt/2)}{m\sin(t/2)}\right)^{2k},
+ \qquad m=\lceil4\pi/d\rceil,\quad k\ge1.
+\]
+Normalize its integral to one. The unnormalized mass on \(|t|\le1/(m\sqrt k)\) is at least \(c/(m\sqrt k)\) by the elementary quadratic lower bound for \(\sin u/u\) there. On \(d\le|t|\le\pi\), integrate \((\pi/(m|t|))^{2k}\) to get at most \(C\,4^{-2k}/m\). If \(|\cos t|\ge d\), the angular distance to the nearest jump is at least \(d\). Thus \(k=O(\log(1/\eta))\) suffices for \(0<\eta<1/4\). The convolution is even in \(t\) and changes sign under a shift by \(\pi\). It is an odd polynomial \(H(\cos t)\) since only odd cosines of degree at most \(k(m-1)\) occur. Positivity and normalization ensure the required bound.
+
+\turn{Step 2. Two prescribed amplitudes}
+Write \(H(y)=yJ(y^2)\), and form
+\[
+ A(x)=1/\sqrt2,\qquad
+ C(x)=\sqrt2\,x J(4x^2(1-x^2)).
+\]
+For all real \(\vartheta\), with \(x=\cos\vartheta\),
+\[
+ \sin\vartheta\, C(x)=H(\sin 2\vartheta)/\sqrt2 .
+\]
+Consequently the identity and \(P\) components \(A I+\im\sin\vartheta\, C P\) have the desired values up to \(O(\eta)\) on the physical interval. Their missing squared amplitude
+\begin{equation}\label{eq:deficit}
+ R_*(x)=1-A(x)^2-(1-x^2)C(x)^2
+\end{equation}
+is nonnegative on \([-1,1]\) and at most \(\eta\) at the signal points. We must still realize these entries by an actual unitary sequence. Uniform polynomial approximation without that step would not suffice.
+\clearpage

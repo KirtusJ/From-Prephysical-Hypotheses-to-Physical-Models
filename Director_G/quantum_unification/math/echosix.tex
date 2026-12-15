@@ -1,0 +1,40 @@
+\section{A closed loop of six contacts}
+\label{sec:six}
+\turn{Theorem 1. Exact return}
+Let \(S=0,\ R>0\). Use the following settings in chronological order with \(|p|=|q|=1\).
+\[
+\begin{array}{c|rrrrrr}
+ \text{contact}&1&2&3&4&5&6\\ \hline
+ s& Z_1&-Z_1&Z_2&Z_1&-Z_1&Z_2\\
+ \text{phase}&p&-p&q&-p&p&-q
+\end{array}
+\]
+On the entire Fock space the net operation is
+\begin{equation}\label{eq:gate}
+ \exp\!\left(\im\theta v Z_1Z_2\right)\otimes I,\qquad
+ \theta=4g^2R\,\ii(\bar p q).
+\end{equation}
+Here \(v\) acts by multiplication on the coordinate. This is a building block. Further work is required to eliminate its dependence on \(v\).
+
+\turn{Proof}
+The first two displacements add to \(X=2p L Z_1O\). There is no phase from that addition since the inner product is real. The third displacement is \(Y=q L(D+Z_2 O)\). The next three supply \(-X\) and \(-Y\). The Weyl product around this rectangle gives phase \(2\ii\br{X,Y}\). Since \(\int|L|^2\dd\mu=g^2R\), orthogonality removes \(D\) and gives~\eqref{eq:gate}. On a band with \(S\ne0\) there would also be the phase \(-6g^2 S(u+v)\).
+
+The four effective sides of the rectangle have different meanings. One side has only the signed part of the force. One includes the common part but is orthogonal to that common part in the area calculation. This distinction is the reason both the record in the oscillators and a phase on \(u\) can disappear.
+
+Changing the two appearances of \(-Z_1\) to \(Z_1\) makes \(X=0\). That change keeps exact oscillator return and eliminates the entangling phase. The output vacuum is an insufficient check.
+\clearpage
+
+\turn{Minimality in the equal-duration diagonal class}
+Use the same primitive~\eqref{eq:pulse} with \(S=0\), unit scalar phases, fixed probe axes and no intervening mixing of sign branches. Require oscillator return for all four signs and no coordinate-dependent phase common to the four branches. A nonzero joint coefficient on an interval of \(v\) needs at least six contacts in this class.
+
+For a proof, let \(p_j\) be the phases, \(i_j\) the probe indices and \(\epsilon_j\) the signs multiplying \(Z_{i_j}\). Closure for all signs gives
+\[
+ \sum_j p_j=0,\qquad
+ \sum_{j:i_j=k} \epsilon_j p_j=0\quad (k=1,2).
+\]
+Each probe must occur at least twice. In a group of two the two unsigned steps are opposite or identical. With four contacts, if either group is identical, the first equation forces all steps collinear. Otherwise both groups consist of opposite pairs and the contact sign is constant in each group. In the latter case each mixed term contributing to the joint phase is the corresponding area term for \(D\) multiplied by the same product of signs. Same-probe area terms vanish. Independence of \(u\) therefore removes the joint phase.
+
+For five contacts the signed steps on the probe appearing three times form an equilateral triangle. Its scalar area coefficient in the \(O\) sector is \(\pm\sqrt3/2\), whichever order the steps take. The probe with two steps contributes zero to that coefficient. Mixed terms carry \(Z_1Z_2\). Thus an additional phase proportional to \(v\) is unavoidable.
+
+The last step requires the \emph{full} target in~\eqref{eq:gate}, with no extra \(v\)-dependent phase on the coordinate. It uses the possibility of varying \(v\) independently. We make no minimality assertion for unequal durations, independent control of the two force components, general passive filters or arbitrary single-qubit gates between contacts. Section~\ref{sec:action} counts a different resource after exact returns have been made available.
+\clearpage

@@ -1,0 +1,39 @@
+\section{A phase missed by an emission test}
+\label{sec:symbol}
+We return to common rotations of the band. The following converse uses only \(D\). Its sign-independent drive sees a unit-modulus function \(f\) of finite duration. Its evolution commutes with that of \(O\) since the force vectors are orthogonal at each \(z\) even at different times. If a protocol works for an interval of \(u\) at fixed \(v>0\), it must satisfy
+\begin{equation}\label{eq:joint}
+ \Rm(f)\longrightarrow0,\qquad \Cm(f)\longrightarrow0.
+\end{equation}
+Indeed the overlap with the \(D\)-vacuum contains
+\(\exp(-g^2u\Rm/2+\im g^2u\Cm)\). The remaining vacuum block depends only on \(v\), by the Weyl products, including when the probes are rotated. At a positive \(u\) the modulus forces the first limit. Ratios of overlaps at two values then force \(\exp(\im g^2 t\Cm)\to1\) uniformly over differences \(t\) in an interval around zero. This requires the second limit as a real number.
+
+Write \(\dd I(\nu)=|F(\nu)|^2\dd\nu/(2\pi)\), so \(\int\dd I=T\). Fourier transformation of the triangular integral yields
+\begin{align}
+ \Cm(f)&=\int H(\nu)\dd I(\nu),\label{eq:spec}\\
+ H(\nu)&=\operatorname{pv}\int\frac{w^2}{w-\nu}\dd\mu(w)-\bar w
+  =\nu+\nu^2\operatorname{pv}\int\frac{\dd\mu(w)}{w-\nu}.
+ \label{eq:symbol}
+\end{align}
+For a justification, damp the positive time difference by \(\ee^{-\delta(t-r)}\). The autocorrelation at lag \(s\) is \(\int\ee^{-\im\nu s}\dd I(\nu)\). The imaginary part of the one-sided transform is \((w-\nu)/((w-\nu)^2+\delta^2)\). The limit as \(\delta\downarrow0\) gives~\eqref{eq:spec}. For the two measures here, local domination follows from the explicit transforms on the next page. At large \(|\nu|\) the original denominator stays separated from zero uniformly. The time integrals are over a bounded triangle.
+\clearpage
+
+\turn{Two phase functions}
+For a uniform band \([0,W]\),
+\[
+ H(\nu)=\nu+\frac{\nu^2}{W}\log\left|\frac{W-\nu}{\nu}\right|.
+\]
+For the second band use its reflection in zero. The full symmetric probability density is \(1/(\pi\sqrt{W^2-w^2})\) on \((-W,W)\). Its transform \(\int(w-z)^{-1}\dd\mu_{\rm sym}\) is \(-1/\sqrt{z^2-W^2}\), with the square root asymptotic to \(z\). This follows for \(z>W\) by \(w=W\cos t\) and the half-angle substitution, and then by holomorphic continuation. Its real part on the open band vanishes. Thus for \(0<\nu<W\) the positive half, normalized to mass one, gives
+\[
+ H(\nu)=\nu+\nu^2\int\frac{\dd\mu(w)}{w+\nu}.
+\]
+For the damped formulas one uses \(z=\nu+\im\delta\) and takes real parts. On compact real intervals the uniform transform has at most integrable logarithmic singularities at \(0,W\). For the half law use the reflected identity when \(\nu>0\) and the direct integral when \(\nu<0\). The corresponding bounds are \(C(1+|\log|\nu||+|\nu-W|^{-1/2})\) locally for \(0<\delta<1\). Since \(F\) is bounded for each finite history, these bounds justify the preceding limit.
+
+\turn{Three estimates used in the converse}
+Set \(b_0(\nu)=\min(1,|\nu|)\), \(a_0=b_0^2\). For either band and suitable fixed constants,
+\begin{align*}
+ H(\nu)&\le -c b_0(\nu) &&(\nu<0\ \text{or}\ \nu>W),\\
+ H(\nu)-\nu&\le C\nu^2\log(C/|\nu|) &&(0<|\nu|<W),\\
+ \int_{(0,W)}\nu^2\dd I&\le C\Rm(f).
+\end{align*}
+In the first line use \(H(-x)=-\int wx/(w+x)\dd\mu\) for \(x>0\), and \(H(\nu)\le-\bar w\) above the band. In the last line we use a strictly positive density lower bound.
+\clearpage

@@ -209,3 +209,13 @@ Neon's two replies to the Q10.1 measurement question came through different inte
 **Finite example.** In the unit uniform vacuum band, at gain 32, 191 visits give normalized Choi infidelity below 0.00006225 for every common clock dilation from 0.9 to 1.1. Flipping all the signs of one probe preserves the individual displacement tests while almost reversing the gate. This is a model calculation. The source, clock and force have yet to be supplied by gravitational dynamics.
 
 **Checks.** A new PCP-OS run and independent host arithmetic check discrete schedule data. The two full interval bounds require host ball arithmetic. A clean Lean 4.19.0 run compiled 536 selected declarations across 107 files. Of the 27 new declarations, ten concern field estimates for a separate limit and seventeen check parts of the visit analysis. The continuum theorems have written proofs. Fourteen PDFs use 202 distinct section inputs. The SHA-256 of this study is `b6625480cb38c80fe51fe264f202b2e7983131d938883982b04a48d72b691af1`.
+
+## Q11.B · 15 December 2026 UTC · Can a field mediate a gate and return intact?
+
+[Study](output/pdf/Q11B%20-%20Can%20a%20field%20mediate%20a%20gate%20and%20return%20intact.pdf) · [Challenge record](ReturnReview.md) · [Angle program](checks/field_return.json) · [Discrete comparison](guest/check_loops.py)
+
+**Construction.** A six-contact loop returns every oscillator in the stipulated band model and applies a conditional phase. The source coordinate can still retain information. With inverse free rotations and local rotations of one qubit, 972 contacts implement the specified joint gate to operator norm below $1.66\times10^{-6}$ over a fifteen-fold range of positive squared strength. The vacuum estimate with additional specified rotation errors is separate.
+
+**Obstruction.** For common phase commands with no frequency-dependent compensation, an exact clock permits asymptotic return on the vacuum by slow rotation and rapid mixing. A bounded number of cumulative phases cannot pay the scalar for a continuum of common strengths. A fixed nonzero range of common clock dilation defeats even unrestricted phase commands on two common strengths at one signed strength.
+
+**Verification.** A fresh x86-64 PCP-OS census and a host endpoint join agree on 84 normalized six-root gate histories at six contacts. Seventeen altered records were rejected. A forward interval check on the host covers all strengths, with a deliberately reversed rotation as a control. No new Lean coverage is claimed in this checkpoint. Fifteen study PDFs use 219 distinct section inputs. The SHA-256 for Q11B is `78262e03371f5b88c881acf323c6ea1fcbd155429ad129d57ce6d08b6bda8f79`.

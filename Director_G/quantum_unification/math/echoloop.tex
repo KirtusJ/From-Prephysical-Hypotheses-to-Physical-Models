@@ -1,0 +1,55 @@
+\section{One contact with a return rotation}
+\label{sec:loop}
+For this section we permit a passive advance opposite to the free evolution. It is the frequency-dependent part of the apparatus. A common phase \(p\) of unit modulus can also be applied to the displacement by conjugating with a number rotation.
+
+\turn{Exact primitive}
+Run one contact for \(\tau\), cancel the free rotation by \(\exp(\im\tau H_0)\), and conjugate as above. Write
+\[
+ L(w)=g(1-\ee^{\im w\tau}),\qquad
+ S=\int\sin(w\tau)\dd\mu,\qquad
+ R=2\int(1-\cos(w\tau))\dd\mu .
+\]
+With inner product conjugate linear in its first argument, the result is
+\begin{equation}\label{eq:pulse}
+ B_s(p)=
+ \ee^{-\im g^2 S(u+v)} W\big(pL(D+sO)\big).
+\end{equation}
+Indeed the two displacements from the square are
+\(-g\ee^{\im w\tau}h_s\) and \(g h_s\) in operator order. Use
+\[
+ W(Y)W(X)=\ee^{\im\ii\br{X,Y}}W(X+Y).
+\]
+The scalar counterterm is already included in this calculation. Thus the condition \(S=0\) cancels the phase at every coordinate, without measuring it or assigning it a definite value.
+
+\turn{Two bands used below}
+The first has \(\mu\) uniform on \([0,4]\). Here \(\tau=\pi/2\) gives \(S=0,\ R=2\). The second is the distribution of \(W\sin(\pi x/2)\) for \(x\) uniform on \([0,1]\), with \(W=8/\pi\). Its density and mean are
+\[
+ \frac{2}{\pi\sqrt{W^2-w^2}},\qquad \bar w=\frac{2W}\pi .
+\]
+One band has constant density and one has an integrable edge singularity. Neither has an atom at zero.
+\clearpage
+
+\turn{Existence of a return time on the second band}
+Set \(r=W\tau\). The relevant characteristic function is
+\[
+ \frac{2}{\pi}\int_0^{\pi/2}\ee^{\im r\sin t}\dd t
+ =\sqrt{\frac{2}{\pi r}}\,\ee^{\im(r-\pi/4)}+O(r^{-1}).
+\]
+For a direct verification set \(y=\sqrt{2(1-\sin t)}\). After removing \(\ee^{\im r}\), the integral before the \(2/\pi\) factor becomes
+\[
+ \int_0^{\sqrt2}\ee^{-\im r y^2/2}
+ \frac{\dd y}{\sqrt{1-y^2/4}} .
+\]
+Replacing the last factor by one costs \(O(1/r)\) by integration by parts, since the difference divided by \(y\) extends smoothly to zero. Extending the constant-amplitude integral to infinity costs the same. The Fresnel integral follows by damping the Gaussian integral and taking the damping to zero. The imaginary part therefore changes sign infinitely often. At any positive root \(R>0\), since the frequencies fill an interval.
+
+\turn{A useful common limit}
+For both of these laws, \(S\to0\) and \(R\to2\) as \(\tau\to\infty\). More generally this is true along a common sequence for any finite list of atomless laws. Indeed, with \(\chi_\mu(t)=\int\ee^{\im wt}\dd\mu\),
+\[
+ \frac1T\int_0^T|\chi_\mu(t)|^2\dd t
+ =\iint\frac1T\int_0^T\ee^{\im(w-w')t}\dd t
+                       \dd\mu(w)\dd\mu(w')\longrightarrow0
+\]
+by dominated convergence off the null diagonal. Sum over the finite list. Arbitrarily late times with all moduli small must exist. For any fixed number of contacts the resulting scalar error in~\eqref{eq:pulse} is uniformly small on bounded \(u,v\).
+
+This last comparison assumes the compensating rotation uses the correct free evolution for the actual band. Knowing only the nominal frequency of each oscillator need not suffice.
+\clearpage

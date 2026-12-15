@@ -1,0 +1,46 @@
+\section{Comparing several time separations}
+\label{sec:scales}
+Write \(R=\Rm(f)\) in this section and take a fixed sufficiently large \(L\). For \(h\ge h_*\) with \(L/h_*<\min(1,W)\) put
+\[
+ B_h=\int_{\{\nu<-L/h\}\,\cup\,\{\nu>W\}} b_0(\nu)\dd I(\nu).
+\]
+These quantities increase with \(h\). With constants depending only on the band,
+\begin{align}
+ B_h&\ge A_*-C R-Cm A_*/h,\label{eq:blow}\\
+ B_h&\le -C_0\Cm(f)+C\left[
+ \frac{mD(h)}h+hR+
+              \frac{m\log(\ee h)}h A_*\right].\label{eq:bhigh}
+\end{align}
+The first line uses~\eqref{eq:small} and the in-band radiation estimate. For the second, subtract \(\sin(h\nu)/h\) from \(H(\nu)\). On the set in \(B_h\) the result is at most \(-c b_0(\nu)\) by taking \(L,h_*\) large. On the rest of the axis use the upper bound on \(H-\nu\) and
+\[
+ |\nu-\sin(h\nu)/h|\le C h\nu^2 .
+\]
+On the negative part the latter difference is nonpositive. The logarithmic term for \(|\nu|\le L/h\) was bounded on the preceding page. For \(L/h<\nu<W\) its integral is \(O(hR)\). Restore the sine using~\eqref{eq:area} and rearrange. Enlarging constants on positive terms if needed gives~\eqref{eq:bhigh} with the displayed sign on \(\Cm\).
+
+\turn{Summing the translation errors}
+Let \(h\) run through \(J\) successive powers of two from \(s\) to \(t\), and let \(H_1\ge t\). Then
+\begin{equation}\label{eq:sumD}
+ \sum_{s\le h\le t}\frac{D(h)}h
+ \le C\left[B_{H_1}+m A_*\,\frac{t}{H_1}+tR\right].
+\end{equation}
+The sum of \(\min(h\nu^2,1/h)\) over these powers is at most \(C b_0(\nu)\), by splitting at \(h=1/|\nu|\). It is also at most \(2t\nu^2\). Use the first estimate on the set in \(B_{H_1}\) and the second on its complement, then apply~\eqref{eq:small}.
+\clearpage
+
+\turn{Doubling forces a contradiction}
+We include the scale choices because the letters can move as the duration changes. All constants below are independent of their spacing. Increase one band constant \(C_1\) so that summing~\eqref{eq:bhigh}, using~\eqref{eq:sumD} and dividing by \(J\) gives
+\begin{align*}
+ B_s\le C_1\bigg[
+ (-\Cm(f))_+ + \frac{m\log(\ee s)}s A_*
+ +\frac mJ B_{H_1}+\frac{m^2 t}{J H_1} A_*
+ +\frac{(1+m)t}J R\bigg] .
+\end{align*}
+Take \(s_0\) the first power of two at least \(C_2(m+2)^2\), \(J=\lceil C_2(m+2)\rceil\), and \(H_1\) the first power of two at least \(C_2(m+2)t\). Start with \(s=s_0\), and take the next starting value to be \(H_1\). Choose \(C_2\) so large that the coefficient of \(B_{H_1}\) is at most \(1/4\), the two displayed coefficients of \(A_*\) sum to at most \(1/32\), and the last loss of~\eqref{eq:blow} is at most \(A_*/4\).
+
+Assume \(-\Cm(f)\le c_2 A_*\) and \(H_{\rm end}R\le c_2 A_*\) for a sufficiently small constant \(c_2\), where \(H_{\rm end}\) is the last scale used. Then \(B_s\ge A_*/2\), and
+\[
+ B_s\le B_{H_1}/4+A_*/8,\qquad B_{H_1}\ge2B_s .
+\]
+Yet~\eqref{eq:bhigh} and~\eqref{eq:path} bound every \(B_h\) up to \(H_{\rm end}\) by \(C_3(m+2)^2 A_*\). Taking \(\lceil\log_2(4 C_3(m+2)^2)\rceil\) blocks contradicts this bound. The last scale is at most \(\exp(C_4m\log(m+2))\).
+
+If \(H_{\rm end}R\le c_2 A_*\), the contradiction gives \(\Cm(f)<-c_2 A_*\). Otherwise \(A_*\) is bounded by \(H_{\rm end}R/c_2\). At fixed \(h_*\), the proof of~\eqref{eq:bhigh} also gives \(\Cm(f)\le C(m^2 A_*+R)\) by dropping the favorable negative term. These two cases prove~\eqref{eq:alphabet}.
+\clearpage

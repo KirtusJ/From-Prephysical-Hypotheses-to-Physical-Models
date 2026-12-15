@@ -1,0 +1,45 @@
+\section{Uncertainty in the clock}
+\label{sec:clock}
+\turn{Theorem 6. An interval of clock errors}
+For either of the two bands, suppose a single unknown clock dilation multiplies the evolution time for every term of~\eqref{eq:law}, including the scalar. Denote it by \(\lambda\in[\lambda_-,\lambda_+]\), \(0<\lambda_-<\lambda_+\). The phase commands are independent of \(\lambda\). No sequence of such commands of positive duration bounded away from zero can satisfy~\eqref{eq:joint} uniformly over this interval.
+
+Changing variables to nominal time replaces each \(w\) by \(\lambda w\), including the factor of \(w\) in the force and the scalar. Thus
+\[
+ H_\lambda(\nu)=\nu+\nu^2
+            \operatorname{pv}\int\frac{\dd\mu(w)}{\lambda w-\nu}.
+\]
+Average \(H_\lambda\) using two smooth probability densities in \(\lambda\) supported on separated subintervals strictly inside the uncertainty interval. Write \(J(\nu)\) for the lower average minus the upper.
+
+For \(\nu<0\) and \(\nu>\lambda_+ W\), \(J\ge c a_0(\nu)\). To see this, combine fractions at the same \(w\), as in the preceding proof, and restrict the resulting positive integral to a fixed positive interior portion of the band. The part near zero is also favorable. If \(\rho\) is the density of \(\mu\), then for small \(\nu>0\)
+\[
+ \operatorname{pv}\int\frac{\dd\mu(w)}{\lambda w-\nu}
+    =\frac{\rho(0)}{\lambda}\log(1/\nu)+O(1)
+\]
+uniformly over the two supports. Split at a small fixed frequency. On the lower part subtract the value of the density at \(\nu/\lambda\) and use its bounded derivative there. The upper part is separated from the pole. Since \(\rho(0)>0\), the difference has a positive logarithmic leading coefficient.
+
+On the remaining compact part of \((0,\lambda_+W]\), \(J\) is bounded. Indeed each averaged law has density
+\[
+ r(x)=\int\lambda^{-1}\rho(x/\lambda)\,p(\lambda)\dd\lambda
+     =\int p(x/w)\frac{\dd\mu(w)}w ,
+\]
+where \(p\) is the smooth averaging density and \(\rho\) vanishes off the band. This is smooth away from zero by differentiation under the last integral.
+\clearpage
+
+All averages can equivalently be taken first in the finite time integrals. The transform of each averaged law has the required boundary values by splitting at the pole and subtracting the local density, or by the same damping as in Section~\ref{sec:symbol}. The radiation at \(\lambda_+\) controls the integral of \(a_0\dd I\) on the remaining compact portion. Consequently
+\[
+ \int J\dd I\ge c A_*-C\Rm_{\lambda_+}(f).
+\]
+Uniformly small phases force the left side to vanish, while small radiation and the endpoint estimate keep the right side positive. This proves Theorem 6.
+
+\turn{What is required of the clock}
+In fact two distinct \(u\)'s at a common \(v\) suffice here. Uniform recovery requires
+\(\exp(\im g^2(u_1-u_2)\Cm_\lambda)\to1\)
+uniformly in \(\lambda\). The phase is continuous in \(\lambda\) by the original time integral. Its image lies within one shrinking neighborhood of a single multiple of \(2\pi\) for each sufficiently good history. The two averages still have difference tending to zero. A single \(u\), with an unobservable overall phase per clock setting, would not justify the ratio argument.
+
+The commands in this theorem depend only on nominal times. If an actual frequency-dependent advance \(\exp(\im\tau H_0)\) is available, the displacement in each contact is a chord. Applying opposite chords cancels exactly. That is a different calibration model, even if an implementation of both uses very few control parameters.
+
+Likewise, an uncertain overall coupling \(g\) in a known positive interval multiplies the displacement by \(g\) and the phase by \(g^2\). If the scalar has exactly the scaling in~\eqref{eq:law}, the slow sweep can still be made using a \emph{nominal} \(g_0\). Its ideal signal then has strength \(v g^2/g_0^2\), which still lies in a positive bounded interval. Theorem 3 applies with those endpoints. This observation would fail for an independent unknown change of the scalar term.
+
+\turn{What happens if the lower bound on strength vanishes?}
+At \(v=0\), only the common component is present. With local rotations on the qubits every output from a pure product input remains a product on those qubits. At any fixed finite schedule the matrix elements on the vacuum are continuous in \(v\) down to zero, by the finite Weyl products. Thus uniform approximation of the entangling operation is impossible even when zero is only a limit point. A family of states that places vanishing probability near zero leads to a weaker and potentially attainable requirement.
+\clearpage

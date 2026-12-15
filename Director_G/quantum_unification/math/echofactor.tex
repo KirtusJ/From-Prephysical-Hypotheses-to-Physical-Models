@@ -1,0 +1,40 @@
+\section{From the polynomial to rotations}
+\label{sec:factor}
+\turn{Step 3. Completing the unitary}
+Choose \(n\) even, the smallest such integer at least \(\deg C+1\). The even polynomial \(R_*\) has degree at most \(2n\), so \(R_*(\cos\vartheta)\) is a real symmetric Laurent polynomial in \(\zeta=\ee^{2\im\vartheta}\) of order at most \(n\). It is nonnegative on the unit circle. It has a factorization there as \(|G(\zeta)|^2\) for a real polynomial of degree at most \(n\).
+
+Here is the scalar factorization argument. In the nonconstant case multiply by \(\zeta^r\), where \(r\) is the actual order. The polynomial has degree \(2r\), with no zero root. Nonreal roots occur in conjugate pairs and roots off the circle occur with their reciprocals. On the circle every root has even multiplicity by nonnegativity. Taking all interior roots and half of each boundary multiplicity gives a real polynomial of degree \(r\) whose product with its reciprocal matches up to a constant. Evaluation at any nonzero point of the trigonometric polynomial fixes a positive constant. Take its square root in \(G\). Constant and zero cases are immediate.
+
+Since \(n\) is even there are real polynomials \(B,D_*\) of even and odd parity with
+\[
+ \ee^{-\im n\vartheta}G(\ee^{2\im\vartheta})
+ =B(x)+\im\sin\vartheta\,D_*(x),
+ \quad \deg B\le n,\quad\deg D_*\le n-1.
+\]
+Use \(p=A+\im B,\ q=C+\im D_*\). Then \(|p|^2+(1-x^2)|q|^2=1\). In a basis with \(Q\) diagonal and \(P\) the exchange matrix, we have the desired block
+\begin{equation}\label{eq:block}
+ \begin{pmatrix}
+ p(x)&\im\sin\vartheta\,q(x)\\
+ \im\sin\vartheta\,\overline{q(x)}&\overline{p(x)}
+ \end{pmatrix}.
+\end{equation}
+The same two-dimensional matrix occurs on both copies. Indeed \(P\) maps an orthonormal basis of the positive \(Q\) space onto one of the negative space.
+\clearpage
+
+\turn{Step 4. Factoring the block}
+Suppose \(p,q\) have degrees at most \(j,j-1\) of the corresponding parity and satisfy the unit relation above. For \(j\ge1\), denote their leading candidates by \(p_j,q_{j-1}\). Comparing coefficients of \(x^{2j}\) gives
+\[
+ |p_j|=|q_{j-1}|.
+\]
+Choose \(\phi\) with \(p_j\ee^{-\im\phi}=q_{j-1}\ee^{\im\phi}\), arbitrary if both vanish. Right multiplication of~\eqref{eq:block} first by \(\exp(-\im\phi Q)\) and then by \(\exp(-\im\vartheta P)\) replaces the two polynomials by
+\begin{align*}
+ p'&=x p\ee^{-\im\phi}+(1-x^2)q\ee^{\im\phi},\\
+ q'&=x q\ee^{\im\phi}-p\ee^{-\im\phi}.
+\end{align*}
+The leading terms cancel. Parity lowers the bounds to \(j-1,j-2\). The unit relation is preserved on a real interval and hence as a polynomial identity. At zero degree only a constant phase remains. Reversing the recursion gives the product of signals and rotations asserted in Theorem 3.
+
+By~\eqref{eq:deficit} the norm of the two extra components is at most \(\sqrt\eta\) at the signal points. The error in the \(P\) component is at most \(\eta/\sqrt2\). This completes the uniform estimate. It also explains the use of the square of the desired tolerance in Step 1.
+
+\turn{When a control sign costs another operation}
+If only \(+Z_1,+Z_2\) can be addressed, a rotation by \(\pi\) about the first qubit's \(X\) axis implements \(Z_1\mapsto-Z_1\) under conjugation. This suffices for the six-contact loop. In the slow protocol, changing the sign of the second addressed probe during rapid mixing can instead be taken as a permitted contact choice. The one-axis restriction in Theorem 3 pertains to the signal synthesis.
+\clearpage

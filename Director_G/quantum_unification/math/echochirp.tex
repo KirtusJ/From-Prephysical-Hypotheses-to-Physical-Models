@@ -1,0 +1,40 @@
+\section{One phase for every frequency}
+\label{sec:chirp}
+Now remove the passive reversal of free dispersion. Only a common number rotation of the entire band is allowed. Work in the interaction picture and restore the terminal control frame. Under free evolution the vacuum is unchanged. We will use only that vacuum input here.
+
+Let \(f\) be a complex control on \([0,T]\), zero outside. For one unit real component the squared output displacement and the phase left after the scalar term are \(g^2\Rm(f)\) and \(g^2\Cm(f)\), where
+\begin{align}
+ F(\nu)&=\int_0^T f(t)\ee^{\im\nu t}\dd t,
+ &\Rm(f)&=\int w^2|F(w)|^2\dd\mu(w),\label{eq:rad}\\
+ I_w(f)&=\int_{0<r<t<T} f(t)\overline{f(r)}
+                   \ee^{\im w(t-r)}\dd r\dd t,\nonumber\\
+ \Cm(f)&=\ii\int w^2 I_w(f)\dd\mu(w)-\bar w T.\label{eq:phase}
+\end{align}
+These formulas follow by multiplying successive Weyl increments \(-\im gw f(t)\ee^{\im wt}\dd t\). For the two orthogonal components the phase contributions and squared displacements add with factors \(u\) and \(v\). Crucially the scalar payment uses all of \(T\), including time spent switching rapidly to realize a weaker force.
+
+\turn{Three real envelopes}
+Write the signs of the two probes as \(\alpha,\beta\). The common component \(D\) can have effective control \(f_0\) and the other component \(O\) can simultaneously have control \(\alpha f_{\alpha\beta}\), where the subscript is the product of the signs and
+\[
+ f_j(t)=\ee^{-\im\Omega t}h_j(t),\qquad
+ -1\le h_j\le1,\quad j=0,+,- .
+\]
+To see this, choose the common phase up to sign. After factoring it out, the eight extreme triples are all of \(\{\pm1\}^3\). The sign of the common phase sets the first entry. Addressing one probe or the other with either sign sets the last two to any ordered pair.
+\clearpage
+
+Partition time into cells of width at most \(\Delta\). Use a fixed carrier value in each and allocate cell lengths in the proportions of a convex representation of the three cell means of \(h_j\). For instance choose three independent signs with those means and use their eight probabilities as deterministic fractions. There is no random source. The frame changes use only a common phase and are undone at the end.
+
+For a component, write the realized control as \(f^\Delta\). The cumulative error satisfies
+\[
+ \sup_{t\le T}\abs{\int_0^t(f^\Delta-f)(r)
+              \ee^{\im wr}\dd r}
+ \le 2\Delta+2T(W+|\Omega|)\Delta=E_\Delta .
+\]
+This follows by subtracting a constant phase on each complete cell. A terminal incomplete cell costs at most \(2\Delta\). Replacing the inner integral of \(I_w\) therefore costs \(TE_\Delta\). In the other difference integrate the outer factor by parts against the primitive of the conjugate inner factor. This costs at most \(2TE_\Delta\). The displacement error is at most \(gWE_\Delta\) per unit length of the component. These bounds hold uniformly at fixed \(T\).
+
+\turn{Theorem 2. Return in the calibrated band}
+For either band in Section~\ref{sec:loop}, any real \(\theta\) and fixed \(g>0\), finite contacts with only common number rotations can approach~\eqref{eq:gate} on the vacuum, uniformly on bounded \(u,v\). Only a common phase accuracy that improves with the construction is required. The rotation is identical at all frequencies.
+
+For a band containing an interval of positive density, exact return at finite positive \(T\) is impossible in this class if a nonzero \(D\) is included. Indeed the actual \(D\) control is of unit modulus. Its transform is entire, and zero displacement would force it to vanish on an interval, hence everywhere. Orthogonality prevents the \(O\) drive from cancelling it. This argument also covers intervening probe rotations, since the entire \(D\) evolution factors off.
+
+Section~\ref{sec:rate} gives the asymptotic construction. Section~\ref{sec:alphabet} shows why arbitrarily fast switching among a fixed number of phase values still fails.
+\clearpage

@@ -1,0 +1,55 @@
+\section{Why a finite set of phases fails}
+\label{sec:alphabet}
+\turn{Theorem 4. A growing alphabet is necessary}
+For the counterterm in~\eqref{eq:phase}, with contacts filling time, let the actual common phase \(f\) take at most \(m\) values on \([0,T]\). The set can change with \(T\) and its points can be arbitrarily close. Define
+\[
+ A_*=\int a_0(\nu)\dd I(\nu).
+\]
+For the two laws in Section~\ref{sec:loop} there are positive constants \(c,C\), independent of \(m,T,f\), with
+\begin{equation}\label{eq:alphabet}
+ \Cm(f)+c A_*\le\exp(Cm\log(m+2))\,\Rm(f).
+\end{equation}
+Here \(m\) counts the accumulated phases seen by the force. Repeating a single rotation through an irrational fraction of a turn can supply many such phases.
+
+For \(T\ge1\), \(A_*\ge c_0>0\). Indeed the two ends of the zero-extended pulse give
+\[
+ 2\le D(1),\qquad
+ D(h)=\int_{\RR}|f(t+h)-f(t)|^2\dd t
+     =2\int(1-\cos(h\nu))\dd I(\nu).
+\]
+Also \(D(1)\le4 A_*\). For a continuum of \(u\) at fixed \(v\),~\eqref{eq:joint} is impossible for bounded \(m\). The same holds with any positive lower bound on the duration, with changed endpoint constant. Vanishing duration cannot make the target from a product. In the interaction picture the state with the drive removed stays in the vacuum and undergoes only local rotations and a common scalar. Acting on that comparison state the omitted linear generator has bounded norm, so the difference is \(O(T)\) by the unitary comparison integral.
+
+\turn{First estimate. Discrete paths}
+For \(h\ge1\),
+\begin{equation}\label{eq:path}
+ D(h)\le C m h A_* .
+\end{equation}
+Join the two samples by \(\lceil h\rceil\) equal steps and erase loops from their list of values. There remain at most \(m\) edges, since zero is the only extra value. Each retained edge was traversed by the original path. By Cauchy--Schwarz the squared distance is bounded by \(m\) times the original sum of squared steps. Integrate and use \(D(r)\le4A_*\) for \(0\le r\le1\).
+\clearpage
+
+\turn{Second estimate. Signed area}
+For every positive \(h\),
+\begin{equation}\label{eq:area}
+ \left|\int\sin(h\nu)\dd I(\nu)\right|\le C m D(h).
+\end{equation}
+Partition time by its residue modulo \(h\). Along each progression the successive values of \(f\) form a path that starts and ends at zero. The imaginary part of the lag correlation is, up to sign, the integral of the sum of
+\(\ii(\bar z_j z_{j+1})\) along the path. Split at repeated vertices into simple cycles. Both this sum and the squared edge sum are additive. On each cycle translate the first vertex to the origin. Translation leaves the sum unchanged, since the total increment is zero. Writing \(d_j=z_{j+1}-z_j\), the absolute sum is bounded by
+\[
+ \sum_j |z_j||d_j|
+ \le\left(\sum_j |d_j|\right)^2
+ \le(m+1)\sum_j |d_j|^2 .
+\]
+Integrating gives~\eqref{eq:area}. For a phase that winds continuously, erasing repeated vertices supplies no such uniform estimate.
+
+\turn{Third estimate. Energy near zero}
+For \(0<r\le1\), take \(h=1/r\) in~\eqref{eq:path}. The elementary quadratic lower bound on \(1-\cos(h\nu)\) when \(|\nu|\le r\) gives
+\begin{equation}\label{eq:small}
+ \int_{|\nu|\le r}\nu^2\dd I(\nu)\le C m r A_*.
+\end{equation}
+Splitting into successive halves of this interval therefore gives, for fixed \(C_0>1\),
+\[
+ \int_{|\nu|\le r}\nu^2\log(C_0/|\nu|)\dd I(\nu)
+ \le C m r\log(\ee C_0/r) A_*.
+\]
+The linear term of \(H\) near zero still has to be controlled. A bound on the absolute first moment there would discard the cancellation in the oriented area. The next step subtracts a signed sine instead.
+\clearpage

@@ -120,3 +120,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Separate the costs.** At fixed gain the best negative log infidelity is $N\log N/3+O(N)$ on a continuum under accurate clocks. Under a common unknown dilation in a fixed positive interval of nonzero length, it is [of order $\log N$](math/visitfixed.tex). A continuous uncertainty solely in the squared gain leaves a nonzero error floor, even if every clock time is known. Testing every finite subset of a compact calibration family can still miss a [uniform obstruction](math/visitcost.tex).
 
 **Leave the physical source open.** A change of the initial field state, allowed operations, mode weights, timing rules or dispersion needs its own argument. A two-qubit output alone does not identify which field carried the interaction.
+
+## Q11.B · Whose state returns?
+
+**Retain the calibrated construction.** The [short loop](math/echosix.tex) leaves an interaction proportional to the unknown squared strength $v$. With a known interval bounded away from zero, rotations of one qubit turn it into a [uniform operation](math/echosignal.tex). The extension requires an independent resource. A uniform obstruction for commuting probe controls remains consistent with the result.
+
+**Reject the inference from small radiation to complete return.** For arbitrarily rapid sign alternation the emitted displacement can vanish while the unwrapped scalar phase diverges. At a [fixed finite number of cumulative phases](math/echoalphabet.tex) the two tests cannot both pass on the prescribed continuum of source coordinates. With an unknown clock dilation in an interval even two values of the common component suffice for an [obstruction](math/echoclock.tex) under the specified frequency-independent controls.
+
+**Preserve the physical distinction.** An inverse free rotation is allowed in the short loop. It is absent in both obstructions. The next test needs to derive the coupling, scalar, pulse and return tests in a single dynamical model.

@@ -1,0 +1,23 @@
+\section{A lower bound on the angle used}
+\label{sec:action}
+Suppose elementary returned interactions are \(\exp(\im t_j v P_j)\), where \(P_j\) are Hermitian with norm at most one and the intervening rotations are local and independent of \(v\). Charge
+\[
+ S_*=\sum_j |t_j| .
+\]
+Theorem 3 gives \(S_*=O(a^{-1}\log(1/\epsilon))\). We now allow even a different operator \(P_j\) on every use. Provided \(b\ge2a\), the stated order is necessary as \(\epsilon\) tends to zero.
+
+\turn{Proof}
+Let \(U(z)\) be the product at complex argument \(z\). Choose a product input \(\psi\) which the desired gate sends to a maximally entangled vector \(\xi\), for instance the product of positive \(X\) states. At \(z=0\) the output is a product. Its projection perpendicular to \(\xi\) therefore has length at least \(1/\sqrt2\). Denote the normalized projection by \(\eta\). The scalar
+\[
+ h(z)=\ee^{\im S_* z}\br{\eta,U(z)\psi}
+\]
+has modulus at most one in the upper half-plane, by the bound \(\norm{U(z)}\le\ee^{S_*|\ii z|}\). On \([a,2a]\) its modulus is at most \(\epsilon\), even if a different global phase were allowed for each real \(v\).
+
+At \(y=1/[10(S_*+1/a)]\), telescoping the product gives \(\norm{U(\im y)-U(0)}\le\ee^{yS_*}-1\), hence \(|h(\im y)|\ge1/2\). The logarithmic Poisson bound gives
+\[
+ \log 2\ \ge\ \log(1/\epsilon)
+ \int_a^{2a}\frac{y\dd t}{\pi(t^2+y^2)}
+ \ \ge\ \frac{c\log(1/\epsilon)}{1+a S_*}.
+\]
+This bound follows by the disk mean inequality for \(\log|h|\) after mapping the center to \(\im y\), using Fatou on its negative. Thus \(S_*\ge(c'\log(1/\epsilon)-1)/a\). The conclusion counts returned interaction angle. It does not impose a lower bound of the same size on physical time, energy, contacts or the accuracy of a laboratory clock.
+\clearpage

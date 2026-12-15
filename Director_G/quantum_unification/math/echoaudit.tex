@@ -1,0 +1,32 @@
+\section{Independent checks and boundaries}
+\label{sec:audit}
+\turn{A discrete challenge to the loop}
+Limit the phases of Theorem 1 to the six roots of unity and fix the first contact at \(+Z_1\) with phase one. With no intermediate mixing, we checked all remaining phase, probe and sign choices. In the table, \emph{clean} means zero coefficient of both \(u\) and the part of \(v\) common to the branches. \emph{Gate} also requires a nonzero joint coefficient. The last column counts closed histories with a nonzero joint coefficient that failed the clean test.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Contacts & Closed & Clean & Gate & Residual phase\\
+\midrule
+4 & 75 & 59 & 0 & 8\\
+5 & 540 & 0 & 0 & 120\\
+6 & 11\,230 & 5\,228 & 84 & 3\,240\\
+\bottomrule
+\end{tabular}
+\end{center}
+The PCP-OS program \texttt{guest/Q11B\_Loops.c} follows the common trajectory and the two sign trajectories in integer lattice coordinates. It rejects a partial path when the remaining steps cannot close it. The host program \texttt{guest/check\_loops.py} joins histories by opposite endpoints, working with the two individual probe coordinates and their mixed area. They agree. Seventeen deliberately changed records were rejected. The guest ran under emulation with the host providing the binary, virtual hardware and checks. This is a comparison of two implementations within one environment. The continuous minimality proof does not depend on this enumeration.
+
+\turn{Two routes to failure}
+A single rotation omitted from a contact can leave the field excited. A single wrong probe rotation between exactly closed contacts can leave the oscillators perfectly restored and produce the wrong qubit gate. The latter appears explicitly in Section~\ref{sec:test}. Neither test measures coherence at an unknown set of coordinates. That obligation is handled by the uniform operator estimates and the separate common-phase argument.
+\clearpage
+\turn{Where this answer applies}
+The cost of a probe operation depends on what the observer has to return. For the six-contact block the passive advance is an ideal command applying phases proportional to frequency. Its coefficient and the duration of a contact are locked together. For the slow sweep only a common angle is supplied, but there can be arbitrarily many distinct values. For the finite-phase obstruction the common drive has unit modulus through the whole experiment and the scalar accrues continuously. For the clock obstruction every term evolves in actual time. In particular, an extra freely chosen \(u\)-dependent Hamiltonian could change both negative answers.
+
+At fixed \(z\) the force is linear. If all one asked for were the two-qubit output, tracing the rest would discard any common phase that depends on \(z\). A clock tolerance compatible with a reduced qubit gate can therefore be incompatible with returning the original field state. The preparation and return conditions must travel with any number quoted for gate quality.
+
+A fixed classical drive independent of both probes produces a mixture of separate local probe operations. It cannot produce the ideal gate on a product. A direct two-qubit interaction, measurement dependence, shared entanglement or a different model of the controls changes that comparison. Unitary dilation alone does not identify the mediator.
+
+\turn{What is still missing in gravity}
+An application to a quantum field with a rapidly moving and a slowly moving band needs convergence of the controlled evolution including the scalar. Even a strong limit on vacuum inputs at one time is insufficient for a sequence of interventions. Errors after each contact have to be small on the actual family of intermediate states. The estimates in this study begin at~\eqref{eq:law}. They supply neither that dynamical limit nor a local means of rotating the modes of a gravitational field.
+
+No assumption here supplies an internal clock, pays for the external phase shifters or explains the quantum state rule. The result gives a conditional operation and two ways to falsify specific claims of control. The parent question of quantum unification remains open.
+\clearpage
