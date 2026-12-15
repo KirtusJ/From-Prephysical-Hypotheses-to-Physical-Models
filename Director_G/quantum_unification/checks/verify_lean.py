@@ -132,7 +132,12 @@ modules={
 'ShellGraph':'bilinear divergence reference wins both',
 'ShellMoments':'row both shrink',
 'ShellRange':'completion symplectic gram support occupancy positive excited',
-'ShellMesh':'absorb annuli packed split solidAngle balance chain'}
+'ShellMesh':'absorb annuli packed split solidAngle balance chain',
+'WindowClock':'fit good mono step pad price advance repeatBound overtake dominate',
+'WindowCycles':'reverse join shortcut closePaths along forced treePaths allPositive',
+'WindowLift':'original twoMidpoints legs limitPass causalOpen CauchyMargin order',
+'WindowProjection':'debit twoProjections nearby orient commonTarget safeLift unstable',
+'WindowGrowth':'smallProfile divisor floorUpper floorLower quotient growth close scale price'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

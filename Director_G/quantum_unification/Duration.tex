@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={What can a short observation reveal?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}OBSERVATION TIME\enspace / \enspace Q13.C}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}What can a short observation reveal?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}15 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ord}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\kap}{\kappa}
+\newcommand{\Om}{\Omega}
+\newcommand{\app}{\asymp}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Bnd}{\mathcal B}
+\newcommand{\Lag}{\mathcal L}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\lb}[1]{\langle #1\rangle}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\clm}[1]{\turn{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\iv}{\mathrm{inv}}
+\newcommand{\dvol}{\dd^3 x}
+\newcommand{\msteps}{\mathcal N}
+\newcommand{\wcost}{\mathcal M}
+\newcommand{\Hhalf}{H^{1/2}}
+\newcommand{\Eop}{\mathrm E}
+\newcommand{\tf}{\mathfrak F}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\atmost}{\lesssim}
+\newcommand{\Qe}{\mathsf Q}
+\newcommand{\tot}{\mathsf S}
+\newcommand{\tcap}{\mathcal L}
+\newcommand{\cost}[1]{\mathcal A_{#1}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Kern}{\mathrm{ker}}
+\newcommand{\cf}{\mathcal F}
+\newcommand{\hbase}{h}
+\newcommand{\prj}{\mathcal P}
+\newcommand{\harm}{\mathfrak h}
+\newcommand{\ppn}{\mathcal P}
+\newcommand{\norms}[2]{\norm{#1}_{#2}}
+\begin{document}
+\setcounter{page}{2}
+{\fontsize{12.8}{16.2}\selectfont
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries An instant is exceptional\par}
+
+Take a free scalar field on a fixed spatial torus. A stress measurement is quadratic. It can be hard to tell whether two wave packets were prepared with the same relative sign. How many points do we need in a correlation before the observation can settle this?
+
+\medskip
+\parttitle{ONE INSTANT}
+At every fixed positive excitation budget, and for every proposed finite order, some pure Gaussian preparations conceal the distinction on the initial slice. This is a worst case over spatially nonuniform states. No single pair in the class conceals it forever from all orders.
+
+\medskip
+\parttitle{AN OPEN INTERVAL}
+Keep the budget fixed and give the observer access to every mutually spacelike configuration in a short interval. The worst necessary order is now finite. As the interval shrinks it grows only as a double logarithm of inverse duration. This slow growth is real. We give examples that require it, including pure states.
+
+\medskip
+\parttitle{THE CATCH}
+The observer has unbounded spatial and temporal resolution. Some of the tests use events arbitrarily close to null separation. A bound on the number of points in a correlation is silent about the precision, resources and samples needed to estimate it. Both the quantum field model and this access to stress statistics are hypotheses.\par}
+\color{ink}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+{\linespread{1.09}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12.85}{16.35}\selectfont}
+\normalsize
+\input{math/spanmodel}
+\input{math/spanduration}
+\input{math/spananswer}
+\input{math/spanlift}
+\input{math/spanbulk}
+\input{math/spanblock}
+\input{math/spanconstraints}
+\input{math/spantest}
+\input{math/spanweights}
+\input{math/spanerrors}
+\input{math/spantree}
+\input{math/spanends}
+\input{math/spancomparison}
+\input{math/spanburden}
+\input{math/spanrho}
+\input{math/spanuniform}
+\input{math/spanpack}
+\input{math/spancomplete}
+\input{math/spantimed}
+\input{math/spanwitness}
+\input{math/spanverification}
+\input{math/spansources}
+\end{document}

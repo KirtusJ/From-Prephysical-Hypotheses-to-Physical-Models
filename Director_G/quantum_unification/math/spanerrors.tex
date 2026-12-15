@@ -1,0 +1,55 @@
+\section{The determinant survives a small charge}\label{sec:errors}
+Fix a pair with charge \(e=e_i\) and use the tests from Section~\ref{sec:test}. On the intermediate cube
+\[
+ \norm{\nabla u_0}_{L^2(Y)}\le C/r,\qquad
+ \norm{\nabla u_b}_{L^2(Y)}\le C e,\qquad
+ \norm{u_s}_{\Hhalf}\le C\sqrt e ,
+\]
+with the same bounds for \(v\). The cutoff \(\chi\) has derivatives of each fixed order \(k\) bounded by \(C_k r^{-k}\). We give the mixed estimates explicitly.
+
+\turn{One row with half a derivative}
+For \(g=v_0\) or \(v_b\), use
+\begin{equation}\label{eq:ibp}
+ J(u_s,g)=-\int u_s\big(\da_2\chi\,\da_3 g-\da_3\chi\,\da_2 g\big).
+\end{equation}
+The mixed derivatives of \(g\) cancel. This identity holds by smooth approximation on a neighborhood of the support. In fact the sum of the two error rows is smooth for each fixed state and \(u_b\) has a square-integrable gradient, so \(u_s\) has one locally as well. Only its weaker uniform bound is used.
+
+By the inhomogeneous Sobolev embedding \(H^{1/2}\subset L^3\) in three spatial dimensions,
+\[
+              \norm{u_s}_{L^2(Y)}
+                        \le C r^{1/2}\sqrt e .
+\]
+It follows that
+\[
+       \abs{J(u_s,g)}\le C r^{-1/2}\sqrt e\,\norm{\nabla g}_{L^2(Y)} .
+\]
+The same bound applies after exchanging the arguments. Entries with neither row of type \(s\) are bounded directly by the product of the two gradient norms on \(Y\) times a fixed constant.
+\clearpage
+
+\turn{Two rows with half a derivative}
+Multiplication by \(\da_i\chi\) has norm at most \(C/r\) on \(H^{1/2}\). For \(L^2\) use the sup norm. For \(H^1\) the extra term obeys
+\[
+       \norm{u\,\nabla\da_i\chi}_2
+           \le\norm u_6\norm{\nabla\da_i\chi}_3
+           \le C r^{-1}\norm u_{H^1}.
+\]
+Interpolate. We are using inhomogeneous norms on a fixed torus, so constants are included. With \(g=v_s\) in~\eqref{eq:ibp}, use duality against \(H^{-1/2}\) for \(\da_j v_s\). This gives
+\[
+                          \abs{J(u_s,v_s)}\le C e/r .
+\]
+This step avoids a product estimate for two arbitrary distributions of negative regularity.
+
+\turn{End of the local argument}
+Combining the eight errors, with \(t_*=r e\), gives
+\[
+  \abs{J(u,v)-J(u_0,v_0)}
+   \le C r^{-2}\big(\sqrt{t_*}+t_*+t_*^{3/2}+t_*^2\big).
+\]
+In particular the left side cannot equal \(J(u_0,v_0)\ge c r^{-2}\) if \(t_*\) lies below a sufficiently small constant. But \(J(u,v)=0\) for the exceptional pairs under consideration. Thus every one of them has cost \(e_i\ge c'/r\). Summing and using~\eqref{eq:budget},
+\[
+          c' b_R/r\le C E R/w(R),
+\]
+which proves Lemma~4.
+
+The proof requires a derivative at each end of the position kernel. The measured momenta and other derivative entries can add edges. Using the enlarged graph cannot invalidate the contradiction for a pair that remains exceptional.
+\clearpage

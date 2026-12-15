@@ -1,0 +1,38 @@
+\section{A route between the two neighborhoods}\label{sec:tree}
+Choose a dyadic terminal scale of index
+\[
+              n_0=\lceil C_0(1+\log_2(1+E))\rceil ,
+\]
+with \(C_0\) large, independent of \(T\). Require \(n_0\ge\max(16,j_*)\) and \(C E/w(2^{n_0})<1\) in Lemma~4. This is possible since \(w(2^n)\ge2^n\). We will increase \(C_0\) once for the endpoint argument.
+
+\turn{A subdivision depending on the target}
+Use the construction of
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/c168aeca1a71582cb00714705effca49aa4ef1ec/Director_G/quantum_unification/math/tailmesh.tex}{Q13.B, Section~18}.
+Mark the two endpoints \(x,z\) and each exceptional pair, labeled by its larger side length. Give endpoints label zero. From the fixed starting grid, split a cube of side \(r\) down to the terminal size whenever it lies within \(6r\) of a mark of label \(\le r\). Endpoints lie on or in terminal cubes.
+
+We compare only touching leaves. There is no step from a child to its parent and no bound on a median jump is needed for a pair that has been subdivided.
+
+A leaf touching a leaf at most a quarter its size also touches a split cube of half its size. The responsible mark would have split the larger one too. Thus the leaves are balanced within a factor two. Touching leaves have median difference at most two, since an exceptional pair forces a split unless at the last scale, where none exist.
+
+At scale \(R\) there are at most
+\[
+                    C\min\{R^3,\,1+E/w(R)\}
+\]
+leaves. To count parents, each mark of size at most that of the parent is close to only a bounded number of such parents. Sum Lemma~4 over scales starting at \(R/2\), using \(w(2K)\ge2w(K)\). The initial grid costs a fixed constant.
+
+\clearpage
+
+\turn{The number of cubes a path needs}
+For completeness, join the two endpoints by a broken straight path via a uniformly distributed third point on the torus. Use shortest segments. For \(B\) leaves at one scale, the expected visit count is \(O(B^{1/3})\) if \(B>0\). A cube of side \(r\) at distance \(d\) from a given endpoint has angular footprint bounded by \(C\min(1,(r/d)^2)\), with the constant bound at zero. This also bounds the probability by radial integration on a fixed lift. Only a bounded number of translates enter. The endpoint ball of radius \(2^i r\) meets at most \(C 2^{3i}\) such cubes by disjoint volume. Summing by annuli out to radius \(s r\) and bounding the rest by their maximum contribution gives \(O(s+B/s^2)\). Take \(s\app B^{1/3}\).
+
+For \(R\le R_E\) use the volume bound and sum the resulting \(O(R)\). For \(R>R_E\), the terms \((E/w(R))^{1/3}\) start below \(2R_E\) and decrease geometrically. The additive term at every scale costs \(O(n_0)=O(R_E)\). Indeed \(E<(2R_E)^3w(2R_E)\) and the weights grow at most polynomially.
+
+\turn{What remains to be done}
+For some choice of the third point we have a chain of \(O(R_E)\) leaves from \(x\) to \(z\). Avoid the measure-zero ambiguities of the segments. The medians \(m_x,m_z\) in the endpoint leaves thus satisfy
+\[
+                       \abs{m_z-m_x}\le C R_E .
+\]
+If an endpoint lies in several closures, take the corresponding first or last visited cube.
+
+We have not bounded \(\abs{f(x)-m_x}\) or \(\abs{f(z)-m_z}\). Volume arguments alone cannot do this. The two endpoints could sit inside the smallest exceptional sets. This is where the iteration enters.
+\clearpage

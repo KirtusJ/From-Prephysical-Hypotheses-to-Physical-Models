@@ -1,0 +1,45 @@
+\section{One rough input, two kinds of error}\label{sec:block}
+Work in a real orthonormal trigonometric basis \(e_k\) on nonzero modes, with frequencies \(\omega_k\). The unitary basis change preserves the occupation trace on each band. Let
+\[
+ \gamma_{ij}=\br{a_i^\dagger a_j},\qquad
+ \alpha_{ij}=\br{a_i a_j},\qquad
+ a(z)=\sum z_i a_i .
+\]
+The zero position mode makes no contribution after the two spatial derivatives. Discard output constants too. The matrices decrease rapidly in both indices for each fixed background by smooth difference from a reference. Uniform estimates will use the budget alone.
+
+\turn{A factorization with a required orientation}
+For finite complex vectors \(z,w\), commute the two annihilators and apply Cauchy--Schwarz in the state to get
+\[
+  \abs{z^t\alpha w}^2\le
+            (z^*\gamma z)\,w^*(I+\gamma)w .
+\]
+Thus for some complex linear contraction \(K\),
+\begin{equation}\label{eq:block}
+ z^t\alpha w=(\sqrt\gamma\, z)^t K(I+B) w,\qquad
+       B=\sqrt{I+\gamma}-I,\qquad B^2\le\gamma .
+\end{equation}
+Indeed the form descends to a bounded bilinear form in the two indicated image vectors. Extend by continuity and orthogonal projections, then represent each bounded linear functional by the bilinear coordinate pairing. The scalar inequality \((\sqrt{1+t}-1)^2\le t\) for \(t\ge0\) gives the operator bound. See also the density-matrix inequality in
+\href{https://arxiv.org/pdf/1509.04631}{Nam and Napiórkowski, Lemma~8}, with conventions adjusted.
+
+The unit in the second factor is the commutator contribution. Putting it on the \emph{tested} leg would require a half derivative on a test that may be an indicator times a smooth function.
+\clearpage
+
+\turn{Testing a derivative}
+Write \(H(y)=(e_k(y)/\sqrt{\omega_k})_k\) formally, and
+\[
+ \xi_F=\int F(a)\da_{a,1}H(a)\dd^3a,\qquad
+                   e_F=\norm{\sqrt\gamma\,\xi_F}^2 .
+\]
+Apply the formulas first with a finite frequency cutoff. For arbitrary \(F\in L^2\), \(\xi_F\) may fail to be square summable. But \((\xi_{F,k}/\sqrt{\omega_k})_k\in\ell^2\) with norm at most \(\norm F_2\) by Parseval and the derivative multiplier. The operator \(\sqrt\gamma\,\Om^{1/2}\) is Hilbert--Schmidt since its squared norm is \(\sum\omega_k\gamma_{kk}\le 2E\). Here \(\Om\) is diagonal with entries \(\omega_k\). This defines \(e_F\) by a convergent limit.
+
+In \(u=u_0+u_s+u_b\) let \(u_0\) use the reference position covariance \(Q_0=\Om^{-1}/2\) off zero. The correction, modulo constants, is the real part of \(\xi_F^t(\gamma+\alpha)H\). By~\eqref{eq:block} take
+\begin{align}
+ u_s&=\re\big((\sqrt\gamma\,\xi_F)^t K H\big),\nonumber\\
+ u_b&=\re\big((\sqrt\gamma\,\xi_F)^*\sqrt\gamma\,H
+                   +(\sqrt\gamma\,\xi_F)^t K B H\big).
+                                                        \label{eq:two}
+\end{align}
+The first identity for the normal term uses real input coefficients. For \(v\) use \(G\) in place of \(F\).
+
+Immediately \(\norm{u_s}_{\Hhalf}\le C\sqrt{e_F}\) since the coordinates multiplying \(H\) have \(\ell^2\) norm at most \(\sqrt{e_F}\). The other row has a square-integrable gradient. Indeed the vector fields \(\sqrt\gamma\,\nabla H\) and \(B\nabla H\) have squared \(L^2\) norms at most \(2E\) each. The limits in~\eqref{eq:two} therefore give the actual correction, with spatial derivatives interpreted weakly where needed.
+\clearpage

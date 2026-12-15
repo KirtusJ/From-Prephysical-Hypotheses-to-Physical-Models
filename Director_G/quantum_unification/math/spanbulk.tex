@@ -1,0 +1,45 @@
+\section{The cost of a large change on nearby cubes}\label{sec:bulk}
+Let \(f\) be distance in the augmented graph from a fixed vertex \(x\). It is a bounded Borel integer function. The edge relation is open off coincidence, so a union of admissible last steps is open. The root itself can be included separately.
+
+Use the dyadic cubes of side \(r=2\pi/R\), \(R=2^j\), in the periodic grid. Use all scales \(j\ge j_*\) starting at a sufficiently fine fixed grid. Take the lower median of \(f\) in each cube by volume. Call a pair exceptional if it has
+\begin{itemize}
+\item disjoint interiors and touching closures, with side lengths \(r\) and \(r\) or \(r/2\),
+\item a difference of at least \emph{three} between medians.
+\end{itemize}
+
+\turn{Lemma 4. A budget for exceptional pairs}
+The number \(b_R\) of such pairs satisfies
+\begin{equation}\label{eq:bulk}
+                           b_R\le C E/w(R).
+\end{equation}
+Here the \(C\) is uniform even when the duration shrinks. The argument also works for just the actual covariance graph at one time. In that case each fixed state has finite diameter by the local pole and compactness.
+
+\turn{Why three matters}
+Keep the lower half of values in the lower cube and the upper half in the other, including ties. Call the retained sets \(A,B\). There is no point \(y\) that is a neighbor of some \(a\in A\) and also of some \(b\in B\). Otherwise their distance labels differ by at most two. This is a statement about \emph{all} such pairs simultaneously.
+
+Remove thin strips at the faces so both sets retain a fixed positive fraction of the original volume. They are now in two boxes separated by a fixed fraction of \(r\). Choose an open cube \(Y\) between the boxes of size comparable to \(r\), with both separations comparable to \(r\). All scaled geometries can be chosen from a finite family.
+\clearpage
+
+\turn{Detecting a common neighbor}
+Let \(Q\) be the centered position covariance of one copy. For real \(F,G\) supported almost everywhere on the retained sets, define on \(Y\)
+\[
+ u(y)=\int F(a)\da_{a,1}Q(a,y)\dd^3a,\qquad
+ v(y)=\int G(b)\da_{b,1}Q(b,y)\dd^3b .
+\]
+Both use the \emph{same} input direction. All kernels here are smooth on the separated patches. The previous paragraph implies
+\begin{equation}\label{eq:wedge}
+ J(u,v)=\int \chi(y)(\da_2 u\,\da_3 v-\da_3 u\,\da_2 v)\dd^3y=0
+\end{equation}
+for every smooth test \(\chi\) supported in \(Y\). At each \(y\) at least one full gradient vanishes. Indeed a missing edge kills every component of the mixed derivative tensor. This holds also when we change input directions in Section~\ref{sec:ends}.
+
+We will choose \(F,G\) with bounded \(L^2\) norms. The reference gradients scale as \(r^{-4}r^{3/2}=r^{-5/2}\). The tests will ensure that at a common point of \(Y\) two such gradients are transverse. A scaled nonnegative bump \(\chi\) will give \(J(u_0,v_0)\ge c r^{-2}\) for the reference rows.
+
+\turn{What has to be controlled}
+For exceptional pairs at one scale, we will assign nonnegative charges \(e_i\) satisfying
+\[
+                \sum_i e_i\le C E R/w(R).
+\]
+If \(r e_i\) is sufficiently small, the error in the reference integral is strictly less than \(c r^{-2}\). This contradicts~\eqref{eq:wedge}, giving \(e_i\ge c'/r\) for each pair. Summing proves~\eqref{eq:bulk}.
+
+Building the tests is the delicate point. A method that pairs a momentum covariance directly against rough indicators can consume a divergent sum over high frequencies at ordinary energy. We use position rows, the determinant in~\eqref{eq:wedge} and separate estimates for two parts of each row.
+\clearpage

@@ -1,0 +1,56 @@
+\section{Tracking the dependence on earlier barriers}\label{sec:rho}
+Fix \(A\ge1\) and let \(M=A(n+h)\). Our induction hypothesis at the start of an insertion is
+\begin{equation}\label{eq:in}
+ \norm{Q-Q_0}_{C^p}+\norm{P-P_0}_{C^p}
+                    \le 2^{M(p+1)^2}\qquad(p=0,1,\ldots).
+\end{equation}
+We will bound the new left side by \(2^{C(J+M)(p+1)^2}\). In Sections~\ref{sec:rho}--\ref{sec:close}, constants denoted by \(C\) may increase but are independent of \(A,P_*,n,h,J,p\) and of the depth of the construction. They may depend on the fixed weights, shapes and dimension.
+
+\turn{Choosing the shapes}
+Fixed bumps and plateau cutoffs may be taken with derivatives through order \(p\) bounded by \(2^{C(p+1)^2}\). For example convolve uniform probability measures on intervals of lengths \(c\,2^{-i}\), \(i\ge1\). The limiting measure has small compact support. Assign one distributional derivative to each of the first \(p\) factors, with total variation cost \(\prod_{i=1}^p(2^{i+1}/c)\). The next two give a continuous density of sup norm \(O(2^{p+1})\). Take products in three coordinates and smooth indicators of intermediate balls by these densities.
+
+\turn{The reference}
+Off the diagonal, at distance \(d\), the order \(p\) derivatives of either reference kernel are bounded by
+\[
+               2^{h+C(p+1)^2}\big(1+d^{-4-p}\big).
+\]
+Indeed the position kernel has the inverse-square pole plus an analytic remainder locally, and is analytic away from the pole. The momentum kernel follows by applying the negative Laplacian and correcting the constant. Analytic derivative bounds on finitely many charts suffice. We explain the analyticity below.
+\clearpage
+
+\turn{Uniform estimates at the outer scale}
+In the heat representation of \(\Om^{-1}\) off zero, integrate \(t^{-1/2}\) times the heat kernel with its constant removed, divided by \(\sqrt\pi\). Above \(t=1\) the Fourier sum converges normally on a complex neighborhood after integration. Below \(1\), use the periodized Gaussian. Each separated image with real separation \(s\) retains an exponential bound \(\exp(-s^2/(8t))\) on a sufficiently small common complex neighborhood. The tails are summable there. Near the pole integrate the nearest Gaussian to infinity and subtract its analytic tail. This gives \(1/(2\pi^2 d^2)\) for the singular part of \(\Om^{-1}\).
+
+Consequently on separated supports at distance at least \(cb\) all kernels needed before the insertion have bounds \(2^{CM(p+1)^2}\) by~\eqref{eq:in}. Rescaling the fixed cutoffs by \(b\), even with volume normalization, has the same bound. The maps \(P:X\to Y,\ Q:Y\to X\) have norms \(\le2^{CM}\) by the multipliers and the fixed derivative control of the smoothing terms. On smooth inputs \(P,Q,\Om^{\pm1}\) are controlled in \(C^p\) by \(2^{CM(p+1)^2}\) times the \(C^{p+4}\) norm, using Sobolev embedding for the multipliers.
+
+\turn{Accounting convention}
+For sequences indexed by mode \(k\), write \(l_k=1+\abs k\) and use bounds of the form
+\begin{equation}\label{eq:profile}
+                 l_k^t\norm{d_k}_{C^p}\le 2^{D(p+t+1)^2},
+            \qquad p,t\in\ZZ_{\ge0}.
+\end{equation}
+A fixed number of products, derivatives and sums with fixed polynomial weights changes \(D\ge1\) by a fixed factor. Indeed the Leibniz factors cost at most \(C^{p+1}\) and summation requires just four extra powers per mode index. An affine increase in \(p+t+1\) is absorbed by a constant factor after squaring.
+\clearpage
+
+\turn{A divisor with controlled decay}
+Take \(\chi\) supported inside radius \(b/4\), equal to one through \(b/16\). Let \(\psi=0\) through \(b/2\) and \(\psi=1\) from \(b\) outwards. Take \(\eta,\xi\) of integral one, supported strictly between \(b/8\) and \(b/4\). Use the fixed shapes just described. For real modes \(e_k\) including the constant put
+\[
+                 h_k=\chi e_k,\qquad h'_k=h_k-\eta\int h_k.
+\]
+Then all three sequences
+\[
+           \psi Qh'_k,\qquad \psi Ph_k,\qquad
+                         \int(1-\psi)Ph_k
+\]
+obey~\eqref{eq:profile} with \(D=CM\). For the first two, integrate by parts \(t\) times against the mode in a largest frequency direction, using the separated kernel bounds. For the third, move \(P\) onto \(1-\psi\) before taking coefficients. A fixed factor to the power \(t\) is allowed, and the zero mode uses no integration by parts.
+
+Set \(x=\log_2 l_k\) and
+\[
+                         \rho_k=2^{-x^2/(16D)}.
+\]
+Both \(\rho_k\) and each of the three sequences \emph{divided by} \(\rho_k\) obey~\eqref{eq:profile} with \(6D\). For \(\rho_k\) itself use \(tx-x^2/(16D)\le4Dt^2\). For the quotients apply the original bound at \(q=\lfloor x/(4D)\rfloor\) in place of \(t\), then use
+\[
+        D(p+1+q)^2+(t-q)x+x^2/(16D)
+                    \le 6D(p+1+t)^2.
+\]
+Indeed \(2Dq^2\le x^2/(8D)\) and \((q+1)x\ge x^2/(4D)\). Expand the square using \((u+v)^2\le2u^2+2v^2\), and complete the remaining square with \(t+1\). This choice is independent of \(J\).
+\clearpage

@@ -1,0 +1,46 @@
+\section{Why coarse estimates can give a sharp order}\label{sec:compare}
+We prove the reverse bound by two families. One has the same short correlation range everywhere. The other hides a sign near a particular point behind successive barriers. For the second family the constants in the regularity estimates can be large. First we establish how much freedom there is to enlarge them.
+
+\turn{A slower rule for the construction}
+Fix an integer \(P_*\ge1\), eventually sufficiently large. At current index \(n\ge16\), take
+\begin{equation}\label{eq:jump}
+       J=\min\{j\ge0:p(j)>P_*(n+h)\}
+\end{equation}
+or \(+\infty\) when the set is empty. If \(J+10\le L\) we count one insertion and use \(J+10\) as the next index. Otherwise stop. Start at 16. Choose \(P_*\ge6\), so \(J\ge2n\) by \(p(j)\le3j+1\). Let \(m_*\) be the number of completed insertions.
+
+\turn{Lemma 5. The counts are comparable in the needed direction}
+For \(k=12(P_*+2)+1\) one has
+\begin{equation}\label{eq:counts}
+                        \msteps\le k(m_*+1).
+\end{equation}
+To see this, define \(j_*'=\min(L,J+10)\), taking \(L\) at infinity. If \(J<\infty\), then \(p(J-1)\le P_*(n+h)\) by minimality. Since \(p\) is nondecreasing and can increase by at most four in one step,
+\[
+                       p(j_*')\le P_*(n+h)+44 .
+\]
+If the set in~\eqref{eq:jump} is empty, this bound holds directly.
+
+Thus even the final unsuccessful proposed insertion gives a definite upper bound on the value of \(p\) at the goal. An arbitrarily long plateau in the partial sums is allowed.
+\clearpage
+
+\turn{Overtaking one insertion}
+Apply \(U\) successively \(k-1\) times starting at any \(y\in[n,L]\). If \(L\) has not been reached,~\eqref{eq:advance} implies an increase of at least \((n+h)/12\) at each step. The current value \(y'\) therefore satisfies
+\[
+              y'\ge n+(P_*+2)(n+h).
+\]
+Since \(n\ge16\),
+\[
+            \lfloor 7y'/2\rfloor+h\ge P_*(n+h)+44.
+\]
+One more application of \(U\) reaches at least \(j_*'\). This argument works even if \(j_*'=L\). Apply it from 16 in successive blocks of \(k\) steps, one block for each successful insertion and at most one further block for the stopping proposal. This proves~\eqref{eq:counts}.
+
+\turn{The budget we must now meet}
+Write \(b=2^{-n}\) and \(a=2^{-J}\), without the factor \(2\pi\) used for grid sides. At a successful step we have
+\begin{align}
+ J&\ge P_*(n+h)/3,\nonumber\\
+ S_*=\sum_{j=n+6}^J \frac{2^{4j}}{w_j}
+       &\ge 2^{P_*(n+h)-1} .\label{eq:large}
+\end{align}
+The first bound follows by integer rounding. For the second, \(S(J)>2^{P_*(n+h)}\), while \(S(n+5)\le 2^{3(n+5)+1}\). Our choice of \(P_*\) suffices.
+
+We will insert a barrier between radii \(a,b\) for a cost at most \(2^{-2(n+h)}\). The next outer radius is \(a/1024\). This leaves enough space to propagate the cancellations through the time interval. Increasing the fixed \(P_*\) to pay for all regularity losses changes the constant in~\eqref{eq:counts}, without changing the comparison as a function of \(E,T\).
+\clearpage

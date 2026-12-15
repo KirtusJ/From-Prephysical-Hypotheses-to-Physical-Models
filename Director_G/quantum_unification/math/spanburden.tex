@@ -1,0 +1,68 @@
+\section{A quantitative insertion}\label{sec:burden}
+On the slice use real position and momentum kernels \(Q,P\) of one centered scalar. We maintain zero symmetrized cross covariance, purity and \(QP=PQ=I/4\) on smooth functions. Let \(\Om\) equal \(\abs k\) on nonzero modes and \(\min(1,E)\) on the constant. Start with
+\[
+                 Q_0=\tfrac12\Om^{-1},\qquad P_0=\tfrac12\Om .
+\]
+This pure Hadamard reference costs \(\min(1,E)/4\). The zero frequency prescription specifies initial variances only. The constant mode still evolves as a free particle.
+
+\turn{Lemma 6. One barrier with a specified inner radius}
+At each successful insertion of Section~\ref{sec:compare}, we can retain all earlier barriers and impose
+\begin{equation}\label{eq:bar}
+         \abs x<a,\quad\abs y>b
+         \quad\Longrightarrow\quad
+             P(x,y)=0,\quad Q(x,y)=q_b(y)
+\end{equation}
+for some function \(q_b\), paying at most \(2^{-2(n+h)}\) in absolute change of~\eqref{eq:cap}. All differences from \(Q_0,P_0\) remain smooth. Here \(\abs x\) is distance to a fixed center.
+
+We use the exact transformations of
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/c168aeca1a71582cb00714705effca49aa4ef1ec/Director_G/quantum_unification/math/tailnested.tex}{Q13.B, Lemma~2}.
+That lemma allowed an arbitrarily late final frequency band. We need a price \emph{at} band \(J\) from~\eqref{eq:jump}, uniformly in the number of previous operations. We give the quantitative argument, including the change of weight.
+
+The allowed constant in~\eqref{eq:bar} is essential. Only derivatives of the field enter our observations. Removing the constant would be a stronger requirement with a different cost.
+\clearpage
+
+\turn{Two norms for the price}
+Use \(X=X_1,\ Y=X_0\), where \(\Pi_i\) is projection onto band \(i\) and
+\[
+ \norm f_{X_d}^2=\abs{\hat f(0)}^2+
+      \sum_{i\ge0}w_i\,2^{(2d-1)i}\norm{\Pi_i f}_2^2 .
+\]
+For a term \(u\otimes v\) in a change of \(Q\), the absolute contribution to the weighted cost is at most \(C\norm u_X\norm v_X\). For \(P\) use \(Y\). Indeed by the oscillator identity, the changes off zero contribute the diagonal traces with weights \(w(k)\abs k/2\) and \(w(k)/(2\abs k)\) in a real trigonometric basis. Apply Cauchy--Schwarz and include the constant momentum separately. Both norms dominate \(L^2\), and a fixed finite smooth norm controls each. The same Fourier calculation bounds the price of a smooth kernel by a fixed smooth norm in the two variables, since \(w_j\le w_0 C_*^j\).
+
+\turn{Cutoff with controlled cost}
+Take a fixed real smooth \(\theta\) equal to one on the unit ball and supported within radius two. Set
+\[
+ \theta_j(x)=\theta(2^j x),\qquad
+ \varphi=S_*^{-1}\sum_{j=n+6}^J \frac{2^{4j}}{w_j}\theta_j .
+\]
+Then \(\varphi=1\) on the inner ball and is supported in \(\abs x\le b/32\).
+
+For some fixed integer \(K\) and either \(d\), a smooth \(g\) satisfies
+\begin{equation}\label{eq:cut}
+   \norm{\varphi g}_{X_d}\le C S_*^{-1/2}\norm g_{C^K},
+     \qquad g(0)=0\ \text{required only for }d=1.
+\end{equation}
+The subtraction for \(d=1\) will be made separately on each column of a position correction.
+\clearpage
+
+\turn{Proof for general weights}
+Normalize \(\norm g_{C^K}\le1\). Then
+\[
+ \norm{\theta_jg}_1\le C2^{-(3+d)j},\qquad
+ \norm{\theta_jg}_{H^K}\le C_K2^{(K-3/2-d)j}.
+\]
+Here the first norm is \(L^1\). For \(d=1\), an undifferentiated \(g\) costs \(O(2^{-j})\) on the support. If a derivative hits \(g\), one fewer hits the scaled bump.
+
+At \(i\le j\), bound each Fourier coefficient by the \(L^1\) estimate and count at most \(C2^{3i}\) modes. Using \(w_i/w_j\le 2^{i-j}\),
+\[
+ \sqrt{w_i}2^{(d-1/2)i}\norm{\Pi_i(\theta_jg)}_2
+   \le C\sqrt{w_j}\,2^{-2j}\,2^{(3/2+d)(i-j)}.
+\]
+We may include the constant in the bound for band zero. Using the derivative estimate instead, at \(i>j\) the last factor can be replaced by
+\[
+                     C_K\,2^{(d-1/2-K)(i-j)}C_*^{(i-j)/2}.
+\]
+Choose \(K\) so the two factors form a summable sequence in \(i-j\). Multiplication by the coefficient of \(\theta_j\) leaves the sequence \(2^{2j}/(S_*\sqrt{w_j})\) on the selected bands. Its squared sum is \(1/S_*\). The triangle inequality in \(\ell^2\) over translates proves~\eqref{eq:cut}.
+
+In particular this argument works for \(w_i=2^i\), where the \(Y\) norm has no derivative. Using just an \(L^2\) estimate on all the low output bands would lose the decay in \(j-i\) needed in this proof.
+\clearpage

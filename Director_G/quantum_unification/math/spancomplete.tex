@@ -1,0 +1,64 @@
+\section{Paying for a pure state}\label{sec:close}
+We first price the reindexing without shears. The packet position block is \(I/2+(\epsilon_{ij})\), where
+\[
+       \epsilon_{ij}=\br{F_i,E_j^q}=\br{F_j,E_i^q}.
+\]
+The covariance of the position complement against \(u_j\) is \(C_j=E_j^q-\sum_i G_i\epsilon_{ij}\). In subtracting the old field kernel, the complement block cancels. So does the full distribution \(\sum_i G_i\otimes G_i/2\), since the inserted vacuum variances are \(1/2\). With \([Z]=Z+Z^t\), the remaining change is
+\[
+  \begin{aligned}
+   &\sum_{i,j}\epsilon_{ij}(G_{3i}\otimes G_{3j}-G_i\otimes G_j)\\
+   &\quad+\left[\sum_j C_j\otimes(G_{3j}-G_j)\right].
+  \end{aligned}
+\]
+Momentum uses \(E_j^p\) and exchanges the roles of \(F,G\).
+
+\turn{A bound before the choice of carrier}
+In each two-index term take the defect at the larger index, using symmetry. At derivative order \(p\) the remaining factors by~\eqref{eq:size} together cost at most
+\[
+                      2^{CM(p+1)^2}(H\max(i,j))^{C(p+1)} .
+\]
+In~\eqref{eq:weak} take decay exponent \(t+C'(p+1)+4\) for a sufficiently large fixed \(C'\). This leaves a summable double series and costs at most \(2^{CM(p+t+1)^2}H^{-t}\), also bounding the one-index terms.
+
+By the fixed smooth norm trace estimate of Section~\ref{sec:burden}, the price is at most \(2^{C M}/H\) using \(t=1\). Now choose \(H=\lceil2^{C_H M}\rceil\) for a sufficiently large \emph{fixed} \(C_H\), paying at most \(2^{-2(n+h)-2}\). This choice is independent of \(J\).
+\clearpage
+
+\turn{Cross terms after the shears}
+Let \(G_A,G_C\) denote synthesis by \(G_{3j-2},G_{3j-1}\) respectively, and similarly for \(F\). Define
+\[
+ T_q d=d+\sum_j(G_{3j}-G_j)\br{F_j,d},
+               \qquad D_1=\sqrt2 U-2G_C V^t U .
+\]
+Use \(T_p\) with \(G,F\) exchanged. The full outputs are
+\begin{align*}
+ q_f&=T_q q+G_A\alpha+G_C\gamma+D_1\alpha-\sqrt2G_C V^t q,\\
+ p_f&=T_p p+F_A\beta+F_C\delta+\sqrt2 V\delta-\sqrt2 F_A U^t p .
+\end{align*}
+In particular no projection of \(U,V\) is lost on the shell. Expanding gives the two changes from the unsheared packing
+\begin{align*}
+ &\tfrac12 D_1D_1^t+2G_C V^t QV G_C^t+
+       \big[\tfrac12 G_A D_1^t-\sqrt2 T_q QV G_C^t\big],\\
+ &VV^t+2F_A U^t PU F_A^t+
+       \big[F_C V^t/\sqrt2-\sqrt2 T_p PU F_A^t\big].
+\end{align*}
+
+We need the bounds for \(T_q QV,T_p PU\) in the price norms. Applying the reindexing map indiscriminately could lose derivatives. Instead use exactly
+\[
+    \br{F_j,QV_k}=\br{E_j^q,V_k},\qquad
+    \br{G_j,PU_k}=\br{E_j^p,U_k}.
+\]
+The missing halves vanish since \(U,V\) vanish in the shell. By~\eqref{eq:weak} and~\eqref{eq:small} these pairings gain rapid decay in both indices with the factor \(S_*^{-1/4}\). Thus the sums defining the needed columns are controlled even when a strong smooth norm of \(U,V\) would have been unaffordable.
+\clearpage
+
+\turn{Summing both changes}
+At the chosen \(H\) any packet norm in \(X,Y\) is bounded by \(2^{CM}(1+j)^C\) by~\eqref{eq:size} at a fixed derivative order. Here \(C\) may depend on \(C_H\) and \(C_*\). Take fixed decay powers in~\eqref{eq:weak} and~\eqref{eq:small} greater than the total of the packet powers plus four, using the enumeration convention. Each matrix entry of \(V^tU,V^t QV,U^t PU\) has two rapidly decreasing factors and price at most \(2^{CM}S_*^{-1/2}\) before decay, by \(L^2\) pairing. Thus the sum of products of price norms for the displayed tensor series is at most
+\[
+                            2^{C M} S_*^{-1/4}.
+\]
+For smooth bounds at order \(p\), instead use packet growth \(2^{CM(p+1)^2}(1+j)^{C(p+1)}\) and decay orders \(C'(p+1)\). By~\eqref{eq:profile} for the four columns, all differences including the previous input are bounded in \(C^p\) by \(2^{C(J+M)(p+1)^2}\). In both arguments the number of factors and contracted indices is fixed, independent of the insertion depth.
+
+\turn{Exact support after packing}
+The new inner and exterior regions do not meet the shell. For any older exterior, field values there equal the input. They have zero cross covariance with all moved packets since \(\int F_i=0\) and~\eqref{eq:bar} holds for the input. The auxiliary output pairs have zero cross covariance there too by Section~\ref{sec:uniform}. Hence packing leaves all old identities intact, including at the accumulation point by smoothness off the diagonal.
+
+\turn{Closing the induction}
+Take \(C\) dominating the final constants, then \(A\ge2C+1\), then \(P_*\ge\max(3A,4CA+16)\). By~\eqref{eq:large}, \(J\ge M\), so \(C(J+M)\le A(J+10+h)\). The shear cost is at most \(2^{-2(n+h)-2}\). This proves~\eqref{eq:in} at the next step and Lemma~6. Smooth changes of Cauchy data give smooth spacetime differences. No infinite iteration of states is used.
+\clearpage

@@ -91,6 +91,8 @@ def main():
     run(['checks/gaussian_chains.py'])
     run(['guest/check_packing.py'],'packing')
     run(['checks/profiles.py'],'profiles')
+    run(['guest/check_window.py'],'window')
+    run(['checks/window_clock.py'],'window_clock')
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')
     run(['checks/wick_shells.py'],'wick_shells')

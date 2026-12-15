@@ -1,0 +1,60 @@
+\section{Small corrections with exact cancellations}\label{sec:uniform}
+With \(s_k=S_*^{1/4}\rho_k\) form real columns
+\begin{align}
+ U_k&=s_k\varphi(e_k-e_k(0))-s_k^{-1}\psi Qh'_k,\nonumber\\
+ V_k&=s_k\varphi e_k-s_k^{-1}\psi Ph_k-\xi c_k,\label{eq:columns}\\
+ c_k&=s_k\int\varphi e_k+s_k^{-1}\int(1-\psi)Ph_k .\nonumber
+\end{align}
+We use lower indices for columns to distinguish them from the iteration \(U(n)\). For each \(t\),
+\begin{equation}\label{eq:small}
+  l_k^t\big(\norm{U_k}_X+\norm{V_k}_Y+
+         \norm{PU_k}_Y+\norm{QV_k}_X\big)
+             \le 2^{CM(t+1)^2} S_*^{-1/4}.
+\end{equation}
+Indeed~\eqref{eq:cut} bounds the near terms by a fixed power of \(l_k\) times \(C S_*^{-1/2}s_k\), including the integral corrected by \(\xi\). Use the divisor bound for the exterior terms and the operator bounds for \(P,Q\). This argument is uniform in \(J\).
+
+Separately, all four sequences obey~\eqref{eq:profile} with \(D\) replaced by \(C(J+M)\). Use \(\norm\varphi_{C^p}\le 2^{Jp+C(p+1)^2}\), the elementary bound \(S_*\le(8/7)2^{3J}\) and the rapid factor \(\rho_k\) for the near terms. Multiplication by \(e_k\) costs at most \(p\) extra powers of \(l_k\). Each prescribed seminorm therefore grows at a controlled rate even though the norms in~\eqref{eq:small} become small.
+
+All columns \(U_k,V_k\) vanish in the open shell \(b/4<\abs x<b/2\). We will use this space to stay within one scalar field.
+\clearpage
+
+\turn{Checking the new identity}
+On \(\abs x<a,\ \abs y>b\) each product pairs one near and one exterior term. With \(U,V\) denoting synthesis by the columns, Fourier reconstruction gives
+\[
+ \begin{aligned}
+      (VV^t)(x,y)&=-\sum_k e_k(x)(Ph_k)(y)=-P(x,y),\\
+      (UU^t)(x,y)&=-\sum_k(e_k(x)-e_k(0))(Qh'_k)(y)\\
+                   &=-Q(x,y)+Q(0,y).
+ \end{aligned}
+\]
+The contribution from \(\eta\) vanishes by \(\chi(x)=\chi(0)=1\). The separated kernels are smooth and \(\xi\) vanishes at both points. The desired changes of \(Q,P\) are thus precisely the two positive additions \(UU^t,VV^t\) on this product.
+
+\turn{Checking the older identities}
+Fix an earlier barrier of inner radius \(A'\) and outer radius \(B'\). Then \(b<A'\). For \(\abs y>B'\), \(Qh'_k(y)=0\) by the zero integral of \(h'_k\), and \(Ph_k(y)=0\). Thus \(U,V\) vanish there. Write
+\[
+            U_k=-s_k^{-1}Qh'_k+Z_k,\qquad
+            V_k=-s_k^{-1}Ph_k+W_k .
+\]
+Here \(Z_k,W_k\) are supported through radius \(b\), and \(\int W_k=0\) by the definition of \(c_k\). Before making any change to the state, use \(PQ=QP=I/4\). Then
+\[
+       PU_k=-h'_k/(4s_k)+PZ_k,\qquad
+       QV_k=-h_k/(4s_k)+QW_k
+\]
+also vanish for \(\abs y>B'\). These last two cancellations ensure that further degrees of freedom used in implementing the change leave the older barrier intact.
+\clearpage
+
+\turn{Creating the additions while preserving purity}
+Use two independent auxiliary families of canonical pairs \((\alpha_j,\beta_j)\) and \((\gamma_j,\delta_j)\), in oscillator vacua of variance \(1/2\) independent of the input. Now \(j=1,2,\ldots\) enumerates real modes in increasing order of frequency, breaking ties arbitrarily. Then \(1+j\app l_k^3\) for the corresponding mode \(k\). All sequence estimates thus retain their form with fixed changes of constants.
+
+On smooth phase data augmented by Schwartz sequences, apply the two shears
+\begin{align}
+ q'&=q+\sqrt2 U\alpha,&\beta'&=\beta-\sqrt2 U^t p,\nonumber\\
+ p'&=p+\sqrt2 V\delta,&\gamma'&=\gamma-\sqrt2 V^t q'.\label{eq:shear}
+\end{align}
+Leave \(\alpha,\delta\) unchanged. The second line uses the already modified \(q'\). In each shear the cross terms of the canonical two-form cancel by transposition. The profile bounds ensure continuity in both directions. In particular the rapid estimates hold for the complete columns, including the factors \(s_k^{-1}\) on the separated kernels. Their transposes therefore send smooth inputs to Schwartz sequences. They send positions to positions and momenta to momenta, preserving zero symmetrized cross covariance.
+
+The field blocks now have the desired covariances \(Q+UU^t,P+VV^t\). On any older exterior the field equals its input, and this input has zero symmetrized covariance with all new auxiliary coordinates, by the cancellations of \(PU,QV\).
+
+Discarding those coordinates could give a mixed field state. Instead we use the shell to incorporate them via a symplectic bijection as in
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/c168aeca1a71582cb00714705effca49aa4ef1ec/Director_G/quantum_unification/math/tailpacket.tex}{Q13.B, the packet construction}. It is essential to control the resulting covariance on the entire field, including the cross terms with the shell.
+\clearpage

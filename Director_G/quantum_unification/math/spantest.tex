@@ -1,0 +1,41 @@
+\section{Two constrained tests at one point}\label{sec:test}
+Take a fixed integer \(M>128d\) and \(M\) distinct points \(y_l\) strictly inside \(Y\), with locations fixed in scaled coordinates. For \(F\in L^2(A)\), consider
+\[
+                 \tf_A F=\big(r^{5/2}\nabla u_0(y_l)\big)_{l=1}^M
+                               \in\RR^{3M}.
+\]
+Use the analogous map for \(B\).
+
+\turn{Uniform surjectivity before constraints}
+The scaled kernel of this map on unit \(L^2\) inputs is the tensor \(r^4\da_{a,1}\nabla_y Q_0(a,y_l)\). In the limit \(r\downarrow0\) it is given by the same derivative of \(1/(4\pi^2\abs{a-y_l}^2)\) in rescaled coordinates. The image terms after two derivatives are absolutely summable and real analytic away from the poles, by the heat argument in
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/c168aeca1a71582cb00714705effca49aa4ef1ec/Director_G/quantum_unification/math/taildecay.tex}{Q13.B, Section~11}.
+
+The \(3M\) scalar test kernels remain linearly independent on every set of positive measure in the separated input box. Otherwise a linear combination would vanish there and hence off the poles by real analyticity. A nonzero coefficient vector \(v\) at one pole gives a leading singularity there proportional, in direction \(w\) of unit length, to
+\[
+                         v_1-4 w_1(w\cdot v).
+\]
+This cannot vanish for all \(w\). First take \(w_1=0\), then vary directions with \(w_1\ne0\). No other pole can cancel it.
+
+The Gram matrix of the kernels on the input set is uniformly positive definite. Indeed replace the scaled indicators by their weak-star compact closure in the unit ball of \(L^\infty\). Each limit has positive integral with values in \([0,1]\), so the independence argument applies. Gram entries are continuous in this topology and in the scale, including zero. This proves a uniform lower bound and gives a uniformly bounded right inverse \(R_A=\tf_A^*(\tf_A\tf_A^*)^{-1}\). Likewise obtain \(R_B\).
+\clearpage
+
+\turn{The order of restriction and lifting matters}
+Restrict the \emph{target vectors} to
+\[
+       W_A=\{z:R_A z\text{ satisfies all the conditions on }F\},
+\]
+and similarly \(W_B\). Each codimension is at most \(d\). These subspaces need not be the entire images of the admissible tests.
+
+That distinction is essential. The map \((x,y)\mapsto x\) restricted to \(y=Kx\) still has full image, but lifting \(1\) then costs at least \(K\) for \(K>0\). The unrestricted right inverse \(x\mapsto(x,0)\) does not give an admissible lift of \(1\). The smaller space just defined prevents the same problem for state-dependent test conditions.
+
+\turn{One index for both tests}
+Project each unit target \(e_{l,2}\) onto \(W_A\) and each \(e_{l,3}\) onto \(W_B\). For either list, the sum of squared projection errors is at most \(d\). Indeed this is a partial trace of the orthogonal projection onto the excluded subspace. For some common index the two errors have sum of squares less than \(1/64\). Use the corresponding two projected vectors and lift by \(R_A,R_B\).
+
+The two resulting inputs have uniformly bounded \(L^2\) norm, satisfy the constraints, and at that point
+\[
+     r^5 \big(\da_2u_0\,\da_3v_0-\da_3u_0\,\da_2v_0\big)>1/2.
+\]
+Indeed the two diagonal entries after scaling each gradient are at least \(7/8\) and the off-diagonal entries have absolute values at most \(1/8\).
+
+By separation and the norm bounds, the first derivatives of the scaled gradients in scaled coordinates are uniformly bounded. The minor stays above \(1/4\) on a ball of radius \(c r\) within \(Y\). Take \(\chi\) in~\eqref{eq:wedge} to be a fixed smooth nonnegative bump of positive integral rescaled to this ball. This proves the promised lower bound \(J(u_0,v_0)\ge c' r^{-2}\).
+\clearpage

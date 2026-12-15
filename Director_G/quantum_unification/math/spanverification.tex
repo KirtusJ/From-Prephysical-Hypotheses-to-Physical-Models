@@ -1,0 +1,28 @@
+\section{What the checks cover}\label{sec:verification}
+The theorems are analytic arguments. The following checks address specific transitions where a mistake can change the conclusion.
+
+\turn{A geometric check in PCP-OS}
+On each square periodic grid of side \(9,11,13\), set \(T^2=5,10,17\) in grid units, using all nine combinations. Fix the start of one short edge by translation. Enumerate its midpoint against another original vertex and against the midpoint of a different short edge, counting orientations. Use shortest periodic displacements and double the coordinates to represent half-integers exactly.
+
+The separation hypothesis in Section~\ref{sec:lift} requires a cross distance between original endpoints at least \(T\). The guest tested \(1{,}111{,}824\) comparisons satisfying it. Every required extra separation was strictly spacelike even in the limiting calculation with time equal to half the corresponding edge length. This excludes the two intended legs of each replacement, which are null at that limit.
+
+Without the hypothesis, \(7{,}152\) of \(118{,}840\) comparisons failed strict spacelikeness even after the times were reduced by the factor \(31/32\). The diagram on the cover gives a simple reason. A third point close to the spatial midpoint can spoil the list.
+
+\turn{Replay}
+The guest C program compares squared distances using integer products. The host recomputes with unordered edges and inversion symmetry, testing the inequality with an integer square root. It also rejected twelve altered records, covering the exit, program identifier and individual result lines. Both calculations share the underlying computer. They provide finite checks on the geometry and recording, with no independent physical timing calibration.
+\clearpage
+
+\turn{An arithmetic check on the host}
+For ten dyadic weight sequences, six budget exponents and twelve final indices between 16 and 512, the iteration matched the shortest path in a finite directed graph in all 720 cases. The first calculation rounds the sums using integer bit lengths. The second forms rational sums and tests admissible jumps directly, permitting any strictly forward step through the threshold. The graph concerns the rule~\eqref{eq:step} only. It does not optimize the stress experiments.
+
+Six choices of the conservative coefficient per case gave \(4{,}320\) count comparisons, of which 292 made at least one insertion. These are tests of the scale arithmetic. No numerical value of the larger coefficient needed to pay for Lemma~6 is inferred. With constant weights \(w_j=1\), outside our class, the proposed update at \(n=16,h=0,L=512\) returns 13. Growth hypotheses matter even for the definition of the count.
+
+\turn{Checked in Lean on the host}
+The five files add 41 selected declarations.
+\begin{itemize}
+\item \texttt{WindowLift} and \texttt{WindowCycles} treat the separation inequalities, path signs, cancellation of shortcuts and the order count, under their stated geometric or combinatorial hypotheses.
+\item \texttt{WindowProjection} checks the finite projection estimates and the distinction between a bounded lift and a restriction of its domain.
+\item \texttt{WindowClock} treats the iteration and comparison under rate and jump hypotheses. \texttt{WindowGrowth} checks scalar estimates for the divisor, the logarithmic regularity budget and its closure.
+\end{itemize}
+These checks leave the field algebra, the construction of test functions, the spatial integral estimates and the infinite-dimensional purity argument to the written proof. Compiling a conditional inequality supplies no evidence that nature realizes its premises.
+\clearpage

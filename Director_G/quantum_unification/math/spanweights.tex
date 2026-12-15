@@ -1,0 +1,59 @@
+\section{Summing the local charges}\label{sec:weights}
+Use a single Hilbert-space-valued function
+\[
+                        Z(y)=\sqrt\gamma\,\nabla H(y).
+\]
+Collect all input cubes and intermediate cubes \(Y\) at scale \(R\), with repetitions if used in more than one pair. The resulting family \(\mathcal B\) has bounded overlap. For the inputs this follows from the finite number of neighbors at each comparable size. Every intermediate cube is within a bounded multiple of \(r\) of its parent pair.
+
+If \(F\) is the chosen test on the first cube \(B_1\), then by vanishing moments and Cauchy--Schwarz
+\[
+  e_F=\left\|\int F\,Z_1\right\|^2
+     \le C \norm{\prj_{B_1}^\perp Z}_{L^2(B_1)}^2 .
+\]
+Here \(Z_1\) denotes the spatial component for direction one, and \(F\) is extended by zero. The same holds on \(B_2\) for \(G\). The output charge \(e_Y\) already has the same form. Consequently
+\begin{equation}\label{eq:z}
+ \sum_i e_i \le C \sum_{B\in\mathcal B}
+                   \norm{\prj_B^\perp Z}_{L^2(B)}^2 .
+\end{equation}
+
+\turn{Do not sum all high bands separately}
+Split in the spatial frequency variable, before taking local polynomial errors. For \(Z_{\ge R}\) use overlap and orthogonality of the trigonometric modes on the whole torus. With dyadic band \(K\), integration by parts gives
+\[
+         \norm{Z_K}_2^2=
+          \sum_{K\le\omega_k<2K} \omega_k \gamma_{kk}.
+\]
+Thus the right side of~\eqref{eq:z} for the high piece is at most
+\[
+     C\norm{Z_{\ge R}}_2^2\le C' E R/w(R)
+\]
+by monotonicity of \(w(K)/K\). We used the entire high piece at once. Even at the slowest allowed growth, \(w(K)=K\), there is no factor counting the number of high bands.
+\clearpage
+
+\turn{Low bands}
+For a band \(K<R\) the local error satisfies
+\[
+   \norm{\prj_B^\perp Z_K}_{L^2(B)}
+     \le C_m r^m
+       \left(\sum_{\abs\beta=m}
+                   \norm{\da^\beta Z_K}_{L^2(B)}^2\right)^{1/2}.
+\]
+For scalar inputs one can choose a polynomial canceling the means of all derivatives through order \(m-1\), starting with the highest ones, then apply Poincaré repeatedly. Orthogonal projection is at least as good. Apply the estimate componentwise and sum. The constant is uniform on these scaled cubes. Compare the
+\href{https://arxiv.org/pdf/0710.5148}{Bramble--Hilbert lemma}.
+
+Squaring, summing over the overlapping cubes and using the band restriction gives
+\begin{align*}
+ \left(\sum_{B\in\mathcal B}\norm{\prj_B^\perp Z_K}_{L^2(B)}^2\right)^{1/2}
+  &\le C(K/R)^m \norm{Z_K}_2\\
+  &\le C'(K/R)^m \sqrt{E K/w(K)} .
+\end{align*}
+Add these square roots by the triangle inequality in the direct sum over cubes. The series costs at most \(C''\sqrt{E R/w(R)}\), since
+\[
+       w(R)/w(K)\le(R/K)^{\log_2 C_*}
+\]
+and \(m\) was chosen sufficiently large. Together with the high part we obtain
+\begin{equation}\label{eq:budget}
+                        \sum_i e_i\le C E R/w(R).
+\end{equation}
+
+The fixed number of moment conditions was imposed on the low-frequency \emph{approximation space}, regardless of the set on which a test was supported. Projecting only the input and leaving the output unprojected would fail to charge the second leg at the improved rate.
+\clearpage

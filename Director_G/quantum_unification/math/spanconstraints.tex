@@ -1,0 +1,25 @@
+\section{Which tests will be allowed?}\label{sec:restrictions}
+Fix an integer \(m>4+\log_2 C_*\). In this part \(m\) denotes a polynomial degree cutoff, unrelated to the number of events in an observation. Let \(\prj_Z\) be orthogonal projection in \(L^2(Z)\) onto polynomials of degree less than \(m\), applied componentwise to vectors, with the coordinates of a local lift. Write \(\prj_Z^\perp=I-\prj_Z\).
+
+Require that \(F\) have vanishing moments against those polynomials on its cube and that
+\begin{equation}\label{eq:restrict}
+          \prj_Y\nabla u_b=0 .
+\end{equation}
+The latter is an additional linear condition depending on the state. Impose the analogous two conditions on \(G\) and its row. There are at most \(d=4\binom{m+2}{3}\) real linear equations per input. They are continuous on the respective \(L^2\) spaces by Section~\ref{sec:block}.
+
+\turn{The local energy for the output}
+For a vector-valued function use the square integral of its pointwise squared norm. Set
+\[
+          e_Y=\norm{\prj_Y^\perp\sqrt\gamma\,\nabla H}_{L^2(Y)}^2 .
+\]
+The same expression with \(B\) in place of \(\sqrt\gamma\) is no larger, since the spatial projection commutes with both matrices and \(B^2\le\gamma\). Apply \(\prj_Y^\perp\) to~\eqref{eq:two}. For tests meeting~\eqref{eq:restrict},
+\begin{align}
+ \norm{\nabla u_b}_{L^2(Y)}
+          &\le 2\sqrt{e_F e_Y},&
+ \norm{\nabla v_b}_{L^2(Y)}
+          &\le 2\sqrt{e_G e_Y}.
+\end{align}
+For this pair take \(e_i=e_F+e_G+e_Y\). The projection is needed to use the improved spectral budget when frequencies well below \(R\) are present.
+
+We have not yet shown that any tests obey these restrictions and retain enough of the reference signal. Dimension alone would be insufficient if achieving a fixed signal required arbitrarily large norm.
+\clearpage

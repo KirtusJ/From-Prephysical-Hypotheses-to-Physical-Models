@@ -1,0 +1,70 @@
+\section{Reaching an endpoint through smaller cubes}\label{sec:ends}
+Take two nested cubes with exponents \(J\ge n\ge n_0\), meaning side lengths \(a=2\pi\,2^{-J}\) and \(r=2\pi\,2^{-n}\). We prove that their medians differ by at most two whenever
+\begin{equation}\label{eq:endcap}
+                (E+2 E^2) S(J)\le c\,2^{4n}
+\end{equation}
+for a sufficiently small constant \(c\).
+
+\turn{Normalize by mass}
+Suppose instead the difference is at least three. Select the corresponding opposite halves of the two value distributions. They have no common neighbor. Use normalized nonnegative indicators \(F,G\) of smaller subsets of these sets, with integral one. Choose the first subset inside the smaller cube, the second in the larger one, separated by distance at least \(c_1 r\), both of diameter at most \(\delta r\). Their volumes can be taken at least constant multiples of \(a^3,r^3\), respectively.
+
+Indeed first take a small box of size \(\delta a\) retaining a fixed fraction of its volume from the first set, by subdivision. Delete a ball about it of radius \(c_2 r\) with \(c_2\) small and \(\delta\) much smaller. A fixed fraction of the second set remains. Subdivide the large cube similarly. Choose constants in this order to avoid losing separation.
+
+\turn{Reference scale}
+Use two different input directions, the second and third axes in an orthonormal frame whose first axis joins the chosen centers. In the determinant also take output directions two and three. Around the midpoint the corresponding minor for the reference has positive leading value. This follows from the transverse Hessian of \(1/(4\pi^2\abs{x-y}^2)\). By scaling and continuity, the sign and a fixed fraction of the magnitude persist on both small patches and a sufficiently small midpoint ball. Real tests have unit mass and are nonnegative. Thus for a nonnegative bump of the previous type,
+\[
+              J(u_0,v_0)\ge c_3 r^{-5}.
+\]
+As before, absence of any common neighbor forces the actual determinant integral to vanish.
+\clearpage
+
+\turn{A row estimate with a finite frequency sum}
+For \(D=\gamma\) or \(\alpha\), the factorization bound and \(\norm\gamma_{\mathrm{op}}\le E\) give
+\[
+        \sum_l\abs{D_{kl}}^2\le (1+E)\gamma_{kk}.
+\]
+For the normal matrix use just \(E\) in place of \(1+E\). Let \(\xi_F\) denote the differentiated tested vector in the chosen transverse direction. Cauchy--Schwarz in its frequency index in~\eqref{eq:two}, equivalently in \(\xi_F^t(\gamma+\alpha)H\), gives
+\begin{equation}\label{eq:point}
+ \norm{u-u_0}_{\Hhalf}^2
+   \le C (E+2E^2)
+          \sum_k\abs{\xi_{F,k}}^2/w(k).
+\end{equation}
+Here \(w(k)\) denotes the weight of the band containing \(k\), and the output constant is subtracted.
+
+Through band \(J\), \(\abs{\xi_{F,k}}\le C\sqrt{\omega_k}\) by unit mass. Counting modes gives a sum at most \(C S(J)\). Above \(J\) use
+\[
+ \sum_{\omega_k\ge 2^{J+1}}\abs{\xi_{F,k}}^2/w(k)
+   \le C\frac{2^J}{w_J}\norm F_2^2
+   \le C'\frac{2^{4J}}{w_J}\le C' S(J).
+\]
+This is Parseval and monotonicity of \(w_j/2^j\). For \(G\) use the same bound with \(n\) and \(S(n)\le S(J)\).
+
+Writing \(M_*^2=C(E+2E^2)S(J)\) for a common squared bound, Section~\ref{sec:errors} now gives
+\[
+          \abs{J(u,v)-J(u_0,v_0)}
+                \le C'(M_* r^{-3}+M_*^2 r^{-1}).
+\]
+Here the reference gradient has \(L^2\) norm \(O(r^{-5/2})\). This contradicts vanishing for~\eqref{eq:endcap}. Thus the medians can differ by at most two.
+\clearpage
+
+\turn{End of the upper bound}
+Take \(J=U(n)\) whenever \(n_0\le n<L\). By~\eqref{eq:step} and the rounding convention,
+\[
+ \begin{aligned}
+       (E+2E^2) S(U(n))
+         &\le (E+2E^2)\,2^{7n/2+h}\\
+         &\le C (1+E)^2\,2^{7n/2}.
+ \end{aligned}
+\]
+Make \(C_0\) in the definition of \(n_0\) sufficiently large, uniformly also for \(E\downarrow0\). Then~\eqref{eq:endcap} holds.
+
+Choose nested subcubes containing the endpoint in their closures. Monotonicity of \(U\) implies at most \(\msteps\) steps from \(n_0\) to \(L\), or no steps if \(n_0\ge L\). The last cube has diameter at most \(2\pi\sqrt3\,2^{-L}<T\). Every point in it is at augmented graph distance at most one from the endpoint. Hence
+\[
+             \abs{f(x)-m_x},\ \abs{f(z)-m_z}
+                         \le 2\msteps+1 .
+\]
+Since \(f(x)=0\), Section~\ref{sec:tree} bounds the diameter by \(C(R_E+\msteps)\). Combine with subdivision at distance less than \(T\) and Lemma~3 to prove the upper half of~\eqref{eq:master}.
+
+\turn{Convergent sums and a single instant}
+If \(S(\infty)<\infty\),~\eqref{eq:point} holds for a point input with this full sum, by the same low-band estimate. Use the transverse argument for a pair of points directly, taking their separation as the scale. Every sufficiently near pair then has a path of at most two actual links. Increasing \(C_0\) depending on \(S(\infty)\) makes the endpoint cubes small enough. Use the tree with the actual graph and Q13.A, Theorem~6. This gives order \(O(R_E)\) on a single slice even under the broader weight hypotheses here.
+\clearpage

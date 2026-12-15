@@ -1,0 +1,31 @@
+\section{Using short edges without a common clock time}\label{sec:lift}
+Use the graph on the central torus whose edges are the pairs with nonzero mixed derivative covariance, and \emph{also} all distinct pairs of spatial distance less than \(T\). Call these latter edges short, whether or not their equal-time covariance is zero. Let \(D\) be the graph diameter. Subdivision of a shortest geodesic gives \(D\le C/T\).
+
+\turn{Lemma 3. A bound from this graph}
+Order \(4D+3\) suffices for the identification in Section~\ref{sec:question}.
+
+We recall the inputs of
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/d3e84b341f82e0d5cfc8d98175ff8b35791a7338/Director_G/quantum_unification/Stress.tex}{Q13.A, Proposition~5 and Theorems~6--7}.
+Comparison at order four fixes \(N\) and all squares of covariance entries. At a nonzero edge the ratio of two competing derivative tensors is a single sign by polynomial equality in the slots. On any finite list of \(b\ge3\) mutually spacelike events, order \(b+1\) fixes the product of these ratios around every cycle of nonzero edges to \(+1\). Once the ratios along one connecting path are fixed to \(+1\), the endpoint mean pairing agrees on that list. This follows by taking a shortest path in the induced graph, first with generic slots and then by polynomial continuity.
+
+\turn{Replacing one short edge}
+For endpoints separated by \(a<T\) insert their geodesic midpoint at time \((1-\epsilon)a/2\), with \(0<\epsilon\ll1\). Both legs are spacelike and approach distinct null pairs. Their covariance tensors have ratio \(+1\) for sufficiently small \(\epsilon\), by the common differentiated Hadamard pole and smooth difference. There is no competing null image at these distances. For any actual equal-time edge of length \(a\) the triangle then gives ratio \(+1\). Assign \(+1\) to every short edge, including the extra ones used only for bookkeeping.
+\clearpage
+
+\turn{Simultaneous replacements}
+Use a shortest path or a simple cycle without chords in the augmented graph. For a triangle with all three edges short the sign product is already one. In all other cases two separation estimates suffice.
+\begin{itemize}
+\item For an inserted midpoint and another original vertex, at least one of the two ends of its edge is at distance \(\ge T\) from that vertex. Otherwise there is a chord or an all-short triangle. The midpoint has distance at least \(T-a/2>a/2\) from the vertex.
+\item Two distinct short edges of lengths \(a,b\) have a pair of endpoints at distance \(\ge T\). This includes two incident edges, using their opposite endpoints. The midpoint separation is at least
+\[
+                      T-\tfrac12(a+b)>\tfrac12\abs{a-b}.
+\]
+The right side bounds their time difference for common \(\epsilon\).
+\end{itemize}
+All replacement events thus lie in one mutually spacelike list. In particular they remain distinct. Choose a common sufficiently small \(\epsilon\) for the finitely many edges.
+
+\turn{Closing the signs}
+Fix a root and shortest paths from it to every vertex. Each original or added edge closes a walk of length at most \(2D+1\). Split at repeats, cancel reversals and split along chords. Each remaining cycle of length \(l\) has sign product one by the replacement argument on at most \(2l\) events. The added chords cancel twice. Thus the ratios on the augmented graph are products of vertex signs defined by the root paths.
+
+These vertex signs agree across all short edges and hence everywhere. To recover a mean pairing, lift a shortest path between the two points. Its at most \(2D+1\) events are mutually spacelike with a connecting path of known positive ratios. Use the finite inverse above. Coincident pairings and Cauchy propagation now follow as in Q13.A. This proves Lemma~3. The proof allows \(\epsilon\) to depend on both states and on the finite list.
+\clearpage

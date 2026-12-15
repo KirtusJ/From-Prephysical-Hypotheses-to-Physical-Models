@@ -1,0 +1,59 @@
+\section{A count valid for many spectral budgets}\label{sec:clock}
+For \(j\ge0\), let \(w_j\) be positive weights satisfying
+\[
+ w_0\ge1,\qquad
+ \frac{w_{j+1}}{2^{j+1}}\ge\frac{w_j}{2^j},\qquad
+ w_{j+1}\le C_* w_j .
+\]
+Use \(w(K)=w_j\) for dyadic \(K=2^j\). Replace \eqref{eq:energy} by the expectation
+\begin{equation}\label{eq:cap}
+ \EE_w=\tfrac12\br{p_0^2}+
+     \sum_j w_j\sum_{2^j\le\abs k<2^{j+1}} n_k\le E.
+\end{equation}
+Constants may now depend on the fixed weight sequence. Let \(M_w\) denote the corresponding least order. Define
+\[
+ R_E=\max\big(\{1\}\cup\{2^j:2^{3j}w_j\le E\}\big).
+\]
+The other count uses a finite sum, with its logarithm rounded upward,
+\begin{equation}\label{eq:partial}
+ S(j)=\sum_{i=0}^j \frac{2^{4i}}{w_i},\qquad
+ p(j)=\max(0,\lceil\log_2 S(j)\rceil).
+\end{equation}
+Set the initial index to 16 and define
+\begin{align}
+ h &=\max(0,\lceil\log_2(1/E)\rceil),\nonumber\\
+ L &=\max(16,\lceil\log_2(16/T)\rceil),\nonumber\\
+ U(n)&=\max\{0\le j\le L:p(j)\le\lfloor 7n/2\rfloor+h\}.
+                                                        \label{eq:step}
+\end{align}
+For \(16\le n\le L\) this rule never needs a maximum over an empty set. Denote by \(\msteps\) the least number of iterations of \(U\) taking 16 to \(L\). In particular \(\msteps=0\) when \(L=16\).
+
+The factors \(16\) and \(7/2\) specify one convenient rule. They are not fitted physical parameters or proposed sharp constants.
+\clearpage
+
+\turn{Theorem 2. The weighted result}
+For the model of Section~\ref{sec:question},
+\begin{equation}\label{eq:master}
+              M_w(E,T)\app\min\{T^{-1},R_E+\msteps\}.
+\end{equation}
+This includes irregularly spaced bands of very high cost. The lower bounds still hold when targeting pure states and comparing only with pure competitors.
+
+\turn{Basic arithmetic of the count}
+From \(w_i\ge 2^i\) and the lower ratio condition we have
+\[
+ S(j)\le\tfrac87 2^{3j},\qquad S(j+1)\le9 S(j).
+\]
+Thus \(p(j)\le3j+1\) and \(p(j+1)\le p(j)+4\). For \(n\ge16\),
+\begin{equation}\label{eq:advance}
+       U(n)=L\quad\text{or}\quad 12 U(n)\ge13n+3h .
+\end{equation}
+Indeed substitute \(j=\min(L,\lceil(13n+3h)/12\rceil)\) in \(3j+1\). The result is at most \(7n/2+h\). The rule is nondecreasing, reaches \(L\) in finite time and then stays there.
+
+\turn{What to prove}
+We first turn short spatial separations into usable information in a finite spacelike observation. In the resulting graph we have to pay for two different tasks.
+\begin{enumerate}
+\item Move between the neighborhoods of two endpoints at a total cost \(O(R_E)\). A charge per region is needed because the occupation cap is a global quantity.
+\item Approach the endpoints through a sequence of shrinking neighborhoods. One step of~\eqref{eq:step} will bound the change of a typical graph distance by a constant.
+\end{enumerate}
+For the reverse inequality we construct a more conservative sequence of scales. It makes the cost of preparing a pure state small enough, while retaining a number of hidden regions comparable to the iteration count up to additive and multiplicative constants.
+\clearpage

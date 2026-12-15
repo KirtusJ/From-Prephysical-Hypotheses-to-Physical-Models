@@ -1,0 +1,47 @@
+\section{The cost of a uniformly short range}\label{sec:witness}
+For the \(R_E\) term we use a separate family. It is spatially homogeneous and has a nonzero symmetric position-momentum covariance. We recall the construction from
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/c168aeca1a71582cb00714705effca49aa4ef1ec/Director_G/quantum_unification/math/tailrange.tex}{Q13.B, Lemma~4 and its application} to show which range and energy estimates enter here.
+
+\turn{Pure finite-range background}
+Take a real even Schwartz function \(\rho\) with Fourier transform smooth, one near zero and supported in \([-1,1]\), using the phase \(\ee^{-\im tu}\). Put
+\[
+ \begin{aligned}
+     A_0&=\rho*\abs{\cdot}^{-1/2},\qquad
+     B_0=\rho*\abs{\cdot}^{1/2},\qquad D=A_0B_0-1,\\
+              F&=(A_0,D),\qquad G=(-D,B_0(1-D)).
+ \end{aligned}
+\]
+The functions \(A_0,B_0\) approach their respective powers at positive infinity up to rapidly decreasing errors. Indeed Taylor expansion against \(\rho\) on \(\abs v<u/2\) uses the vanishing positive moments, while the tails are rapidly small even after including the integrable singularity at \(v=u\).
+
+On each real mode including zero use rows \(F/\sqrt R,\sqrt R\,G\) evaluated at \(u=\abs k/R\) to transform a pair of covariance \(I/2\). Their determinant \(A_0 B_0(1-D)+D^2\) is exactly one. At fixed dyadic \(R\ge1\) this gives a pure state by an invertible symplectic map with polynomial growth in both directions on smooth data. The changes from the reference are smoothing.
+
+The three symmetric multipliers are
+\[
+                     \abs F^2/(2R),\quad F\cdot G/2,
+                                \quad R\abs G^2/2 .
+\]
+Their distributional Fourier supports in the scalar parameter are all contained in \([-6,6]\) by addition of supports.
+\clearpage
+
+\turn{Range and cost}
+Take smooth tests separated by more than \(6/R\). Their pairing through the wave propagator \(\cos(t\sqrt{-\Delta}/R)\) vanishes near the interval \([-6,6]\) by finite wave speed. Pairing this smooth function of \(t\) with the Fourier distributions gives zero for the three even multipliers. Rapid decay of test coefficients justifies termwise evaluation, including any fixed number of derivatives. Thus the initial range is at most \(6/R\) for every Cauchy covariance. The actual zero eigenvalue is used in this wave argument.
+
+Off zero the occupation obeys
+\[
+    4u\, n(u)=(u A_0-B_0(1-D))^2+(u-1)^2D^2 .
+\]
+Hence \(n(u)\le C/u\) through \(u=1\), with rapid decay above. The constant momentum costs \(R\abs{G(0)}^2/4\). Counting modes in dyadic bands gives
+\[
+ \EE_w\le C R+C\sum_{K\le R}K^3 w(K)R/K
+       +C_m\sum_{K>R}K^3 w(K)(K/R)^{-m}
+ \le C' R^3 w(R),
+\]
+using \(m>3+\log_2 C_*\). When \(R_E\) is large, choose \(R\app R_E\) by lowering \(R_E\) a fixed number of dyadic steps to meet the budget.
+
+\turn{The full lower bound}
+Take two velocity packets initially at distance greater than \(3\) from each other. For \(\abs t<T\le1\) their propagated supports stay at least one unit apart. Every link has length in space at most \(6/R+2T\) by propagation in both arguments. The sign argument of Section~\ref{sec:timed} gives \(M_w\ge c\min(R_E,1/T)\), adjusting constants for bounded \(R_E\). Combining with \(M_w\ge c'(1+\msteps)\) proves the lower half of~\eqref{eq:master}, since
+\[
+       \min(A,B+C)\le\min(A,B)+C\qquad(A,B,C\ge0).
+\]
+This completes the two theorems.
+\clearpage

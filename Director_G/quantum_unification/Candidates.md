@@ -150,3 +150,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Reject a uniform single-slice order from energy alone.** A [pure construction](math/tailnested.tex) permits as many missing-link regions as desired at arbitrarily small positive cost. A [second pure construction](math/tailrange.tex) with mixed position-momentum covariance has finite range everywhere at a calculable price.
 
 **Retain a conditional rate.** In three spatial dimensions a power cost per occupied mode above exponent four gives a uniform recovery order. The [two-link estimate](math/tailwedge.tex) can work where the [direct-link estimate](math/taildirect.tex) fails. No lower bound on the size of an observable experimental signal is implied. Test next how a positive duration changes the answer when the energy is spatially concentrated.
+
+### Q13.C · 15 December 2026 UTC
+
+**Modify the instantaneous proposal.** The [uniform order](Duration.md) for exact stress observations on an open interval has a contribution from [each endpoint](math/spanends.tex) as well as one from the [bulk](math/spantree.tex). A relative sign can remain invisible for a specified [positive duration](math/spantimed.tex), even in a pure state, but the budget constrains the number of successive barriers. All estimates assume a common Gaussian fluctuation state, independent copies and a prescribed spacetime. The proposed replacement is to recover invariant moments directly from singular terms, without assuming a Gaussian target.

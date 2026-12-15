@@ -1,0 +1,44 @@
+\section{The observation and its cost}\label{sec:question}
+On the prescribed flat spacetime \(\RR\times(\RR/2\pi\ZZ)^3\) take \(N\) canonically normalized, real, free, massless, minimally coupled scalar fields. Use \(c=\hbar=1\), fixing lengths and times in units of the torus radius. Allow arbitrary smooth means and independent copies of one unknown centered Gaussian Hadamard state. Neither the means nor the fluctuations need be homogeneous.
+
+Use the canonical stress without improvement terms. Observe all tensor components of the connected correlations of the summed stress tensor, at \(\ell\) distinct, mutually spacelike events in
+\[
+                           \abs t<T,\qquad 2\le\ell\le m.
+\]
+These are exact data over a continuum of event lists. The \emph{order} is \(m\), the cap on the number of events in one list.
+
+\turn{The target}
+As in
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/d3e84b341f82e0d5cfc8d98175ff8b35791a7338/Director_G/quantum_unification/math/noisechain.tex}{Q13.A, Theorem~6}, identify
+\begin{itemize}
+\item the species count \(N\),
+\item all mean gradients up to one common orthogonal change of species basis,
+\item the centered two-point distribution after a derivative in each argument, for one copy.
+\end{itemize}
+In particular we want to compare the orientations of the mean gradients in \emph{different} regions of space. Knowing the local squared lengths everywhere would leave that question unresolved.
+
+A budget is imposed on the centered fluctuations of each copy of the target. The observer must distinguish it from any competitor in the stated model, even one without a given budget. Our lower examples meet the budget on both sides, with one species and pure states.
+\clearpage
+
+\turn{Ordinary excitation energy}
+Let \(n_k=\br{a_k^\dagger a_k}\) in the centered state for nonzero \(k\in\ZZ^3\), in orthonormal plane waves of frequency \(\abs k\). The normalized constant mode is a free particle with momentum \(p_0\). Define
+\begin{equation}\label{eq:energy}
+        E_{\rm fl}=\tfrac12\br{p_0^2}+\sum_{k\ne0}\abs k\,n_k .
+\end{equation}
+Zero-point energies of the nonzero oscillators have been removed. There is no assumption of a normalizable ground state at zero. Equation~\eqref{eq:energy} is conserved.
+
+Let \(M(E,T)\) be the least uniform recovery order under \(E_{\rm fl}\le E\), \(E>0\). Restrict to \(0<T\le1\). The cost for a longer interval is bounded by the cost for \(T=1\). Write \(f\app g\) for two-sided bounds by positive constants independent of \(E,T\), and \(\log_+ a=\max(0,\log a)\).
+
+\turn{Theorem 1. A short interval with an energy cap}
+Under these assumptions,
+\begin{equation}\label{eq:main}
+ M(E,T)\app
+ \min\left\{
+ \frac1T,\quad 1+E^{1/4}+
+       \log\left(1+\frac{\log(1/T)}{1+\log_+(1/E)}\right)
+ \right\}.
+\end{equation}
+In particular the last term is unbounded as \(T\downarrow0\) at fixed \(E\). It disappears from the sharp order of growth if one imposes homogeneity of the fluctuations, as proved in Q13.A.
+
+The term \(1/T\) follows from the ability to approach the light cone. The term \(E^{1/4}\) counts how many regions of sizable volume can cost the preparation energy. The double logarithm accounts for the possibility of concentrating the difficulty near one endpoint at progressively smaller scales. We prove all three parts together, including examples establishing their necessity in the regimes where they affect the order.
+\clearpage

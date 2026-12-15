@@ -97,3 +97,9 @@ At P8 and P12 an uncontrolled continuum or physical detector may multiply the ap
 ### Q11.B
 
 P6–P8 and P10 meet in the [coherent return test](math/echoframe.tex). The oscillator, its source coordinate and the two qubits place separate demands on a clock. Rapid switching can hide emission while a superposition of coordinates is rotated. Even a gate with a [forward error bound](math/echotest.tex) on a continuous range of strengths uses an imported passive rotation. It remains necessary to derive the commands from a common dynamics and to estimate their energy, preparation and residual correlations. A laboratory test also needs a physically implemented comparator under P11.
+
+### Q12 and Q13.A–C
+
+P2, P6 and P10 are linked by the [polarization comparison](Polarization.md). A failing fixed test can coexist with entanglement. The cost for separability uses a stipulated resonant interaction and unread modes, with no derivation of the physical controls.
+
+At P2, P3 and P8 an [inverse result](Stress.md) about free scalars uses exact measurements of a whole hierarchy of stress statistics. [One instant](Spectrum.md) and [any open observation interval](Duration.md) give different energy requirements. Both calculations provide the researcher with spacetime points and a metric in advance. The inverse problem can be strengthened by asking what geometric and matter data those correlations themselves would determine. P11 and P12 still require an operation that gives such data, a dynamical origin of the relevant theory and an empirical distinction from alternatives.

@@ -1,0 +1,37 @@
+\section{Reading the iteration}\label{sec:powers}
+Here are the consequences of Theorem~2 before its proof.
+
+\turn{Below the critical power}
+Let \(w_j=2^{sj}\), \(1\le s<4\), and \(a=4-s\). Now \(S(j)\app 2^{aj}\) and \(R_E\app1+E^{1/(s+3)}\). The definition \(p(j)\ge aj\) gives \(U(n)\le(7n/2+h)/a\).
+
+By this upper bound, if \(n_i=U^i(16)\), then \(n_i+h\le C_a^i(16+h)\) for a constant \(C_a>1\). By~\eqref{eq:advance}, until the final step, \(n_{i+1}+h\ge(13/12)(n_i+h)\). Taking logarithms gives
+\begin{equation}\label{eq:double}
+       1+\msteps\app 1+\log\left(1+\frac{L}{1+h}\right).
+\end{equation}
+This estimate includes the truncation at \(L=16\). For the lower bound use \(L+h\le C_a^{\msteps}(16+h)\). For the upper, when \(\msteps\ge1\), use \((13/12)^{\msteps-1}(16+h)<L+h\).
+
+\turn{Recovering the ordinary energy convention}
+For \(s=1\), \(\EE_w\le E_{\rm fl}\le 2\EE_w\). Consequently
+\[
+             M_w(E/2,T)\le M(E,T)\le M_w(E,T).
+\]
+Halving the budget changes \(h\) by at most one and changes \(R_E\) by at most a constant factor. Substitution into~\eqref{eq:master} proves Theorem~1.
+
+A double logarithm is slow enough that its presence might be missed by numerical fits over moderate time ranges. The comparison gives no useful numerical prediction of a crossover without evaluation of its constants.
+\clearpage
+
+\turn{At the critical power}
+For \(s=4\) the partial sum is \(j+1\). The rule becomes
+\[
+        U(n)=\min\big(L,\ 2^{\lfloor 7n/2\rfloor+h}-1\big).
+\]
+At fixed positive budget the number of iterations still increases without bound as \(T\) tends to zero. Its size, up to fixed factors and an additive constant, is the number of repeated base-two logarithms needed to bring \(L\) down to at most two.
+
+To see this, before truncation the uncut update lies between \(2^n\) and \(2^{2^n}\) once \(n\) is sufficiently large for the fixed \(h\). The number of steps to reach this starting range is bounded independently of \(L\), or the goal has already been reached. Compare from there with one and two successive exponentiations at each step. The statement is about growth and makes no assertion that either comparison gives a minimal order.
+
+\turn{If the series converges}
+When \(\sum_i 2^{4i}/w_i<\infty\), \(p\) is bounded. By~\eqref{eq:advance} the number \(\msteps\) is bounded independently of both \(E\) and \(T\). In this case the endpoint argument will even allow point evaluation of the needed rows on a single slice. Thus the limiting result need not be inferred from observations on shrinking open intervals.
+
+\turn{If the series diverges}
+For fixed \(E\), every fixed number of untruncated updates then ends at a finite index. Hence \(\msteps\) is unbounded as \(T\downarrow0\). The lower examples can also be used on the single slice, since removing observations cannot help identification. The distinction between one instant and every positive interval holds for all such weights.
+\clearpage

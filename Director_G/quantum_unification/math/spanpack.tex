@@ -1,0 +1,62 @@
+\section{Putting the auxiliary pairs inside the shell}\label{sec:pack}
+Choose disjoint closed balls of radii \(r_j=c b j^{-2}\) inside \(b/4<\abs x<b/2\). For small fixed \(c\) they fit in a row with successive centers separated by \(3r_j\), accumulating inside the shell. Take an integer carrier parameter \(H\ge2^{C_1 M}\) with \(C_1\) sufficiently large. With \(s\) measured from center \(j\), use
+\[
+   D_j(s)=N_j^{-1}\da_{s_1}\big(a_0(s/r_j)\sin(N_j s_1)\big),
+                        \qquad N_j=Hj^8,
+\]
+where \(a_0\) is a nonzero fixed bump of the stated regularity inside radius \(1/3\). Normalize to \(F_j\) by \(\br{F_j,\Om^{-1}F_j}=1\). Let \(G_j\) be \(\Om^{-1}F_j\) multiplied by a scaled cutoff supported inside the ball, one on its inner half. Exactly,
+\[
+            \int F_j=0,\qquad \br{F_i,G_j}=\delta_{ij}.
+\]
+
+\turn{The map}
+Use the shell pairs \(u_j=\br{F_j,q},\ v_j=\br{G_j,p}\). Remove \(\sum G_j u_j,\sum F_j v_j\) respectively to get their canonical complement. On these pairs the field increments in~\eqref{eq:shear} vanish. Preserve the sheared complement. In output slots \(3j-2,3j-1,3j\) place the pairs
+\[
+        (\alpha_j,\beta'_j),\quad (\gamma'_j,\delta_j),
+                           \quad (u_j,v_j)
+\]
+respectively. Synthesize with \(G_i\) for position and \(F_i\) for momentum at each new index \(i\).
+
+The following estimates give continuity in both directions and will also allow a choice of \(H\) \emph{before} charging the new columns against the available \(S_*\).
+\clearpage
+
+\turn{Size and weak decay}
+For every \(p,t\ge0\) integral we have
+\begin{align}
+ \norm{F_j}_{C^p}+\norm{G_j}_{C^p}
+             &\le 2^{CM(p+1)^2}(Hj)^{C(p+1)},\label{eq:size}\\
+ \norm{E_j^q}_{C^p}+\norm{E_j^p}_{C^p}
+             &\le 2^{CM(p+t+1)^2}(Hj)^{-t},\label{eq:weak}\\
+ E_j^q&=QF_j-G_j/2,\qquad E_j^p=PG_j-F_j/2.\nonumber
+\end{align}
+Pairing either packet with a smooth function obeys the bound in~\eqref{eq:weak} at \(p=0\), multiplied by a smooth norm of order at most \(C(t+1)\) of the test.
+
+Indeed \(N_j r_j=cHb j^6\) is large uniformly in \(j\). Averaging the squared cosine by one integration by parts gives \(\norm{D_j}_2^2\app r_j^3\), and the differentiated bump term has relative norm \(O((N_jr_j)^{-1})\). Since \(\norm{\Om D_j}_2\le C N_j\norm{D_j}_2\), Cauchy--Schwarz gives
+\[
+ \br{D_j,\Om^{-1}D_j}\ge
+    \norm{D_j}_2^4/\br{D_j,\Om D_j}\ge c' r_j^3/N_j .
+\]
+Thus normalization, differentiation and the multiplier estimate give~\eqref{eq:size}.
+
+For a smooth test against \(F_j\), integrate the oscillation by parts \(m\) times. Each derivative brings a factor at most \(r_j^{-1}\) apart from the seminorms of the fixed shape and test, and the oscillation supplies \(N_j^{-1}\). Thus after normalization the bound is
+\[
+          2^{CM(m+1)^2}(Hj)^C(Hj^6)^{-m}
+                         \norm{\mathrm{test}}_{C^{m+1}} .
+\]
+Here \(b^{-m}\) is absorbed in the first factor. Take \(m=t+C'\) with \(C'\) sufficiently large.
+\clearpage
+
+\turn{The tails of the packets}
+For the part of \(\Om^{-1}F_j\) removed in forming \(G_j\), the kernel is used only at distances at least \(r_j/6\). By the analytic estimate in Section~\ref{sec:rho}, each of \(m\) integrations and \(p\) output derivatives, including derivatives of the cutoff, costs at most one further power of \(r_j^{-1}\) after allowing \(2^{CM(p+m+1)^2}\) in constants. We obtain the bound
+\[
+      2^{CM(p+m+1)^2}(Hj)^{C(p+1)}(Hj^6)^{-m}
+\]
+in \(C^p\). Taking \(m=t+C'(p+1)\) gives~\eqref{eq:weak} for this removed part. Pairing the full \(\Om^{-1}F_j\) by moving the multiplier to the test proves weak decay for \(G_j\).
+
+The smooth differences in~\eqref{eq:in} therefore contribute at most~\eqref{eq:weak} when applied to either packet. The reference defects are half the removed part and minus half its image under \(\Om\). This proves~\eqref{eq:weak} in full, increasing \(p\) by four for the last multiplier.
+
+\turn{Exact consequences}
+Analysis of smooth data gives Schwartz sequences. Synthesis on such sequences converges in every smooth norm, including at the accumulation point. Biorthogonality splits off the canonical pairs continuously. Reindexing preserves the two-form and is a bijection between the combined input and output spaces. So is the full transformation, including the shears.
+
+Its transpose on smooth smearings is also a bijection, by the symplectic inverse formula. The induced isomorphism of the canonical algebras transports the pure product input to a pure one-field state. Equivalently the position transformation \(D\) has momentum transformation \(D^{-t}\), giving both inverse identities with factor \(1/4\) for the new kernels. All arguments use smearings, without assigning finite variances to field values at points.
+\clearpage

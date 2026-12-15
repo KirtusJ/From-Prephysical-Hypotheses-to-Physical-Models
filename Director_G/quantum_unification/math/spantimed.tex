@@ -1,0 +1,43 @@
+\section{How long the barriers survive}\label{sec:timed}
+Use the \(m_*\) insertions of Section~\ref{sec:compare}. The price of the reference plus all absolute changes is bounded by
+\[
+    \frac{\min(1,E)}4+\sum_{n\ge16}2^{-2(n+h)}<E,
+\]
+since \(2^{-h}\le\min(1,E)\). Assume \(m_*\ge1\), so \(L>16\). Each pair of radii in Lemma~6 satisfies
+\[
+                  T<32\,2^{-L}\le a/32
+\]
+by the reserved ten indices. The next smaller barrier has outer radius \(a/1024\).
+
+\turn{Two times may differ}
+For any \(\abs t,\abs{t'}<T\) take spatial points \(x,y\) with
+\[
+                    \abs x<a-T,\qquad \abs y>b+T .
+\]
+The two Cauchy domains of dependence lie within the inner and outer regions respectively. The initial position kernel on this product is a function of the second argument alone. All initial data involving at least one normal derivative vanish there, including the antisymmetric cross term, whose initial support is diagonal.
+
+Under the wave equation a constant with zero initial time derivative stays constant. Evolving in the first argument thus preserves independence of that argument. Evolving in the second changes only the function of the second argument. This reasoning is local on the two domains, or follows by using smooth extensions matching the data there. The mixed derivative of the full two-point distribution therefore vanishes at every such pair of events.
+
+This shrinks the usable inner radius to \(a-T\) and enlarges the usable outer radius to \(b+T\). The enlarged outer radius of the next smaller barrier satisfies \(a/1024+T<a-T\), so successive usable regions remain strictly nested.
+\clearpage
+
+\turn{Packets and paths}
+Relabel the barriers from inside out as \((a_i,b_i)\), \(1\le i\le m_*\). Use two displacements of the same centered state, with initial field zero and initial velocities \(f+g\) and \(f-g\). Choose nonzero smooth packets supported in
+\[
+                   \abs x<a_1/4,\qquad \abs x>1
+\]
+respectively. Throughout the interval their gradient supports remain inside \(a_1-T\) and outside \(b_{m_*}+T\) by finite propagation. No common sign identifies both displacements. Already at time zero their velocity products at a nonzero point of each packet have opposite signs. This is a difference in the recovery target, so Lemma~3 also implies that some higher order separates them.
+
+Our budget concerns the centered state. Even for total cost, both shifts could be scaled down by the same positive number to fit the available slack. The extra weighted cost is finite by smoothness and is quadratic in this number.
+
+A nonzero covariance path starting in the first packet must be at radius at most \(b_1+T\) after one step. This is inside \(a_2-T\) if there is a second barrier. Induction shows that even after \(m_*\) steps it cannot reach the second packet. The argument allows each step to change time, in either direction.
+
+\turn{Equality of all the stated data through a finite order}
+For a Gaussian state each connected Wick diagram on \(\ell\ge2\) stress insertions is a cycle or a path. A vertex supplies two fluctuations, or one fluctuation times a mean. A constant cannot appear in a connected term. Cycles agree because the fluctuations coincide. A change in the two endpoint means of a path can affect its value only when those endpoints occupy different packets. That would require a nonzero path of \(\ell-1\) links crossing all barriers.
+
+Consequently all connected data through \(m_*+1\) agree, including every tensor component. The local stress expectations also agree by disjointness, even though we did not require them in the measurement. Together with the trivial bound \(M_w\ge2\) in case \(m_*=0\),~\eqref{eq:counts} proves
+\[
+                         M_w(E,T)\ge c(1+\msteps).
+\]
+This part of the cost comes from concentrating the distinction in a very small region.
+\clearpage
