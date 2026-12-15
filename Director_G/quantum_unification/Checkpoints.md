@@ -219,3 +219,9 @@ Neon's two replies to the Q10.1 measurement question came through different inte
 **Obstruction.** For common phase commands with no frequency-dependent compensation, an exact clock permits asymptotic return on the vacuum by slow rotation and rapid mixing. A bounded number of cumulative phases cannot pay the scalar for a continuum of common strengths. A fixed nonzero range of common clock dilation defeats even unrestricted phase commands on two common strengths at one signed strength.
 
 **Verification.** A fresh x86-64 PCP-OS census and a host endpoint join agree on 84 normalized six-root gate histories at six contacts. Seventeen altered records were rejected. A forward interval check on the host covers all strengths, with a deliberately reversed rotation as a control. No new Lean coverage is claimed in this checkpoint. Fifteen study PDFs use 219 distinct section inputs. The SHA-256 for Q11B is `78262e03371f5b88c881acf323c6ea1fcbd155429ad129d57ce6d08b6bda8f79`.
+
+## Disposition through Q11.B · 15 December 2026 UTC
+
+[Mathematical and physical assessment](review/Disposition.pdf) · [Reproduction](review/README.md)
+
+The clearest mathematical result to retain is the pair of distinct analytic matter preparations with a common future geometry. The leading physical test concerns the averaged gravitational wave. The new calculation in the assessment asks how much unobserved wave energy can erase a particular two-frequency prediction. The thresholds differ between full access and locally symmetry-invariant access. A prior interpolation formula failed an overlap check. The [exact comparison](review/check_charges.py) retains the failure. The effect uses a stipulated readout in one symmetry sector. The parent construction remains open.

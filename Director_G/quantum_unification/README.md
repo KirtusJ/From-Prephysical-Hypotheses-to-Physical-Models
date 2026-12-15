@@ -2,6 +2,8 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
+**[Mathematical and physical disposition through Q11.B, 12 pages](review/Disposition.pdf)** · [Sources and scope](review/README.md) · [Two thresholds in the presence of unread modes](review/check_charges.py)
+
 [Q1. Which probabilities survive a change of controls? (PDF)](output/pdf/Q1%20-%20Which%20probabilities%20survive%20a%20change%20of%20controls.pdf) · [Typesetting source](Foundations.tex)
 
 [Q2. How large must a classical record be? (PDF)](output/pdf/Q2%20-%20How%20large%20must%20a%20classical%20record%20be.pdf) · [Typesetting source](Records.tex)

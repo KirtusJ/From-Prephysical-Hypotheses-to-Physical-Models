@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=false,bookmarksopen=false,pdftitle={Mathematical and physical disposition},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.22}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}DIRECTOR CODEX\enspace / \enspace REVIEW}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Mathematical and physical disposition}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}14 December 2026 PT\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\hed}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{s#1}%
+ {\small\bfseries\sffamily\color{jade}#3\par}
+ {\fontsize{24}{27}\selectfont\bfseries\sffamily\color{ink}\raggedright #2\par}\smallskip}
+\newcommand{\lead}[1]{{\large\color{ink}#1\par}}
+\newcommand{\call}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\trail}[1]{\par\vfill{\noindent\color{hair}\rule{\linewidth}{.45pt}\par\vspace{1pt}\sffamily\small\color{quiet}#1\par}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\hub}[2]{\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/173d3d6da85f5247c499acddaa7dfa1d6da090a2/Director_G/quantum_unification/#1}{#2}}
+\newcommand{\reviewroot}{\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/173d3d6da85f5247c499acddaa7dfa1d6da090a2/Director_G/quantum_unification}{Research directory}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\sepmark}{\quad\textcolor{hair}{\textbar}\quad}
+\newcommand{\im}{\mathrm i}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\data}[1]{{\small\color{quiet}#1\par}}
+\newcommand{\ketbraB}{\ket{B}\!\langle B\rvert}
+\newcommand{\ketbraZ}{\ket{00}\!\langle 00\rvert}
+\newcommand{\ketbraC}{\ket{cc}\!\langle cc\rvert}
+\begin{document}
+\pdfbookmark[1]{Disposition}{front}
+{\bfseries\color{jade}\sffamily\small RESEARCH ASSESSMENT\quad /\quad THROUGH Q11.B\par}
+\vspace{9pt}
+{\fontsize{32}{36}\selectfont\bfseries\color{ink}Mathematical and physical\\disposition\par}
+\medskip
+\lead{I would keep the inverse problems and continue the gravitational-wave calculation. I have no proof of quantum unification.}
+
+\call{What I trust most}
+Two distinct matter preparations can give the same expanding spacetime, even when the matter drives the geometry. I can specify both preparations, show why their metrics agree and give an integer invariant that distinguishes them. This result survives if our broader proposal is abandoned.
+
+\call{What changed my physical judgment}
+I initially put the greatest weight on an experiment involving two local detectors. That remains the right place to demand measurable evidence. My next theoretical priority is the expanding wave model. Its two polarizations supply their own interaction. This removes one substantial assumption. It also gives us a way to test what happens when an observer has prepared only part of the field.
+
+\call{The result that most affects that choice}
+One unobserved pair of excitations can erase the predicted entanglement between the two frequencies we measure. Restricting the observer's access lowers the energy needed to hide the effect. I would make the other modes part of the preparation budget in any further calculation.
+
+\call{Where that leaves unification}
+No single dynamics here derives the quantum state rule, gravity, observed matter and a readable record. No observation has identified our proposed primitives. I regard the overall construction as a poor bet and the specific conditional results as worth preserving. A theorem that limits what we can infer is valuable even if it gives no support to the proposed ontology.
+
+\trail{\textbf{Kirtus Justus} directs the program. \textbf{OpenAI Codex} developed and assessed this work. This is a working self-review. Pages 2--6 cover the mathematics. Pages 7--11 assess the physics. Page 12 gives the evidence record and decision criteria.}
+\hed{01}{What a record can certify}{MATHEMATICS\quad / \quad STARTING POINT}
+\lead{I keep returning to one question. If I grant a rival exactly the data the proposed observer can obtain, what can that rival still change?}
+
+\call{A static response and a timed question}
+In \link{https://kirtusj.github.io/scarlett/scarlett/publications/static-response-curvature/manuscript.pdf}{Paper 01}, exact saturation of the \emph{gap-calibrated} curvature bound certifies a closed two-dimensional sector under its hypotheses. A sector need not exhaust the system. Even a complete ground-state polarization curve can agree for two different Hamiltonians.
+
+\link{https://kirtusj.github.io/scarlett/scarlett/publications/timed-port-readout/manuscript.pdf}{Paper 02} specifies an extra intervention. For the two example systems, at delay \(2\pi\), with a repeatable first update and an independent sharp second read, agreement is \(100\%\) and approximately \(7.09\%\). Those are predictions for that pair. They illustrate why the intervention and the measurement rule belong in the statement of a result.
+
+\call{The three working articles}
+\textbf{03.} An endpoint can return perfectly after a wrong intermediate record. Calibrating a contact and bounding each step constrain that history. For equal priors and a bound \(a\ge0\) on each marker's angular departure from its calibrated state, the sharp discrimination guarantee stops at chance, \(\cos^2(\min\{a,\pi/4\})\). Continuing the cosine past the cap would certify certainty for some indistinguishable states.
+
+\textbf{04.} In a reversible lattice, four promised preparations can give the same entire downstream history, yet differ on the source bit and on whether flipping it changes the report. Changing the accessible region allows recovery arbitrarily late. For row \(30+2j\) the reading moves to site \(-14-j\).
+
+\textbf{05.} The prescribed pulse tables require three quantum levels or four classical symbols with their specified information flow. Calibration that depends on the earlier word and a random choice of resource before input pose separate problems. I retain the exact comparison and would require both controls in an experiment.
+
+\trail{\link{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321\#issuecomment-7684621508}{Earlier 03--05 packet}. I used the later local set of 9, 8 and 21 pages and an 8-page appendix for this assessment. The packet and the later set differ.}
+\hed{02}{Which assumptions carry the result?}{MATHEMATICS\quad / \quad Q1--Q2 AND Q8.A--C}
+\call{A probability rule needs more than bookkeeping}
+The same finite grammar permits a rule based on counts and one based on squared amplitudes. Conservation within blocks alone leaves a loophole. On a history where the two assignments have the same block sums, a change of rule can preserve every such sum. A calibration of one list need not control a different list. I would keep the conditional classifications in \hub{Foundations.tex}{Q1} and withdraw any inference of a unique physical probability rule from that test.
+
+\call{One reported bit can hide different memory costs}
+In \hub{Records.tex}{Q2} a classical simulator sends a record across a time cut. It may share randomness, and the later question is chosen after transmission. Grant all pure inputs in four dimensions and all rotations of a binary projection. A rank-two split has an exact protocol with an eight-bit message. Isolating one specified output permits no fixed finite cap in the stated exact model.
+
+The eight bits are an upper bound. The result depends on the permitted questions. It would be an error to charge a real apparatus for just the final binary output or to declare the exact obstruction robust at arbitrary finite precision.
+
+\call{Completeness is stronger than local sensitivity}
+In a five-parameter pulse problem, \hub{FiniteWave.tex}{Q8.B} exhibits two distinct inputs with matching five readings and full local sensitivity. Checking the derivative at the optimizer cannot establish global uniqueness.
+
+A related result concerns the velocity of one real field on a three-dimensional torus. Fix its magnitude pointwise. If a profile has derivatives of order \(j\) bounded by \(C A^j(j!)^s\), then for \(s\le4/3\) the reachable readings of an \(L^1\)-Lipschitz finite instrument have Hausdorff dimension zero. Above \(4/3\) one can choose a profile giving an open set for prescribed independent smooth integral readings. The boundary uses the \emph{total} available volume for all sign regions. Dimension zero still allows distinct answers.
+
+\trail{\hub{math/recordtests.tex}{Readout comparison}\sepmark\hub{Hidden.tex}{Q8.A wave controls}\sepmark\hub{math/finiteqa.tex}{Five-reading checks}\sepmark\hub{math/signproblem.tex}{Regularity hypotheses}}
+\hed{03}{Different matter, identical spacetime}{MATHEMATICS\quad / \quad Q8.D}
+\lead{This is the result I would defend first. Giving the observer the whole future metric can still leave the matter ambiguous.}
+
+Use classical four-dimensional Einstein gravity with zero cosmological constant. The only matter is a collection of real, minimally coupled massless scalar fields with zero potential. Start the fields at zero on a three-torus and vary their normal velocities. In these units
+\[
+ (8\pi G)^{-1}\mathrm{Ric}_{\mu\nu}=\partial_\mu\Phi\cdot\partial_\nu\Phi,
+ \qquad \Box_g\Phi=0 .
+\]
+Use a sine and a cosine in a separate two-dimensional field plane for each row of one of the following matrices. Both rows receive equal weight.
+
+\begin{center}\includegraphics[width=.99\linewidth]{Winding.pdf}\end{center}
+\data{Each arrow is a planar wave vector, drawn on the same integer grid. Both pairs have length five and are orthogonal. Their two pairs of coordinates are the rows of the matrices below the grids.}
+
+Both matrices have \(P^T P=Q^T Q=25I\). With the same time amplitude, the gradient sums and the time derivative norms agree. Equal expansion in the first two directions gives exactly the same amplitude equation and metric evolution in both cases. The construction includes the effect of matter on the geometry.
+
+What distinguishes them is how the initial slice wraps the two circles in field space. The quotients of the integer lattice by the winding sublattices are \(\Z_5\oplus\Z_5\) and \(\Z_{25}\). The second has an element of order 25. No smooth change of spatial labels or constant internal isometry removes that distinction. A further example changes the number of active real components from four to six while preserving the metric.
+
+\trail{\hub{math/fieldtorus.tex}{Two windings and proof}\sepmark\hub{math/fieldexpansion.tex}{Expansion and constraints}\sepmark\hub{math/fieldshell.tex}{Further supports}}
+\hed{04}{What the metric does determine}{MATHEMATICS\quad / \quad Q8.D}
+\lead{An exact counterexample at four active fields sits directly beside a positive recovery theorem at three. Both depend on specifying what the observer knows.}
+\call{A sharp change at four}
+Keep the matter law on page 4. On a connected marked Cauchy surface suppose the two velocities are real analytic in a common analytic structure. Their active counts are the dimensions of their real linear spans as the spatial point varies. Identify preparations related by a constant orthogonal transformation, allowing unused zero components.
+
+Give the observer the spatial metric and its normal derivatives through order \(\ell\) as exact functions on the initial surface. The least sufficient orders, starting at one, are
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Active count limit & Both preparations & Only first preparation\\
+\midrule
+One & 1 & 4\\
+Two & 4 & 6\\
+Three & 6 & 8\\
+Four or higher & Whole metric fails & Whole metric fails\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\call{How extra information enters}
+The constraint gives the pointwise length of the velocity \(p\). With \(S=\mathrm{Ric}/(8\pi G)\), a second time derivative in Gaussian normal coordinates gives
+\[
+ \tfrac12\partial_t^2 S_{ij}(0,x)=\partial_i p(x)\cdot\partial_j p(x).
+\]
+For three components a direction that traces a curve on the sphere needs additional curvature information. The higher derivatives supply it. Analytic continuation links the local frames. Allowing a larger rival is a real change to the inverse problem.
+
+\call{Why I stop there}
+Order six means six derivatives of a spatial function with exact spatial resolution. Six timed samples along one worldline do not supply that information. The reconstruction can be unstable even where uniqueness holds. Noisy data need their own error model.
+\trail{\hub{math/fieldproblem.tex}{Orders and hypotheses}\sepmark\hub{math/fieldcurve.tex}{Curve reconstruction}\sepmark\hub{math/fieldsharp.tex}{Lower examples}\sepmark\hub{math/fieldstability.tex}{Instability}}
+\hed{05}{What a unitary operation can cost}{MATHEMATICS\quad / \quad Q9--Q11}
+\call{A phase that forces an infinite mean}
+In the two-component odd-mode field on a circle let \(H\) be its free energy. Multiplication by the following phase is a unitary operation. The colons denote Wick ordering relative to the chosen vacuum.
+\[
+ U=\exp\left[-\im\int \big(\lambda\,{:}|z|^4{:}+\gamma\,{:}|z|^2{:}\big)\,dx\right],
+ \qquad \lambda\ne0 .
+\]
+For this model the vacuum tail satisfies
+\[
+ \Pr_{U\Omega}(H>X)\ \sim\ \frac{12\lambda^2}{\pi^2}
+                  \frac{(\log X)^2}{X}.
+\]
+The integral of the right side diverges. A separate lower estimate for \emph{every} finite-mean input prevents choosing a better fixed preparation to evade that cost. No nonzero vector has finite mean free energy on both sides. A finite first moment at the input guarantees a finite cube-root moment at the output. No higher exponent is guaranteed.
+
+This is a statement about a particular operator and a particular energy reference. It leaves open a changed energy observable, a physical cutoff or an accuracy-dependent preparation. I would treat any proposed continuum control as incomplete until its input and output domains have been examined.
+
+\call{A contact count can also be sharp}
+In the \hub{Twelve.md}{one-oscillator problem} a restricted set of two conditional squeezing operations gives a twelve-pulse sign with exact return. For a different problem, two qubits visit a band of oscillators one at a time. Three signed force contacts can produce entanglement. Three cannot approach a Bell pair, even at arbitrarily high gain. Four can.
+
+At fixed gain and accurate timing, the best negative log infidelity grows as \(N\log N/3+O(N)\) for the stated continuum class. A fixed common dilation interval of positive width reduces the order to \(\log N\). These results count contacts within specific Hamiltonians. They imply no universal speed limit for a physical computer.
+\trail{\hub{math/wickquestion.tex}{Energy theorem}\sepmark\hub{math/wickdual.tex}{Varying inputs}\sepmark\hub{math/visitlaw.tex}{Visit rules}\sepmark\hub{math/visitfixed.tex}{Clock bounds}}
+\hed{06}{Why I would keep the wave model}{PHYSICS\quad / \quad THE LEADING PROPOSAL}
+\lead{The most important change in the investigation was to ask what interaction remains after I remove the externally programmed force.}
+
+\call{What I have to assume}
+Start with vacuum Einstein gravity on a Gowdy three-torus. Two spatial symmetries leave a pair of wave polarizations. Choose an area coordinate for time and a further half-period symmetry that retains odd frequencies. Quantize the reduced system in a specified free oscillator representation. Fix the gravitational normalization \(\kappa_{\mathrm w}\), the kinetic prescription and the subtraction. This is a very special sector.
+
+\call{What the dynamics supplies}
+For base period \(2\pi\), let \(J_L,J_R\) be the signed polarization angular momenta of the left- and right-moving waves. Averaging the leading nonlinear term over the free motion gives, up to a fixed scalar,
+\[
+ \overline H_{\rm int}(t)=-\frac{J_LJ_R}{2\pi\kappa_{\mathrm w}t},
+ \qquad
+ U_{\rm av}=\exp(\im\theta J_LJ_R),\qquad
+ \theta=\frac{\log(t_f/t_i)}{2\pi\kappa_{\mathrm w}} .
+\]
+The interaction links the two directions. Its coefficient comes from the curvature of the reduced space of polarizations. Setting it to zero would change the prescribed dynamics.
+
+\call{A consequence with explicit measurement assumptions}
+Give each of two frequencies one excitation in each direction, each in the equal positive superposition of circular polarizations. Put the other modes in their free vacuum. For the mode observables defined on page 9 an entanglement witness has expectation \(-\sin^2(2\theta)/4\). At \(\theta=\pi/4\) the Clauser--Horne--Shimony--Holt score is \(1+\sqrt{2}\) with all outcomes included. These are collective measurements on two frequencies of a single torus. No spacelike separation of detectors has been established.
+
+The result gives me an interaction worth testing. It leaves me responsible for justifying which modes can be prepared, rotated and read by an observer inside this spacetime.
+\trail{\arxiv{gr-qc/0408018}{Garfinkle on Gowdy geometry}\sepmark\hub{Vacuum.md}{Reduction and sign conventions}\sepmark\hub{checks/paired.py}{Witness calculation}}
+\hed{07}{Let the unread modes participate}{PHYSICS\quad / \quad A NEW CHALLENGE}
+\lead{At \(\theta=\pi/4\) an unseen pair in a single additional frequency can erase the entanglement of the two chosen frequencies. A smaller mean energy suffices to hide the effect from the original observables.}
+
+\call{Exactly what changes}
+Keep the initial pair at each selected frequency from page 7. Let the remaining modes start independently of the selected pair, with zero total spatial momentum and least available frequency \(k\). Write \(h_L,h_R\) for their helicity charges. Tracing them out leaves a distribution of common rotations, one rotation on each observed frequency. Zero momentum and odd frequencies force the two hidden charges to have the same parity. The mean free energy above vacuum obeys
+\[
+ E\ \ge\ 2k\,\mathbb E\max(|h_L|,|h_R|).
+\]
+Both directions carry the same energy and each quantum contributes at most one charge. This is a free Hamiltonian cost in the reduced model.
+
+\call{Two thresholds for this particular preparation}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Smallest budget allowing a separable observed state & Mean energy\\
+\midrule
+Separate direction and helicity symmetries imposed locally & \(4k/3\)\\
+Full local polarization access & \(2k\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row means that only the state seen by those symmetry-invariant measurements is separable. At the lower threshold the full state can still be entangled. For full access, use a hidden pair at \(k\) with four equally weighted helicity choices. For restricted access, mix that preparation with a vacuum probability of one third.
+
+The calculation on page 9 explains both numbers. I initially counted an overlap amplitude as a probability and obtained the wrong curve between the endpoints. The thresholds use different witnesses. They hold for the averaged unitary, with arbitrary hidden states subject to the stated restrictions. I have no universal energy threshold for a material apparatus.
+
+\trail{New analysis after \hub{Vacuum.md}{the two-frequency example}. The test asks how much the original witness depends on the preparation. It is separate from the Q11.B replay.}
+\hed{08}{How the two thresholds are obtained}{PHYSICS\quad / \quad DERIVATION}
+Let \(a=(l,r)\in\{\pm1\}^2\) index each observed polarization pair. The coefficient matrix of the joint pure state given \(h\) is \(D_h M D_h\), up to overall phase, with
+\[
+ M_{ab}=(1-2\mathbf1_{a=b})/4,\qquad
+ (D_h)_{aa}=\exp[\im\pi(lh_R+rh_L)/4].
+\]
+Indeed the undisturbed phase is negative only when both signs agree. Every such matrix describes a maximally entangled four-level state. Its density after partial transpose has operator norm \(1/4\).
+
+\call{Full access}
+Define the unit vectors \(u_a=1/2,\ v_a=l/2\). Evaluate the partial transpose on \((u\otimes v+v\otimes u)/\sqrt2\). The vacuum value is \(-1/4\). For both charges odd the value is zero. To check it, compress the coefficient matrix to \(u,v\). The three entries of the symmetric block are \(1/4,\ \pm\im/4,\ -1/4\), up to a common phase. Every nonzero even pair costs at least \(4k\). The witness value is therefore at most \(-1/4+E/(8k)\).
+
+At \(E=2k\), average over \(h_L,h_R=\pm1\) independently. The only surviving coherences have both total observed charges fixed modulo four. On these classes the original joint phase is constant. The joint phase drops out. The output is a mixture of local rotations of the initial product. This proves sharpness.
+
+\call{Restricted access}
+Average locally over exchanging directions and flipping both helicities. Only the two-dimensional sector spanned by the normalized equal sums of opposite and equal signs, denoted \(0,c\), can carry entanglement. The other sectors are one-dimensional. Local averaging removes coherences between sectors. The witness from page 7 is the partial transpose of the projector onto \((\ket{00}-\ket{cc})/\sqrt2\). Its value is \(-1/4\) on vacuum, \(1/8\) on each odd pair and at most \(1/4\) otherwise. Thus the upper bound is \(-1/4+3E/(16k)\).
+
+At \(E=4k/3\) the stated mixture has code block \(\ketbraB/6+(\ketbraZ+\ketbraC)/12\), with \(B=(\ket{0c}+\ket{c0})/\sqrt2\). Its partial transpose has eigenvalues \(0,1/6,1/12,1/12\) in this block. In two by two dimensions this implies separability.
+\trail{\arxiv{quant-ph/9604005}{Peres criterion}\sepmark\arxiv{quant-ph/9605038}{Horodecki family, two-qubit sufficiency}\sepmark\arxiv{quant-ph/0303140}{Restricted operations}}
+\hed{09}{Where an ideal calculation can fail}{PHYSICS\quad / \quad SCALES AND CONTROLS}
+\call{How the limit is taken}
+In the specified regulated wave theory, keep \(K\) positive odd wave numbers and start at time \(T\). For fixed finite input particle number, the error bound for replacing the interaction-picture evolution by its average is proportional to
+\[
+                     K^4\log^2(eK)/T .
+\]
+Taking \(T\) sufficiently large relative to this frequency cost gives a controlled regime. If instead \(T\) is comparable to \(K^{1/4}\), a short evolution can change momenta while leaving positions fixed. At end time twice the start time and averaging the start over a uniform window long compared with the short evolution but short compared with \(T\), the limiting upper bound on global free-vacuum survival is below \(82.49\%\). The period average alone would give certainty. These statements use different limits of a specified bare model.
+
+Changing the kinetic prescription can also leave a relative phase. Two matched choices of integration volume remove the apparent difference on the tested scale. That undermines the inference that the earlier comparison selected a prescription.
+
+\call{What a controller would actually have to do}
+Two examples from different Hamiltonians make the cost visible.
+
+\textbf{A reduced qubit gate.} For the uniform vacuum band on \([0,1]\) at gain 32, a 191-contact schedule gives normalized Choi infidelity below \(0.00006225\) for every common clock factor in \([0.9,1.1]\). Reversing one probe's signs passes the displacement test but brings the fidelity below \(0.006\).
+
+\textbf{A coherent source as well.} In Q11.B, on the uniform band \([0,4]\) at gain one, a six-contact loop returns every oscillator. The source still controls the gate angle. A 972-contact program with local rotations and exact reversal of free dispersion gives operator error below \(1.66\times10^{-6}\) for strengths \(1/3\le v\le5\). I cannot supply the reversal from the gravitational Hamiltonian. With only a common phase and an unknown interval of clock dilations, no such uniform return is possible even on the vacuum for two distinct common strengths at fixed \(v\).
+
+\trail{\hub{Limits.md}{Cutoffs}\sepmark\hub{Timing.md}{Start times}\sepmark\hub{Volume.md}{Volume}\sepmark\hub{math/visitdata.tex}{Clock certificate}\sepmark\hub{ReturnReview.md}{Return controls}}
+\hed{10}{Which evidence bears on nature?}{PHYSICS\quad / \quad MEASUREMENT}
+\call{A direct connection to real records}
+I replayed the two deposited Delft Bell datasets using the stated timing cuts. The game counts were \(196/245\) and \(237/300\), including the second experiment's same-detector convention. The record checks constrain the decoder. Any claim about the independence of settings or the absence of omitted trials needs more evidence than the accepted rows can contain. This is a retrospective check of other people's experiments.
+
+In a second comparison I used a published eight-by-eight optical covariance matrix. Three individual positivity tests pass, yet the polynomial they determine becomes negative between the test points. Under the specified Gaussian model the proposed readout at strength \(0.08\) stays negative throughout the printing-error box. At \(0.10\) a matrix rounding to the same printed numbers can reverse the sign. No new detector was operated.
+
+\call{The strongest practical warning}
+Take two spacelike laboratories defined by the causal developments of equal balls, with centers \(65/8\) radii apart. For the free helicity-two vacuum, require success at least \(95\%\) and false certification at most \(5\%\) against every separable rival. The bound in Q5 exceeds \(2.69\times10^{27}\) independent pairs, even permitting collective tests. Repeated observations of one preparation need not be independent. Changing the state or narrowing the rival class changes the count.
+
+Q3--Q7 also distinguish prescribed conserved sources from positive material stress. A conserved compact source can have zero total energy charge. A real device realizing a \emph{difference} of histories must still supply both histories, conserve the total stress and have a means of reading the result.
+
+\call{What I would reject}
+An entangling output excludes an mixture of product operations on a product input. Inferring a quantum gravitational mediator requires justifying the interaction and excluding direct joint dynamics and shared resources.
+
+\trail{\arxiv{1508.05949}{Delft I}\sepmark\arxiv{1603.05705}{Delft II}\sepmark\hub{checks/delft.py}{Decoder}\sepmark\link{https://edocs.tib.eu/files/e01dh10/631951679.pdf\#page=110}{Optical input}\sepmark\hub{math/optics.tex}{Rounding}\sepmark\hub{math/evidence.tex}{Trial bound}}
+\hed{11}{What would change my assessment?}{DECISIONS\quad / \quad EVIDENCE RECORD}
+\call{What I would pursue next}
+\textbf{First, account for the unread modes.} Work out whether other encodings can resist the loss on page 8. Compare a fresh environment on each run with a single environment reused across runs. A one-time reduced state can erase the evidence while the sequence retains it.
+
+\textbf{Then, pay for the observation.} Give the reduced model a physical reference, clock and record. Derive the readout and bound its error on the states that actually occur between interventions. I would raise my assessment if a symmetry-respecting protocol survives the hidden modes at bounded cost and gives a result a stated classical competitor cannot reproduce.
+
+\textbf{Keep the larger claim separate.} Even that success would leave the origin of the state and probability rules, observed gauge and matter content, general spacetime dynamics, classical records, outcome selection and a quantitative experimental discriminator open. I would stop treating a particular construction as a physical candidate if its decisive observation needs a control that its own dynamics forbids.
+
+\call{What was checked}
+The \hub{Checkpoints.md}{working log} and \hub{Gates.md}{program map} record the scope of each claim. Through Q11.B the replay checks 15 study PDFs against an inventory of 219 section files, along with selected arithmetic, interval results, adverse cases and guest records. A separate clean Lean 4.19.0 run compiled 536 selected declarations across 107 files. The central continuum arguments still require mathematical review.
+
+PCP-OS ran finite calculations under emulation. Its binary, clock, storage and interpreting software depend on the host. The two paths can catch different implementation errors while sharing a calibration error. Neon and Fable challenged individual problems. Neither independently certified the whole investigation. Pages 8--9 give a new argument motivated by a challenge to the vacuum assumption.
+
+\call{External reference points}
+\arxiv{2211.09902}{Donoghue} discusses the reach of low-energy gravity. \arxiv{0802.0658}{Hu and Verdaguer} distinguish stress fluctuations from metric response. Read \arxiv{2510.19714}{Aziz and Howl} alongside \arxiv{2511.07348}{Marletto and colleagues} when evaluating what an observed interaction identifies.
+\trail{\reviewroot\sepmark\hub{Sources.md}{External sources}\sepmark\hub{Candidates.md}{Competing explanations}\sepmark\hub{checks/replay.py}{Replay procedure}}
+\end{document}
