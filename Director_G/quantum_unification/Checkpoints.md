@@ -441,3 +441,15 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two identical 19-page builds. Four new Lean modules with 19 selected declarations bring the record to 1,378 in 240 files. Six separate guest applications include an independent [clock task](guest/q17/clocks/report.md). The [ray and parity checks](guest/q17/radial/report.md) compare fixed-point sums with rational expressions.
 
 **Limits.** Linearization at empty rings, prescribed trajectories in the quantum calculation, no quantum wall momentum or backreaction. [Higher static spectral weights](guest/q17/spectrum/report.md) depend on the return time.
+
+## Q17.G · 15 December 2026 UTC
+
+[Vacuum probabilities at finite resolution](VacuumProbability.md)
+
+**Question.** For a slope mismatch in Q17, how quickly can an ideal measurement of a finite set of output modes distinguish the two states?
+
+**Result.** The negative logarithm of the probability of vacuum in the first N outputs grows as a constant times log N, up to bounded error. The constant depends on the slope ratios. [One exact benchmark](guest/q17/single/report.md) rules out identifying a square truncation with the actual measurement.
+
+**Checks.** A fresh seventh PCP-OS execution agreed with the saved output. The host check uses exact fractions, tail bounds and 73 mutations. A separate NumPy comparison covers four slope pairs. No new formalization of the operator proof.
+
+**Limits.** Fixed comparisons, ideal readout, no interaction model or convergence rate uniform in the jump locations.

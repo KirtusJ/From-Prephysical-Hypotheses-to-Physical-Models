@@ -34,6 +34,8 @@ Gemini Desktop, the parent and guest Gemini interfaces and Claude Code Opus supp
 
 The [clock comparison](guest/q17/clocks/report.md) answers [an external review](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7748793272). One pure state lowers the entropy cost and improves on the mixture. Its grid minimum exceeds 0.19 but its continuous minimum is strictly between 0.189985316535 and 0.189985316536. The report distinguishes interval enclosures from the proposed analytic bounds on resources. These bounds do not enter Q17.
 
+The later [Q17.G analysis](VacuumProbability.md) gives a finite measurement for the case of a slope jump. The [first-mode test](guest/q17/single/report.md) adds a seventh application to the common replay.
+
 ## Reproduction
 
 From this directory, run the following with Python 3.11 or later and python-flint 0.9.0.
