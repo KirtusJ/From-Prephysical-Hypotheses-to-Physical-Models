@@ -1,0 +1,25 @@
+\section{Which mass filters fit a time interval?}\label{sec:filters}
+
+For $t>0$ let $\mathcal B_t$ consist of Fourier transforms of even smooth functions supported compactly in $(-t,t)$, evaluated at $m\ge0$. Their closure in $L^2(\mu)$ defines the orthogonal projection $P_t$. A real subscript on $\mathcal B_t$ will mean the transforms of real even functions. We also allow $t=\infty$, for which $P_\infty=I$. In fact the transforms are dense in the restrictions of even Schwartz functions and those are dense in $L^2(\mu)$.
+
+For $b\in\mathcal B_t$ real, define a real Schwartz representative $f_b$ of $b h_f$ by
+\begin{equation}\label{eq:rep}
+   \widehat f_b(p)=\zeta(p^2)b\big(\sqrt{p^2}\big)\widehat f(p),
+   \qquad p^2=(p^0)^2-|\pp|^2 ,
+\end{equation}
+where $\zeta=1$ for nonnegative argument and vanishes below $-1$. The even function gives an entire function of $p^2$, smooth at zero with polynomially bounded derivatives after the cutoff. This test is generally spread over all times. For other multipliers smooth in $m^2$ with compact support one may use any smooth extension to negative arguments and the same cutoff.
+
+\begin{lemma}\label{lem:time}
+Suppose \eqref{eq:ward} holds up to separation $T$. If $f$ is compact and $d(\alpha,f)+t<T$, it holds with $f_b$ as first insertion and arbitrary Schwartz $g$. For $T=\infty$ no restriction on the support in time of either Schwartz insertion is needed.
+\end{lemma}
+\begin{proof}
+For the finite case fix a compact smooth even spatial momentum cutoff $\chi_0(\pp/K)$ equal to one near zero. At each finite $K$ multiply \eqref{eq:rep} by this cutoff and then make a second representative by dropping $\zeta$. The second is still Schwartz. At fixed $\pp$ the entire multiplier in the frequency $z$ is an integral of
+\[
+    \cos\big(a\sqrt{z^2-|\pp|^2}\big),\qquad |a|\le t.
+\]
+Since $|\Imag\sqrt{z^2-|\pp|^2}|^2\le |\Imag z|^2+|\pp|^2$, its modulus is bounded by $\exp(t|\pp|)\exp(t|\Imag z|)$. The first factor is harmless at fixed cutoff. By the Paley--Wiener--Schwartz theorem \cite{PW}, its inverse transform in time has support in $[-t,t]$. Consequently the second representative is supported within $t$ of the original time support of $f$. The identity holds there by Lemma~\ref{lem:extend}.
+
+At fixed $K$ the two representatives coincide on all positive shells. The same lemma therefore gives the identity for the first one. Only on that side do we take $K\to\infty$, obtaining \eqref{eq:rep} in the Schwartz topology. The full-time version follows by compact truncation.
+\end{proof}
+
+The spatial momentum cutoff cannot be removed indiscriminately in the second representative. The argument also explains why a charge required to work for just one instant is a substantially different assumption.

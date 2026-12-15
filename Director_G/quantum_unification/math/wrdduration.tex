@@ -1,0 +1,42 @@
+\section{Action on the field}\label{sec:duration}
+
+The projection was chosen to reproduce a commutator, which has better mass analyticity than either frequency part on its own. Let
+\[
+ u_m(x)=\int\frac{\dd^3\pp}{(2\pi)^3}
+   \int\dd s\,\dd^3\mathbf y\,
+   f(s,\mathbf y)\ee^{\im\pp\cdot(\mathbf x-\mathbf y)}
+   \frac{\sin(\omega_m(\pp)(x^0-s))}{\omega_m(\pp)} .
+\]
+Thus $[\phi_m(x),\phi(f)]=-\im u_m(x)$. The sign follows from $[\pi_m,\phi]$ at equal times.
+
+\begin{lemma}\label{lem:pj}
+For compact $f$ and $x^0$ with $\max_{s\in\supp_t f}|x^0-s|<T$, the functions $m\mapsto u_m(x)$, their spacetime derivatives and their products with $m^2$ belong to $\mathcal B_T$.
+\end{lemma}
+\begin{proof}
+The inverse Fourier transform in $m\in\RR$ is the corresponding massless causal solution in one extra spatial variable $y$ with test source $f(x)\delta(y)$. This follows by taking the Fourier transform of the wave propagator in $y$. Finite propagation gives support in $|y|\le\max|x^0-s|$. On the real mass axis the functions are even and smooth at zero because the full sine quotient and its time derivatives are smooth in $m^2+|\pp|^2$. For $|m|\ge1$ the two frequency parts are individually rapidly decreasing after integration against $f$. Differentiation introduces powers of momenta and denominators bounded away from zero there. This gives Schwartz bounds in $m$, locally uniformly in $x$, also for derivatives. The inverse transform is therefore smooth with compact support in the required interval.
+\end{proof}
+
+For $x^0$ in the time support of a permitted $\alpha$, the kernel $K$ thus reproduces $u$, its derivatives and $m^2 u$. Commuting \eqref{eq:density} with $\phi(f)$, the two mass terms contract as
+\[
+ \tfrac12\{m^2(Pu)(m)+[P(n^2u_n)](m)\}=m^2u_m .
+\]
+All identities are in $L^2(\mu)$. Smear the remaining field against test vectors, or pass from the simple kernels using the estimates above. There is no need for a common pointwise representative at all $x$.
+
+The commutator $[\phi(f),D_T(x)]$ consequently equals
+\[
+ \im\int\big(\pi_m\dr_0u_m+
+       \nabla\phi_m\cdot\nabla u_m+m^2\phi_m u_m\big)(x)\,\dd\mu(m).
+\]
+Spatial integration is over the causal support of $u$ during the time average. After integration by parts the last two terms give $-\dot\pi_m u_m$ because $\dot\pi_m=(\nabla^2-m^2)\phi_m$. The integral of $\pi_m\dot u_m-\dot\pi_m u_m$ is the conserved symplectic pairing of two free solutions of the same mass. For an insertion at time $s$ the sine propagator has zero displacement and unit initial derivative there. Evaluation at $s$ and integration over the insertion show that the pairing gives the smeared time derivative of the field. With the factor $\im$ this is $[\phi(f),H]$. The integral of $\alpha$ is one. Taking the matrix element with $\phi(g)\Omega$ proves \eqref{eq:ward}.
+
+Only the commutator has been integrated over space. In particular the proof never treats an unsmeared infinite spatial integral of $D_T$ as a Hilbert space operator. When $T=\infty$ and the count condition holds, the kernel is the identity on a discrete mass space. If $w_a$ is the mass weight at $m_a$, the normalized free fields are $\sqrt{w_a}\phi_{m_a}$. Formula~\eqref{eq:density} is the sum of their ordinary free densities, with unit coefficients. Their full stress tensors converge by the same energy bounds and are conserved distributionally. This proves the sufficiency statements in Theorems~\ref{thm:main} and~\ref{thm:horizon}.
+
+\subsection{What conservation adds}
+\begin{prop}\label{prop:conserved}
+Suppose $\dr_0D+\sum_{j=1}^3\dr_j J_j=0$ with currents relatively local to $\phi$, as distributions in the mixed matrix elements. If Definition~\ref{def:ward} holds for any $T>0$, it holds for $T=\infty$.
+\end{prop}
+\begin{proof}
+The difference between two time profiles of unit integral is the derivative of a compact smooth function. Integrate by parts against that function and use the continuity equation. The difference of the two charge commutators is now supported where the spatial cutoff has a derivative. For compact $f$ this region is spacelike to $\supp f$ at all times in the compact primitive when $R$ is large. Relative locality makes the difference zero. The limit is therefore independent of the profile. Decompose an arbitrary compact $f$ into a finite sum of tests each supported on a time interval shorter than $T/2$. For each summand choose a time profile supported sufficiently close to that interval. Apply \eqref{eq:ward} and use the independence just proved to replace the profiles by one common profile. Summing proves the assertion.
+\end{proof}
+
+In particular the finite-duration constructions on a mass continuum necessarily fail at least one condition of Proposition~\ref{prop:conserved}. This limitation follows from the current identity for all admissible insertions, irrespective of the particular projected tensor used here.

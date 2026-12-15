@@ -1,0 +1,106 @@
+\section{A test for completeness and the large-mass count}\label{sec:complete}
+
+In the absence of a polynomially counted discrete spectrum, the duration criterion reduces to whether the mass tests are dense. In the nondense case the leading trace at large mass does not depend on smoothness of the spectrum. This is a limit at \emph{fixed duration}. Section~\ref{sec:asymptotic} considers the other limit.
+
+The underlying approximation question is related to the exponential type of a measure \cite{Pol} and to the theory of majorants for entire functions in weighted approximation \cite[Section 3]{MP}. We give a direct proof for the even test space with a tempered, possibly infinite measure. We do not assume a bound on the norm of evaluation on the real line.
+
+\begin{theorem}\label{thm:complete}
+Fix $0<T<\infty$. If $P_T\ne I$, then
+\begin{equation}\label{eq:complete}
+            \lim_{M\to\infty}\frac{N_T(M)}{M}=\frac{T}{\pi}.
+\end{equation}
+Consequently if $N_\infty$ is not polynomially bounded, a generalized free scalar admits a regular density up to separation $T$ if and only if there is a nonzero real $h\in L^2(\mu)$ with
+\[
+      \int h(m)b(m)\dd\mu(m)=0\qquad (b\in\mathcal B_T).
+\]
+\end{theorem}
+
+\subsection{Uniform control of entire functions}
+Fix such an $h$. Choose a real $b_0\in\mathcal B_T$ such that $b_0h\,\dd\mu$ is a nonzero finite signed measure. It suffices to choose $b_0$ positive on a bounded interval where $h$ has positive norm. For $\Imag z>0$ define
+\[
+       G_b(z)=\int\frac{z\,b(m)h(m)}{m^2-z^2}\,\dd\mu(m).
+\]
+This is the Cauchy transform with kernel $1/(u-z)$ of the even extension of $b h\,\dd\mu$ with half weight on each copy. Write $G_0=G_{b_0}$. For each complex $b\in\mathcal B_T$,
+\begin{equation}\label{eq:cauchy}
+       b(z)G_0(z)=b_0(z)G_b(z).
+\end{equation}
+Indeed
+\[
+       m\longmapsto\frac{b(m)b_0(z)-b_0(m)b(z)}{m^2-z^2}
+\]
+belongs to $\mathcal B_T$ by evenness, removability and Paley--Wiener. Pair it with $h$. This particular divided difference preserves rapid decrease for arbitrary tempered $\mu$.
+
+We have $|G_b(z)|\le\norm b_{L^2(\mu)}\norm h_{L^2(\mu)}/\Imag z$. Also $G_0$ is not identically zero, since the Poisson transform determines a finite real measure. In particular no nonzero test has zero $L^2(\mu)$ norm, by \eqref{eq:cauchy}. Write $G_0=D_+-D_-$ for the transforms of the two positive parts of its measure. Their imaginary parts are nonnegative. Then
+\[
+       H(z)=\frac{G_0(z)}{2(\im+D_+(z))(\im+D_-(z))}
+\]
+is analytic with $|H|\le1$ and $|H|\le |G_0|$.
+
+Choose $a>0$ with $H(\im a)\ne0$. For $0<y<a/2$,
+\begin{equation}\label{eq:logcontrol}
+   \int_{\RR}\frac{-\log|H(x+\im y)|}{1+x^2}\dd x\le C_a .
+\end{equation}
+Map the disk onto $\Imag z>y$ taking zero to $\im a$. Jensen's formula bounds circular averages of the nonnegative function $-\log|H|$ by $-\log|H(\im a)|$. Fatou's lemma gives the boundary estimate with Poisson weight $(a-y)/(\pi(x^2+(a-y)^2))$, uniformly comparable to $(1+x^2)^{-1}$.
+
+Write $\log^+ u=\max(0,\log u)$, with value zero at zero. Apply \eqref{eq:cauchy} for $\norm b_{L^2(\mu)}=1$. In the strip $0<y<a/2$ the function $\log^+|b(x+\im y)|$ is bounded by
+\[
+       C+\log^+(1/y)-\log|H(x+\im y)| .
+\]
+The same majorant with $|y|$ works below the axis by conjugation. Average on disks of radius $a/4$ centered on the real line. Subharmonicity, \eqref{eq:logcontrol} and local comparability of the weight give a single nonnegative majorant $W$ satisfying
+\[
+    \log^+|b(x)|\le W(x),\qquad
+          \int_{\RR} W(x)\,\frac{\dd x}{1+x^2}<\infty .
+\]
+Here $W$ can be the disk average of the displayed majorant. The contribution of $\log^+(1/|y|)$ is integrable.
+
+The function $b(z)\ee^{\im Tz}$ is bounded on the upper half-plane for each $b$ separately. Applying Poisson majorization to the positive part of its logarithm gives
+\[
+   \log|b(x+\im y)|\le T|y|+(P_{|y|}*W)(x),\qquad
+   P_v(u)=\frac{v}{\pi(u^2+v^2)} ,
+\]
+for $y\ne0$, using conjugation below. We obtain the uniform estimate, for every fixed $A>0$,
+\begin{equation}\label{eq:majorant}
+       \log|b(z)|\le T|\Imag z|+o(M),\qquad |z|\le AM .
+\end{equation}
+In fact average on a disk of radius $\eta M$ about $z$, $0<\eta<1$. The first term costs at most $T|\Imag z|+T\eta M$. For $|u|\le 2(A+1)M$ the contribution of $W(u)$ is bounded by $C/(\eta M)$ times its integral there, using the unit integral of the Poisson kernel at each height. This integral of $W$ is $o(M^2)$ by dominated convergence with the given weight. The exterior part costs at most $C_A M\int_{|u|>2(A+1)M} W(u)u^{-2}\dd u=o(M)$. Apply the submean inequality and let $\eta$ tend to zero after the large-$M$ limit. The same argument on a fixed disk gives a uniform bound on each compact set.
+
+\subsection{Upper and lower estimates}
+\begin{proof}[Proof of Theorem~\ref{thm:complete}]
+Fix $0<\delta<T$ and $0<\eta<1$. In a finite real orthonormal span impose zeros at
+\[
+ x_k=\frac{k\pi}{T+\delta},\qquad
+     0\le k\le (T+\delta)(1+\eta)M/\pi .
+\]
+Evenness supplies the negative nodes. At a point $x\in[0,M]$ apply Jensen's formula on a circle of radius $r=\eta M$ about $x$ to any surviving unit combination $b$. If $b(x)=0$ no estimate is needed. Otherwise the number of zeros in the disk of radius $s\le r$ is at least $2s(T+\delta)/\pi-2$. Consequently
+\begin{align}
+ \log|b(x)|
+ &\le \frac1{2\pi}\int_0^{2\pi}
+       \log|b(x+r\ee^{\im\theta})|\dd\theta
+          -2r(T+\delta)/\pi + O(\log r)\\
+ &\le -2\delta r/\pi+o(M),
+\end{align}
+using \eqref{eq:majorant} and the angular mean of $|\sin\theta|$. The zero estimate was integrated with weight $\dd s/s$ from one to $r$. For an orthonormal basis of the remaining subspace, the sum of squared values at $x$ is the squared evaluation norm. Thus its contribution to the band trace is exponentially small times $\mu([0,M])$, which tends to zero by temperateness. Restoring the omitted directions adds at most the number of imposed conditions, so
+\[
+     \limsup N_T(M)/M\le (T+\delta)(1+\eta)/\pi .
+\]
+
+For a lower bound set $a=T-\delta$, $n=\lfloor M\rfloor$ and take an even nonnegative smooth time test of integral one supported compactly in $(-\delta/2,\delta/2)$. Denote its transform by $g$. Write
+\[
+   w(x)=\frac{\sin(ax)}{ax}\,g(x/M)^n,\quad
+   y_k=k\pi/a,\quad
+   b_k(x)=w(x-y_k)+w(x+y_k),\quad
+   1\le k\le a(1-\eta)M/\pi .
+\]
+For large $M$ these are in $\mathcal B_T$. The inverse transform of the sine quotient is supported on $[-a,a]$, convolving with the other factors smooths it, and their total additional width is at most $\delta/2$ on either side. The values at the positive nodes $y_j$ form the identity matrix. In particular, by \eqref{eq:majorant}, for $b=\sum c_k b_k$ of unit norm,
+\[
+              \max_k |c_k|\le \exp(o(M)).
+\]
+
+For $x>M$ both shifted arguments of $g$ have modulus at least $\eta$. On that set $|g|$ is bounded by a constant $q_\eta<1$, by strictness in the triangle inequality off zero and decay at infinity. Reserve one factor of $g$ for integrability. Its squared integral against $\mu$ after the shift and scaling is at most a polynomial in $M$, by rapid decay beyond $2M$ and polynomial mass growth. The remaining factors contribute at most $q_\eta^{n-1}$ in modulus. This proves exponentially small $L^2(\mu)$ norm outside the band for \emph{every} unit combination. Orthonormalizing and summing now gives
+\[
+          \liminf N_T(M)/M\ge (T-\delta)(1-\eta)/\pi .
+\]
+Let $\delta,\eta$ tend to zero. The final assertion follows from Theorem~\ref{thm:horizon}, since $P_T=I$ gives $N_T=N_\infty$.
+\end{proof}
+
+The proof gives no uniform rate over measures or as $T$ varies. In particular a projection with just one missing direction already satisfies \eqref{eq:complete}. A complete system on a discrete spectrum can have a different count, set entirely by the number of distinct masses in the interval.

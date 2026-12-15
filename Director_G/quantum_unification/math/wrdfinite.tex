@@ -1,0 +1,36 @@
+\section{Variance estimates for a finite family}\label{sec:finite}
+
+First suppose that \eqref{eq:ward} holds for all compact tests without a restriction on duration. An individual bounded interval containing $n$ points of the support admits $n$ disjoint real smooth mass filters of nonzero norm, each supported in a slightly enlarged interval. For a mass at zero use a smooth cutoff in $m^2$ that is nonzero at zero. With the same mass multiplier in both slots, normalize each pair of filtered vectors $u_i,v_i$ from the preceding section to unit norm. Translation preserves their norms. Write
+\[
+ r_i=\inner{u_i}{v_i},\qquad
+ D_i=\im\inner{u_i}{H v_i},\qquad
+ X_i=C(f_i,g_i),
+\]
+where the tests include the filters and the normalization. The $r_i$ are real by spacelike separation on each shell. By \eqref{eq:wick}, $X_i$ are mutually orthogonal and $\norm{X_i}^2=1+r_i^2$.
+
+\begin{prop}\label{prop:bessel}
+For the fixed energy test enclosing this family,
+\[
+ 4\operatorname{Var}_\Omega D(q)
+    \ \ge\ \sum_{i=1}^n\frac{D_i^2}{1+r_i^2}.
+\]
+\end{prop}
+\begin{proof}
+Equation~\eqref{eq:reduce} gives $D_i=2\Imag\inner{Q\Omega}{X_i}$. Apply Bessel's inequality in the underlying real Hilbert space to $\im Q\Omega$ and the orthogonal vectors $X_i$. The density has zero vacuum expectation.
+\end{proof}
+
+If the filters are supported in $[0,2M]$ with the scaled tests of Section~\ref{sec:lower}, $D_i\ge M d_*/B$. Since $|r_i|\le1$, each additional disjoint filter costs at least $M^2 d_*^2/(8B^2)$ in the variance of $D(q_M)$. This includes atoms of arbitrarily small weight. Their normalization may require large tests. Accordingly this is a bound from an exact identity on all tests, with no bound on the preparation effort.
+
+\subsection{Finite departures from Wick factorization}
+
+Here is a version that distinguishes errors in the translation estimate from errors in the fourth moments. For $n$ prescribed pairs let $Y_i=C(g_i,f_i)$. Suppose the reduced equality \eqref{eq:reduce} holds with complex additive errors $e_i$, and $D_i$ are real with $D_i\ge a>0$. Assume
+\[
+ \Big\|\sum_i X_i\Big\|^2,\quad\Big\|\sum_i Y_i\Big\|^2
+ \ \le\ 2n+E,\qquad E\ge0 .
+\]
+Summing the equations and using Cauchy--Schwarz gives
+\begin{equation}\label{eq:robust}
+ \operatorname{Var}_\Omega D(q)
+ \ \ge\ \frac{\big(na-\sum_i|e_i|\big)_+^2}{4(2n+E)} .
+\end{equation}
+With exact reductions and bounded variance the excess in at least one of these collective fourth moments must grow at least quadratically, if arbitrarily many such pairs exist. An estimate on the individual norms alone does not control the sum. Moreover an arbitrary interacting theory need not admit \eqref{eq:reduce}. In particular, errors in replacing the two nonlocal filters by wedge-local tests must be included in $e_i$. The estimate gives no independent calibration of such errors.

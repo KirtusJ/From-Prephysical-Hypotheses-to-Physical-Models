@@ -1,0 +1,68 @@
+\clearpage
+\section{Dependence on the observation period}\label{sec:rate}
+
+\subsection{A lower bound for any absolutely continuous component}
+Suppose $\mu$ has a density $\rho$ on its absolutely continuous part and this part is nonzero. Fix $L>0$ and a measurable $E\subset[0,L]$ of positive length on which $\rho\ge\kappa_0>0$, removing any null support of the singular part. Define a contraction $J:L^2(\mu)\to L^2[0,L]$ by $Jb=1_E\sqrt{\rho}\, b$. Choose an even smooth time test $\beta$ supported in $(-a,a)$ with $\widehat\beta\ge c_1>0$ on $[0,L]$. A nonnegative bump concentrated near zero suffices. Set
+\[
+ e_k(m)=\sqrt{2/L}\cos(k\pi m/L),\qquad b_k=e_k\widehat\beta,\quad k=1,\ldots,n .
+\]
+Use $e_k$ on the entire mass axis for this product. The $e_k$ are orthonormal on $[0,L]$ for Lebesgue measure. For $n\pi/L+a<t$ we have $P_t b_k=b_k$ by shifting the time test. Also $\norm{b_k}_{L^2(\mu)}^2\le C$ independently of $k$.
+
+For even $n$, $\sum_{k=1}^n\cos^2(k x)\ge 7n/64$ uniformly in $x$. Indeed $\cos^2 x+\cos^2(2x)=y+(2y-1)^2\ge 7/16$ with $y=\cos^2 x$. Pair $k$ with $2k$ for $k\le n/2$, counting each summand at most twice. Hence
+\begin{align}
+ c_2 n&\le\sum_{k=1}^n\inner{e_k}{J b_k}
+       =\sum_{k=1}^n\inner{P_t J^*e_k}{b_k}
+       \le\sqrt{N_t(L)}\sqrt{C n},\\
+ c_2&=\frac{7 c_1\sqrt{\kappa_0}|E|}{32 L}.
+\end{align}
+The last inequality uses $J=J E_L$. Taking $n$ proportional to $t$ gives $N_t(L)\ge c_3 t$ for all large $t$. Set $t=T/2$ and $M=L$ in \eqref{eq:major}. This proves the third assertion of Theorem~\ref{thm:main} for one fixed $q_L$. The lower bound needs no upper density bound, no mass gap and no absence of a singular part.
+
+\subsection{An upper bound for densities between powers}
+For the converse estimate suppose $\dd\mu=w(m)\dd m$ and, with constants $c,C>0$ and $a,p\ge0$,
+\begin{equation}\label{eq:powers}
+ c\,m^a(1+m)^{-a-p}\le w(m)\le C\,m^a(1+m)^p,\qquad m>0 ,
+\end{equation}
+almost everywhere. This includes constant density in squared mass. For $T\ge1$ we show
+\begin{equation}\label{eq:eval}
+ |b(m)|^2\le C' T\, (m+T^{-1})^{-a}(1+m)^{a+p}\norm{b}_{L^2(\mu)}^2,
+   \qquad b\in\mathcal B_T .
+\end{equation}
+
+Extend evenly to the real line. Set $v_T(x)=(|x|+T^{-1})^a(1+|x|)^{-a-p}$. Choose a Schwartz kernel $k$ with Fourier transform one on $[-1,1]$. Reproduction by convolution with $T k(T\,\cdot\,)$ and Cauchy--Schwarz give
+\[
+ |b(x)|^2\le \frac{C_4 T}{v_T(x)}\int_{\RR} |b(y)|^2 v_T(y)\,\dd y .
+\]
+Indeed $v_T(x)/v_T(y)\le(1+T|x-y|)^{2a+p}$ by the triangle inequality. Integrating this estimate against $v_T(x)$ on $|x|\le\eps/T$ costs at most $2C_4\eps$ times the full integral. Take $\eps$ small enough to absorb this part. Elsewhere $v_T$ is bounded by a constant times $w(|x|)$ uniformly in $T$ by \eqref{eq:powers}. This proves \eqref{eq:eval}.
+
+For each finite orthonormal family, applying \eqref{eq:eval} to all unit combinations bounds the sum of squared point values by the same evaluation constant. Integrating and using the upper bound in \eqref{eq:powers} gives
+\[
+   N_T(M)\le C_5 T(1+M)^{1+a+2p}.
+\]
+Here $(m+T^{-1})^{-a}m^a\le1$ controls the origin. Smaller $T$ follow by monotonicity of the projection ranges. Section~\ref{sec:kernel} supplies a regular density for each $T$ and \eqref{eq:upper} gives
+\[
+     \operatorname{Var}_\Omega D_T(q)\le C_q T,\qquad T\ge1 ,
+\]
+for every fixed Schwartz test $q$. Together with the lower bound this proves sharp order for the indicated fixed test throughout the class \eqref{eq:powers}. The constants are not asserted to be optimal. In particular this is a statement about the duration of an exact identity. It is not a rate for a finite sample estimator.
+
+\subsection{Adding a singular mass law}
+The linear upper bound persists after adding any positive tempered mass measure, including infinitely many atoms in bounded intervals. This assertion compares finite durations. For the sum measure $\mu$ it is enough that the lower bound in \eqref{eq:powers} holds on the absolutely continuous part. Pointwise evaluation integrated directly against the extra measure could lose powers of $T$ near zero, so we use a finite rank approximation.
+
+For a finite orthonormal family $(b_i)$ from $\mathcal B_T$ in the enlarged norm put $\mathbf b(x)=(b_i(x))_i$. The proof of \eqref{eq:eval} needed only the lower density bound. It gives
+\[
+     |\mathbf b(x)|\le C T^{(1+a)/2}(1+|x|)^{(a+p)/2}.
+\]
+Take a Schwartz $k$ whose Fourier transform is compactly supported and one on $[-1,1]$. For any fixed integer $l$, its derivatives satisfy
+\[
+  |k^{(j)}(u)|\le C_l D^j(1+|u|)^{-l}\quad(j\ge0)
+\]
+for some $D$. This follows by integrating by parts $l$ times in the inverse transform, absorbing the polynomial in $j$ by a larger exponential. Reproduce $\mathbf b$ by convolution as before. Differentiation of the kernel gives, on $[0,M]$,
+\[
+  |\mathbf b^{(j)}(x)|\le C (D T)^j T^{(1+a)/2}(1+M)^{(a+p)/2},
+\]
+taking $l$ sufficiently large. Constants are independent of the family.
+
+The Taylor polynomial at zero of degree $j-1$ takes values in a subspace of dimension at most $j$. For $j=\lceil C_6 T(1+M)\rceil$ with $C_6$ sufficiently large, the uniform vector error is at most $C T^{(1+a)/2}(1+M)^{(a+p)/2} 2^{-j}$ by $j!\ge(j/\mathrm e)^j$. On this subspace the integral of the squared projected length of $\mathbf b$ on $[0,M]$ is at most $j$, by orthonormality on the full axis. The complementary integral is bounded by the squared error times $\mu([0,M])$. This is uniformly bounded by temperateness. Thus
+\begin{equation}\label{eq:singular}
+       N_T(M)\le C_7 T(1+M),\qquad T\ge1 .
+\end{equation}
+Inserting this in \eqref{eq:upper} gives the claimed upper bound. The lower bound from the absolutely continuous part continues to apply. This argument permits large additional spectral weights without counting the same accessible directions twice.

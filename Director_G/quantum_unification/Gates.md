@@ -123,3 +123,7 @@ The [expanding geometry](Radiation.md) connects P3, P8, P10 and P11. With canoni
 ### Q15.B
 
 The [linear response](Spectral.md) at P3 and P8 need not identify the source of the logarithm if the mediating fields are unknown. At P11, positive energy and causal exchange pass for the constructed classical response. The Gaussian quantum realization fails a separate [local compactness test](math/spcobservable.tex). A positive discontinuity alone is insufficient for stability. The computation uses externally prescribed probes in a flat vacuum. Extending it to the [radiation background](Radiation.md), coupling the sources back to the fields and recovering a quantum dynamics of geometry are open.
+
+### Q15.C
+
+At P7, conservation of a field with the stress covariance does not imply that its energy generates time translations. A [Gaussian tensor with that covariance](math/wrdgravity.tex) fails the translation test on its own trace at unrestricted separations. At P10 the [finite-separation condition](math/wrdcharge.tex) is sensitive to arbitrarily small changes at high mass. For P8 and P11 the [matched probes](math/wrdgravity.tex) fix neither this condition nor the higher correlations of the source. The result presupposes local observables and a fixed geometry. It supplies no evolution law for the geometry.

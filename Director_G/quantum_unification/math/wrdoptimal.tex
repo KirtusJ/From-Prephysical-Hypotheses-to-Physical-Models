@@ -1,0 +1,48 @@
+\section{Realizations with additional spatial coordinates}\label{sec:optimal}
+
+The projected kernel construction gives existence without extra coordinates. Two higher-dimensional realizations provide independent checks and identify a restriction on interpreting the generator.
+
+\subsection{One transverse coordinate}
+Let $\Phi(x,y)$ be a free field of mass $m_0>0$ in $4+1$ dimensions and put $\phi(x)=\Phi(x,0)$. This restriction exists as a smeared field because decay in the total energy controls transverse momentum. Writing $s=m_0^2+p_y^2$, integration over $p_y$ gives
+\[
+       \frac{1_{s>m_0^2}\,\dd s}{2\pi\sqrt{s-m_0^2}}.
+\]
+Let $\eta$ be real smooth compact and equal to one on $[-1,1]$. Integrate the bulk normal-ordered canonical energy in $y$ with weight $\eta(y/R)$ to define a four-dimensional density. It is relatively local to the boundary field. For separations less than $R$, finite propagation puts the commutator entirely within $|y|<R$, so this density has the required charge property. At greater separations energy flow in the transverse direction can no longer be omitted.
+
+For a fixed nonzero compact real test $q$ write $P=(\pp,p_y)$, $K=(\kk,k_y)$, $E_P=\sqrt{m_0^2+|P|^2}$, and similarly for $E_K$. Define $F(v)$ by setting $k_y=v-p_y$ in
+\[
+ \frac{1}{8(2\pi)^8}\int
+ \frac{(E_P E_K+P\cdot K-m_0^2)^2}{E_P E_K}\,
+ |\widehat q(E_P+E_K,\pp+\kk)|^2\,\dd^3\pp\,\dd^3\kk\,\dd p_y .
+\]
+The two-creation contribution to the variance is the entire answer. It is
+\begin{equation}\label{eq:bulk}
+ R\int |\widehat\eta(u)|^2 F(u/R)\,\dd u
+   =2\pi R\norm\eta_2^2 F(0)+O(R^{-1}).
+\end{equation}
+Indeed $u=R(p_y+k_y)$ absorbs one of the two factors of $R$ from squaring the transverse transform. The gap and Schwartz decay in the energy sum give a uniform integrable bound also after two $v$ derivatives. The function $F$ is even by reflection. Taylor's formula and Plancherel yield \eqref{eq:bulk}.
+
+At $v=0$, twice the numerator before squaring is $|\pp+\kk|^2-(E_P-E_K)^2$, strictly positive for $\pp+\kk\ne0$ by the massive dispersion relation. The available total energies and longitudinal momenta contain an open set above two-particle threshold. The transform of a nonzero compact test cannot vanish throughout that set, so $F(0)>0$. Dividing the density by $R$ would change the charge normalization.
+
+\subsection{Two transverse coordinates and a radial projection}
+For a massless $5+1$ dimensional field restricted to $y=0$ with $y\in\RR^2$, the squared-mass measure is $\dd s/(4\pi)$, since $\dd^2\mathbf l/(2\pi)^2$ integrates to $m\,\dd m/(2\pi)$ at $m=|\mathbf l|$. A radial weight on a disk of radius of order $R$ samples many angular modes that the boundary field never excites. Project $\Phi$ to its angular mean before forming the normal-ordered density. Use a smooth compact profile $\eta(r/R)$ equal to one near and through $0\le r/R\le1$.
+
+The angular mean contains the entire boundary field. All other angular modes commute with it because the causal propagator from the origin is radial. Integration in the polar angle cancels cross terms between the mean and the remaining modes. Thus the projection leaves the charge commutator unchanged. The angular means commute at four-dimensional spacelike separation since every pair of bulk points then has spacelike separation. Radial differentiation does not alter this assertion.
+
+For clarity the relevant radial integrals are
+\[
+ A_j(m,n)=\int_0^\infty r\,\eta(r/R)J_j(mr)J_j(nr)\,\dd r,
+ \qquad j=0,1 .
+\]
+The angular average of a plane wave is $J_0(mr)$ and the radial derivative is $-mJ_1(mr)$. The creation kernel is a linear combination of these two overlaps times polynomially bounded factors from momenta and masses. At fixed $R$ the overlaps are bounded by a constant times $R^2$, so the domain estimates of Section~\ref{sec:kernel} apply with polynomial factors absorbed by the test. After integration in the ordinary momenta, the variance is bounded by a constant depending on $q$ and $b$ times
+\[
+ \sum_{j=0,1}\int_0^\infty \frac{m\,\dd m}{(1+m)^b}
+       \int_0^\infty n\,\dd n\, |A_j(m,n)|^2 .
+\]
+We may take $b>3$. Hankel Plancherel \cite{Hankel}, or two-dimensional Fourier Plancherel in angular mode $j$, evaluates the inner integral as
+\[
+ \int_0^\infty r\,|\eta(r/R)|^2 J_j(mr)^2\,\dd r .
+\]
+For fixed $j=0,1$, $|J_j(z)|^2\le C/(1+z)$ on $z\ge0$ by boundedness at zero and the large-argument expansion \cite{Bessel}. Integrating in $m$ gives a bound $C_b/(1+r)$, and the remaining integral grows at most linearly with $R$. The lower bound of Section~\ref{sec:rate} gives matching order for its fixed test. This argument avoids a nonuniform asymptotic expansion of the overlaps near $m=n=0$.
+
+Neither construction gives a four-dimensional conserved energy tensor at a fixed finite $R$ for all times. Both are examples of how excluding part of a higher-dimensional system changes the range of a translation identity.

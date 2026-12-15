@@ -1,0 +1,53 @@
+\section{Construction of a regular density}\label{sec:kernel}
+
+Assume $N_T(M)$ is polynomially bounded, for $0<T\le\infty$. Write $P=P_T$. The Hilbert--Schmidt kernels of $E_M P$ on increasing integer intervals agree where their rows overlap. They give a measurable kernel $K(m,n)$ for $P$, real and symmetric almost everywhere by reality and self-adjointness. In particular
+\begin{equation}\label{eq:weighted}
+ \int (1+m)^{-b}|K(m,n)|^2\,\dd\mu(m)\,\dd\mu(n)
+       =\int (1+m)^{-b}\,\dd N_T(m)<\infty
+\end{equation}
+for sufficiently large $b$. The last integral denotes the measure determined by the local trace, including any mass at zero. The analogous estimate holds with $n$ in place of $m$.
+
+\subsection{Quadratic field}
+Use the free Fock realization. Denote its mass components formally by $\phi_m$, with the delta function relative to $\mu$ in the canonical commutator, and write $\pi_m=\dr_0\phi_m$. The original field is the superposition with unit coefficient. Define
+\begin{align}
+ D_T(x)=\tfrac12\int &K(m,n)\,\dd\mu(m)\dd\mu(n)\ \mathopen{:}
+  \bigg[\pi_m(x)\pi_n(x)+\nabla\phi_m(x)\cdot\nabla\phi_n(x)
+ \notag\\
+ &\hspace{40mm}+\frac{m^2+n^2}{2}\phi_m(x)\phi_n(x)\bigg]\mathclose{:}.
+ \label{eq:density}
+\end{align}
+Normal ordering is in the free vacuum. The notation specifies kernels of creation and annihilation operators after spacetime smearing. It does not assume an individually normalized field at a point of a continuous mass spectrum. Generalized Wick products with mass kernels also occur in \cite{DR}.
+
+For example, on the vacuum the only term has two creation operators. With $p^0=\omega_m(\pp)$, $k^0=\omega_n(\kk)$,
+\begin{align}
+ \norm{D_T(q)\Omega}^2
+ &=\tfrac12\int |K(m,n)|^2
+     \left|p^0k^0+\pp\cdot\kk-\frac{m^2+n^2}{2}\right|^2
+      |\widehat q(p+k)|^2
+ \notag\\[-2pt]
+ &\hspace{32mm}{}\times\dd\Pi_m(p)\dd\Pi_n(k)\dd\mu(m)\dd\mu(n).
+ \label{eq:vacuum}
+\end{align}
+The factor $1/2$ is the square of the prefactor in \eqref{eq:density} times the two vacuum contractions. The energy sum dominates both masses and both spatial momentum norms. Hence for every sufficiently large $b$,
+\begin{equation}\label{eq:upper}
+ \norm{D_T(q)\Omega}^2\ \le\ C_{q,b}\int(1+m)^{-b}\,\dd N_T(m)
+\end{equation}
+with $C_{q,b}$ independent of $T$. Use $1/\omega_m(\pp)\le1/|\pp|$ under the momentum integrals and the rapid decrease of $\widehat q$. The power used in this last estimate is at our disposal for a Schwartz test.
+
+\subsection{Domain, locality and products}
+Take the common dense domain of finite particle vectors with finite norms after application of every power of $1+H$, where $H$ is total free energy. The two-creation kernel above is square integrable with arbitrary additional powers of the output energy. This also controls two annihilations. For the number-preserving term the Fourier transform is evaluated at $p-k$. Calling its one-particle kernel $A_q$, we have
+\begin{equation}
+ \big\|(1+\omega)^j A_q (1+\omega)^{-l}\big\|_{\mathrm{HS}}
+ <\infty\quad\text{for each }j\ge0\text{ and sufficiently large }l .
+\end{equation}
+Indeed the coefficients from the derivatives and masses are bounded by a polynomial in the two energies. Inserting
+\[
+   1+p^0\le(1+k^0)(1+|p^0-k^0|)
+\]
+allows any prescribed polynomial output weight, as well as extra powers for momentum integration, to be absorbed by increasing $l$ and using rapid decrease in the difference. The remaining mass integral is bounded by \eqref{eq:weighted}.
+
+On each finite sector the same estimates apply to a chosen particle or pair, with the other energies carried through by $1+E+E'\le(1+E)(1+E')$. Symmetrizing and summing gives only finite sector factors. The scalar field itself obeys the corresponding linear estimates by temperateness of $\mu$. The domain is invariant, the bounds depend on Schwartz seminorms, and products have tempered vacuum distributions. Reality and symmetry give Hermiticity for real tests.
+
+To verify locality approximate $K$ in the sum of the two weighted squared norms of \eqref{eq:weighted} by symmetric real simple kernels made of rectangles with bounded mass supports. Each field is now a finite sum of local Wick products of mass-smeared scalar fields or their derivatives. The constituents have mutually causal commutators by integration of the Pauli--Jordan function, even for overlapping mass supports. Locality of their Wick products follows by point splitting on spacelike separated supports. The energy norm estimates applied to kernel differences give convergence of smeared operators on the common domain in each energy seminorm, with uniform bounds from higher seminorms. They give convergence of products by inserting one difference at a time. Thus the limit is local both with the scalar and with itself.
+
+This construction can be written as the $00$ component of a Lorentz tensor by polarizing the free stress tensor and averaging the two mass squares. Conservation of that tensor would be an additional condition. We next establish precisely the charge property used here.

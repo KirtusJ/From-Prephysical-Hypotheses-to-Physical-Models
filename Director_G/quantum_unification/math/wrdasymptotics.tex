@@ -1,0 +1,77 @@
+\section{Limiting variance of the projected density}\label{sec:asymptotic}
+
+The polynomial lower density bound also gives an exact limit. This distinguishes the cost of a particular construction from a lower bound shared by all densities. The relevant extremal quantity is the squared norm of point evaluation, or the reciprocal Christoffel function. For context on local limits of reproducing kernels, see \cite{ELW}. Here we prove an integrated limit for even transforms on the half-line. We do not assume pointwise sine-kernel asymptotics.
+
+\begin{theorem}\label{thm:limit}
+Suppose $\mu$ is tempered and its absolutely continuous part satisfies the lower bound in \eqref{eq:powers}. For $M\ge0$,
+\begin{equation}\label{eq:asym}
+ \lim_{T\to\infty}\frac{N_T(M)}{T}=\frac M\pi .
+\end{equation}
+The positive measures
+\[
+ \dd\Lambda_T(m,n)=T^{-1}|K_T(m,n)|^2\,\dd\mu(m)\dd\mu(n),
+\]
+where $K_T$ is the kernel of $P_T$, converge against continuous compactly supported functions to Lebesgue measure on the diagonal with density $1/\pi$ in $m$. For the density \eqref{eq:density} and each real Schwartz test,
+\begin{align}
+ \lim_{T\to\infty}\frac{\operatorname{Var}_\Omega D_T(q)}{T}
+ &=\frac1{2\pi}\int_0^\infty \dd m
+   \int\dd\Pi_m(p)\dd\Pi_m(k)\notag\\
+ &\quad{}\times |p^0 k^0+\pp\cdot\kk-m^2|^2
+             |\widehat q(p+k)|^2 .
+ \label{eq:limvar}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower trace estimate.}
+Let $L_T(x)$ be the squared norm of evaluation at $x$ on the range of $P_T$ with the representatives given by \eqref{eq:eval}. For an orthonormal basis chosen in $\mathcal B_T$ it is the sum of squared point values. Such a basis can be obtained by orthonormalizing a countable dense subset. The completed representatives equal the original functions almost everywhere, by convergence in $L^2(\mu)$ and pointwise convergence of evaluations. In particular $\dd N_T=L_T\,\dd\mu$.
+
+Write $\rho$ for the density of the absolutely continuous part. Take a real even Schwartz $k$ with smooth transform supported compactly in $(-1,1)$. Use the test
+\[
+       b(y)=k(T(y-x))+k(T(y+x)),\qquad x>0 .
+\]
+It belongs to $\mathcal B_T$. At Lebesgue almost every $x>0$, differentiation of measures gives
+\[
+ T\norm{b}_{L^2(\mu)}^2\ \longrightarrow\
+       \rho(x)\int_{\RR} |k(u)|^2\,\dd u .
+\]
+Indeed the rescaled measures around such an $x$ have constant density $\rho(x)$ in the limit, with uniformly bounded mass divided by interval length for centered intervals of sufficiently small radius. Dyadic annuli and rapid decrease control the tails up to that radius. Temperateness controls the rest, including the reflected term centered at $-x$. Thus
+\[
+ \liminf_{T\to\infty}\rho(x)L_T(x)/T
+       \ge |k(0)|^2/\norm k_2^2 .
+\]
+Transform profiles approximating $1_{[-1,1]}$ in $L^2$ make the ratio tend to $1/\pi$ by Plancherel. Fatou's lemma gives the required lower bound on the integrated trace.
+
+\emph{Upper trace estimate.}
+Fix $A>M$ and $\delta>0$. For an arbitrary finite orthonormal family use $\mathbf b$ from Section~\ref{sec:rate}. Multiply its even extension by an even smooth cutoff $\lambda$ supported inside $(-A,A)$ and equal to one on $[-M,M]$. The Fourier coefficients of $\lambda\mathbf b$ on this interval have rapidly decreasing total norm outside $|j|\pi/A\le(1+\delta)T$, uniformly over the family.
+
+Here is the uniformity argument. The vector distribution $\widehat{\mathbf b}$ has support in $[-T,T]$. The pointwise polynomial estimate of Section~\ref{sec:rate} gives a bound on its action on a Schwartz test by $C T^b$ times a fixed Schwartz seminorm, with $b$ independent of the family. For frequency $\xi=j\pi/A$ apply this bound to
+\[
+  \widehat\lambda(\xi-\sigma)\,\psi(\sigma/T),
+\]
+where $\psi$ is smooth compact, one near $[-1,1]$ and zero for $|\sigma|>1+\delta/2$. Outside the stated range, $|\xi-\sigma|$ on this support is bounded below by a positive constant times $|\xi|+T$. Rapid decrease of every derivative of $\widehat\lambda$ absorbs the fixed polynomial factors. Summing the resulting bounds gives $O(T^{-l})$ for every $l$.
+
+By evenness the retained coefficient vectors span a space of dimension at most $1+\lfloor A(1+\delta)T/\pi\rfloor$. As in the Taylor estimate, the integral of squared length on this space is bounded by its dimension and the omitted contribution on $[0,M]$ is $o(1)$. Taking the supremum over families, then $A\downarrow M$ and $\delta\downarrow0$, proves \eqref{eq:asym}, even if there are atoms at either endpoint.
+
+\emph{Concentration on the diagonal.}
+Both marginals of $\Lambda_T$ are $\dd N_T/T$. By \eqref{eq:singular} and \eqref{eq:asym} they converge to $\dd m/\pi$ also against rapidly decreasing continuous tests. Take a real even transform $h\in\mathcal B_l$ of a smooth time test. Multiplication by $h$ takes $\operatorname{ran}P_{T-l}$ into $\operatorname{ran}P_T$ for $T>l$, by convolution and closure. The commutator of multiplication and projection therefore satisfies
+\begin{align}
+ \int |h(m)-h(n)|^2\,\dd\Lambda_T
+ &=T^{-1}\norm{[h,P_T]}_{\mathrm{HS}}^2
+   =2T^{-1}\norm{(1-P_T)hP_T}_{\mathrm{HS}}^2\notag\\
+ &\le\frac2T\int |h|^2\,\dd(N_T-N_{T-l})\longrightarrow0.
+\end{align}
+Such functions separate distinct nonnegative masses. A finite subcover excludes any compact set away from the diagonal from a limiting measure. For a fixed bounded interval on the first coordinate, one may take a single $h$ bounded away from zero there by choosing a narrow nonnegative time bump. This $h$ decays at infinity, so mass cannot escape to infinity on the other coordinate from that interval. The marginal identifies the limiting diagonal measure.
+
+Finally integrate the kernel in \eqref{eq:vacuum} in the three-momenta at fixed masses. It is continuous even at zero and decreases faster than any inverse power of the mass sum, by the same domination used for \eqref{eq:upper}. The trace bound controls the tails uniformly, proving \eqref{eq:limvar}.
+\end{proof}
+
+This coefficient applies to the projected density. The lower bound for arbitrary local generators does not identify its value as a minimum. The limit is unchanged by adding singular mass weight under the stated lower bound, even though the projection kernel and the finite-time density themselves can change.
+
+\subsection{A mass gap}
+A useful variant does not require density below the physical threshold. Let $\mu$ be the image of a measure $\mu_0$ from the theorem under $x\mapsto m=\sqrt{m_0^2+x^2}$ for $m_0>0$. This change of variable carries the mass test spaces onto one another at the same duration. In fact $b(\sqrt{z^2\pm m_0^2})$ is even and entire for $b\in\mathcal B_T$. The bound on the imaginary part of the square root used in Lemma~\ref{lem:time} applies with an additive constant in either direction. The composition has the same exponential type bound and rapid decrease on the real axis, hence belongs to $\mathcal B_T$. Applying the inverse substitution proves equality. Thus
+\[
+     \lim_{T\to\infty} T^{-1}N_T(M)
+       =\pi^{-1}\sqrt{\max(0,M^2-m_0^2)} .
+\]
+The length of the interval above threshold would give a different answer. More generally a gap in an arbitrary measure does not determine the asymptotic trace. For example a purely atomic law with infinitely many masses in a bounded interval and compact support has infinite local trace on that interval at every positive duration.

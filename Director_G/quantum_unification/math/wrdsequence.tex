@@ -1,0 +1,83 @@
+\section{A finite critical duration}\label{sec:sequence}
+
+Set the spacing of a mass ladder to one. For spacing $\Delta$ divide the durations below by $\Delta$. Consider
+\[
+   \mu=\sum_{j\ge0} w_j\delta_j+\sigma ,
+\]
+where $0\le w_j\le C(1+j)^p$ and $\sigma$ is a finite positive measure with infinite support in a compact subinterval of $(0,1)$. An ordinary interval of constant density is an example. All weights refer to mass, not mass squared. Without the added measure $\sigma$, Theorem~\ref{thm:main} gives a conserved generator for all times.
+
+\begin{theorem}\label{prop:critical}
+For this generalized free field no duration greater than $\pi$ is possible. Duration $\pi$ itself is possible precisely when
+\begin{equation}\label{eq:ladder}
+       w_j\ge c(1+j)^{-a}
+   \quad\text{for some }c>0,\ a<\infty
+          \text{ and all sufficiently large }j .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix $t>\pi$ and take a smooth odd function $h$ supported in $(-(t-\pi),t-\pi)$. The even test
+\[
+ \beta(s)=h(s-\pi)-h(s+\pi)
+ \quad\text{has transform}\quad
+ b(m)=2\im\sin(\pi m)\widehat h(m).
+\]
+It vanishes on the ladder. Its restrictions to the additional band, as $h$ varies, are dense in $L^2(\sigma)$. Indeed a vector orthogonal to them would give a finite measure on the band, with density its complex conjugate times $\sin(\pi m)$ relative to $\sigma$, whose sine transform vanishes for $|s|<t-\pi$. The transform is entire by compact support. Uniqueness for the odd extension and nonvanishing of the sine factor force the vector to be zero. Thus $N_t(1)=\infty$.
+
+At $t=\pi$ use Parseval's identity for the even time function $\beta$ on $[-\pi,\pi]$. With $b=\widehat\beta$,
+\[
+       \tfrac12 |b(0)|^2+\sum_{j\ge1}|b(j)|^2=\pi\norm\beta_2^2,
+       \qquad |b(m)|^2\le2\pi\norm\beta_2^2 .
+\]
+Assume \eqref{eq:ladder}. From any finite orthonormal family in $\mathcal B_\pi$ pass to the subspace vanishing at the finitely many exceptional nodes and divisible by $(1+m^2)^l$ for an integer $l$ with $4l\ge a$. As in Theorem~\ref{thm:horizon} this loses at most a fixed number of directions. Apply the two estimates to the quotient. Evaluation on the subspace at $m$ has squared norm at most $C'(1+m^2)^{2l}$ in the $L^2(\mu)$ metric. Integration gives a polynomial trace bound, even after the lost directions are restored.
+
+Conversely suppose \eqref{eq:ladder} fails. There are indices $j\to\infty$ along which $w_j$ tends to zero faster than any inverse power. A real vector $(a,h)$ orthogonal to the mass tests at $\pi$ gives an even distribution on the time circle,
+\begin{equation}
+       \sum_{j\ge0} w_j a_j\cos(jx)+F(x),\qquad
+       F(x)=\int\cos(mx)\,h(m)\dd\sigma(m)\quad(-\pi<x<\pi).
+\end{equation}
+Here $F$ is extended periodically. Since the distribution vanishes in the open interval, its Fourier coefficients are $(-1)^j$ times a polynomial, by the form of a distribution supported at one point. But $|w_j a_j|\le\sqrt{w_j}\norm a$ decreases rapidly along the selected subsequence, and the Fourier coefficients of $F$ tend to zero. The polynomial vanishes identically. Thus the Fourier coefficients of $F$ on this subsequence also decrease faster than any inverse power.
+
+For positive $j$ they are explicitly
+\[
+   \frac{(-1)^j}{\pi}\int
+        \frac{m\sin(\pi m)}{m^2-j^2}\,h(m)\,\dd\sigma(m).
+\]
+Expand the denominator in powers of $j^{-2}$, uniformly on the compact band for large $j$. Every coefficient must vanish, since a first nonzero term would contradict the decay on the subsequence. Polynomials in $m^2$ are dense in continuous functions on the band and $m\sin(\pi m)$ is bounded away from zero there. Hence $h=0$. The entire band subspace is in the range of $P_\pi$, so $N_\pi(1)=\infty$. The endpoint necessity in Theorem~\ref{thm:horizon} now excludes $\pi$.
+\end{proof}
+
+\subsection{A supremum which is not attained}
+Remove the atoms at $D=\{2^k:k\ge0\}$ from the unit-weight ladder. The preceding theorem excludes $\pi$. Nevertheless every $0<t<\pi$ is admissible. In fact, writing $\delta=\pi-t$, we have
+\begin{equation}
+      N_t(M)\le C(1+M+\delta^{-1}).
+\end{equation}
+Thus even a polynomial estimate in the reciprocal distance to the endpoint would not settle attainability.
+
+To prove this, let $R=C_0/\delta$ with $C_0$ large. From a finite orthonormal family pass to the subspace on which $b(j)=0$ at the missing nodes $j<R$, at a cost of $O(1+\log R)$ directions. On $(0,\pi)$ write the even time function as $\beta=g+h$ in its cosine series, where $h$ uses only missing nodes $j\ge R$. Parseval bounds $\norm g_2$ by a constant times $\norm b_{L^2(\mu)}$. On $I=(t,\pi)$ the Gram matrix of the missing high cosines has diagonal entries $\delta/2+O(1/R)$, and the sum of absolute off-diagonal entries in each row is at most $C/R$. Indeed each entry is bounded by
+\[
+      1/|j-k|+1/(j+k).
+\]
+For $k<j$ the dyadic spacing gives a total $O((1+\log(j/R))/j)$, and for $k>j$ sum the geometric series. Thus the matrix is at least $(\delta/4)I_{\rm mat}$ as a quadratic form, first on finite sums and then by $L^2$ convergence. Since $h=-g$ on $I$, this gives
+\[
+  \norm \beta_2\le C(1+\delta^{-1/2})\norm b_{L^2(\mu)} .
+\]
+Point evaluation on the band has squared norm $O(1+\delta^{-1})$ on the retained subspace. Integrate against $\sigma$, restore the lost directions and use that the trace on the first $\lfloor M\rfloor+1$ ladder sites is at most their number.
+
+\subsection{A transition with no missing atoms}
+All weights can remain positive. Put $\ell(j)=\log(\mathrm e+j)$ and
+\[
+   w_j=\exp\{-j/\ell(j)^\gamma\},\qquad\gamma\ge0 .
+\]
+If $\gamma>1$ the admissible durations are exactly $(0,\pi)$. If $\gamma\le1$ no positive duration is admissible.
+
+For the first case choose $1<\gamma'<\gamma$. For fixed $t<\pi$, choose a smooth even cutoff $\chi$ supported in $(-\pi,\pi)$, equal to one on $[-t,t]$, whose transform is bounded by $C\exp(-c|x|/\ell(x)^{\gamma'})$. The construction in \eqref{eq:ingham} below gives such a cutoff by changing the length of the initial interval and reducing the total width of the convolving measures. Expanding $\beta$ on the time circle gives
+\[
+       b(m)=\frac1{2\pi}\sum_{j\in\mathbb Z} b(j)\widehat\chi(m-j).
+\]
+On the compact band $\sum_j|\widehat\chi(m-j)|^2/w_{|j|}$ is uniformly bounded. Cauchy--Schwarz proves bounded evaluation there. Count the ladder sites separately as above and apply Theorems~\ref{thm:horizon} and~\ref{prop:critical}.
+
+For $\gamma\le1$, a real annihilator $u$ would make the cosine transform of the finite measure $u\mu$ zero on an open interval about zero. All its moments of even order vanish. The even extension has zero moments of every order. Cauchy--Schwarz and the moment estimate in the proof of Theorem~\ref{prop:matching} below give
+\[
+  \left(\int m^{2n}|u|\,\dd\mu\right)^{1/(2n)}
+       \le C_u n\ell(n)^\gamma .
+\]
+Indeed use the $4n$th moment of $\mu$ and bound the tail sum by the corresponding integral with the decay constant reduced by half. Carleman's criterion again gives $u=0$. Thus $P_t=I$ for all $t>0$, which exposes infinitely many directions on the band.

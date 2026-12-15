@@ -172,7 +172,15 @@ modules={
 'SpectralThreshold':'root summability boundary bump weight',
 'SpectralEdge':'width bandEnd outer strip mass bound extraPole',
 'SpectralPole':'low mono existsRoot uniqueRoot derivativeSign angularDerivative',
-'SpectralPlateau':'certificates derivative integrals evenBudget both'}
+'SpectralPlateau':'certificates derivative integrals evenBudget both',
+'WardBound':'diagonal linear_term dual weighted_bessel finite_floor',
+'WardWedge':'opposing_slopes null_form positive_margin scaled_margin compact_transition graph_lower',
+'WardHeat':'heat_derivative rate_positive exponent_floor rate_floor normalized_floor attenuation',
+'WardClock':'cosine_pair double_count trace_floor pair_sum absorb cutoff_ratio off_origin duration_fit',
+'WardTrace':'gram_bound weighted_rows cutoff_contract collective weight_independent finite_duration',
+'WardKernel':'mass_reproduction contraction symplectic initial unequal_frequency difference_weight frequency_type',
+'WardTransfer':'square_to_trace channel_normalization packet_sign concrete_packets energy_identity strict_pair radial_pair scaling',
+'WardSampling':'energy_sum sampling_trace operator_diagonal spectral_row'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

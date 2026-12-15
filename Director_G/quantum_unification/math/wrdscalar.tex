@@ -1,0 +1,32 @@
+\section{Scalar field and centered products}\label{sec:scalar}
+
+Use signature $(+---)$, units $\hbar=c=1$ and inner products linear in the second argument. The vacuum is $\Omega$, and $\langle A\rangle$ denotes its expectation of $A$. Let $\phi$ be a centered Hermitian local scalar with positive-energy vacuum two-point function in Källén--Lehmann form \cite{Kallen,Lehmann}. Write $\mu$ for the positive tempered measure in \emph{mass} $m\ge0$. A density $w(s)\,\dd s$ in $s=m^2$ becomes $2m w(m^2)\,\dd m$. Atoms are pushed forward without any change of their weights. Put
+\begin{align}
+ \omega_m(\pp)&=(m^2+|\pp|^2)^{1/2},&
+ \dd\Pi_m(p)&=\frac{\dd^3\pp}{(2\pi)^3\,2\omega_m(\pp)},\\
+ \widehat f(p)&=\int\ee^{\im(p^0 x^0-\pp\cdot\mathbf x)} f(x)\,\dd^4x,&
+ h_f(m,\pp)&=\widehat f(\omega_m(\pp),\pp).
+\end{align}
+The vector $\phi(f)\Omega$ is identified isometrically with $h_f$ in $\HH_1=L^2(\dd\mu\,\dd\Pi_m)$. Time translations act there by $\ee^{\im t H}$ with $H=\omega_m$. The subscript on $\HH_1$ refers to this representation. It does not imply that a vector created by a single insertion is an elementary particle.
+
+For real Schwartz tests define
+\[
+ C(f,g)=\phi(f)\phi(g)\Omega-\inner{h_f}{h_g}\Omega .
+\]
+Assume the ordered four-point functions are the sums of the three Wick pairings of the two-point function. Then
+\begin{equation}\label{eq:wick}
+ \inner{C(f,g)}{C(a,b)}
+ =\inner{h_f}{h_a}\inner{h_g}{h_b}
+  +\inner{h_f}{h_b}\inner{h_g}{h_a}.
+\end{equation}
+In particular $C(f,g)=C(g,f)$ and
+\begin{equation}\label{eq:tensor}
+ \Big\|\sum_i C(f_i,g_i)\Big\|
+ \le \sqrt2\Big\|\sum_i h_{f_i}\otimes h_{g_i}\Big\|.
+\end{equation}
+Indeed the squared norm on the left is the expectation of $1+\text{flip}$ in the unsymmetrized tensor on the right. This also proves the corresponding limit assertion when one scalar vacuum vector is approximated in norm with the other held fixed. No bound on the norm of $\phi(f)$ as an operator is required.
+
+\subsection{Assumptions on the scalar sector}
+For necessity, the calculations below use \eqref{eq:wick} and mixed matrix elements with the density. Most estimates use only \eqref{eq:tensor}, with any finite constant in place of $\sqrt2$ and both orders kept separate. For sufficiency we realize a generalized free field on symmetric Fock space over $\HH_1$. Its vacuum functions are given in all orders by Wick's rule \cite{Greenberg}. If the scalar satisfies the full Wightman axioms, there is a further relation between these statements. The theorem of Baumann \cite{Baumann75} implies Gaussianity from the vanishing of the truncated four-point function. For that application restrict to the cyclic scalar theory. A density in an enlargement need not preserve the scalar cyclic subspace.
+
+Failure of \eqref{eq:tensor} has a simple possible cause. A test with spacelike Fourier support annihilates the vacuum, yet its field may act nontrivially on a vector created by another insertion. Section~\ref{sec:switch} returns to this case.

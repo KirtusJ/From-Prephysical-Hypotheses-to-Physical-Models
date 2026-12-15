@@ -1,0 +1,71 @@
+\clearpage
+\section{Formal and computational checks}\label{sec:checks}
+
+The proof is analytic. The accompanying material checks selected intermediate steps and two finite examples by different methods. A third calculation gives enclosures for an operator on a continuous band.
+
+\subsection{Selected Lean results}
+Eight Lean source files contain fifty selected declarations. The real Hilbert space calculation in \texttt{WardBound} proves the weighted Bessel estimate from orthogonality and the specified matrix elements. The file \texttt{WardSampling} proves a finite trace inequality for the sampled probes and the step from bounded evaluation to a bound on the sum of squared basis values. The files \texttt{WardTrace} and \texttt{WardClock} treat inequalities for the two counts, errors, cosine pairs and the weighted convolution argument.
+
+The remaining files treat the characteristic symbol of the auxiliary wave equation, the derivative and lower bound for the heat integrand, contraction of a quadratic mass kernel, the symplectic identity, and shell and transfer identities. In particular, real analyticity, Holmgren uniqueness, operator domains, convergence of the kernel approximation, spectral representations and the full translation theorems are paper arguments. The formal checks are conditional on their listed inputs.
+
+\subsection{Mass projections}
+For $n=2,\ldots,7$ put $x_i=2i/(n-1)-1$ at $i=0,\ldots,n-1$ and take masses $\arccos x_i$. For each $r=1,\ldots,n$ project onto the first $r$ cosine modes starting at zero. The four choices of weights $w_i$ are
+\[
+ 1,\qquad 1+(i\bmod 2),\qquad 1+256\,1_{i=0},\qquad 1+256\,1_{i=n-1}.
+\]
+This is a finite approximation space of specified frequencies, not the whole interval of frequencies in $\mathcal B_t$. The host uses exact rational Gram--Schmidt on Chebyshev polynomials. An independent calculation in C inside the PCP-OS guest uses squared minors. For $r$-element index sets $I$ write
+\[
+  d_I=\prod_{i\in I}w_i \prod_{\substack{i<j\\i,j\in I}}(i-j)^2 .
+\]
+By Cauchy--Binet the projection diagonal at $i$ is $\sum_{I\ni i}d_I/\sum_I d_I$. One derivation scales the $i$th row of a weighted basis by $\sqrt{1+u}$ and differentiates its Gram determinant at $u=0$. The common leading-coefficient factor cancels. The guest reports the denominator and weighted counts for $x_i\ge0$ and for all nodes. The host removes the column leading coefficients to compare the denominator too.
+
+\subsection{Ordered correlations}
+Use the $48$ future null integer four-vectors with energy $1$ through $4$ and shell weights $12/p^0$. Select transfers $H=(t,a,0,0)$ with $1\le a\le4$, $|t|<a$, and sums $B=(b,0,0,c)$ with $2\le b\le6$, $0\le c<b$, all integral. The packets contain both signs. The guest sums the two terms in \eqref{eq:pair} directly and reports the squared norm with the discrete weights. It also reports that norm multiplied by $(H^2 B^2)^2$, equal to sixteen times the corresponding trace norm squared with the same weights. The host reconstructs the allowed pairs by solving the vector sums and differences. Reversal has zero vacuum input by the support condition.
+
+All $108$ projection rows and $320$ packet rows agreed. Of these, $15$ packet pairs have nonzero ordered norm. The finite shell cutoff and exact integer selection account for the many zero cases. Their fraction has no interpretation as a detection rate. The comparison rejects alterations to each output row, the terminal status, the executable identifier and each of the seven prediction columns. The offline guest shares its emulator, compiler and verification host with the parent environment. These checks establish consistency of the recorded finite calculations under that dependence.
+
+\subsection{Certified concentration in a continuous spectrum}
+
+Set $t=L=1$, $\dd\sigma=1_{[0,1]}\dd m$, $\dd\nu=\dd m$ in Theorem~\ref{thm:tail}. With the unitary cosine transform the time space is $L^2[0,1]$. Restriction to the mass band is the operator $U$ of kernel $\sqrt{2/\pi}\cos(xm)$ on this square. Put $A=U^*U$. The full squared norm of a time function is given by $A+\eps I$ and its band norm squared by $(1+\eps)A$. Thus the concentration eigenvalues, in decreasing order, are those of
+\begin{equation}
+         R_\eps=(1+\eps) A(A+\eps I)^{-1}.
+\end{equation}
+The local trace is their sum. The maximum subspace dimension at level $0.9$ counts eigenvalues at least $0.9$. The maximum list length is the last index at which the initial average of the eigenvalues is at least $0.9$. Indeed the sum for any list of length $n$ is bounded by the first $n$ eigenvalues summed, by expanding in the eigenbasis. Equalizing the diagonal attains that average. The comparisons below are strict, so approximation by the dense test space and orthonormalization give the same capacities.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\small
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+$-\log_{10}\eps$ & $N_{1,\eps}(1)$ & Subspace dimension & List length\\
+\midrule
+1&$0.9498974$&1&1\\
+2&$1.1038891$&1&1\\
+4&$1.9256221$&2&2\\
+6&$2.0350396$&2&2\\
+8&$2.7880512$&2&3\\
+12&$3.1431907$&3&3\\
+16&$4.0015184$&4&4\\
+24&$5.0937343$&5&5\\
+32&$6.7003050$&6&7\\
+48&$8.9947366$&9&9\\
+64&$10.9995727$&11&12\\
+96&$14.9997039$&15&16\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+For example at $\eps=10^{-8}$, three orthogonal unit tests can each place at least $90\%$ of their norm squared in the band. Every three-dimensional span contains a unit test which fails that condition. Even at $10^{-96}$ the leading expression in \eqref{eq:weak} is only about $10.24$, considerably below the trace. It is an asymptotic result.
+
+\subsection{Error bounds for the table}
+
+Truncate the cosine at $r=39$ terms. The Hilbert--Schmidt error of $U_r$ is at most $\Delta=1/(2r)!$ by Taylor's theorem, with $\norm U_{\mathrm{HS}}\le1$. Thus $A_r=U_r^*U_r$ has trace norm error at most $\Delta(2+\Delta)$, by the Hilbert--Schmidt product inequality. The resolvent identity gives
+\[
+    \norm{R_\eps-R_{\eps,r}}_1
+    \le\frac{1+\eps}{\eps}\Delta(2+\Delta).
+\]
+This bound applies to the sum and each individual eigenvalue, including the omitted spectrum.
+
+Use $G_{ij}=1/(2i+2j+1)$ and $D_{ii}=(-1)^i/(2i)!$, for $0\le i,j<r$. In the monomial basis $1,x^2,\ldots,x^{2r-2}$, $U_r$ acts by $\sqrt{2/\pi}DG$ and vanishes on the orthogonal complement. Scale $DG$ to an integer matrix $C=dDG$. For $P(y)=\det(I+y C^2)$ and $y=2/(\pi\eps d^2)$ the finite trace is $yP'(y)/P(y)$. This increases with $y$ since the eigenvalues of $C^2$ are positive. Indeed $DG$ is similar to the invertible symmetric matrix $G^{1/2}DG^{1/2}$.
+
+The replay computes $P$ using the integer characteristic polynomial of $C$, checks its leading coefficient by the Cauchy determinant, and brackets all $r$ eigenvalues of $C^2$ by sign changes in disjoint rational intervals. Ratios of neighboring coefficients are used only to propose intervals. Bounds on $\pi$ come from alternating arctangent series in Machin's formula. All rounding is outwards before testing the displayed digits and the two integer capacities. For the first seven rows a separate calculation at $r=15$ gives the same trace brackets at ten decimal places and the same capacities.

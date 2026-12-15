@@ -1,0 +1,108 @@
+\section{A spectral criterion for the duration}\label{sec:projection}
+
+Write $E_M$ for multiplication by the indicator of $[0,M]$ on $L^2(\mu)$. The relevant quantity at duration $t$ is the local trace
+\begin{equation}\label{eq:count}
+ N_t(M)=\norm{E_M P_t}_{\mathrm{HS}}^2
+       =\sup_{(b_i)}\sum_i\int_{[0,M]}|b_i(m)|^2\,\dd\mu(m).
+\end{equation}
+The supremum is over finite orthonormal families of real members of $\mathcal B_t$. This gives the Hilbert--Schmidt norm, possibly infinite, since the real family spans a dense real subspace of the range of the real projection. The definitions in Section~\ref{sec:filters} include $t=\infty$.
+
+\begin{prop}[Necessary bound]\label{prop:count}
+If the identity holds to separation $T$ and $t+d(\alpha,f)/M<T$, then
+\begin{equation}\label{eq:major}
+ N_t(M)\ \le\ \frac{8B^2}{d_*^2 M^2}\operatorname{Var}_\Omega D(q_M).
+\end{equation}
+For a full-time identity we may take $t=\infty$. The same bound at a fixed $M$ uses only $\alpha_M$ and the indicated time separations.
+\end{prop}
+\begin{proof}
+Fix a family in \eqref{eq:count}. Filter $f_M$ by $b_i$ and $g_M$ by $\theta b_i$, where $\theta$ is a smooth function of $m^2$ between zero and one, equal to one on $[0,M]$ and zero above $2M$. Put
+\[
+ A=\sum_i\int \theta b_i^2\,\dd\mu.
+\]
+By Lemma~\ref{lem:time} the required equality holds for each pair. The extra cutoff on the second vector is allowed because the duration restricts just the first insertion. By Lemma~\ref{lem:fixed} the same $Q=D(q_M)$ appears in all the reduced identities. The modulus of the sum of the left sides is at least $M^3d_* A$.
+
+Let $U$ map the standard orthonormal basis to the first vectors $u_i$, and denote the second vectors by $v_i$. Orthonormality in $L^2(\mu)$ and the shell norm bound give
+\[
+  \norm{U}^2\le BM^2,\qquad
+  \sum_i\norm{v_i}^2\le BM^2 A,\qquad
+  \Big\|\sum_i u_i\otimes v_i\Big\|^2\le B^2M^4 A.
+\]
+Indeed the tensor sum is the image of $\sum_i e_i\otimes v_i$ under $U\otimes 1$. Equation~\eqref{eq:tensor} in the two orders now gives
+\[
+ M^3 d_* A\le 2\sqrt2 BM^2\sqrt A\,\norm{Q\Omega}.
+\]
+Square and divide for $A>0$. The case $A=0$ needs no division. Taking the supremum proves \eqref{eq:major}.
+\end{proof}
+
+\subsection{Necessity at the endpoint}
+
+Proposition~\ref{prop:count} uses a fixed smearing. Its time width takes up part of the available interval. We now remove that loss. The resulting estimate uses a distributional bound on the density, so it serves a different purpose from the variance estimate.
+
+\begin{theorem}\label{thm:horizon}
+For every $T\in(0,\infty]$ an identity up to separation $T$ implies
+\begin{equation}\label{eq:horizon}
+       N_T(M)\le C(1+M)^p\qquad(M\ge0)
+\end{equation}
+for some finite $C,p$. For a generalized free scalar this is also sufficient for the existence of a regular local density. Thus \eqref{eq:horizon} decides the endpoint itself, with the strict separation convention of Definition~\ref{def:ward}.
+\end{theorem}
+
+\begin{proof}
+For $T=\infty$ use the full-time argument of Proposition~\ref{prop:count} with the unrestricted Schwartz representatives. The seminorms of $q_M(x)=M q(Mx)$ grow at most polynomially for $M\ge1$. For finite $T$ we give the uniform estimate in detail.
+
+\emph{Averaging the common time.}
+Keep the spatial cutoff $\chi_M(\mathbf x)=\chi(M\mathbf x/r)$ of Section~\ref{sec:lower}. On a fixed bounded time interval $I$ the Hilbert-valued distribution
+\[
+   L_M(\lambda)=D(\lambda\chi_M)\Omega
+\]
+satisfies, for some fixed $C,n,N$,
+\begin{equation}
+   \norm{L_M(\lambda)}\le C M^n
+         \max_{j\le N}\norm{\lambda^{(j)}}_\infty,\qquad M\ge1,\quad
+         \lambda\in C_c^\infty(I).
+\end{equation}
+This follows from the vacuum seminorm estimate. Let $\alpha_\eta$ be a nonnegative temporal bump of integral one supported within $\eta$ of zero. For a smooth Hilbert-valued function $F$ supported in a fixed compact subinterval of $I$,
+\begin{equation}\label{eq:vectorbound}
+ \left|\int\inner{L_M(\alpha_\eta(\cdot-\tau))}{F(\tau)}\dd\tau\right|
+   \le C' M^n \max_{j\le N+2}\norm{F^{(j)}}_\infty
+\end{equation}
+uniformly at small $\eta$. To see this, expand $F$ in a Fourier series on $I$ and multiply by a smooth cutoff supported inside $I$, equal to one on the common support. The vector coefficients cost at most the displayed derivative bound times $C(1+|k|)^{-N-2}$. For each coefficient the scalar test of $L_M$ is the cutoff exponential, conjugated as appropriate and convolved with $\alpha_\eta$. Its first $N$ derivatives cost at most $C(1+|k|)^N$ since derivatives can be put on the cutoff exponential. Sum the convergent series. The estimate holds also in the opposite inner product order. No translation covariance of $D$ is used.
+
+\emph{Division on a subspace.}
+Every finite list in $\mathcal B_T$ of real functions orthonormal in $L^2(\mu)$ belongs to some $\mathcal B_t$ with $t<T$. On its real span impose a zero of order $l$ at $m=\im M$ where $2l\ge N+2$. These are at most $l$ real conditions, since an even real transform is an entire function of $m^2$ real on the real axis of that variable. They also impose the zero at $-\im M$. Let $b_i$ be an orthonormal basis of the resulting subspace. Its band sum differs from the original one by at most $l$, by completing to a basis in the original span. Put
+\[
+       c_i(m)=\frac{b_i(m)}{(1+m^2/M^2)^l}.
+\]
+The poles are removable. Outside a sufficiently large circle the division preserves rapid decrease on the real axis and the exponential type bound. Hence $c_i\in\mathcal B_t$ by Paley--Wiener. No uniform estimate on the entire extensions is needed.
+
+\emph{Uniform transfer.}
+Use a fixed nonnegative smooth spatial bump $M^3 f_0(M\mathbf x)$ times a nonnegative smooth temporal bump of integral one supported in $[-\eta,\eta]$ for the first scalar. Translate this product by $a/M$ for the second. Take $\eta$ small enough that $t+2\eta<T$ and $\eta\le c_0/M$ with fixed small $c_0$. The geometric separations used in Lemma~\ref{lem:fixed} then hold with fixed margins in the rescaled coordinates. The transfer of Section~\ref{sec:lower} is at least $c M^3$ for $0\le m\le2M$, uniformly in $\eta$, since the temporal profiles have unit integral and the pointwise lower bound in \eqref{eq:rate} holds across the rescaled support. It is positive for the remaining masses as well.
+
+Translate both scalar tests and the time profile of the charge by the same $\tau$. Filter the first scalar by $c_i$ and the second by $\theta c_i$, with $\theta$ as in Proposition~\ref{prop:count}. Denote the resulting vectors by $u_i(\tau),v_i(\tau)$. First use Lemma~\ref{lem:time} for the charge limit $R\to\infty$. Only afterwards use Lemma~\ref{lem:fixed} to replace this limit by the reduced matrix elements with cutoff $\chi_M$. This reduction uses the wedges of the original unfiltered bumps. The filtered representatives need not be compactly supported in those wedges. No finite-radius charge is assumed to generate translations up to separation $T$. Thus \eqref{eq:reduce} holds for each $\tau$. Its left side is independent of $\tau$ because both scalar vectors transform by $\ee^{\im H\tau}$. The sum of these left sides has modulus at least
+\[
+  c_l M^3 A,\qquad A=\sum_i\int\theta b_i^2\,\dd\mu ,
+\]
+since $(1+m^2/M^2)^{-2l}\ge 5^{-2l}$ on the support of $\theta$.
+
+For each $j\le N+2$, the squared norm on a single shell, including $H^j$ and the division but excluding $b_i$ and $\theta$, is bounded by
+\begin{equation}
+  \frac{1}{(1+m^2/M^2)^{2l}}\int
+   \omega_m(\pp)^{2j}|\widehat f_0(\pp/M)|^2\,\dd\Pi_m(p)
+     \le C_j M^{2+2j}.
+\end{equation}
+The time transform has modulus at most one. Scale the spatial momentum by $M$ and use $2l\ge j$ to control the mass factor. The estimate on the tensor sum in Proposition~\ref{prop:count} therefore gives
+\[
+  \Big\|\sum_i H^j u_i(\tau)\otimes H^k v_i(\tau)\Big\|
+        \le C_{jk} M^{2+j+k}\sqrt A,\qquad j+k\le N+2 .
+\]
+The corresponding bound holds in the reversed order. By \eqref{eq:tensor} the centered products depend continuously on these tensor sums. The product rule thus bounds derivatives in $\tau$ of both sums of centered products, with cost at most $C M^{2+j}\sqrt A$ at order $j\le N+2$.
+
+Multiply the reduced identities by a fixed smooth time test of integral one supported well inside $I$ and integrate in $\tau$. Apply \eqref{eq:vectorbound} to this test times each of the two sums of centered products. This yields
+\[
+       c_l M^3 A\le C'' M^{n+N+4}\sqrt A
+\]
+independently of $t,\eta$ and the initial list. Squaring when $A>0$, then restoring at most $l$ lost directions, proves \eqref{eq:horizon} for $M\ge1$. Monotonicity covers $M<1$. The converse construction for each $T$, including infinity, is given in Section~\ref{sec:kernel} and proved in Section~\ref{sec:duration}.
+\end{proof}
+
+For $P_\infty=I$ the local trace is exactly $\dim L^2(\mu|_{[0,M]})$. This space is finite dimensional precisely when the restriction consists of finitely many atoms. Its dimension counts distinct masses. In particular unbounded admissible durations with a different density at each duration do not imply a single all-time density.
+
+For compactly supported $\mu$, $P_t=I$ for every $t>0$. Orthogonality to all even time tests would make the cosine transform of a compactly supported finite measure vanish on an open interval. Analyticity and uniqueness make the measure zero. This proves the stronger compact-spectrum exclusion even for short times.

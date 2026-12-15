@@ -1,0 +1,47 @@
+\section{A fixed energy test and a positive transfer}\label{sec:lower}
+
+Take a nonzero, nonnegative real $f\in C_c^\infty$ supported within a small ball about the origin. Put $g(x)=f(x-a)$, $a=(\tau,L,0,0)$, with $\tau$ greater than the time diameter of $\supp f$. Choose a fixed real $\alpha$ as above, supported near zero, and then $r$ large enough that $Q_R-Q_r$ for $R\ge r$ is a finite sum of terms wedge separated from $f$. Indeed its spatial support is outside the ball of radius $r$. Partition the sphere into caps with directional cosine above $1/2$ relative to their axes. On a cap the longitudinal coordinate exceeds $r/2$. Take $r/2$ larger than the time radius of $\alpha$ plus the space and time radii of $f$, leaving room for a translated separating wedge. Finally take $L$ so large that $g$ and $\supp(\alpha\chi(\cdot/r))$ lie in opposite wedges and the two scalar supports are strictly spacelike separated. Write $q(x)=\alpha(x^0)\chi(\mathbf x/r)$ and $Q=D(q)$.
+
+\begin{lemma}\label{lem:fixed}
+Let $u=b h_f$ and $v=e h_g$ for real bounded mass multipliers with real Schwartz representatives $f_b,g_e$. Whenever the translation identity holds for these representatives,
+\begin{equation}\label{eq:reduce}
+ \inner{u}{Hv}
+ =\inner{C(g_e,f_b)}{Q\Omega}-\inner{Q\Omega}{C(f_b,g_e)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any one of the parts $A$ of $Q_R-Q$ choose real wedge tests $l$ approximating $u$ by Lemma~\ref{lem:wedge}, with support spacelike to $A$. Weak relative locality gives
+\[
+  \inner{h_l}{A v}=\inner{A\Omega}{C(l,g_e)}.
+\]
+Pass to the limit with $A v$ fixed, using \eqref{eq:tensor}. These parts cancel from \eqref{eq:ward} at every finite $R\ge r$. For the remaining $Q$ approximate $v$ by $h_l$ in the wedge spacelike to $Q$. Hermiticity and weak locality give
+\[
+ \inner{Q u}{h_l}=\inner{u}{Q h_l}=\inner{C(l,f_b)}{Q\Omega}.
+\]
+Take the limit using the \emph{first} and last expressions. This needs $Q u$ as an ordinary vector and no estimate of $Q h_l$ in terms of $h_l$. Equation~\eqref{eq:reduce} follows.
+\end{proof}
+
+\subsection{The sign of the transfer}
+Let $W_m(z)=\int\ee^{\im p\cdot z}\dd\Pi_m(p)$, using the indicated sign for the translated second test. For spacelike $z$, put $s_z=|\mathbf z|^2-(z^0)^2$. Lorentz invariance and a Gaussian integral at equal time give
+\begin{align}
+ W_m(z)&=\frac1{16\pi^2}\int_0^\infty
+       \exp\left(-m^2v-\frac{s_z}{4v}\right)\frac{\dd v}{v^2},\\
+ \dr_{z^0} W_m(z)&=\frac{z^0}{32\pi^2}\int_0^\infty
+       \exp\left(-m^2v-\frac{s_z}{4v}\right)\frac{\dd v}{v^3}.
+ \label{eq:rate}
+\end{align}
+For the first formula write $1/(2\omega)$ as the Laplace integral of $\ee^{-\omega^2 v}v^{-1/2}/(2\sqrt\pi)$. The second follows by dominated differentiation off the light cone, including at $m=0$.
+
+Let $d(m)$ denote the derivative in $\tau$ of $\inner{h_f}{h_g}$ on the single shell. Smearing \eqref{eq:rate} against $f(x) f(y)$ uses $z=a+y-x$, with $z^0$ uniformly positive and $s_z$ bounded above and away from zero. Restricting $v$ to $[1,2]$ proves
+\begin{equation}\label{eq:constants}
+ d(m)>0,\qquad \inf_{0\le m\le 2}d(m)=d_*>0,\qquad
+ \sup_{m\ge0}\int|\widehat f(p)|^2\dd\Pi_m(p)=B<\infty .
+\end{equation}
+The last bound uses rapid decrease and local integrability of $1/|\pp|$. In particular the shell norm cannot vanish on a bounded mass interval. With our Fourier convention,
+\[
+   \inner{u}{Hv}=-\im\int b(m)e(m)d(m)\,\dd\mu(m).
+\]
+The same sign for all nonnegative products $be$ is essential.
+
+\subsection{Rescaling}
+For $M>0$ use $f_M(x)=M^4 f(Mx)$ and likewise $g_M$. Set $\alpha_M(t)=M\alpha(Mt)$ and $q_M(x)=M q(Mx)$. This changes $r$ to $r/M$ without changing the separation geometry. Rescaling the shell measure shows that the squared norm per shell is at most $BM^2$ and the transfer is $M^3d(m/M)$. Thus one test covers the whole mass range $[0,2M]$. The number of resolved ranges can vary with this test held fixed.

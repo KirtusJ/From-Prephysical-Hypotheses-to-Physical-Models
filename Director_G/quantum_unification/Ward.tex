@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Local energy densities for scalar fields with Gaussian fourth moments},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.082}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Local energy and fourth moments}
+\fancyhead[R]{\small\color{note}Q15.C}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tl}{\widetilde}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dk}{\frac{\dd^3\mathbf k}{(2\pi)^3}}
+\newcommand{\vac}{\mathsf v}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\absq}[1]{\lvert #1\rvert^2}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\im}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sslt}{\mathcal S}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\dr}{\partial}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\aE}{\mathcal E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\oo}{\mathrm o}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q15.C\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{22.6}{27.2}\selectfont\bfseries\raggedright
+
+
+Local energy densities for scalar fields\\
+with Gaussian fourth moments\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent We ask when a local energy density with finite vacuum fluctuations after smooth smearing can generate the time translations of a scalar field. We work in four-dimensional Minkowski space with a positive inner product. For the lower bounds only the scalar two-point function and Wick factorization of the fourth moments enter. The energy density may belong to a larger theory.
+
+For a generalized free scalar, such a generator exists at all times precisely when the mass measure is discrete with a polynomial bound on the number of distinct masses below each cutoff. The count is independent of their spectral weights. For spectra with a finite mass accumulation point, a regular density can implement the translation identity up to a separation $T$ exactly when the cosine transforms of time tests in $(-T,T)$ are incomplete in the mass space. For fixed $T$ the trace of their projection below mass $M$ then grows as $TM/\pi$.
+
+When the mass law has an absolutely continuous component, a fixed energy test has vacuum variance at least proportional to the duration of the identity. Under a power lower bound on the mass density, our construction attains this order. We compute its limiting variance per unit time, also in the presence of singular spectral weight. A Gaussian scalar and the Wick square of a massless field can have exactly the same two-point function while only the second admits a regular generator at all times. In a spectral model of linear gravitational response, two mass distributions can agree to all orders at low momentum and exactly on any prescribed finite family of localized probes, yet differ on whether even a finite duration is possible for the scalar observable.\par
+\vfill
+\noindent{\small\color{note}The analysis concerns local fields on a fixed background. It makes no assumption of a local density for gravitational energy. Section~\ref{sec:checks} specifies the scope of the formal and numerical checks.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\input{math/wrdproblem}
+\input{math/wrdscalar}
+\input{math/wrdcharge}
+\input{math/wrdwedge}
+\input{math/wrdslices}
+\input{math/wrdbound}
+\input{math/wrdfinite}
+\input{math/wrdprojection}
+\input{math/wrdkernel}
+\input{math/wrdduration}
+\input{math/wrddichotomy}
+\input{math/wrdrate}
+\input{math/wrdasymptotics}
+\input{math/wrdweak}
+\input{math/wrdsequence}
+\input{math/wrdoptimal}
+\input{math/wrdswitch}
+\input{math/wrdgravity}
+\input{math/wrdcomputation}
+\input{math/wrdscope}
+\input{math/wrdreferences}
+\end{document}

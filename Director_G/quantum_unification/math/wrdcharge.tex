@@ -1,0 +1,27 @@
+\section{The commutator condition}\label{sec:charge}
+
+Let $D$ be a Hermitian density. Its vacuum expectation can be subtracted throughout. We require ordinary Hilbert vectors $D(q)\Omega$ and $D(q)\phi(f)\Omega$ for smooth compact $q$ and Schwartz $f$, with Hermiticity on these matrix elements for real $q$. The vacuum distribution of $D$ through order two and the mixed three-point distributions with $\phi$ are tempered. In particular $q\mapsto D(q)\Omega$ is bounded by a Schwartz seminorm. Relative locality means that the adjacent $D$ and $\phi$ in each mixed distribution can be interchanged at spacelike separation. A common invariant Wightman domain with these properties suffices. We do not require $D$ to be built out of $\phi$.
+
+Take real $\alpha\in C_c^\infty(\RR)$ of integral one and a real spatial cutoff $\chi\in C_c^\infty(\RR^3)$, equal to one on the unit ball. Set
+\[
+ Q_R=D\big(\alpha(x^0)\chi(\mathbf x/R)\big).
+\]
+For compact real scalar tests set $d(\alpha,f)=\max|s-t|$ over the time supports of $\alpha$ and $f$. Zero tests may be omitted.
+\begin{definition}\label{def:ward}
+The density generates translations up to separation $T\in(0,\infty]$ if, for all such $\alpha$, all compact real $f$ with $d(\alpha,f)<T$ and all compact real $g$,
+\begin{equation}\label{eq:ward}
+ \lim_{R\to\infty}\big[
+ \inner{h_f}{Q_R h_g}-\inner{Q_R\Omega}{C(f,g)}
+ \big]=\inner{h_f}{Hh_g}.
+\end{equation}
+\end{definition}
+Here and below $Q_R h_g$ means the density applied to $\phi(g)\Omega$. The left side is the vacuum matrix element of $[\phi(f),Q_R]\phi(g)$ in the limit. It would follow from the full energy generator with $H\Omega=0$. We use neither convergence of $Q_R$ as an operator nor a translation identity on arbitrary states. A change of spatial cutoff does not affect the limit by locality. There is no bound on the time support of $g$. This last freedom will be used in the spectral count.
+
+\begin{lemma}[Extension in the tests]\label{lem:extend}
+For fixed $\alpha$ the limit on the left exists and is jointly continuous for Schwartz $f,g$, including when the support condition in Definition~\ref{def:ward} fails. Where that condition holds with a strict margin, the equality extends to spatially Schwartz $f$ and arbitrary Schwartz $g$. Both sides are unchanged if $f$ is replaced by a real Schwartz function with the same $h_f$.
+\end{lemma}
+\begin{proof}
+Write $x,y,z$ for the arguments of $D,\phi(f),\phi(g)$. The commutator distribution is supported where $|\mathbf x-\mathbf y|\le|x^0-y^0|$. In its test function insert a smooth factor equal to one for $|\mathbf x-\mathbf y|^2-(x^0-y^0)^2\le 1$ and zero above two. With $x^0$ restricted to the support of $\alpha$, all coordinates of $x$ on the remaining support are bounded by $C(1+|y|)$. All derivatives of the factor have polynomial bounds. Thus, even without the spatial cutoff, the product with $\alpha f g$ is Schwartz in the three variables and depends continuously on the tests. Removing $\chi(\mathbf x/R)$ converges in that topology. Approximation by compact truncations now gives the equality on the indicated tests. Finally a zero $h_f$ makes both terms on the left zero already at finite $R$ by \eqref{eq:tensor}. This quotient property does not assert continuity of the limit in the one-field Hilbert norm.
+\end{proof}
+
+The distinction between the two topologies matters. One test representative used below has exponential growth in spatial momentum. We shall replace it at finite momentum cutoff, before taking the limit.

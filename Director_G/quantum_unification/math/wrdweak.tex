@@ -1,0 +1,52 @@
+\section{Removing a weak high-mass tail}\label{sec:weak}
+
+A compact continuum and a spectrum with an arbitrarily small unbounded tail can have different admissible durations. One can quantify the approach to this discontinuity. Fix mass and time units throughout the estimates.
+
+\begin{theorem}\label{thm:tail}
+Let $\mu_\eps=\sigma+\eps\nu$, where $\sigma$ is supported on $[0,L]$, finite and bounded below by a positive multiple of Lebesgue measure on some subinterval of $(0,L)$. Let $\nu$ be tempered with the lower density bound of \eqref{eq:powers}. For every fixed $t>0$, putting $J=\log(1/\eps)$,
+\begin{equation}\label{eq:weak}
+      N_{t,\eps}(L)\sim\frac{J}{4\log J}\qquad(\eps\downarrow0).
+\end{equation}
+At every fixed translation duration $T>0$, the variance of some fixed $q$ for any admissible density is at least of order $J/\log J$. For the density of Section~\ref{sec:kernel} the variance of every fixed Schwartz test is at most of that order.
+\end{theorem}
+
+For equal Lebesgue weights inside the band and in the background, the trace can be expressed using the classical time and frequency concentration eigenvalues restricted to even functions. Their rapid decay at fixed bandwidth is well studied \cite{BK}. We give a direct estimate allowing the two measures above.
+
+\begin{proof}
+\emph{Upper bound.} Use a finite orthonormal family for $\mu_\eps$ and its vector of evaluations $\mathbf b$. The norm of any unit combination in $L^2(\nu)$ is at most $\eps^{-1/2}$. The derivative argument of Section~\ref{sec:rate} at fixed $t$ therefore bounds the error on $[0,L]$ of Taylor expansion through degree $2n-1$ by
+\[
+   C\eps^{-1/2} \frac{(D L)^{2n}}{(2n)!}.
+\]
+Only $n$ coefficient vectors occur, by evenness. Integrating the squared projection onto their span and the squared remainder separately gives
+\[
+  N_{t,\eps}(L)\le n+C'\exp\{J-4n\log n+O(n)\}.
+\]
+For fixed $\delta>0$, take $n$ just above $(1+\delta)J/(4\log J)$.
+
+\emph{Lower bound.} Choose a real even smooth time test $\beta$ with transform bounded below by a positive number on $[0,L]$, and choose $d>0$ so its support plus $[-d,d]$ lies strictly inside $(-t,t)$. Consider the $n$-dimensional space
+\begin{equation}
+ b(m)=\widehat\beta(m)\sum_{k=0}^{n-1}a_k\cos(kdm/n)
+     =\widehat\beta(m) P(\cos(dm/n)).
+\end{equation}
+Here $P$ has degree below $n$ and the $a_k$ are Chebyshev coefficients. Clearly $\norm b_{L^2(\nu)}^2\le C n \sum|a_k|^2$. We claim
+\begin{equation}\label{eq:tailpoly}
+ \norm b_{L^2(\sigma)}^2\ \ge\
+       \exp\{-4n\log n-O(n)\}\sum |a_k|^2.
+\end{equation}
+Take a closed interval of positive length away from zero within the region of the density lower bound. For large $n$, the map $m\mapsto y=\cos(dm/n)$ has derivative in absolute value between two positive constants times $n^{-2}$ there. The image $I$ has length $\ell$ comparable to $n^{-2}$. Hence the left side of \eqref{eq:tailpoly} dominates a constant times $A^2=\ell^{-1}\int_I |P|^2$.
+
+Divide $I$ into $n$ equal intervals. In the central half of each choose a point with $|P|\le\sqrt{2n} A$. The distance of points with indices $i,j$ is at least $\ell|i-j|/(2n)$. Lagrange interpolation at these points gives
+\[
+ \sup_{[-1,1]} |P|
+ \le \sqrt{2n} A \left(\frac{4n}{\ell}\right)^{n-1}
+         \sum_{j=0}^{n-1}\frac1{j!(n-1-j)!}
+ \le A \exp\{2n\log n+O(n)\}.
+\]
+Cosine orthogonality bounds $\sum|a_k|^2$ by twice the squared supremum. This proves \eqref{eq:tailpoly}. For $n$ just below $(1-\delta)J/(4\log J)$ the ratio $\eps\norm b_{L^2(\nu)}^2/\norm b_{L^2(\sigma)}^2$ tends to zero uniformly on nonzero members of the space. After orthonormalizing in $L^2(\mu_\eps)$ the band trace is at least $n(1-o(1))$. Letting $\delta$ decrease proves \eqref{eq:weak}.
+
+For the variance lower bound take $t=T/2$ and one fixed $M\ge L$ large enough for Proposition~\ref{prop:count}. Its constants were obtained on single shells and are independent of $\mu_\eps$. For the upper bound, outside $[0,L]$ the mass law equals $\eps\nu$. The evaluation norm squared for $\mu_\eps$ is at most $\eps^{-1}$ times that for $\nu$. Thus the trace measure outside the band is dominated by the background trace measure. Equations~\eqref{eq:upper} and \eqref{eq:weak} give the assertion.
+\end{proof}
+
+Two interpretations of the count should be distinguished. In this limit the maximum dimension of a subspace on which \emph{every} unit vector has at least a fixed fraction $\gamma\in(0,1)$ of its squared norm in the band is asymptotic to $J/(4\log J)$. For the upper bound choose a unit combination orthogonal in coefficient space to the $n$ Taylor vectors if the dimension exceeds $n$. Its band norm tends to zero. The lower construction works for all combinations.
+
+If only the members of a selected orthonormal list must pass the same test, the maximum list length is asymptotic to $J/(4\gamma\log J)$. The trace gives the upper bound. Extend the concentrated family to a longer orthonormal list and rotate within this finite span to equalize its band norms. Such a basis exists by choosing a unit vector with the mean Rayleigh quotient between the two extreme eigenvalues and continuing on the orthogonal complement. For any fixed smaller leading factor the resulting common squared band norm exceeds $\gamma$ for small enough $\eps$.
