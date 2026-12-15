@@ -453,3 +453,13 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** A fresh seventh PCP-OS execution agreed with the saved output. The host check uses exact fractions, tail bounds and 73 mutations. A separate NumPy comparison covers four slope pairs. No new formalization of the operator proof.
 
 **Limits.** Fixed comparisons, ideal readout, no interaction model or convergence rate uniform in the jump locations.
+
+## Q17.H and Q17.I · 15 December 2026 UTC
+
+[Dimension](guest/q17/dimension/report.md) and [variance](guest/q17/variance/report.md) answer the first two questions of [the Q16.C–Q17.G review](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7752253393).
+
+**Clock.** The improved stationary separable upper bound is $O_D(R^D (\log R)^3)$ per side. The construction keeps a separate unprojected fallback and matched spectra.
+
+**Field.** For the truncated excitation energy with all input modes retained the anomalous covariance changes the first logarithmic coefficient by a factor of $5/3$ relative to the square sum in the continuous-amplitude case. Check the two distinct cases in the report. The Wick comparison gives thresholds for higher raw moments.
+
+The two guest applications check finite arithmetic. Neither the random-list existence argument nor the operator estimates have been formalized. The remaining sections of that external review are outside this finding.

@@ -230,6 +230,8 @@ Q16.D considers [two material clocks coupled to a gravitating scalar field](Ring
 
 Q16.E lets [the two rings move](Motion.md). Any nonzero field energy prevents finite time contact. Near a transverse encounter of the empty rings, vanishing initial energy gives a definite [reflection law](math/movaddition.tex), even though the two [force histories](math/movnumerical.tex) in the numerical example differ. The standard replay checks the saved computations. The [integration instructions](Motion.md) include a separate native rebuild.
 
-Q17 compares [a linear quantum field on moving boundaries](Radial.md) at two spacelike cuts. The seven [recorded program comparisons](guest/q17/replay.py) include a separate review of the [Q16.C clock estimates](guest/q17/clocks/report.md).
+Q17 compares [a linear quantum field on moving boundaries](Radial.md) at two spacelike cuts. The nine [recorded program comparisons](guest/q17/replay.py) include a separate review of the [Q16.C clock estimates](guest/q17/clocks/report.md).
 
 [Q17.G. Vacuum probabilities at finite resolution](VacuumProbability.md) derives a rate for the probability of finding the first N modes empty. The [first-mode comparison](guest/q17/single/report.md) keeps all incoming modes. Run `python -IBO -X utf8 checks/vacuum_square.py` with NumPy for an optional comparison of the determinant term alone.
+
+The [Q17.H separable clock bound](guest/q17/dimension/report.md) improves the dimension cost in Q16.C. [Q17.I](guest/q17/variance/report.md) gives the variance with only an output cutoff and higher raw moment thresholds. These subsequent arguments are outside the earlier PDFs.

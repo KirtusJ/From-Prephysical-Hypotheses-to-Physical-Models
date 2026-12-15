@@ -65,6 +65,18 @@ cases = {
         "71493b781aef5c89eb608021bce482cfcd8cb94457f24ba407766879fe7a61b0",
         "4b4a2eb0742bef42508f469b884ce312a9d020b551bffd8eaca6fcea8bc447f2",
         "47e24a82e866da1c462589403cdf4c6ca8c1af0c0ed005385827b43a607446b4"
+    ],
+    "dimension": [
+        "Q17H_Dimension",
+        "a6fb91dae86b99955dd6cb6ea93e4226e43f95925249a0ad94c51c6ad9234f67",
+        "5eba7d31295ee706243ce22290afe8fc009fe9b0af5157bb607742096ffd89c9",
+        "cf52d3fef5ce60b6b0983e08f182b4f02b791a0a0666260e87505577e8594ece"
+    ],
+    "variance": [
+        "Q17I_Variance",
+        "d71b58a6ef0b71cb116e51738b811824f8aff154de30acefa821ea9388a64740",
+        "68c12f76dd93ee0fa2777a10c4321e093c570c91cc936a009887086a89795289",
+        "f0c46feec08711513627beb5680710d128ae7594554924e9a9482656c61ffb72"
     ]
 }
 
@@ -117,7 +129,7 @@ def main():
         payload = evidence(folder, role)
         out = subprocess.run(python + [folder / "verify.py"], cwd=folder, check=True,
                              stdout=subprocess.PIPE, encoding="utf8", timeout=150)
-        need(("Matched 12243 guest biases." if role == "clocks" else "PASS") in out.stdout, role)
+        need(({"clocks": "Matched 12243 guest biases.", "dimension": "Matched 100 exact phase rows"}.get(role, "PASS")) in out.stdout, role)
         print(role, len(payload)-1, "records checked", flush=True)
         if opt.boot in ("all", role):
             with tempfile.TemporaryDirectory() as tmp:

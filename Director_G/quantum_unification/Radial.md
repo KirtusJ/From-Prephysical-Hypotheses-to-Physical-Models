@@ -50,3 +50,7 @@ The first command checks retained receipts and recomputes the comparisons withou
 The second command needs Tectonic and PyMuPDF. On the authoring host two builds gave SHA-256 `dca08d295cb680c314eb65225e318015adf536e78c6cf5f62b783043fc688b23`. Builds on other hosts may vary.
 
 [OpticalMirror](lean/OpticalMirror.lean), [OpticalReturn](lean/OpticalReturn.lean), [OpticalOrbit](lean/OpticalOrbit.lean) and [OpticalMoment](lean/OpticalMoment.lean) contribute 19 selected Lean declarations. See [build instructions](README.md). The continuum wave estimates and quantization remain analytic arguments.
+
+## Output-only variance
+
+[Q17.I](guest/q17/variance/report.md) supplies a separate argument for the measured variance of the first K outputs. If the separate optical slopes are continuous the coefficient of log K is five thirds of the corresponding Q17 square-sum coefficient. When those slopes jump despite continuous relative slope, the squared logarithm keeps its original leading coefficient. [Q17.H](guest/q17/dimension/report.md) is the parallel revisit of the Q16.C clock. Both were prompted by [the review of Q16.C through Q17.G](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7752253393).
