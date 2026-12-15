@@ -1,0 +1,50 @@
+\section{Bounding the cost after both operations}\label{sec:price}
+For a change in position covariance given by a real tensor \(d\otimes e\), the weighted trace in the shell formula of Section~\ref{sec:squeeze} is absolutely bounded by \(C\norm d_X\norm e_X\). This follows from Cauchy--Schwarz on the diagonal Fourier sum with weight \(\abs k w(k)\). For momentum use \(Y\) and weight \(w(k)/\abs k\), including the zero momentum term separately.
+
+The change of the total occupation in each band is linear in the changes of the two diagonal blocks by the trace formula there. Neither change needs a sign. Thus it suffices to bound a sum of products of two norms in any decomposition into simple tensors. Smooth kernels tending to zero in all smooth norms also give a vanishing trace, directly by Fourier decay. Choose \(H\) so that packing without the shears costs less than \(\varepsilon/2\). Keep \(H\) fixed.
+
+\turn{Write the differences explicitly}
+Let \(G_A,G_C\) denote synthesis by \(G_{3j-2},G_{3j-1}\), and similarly for \(F_A,F_C\). The input-field part of packing on positions is
+\[
+       T_q d=d+\sum_j(G_{3j}-G_j)\br{F_j,d}.
+\]
+Define \(T_p\) by interchanging \(G,F\). The outputs with shears omitted are
+\[
+ \begin{aligned}
+       \tilde q&=T_q q+G_A\alpha+G_C\gamma,\\
+       \tilde p&=T_p p+F_A\beta+F_C\delta .
+ \end{aligned}
+\]
+With the shears, the increments are
+\begin{align}
+ \Delta q &=D\alpha-\sqrt2 G_C V^t q,\qquad
+       D=\sqrt2 U-2G_C V^t U,\nonumber\\
+ \Delta p &=\sqrt2 V\delta-\sqrt2 F_A U^t p .\label{eq:delta}
+\end{align}
+The columns of \(U,V\) are unchanged by \(T_q,T_p\) since they vanish on the shell. The last term of \(D\) accounts for the use of \(q'\) in the second shear.
+\clearpage
+
+\turn{The potentially expensive cross terms}
+By~\eqref{eq:small} the columns of \(U,V\) have size \(O(S^{-1/4})\) in \(X,Y\) with rapid index decay. The matrices \(V^t U, V^t QV, U^t PU\) are \(O(S^{-1/2})\) with rapid joint decay by boundedness of \(P,Q\) between these spaces and the \(L^2\) pairing. At fixed \(H\) the needed packet norms grow at most as \(C_H(1+j)^p\) for some finite \(p\). A column bound with exponent \(p+2\) already leaves a summable series. Thus \(D\) obeys the same estimate as \(U\).
+
+The uncontrolled use of \(T_q\) or \(T_p\) on weighted data could lose derivatives. For the needed columns we have instead
+\[
+ \begin{aligned}
+  \br{F_j,QV_k}&=\br{E_j^q,V_k},\\
+  \br{G_j,PU_k}&=\br{E_j^p,U_k}.
+ \end{aligned}
+\]
+The other halves of the pairings, with \(G_j/2,F_j/2\), vanish by disjoint supports. By~\eqref{eq:defects} the displayed quantities are \(O(S^{-1/4})\) with rapid joint decay. Hence \(T_q QV\) and \(T_p PU\) have the required estimates in \(X,Y\), including the entire shell correction.
+
+For clarity, writing \([Z]=Z+Z^t\), the change from the unsheared packed position covariance is
+\[
+ \tfrac12 DD^t +2G_C V^t QV G_C^t
+   +\big[\tfrac12 G_A D^t-\sqrt2 T_q QV G_C^t\big].
+\]
+For momentum it is
+\[
+ VV^t +2 F_A U^t PU F_A^t
+   +\big[ F_C V^t/\sqrt2-\sqrt2 T_p PU F_A^t\big].
+\]
+These follow directly from~\eqref{eq:delta} and independence of the inputs. Each tensor series has a sum of norm products \(O_H(S^{-1/4})\) for \(S\ge1\). For fixed \(J\) the same expressions converge in every smooth norm without a smallness requirement. The constants depend on the current state and shell. Taking \(J\) large now spends less than the remaining \(\varepsilon/2\), proves the smooth difference and completes Lemma~2.
+\clearpage

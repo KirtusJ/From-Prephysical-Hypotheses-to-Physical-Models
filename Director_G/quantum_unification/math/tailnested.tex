@@ -1,0 +1,38 @@
+\section{What a barrier must do}\label{sec:nested}
+For the rest of the proof suppose
+\[
+                  \sum_{j\ge0}\frac{1}{L_j}=\infty.
+\]
+Use small concentric open balls in a single chart with center \(0\). Say the centered state has a barrier with radii \(0<A<B\) if for \(\abs x<A,\ \abs y>B\)
+\begin{equation}\label{eq:bar}
+      P(x,y)=0,\qquad Q(x,y)=q_B(y)
+\end{equation}
+for some function \(q_B\). We keep the symmetrized position-momentum covariance zero throughout. At separated points its antisymmetric part vanishes too. Thus no derivative link crosses the barrier in a single step. We intentionally permit a position correlation constant in \(x\). The stress measurement takes one derivative there, killing the permitted constant for each spatial slot. A temporal slot uses either \(P\) or a separated cross term, both zero.
+
+\turn{Lemma 2. Insertion with arbitrarily small cost}
+Start with the reference~\eqref{eq:vac}, or a state produced in earlier insertions. Choose \(b>0\) strictly inside all the previous inner radii. Given any \(\varepsilon>0\), one can choose a sufficiently small \(a>0\) and a new centered pure quasifree Hadamard state such that
+\begin{itemize}
+\item its weighted cost~\eqref{eq:cap} changes by less than \(\varepsilon\),
+\item all earlier barriers persist and \((a,b)\) is a barrier,
+\item the symmetric position-momentum covariance is still zero and \(PQ=QP=I/4\) for the new kernels on smooth functions.
+\end{itemize}
+We allow any finite number of insertions. We never take a state limit as that number increases.
+
+\turn{Why this is enough}
+Start with a strictly positive free-particle momentum variance spending less than half the budget. Use \(m\) insertions at costs less than \(E/(2m)\). Section~\ref{sec:distance} proves that crossing all the gaps then requires more than \(m\) links.
+\clearpage
+
+\turn{Proof of the lemma, plan}
+The difficulty lies in the three simultaneous requirements. A positive addition to the covariance can remove off-diagonal entries. On its own this may spoil purity. Purifying with extra oscillators gives the wrong field space. We will put all the new oscillators back into the same scalar field without spending a fixed amount per oscillator.
+
+\begin{enumerate}
+\item Use a critical cutoff equal to one in a very small ball. Its cost can be reduced to zero along a sequence even at the borderline logarithmic weight.
+\item Construct columns \(U,V\) such that adding \(UU^t,VV^t\) to \(Q,P\) gives the new barrier. We need four exact exterior cancellations. Besides \(U,V\) themselves, \(PU,QV\) must vanish there or the purification can expose an older barrier.
+\item Realize the additions using auxiliary vacuum coordinates and two canonical transformations. The covariance equations on smooth test functions hold exactly.
+\item In a shell between the new inner and outer regions split off infinitely many canonical pairs. Reindex them to accommodate the auxiliary pairs. We use approximate vacuum behavior to estimate the cost of this operation. The canonical relations and the cancellations are exact at every finite parameter.
+\item First reduce the cost of reindexing, then the cost of the columns. We need a summable bound on the traces after both operations. Smallness of the columns in one weak norm alone would be insufficient.
+\end{enumerate}
+
+\turn{Convention on kernels}
+All transposes use real spatial \(L^2\) pairings or real sequence pairings. We use \(q,p\) as formal canonical coordinates and test all identities against smooth smearings. On this compact slice a smooth kernel has Fourier coefficients decreasing faster than any power of the two frequencies jointly. Propagating smooth differences of Cauchy data gives smooth spacetime differences by the free wave equation.
+\clearpage

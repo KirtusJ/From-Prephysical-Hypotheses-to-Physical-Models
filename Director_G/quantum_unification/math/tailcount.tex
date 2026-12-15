@@ -1,0 +1,58 @@
+\section{Charging a scale to the occupations}\label{sec:count}
+For the fixed scale \(R\), index the \(b=b_R\) selected test pairs by \(i\). Use dyadic frequencies \(K,J\ge1\), write \(w(K)=w_j\) for \(K=2^j\), and denote the corresponding projection by \(\Pi_K\) in this section. Put
+\[
+ h_K=\min(1,(K/R)^m),\qquad
+         m>4+\log_2 C_* .
+\]
+For either family of tests, say \(F_i\), the analysis map
+\[
+          v\longmapsto(\br{F_i,\Pi_K v})_i
+\]
+has operator norm at most \(C_m h_K\) on \(L^2\) with output in \(\ell^2\). Indeed the cubes have bounded overlap by their geometry. This and normalization give the bound for \(K\ge R\). At lower frequencies subtract a local polynomial of degree \(<m\) on each cube. The remainder has \(L^2\) norm at most \(C_m r^m\) times the order-\(m\) derivative seminorm there. One proof chooses the polynomial to make the averages of all derivatives through order \(m-1\) vanish, starting at top degree, then iterates Poincaré. See also
+\href{https://arxiv.org/pdf/0710.5148}{Mandel on the Bramble--Hilbert lemma}.
+Sum the squared bounds using overlap and the band restriction.
+
+\turn{Momentum vectors}
+Work in real sine and cosine modes. The unitary basis change preserves each band's total occupation. Put
+\[
+             v_{iK}=\Om^{1/2}\Pi_K F_i,\qquad
+             u_{iK}=\Om^{1/2}\Pi_K G_i .
+\]
+Zero frequency is absent by the moment condition. For \(v\), and equally for \(u\),
+\begin{equation}\label{eq:bessel}
+ \sum_i\norm{v_{iK}}^2\le C b K h_K^2,\qquad
+ \sum_i n(v_{iK})\le C K h_K^2 E/w(K).
+\end{equation}
+Here \(n(v)=\br{a(v)^\dagger a(v)}\). The first estimate follows by testing the adjoint on each coordinate vector. For the second use the analysis norm squared times the trace of the positive occupation matrix on the band.
+\clearpage
+
+\turn{Where to put the commutator}
+On the two bands \(K\ge J\), Cauchy--Schwarz in the state gives
+\begin{align*}
+ \abs{\br{a(v_{iK})^\dagger a(u_{iJ})}}
+       &\le\sqrt{n(v_{iK}) n(u_{iJ})},\\
+ \abs{\br{a(v_{iK})a(u_{iJ})}}
+       &\le\sqrt{n(v_{iK})\big(n(u_{iJ})+\norm{u_{iJ}}^2\big)} .
+\end{align*}
+Commute the annihilators to place the additional vacuum term on the \emph{lower} band. Sum in \(i\), using Cauchy--Schwarz and~\eqref{eq:bessel}. Including the conjugates, these two bands contribute at most a constant times
+\[
+ h_K h_J\left[
+        E\sqrt{\frac{KJ}{w(K)w(J)}}+
+        \sqrt{\frac{b E KJ}{w(K)}}\right]
+\]
+to the sum of absolute corrections in \(P-P_0\). The reverse ordering follows by exchange of the two families. Band expansion of the smooth difference is legitimate even for these rough tests.
+
+\turn{Two geometric sums}
+The hypotheses on \(w\) and \(m\) imply
+\[
+ \sum_K h_K\sqrt{K/w(K)}\le C\sqrt{R/w(R)},\qquad
+ \sum_K h_K^2 K/\sqrt{w(K)}\le C R/\sqrt{w(R)} .
+\]
+Above \(R\), use \(w(K)/w(R)\ge(K/R)^4\). Below, use \(w(R)/w(K)\le(R/K)^{4+\log_2 C_*}\). For the extra term first sum \(\sum_{J\le K} h_J\sqrt J\le C h_K\sqrt K\).
+
+Each correction cancels at least \(c_m/r\) by~\eqref{eq:pair}. Thus
+\[
+          bR\le C R\left(E/w(R)+\sqrt{bE/w(R)}\right).
+\]
+Absorbing half of \(b\) proves~\eqref{eq:bad}. The use of a trace on the band, in place of a diagonal ansatz for the state, lets the result apply in the presence of intermode coherences.
+\clearpage

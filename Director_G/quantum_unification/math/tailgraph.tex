@@ -1,0 +1,52 @@
+\section{What a weighted count controls}\label{sec:rows}
+Write \(Q(x,y)\) for the position covariance at time zero and \(P(x,y)\) for the momentum covariance. These are distribution kernels with respect to spatial volume. Only away from the diagonal will we use them as functions. Choose a reference
+\begin{equation}\label{eq:vac}
+       Q_0=\tfrac12\Om^{-1},\qquad P_0=\tfrac12\Om,\qquad
+       \Om e_k=\abs k e_k\quad(k\ne0),
+\end{equation}
+where \(\Om\) has any fixed strictly positive value on the constant mode. Take zero symmetric cross covariance. This is a pure Hadamard reference. The zero mode evolves freely. Its reference frequency only specifies the initial Gaussian. All differences of Cauchy kernels from this reference are smooth, with no uniform derivative estimates assumed.
+
+\turn{An estimate on whole rows}
+For \(k,l\ne0\) put
+\[
+ n_{kl}=\br{a_k^\dagger a_l},\quad m_{kl}=\br{a_k a_l},
+ \quad w(k)=w_j\ \ (2^j\le\abs k<2^{j+1}).
+\]
+We have \(\norm n_{\op}\le\tr n\le E\). Positivity gives
+\begin{equation}\label{eq:whole}
+  \sum_l\abs{n_{kl}}^2\le E n_k,\qquad
+  \sum_l\abs{m_{kl}}^2\le (1+E)n_k .
+\end{equation}
+For the second test any finite unit combination \(a(c)=\sum_l c_l a_l\). Commute \(a_k\) past it and apply Cauchy--Schwarz in the state to \(a(c)^\dagger\) and \(a_k\). The commutator gives the extra \(1\). Taking the supremum proves the bound. Summing individual entry bounds with an extra \(1\) per entry would fail. The first inequality follows from \(n^2\le E n\).
+
+Weight by \(w(k)\) and sum in \(k\). Either matrix also satisfies the estimate with the weight on \(l\) by symmetry of the absolute values. This part of the argument needs positivity and the commutation relations only.
+\clearpage
+
+\turn{Hold one end still}
+For any unit spatial vector \(e\) at \(x\), set
+\[
+ u(y)=\da_{x,e}(Q-Q_0)(x,y)
+\]
+with its spatial average in \(y\) subtracted. We claim
+\begin{equation}\label{eq:row}
+ \norm{u}_{H^{1/2}}^2
+ \ \le\ C (E+2E^2)\sum_{k\ne0}\frac{\abs k}{w(k)} .
+\end{equation}
+Use inhomogeneous Sobolev norms, with squared weight \((1+\abs l^2)^s\) for \(H^s\). The derivative removes the constant mode in the first leg. Subtracting the average removes it in the second, including correlations with an uncontrolled constant displacement.
+
+In the canonical expansion
+\[
+ q(x)=\frac{q_0}{\sqrt V}+
+       \sum_{k\ne0}\frac{a_k\ee^{\im k\cdot x}+
+       a_k^\dagger\ee^{-\im k\cdot x}}{\sqrt{2V\abs k}},
+ \qquad V=(2\pi)^3 ,
+\]
+the commutator term cancels the reference. For each remaining contribution the absolute Fourier coefficient of \(u\) at \(l\ne0\) is bounded by a constant times
+\[
+ \frac{1}{\sqrt{\abs l}}
+ \sum_{k\ne0}\sqrt{\abs k}\,\abs{A_{kl}},
+\]
+up to reflections of the indices, with \(A=n\) or \(m\). Squaring the sum by Cauchy--Schwarz with \(w(k)\), multiplying by the \(H^{1/2}\) weight and summing in \(l\) gives~\eqref{eq:row} by~\eqref{eq:whole}.
+
+The shell of radius \(R=2^j\) contains \(\app R^3\) lattice points. Its contribution to the sum on the right is comparable to \(R^4/w_j=1/L_j\). Thus in the first convergent case we have a uniform row bound \(M\). The estimate is too weak for direct pointwise evaluation of another derivative. We next use two different transverse directions.
+\clearpage

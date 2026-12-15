@@ -1,0 +1,41 @@
+\section{When every close pair is linked}\label{sec:direct}
+Assume \(\sum_j 2^{4j}/L_j<\infty\). In the mixed derivative tensor (one derivative per argument), each nonzero-mode leg costs at most a constant times the square root of the frequency. As before the reference removes the commutator. A single entry of the difference has a nonzero-mode part bounded by a constant times a sum of expressions of the form
+\[
+ \sum_{k,l\ne0}\sqrt{\abs k\abs l}\,\abs{A_{kl}}
+ \le
+ \left(\sum_{k,l\ne0}\frac{\abs k\abs l}{w(k)+w(l)}\right)^{1/2}
+ \left(\sum_{k,l\ne0}(w(k)+w(l))\abs{A_{kl}}^2\right)^{1/2}.
+\]
+The second factor is bounded by~\eqref{eq:whole}. In the first squared factor, group by the shell of the higher frequency \(R=2^j\). Each sum of \(\abs k\) up to \(2R\) costs \(O(R^4)\). Hence that shell costs \(O(R^8/w_j)\). The sum converges. The use of the \emph{sum} of the two weights avoids an unnecessary stronger series condition.
+
+Only \(p_0\) can appear from the constant mode. Since it commutes with \(a_k\), \(\abs{\br{p_0 a_k}}^2\le 2E n_k\), and similarly for its conjugate. Their contributions are bounded using \(\sum\abs k/w(k)<\infty\). The term with two zero modes is bounded directly by the cap.
+
+It follows that all first mixed derivative entries differ from the reference by uniformly bounded continuous functions. The reference transverse derivative diverges as a positive constant times \(r^{-4}\). Every sufficiently near pair is linked. This proves the upper half of~\eqref{eq:direct}.
+
+\turn{What is required to disprove uniformity?}
+For each positive budget and arbitrarily close distinct \(x,z\), we must construct a state with all sixteen entries vanishing at this pair. It is permissible to choose the state after fixing the pair. No fixed Hadamard state can lose these links arbitrarily near its own diagonal.
+\clearpage
+
+\turn{Eight interpolation conditions}
+Fix the pair. In a sufficiently high band \(R\le\abs k<2R\) take the real space of trigonometric polynomials with those frequencies. Let \(D_R\) map a polynomial \(f\) to the following four evaluations at each point.
+\[
+                (\Om^{1/2}f,\ \nabla\Om^{-1/2}f).
+\]
+For some \(c_0>0\) independent of all sufficiently large bands,
+\begin{equation}\label{eq:band}
+                   D_R D_R^*\ \ge\ c_0 R^4 I_8.
+\end{equation}
+To see this, insert a smooth radial Fourier multiplier \(0\le\zeta(k/R)\le1\) supported in \(1<\abs{k/R}<2\) and positive on a subannulus. This decreases the Gram matrix. At one point the scaled diagonal block is a Riemann sum with symbol
+\[
+      \zeta(v)\,d(v)d(v)^*,\qquad
+      d(v)=(\sqrt{\abs v},\im v/\sqrt{\abs v})^t .
+\]
+Its limit, including \(1/V\), is positive definite by parity and spherical symmetry. Off-diagonal blocks have the phase \(\ee^{\im k\cdot(x-z)}\). Difference the smooth symbol along any coordinate with nontrivial phase. A factor of \(1/R\) is gained at each step by summation by parts. Complex plane waves compute the same real Gram since the frequencies occur in opposite pairs.
+
+\turn{Orthonormal columns}
+For \(0<c<\sqrt{c_0}\) take \(A=cR^2 D_R^*(D_R D_R^*)^{-1}\). It has norm strictly below one. Add in the kernel an isometric image of \((I-A^*A)^{1/2}\). The kernel has dimension at least eight for every sufficiently large \(R\). This gives an isometry \(U_R\) from \(\RR^8\) such that
+\[
+                  D_R U_R=cR^2 I_8 .
+\]
+This exact interpolation lets the temporal and spatial conditions be imposed on disjoint sets of coordinates.
+\clearpage

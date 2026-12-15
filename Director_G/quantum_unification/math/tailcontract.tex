@@ -1,0 +1,64 @@
+\section{A uniform question about one instant}\label{sec:contract}
+Use a fixed flat spacetime with spatial section \(\TC^3=(\RR/2\pi\ZZ)^3\). Set \(c=\hbar=1\). All observations in this study refer to \(t=0\). Specify finitely many canonically normalized, real, massless, minimally coupled free scalar fields. Each has a smooth mean and the same, unknown, centered quasifree Hadamard fluctuations. The centered fields are independent. No homogeneity or time-translation invariance is assumed.
+
+Give the observer connected stress correlations of orders two through \(m\), at all lists of mutually distinct points and in all tensor components. A finite order means a bound on the number of points per correlation. There is no cap on the number of lists or the precision.
+
+\turn{The recovery property}
+The goal is to identify the number of species, the mean gradients up to one common orthogonal transformation, and the mixed derivatives in opposite arguments of the centered two-point function. This is the target of Theorem~6 of the
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/d3e84b341f82e0d5cfc8d98175ff8b35791a7338/Director_G/quantum_unification/Stress.tex}{companion study Q13.A}.
+
+The question concerns uniformity. Can the observer fix \(m\) from a positive budget alone? An upper bound should work for the indicated targets even against competitors with no budget bound. A lower example should obey the budget on both sides.
+
+\turn{The adjacency property}
+Call two distinct points linked if the bilinear covariance of the field derivatives of one centered copy is nonzero for some choice of the two spacetime slots. Must every sufficiently close pair be linked, with one radius for every state under the budget? Direct links make recovery easier. It is possible to recover all the target quantities without having these direct links.
+\clearpage
+
+\turn{What is being bounded?}
+Use orthonormal plane waves, with one annihilator \(a_k\) for each nonzero integer vector \(k\). Its frequency is \(\abs k\). In the centered state write \(n_k=\br{a_k^\dagger a_k}\). Use canonical coordinates \(q_0,p_0\) for the constant normalized mode. Impose for each copy
+\begin{equation}\label{eq:cap}
+ \mathcal E_w=\tfrac12\br{p_0^2}+
+ \sum_{j\ge0} w_j \sum_{2^j\le\abs k<2^{j+1}} n_k\le E .
+\end{equation}
+This is a weighted expectation of occupation numbers. It is conserved under free evolution. It is not a power of the total Hamiltonian. We take \(E>0\). A centered Gaussian free particle with a sufficiently large finite position variance can meet any such cap at zero frequency.
+
+Take \(w_j=2^{4j}L_j\) with
+\[
+       1\le L_j\le L_{j+1}\le C_* L_j
+\]
+for some fixed \(C_*\). This includes the difficult boundary and larger costs. The lower example for \(L_j=1\) also covers weaker costs by comparison. Fixed multiplicative changes of the weights do not affect a statement for every positive budget.
+
+\turn{Theorem 1. Two summability tests}
+For every \(E>0\),
+\begin{align}
+ \text{uniform finite recovery}&\iff\sum_{j\ge0} 1/L_j<\infty ,
+                                      \label{eq:rec}\\
+ \text{uniform direct adjacency}&\iff\sum_{j\ge0} 2^{4j}/L_j<\infty .
+                                      \label{eq:direct}
+\end{align}
+In the first convergent regime every sufficiently close pair has a path of at most two links. Both failures can be witnessed by pure quasifree background states with zero symmetrized position-momentum covariance.
+\clearpage
+
+\turn{Reading the thresholds}
+For \(w(k)=\abs k^s\) compare the weights within each band. The same argument applies to \(w(k)=\abs k^s\log^\beta(2+\abs k)\) with the natural logarithm.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Cost at large frequency \(r\)& Uniform recovery & Direct adjacency\\
+\midrule
+\(r\) & No & No\\
+\(r^4\log^\beta(2+r)\)& Exactly if \(\beta>1\) & No\\
+\(r^s,\quad 4<s<8\)& Yes & No\\
+\(r^8\log^\beta(2+r)\)& Yes & Exactly if \(\beta>1\)\\
+\(r^s,\quad s>8\)& Yes & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the borderline rows this follows by comparison with the series \(\sum (1+j)^{-\beta}\). A negative logarithmic power at exponent four is dominated by \(r^4\). Eventually comparable weights can be extended over finitely many low bands by changing constants.
+
+\turn{Proof strategy}
+The direct test involves a double sum over pairs of momenta. For a two-link path the intermediate point can vary. The derivative structure gives an antisymmetric product whose integral costs fewer derivatives. We prove both upper statements before constructing obstructions.
+
+To erase the direct link between two points, use a small change of a few coordinates in many high-frequency bands. To defeat \emph{every} measurement of a given order takes more work. We will arrange successive shells through which a correlation must pass. At each step a new region can be made small enough to cost as little as desired. Keeping the global state pure requires finding room for additional Gaussian coordinates without damaging the earlier cancellations.
+
+The statement is about what a fixed model permits. It does not infer existence of a preparation device or establish the assumed free dynamics from observations.
+\clearpage

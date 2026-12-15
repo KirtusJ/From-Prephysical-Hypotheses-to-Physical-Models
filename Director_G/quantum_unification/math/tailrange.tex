@@ -1,0 +1,70 @@
+\section{Pure states with correlations of finite range}\label{sec:range}
+To obtain the reverse inequalities in~\eqref{eq:rate}, use a different construction. It is translation invariant and has nonzero symmetric position-momentum correlations. Its range can be reduced uniformly over space at a calculable cost.
+
+\turn{Lemma 4. A pair of entire profiles}
+Take real even Schwartz \(\rho\) with \(\hat\rho\) smooth, supported on \([-1,1]\) and identically one near zero. Use \(\hat f(t)=\int\exp(-\im tu)f(u)\dd u\). Put
+\[
+           A=\rho*\abs{\cdot}^{-1/2},\qquad
+           B=\rho*\abs{\cdot}^{1/2}.
+\]
+Both are smooth even functions whose Fourier transforms are compactly supported distributions. They extend to entire functions by pairing those distributions with the complex exponential. At \(u\to+\infty\) they agree with \(u^{-1/2}\) and \(u^{1/2}\) respectively up to \(O_N(u^{-N})\) for every \(N\).
+
+To prove the last claim, note that \(\int\rho=1\) and all positive moments vanish by differentiation at zero. In the convolution integrate separately over \(\abs v<u/2\) and its complement. In the first region Taylor expand \((u-v)^{\pm1/2}\) through an arbitrarily high degree. The missing tails of each moment are rapidly small. The second region costs less than any inverse power, using rapid decay and local integrability at \(v=u\).
+
+\turn{An exact completion}
+Define
+\[
+       D=AB-1,\qquad F=(A,D),\qquad G=(-D,B(1-D)).
+\]
+All deviations from \((u^{-1/2},0)\) and \((0,u^{1/2})\) decrease rapidly at positive infinity. At \emph{every} real argument, including zero,
+\begin{equation}\label{eq:completion}
+            \det\begin{pmatrix}F\\G\end{pmatrix}
+                  =AB(1-D)+D^2=1 .
+\end{equation}
+We have avoided division by either profile. A reciprocal might not have compactly supported Fourier transform.
+\clearpage
+
+\turn{The mode state}
+Choose a small \(\ell>0\). On each normalized real mode including zero take the two output quadratures to be a linear transform of a minimum-uncertainty pair of covariance \(I/2\). Use the matrix with rows \(\sqrt\ell F,\ G/\sqrt\ell\), evaluated at \(u=\ell\abs k\). This gives the three symmetric multipliers
+\begin{equation}\label{eq:three}
+             Q=\tfrac{\ell}{2}\abs F^2,\qquad
+             C=\tfrac12 F\cdot G,\qquad
+             P=\tfrac1{2\ell}\abs G^2 .
+\end{equation}
+Use these same multipliers on each sine-cosine pair. Equation~\eqref{eq:completion} gives \(QP-C^2=1/4\). Both transform and inverse have polynomial growth, act on the smooth phase space and preserve its canonical pairing. This gives a pure state. By Lemma~4 all three changes from the reference are smoothing for fixed \(\ell\), so the evolved state is Hadamard.
+
+\turn{Why the range is exact}
+The Fourier supports in the one real parameter are contained respectively in intervals of radii \(4,5,6\). This follows by addition of supports under convolution. In applying the multipliers use \(\sqrt{-\Delta}\) with its true zero eigenvalue, including in~\eqref{eq:three}.
+
+For smooth tests \(h,k\) at distance greater than \(6\ell\), the smooth function
+\[
+                 t\longmapsto
+        \br{h,\cos(t\ell\sqrt{-\Delta})\,k}
+\]
+vanishes on a neighborhood of \([-6,6]\) by finite wave speed. Pairing it with each compactly supported Fourier distribution gives zero. Termwise inversion is valid by rapid decay of the test coefficients, including after any fixed number of \(t\)-derivatives. This is the test-function version of the wave argument in
+\href{https://arxiv.org/pdf/1202.4052}{Chen, Ouhabaz, Sikora and Yan, Lemma~2.1}, which treats integrable transforms.
+
+The antisymmetric equal-time term is supported on the diagonal. Differentiation cannot enlarge support. No derivative link can extend beyond \(6\ell\).
+\clearpage
+
+\turn{The budget}
+Use dyadic \(R=\ell^{-1}\). At \(u>0\) the occupation per mode and its exact square identity are
+\begin{align}
+        4n(u)&=u\abs F^2+\abs G^2/u-2,\nonumber\\
+      4u n(u)&=(u A-B(1-D))^2+(u-1)^2D^2 .
+                                      \label{eq:occ}
+\end{align}
+Thus \(0\le n(u)\le C/u\) for \(u\le1\) and \(n(u)\le C_Nu^{-N}\) for \(u\ge1\). The zero-mode cost is \(\abs{G(0)}^2/(4\ell)\). For weights increasing with bounded jumps and \(w(K)\ge K\) on dyadic frequencies,
+\begin{equation}\label{eq:shortprice}
+ \mathcal E_w\le C R+
+ C\sum_{K\le R}K^3w(K)\frac RK+
+ C_N\sum_{K> R}K^3w(K)(K/R)^{-N}
+ \le C' R^3 w(R) .
+\end{equation}
+The last sum uses \(N>3+\log_2\sup_j(w_{j+1}/w_j)\).
+
+\turn{The two lower bounds}
+At large \(E\) decrease \(R_E\) by a fixed dyadic factor so~\eqref{eq:shortprice} fits the budget. Such a factor exists by the cubic term alone. The resulting \(R\) remains comparable to \(R_E\). Two points at a fixed positive distance require at least a constant times \(R\) links.
+
+Choose two small fixed open balls at positive distance. Inside each put a nonzero smooth velocity packet. The relative-sign argument of Section~\ref{sec:distance} applies verbatim with link length at most \(6/R\). Thus recovery can require at least a constant times \(R\) sites per correlation, even against another preparation with the same centered state. For bounded \(E\) the lower bounds follow by adjusting constants since diameter is at least one and the order starts at two. This proves Theorem~3.
+\clearpage

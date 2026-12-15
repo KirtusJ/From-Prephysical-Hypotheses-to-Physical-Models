@@ -1,0 +1,35 @@
+\section{Why the packets approach vacuum coordinates}\label{sec:decay}
+In coordinates \(s\) centered on the \(j\)th ball take a nonzero real smooth bump \(a\) supported in \(\abs s<1/3\). With \(N_j=Hj^8\), start from
+\[
+    D_j(s)=N_j^{-1}\da_{s_1}
+         \big(a(s/r_j)\sin(N_j s_1)\big).
+\]
+The derivative makes the integral exactly zero. The product \(N_j r_j=cHj^6\) grows. Therefore \(\norm{D_j}_2^2\app r_j^3\) uniformly for large \(H\), by the average of the squared cosine with an error \(O((N_jr_j)^{-1})\) relative to the scale. The differentiated bump term obeys the same relative norm bound. Also \(\norm{\Om D_j}_2\le C N_j\norm{D_j}_2\). Hence
+\[
+ \br{D_j,\Om^{-1}D_j}
+ \ \ge\ \frac{\norm{D_j}_2^4}{\br{D_j,\Om D_j}}
+ \ \ge\ c'\frac{r_j^3}{N_j}.
+\]
+Normalize \(D_j\) by the inverse square root of this pairing to get \(F_j\). All normalizing factors cost at most a fixed power of \(Hj\), as do derivatives of any fixed order. Applying \(\Om^{-1}\) and the scaled cutoff gives the same polynomial conclusion for \(G_j\), for instance by Sobolev embedding.
+
+\turn{Weak decay}
+Integrate a smooth test against \(F_j\) by parts repeatedly in \(s_1\) using the oscillation. Each step gains at least \((N_j r_j)^{-1}\) up to constants and seminorms of the test. This beats every power of \(Hj\). For \(G_j\), move \(\Om^{-1}\) to the cutoff times the test. Equivalently use \(\Om^{-1}F_j\) on the whole test and the tail estimate on the next page. The latter form makes the uniform control transparent.
+\clearpage
+
+\turn{Control beyond the support}
+Away from coincidence the kernel of \(\Om^{-1}\) and its derivatives of total order \(m\) are bounded by \(C_m(1+\dm(x,y)^{-2-m})\). One direct justification uses
+\[
+ \abs k^{-1}=\pi^{-1/2}\int_0^\infty
+                           t^{-1/2}\ee^{-t\abs k^2}\dd t,\qquad k\ne0 .
+\]
+In the torus heat kernel subtract the constant mode. The large-\(t\) part and the constant-mode adjustment are smooth. For \(0<t<1\), periodize the Euclidean heat kernel. Near the diagonal all but the nearest image have smooth integrated kernels with summable derivatives. Integrating the nearest Gaussian to infinity adds only a smooth change and gives \(1/(2\pi^2\abs{x-y}^2)\). This also proves the reference singularity used in Section~\ref{sec:wedge}.
+
+On the support of one minus the cutoff for \(G_j\), the integration variable in \(F_j\) stays at least \(r_j/6\) away. Each additional derivative on the kernel costs at most one further factor \(r_j^{-1}\) in this estimate. Integration by parts as above gives
+\[
+           \norm{\Om^{-1}F_j-G_j}_{C^m}
+                   \le C_{m,N}(Hj)^{-N}\quad\text{for all }m,N,
+\]
+including derivatives hitting the cutoff. The finitely many fixed prefactors in \(r_j^{-1}\) and the normalization are absorbed by taking more integrations. This proves weak decay for \(G_j\) too, by continuity of \(\Om^{-1}\) on smooth functions.
+
+Since \(Q-Q_0,P-P_0\) have smooth kernels, weak decay gives the same rapid estimates on their actions on \(F_j,G_j\), in every smooth norm. Applying \(\Om\) to the tail estimate loses only a finite number of derivatives for each required norm. With~\eqref{eq:vac} this proves both defects in~\eqref{eq:defects}.
+\clearpage

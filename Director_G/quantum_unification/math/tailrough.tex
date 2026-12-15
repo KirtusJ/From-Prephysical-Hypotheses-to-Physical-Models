@@ -1,0 +1,34 @@
+\section{Tests on sets of positive volume}\label{sec:rough}
+Fix an integer \(m\ge1\), to be chosen from the weight growth. In each bad pair we can use real tests \(F,G\) of \(L^2\) norm one, supported almost everywhere in \(A,B\) on separated subboxes, with
+\begin{align}
+ &\int F p=\int G p=0 \quad(\deg p<m),\nonumber\\
+ &\abs{\br{F,P_0 G}}\ge c_m/r .\label{eq:pair}
+\end{align}
+Polynomials use coordinates in a local lift. For now the kernel is paired only on separated sets. These tests need not belong to the form domain on the diagonal.
+
+\turn{Scale and separation}
+Remove a thin strip at the faces of each cube, of thickness \(\delta r\). For fixed sufficiently small \(\delta>0\) a fixed positive fraction remains in each set. In rescaled coordinates the remaining boxes are separated, contained in a bounded region, and drawn from finitely many possible geometries. It is enough to work in these boxes.
+
+For \(u\ne v\), in a lift,
+\begin{equation}\label{eq:period}
+ P_0(u,v)=\frac{\Om(0)}{2V}-
+  \frac{1}{2\pi^2}\sum_{l\in\ZZ^3}
+              \abs{u-v+2\pi l}^{-4}.
+\end{equation}
+Apply \(-\Delta\) to the heat integral for \(Q_0\) in Section~\ref{sec:decay}, restoring the constant value for \(P_0\) separately. The absolute integrals after differentiation cost at most a constant times the displayed summands. In particular the \emph{differentiated} image series is summable. It is real analytic away from coincidence by normal convergence in small complex neighborhoods.
+
+The kernels \(r^4 P_0(u_0+r s,u_0+r t)\) extend continuously to \(r=0\) on the two boxes, with limit \(-1/(2\pi^2\abs{s-t}^4)\). Unit \(L^2\) rescaling leaves the overall factor \(r^{-1}\) in the pairing.
+\clearpage
+
+\turn{Why no finite collection of moments suffices to erase the pairing}
+Replace each rescaled indicator by a density \(\rho,\sigma\) in \([0,1]\) on the respective box with its integral at least the promised positive constant. This is a compact set of pairs in the weak-star topology of \(L^\infty\). Include the compact scale parameter, with its zero limit.
+
+Every one of the scaled kernels has infinite rank as a map between the two weighted \(L^2\) spaces. Indeed the sections at finitely many distinct first arguments are independent on any set of positive measure in the second box. A linear relation would vanish there, hence everywhere by real analyticity on the connected complement of the poles. The singularities at the distinct first arguments force the coefficients separately to vanish. This works on the torus for \(r>0\), and on Euclidean space at \(r=0\). Finite rank would place almost every section in one fixed finite-dimensional space, an impossibility.
+
+Orthogonal projection off polynomials of degree \(<m\) on each side changes the operator by finite rank only. A nonzero pairing therefore remains. Polynomials are dense for these compactly supported finite measures. Take a pair of polynomial inputs projected off the low degrees, normalized in the respective weighted \(L^2\) norms, which have nonzero pairing.
+
+\turn{Uniformity}
+For these two fixed input polynomials the projections vary continuously with the measures. Their finite Gram matrices are nonsingular since a nonzero polynomial cannot vanish on a positive-measure set. Normalizations stay positive locally. Pairings are continuous also, by uniform approximation of continuous kernels by finite sums of products on the two boxes. A finite subcover gives \(c_m>0\).
+
+Return to indicators, extend the two projected polynomials by zero outside the sets, and rescale. This proves~\eqref{eq:pair}. These bounded measurable tests can be used on the smooth differences of kernels or against separated reference kernels. In particular \(\br{F,PG}=0\) in this off-diagonal sense by~\eqref{eq:nolink}.
+\clearpage

@@ -1,0 +1,43 @@
+\section{Finding room in the same scalar field}\label{sec:packet}
+Take disjoint closed balls well inside \(b/4<\abs x<b/2\) with radii \(r_j=c j^{-2}\) for \(j=1,2,\ldots\). For example place their centers along a fixed short segment, with successive center separations \(3r_j\), using small \(c\). They accumulate inside the shell.
+
+In the inner third of ball \(j\) choose a real function \(F_j\) with integral zero and
+\[
+             \br{F_j,\Om^{-1}F_j}_{L^2}=1 .
+\]
+Take \(G_j\) equal to \(\Om^{-1}F_j\) multiplied by a smooth rescaled cutoff supported inside the ball and equal to one on its inner half. Then
+\begin{equation}\label{eq:dual}
+                     \br{F_i,G_j}_{L^2}=\delta_{ij}
+\end{equation}
+exactly. Write
+\[
+       u_j=\br{F_j,q},\quad v_j=\br{G_j,p},
+ \qquad
+       q=q_c+\sum_j G_j u_j,\quad p=p_c+\sum_j F_j v_j.
+\]
+Here \(\br{F_j,q_c}=\br{G_j,p_c}=0\). Equation~\eqref{eq:dual} gives canonical pairs and a symplectically orthogonal complement. The shear columns vanish throughout the shell, so these pairs are unchanged by~\eqref{eq:shear}.
+
+\turn{Packing the coordinates}
+Use the original complement, adding the field shear terms there. In packet \(3j\) place \((u_j,v_j)\). In \(3j-2,3j-1\) place \((\alpha_j,\beta'_j)\), \((\gamma'_j,\delta_j)\) respectively. Synthesize each output packet using \(G_i\) for position and \(F_i\) for momentum at its new index \(i\).
+
+A reindexing preserves the sum of the two-forms. To get a pure field state we need this to be a bijection of the appropriate spaces. A proper embedding followed by discarding some coordinates could give a mixed state instead.
+\clearpage
+
+\turn{Three estimates on the packets}
+There will be a large integer carrier parameter \(H\). In Section~\ref{sec:decay} we verify these properties for \(H\) sufficiently large.
+\begin{enumerate}
+\item Each \(C^k\) norm of \(F_j,G_j\) grows at most polynomially in \(Hj\).
+\item Pairing either packet with any smooth function is \(O_N((Hj)^{-N})\) for every \(N\), with a constant controlled by a fixed smooth norm of that function.
+\item In every smooth norm
+\begin{equation}\label{eq:defects}
+ E_j^q=QF_j-G_j/2,\qquad E_j^p=PG_j-F_j/2
+              \quad\text{are }O_N((Hj)^{-N}).
+\end{equation}
+\end{enumerate}
+With the first two properties, synthesis of Schwartz data converges in every smooth norm even at the accumulation point. Analysis gives Schwartz data on every smooth input. Both maps are continuous. Splitting by~\eqref{eq:dual}, permuting whole pairs and synthesizing are therefore a continuous symplectic bijection with continuous inverse on the indicated direct sums. The same is true for the shears.
+
+\turn{Purity and the inverse identities}
+Write \(T\) for the combined map on phase data, \(J_{\rm in},J_{\rm out}\) for the canonical symplectic matrices. Its transpose on smooth smearings is also a bijection since \(T^t=-J_{\rm in}T^{-1}J_{\rm out}\). The canonical algebra of the final field is carried onto the input algebra. The input product is pure, equivalently the direct sum of pure one-particle structures has dense real image. Transport by this isomorphism preserves purity.
+
+More explicitly \(T\) acts by some \(D\) on positions and \(D^{-t}\) on momenta. Thus the output products \(QP,PQ\) equal \(I/4\) if the input products do. This also verifies the identity needed for the next insertion. We still owe smoothness of the changed kernels and control of their cost.
+\clearpage

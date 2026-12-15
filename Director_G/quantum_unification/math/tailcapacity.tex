@@ -1,0 +1,52 @@
+\section{Cutoffs at the limiting regularity}\label{sec:capacity}
+Use the weighted Sobolev norm
+\[
+ \norm f_{s,L}^2=\abs{\hat f(0)}^2+
+       \sum_{i\ge0}2^{2si} L_i \norm{\Pi_i f}_2^2,
+\]
+where \(\Pi_i\) projects to the \(i\)th nonzero band. Smooth functions have finite norm since \(L_{i+1}\le C_*L_i\). For the costs of changes in \(Q,P\) we will use respectively
+\[
+                      X=\HH^{5/2}_L,\qquad Y=\HH^{3/2}_L.
+\]
+Their squared weights are comparable to \(\abs k w(k)\) and \(w(k)/\abs k\) off zero. In particular \(P:X\to Y\) and \(Q:Y\to X\) are bounded for the current fixed state. This follows from~\eqref{eq:vac} and the smoothing differences.
+
+\turn{A finite combination}
+Take a fixed smooth compactly supported bump \(\theta\) equal to one near zero, and let \(\theta_j(x)=\theta(2^j x)\) in the chart. Fix \(j_0\) sufficiently large. For \(J\ge j_0\) put
+\begin{equation}\label{eq:cut}
+ S=\sum_{j=j_0}^J L_j^{-1},\qquad
+ \varphi=S^{-1}\sum_{j=j_0}^J L_j^{-1}\theta_j .
+\end{equation}
+This function is one on a ball of radius \(a\) proportional to \(2^{-J}\).
+
+For \(d=0,1\), let \(g\) be smooth with \(g(0)=0\) required only for \(d=1\). We will use
+\begin{equation}\label{eq:capacity}
+            \norm{\varphi g}_{3/2+d,L}\le C(g) S^{-1/2}.
+\end{equation}
+The constant can be taken proportional to a fixed finite smooth norm of \(g\), uniformly in \(J\). It is important to subtract the value at zero in the position construction. A cutoff alone pays the cost in \(Y\), while a cutoff times a function vanishing at zero pays it in \(X\).
+\clearpage
+
+\turn{Proof of the estimate}
+Write \(s=3/2+d\). Scaling and the mean value theorem give
+\[
+ \norm{\theta_j g}_2\le C(g)2^{-sj},\qquad
+ \norm{\theta_j g}_{H^K}\le C_K(g)2^{(K-s)j}
+\]
+for any sufficiently large integer \(K\). When \(d=1\) and no derivative hits \(g\), its size on the support gives the factor \(2^{-j}\). If at least one hits \(g\), at least one fewer hits the rescaled cutoff.
+
+Thus the contribution of the \(j\)th bump before its scalar coefficient, measured in output band \(i\), satisfies
+\[
+ 2^{si}\sqrt{L_i}\norm{\Pi_i(\theta_j g)}_2
+     \ \le\ C_K(g)\sqrt{L_j}\,h_{i-j},\qquad
+ h_n=
+ \begin{cases}
+     2^{sn},&n\le0,\\
+     2^{-(K-s)n}C_*^{n/2},&n>0 .
+ \end{cases}
+\]
+For \(i\le j\) use monotonicity. For \(i>j\) use the derivative estimate and the bound on successive ratios. Choose \(K\) large enough that \(h\in\ell^1(\ZZ)\). We can include the constant coefficient in the output band \(i=0\) for this upper estimate since \(L_0\ge1\).
+
+Apply the triangle inequality in \(\ell^2\) to translates of the sequence \(1/(S\sqrt{L_j})\), extended by zero outside the chosen interval. Its squared norm is \(1/S\). Convolution with \(h\) therefore proves~\eqref{eq:capacity}.
+
+\turn{A useful specialization}
+For a real orthonormal trigonometric basis \(e_k\), including the constant, both \(g=e_k\) for \(d=0\) and \(g=e_k-e_k(0)\) for \(d=1\) have constants \(C(g)\) growing at most polynomially in the frequency. We will multiply by a rapidly decreasing weight to control all columns simultaneously.
+\clearpage

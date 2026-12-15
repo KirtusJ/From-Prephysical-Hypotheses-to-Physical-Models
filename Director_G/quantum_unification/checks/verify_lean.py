@@ -125,7 +125,14 @@ modules={
 'NoiseDecode':'act inj read flat_one last recover',
 'NoisePole':'complete forced bracket first',
 'NoiseRange':'small large cost trace closeEdge',
-'NoiseReach':'outward inward blind'}
+'NoiseReach':'outward inward blind',
+'ShellBudget':'combine normalized price excess minimum normalizedCost cancel quadratic',
+'ShellShear':'reverse onto bijective preserves symplectic',
+'ShellSplit':'complement everyIndex everySource exactPermutation noLoss',
+'ShellGraph':'bilinear divergence reference wins both',
+'ShellMoments':'row both shrink',
+'ShellRange':'completion symplectic gram support occupancy positive excited',
+'ShellMesh':'absorb annuli packed split solidAngle balance chain'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

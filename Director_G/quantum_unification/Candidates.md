@@ -144,3 +144,9 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Reject the implication to a uniquely quantum readout.** For the prescribed mutually spacelike observations, a classical generalized field reproduces all the contractions entering the data. A mean metric also supplies far less than the assumed stress data. The gravity and apparatus questions remain open.
 
 **Separate the next test.** Without spatial homogeneity the argument that bounds every nearby link from the global energy fails. Check whether this is a problem with the estimate or a true failure of uniform identification.
+
+## Q13.B · Spectral moments and a hidden relative sign
+
+**Reject a uniform single-slice order from energy alone.** A [pure construction](math/tailnested.tex) permits as many missing-link regions as desired at arbitrarily small positive cost. A [second pure construction](math/tailrange.tex) with mixed position-momentum covariance has finite range everywhere at a calculable price.
+
+**Retain a conditional rate.** In three spatial dimensions a power cost per occupied mode above exponent four gives a uniform recovery order. The [two-link estimate](math/tailwedge.tex) can work where the [direct-link estimate](math/taildirect.tex) fails. No lower bound on the size of an observable experimental signal is implied. Test next how a positive duration changes the answer when the energy is spatially concentrated.

@@ -1,0 +1,43 @@
+\section{Removing one direct link}\label{sec:squeeze}
+Now assume \(\sum_j 2^{4j}/L_j=\infty\). Choose the reference value of \(\Om\) at zero small enough to spend less than \(E/2\) on zero-mode momentum. For a self-adjoint real finite-band operator \(B\), \(\norm B_{\op}\le1/2\), set
+\begin{equation}\label{eq:pure}
+ P=\tfrac12\Om^{1/2}(I+B)\Om^{1/2},\qquad
+ Q=\tfrac12\Om^{-1/2}(I+B)^{-1}\Om^{-1/2}.
+\end{equation}
+Retain zero symmetric cross covariance. This is a canonical linear change of the reference. Indeed \(p\) transforms by \(\Om^{1/2}(I+B)^{1/2}\Om^{-1/2}\) and \(q\) by its inverse transpose. The state stays pure. We will use only finitely many trigonometric polynomials, so its difference from the reference is smooth and the state remains Hadamard.
+
+\turn{The target includes the constant momentum}
+Write \(p_*=P_0(x,z)\) and \(D_*=\nabla_x\nabla_z Q_0(x,z)\) for the scalar and \(3\times3\) target at our pair. In particular \(p_*\) includes \(\Om(0)/(2V)\). The off-site time-space and space-time entries are already zero.
+
+In each chosen band \(R=2^j\) prescribe a fraction \(t_j>0\) of the cancellation with \(\sum_j t_j=1\). Let \(B\) be zero off the direct sum of the eight-column images from~\eqref{eq:band}. Act separately in each image. Within it take two independent blocks.
+\begin{itemize}
+\item On the two temporal coordinates choose \(B\) to be off-diagonal with each off-diagonal entry \(-2t_j p_* /(c^2 R^4)\).
+\item On the six spatial coordinates prescribe \((I+B)^{-1}-I\) with diagonal blocks zero and upper off-diagonal block \(-2t_j D_* /(c^2 R^4)\). The lower block is its transpose.
+\end{itemize}
+\clearpage
+
+By taking the bands sufficiently high, inversion on the spatial block is well defined, with the resulting restriction \(B_j\) satisfying
+\begin{equation}\label{eq:blocksize}
+ \norm{B_j}_{\op}\le C_{x,z}t_j R^{-4}\le 1/2 .
+\end{equation}
+Using \(D_R U_R=cR^2 I_8\) on both legs of~\eqref{eq:pure} gives precisely \(-t_j p_*\) and \(-t_j D_*\) as the changes. The two blocks do not interfere. Summing removes every entry of the first mixed derivative tensor at the pair. There is no assertion about its higher derivatives.
+
+\turn{Cost of a squeeze}
+For a nonzero frequency shell the total occupation equals the trace on that shell of
+\[
+ \tfrac12\big(\Om^{1/2} Q\Om^{1/2}
+                +\Om^{-1/2} P\Om^{-1/2}-I\big).
+\]
+Indeed each real oscillator contributes half the sum of its two scaled variances minus \(1/2\). Passing between traveling waves and the real basis preserves this sum. On the active subspace this operator is
+\[
+      \tfrac14\big((I+B_j)^{-1}+(I+B_j)-2I\big)
+       =\tfrac14 B_j^2(I+B_j)^{-1}.
+\]
+The linear perturbation cancels. Thus by~\eqref{eq:blocksize} the added cost is bounded by
+\[
+     C'_{x,z} \sum_j w_j t_j^2 R^{-8}.
+\]
+Take \(S=\sum_j R^8/w_j\) over a finite interval of sufficiently high bands and \(t_j=R^8/(w_j S)\). The bound is \(C'_{x,z}/S\), arbitrarily small by divergence, even if the first band has to depend on the pair. This proves necessity in~\eqref{eq:direct}.
+
+Removing isolated links leaves open whether chains of correlations allow recovery. We turn next to the more demanding construction of nested regions.
+\clearpage

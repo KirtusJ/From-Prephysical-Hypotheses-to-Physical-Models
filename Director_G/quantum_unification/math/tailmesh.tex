@@ -1,0 +1,37 @@
+\section{Crossing the torus}\label{sec:mesh}
+The mesh may depend on the state and the chosen endpoints \(x,z\). It will be fixed before the path between them is chosen.
+
+\turn{A balanced subdivision}
+Stop at a dyadic \(R_{\rm end}\) comparable to \(C_0(1+E)^{1/2}\), increased to the starting scale if necessary. Choose \(C_0\) large enough for both of these properties.
+\begin{itemize}
+\item Each final-scale cube has diameter within the two-link guarantee of Section~\ref{sec:wedge}.
+\item No bad pair exists at this last scale by~\eqref{eq:bad} and integrality. The two-link guarantee alone would still allow a difference of two.
+\end{itemize}
+Mark the endpoints. Also mark the union of the two closed cubes in every bad pair, retaining its larger side length as label. Endpoints have label zero.
+
+Start with the \(R_0\) cubes in each direction. Split a cube of side \(r\) above the terminal size into eight if its closure is within \(6r\) of a mark of label at most \(r\). Adjacent leaves, including ones meeting at a corner, have sizes within a factor two. Otherwise the larger, of side \(r\), meets a split ancestor of the smaller with side \(r/2\). The mark responsible lies within \(3r+\sqrt3\,r/2\) of the larger, so the larger would split too. It follows that touching leaves have medians differing by at most one. A bad pair would have forced at least its larger member to split, or contradicted the terminal condition.
+
+\turn{How many leaves?}
+Write \(B_R\) for the number of leaves with size \(2\pi/R\). Each mark at most as large as a parent accounts for only a bounded number of parents at that scale. Since
+\(\sum_{K\ge R/2} E/w(K)\le C E/w(R)\)
+on dyadic frequencies, the total satisfies
+\begin{equation}\label{eq:leaves}
+                   B_R\le C\min\{R^3,\,1+E/w(R)\}.
+\end{equation}
+This includes the two endpoints and, by changing the constant, the fixed starting grid.
+\clearpage
+
+\turn{An averaging argument for paths}
+Pick \(y\) uniformly by volume. Join \(x\) to \(y\) and \(y\) to \(z\) by shortest straight segments. In a lift, \(y\) from either endpoint is uniform in a fixed fundamental cube. A leaf of side \(r\) at distance \(d\) from that endpoint is hit with probability at most
+\[
+                         C\min\{1,(r/d)^2\},
+\]
+using the first bound for \(d=0\). At \(d>2\sqrt3\,r\) its angular projection lies in a cap of radius \(O(r/d)\). Radial integration costs a fixed constant. Only a bounded number of translates can meet the lifted segment.
+
+The leaves at that scale within distance \(2^j r\) number at most \(C 2^{3j}\), by disjoint volume. Therefore the expected count within radius \(s r\), \(s\) dyadic, is \(O(s)\) by summing successive annuli. Outside, the contribution is at most \(C B_R/s^2\). When \(B_R>0\), take \(s\) between \(B_R^{1/3}\) and twice that. This bounds the expected number of visits by \(C B_R^{1/3}\) for both legs together, counting translates separately.
+
+\turn{Sum over scales}
+For \(R\le R_E\) use the first bound of~\eqref{eq:leaves}. The sum is \(O(R_E)\). Above \(R_E\), the term \((E/w(R))^{1/3}\) starts at most at \(2R_E\) by maximality and decreases geometrically. The additive constants contribute \(O(1+\log(1+E))=O(R_E)\), using the bounded jump of \(w\) and \(E<(2R_E)^3w(2R_E)\).
+
+Some path consequently visits \(O(R_E)\) leaves. A generic choice avoids running along any face and avoids ambiguous shortest segments. Consecutive leaves touch. At each endpoint the terminal cube's median differs from the actual distance by at most two, by the first terminal condition. Summing changes gives \(f(z)\le C R_E\). This proves the upper diameter bound and hence the order bound by Q13.A.
+\clearpage

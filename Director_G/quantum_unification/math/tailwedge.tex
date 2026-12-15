@@ -1,0 +1,51 @@
+\section{Two links through one intermediate point}\label{sec:wedge}
+Take \(x,z\) at distance \(0<r\ll1\). In a common flat chart use a constant orthonormal frame with \(e_1\) along their separation. Let \(f(y),g(y)\) be
+\[
+         \da_{x,2} Q(x,y),\qquad \da_{z,3} Q(z,y)
+\]
+respectively, modulo constants. Write \(f=f_0+u,\ g=g_0+v\), with subscript zero for the reference. We use the integral
+\begin{equation}\label{eq:jac}
+ J(f,g)=\int b_r(y)
+    \big(\da_2 f\,\da_3 g-\da_3 f\,\da_2 g\big)\dd^3y
+\end{equation}
+for \(b_r(y)=b((y-(x+z)/2)/r)\). The fixed smooth \(b\) is nonnegative with positive integral and support in a sufficiently small ball about zero. The integrand is smooth on that patch for every state.
+
+\turn{Reference term}
+Locally \(Q_0(x,y)=1/(4\pi^2\abs{x-y}^2)\) plus a smooth remainder. At the midpoint both diagonal entries of the displayed minor have leading value
+\[
+        \frac{1}{2\pi^2(r/2)^4},
+\]
+and both off-diagonal leading values vanish. Scaling to a fixed ball and taking it sufficiently small gives
+\begin{equation}\label{eq:good}
+               J(f_0,g_0)=c_b r^{-5}+O(r^{-1}),\qquad c_b>0.
+\end{equation}
+All constants can be taken uniform in the center and frame. Only the leading flat singularity is used. The smooth difference includes the choice of constant mode.
+
+If \(J(f,g)\ne0\), at some point of this patch both mixed spatial Hessians, between \(x,y\) and between \(z,y\), are nonzero. Finding the two points separately would not suffice.
+\clearpage
+
+\turn{Errors}
+A term with one error contains \(\da_i u\) or \(\da_i v\) of \(H^{-1/2}\) norm at most \(M\) from~\eqref{eq:row}. The localized reference derivative multiplying it has \(L^2\) norm \(O(r^{-5/2})\), and \(H^1\) norm \(O(r^{-7/2})\) by differentiation. Thus by Fourier Cauchy--Schwarz its \(H^{1/2}\) norm is \(O(r^{-3})\).
+
+For two errors, integration by parts gives
+\[
+  J(u,v)=-\int u\big((\da_2 b_r)\da_3 v
+                          -(\da_3 b_r)\da_2 v\big)\dd^3y .
+\]
+The second derivatives cancel by commutation. Multiplication by \(\da_i b_r\) costs \(O(r^{-1})\) on \(H^{1/2}\). Indeed this holds on \(L^2\) by the sup norm and on \(H^1\) by the product rule,
+\[
+ \norm{u\,\nabla\da_i b_r}_2
+    \le \norm{u}_6\norm{\nabla\da_i b_r}_3
+    \le C r^{-1}\norm{u}_{H^1}.
+\]
+Interpolate the two Hilbert norms. Even the elementary \(O(r^{-2})\) estimate from both sup norms would suffice.
+
+Consequently
+\[
+ \abs{J(f,g)-J(f_0,g_0)}\le C(M r^{-3}+M^2 r^{-1}).
+\]
+For \(r<c(1+M)^{-1/2}\) with sufficiently small \(c\), the reference term wins. This proves the two-link assertion.
+
+\turn{From paths to order}
+Subdivide shortest torus geodesics into steps below this radius. The diameter in links is at most \(C'(1+M)^{1/2}\). By Theorem~6 of Q13.A a diameter \(d\) suffices at order \(2d+2\), including comparison with competitors of unknown diameter. This proves sufficiency in~\eqref{eq:rec}. The resulting dependence on \(E\) need not be optimal.
+\clearpage

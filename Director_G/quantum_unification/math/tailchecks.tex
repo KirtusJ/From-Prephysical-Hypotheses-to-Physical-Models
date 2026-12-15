@@ -1,0 +1,35 @@
+\section{What was checked}\label{sec:checks}
+The accompanying files test some of the steps where a sign, an omitted term or a scale factor would change the result. Paths below are relative to the working study directory.
+
+\turn{A finite counterpart of the two shears}
+The C program \texttt{guest/Q13B\_Shell.c} starts with seven field coordinates and adds two pairs from each of the two auxiliary families. It computes output position and momentum rows directly in PCP-OS, then reports both symmetric Gram matrices as doubled covariances, so the variance of a vacuum quadrature reads as one. The four added pairs stay in the finite array. The old shell contrast is moved to its end.
+
+On the host, \texttt{guest/check\_packing.py} uses the position covariance formula and an exact matrix inverse for momentum. The independent calculations agree on all \(192\times132=25{,}344\) entries. The older exterior retains a constant position correlation with the original inner region. A contrast must have zero correlation with that exterior even when the constant is nonzero.
+
+\turn{Two ways to be misled}
+\begin{itemize}
+\item Feed \(q\) in place of \(q'\) to the second auxiliary shear. In all 192 examples the field marginal and the specified barriers still pass their checks. The position and momentum products fail the pure-state test.
+\item Change the centroid coefficient of a column. In all 192 examples the product identity and the new barrier pass, but the previous exterior sees the change.
+\end{itemize}
+
+The host also rejects 196 altered verification records covering program identity, exit status and changes to individual reported rows. This is a replay consistency test on the same host that ran the virtual machine. It cannot establish the calibration or independence of the host. The finite arrays do not test the analytic estimates controlling infinitely many oscillators.
+\clearpage
+
+\turn{The cover calculation}
+The integer check in \texttt{checks/profiles.py} uses a periodic chain as a finite example of the completion~\eqref{eq:completion}. On the 17-site cover example let \(L\) add the two neighboring coordinates. Set
+\[
+             A=I+L/4,\qquad B=I-L/4,\qquad \ell=1 .
+\]
+In place of continuum profiles these two matrices reach one site in each direction. Since \(D=-L^2/16\), the position block \(2Q=A^2+D^2\) has an exact zero at distance three and a nonzero entry \(1/256\) at distance four. The mixed block reaches distance five and the momentum block distance six.
+
+Four choices of the profiles and four circumferences give 16 tests. Laurent multiplication and direct matrix propagation agree on 31,600 entries. Deleting the mixed block destroys the pure covariance identity in every test. These are finite identities. The comparison with the ultraviolet asymptotics of a free field requires Lemma~4.
+
+\turn{Selected formal checks}
+Seven Lean 4 files in \texttt{lean/} contain 40 selected declarations.
+\begin{itemize}
+\item \texttt{ShellBudget}, \texttt{ShellMoments} and \texttt{ShellGraph} check weighted quadratic allocations, a finite convolution bound, the minor identity and the implication from a nonzero integral to simultaneous links.
+\item \texttt{ShellShear} and \texttt{ShellSplit} check the canonical algebra with transpose hypotheses, complement reconstruction and an infinite permutation with inverse.
+\item \texttt{ShellMesh} and \texttt{ShellRange} cover steps in the scale count, the annuli estimate, determinant, covariance and occupation formulas, and range composition conditional on support rules.
+\end{itemize}
+The receipt in \texttt{checks/lean.json} records source hashes and reported axioms. The continuum theorems have analytical proofs here. In particular wave propagation, smoothing, compactness of the test construction and the adaptive geometry were not formalized as a whole.
+\clearpage

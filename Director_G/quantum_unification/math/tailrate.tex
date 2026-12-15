@@ -1,0 +1,45 @@
+\section{How the required order grows}\label{sec:rate}
+Assume henceforth that \(w_j=2^{4j}L_j\) and \(\sum_j1/L_j<\infty\). Write
+\begin{equation}\label{eq:RE}
+ R_E=\max\big(\{1\}\cup
+       \{2^j:j\ge0,\quad 2^{3j} w_j\le E\}\big).
+\end{equation}
+The second set may be empty. Write \(D(E)\) for the worst link diameter over the allowed backgrounds, and \(\ord(E)\) for the least uniform recovery order, starting at order two. Both are finite by Theorem~1.
+
+\turn{Theorem 3. A sharp rate up to constants}
+In the geometry and units of Section~\ref{sec:contract},
+\begin{equation}\label{eq:rate}
+              D(E)\app R_E,\qquad \ord(E)\app R_E .
+\end{equation}
+The constants may depend on the entire weight sequence. Both lower bounds can be realized, up to constants, with homogeneous pure backgrounds. The upper bounds allow inhomogeneity and mixed states.
+
+For a power cost \(w_j=2^{sj}\), \(s>4\), this gives \(1+E^{1/(s+3)}\). For a logarithmic factor, \eqref{eq:RE} retains the correction without rounding an inverse formula for it.
+
+\turn{The counting problem}
+The radius from Section~\ref{sec:wedge} alone gives a diameter at most \(C(1+E)^{1/2}\). This would charge every location the whole budget. Instead, fix two endpoints \(x,z\) and consider
+\[
+                    f(y)=\text{link distance from } x \text{ to } y .
+\]
+This integer function is Borel. Off the diagonal, the link relation is open. Points reachable by at least one and at most \(k\) links form a union of open sets by varying the last point, and \(x\) can be included separately. Across any link \(f\) changes by at most one. We want to bound \(f(z)\).
+\clearpage
+
+\turn{Where does the distance change quickly?}
+Use the usual periodic dyadic subdivision of the torus. Give a cube of side \(r=2\pi/R\), \(R=2^j\), the lower median of \(f\) for volume measure in the cube. Use the least integer reached by at least half the volume in the cumulative distribution.
+
+Consider pairs of distinct cubes with disjoint interiors and touching closures, with side lengths \(r\) and \(r\) or \(r/2\). Use scales \(R\ge R_0\) starting at one sufficiently large fixed dyadic number. Call a pair bad if its medians differ by at least two. For each bad pair there are sets \(A,B\) in the two cubes, of at least half their respective volumes, with
+\begin{equation}\label{eq:nolink}
+                P(u,v)=0\quad(u\in A,\ v\in B).
+\end{equation}
+Indeed keep the lower half of values in the lower cube and the upper half in the other. Ignore boundaries. There cannot be any derivative link between them. Here only the momentum entry will be used.
+
+\turn{The scale estimate}
+Let \(b_R\) count the bad pairs at this scale. We will prove
+\begin{equation}\label{eq:bad}
+                         b_R\le C E/w_j .
+\end{equation}
+The constant is independent of the state, the endpoints and the scale. This estimate is where the number of spatially concentrated regions enters the proof. It bounds a count at each scale and permits very short links in exceptional regions.
+
+One has to work with the sets that the distance function gives. They can have poor boundaries and need contain no balls of a specified relative size. Replacing them by smooth test regions without an argument would invalidate the estimate.
+
+The proof of~\eqref{eq:bad} has two steps. First construct test functions supported on these sets which see the vacuum and reject low spatial frequencies. Then bound what the changed state can supply across all such pairs simultaneously.
+\clearpage
