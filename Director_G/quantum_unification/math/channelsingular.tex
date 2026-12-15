@@ -1,0 +1,59 @@
+\section{Local singularities and connected products}\label{sec:singular}
+
+Throughout, $s(x,y)$ means the \emph{full} signed squared geodesic interval for the indicated metric. It is positive on the spacelike pairs we use. With $\cst=1/(4\pi^2)$, the leading scalar two-point singularity is $\cst/s$. In a convention using $\sigma=s/2$, the same term is $1/(8\pi^2\sigma)$. We keep the normalization explicit because the field count is unknown.
+
+\subsection{State regularity and local subtraction}
+
+For a scalar operator $\Box_g-\lambda$ the local Hadamard expansion on the spacelike side takes the form
+\begin{equation}\label{eq:param}
+ H_\lambda(x,y)=\cst\left[\frac{U(x,y)}{s(x,y)}
+     +\sum_{k=0}^{K} v_k(x,y;\lambda)\,s(x,y)^k
+                      \log\!\frac{s(x,y)}{\ell^2}\right].
+\end{equation}
+Here $\ell>0$ is fixed, $U=\Delta^{1/2}$ is the square root of the van Vleck determinant, and all coefficients are smooth. In particular $U(x,x)=1$ and the first derivatives of $U$ vanish at coincidence. Formula~\eqref{eq:param} is used to arbitrary finite differentiability order, with $K$ increased before differentiating. No convergence of the infinite series is needed. See \cite[Eq.~(55)]{khavkine}, \cite{decanini} and the transport construction in \cite[Prop.~2.3.1]{bar}.
+
+We use the following consequences of the joint Hadamard hypothesis.
+\begin{enumerate}
+\item The singular part of the two-point matrix is diagonal in a canonical species basis, with entry \eqref{eq:param} for each species. Differences from a product Hadamard reference are smooth.
+\item Truncated field functions of orders other than two are smooth, including at partial diagonals. This is a free-field regularity statement. See Sanders \cite{sanders} and the vector-valued result of Fewster \cite[Thm.~5.24]{fewster}.
+\end{enumerate}
+Equivalently for the computations below, after subtracting a product Hadamard reference by Wick ordering, all residual normal moments in use are smooth. This last property follows by the moment--cumulant expansion. Wick subtraction replaces the second cumulant by its smooth difference from the reference and leaves the other field cumulants unchanged \cite{hollands}. One may also impose these two regularity statements directly. Only field moments up to order six are needed for Theorem~\ref{thm:main}.
+
+Consequently, products of the quadratic insertions can be expanded in disjoint pair contractions with the reference two-point functions and expectations of the remaining jointly normal-ordered fields. At distinct spacelike arguments these are ordinary smooth functions. The expansion also applies to derivatives by differentiating in separate arguments before identifying the two slots at each insertion. Replacing the reference by a local parametrix to sufficient order only changes the regular remainders.
+
+\begin{lemma}[Connected contributions]\label{lem:connected}
+In $C_j$, a contribution in which two reference contractions connect the same two insertions cancels when $j>2$. If all slots are contracted with the reference, the surviving graphs for $j>2$ are cycles through every insertion, with $2^j$ assignments for each unoriented cycle. For $j=2$ there are two assignments.
+\end{lemma}
+\begin{proof}
+Expand the remaining normal moments in their truncated blocks. For any fixed choice of contraction pairs and remaining blocks, join insertions that meet a common pair or block. The coefficient in the cumulant is the sum of the partition weights $(-1)^{k-1}(k-1)!$ over partitions into $k$ parts coarser than this graph's component partition. If the graph has $d$ components the sum equals the $d$th cumulant of the constant one. It is zero unless $d=1$. Two contractions between the same insertions exhaust both of them, isolating the pair. A fully contracted connected graph has degree two at every vertex. For a simple cycle the two labeled slots at each site can be assigned independently to its two neighbors. In a double edge there are only two bijections of the slots.
+\end{proof}
+
+This argument explains why the leading terms below have the same combinatorial factors as in a Gaussian calculation \cite{ffr}. It does not require the residual normal moments themselves to be Gaussian.
+
+\subsection{Conformal change of variables}\label{sec:rescale}
+
+Set
+\begin{equation}\label{eq:effective}
+ \Omega=b^{1/4},\qquad h=\Omega^{-2}g,\qquad u_h=\Omega u,\qquad
+ a=\dd\log\Omega,\qquad \psi_i=\Omega\phi_i .
+\end{equation}
+Then $u_h$ has $h$-norm squared $-1$. A direct calculation gives
+\begin{align}
+ (\Box_g-\lambda_i)\phi_i &=
+    \Omega^{-3}(\Box_h-V_i)\psi_i,\qquad
+ V_i=\Omega^{-1}\Box_h\Omega+\Omega^2\lambda_i, \label{eq:conj}\\
+ J_i&=\dd\psi_i-a\psi_i=\Omega\,\dd\phi_i,\qquad
+ A=u_h\otimes u_h+h^{-1}/2 .\nonumber
+\end{align}
+Indeed $\Box_g f=\Omega^{-2}(\Box_h f+2h^{-1}(a,\dd f))$ in four dimensions. In the antisymmetric Cauchy pairing the derivatives of $\Omega$ cancel, and the volume, normal and field factors cancel as in Proposition~\ref{pr:obstructions}. The transformation preserves the characteristic relation and the Hadamard wave front condition. The potential in \eqref{eq:conj} is essential for minimal coupling. Conformal covariance of the massless conformally coupled theory is a distinct statement \cite{pinamonti}.
+
+In these variables, up to a multiple of the identity,
+\begin{equation}\label{eq:effectiveO}
+       \obs=\sum_i\left(A^{\mu\nu}:\!J_{i\mu}J_{i\nu}\!:
+                        +\tfrac12\Omega^2\lambda_i:\!\psi_i^2\!:\right).
+\end{equation}
+The leading coefficient $U$ for $\psi_i$ is fixed by $h$ alone. To see the potential independence, use $s$ for the $h$ interval and note that $\nabla s\cdot\nabla s=4s$. The coefficient of $s^{-2}$ in the wave operator applied to $U/s$ vanishes when
+\begin{equation}\label{eq:U}
+      2\nabla s\cdot\nabla U+(\Box_h s-8)U=0 .
+\end{equation}
+The equation and the diagonal value determine $U$ along each geodesic in the normal neighborhood. This holds along a short null segment of positive coordinate length as well as in the coincidence limit.

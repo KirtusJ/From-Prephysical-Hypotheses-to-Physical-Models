@@ -1,0 +1,75 @@
+\section{Mass spectrum from a transverse component}\label{sec:mass}
+
+Use a $g$-orthonormal rest frame $(e_0,e_1,e_2,e_3)$ at $x$. For $y=\exp_x^g(\rho e_1)$, $\rho>0$, set $s=\rho^2$ and $L=\log(s/\ell^2)$. In this section $S$ denotes \eqref{eq:tensor} in the physical metric after division by the gain. We use
+\begin{equation}\label{eq:Y}
+  Y(\rho)=S_{00}(x,y)+S_{22}(x,y).
+\end{equation}
+The sum is unaffected by the missing multiple of $\eta$. For an explicit realization in \eqref{eq:fuse}, take $v_\pm=\pm e_0+\sqrt2 e_2$ and $v_0=e_2$. They all have squared length one. The combination $X(v_+)+X(v_-)-2X(v_0)$ has just two nonzero entries, both $-8$, in positions $00$ and $22$.
+
+\subsection{Polynomial dependence on the squared mass}
+
+\begin{lemma}\label{lem:transport}
+In \eqref{eq:param}, $v_k$ is a polynomial of degree at most $k+1$ in $\lambda$. Its coefficient of $\lambda^{k+1}$ is $d_{k+1} U$, where
+\begin{equation}\label{eq:dk}
+ d_j=\frac{1}{4^j j!(j-1)!}\quad(j\ge1).
+\end{equation}
+The coefficients of lower degree depend only on the metric and the fixed conventions.
+\end{lemma}
+\begin{proof}
+With $P_\lambda=\Box_g-\lambda$, apply it in the first variable of \eqref{eq:param}. Equating the $s^{-1}$ term and successive powers multiplying the logarithm gives
+\begin{align}
+  (2\nabla s\cdot\nabla+\Box_g s-4)v_0&=-P_\lambda U,\\
+  k(2\nabla s\cdot\nabla+\Box_g s+4(k-1))v_k
+          &=-P_\lambda v_{k-1}\quad(k\ge1).\label{eq:transport}
+\end{align}
+For example the contribution $-4$ in the first line comes from $\Box_g\log s=(\Box_gs-4)/s$. The unique regular transport solutions are obtained by integration along the short geodesic from the second argument. Each right side raises the degree by at most one. By \eqref{eq:U} the operators on the left act on $U$ by the factors $4$ and $4k(k+1)$, respectively. Thus $d_1=1/4$ and $4k(k+1)d_{k+1}=d_k$. This also supplies a direct conversion of the usual transport recursion \cite{decanini} to the full-interval convention.
+\end{proof}
+
+A coefficient $[\rho^a L^p]$ below refers to the asymptotic expansion along a fixed spacelike direction. In extracting a particular coefficient, take a parametrix of sufficiently high order, Taylor expand its smooth factors and regular remainders, and collect the finite expansion up to that power. Lower powers may include odd exponents. At a fixed power of $\rho$, differentiate no measured data in $L$. The polynomial in $L$ is determined by successive limits starting with its highest degree. Distinct powers with their logarithms form an asymptotic scale, so this prescription is unique.
+
+\begin{lemma}[State-independent coefficients]\label{lem:pivot}
+Let $\Pow_j=\sum_i\lambda_i^j$ with $\Pow_0=N$, and define $p_1=0$, $p_2=p_3=1$, $p_j=2$ for $j\ge4$. For every $j\ge1$,
+\begin{equation}\label{eq:triangular}
+  [\rho^{2j-8}L^{p_j}]\frac{Y(\rho)}{\cst^2}
+     = b_j\Pow_j+\sum_{k=0}^{j-1} b_{jk}(x)\Pow_k,
+\end{equation}
+where the $b_{jk}$ are computable from $g,u$ and the chosen frame and subtraction convention. The leading coefficients are
+\begin{equation}\label{eq:pivots}
+ \begin{aligned}
+ b_1&=-4,\qquad b_2=-\tfrac12,\qquad b_3=\tfrac1{12},\\
+ b_j&=8\sum_{k=2}^{j-2}(k-1)(j-k-1)d_k d_{j-k}>0
+                    \quad(j\ge4).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first exclude the state-dependent terms. After the single contraction used in \eqref{eq:fuse}, the most singular part of $S$ comes from two further reference contractions between $x$ and $y$. Every term with fewer than two of the latter has at most a single differentiated parametrix multiplied by a smooth remainder. Its lowest possible power is $\rho^{-4}$. Its logarithmic terms begin at $\rho^0 L$, since differentiating a logarithm itself removes that logarithm. Such a term cannot contribute at any of the selected powers and logarithmic degrees. This argument also covers correlations between species and nonzero one-point functions.
+
+Next consider a line carrying degree $k$ in $\lambda$ with $d$ derivatives, $d\in\{0,1,2\}$. Its smallest possible power of $\rho$ in the parametrix is $2k-2-d$, counting the leading $1/s$ as degree zero. This follows from Lemma~\ref{lem:transport}. Derivatives hitting a smooth coefficient cannot decrease that power. The two gradient lines between the insertions have $d=2$ each. Two lines ending on the mass term at $y$ have $d=1$ each and an additional factor $\lambda$. In either case total degree $j$ begins no earlier than $\rho^{2j-8}$. Each double contraction uses just one species, so summation gives a linear combination of power sums. The choice of powers has excluded all unknown regular factors.
+
+At the lowest power for degree $j$, smooth factors take their diagonal values, the mixed Hessian of $s$ is $-2\eta$, and the metric and observer can be evaluated in the rest frame at $x$. Terms of lower mass degree at that same power are obtained by retaining the corresponding higher Taylor coefficients in \eqref{eq:param} and \eqref{eq:transport}. This proves the asserted dependence of $b_{jk}$ and reduces computation of $b_j$ to the flat radial profile
+\begin{equation}\label{eq:radial}
+        f(s)=s^{-1}+\sum_{k\ge1}d_k\lambda^k s^{k-1}L ,
+\end{equation}
+interpreted as a finite jet at every step. For $z=e_1$ the derivatives in directions $0$ and $2$ of this radial profile vanish at the first endpoint. The mixed derivatives in those rows are $-2\eta_{\alpha\mu} f'(s)$ for $\alpha=0,2$. In particular the term at $y$ proportional to $\lambda:\!\phi^2\!:$ gives zero at the leading power for each degree. The other term gives $8 f'(s)^2$ after division by $\cst^2$. Here the two assignments at the measured energy cancel its factor $1/2$.
+
+Finally,
+\begin{equation}\label{eq:derivative}
+ f'(s)=-s^{-2}+\frac{d_1\lambda}{s}
+       +\sum_{k\ge2}d_k\lambda^k s^{k-2}\big((k-1)L+1\big).
+\end{equation}
+The first three selected coefficients of $8 f'^2$ are $-16d_1$, $-16d_2$ and $8(-4d_3+2d_1d_2)$. At degree four and above only products of two logarithmic terms enter. This gives \eqref{eq:pivots}.
+\end{proof}
+
+\subsection{Multiplicity and zero mass}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Propositions~\ref{pr:metric} and \ref{pr:gain} reduce the comparison to known $g,u,b,N$ in a common scale. The two models have the same $Y$. Since every $b_j$ is nonzero, \eqref{eq:triangular} gives equal power sums successively through $j=N$. Set $a_0=1$ and compute
+\begin{equation}\label{eq:newton}
+        a_j=-\frac1j\sum_{k=1}^j a_{j-k}\Pow_k .
+\end{equation}
+These are the coefficients of $\prod_i(1-\lambda_i t)$, as follows by differentiating that product and dividing by it as a formal series at $t=0$. Thus $z^N+a_1z^{N-1}+\cdots+a_N$ has precisely the required roots with their multiplicities. Knowledge of $N$ includes any zero roots. Proposition~\ref{pr:obstructions} supplies the remaining assertions.
+\end{proof}
+
+In a comparison proof, the geometric coefficients of lower degree cancel once the earlier moments agree. In a reconstruction they can instead be computed recursively from the metric. The increasing differentiability required of that metric and the increasing order of the small-separation expansion are substantial requirements.

@@ -137,7 +137,17 @@ modules={
 'WindowCycles':'reverse join shortcut closePaths along forced treePaths allPositive',
 'WindowLift':'original twoMidpoints legs limitPass causalOpen CauchyMargin order',
 'WindowProjection':'debit twoProjections nearby orient commonTarget safeLift unstable',
-'WindowGrowth':'smallProfile divisor floorUpper floorLower quotient growth close scale price'}
+'WindowGrowth':'smallProfile divisor floorUpper floorLower quotient growth close scale price',
+'DensityLoops':'block two three four traces scaleTwo weights transverse scales polarization negative',
+'DensitySlopes':'shape pIdentity qIdentity increasing lower upper slope oneTurn secant',
+'DensityBoxes':'logform sides reverse small large witness scale overlap',
+'DensityGain':'density massScale determinant injective magnitude response',
+'DensityDirections':'cover phase strict invert',
+'DensitySpectrum':'addRoot vanishing isolate uniqueness multiplicities',
+'DensityRoute':'identity solve straight transverse separate detector zeroFactor legAssignments',
+'DensityFusion':'commutator mixed recover trace transverse timeCross spaceCross tensorMass meanScale',
+'DensityJets':'consecutive positive first pivots later scalarCancel angular difference scalarThird',
+'DensityTilt':'massSecond massFirst total even indistinguishableAtRest secondDifference flatTrace'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

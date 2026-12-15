@@ -1,0 +1,68 @@
+\section{Gradient correlations from four events}\label{sec:bilocal}
+
+The preceding arguments recover parameters of the model. Fourth order also gives a state-dependent tensor at separated events. Fix the scale, divide by the gain and work with the physical metric. Write
+\begin{equation}\label{eq:bilocal}
+    H(p,y)=\sum_i\big\langle\dd\phi_i(p)\otimes\dd\phi_i(y)\big\rangle .
+\end{equation}
+This is the full two-point function, including any contribution from field means.
+
+\begin{theorem}\label{thm:bilocal}
+The correlations through order four determine $H(p,y)$ on an open set of nearby spacelike pairs approaching every event. The set contains the pairs with sufficiently small positive separation in any fixed compact patch of unit spacelike directions in a local smooth frame. The sums restricted to each equal-mass sector can be recovered separately.
+\end{theorem}
+
+\subsection{Choice of four events}
+
+Use a small normal neighborhood and suppose $y=\exp_p(d e_1)$ for an orthonormal frame at $p$ and $d>0$. This frame need not be an observer frame. First consider flat space, divide all lengths by $d$, and denote the first spatial basis vector by $\mathbf e$. In these coordinates take
+\begin{equation}\label{eq:path}
+ p=(0,0),\quad a=(l,l n),\quad
+ b'=(-k,\mathbf e-k m),\quad y=(0,\mathbf e),
+\end{equation}
+where $n,m$ are Euclidean unit three-vectors and $l,k>0$. We use $b'$ as an event label, unrelated to the gain. The first and last consecutive pairs are null. The middle pair is null precisely when
+\begin{equation}\label{eq:length}
+       1-2l n_1-2k\{m_1+l(1-n\cdot m)\}=0 .
+\end{equation}
+At $n=m=\mathbf e$ and $l=k=1/4$ this equation holds, its derivatives in both lengths equal $-2$, and every nonconsecutive pair is strictly spacelike. Thus there is a family of solutions in which the two endpoint directions vary independently, one length is free, and the nonconsecutive inequalities persist.
+
+For curved $g$, use the exponential map at $p$ for the first ray, and at $y$ for the last, in the parallel frame along the short spacelike geodesic. The function $s(a,b')/d^2$ extends smoothly to $d=0$ in normal coordinates. Indeed its value and first derivative in the numerator vanish at zero, and the quadratic Taylor term after scaling is \eqref{eq:length}. The implicit function theorem gives the same family for small positive $d$. The strict spacelike inequalities persist by continuity after division by $d^2$. Local smooth frames adapted to $e_1$ and a finite subcover give uniform smallness on compact patches.
+
+\subsection{Nonzero contractions at the interior events}
+
+At a vertex $v$ between two null segments, write $\xi,\zeta$ for the endpoint covectors there, each given by the differential of the corresponding squared interval. The required factor is $A_g(v)(\xi,\zeta)$. In an observer frame it is half the Euclidean inner product of these covectors. After normalizing their time components to one, it vanishes precisely when their unit spatial directions are antipodal.
+
+A straight configuration can have two zero factors. To avoid this problem, keep $a$ fixed and vary $b'$ on the intersection of the null cones from $a$ and $y$. The null directions at $a$ toward $b'$ fill an open patch. In fact a null ray from $a$ through the prototype $b'$ crosses the cone of $y$ transversely, since its tangent and the generator of the second cone are nonparallel. This transversality persists in the scaled curved construction. Thus the one forbidden direction at $a$ cannot occur on an open subset of the family, even when the observer varies with position. Interchanging $a$ and $b'$ gives the same conclusion for the other factor. The two open dense conditions hold jointly on a nonempty open subset. Its projection onto $(n,m)$ contains a product of open patches by the length parametrization.
+
+\subsection{Extraction of the tensor}
+
+For a chosen configuration write $x_0=p,x_1=a,x_2=b',x_3=y$ and $s_j=s(x_{j-1},x_j)$ for $j=1,2,3$. Denote by $\ell_j$ and $r_j$ the differentials of $s_j$ at its left and right endpoint. Move $a$ slightly to the past and $b'$ slightly to the future with timelike velocities. Each $s_j$ becomes positive to first order. At the prototype this also follows directly by decreasing the respective time differences. The other pairs remain spacelike. This defines a one-parameter family with all $s_j$ comparable to the parameter for fixed $d$.
+
+On a consecutive pair the Hadamard expansion gives
+\begin{equation}\label{eq:null}
+    \lim_{s_j\downarrow0}s_j^3\,\dd_x\dd_y H_{\lambda_i}(x,y)
+           =2\cst U(x,y)\,\ell_j\otimes r_j
+\end{equation}
+at the limiting null endpoints. This follows by differentiating $1/s_j$ in both arguments. The right side uses the coefficient $U$ at the two \emph{separated} events. Replacing it by its coincidence value need not give the correct normalization.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bilocal}]
+Multiply the fourth connected function along this family by $\prod_{j=1}^3 s_j^3$. Lemma~\ref{lem:connected} eliminates double contractions on any one of the three segments. With at most one contraction on each, only a mixed derivative on every consecutive pair can survive. A missing segment, a contraction with fewer derivatives or the use of a smooth remainder on a segment gives a vanishing term. All nonconsecutive pairs stay strictly spacelike.
+
+There are two assignments at each of the four vertices. The three selected contractions force the species index to be constant along the path. All four vertices already belong to a single connected component, so the remaining two endpoint slots give the entire two-point function. In a reference expansion this consists of their direct reference contraction and the remaining normal moment, including the product of means. The limit is therefore
+\begin{align}
+ &16(2\cst)^3\left(\prod_{j=1}^3 U(x_{j-1},x_j)\right)
+          A_g(a)(r_1,\ell_2)\, A_g(b')(r_2,\ell_3) \nonumber\\
+ &\hspace{18mm}\cdot H(p,y)\big(A_g(p)\ell_1,A_g(y)r_3\big).
+ \label{eq:extract}
+\end{align}
+Here $A_g$ with one argument acts as the map from covectors to vectors. The known factors are nonzero for the selected family. A nonempty open patch of null directions spans the four-dimensional tangent or cotangent space. Otherwise a nonzero linear function would vanish on an open patch of the unit two-sphere after normalization. Since $A_g$ is invertible, four independent directions at each end yield sixteen scalar evaluations that determine $H(p,y)$.
+
+The construction works on neighborhoods of the chosen pairs, so their smooth separated-point values can be differentiated. On the first covector index set $\mathcal D_p=\dd_p\divg$. Then
+\begin{equation}\label{eq:projector}
+   \mathcal D_p\,\dd\phi_i=\dd\Box_g\phi_i=\lambda_i\dd\phi_i.
+\end{equation}
+For each distinct squared mass $\mu$, apply
+\[
+ \prod_{\lambda\ne\mu}\frac{\mathcal D_p-\lambda I}{\mu-\lambda}
+\]
+to \eqref{eq:bilocal}, with the product over the other distinct squared masses. This yields the sum for the $\mu$ sector. Equation~\eqref{eq:projector} uses gradient after divergence and entails no commutation of a rough Laplacian with a gradient.
+\end{proof}
+
+For $\mu>0$, taking the divergence in either argument and dividing by $\mu$ recovers the corresponding undifferentiated field in that argument. In a massless block a constant field shift is invisible. Subtraction of the known sector parametrices gives smooth remainders. Their coincidence jets follow by taking limits of derivatives on the open spacelike set. The procedure determines local state-dependent terms in the mean stress once a compatible stress renormalization prescription is specified. It does not fix the freedom to add local geometric multiples of the identity.

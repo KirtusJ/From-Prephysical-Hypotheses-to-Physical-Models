@@ -1,0 +1,77 @@
+\section{Leading correlations and the effective metric}\label{sec:local}
+
+At an event $x$ put $Q(z)=h_x(z,z)$ and $U_x(z)=h_x(u_h,z)$. We use $U_x$ with a vector argument for this covector and $U(x,y)$ for the geometric coefficient in \eqref{eq:param}. Work initially in a rest frame of $u_h$, so that $h_x=\eta=\diag(-1,1,1,1)$, $A_x=I/2$. For $Q(z)>0$ define
+\begin{equation}\label{eq:r}
+ Z=\eta z,\quad r=1+\frac{2U_x(z)^2}{Q(z)},\quad
+ X(z)=\eta-\frac{4ZZ^{\mathsf T}}{Q(z)},\quad D=\frac{\cst}{Q(z)^2}.
+\end{equation}
+All transposes and matrix traces in such a frame use ordinary matrix multiplication.
+
+For $j=2,3,4$, take sites $x_\ell$ with coordinates $x+\ell\eps z$, $0\le\ell<j$, in any fixed smooth chart at $x$. Set
+\[
+      K_j(z)=\lim_{\eps\downarrow0}\eps^{4j}
+                         C_j(x_0,\ldots,x_{j-1}).
+\]
+The tangent vector $z$ and the event are implicit when referring to $r$ and $D$. Higher jets of the chosen chart do not affect $K_j$.
+
+\begin{lemma}\label{lem:leading}
+For the polynomials
+\begin{equation}\label{eq:shapes}
+ \begin{aligned}
+ P(r)&=16r^2-4,\\
+ B(r)&=64r^3-36r-2,\\
+ F(r)&=256r^4-192r^2+20 ,
+ \end{aligned}
+\end{equation}
+the three positive amplitudes are
+\begin{equation}\label{eq:amps}
+ A_2=\tfrac12 K_2=ND^2P,\qquad
+ A_3=-2K_3=ND^3B,\qquad
+ A_4=\tfrac{648}{169}K_4=ND^4F .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the line between sites $i$ and $j$, the leading mixed derivative of the reference contraction is
+\begin{equation}\label{eq:hess}
+   \frac{2D}{\eps^4\abs{i-j}^4} X(z).
+\end{equation}
+The derivatives act in \emph{different} arguments. This gives the displayed sign, since differentiating $s^{-1}$ twice in the same argument has the opposite sign at leading order. A line with only one derivative is $O(\eps^{-3})$, a line with neither is $O(\eps^{-2})$, and an uncontracted slot belongs to a smooth factor. Hence only fully contracted gradient cycles survive. Along each such cycle the species is constant. The leading derivative matrix and the detector form are the same at all sites up to the explicit separation factors.
+
+Rotate the spatial axes so $z/\sqrt{Q}=(t,w,0,0)$, $w^2-t^2=1$. The nontrivial block of $X$ is
+\[
+ \begin{pmatrix}-1-4t^2&4tw\\4tw&1-4w^2\end{pmatrix},
+ \qquad \tr=-4r,\quad \det=3 .
+\]
+Its other two eigenvalues in the full matrix are both one. Thus $\tr X^2=P$, $\tr X^3=-B$ and $\tr X^4=F$. For example, at $t=0$ they are $12,-26,84$. Positivity of $P,B,F$ on $r\ge1$ follows from their values and positive derivatives there.
+
+Each $A_x$ cancels a factor two from \eqref{eq:hess}. The double-edge multiplier is two. The triangle has multiplier $8/2^4$. On four consecutive sites the three cycles give a total multiplier of
+\[
+   16\big(3^{-4}+4^{-4}+12^{-4}\big)=169/648 .
+\]
+Lemma~\ref{lem:connected} now gives \eqref{eq:amps}.
+\end{proof}
+
+As a check, for a canonical massless field in the Minkowski vacuum with constant unit gain and inertial observer, the first formula gives
+\[
+ C_2=\frac{(\tau^2+3R^2)(3\tau^2+R^2)}
+            {2\pi^4(R^2-\tau^2)^6}
+\]
+at spatial distance $R>|\tau|$ and time separation $\tau$, in agreement with Ford and Roman \cite[Eq.~(39)]{ford}. In this case the leading expression is exact.
+
+\begin{prop}\label{pr:metric}
+The leading functions $K_2$ on any open spacelike patch in the tangent space and $K_3$ on one ray in that patch determine $h_x$, the observer line and $N$.
+\end{prop}
+
+\begin{proof}
+The rational function determined by $K_2$ is
+\begin{equation}\label{eq:rational}
+    \frac{A_2}{\cst^2}=N
+   \frac{16(Q+2U_x^2)^2-4Q^2}{Q^6}.
+\end{equation}
+Equality on an open set implies the polynomial identity obtained by cross multiplication. A nondegenerate quadratic form of rank four cannot factor into linear forms. Its numerator in \eqref{eq:rational} is nonzero on every nonzero real null vector, since a timelike covector has no null direction in its kernel. Hence $Q$ is determined up to a positive scalar.
+
+Write $\tl Q=s_0Q$, $s_0>0$, and normalize $\tl U_x$ by dividing it by $\sqrt{s_0}$. Restriction of the numerator identity to the common null cone shows that the fourth powers of the two normalized covectors are proportional there. Choose their signs so that they agree in sign on a connected half of this cone. The proportionality then holds for the covectors themselves on that half. It spans the tangent space, so unit timelike normalization makes the proportionality factor one. The two $r$ functions agree. By \eqref{eq:amps}, equality of the second and third amplitudes gives $\tl N=s_0^4N=s_0^6N$, which implies $s_0=1$.
+\end{proof}
+
+This completes the first step of Theorem~\ref{thm:main}. It uses polynomial identities, without assuming that the observer already knows the null cone or has access to null measurements.

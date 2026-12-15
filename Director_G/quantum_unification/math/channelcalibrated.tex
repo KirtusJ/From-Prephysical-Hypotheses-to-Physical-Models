@@ -1,0 +1,57 @@
+\section{Two-point inversion with a relative calibration}\label{sec:calibrated}
+
+Suppose the spatial and temporal variation of the gain is known, so $b=\gamma b_*$ for a given positive function $b_*$ and an unknown constant $\gamma>0$. The two-point data can then determine the relative multiplicities even when no upper bound on $N$ is supplied. The normalization ambiguity differs from that in Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:cal}
+Under this relative calibration, $C_2$ determines the observer line and the metric up to a constant positive factor. In any chosen representative $g$ it determines the probability measure
+\begin{equation}\label{eq:spectralmeasure}
+      \nu=\frac1N\sum_i\delta_{\lambda_i}
+\end{equation}
+in the corresponding squared-mass units. With $g$ and $b$ both fixed, the full multiset is determined. With $b$ and $N$ fixed, the metric and full multiset are determined.
+\end{theorem}
+
+\begin{proof}
+Apply the rational-function part of Proposition~\ref{pr:metric} pointwise to $C_2/(b_*(x)b_*(y))$, with $g$ as metric and $\gamma^2 N$ replacing $N$. The possible scale factor between two metrics is constant since the prefactors are constant. In the chosen metric representative the leading coefficient determines $\gamma^2 N$. Dividing by this number gives the average covariance per species in that scale, including any interspecies correlations. The argument uses no statistical independence. Write this normalized covariance as $G$.
+
+For a $g$-unit spacelike direction $z$, choose $\rho>0$, $y=\exp_x^g(\rho z)$, $s=\rho^2$, $L=\log(s/\ell^2)$ and $r=1+2g(u,z)^2$. At the lowest power $\rho^{2j-8}$ for mass degree $j$, the flat expression for the double contraction in $G/\cst^2$ is the average over the masses of
+\begin{equation}\label{eq:scalar}
+ 8\left(f'^2+s f'f''+r^2s^2 f''^2\right)
+       +4\lambda r s f'^2+\frac{\lambda^2}{2}f^2.
+\end{equation}
+Indeed the mixed Hessian is $-2f'\eta-4s f'' ZZ^{\mathsf T}$ with $Z=\eta z$ and $Z^{\mathsf T}Z=r$. Its Euclidean squared norm enters with factor $1/2$. The gradient--field and field--field contractions give the remaining terms. The power counting in Lemma~\ref{lem:pivot} still holds. The two explicit mass weights in the last term replace four derivatives.
+
+At $r=1$ the coefficients selected in \eqref{eq:triangular} for $j=1,2,3$ in this scalar measurement are respectively $-2,0,1/8$ at the highest mass degree. To verify the third number, insertion of \eqref{eq:derivative} gives
+\[
+      48d_3+8d_1d_2-8d_2+d_1=\tfrac18.
+\]
+The second coefficient vanishes for \emph{every} $r$. The derivative of the order-two logarithmic term in $f'$ has no logarithm in $f''$, and the log contributions to $f'^2+s f'f''$ cancel. For $j\ge4$ the log-squared coefficient at $r=1$ is strictly positive. Both logarithmic derivative series in \eqref{eq:scalar} have nonnegative coefficients, and $f'^2$ alone gives a strictly positive contribution. It remains to recover the second moment from another coefficient.
+
+\paragraph{Angular dependence at degree two.}
+Consider $\rho^{-4}L^0$, after subtracting the locally computable terms of mass degrees zero and one from the double contractions. The zeroth moment is one and the first has already been recovered. The unknown regular remainder can now enter. For the double parametrix contribution at degree two write $v=d_2(L+1)$ for the coefficient of $\lambda^2$ in $f'$. In \eqref{eq:scalar} the coefficient of $\lambda^2 s^{-2}$ is
+\begin{align}
+ &8\big[(d_1^2-2v)+(-d_2-d_1^2+2v)
+                     +r^2(d_1^2+4d_2)\big]-8rd_1+\tfrac12 \nonumber\\
+ &\hspace{32mm}=\tfrac32 r^2-2r+\tfrac14 . \label{eq:angle}
+\end{align}
+The cancellation of $v$ is independent of its value. In particular a constant added inside the logarithm cannot change the displayed result.
+
+At this power every contribution involving the state has exactly one leading derivative contraction, of order $\rho^{-4}$, times a regular tensor evaluated at coincidence. The only directional dependence of this part is a contraction with $X(z)$. Thus its values on $Q_g(z)=g(z,z)=1$ are a constant plus a quadratic form in $z$. This fact would not follow from a bound on the size of the remainder alone.
+
+Use the pair of directions
+\begin{equation}\label{eq:tilt}
+ z_\pm(r)=\pm\sqrt{(r-1)/2}\,e_0+\sqrt{(r+1)/2}\,e_1 ,
+                 \qquad r=1,3,5 .
+\end{equation}
+Average each pair before comparing the three tilts. The regular contribution becomes affine in $r$ since the cross term changes sign. Denote the resulting coefficients, after the stated lower-degree subtraction, by $D_r$. Equation~\eqref{eq:angle} yields
+\begin{equation}\label{eq:diff}
+       D_5-2D_3+D_1=12\int\lambda^2\,\dd\nu(\lambda).
+\end{equation}
+Only spacelike directions were used. The tilts are essential to this particular elimination. A single equal-time angular average retains the unknown scalar part of the regular contribution.
+
+\paragraph{Termination without a supplied field count.}
+The previous steps determine all moments $m_j=\int\lambda^j\,\dd\nu$. The first singular Hankel matrix $(m_{i+j})_{0\le i,j\le d}$ occurs at $d=\abs{\supp\nu}$. Indeed its quadratic form on polynomial coefficients is the integral of the square of that polynomial. A nonzero real polynomial of degree below $d$ cannot vanish on $d$ distinct sites, and the monic polynomial whose roots are exactly those sites has zero squared integral. Its coefficients follow from the nullspace. Solving the Vandermonde system on its roots gives the weights, including a possible weight at zero. In the stated model the support is finite, so this procedure terminates with exact data. If $g$ and $b$ are fixed, the leading amplitude gives $N$. Conversely, with $N$ and $b$ fixed the leading amplitude fixes the metric scale.
+\end{proof}
+
+\begin{remark}[Absolute multiplicity]
+Keep $b$ fixed, replicate a model in $k$ independent copies, and transform the resulting fields and metric by $g\mapsto k^{1/4}g$, $\phi\mapsto k^{-1/8}\phi$, $\lambda\mapsto k^{-1/4}\lambda$. Before the metric change, replication multiplies the covariance by $k$. The change of scale divides it by $k$. The data are identical. A known gain by itself therefore does not determine the absolute multiplicities from the covariance.
+\end{remark}

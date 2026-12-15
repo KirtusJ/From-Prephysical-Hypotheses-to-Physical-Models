@@ -1,0 +1,92 @@
+\section{Sharp count separation on a single ray}\label{sec:precision}
+
+The three amplitudes in \eqref{eq:amps} allow a separate error calculation with no metric, directional or observer calibration. We compare two candidate counts on the \emph{same} nonzero direction, allowing each model its own $D>0$ and $1\le r<\infty$. All such parameter pairs are realized locally by choosing the length scale of a spacelike vector and the boost of the observer in flat spacetime.
+
+Write
+\begin{equation}\label{eq:shapevar}
+ x=\log\chi,\qquad h_*=\log(252/169),\qquad
+ f(x)=\log\beta,\qquad -h_*\le x<0 .
+\end{equation}
+Define $f(0)=0$ by continuity and put $g_*(d)=-f(-d)$ for $0\le d\le h_*$. The zero endpoint in \eqref{eq:shapevar} represents a limit of boosts.
+
+\begin{theorem}\label{thm:critical}
+Compare $n$ fields to $m>n$ fields, using primes for the latter. The smallest possible log discrepancy, understood as an infimum,
+\[
+  \inf_{\substack{D,D'>0\\ r,r'\ge1}}\ \max_{j=2,3,4}\abs{\log(A'_j/A_j)},
+\]
+is the unique number $\delta>0$ satisfying
+\begin{equation}\label{eq:minimax}
+     \log(m/n)=3\delta-d_*+g_*(d_*),\qquad
+     d_*=\min(2\delta,h_*).
+\end{equation}
+The infimum is not attained. If each observed amplitude may lie in $[(1-e)A_j,(1+e)A_j]$, $0\le e<1$, the two families have a common possible observation exactly when
+\begin{equation}\label{eq:ecrit}
+        e>e_*=\tanh(\delta/2).
+\end{equation}
+For successive counts $n,n+1$, $e_*\sim 1/(14n)$.
+\end{theorem}
+
+\subsection{A bound for increments of the shape function}
+
+\begin{lemma}\label{lem:increment}
+For $-h_*\le x\le x+d\le0$,
+\[
+         f(x+d)-f(x)\le g_*(d).
+\]
+For $d>0$ equality requires $x+d=0$. On the interior, $2<f'<3$.
+\end{lemma}
+\begin{proof}
+In the notation of Lemma~\ref{lem:ratios}, $f'=Fp/q$. For $t=r-1\ge0$, the coefficients in increasing powers of $t$ of $Fp-2q$ and $3q-Fp$ are respectively
+\[
+\begin{aligned}
+  &(14976,107776,353280,684032,696320,344064,65536),\\
+  &(29952,310272,893952,1019904,516096,98304).
+\end{aligned}
+\]
+This proves the slope bounds. The derivative of $Fp/q$ with respect to $r$ has numerator $(Fp)'q-Fpq'$. After division by $196608$ this is $t^2 P_*(t)-28548t-7215$, where
+\begin{align*}
+ P_*(t)={}&147036+1307872t+3950112t^2+6493696t^3\\
+           &+6497024t^4+4077568t^5+1574912t^6\\
+           &+344064t^7+32768t^8 .
+\end{align*}
+Dividing by $t^2$ on $t>0$ gives a strictly increasing function from $-\infty$ to $+\infty$. Hence $f'$ first decreases and then increases. Its endpoint values are $7/3$ and $3$. Its average over the full interval is greater than $7/3$, by $432^3\,169^4>252^7$.
+
+For fixed interior length $0<d<h_*$, the derivative in $x$ of the increment is $f'(x+d)-f'(x)$. This is negative if both endpoints precede the minimum of $f'$, positive if both follow it, and strictly increasing while they straddle it. The largest increment therefore occurs at a boundary. To compare the two boundaries, subtract the full average from $f'$. The difference begins negative and changes sign exactly once, from negative to positive. Its integral is zero. Every proper initial interval has strictly negative integral and every proper terminal interval has strictly positive integral. Thus the terminal interval gives the larger increment. The two remaining lengths $0,h_*$ follow directly.
+\end{proof}
+
+\subsection{Optimization over the unknown gain and tilt}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Put $t_j=\log(A'_j/A_j)$, $d=x'-x$, $\Delta f=f(x')-f(x)$ and $L_*=\log(m/n)$. Equation~\eqref{eq:ratios} gives
+\begin{equation}\label{eq:logmap}
+    d=2t_3-t_2-t_4,\qquad L_*=3t_2-2t_3+\Delta f .
+\end{equation}
+If $\max_j\abs{t_j}\le\delta$ then
+\begin{equation}\label{eq:box}
+   3t_2-2t_3 \le \min\{3\delta-d,\ 7\delta-3d\}.
+\end{equation}
+Indeed, adding $d$ to the left gives $2t_2-t_4$, and adding $3d$ gives $4t_3-3t_4$. When $d\le0$, the slope bound gives $\Delta f\le2d$, hence $L_*\le3\delta$. For $d>0$, Lemma~\ref{lem:increment} bounds $\Delta f$ by $g_*(d)$, strictly for finite tilts. The upper bound obtained by adding $g_*(d)$ to \eqref{eq:box} increases up to $2\delta$ and decreases thereafter since $2<g_*'<3$. This gives the right side of \eqref{eq:minimax}. It is continuous, strictly increasing from zero to infinity and exceeds $3\delta$ for $\delta>0$.
+
+Fix its solution $\delta$. Take $x=-d_*$ and let $x'$ approach zero from below. For fixed counts, varying $D'/D$ sets $t_2=\delta$ exactly. By \eqref{eq:logmap}, the three $t_j$ tend to $(\delta,d_*/2,-\delta)$. Thus the bound is sharp although no finite pair attains it. Two positive values have overlapping relative-error intervals precisely when their absolute log ratio is at most $\log((1+e)/(1-e))$. Applying this condition separately to all three components proves \eqref{eq:ecrit}. Finally the right derivative at zero of the right side of \eqref{eq:minimax} is $1+2\cdot3=7$. The asymptotic statement follows.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Infimal relative errors for ambiguity of the three leading amplitudes on one ray. The columns enclose the infimum by rational arithmetic.}\label{tab:counts}
+\small
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+$n$ & $m$ & Lower bound for $e_*$ & Upper bound for $e_*$\\
+\midrule
+1 & 2 & 0.060193853839674 & 0.060193853839675\\
+2 & 3 & 0.034560064483621 & 0.034560064483622\\
+10 & 11 & 0.007608259384598 & 0.007608259384599\\
+100 & 101 & 0.000740538112258 & 0.000740538112259\\
+1 & 8 & 0.251244612555826 & 0.251244612555827\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $2\delta\le h_*$, \eqref{eq:minimax} is equivalent to $\chi\beta^2=(n/m)^2$ at $x=-2\delta$ and $\chi=((1-e_*)/(1+e_*))^2$. Bisection in $1/r$ and then in $e_*$ gives the first four rows of Table~\ref{tab:counts}. Otherwise the equation is $L_*=3\delta+\log(12/7)$, which gives a rational cubic comparison for the last row.
+
+The two amplitudes $A_2,A_3$ alone on a single ray can agree exactly for one and two fields. Choose $\beta=169/432$ for one field and twice this value for two, then match $A_2$ by changing $D$. The fourth-order information is material to the one-ray design. The bounds in the table apply only to the limiting amplitudes. They do not bound the bias incurred by substituting finite-separation measurements.

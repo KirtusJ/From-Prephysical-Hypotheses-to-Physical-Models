@@ -1,0 +1,60 @@
+\section{Recovery of the gain gradient}\label{sec:gain}
+
+The equality $h=b^{-1/2}g$ leaves an entire positive function undetermined. To isolate its derivative we use an ordered pair of limits. Both limits use spacelike configurations. Their order is part of the observation procedure.
+
+\subsection{A tensor covariance from a scalar observable}
+
+Fix $x,y$ at positive spacelike separation in a small normal neighborhood for $h$. Define a symmetric covariant tensor at $x$ by
+\begin{equation}\label{eq:tensor}
+ S_{\mu\nu}(x,y)=
+    \sum_i\cov\!\left(:\!J_{i\mu}J_{i\nu}\!:(x),\obs(y)\right).
+\end{equation}
+Products at $x$ are symmetrized. We write $M:S=\sum_{\mu,\nu}M^{\mu\nu}S_{\mu\nu}$. For $v$ spacelike at $x$, put $K(v)=2\cst X(v)/Q(v)^2$ in the rest frame.
+
+\begin{lemma}\label{lem:fusion}
+The data determine $S(x,y)$ modulo the span of $h_x$. More precisely, for $x'=\exp_x^h(\delta v)$,
+\begin{equation}\label{eq:fuse}
+ \lim_{\delta\downarrow0}\delta^4 C_3(x,x',y)
+      =4\big(A_x K(v) A_x\big):S(x,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $y$ fixed, the pair $(x',y)$ stays spacelike for all sufficiently small positive $\delta$. Two reference contractions between $x$ and $x'$ cancel by Lemma~\ref{lem:connected}. A single leading contraction requires a derivative at each end. Each of the two insertions has two choices of slot. At coincidence the other slots give the normal product in \eqref{eq:tensor}, with the part disconnected from $y$ subtracted. To verify this last step directly, Wick order the two unused slots jointly before taking the limit. Their reference contraction would have been the excluded double contraction. The subtraction of the two-site expectation times the mean at $y$ removes precisely the remaining disconnected part. This gives the factor four and the covariance in \eqref{eq:fuse}. A contraction involving a field without a derivative is at most $O(\delta^{-3})$.
+
+In the rest frame $4 A_xK(v)A_x=K(v)$. Each $X(v)$ has zero contraction with $\eta$. Conversely, if a symmetric matrix $T$ is annihilated by every such $X(v)$ in an open spacelike patch, then
+\[
+     (T:\eta)Q(v)=4(\eta v)^{\mathsf T}T(\eta v).
+\]
+This polynomial identity holds for all $v$. It gives $T=(T:\eta)\eta/4$. Thus the available tests span the nine-dimensional space of symmetric contravariant tensors whose contraction with $h_x$ is zero.
+\end{proof}
+
+\subsection{First variation of the mixed derivative}
+
+Put $y=\exp_x^h(\eps z)$. Extend the rest frame at $x$ to $y$ by radial parallel transport. All components below refer to these frames. The choice of $\eps$ is made after the limit in \eqref{eq:fuse}. The singular contraction between $J_i(x)$ and $J_i(y)$ is
+\begin{equation}\label{eq:skew}
+ H_i^J(x,y)=\frac{2\cst}{Q(z)^2\eps^4}
+       \left(X(z)+\eps L(z)+O(\eps^2)\right),\qquad
+ L(z)=a Z^{\mathsf T}-Z a^{\mathsf T},
+\end{equation}
+where $a$ denotes its column of covariant components at $x$.
+
+Indeed $\dd_x s=-2\eps Z$, $\dd_y s=2\eps Z$ in the chosen frames. The mixed derivative of $s$ is $-2\eta+O(\eps^2)$ by the coincidence identities for the world function, or by the normal-coordinate expansion of squared distance. The first derivatives of $U$ are $O(\eps)$. Applying $\dd_x-a_x$ and $\dd_y-a_y$ to $\cst U/s$ therefore gives \eqref{eq:skew}. The signs of the two gradient terms are opposite. The potential, including $\Omega^2\lambda_i$, enters the logarithmic coefficient. Two derivatives of the logarithm give at worst $O(\eps^{-2})$, which leaves the first variation unchanged.
+
+Write $A_y=I/2+\eps A'_z+O(\eps^2)$, with known $A'_z=\nabla^h_z A$. The two contractions from the derivative part of $\obs(y)$ give $2\sum_i H_i^J A_y (H_i^J)^{\mathsf T}$. Terms from the field square at $y$ are at most $O(\eps^{-6})$. A single singular contraction multiplied by a regular factor is at most $O(\eps^{-4})$. Consequently, with $X=X(z)$, $L=L(z)$,
+\begin{equation}\label{eq:gain}
+ \frac{Q(z)^4\eps^8}{4N\cst^2}S(x,y)
+     = X^2+\eps\big( LX-XL+2X A'_z X\big)+O(\eps^2).
+\end{equation}
+The known $A'_z$ term accounts for variation of the observer. Omitting it would assign part of the change of the measurement direction to the detector gain.
+
+\begin{prop}\label{pr:gain}
+The data determine $a$ at every event from the first variation in \eqref{eq:gain} for two orthogonal unit spatial directions at that event.
+\end{prop}
+\begin{proof}
+After subtraction of the known terms, the variation determines $LX-XL$ modulo $\eta$. This symmetric matrix has zero ordinary trace, whereas $\tr\eta=2$, so its representative of zero trace is unique. More explicitly, for $z=e_1$ the diagonal of $X$ is $(-1,-3,1,1)$. The $01,21,31$ entries of $LX-XL$ are $-2a_0,-4a_2,-4a_3$. The $12$ entry for $z=e_2$ is $-4a_1$. These four entries are unaffected by a multiple of $\eta$.
+\end{proof}
+
+The reconstructed one-form is exact under the hypotheses. Integrating it from a base event determines $\Omega$ up to a positive constant on connected $M$. Equivalently, if two admissible models agree, $\dd\log(\tl\Omega/\Omega)=0$. Exactness also provides a consistency check on proposed data. A nonzero period around a closed curve would exclude a single-valued positive gain of this form.
+
+Fix a representative of the scale henceforth. Division of $C_j(x_1,\ldots,x_j)$ by $\prod_k b(x_k)$ gives the correlations of the canonical physical energy density. We may repeat Lemma~\ref{lem:fusion} for these functions, now with metric $g$, $J_i=\dd\phi_i$ and unit gain. This avoids taking derivatives of the unknown calibration in the spectral calculation.

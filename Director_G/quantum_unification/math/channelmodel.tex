@@ -1,0 +1,54 @@
+\section{Observation model and main result}\label{sec:model}
+
+A free field propagator contains local information about the spacetime metric \cite{saravani}. Protocols for estimating the propagator with particle detectors have also been proposed \cite{perche}. Energy density presents a different inverse problem. It is quadratic in the field and its derivatives, sums over unobserved species, and depends on a local timelike direction. A detector with a gain that varies across spacetime introduces a further ambiguity. We study which of these quantities can be inferred together.
+
+\subsection{Fields and observations}
+
+Let $M$ be a connected smooth four-manifold. Each model on $M$ specifies a smooth globally hyperbolic Lorentz metric $g$ of signature $(-,+,+,+)$, a smooth unit timelike field $u$, and a smooth positive function $b$. The sign of $u$ has no effect on the energy density. The metric is classical. We use units with $\hbar=c=1$.
+
+There are $1\le N<\infty$ real scalar fields. Their equations, with $\lambda_i=m_i^2\ge0$ constant, are
+\begin{equation}\label{eq:kg}
+   (\Box_g-\lambda_i)\phi_i=0,\qquad
+   \Box_g=\nabla^\mu\nabla_\mu,\qquad i=1,\ldots,N .
+\end{equation}
+We use canonical commutation relations with the identity as the internal metric. Different species commute and can be correlated. The field state is a joint Hadamard state on the polynomial field algebra with distributional moments. Section~\ref{sec:singular} specifies the local regularity used in the proof. No factorization of the state is required.
+
+With $A_g=u\otimes u+g^{-1}/2$, the sole measured field is
+\begin{equation}\label{eq:instrument}
+  \obs(x)=b(x)\sum_{i=1}^{N}
+    \left(A_g^{\mu\nu}:\!\nabla_\mu\phi_i\nabla_\nu\phi_i\!:
+            +\frac{\lambda_i}{2}:\!\phi_i^2\!:\right)(x).
+\end{equation}
+This is the canonical minimally coupled energy density times the gain. Colons denote local Wick subtraction. Any added smooth multiple of the identity, including a change in the local subtraction for these quadratic products, drops out of the data.
+
+\begin{definition}[Local data]\label{def:data}
+For each $j$ under consideration the observer knows the connected function $C_j(x_1,\ldots,x_j)$ of $\obs$ at all sufficiently close, distinct, mutually spacelike points. Here $C_2$ is covariance and $C_3$ is the expectation of the product of the three centered observables. For $C_4$ one also subtracts the three products of covariances. We regard these functions as known exactly, with no restriction on how close the events may approach coincidence or the boundary of spacelike separation.
+\end{definition}
+
+The event labels and the smooth structure are given. In a comparison, we require equality only at configurations which are admissible for both metrics. Thus the boundary of an independently supplied light cone is never used as a datum. Each argument can be made in a sufficiently small causally convex normal neighborhood, or inside neighborhoods of this kind for both models. Any two Lorentz metrics at one event admit a common open set of spacelike directions. Indeed two spacelike hyperplanes intersect in dimension at least two.
+
+\subsection{Identification up to scale}
+
+\begin{theorem}\label{thm:main}
+Suppose two models as above give the same $C_2$ and $C_3$. Their field counts agree. There exist one constant $c>0$ and a permutation $\pi$ of the species such that
+\begin{equation}\label{eq:similar}
+ \tl g=c^2g,\qquad \tl b=c^4 b,\qquad
+ \tl u=\pm c^{-1}u,\qquad
+ \tl\lambda_{\pi(i)}=c^{-2}\lambda_i .
+\end{equation}
+Every constant $c$ in \eqref{eq:similar} is possible with a corresponding transformation of the state. A value of the gain at a single event fixes this remaining scale. If $N$ and $b$ are unknown, the maximum correlation order three is necessary for this conclusion.
+\end{theorem}
+
+The proof first infers $h=b^{-1/2}g$, the local observer line and $N$ from the leading behavior on straight rays. In Section~\ref{sec:gain}, two of the three arguments approach one another while the third remains fixed. The result gives enough components of a tensor covariance to determine $\dd\log b$. Section~\ref{sec:mass} uses another component to recover $\sum_i\lambda_i^j$ successively. The number of required coefficients increases with $N$ even though the number of field insertions does not.
+
+\begin{prop}[Obstructions]\label{pr:obstructions}
+The equivalence in \eqref{eq:similar} preserves all connected orders $j\ge2$ after transport of the state. Even a complete single order $j\ge2$, taken by itself, need not determine $N$.
+\end{prop}
+
+\begin{proof}
+Map each solution to $c^{-1}\phi_i$. Equation~\eqref{eq:kg} is preserved with the rescaled squared mass. In the Cauchy symplectic integral the surface volume scales by $c^3$, the unit normal by $c^{-1}$, and the two field factors together by $c^{-2}$. This induces the canonical identification of the free field algebras, preserving Hadamard regularity. Each energy term scales by $c^{-4}$ up to a local scalar, which proves the first assertion after the gain is included.
+
+For the second, take independent copies of a single Hadamard preparation with the same mass on a fixed geometry. Cumulants add under independence. Replacing the number of copies $N$ by any $N'$ and the gain $b$ by $(N/N')^{1/j}b$ preserves the entire $j$-point function. This construction changes the field count, which a change of units cannot do.
+\end{proof}
+
+The theorem concerns a family of matter models with a prescribed coupling to a detector. It leaves the state, the internal basis of any equal-mass sector and the direction of time unspecified. Further results on the masses, on the number of angular measurements and on recovery of a two-point tensor are given in Sections~\ref{sec:calibrated}--\ref{sec:bilocal}.

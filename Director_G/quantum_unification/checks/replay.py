@@ -3,7 +3,7 @@ Python 3.11+. No downloads, imports from previous sessions or automatic guest
 boots. See README.md for data inputs and the separate Lean build."""
 from pathlib import Path
 from hashlib import sha256
-import json,sys,tempfile,subprocess as sp,argparse
+import ast,re,json,sys,tempfile,subprocess as sp,argparse
 here=Path(__file__).resolve().parent
 root=here.parent
 def need(ok,s):
@@ -23,14 +23,32 @@ def run(args,output=None):
         print(r.stdout.strip().splitlines()[-1],flush=True)
 
 def sources():
+    # Compare the receipt against the source directives and the build plan.
+    # This cannot authenticate a forged compiler transcript or replace Lean.
+    script=ast.parse((here/'verify_lean.py').read_text(encoding='utf-8'))
+    plan={v.targets[0].id:ast.literal_eval(v.value) for v in script.body
+          if isinstance(v,ast.Assign) and isinstance(v.targets[0],ast.Name)
+          and v.targets[0].id in ('modules','pin')}
+    modules=plan['modules']
     data=read(here/'lean.json')
+    need(data['mathlib']==plan['pin'] and '4.19.0' in data['version'] and
+         '6caaee842e94' in data['version'],'Lean or Mathlib revision')
     files={f.stem for f in (root/'lean').glob('*.lean')}
-    need(set(data['proofs'])==files,'module names')
+    need(files==set(data['proofs'])==set(modules),'module names')
     n=0
     for mod,rec in data['proofs'].items():
-        need(rec['sha256']==sha256((root/'lean'/(mod+'.lean')).read_bytes()).hexdigest(),mod)
+        src=(root/'lean'/(mod+'.lean')).read_bytes()
+        need(rec['sha256']==sha256(src).hexdigest(),mod)
+        text=src.decode('utf-8')
+        ns=re.search(r'^namespace (\w+)\s*$',text,re.MULTILINE)
+        need(ns is not None,mod)
+        names=re.findall(r'^#print axioms ([\w.]+)[ \t]*$',text,re.MULTILINE)
+        need(names==modules[mod].split(),('source queries',mod))
+        expected=[ns[1]+'.'+name for name in names]
+        need(list(rec['axioms'])==expected,('receipt declarations',mod))
         for decl,axs in rec['axioms'].items():
-            need(decl and set(axs)<={'propext','Quot.sound','Classical.choice'},decl)
+            need(type(axs) is list and len(set(axs))==len(axs) and
+                 set(axs)<={'propext','Quot.sound','Classical.choice'},decl)
             n+=1
     need(data['total']==n,'declaration count')
     print(f'Lean source/receipt comparison {n} declarations across {len(files)} files. No compiler run in this step.')
@@ -39,6 +57,7 @@ def main():
     ap.add_argument('--delft',type=Path,help='directory with unmodified run1.zip and run2.zip from 4TU')
     a=ap.parse_args()
     sources()
+    run(['checks/test_receipt.py'])
     run(['checks/studies.py'])
     for file,result in [('short_panel','panel'),('panel40','panel40'),('bell','bell'),('tree','tree'),('stream','stream'),
                         ('random_width','random_width')]:
@@ -93,6 +112,8 @@ def main():
     run(['checks/profiles.py'],'profiles')
     run(['guest/check_window.py'],'window')
     run(['checks/window_clock.py'],'window_clock')
+    run(['guest/check_density.py'],'density_guest')
+    run(['checks/density.py'],'density')
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')
     run(['checks/wick_shells.py'],'wick_shells')

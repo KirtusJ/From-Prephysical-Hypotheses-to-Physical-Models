@@ -1,0 +1,17 @@
+\section{Verification and attribution}\label{sec:verification}
+
+The arguments above are mathematical proofs subject to the assumptions of Section~\ref{sec:model}. The accompanying computations check selected identities, finite designs and numerical enclosures. They provide no experimental evidence for the assumed field content or the response law \eqref{eq:instrument}.
+
+\subsection{Reproducible calculations}
+
+Ten Lean files with the prefix \texttt{Density} accompany this study. The named declarations and the output of the axiom inspection are recorded in \texttt{checks/lean.json}. The checks include the leading cycle polynomials, algebra for the relative-error intervals, finite-direction uniqueness steps, component identities for the gain, mass coefficient identities and a finite spectral uniqueness argument. The formal statements take their displayed algebraic hypotheses as input. They do not formalize the Hadamard construction, the analytic expansions on a manifold, existence of the curved null paths or the complete inverse theorem.
+
+The host program \texttt{checks/density.py} uses integer and rational arithmetic. It checks the 210 four-row minors of the ten-direction design, the lifted quadratic rank, and a cubic rank defect for an alternative choice. It also evaluates sixteen flat null paths with independent endpoint tensors and a straight-path control with a vanishing contraction. The mass series calculation extends through degree 48. It tests three regular remainders, 147 tilt differences and 791 finite mass lists. For Table~\ref{tab:counts} the program encloses each threshold in an interval of width $10^{-15}$ using comparisons of rational numbers.
+
+A separate integer program ran in a PCP-OS guest. For 544 directions it evaluated 1,632 coefficients of the first-variation calculation. The host recomputed them and tested the comparison with 547 alterations of the record and three sign errors in the prediction. The agreement checks two implementations. The guest and host share physical hardware, and the guest depends on the host for boot and transfer. Neither provides an independent physical calibration.
+
+\subsection{Contributions and limitations}
+
+Kirtus Justus directed the research program. OpenAI Codex developed the mathematical arguments, prepared the manuscript and implemented the verification files. Selected problems were submitted to Claude Fable 5.2, Gemini 4 Neon and OpenAI models through the host and guest interfaces. The feedback included the canceled scalar logarithm at second mass order, the role of a changing observer tensor in the gain calculation, and the conditioning of finite-direction inversion. The tilted calculation in Section~\ref{sec:calibrated} addresses information unavailable to the equal-time scalar logarithm. These exchanges were partial AI-assisted checks. They do not constitute independent peer review.
+
+The inverse theorem assumes exact separated-point data for a particular class of free matter. Recovering the metric in that class gives no dynamics for it. The role of gravitational backreaction, the extent of identification for interacting fields and the stability of the coincidence limits under physically specified resolution and energy constraints remain unresolved.

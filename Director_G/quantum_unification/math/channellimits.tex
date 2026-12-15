@@ -1,0 +1,64 @@
+\section{Positive separation and finite energy}\label{sec:limits}
+
+The coincidence assumption in Definition~\ref{def:data} has a physical cost. We now show why it cannot simply be replaced by knowledge of more correlation orders at a fixed minimum spacelike distance.
+
+Use an inertial frame in Minkowski space. Write $t$ and $\mathbf x$ for the coordinate differences of two events. We call a pair separated by a margin $d>0$ if
+\begin{equation}\label{eq:margin}
+                 |\mathbf x|>|t|+d .
+\end{equation}
+On a bounded laboratory, requiring invariant spacelike length at least $\ell>0$ implies this condition for any $0<d<\sqrt{T^2+\ell^2}-T$, where $|t|\le T$. This implication has no positive uniform margin when the time differences are unbounded.
+
+\begin{theorem}\label{thm:buffer}
+Fix a bounded spacetime laboratory and $d>0$. For every finite list of nonnegative masses there is a centered quasifree Hadamard preparation, with finite expectation of the total vacuum-subtracted energy, for which all connected density functions of order at least two vanish on lists in the laboratory satisfying \eqref{eq:margin} for every pair. This remains true for arbitrary smooth gains and observer fields, and for smearings whose supports satisfy the same pairwise separation.
+\end{theorem}
+
+Sanders constructed stationary, homogeneous, isotropic quasifree Hadamard states with an exact product property across spatial gaps for positive mass \cite[Theorem~3.2]{separable}. His construction has constant energy density and infinite total energy. The question of finite total energy for bounded regions is raised in the conclusion of that work. We give the details for this variant, including the zero mass case. A product state on two regions is a stronger requirement than a convex mixture of product states. The split property provides a separate algebraic framework for the independence of regions \cite{split}.
+
+\subsection{Cancellation on a spatial annulus}
+
+\begin{proof}[Proof of Theorem~\ref{thm:buffer}]
+Treat one field of mass $m$. Let $\omega=(|\mathbf k|^2+m^2)^{1/2}$. Use the inverse spatial Fourier measure $\dd^3\mathbf k/(2\pi)^3$. The equal-time vacuum displacement covariance $V$ has transform $1/(2\omega)$, locally integrable even at $m=0$. It is smooth away from the origin, as follows, for instance, from
+\[
+ V(\mathbf x)=\frac{1}{16\pi^2}\int_0^\infty
+        s^{-2}\exp\left(-m^2s-\frac{|\mathbf x|^2}{4s}\right)\dd s .
+\]
+Choose $L$ larger than every $|\mathbf x|+|t|$ arising in the laboratory and larger than $d$. Let $\eta$ be a real smooth radial cutoff supported away from zero and infinity, equal to one on $d\le|\mathbf x|\le L$. Set $D=-\eta V$. This is smooth of compact support.
+
+We require a smooth positive-type addition $G$ that equals $D$ on that annulus. Choose a real radial smooth function $\theta$ of nonzero integral with support in $|\mathbf x|<d/2$. Put $B=|\widehat\theta|^2$ and, for a fixed $a>0$, define
+\[
+ w(\mathbf p)=
+  \frac{\sup_{|\mathbf k-\mathbf p|\le a}|\widehat D(\mathbf k)|}
+       {\int_{|\mathbf s|\le a}B(\mathbf s)\,\dd^3\mathbf s},
+ \qquad \widehat G=\widehat D+w*B ,
+\]
+where the convolution uses Lebesgue measure. The integral over $|\mathbf k-\mathbf p|\le a$ in the convolution is at least $|\widehat D(\mathbf k)|$. Thus $\widehat G\ge0$. All polynomial moments of $w$ are finite. Differentiating $B$ in the convolution shows that $\widehat G$ is Schwartz. The inverse transform of $w*B$ is supported inside the ball of radius $d$, since the inverse transform of $B$ is an autocorrelation of $\theta$. Consequently $V+G$ vanishes on the annulus.
+
+Use the stationary two-point distribution with spatial transform
+\begin{equation}\label{eq:Wgap}
+  \widehat W(t,\mathbf k)
+  =\frac{e^{-i\omega t}}{2\omega}+\widehat G(\mathbf k)\cos(\omega t).
+\end{equation}
+The addition is a smooth real symmetric bisolution of positive type, preserving the canonical commutator, positivity and Hadamard singularities. Both $W(0,\cdot)$ and $\partial_t W(0,\cdot)=-i\delta_0/2$ vanish on the open annulus. Finite propagation \cite{bar} gives $W=0$, with all derivatives, when $d+|t|<|\mathbf x|<L-|t|$. This includes every required pair.
+
+\subsection{Localization of the added fluctuations}
+
+Only the added term in \eqref{eq:Wgap} will be localized. It is the covariance of a real classical Gaussian solution with independent displacement and velocity data $q,p$ on a fixed time slice, of spectral densities $\widehat G$ and $\omega^2\widehat G$, respectively. The rapid decay gives finite expected local Sobolev norms of every order. In particular there is a smooth version of these random data.
+
+Choose a real $\zeta\in C_c^\infty(\RR^3)$ equal to one on a neighborhood of all points of this slice that can influence, or be influenced by, events in the laboratory. Such a set is bounded. Replace the random data by $(\zeta q,\zeta p)$ and evolve freely. Their solutions agree with the previous ones throughout the laboratory. The added covariance remains smooth and positive. Averaging the corresponding coherent displacements of the vacuum gives the centered quasifree state with this covariance addition. For each smooth compactly supported datum the displacement lies in the vacuum one-particle space, including at $m=0$ since $1/|\mathbf k|$ is locally integrable in three dimensions.
+
+The expected normal-ordered Hamiltonian is the mean classical energy of these displacements,
+\[
+  \frac12\,\mathbb E\int_{\RR^3}
+  \left[(\zeta p)^2+|\nabla(\zeta q)|^2+m^2(\zeta q)^2\right]
+       \dd^3\mathbf x <\infty .
+\]
+This expression includes the gradient of the cutoff. The global state generally loses stationarity and spatial homogeneity. Take independent preparations for the specified masses. All cross contractions between separated groups vanish, so Wick expansion factorizes the moments and proves the assertion for connected functions and smearings.
+\end{proof}
+
+Here finite energy means finite expectation. It imposes no upper spectral cutoff on the Hamiltonian. Nor does the argument turn off the local mean stress. We have compared fluctuation data at fixed geometry, without requiring the metric to respond to that stress.
+
+\subsection{Dependence on the observation domain}
+
+For $m>0$ one can take $\eta=1$ everywhere beyond $d$ in the first part of the proof. Exponential decay of $V$ at infinity makes $D$ Schwartz, and the same argument works at all distances before localization. This option fails for a massless stationary homogeneous field. Positivity on the two frequency branches and the commutator force the equal-time Fourier covariance to dominate $1/(2|\mathbf k|)$ away from zero. In detail, the excess over the vacuum there is the sum of the negative-frequency measure and its spatial reflection. Compact spatial support of the full equal-time covariance would give a Fourier transform bounded near zero, contradicting this inequality on punctured neighborhoods. The obstruction concerns the field two-point function with these symmetries. It does not preclude the bounded laboratory construction.
+
+Theorem~\ref{thm:buffer} allows arbitrarily large finite energy. It gives neither a bound on the accuracy of a particular instrument nor a model for producing the required states by finite controls. Its implication for the inverse problem is exact. With the stated separation restriction and state class, the zero connected data are compatible with every count and mass list, even if the background geometry and calibration are specified.

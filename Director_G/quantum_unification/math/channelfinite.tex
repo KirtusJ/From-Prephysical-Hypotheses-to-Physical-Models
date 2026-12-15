@@ -1,0 +1,70 @@
+\section{Finite directional reconstruction at one event}\label{sec:finite}
+
+Theorem~\ref{thm:main} bounds the number of arguments per correlation. We next count the leading coefficients required at a single event. A coefficient is an exact limit, potentially requiring infinitely many sampled configurations. In particular, the following count concerns only the tangent geometry, the observer line and the field count. We allow fourth order here to reduce the angular requirements.
+
+\subsection{Separation of tilt, count and scale}
+
+Form dimensionless ratios using \eqref{eq:amps},
+\begin{equation}\label{eq:ratios}
+ \chi(r)=\frac{A_3^2}{A_2 A_4}=\frac{B^2}{PF},
+ \qquad
+ \frac{\beta(r)}{N}=\frac{A_3^2}{A_2^3},\qquad
+ \beta(r)=\frac{B^2}{P^3}.
+\end{equation}
+
+\begin{lemma}\label{lem:ratios}
+On $1\le r<\infty$, $\chi$ increases strictly from $169/252$ to the limiting value one, and $\beta$ increases strictly from $169/432$ to the limiting value one.
+\end{lemma}
+\begin{proof}
+Put $p=2B'P-3BP'$ and $q=2B'PF-B(PF)'$. The logarithmic derivatives of $\beta$ and $\chi$ are respectively $p/(BP)$ and $q/(BPF)$. With $x=r-1\ge0$,
+\begin{align}
+ p={}&768r^2+192r+288,\nonumber\\
+ q={}&44928+418048x+1247232x^2+1703936x^3 \nonumber\\
+     &\hspace{10mm}+1212416x^4+442368x^5+65536x^6 .
+ \label{eq:qexpand}
+\end{align}
+Both are positive. Evaluation at one and the leading terms at infinity give the endpoints.
+\end{proof}
+
+Thus on any one spacelike ray $\chi$ determines $r$. Equations~\eqref{eq:ratios} and \eqref{eq:amps} then give $N$ and $D$. In particular,
+\begin{equation}\label{eq:point}
+  D=\frac{A_3P}{A_2 B},\qquad
+  Q=\sqrt{\cst/D},\qquad U_x(z)^2=(r-1)Q/2 .
+\end{equation}
+On all additional rays the known $N$ allows recovery of $r$ from $\beta$ using just $A_2,A_3$. A simple design takes four linearly independent spacelike vectors close to a common spacelike vector, followed by their six pairwise sums. All ten vectors can be chosen in an arbitrarily small patch of ray directions. Polarization of $Q$ and $U_x^2$ determines both quadratic forms. This uses $3+9\cdot2=21$ limits.
+
+\subsection{A design using eighteen coefficients}
+
+\begin{prop}\label{pr:directions}
+At a fixed event, ten second-order, seven third-order and one fourth-order leading coefficients suffice for the same recovery. The ten directions can lie in any open spacelike patch.
+\end{prop}
+\begin{proof}
+For a basis $v_0,\ldots,v_3$, take ten distinct positive parameters $t$ and vectors
+\begin{equation}\label{eq:family}
+           z(t)=v_0+t v_1+t^3 v_2+t^7 v_3 .
+\end{equation}
+Take $v_0$ inside the patch and the parameters sufficiently small. On one ray use all three amplitudes. On six others use orders two and three. This gives the seven squared values of the linear functional $U_x$.
+
+If another covector $W$ has these values, the product $(U_x-W)(z(t))(U_x+W)(z(t))$ vanishes at all seven parameters. Each factor has at most four monomials and therefore at most three distinct positive zeros unless identically zero. The root bound follows by division by the lowest monomial, differentiation and induction using Rolle's theorem. Consequently $W=\pm U_x$. This is the real phase retrieval argument by the complement property \cite{phase}.
+
+Now use $A_2$ on all ten rays. At fixed $U_x(z)$ the right side of
+\begin{equation}\label{eq:inverseQ}
+ \frac{A_2}{N\cst^2}=\frac{12}{Q^4}+
+     \frac{64U_x(z)^2}{Q^5}+\frac{64U_x(z)^4}{Q^6}
+\end{equation}
+decreases strictly from infinity to zero on $Q>0$. It determines the ten values of $Q$. The ten sums of two exponents, allowing repetitions, are $0,1,2,3,4,6,7,8,10,14$. They are all distinct. The same positive-root argument proves uniqueness of the coefficients in $Q(z(t))$. They give all entries of the metric in the chosen basis. Finally raise the known covector by this inverse metric to recover the observer line.
+\end{proof}
+
+The exponents in \eqref{eq:family} matter. With $0,1,2,3$ there are only seven distinct sums, so linear interpolation of a general quadratic form fails even with more samples of that curve. We make no claim that eighteen is minimal.
+
+\subsection{Conditioning of the directional reconstruction}
+
+Let $R$ be the seven-row matrix evaluating the linear forms in \eqref{eq:family}, in a fixed coefficient norm given by Euclidean coordinates in the chosen basis. Let $\kappa>0$ be the least singular value minimized over all four-row submatrices. If two covectors $U,W$ have squared values differing by at most $\eta_*$ per row, then
+\begin{equation}\label{eq:phasebound}
+  \min_{\sigma=\pm1}\norm{U-\sigma W}
+     \le \min\left\{\frac{2\sqrt{\eta_*}}{\kappa},
+                    \frac{4\eta_*}{\kappa^2\norm{U}}\right\},\qquad U\ne0 .
+\end{equation}
+Indeed the product of the two evaluations on $U-W,U+W$ is bounded in absolute value by $\eta_*$. One of the forms has at least four evaluations of magnitude at most $\sqrt{\eta_*}$. This proves the first bound. For the second, orient $W$ so $\norm{U+W}\ge\norm U$. At least four evaluations on $U+W$ have magnitude at least $\kappa\norm{U+W}/2$, since four strictly smaller ones contradict the singular value bound. On those four rows divide the product bound by that lower bound and invert.
+
+The square-root instability of one nearly zero projection need not govern the complete seven-row problem. The conditioning can nevertheless deteriorate rapidly as the parameters cluster. Inversion of \eqref{eq:inverseQ} and the ten-row polynomial system introduces further dependence on the scale and design. Equation~\eqref{eq:phasebound} assumes errors on squared covector values after the preceding reductions.

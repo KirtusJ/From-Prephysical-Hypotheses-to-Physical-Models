@@ -154,3 +154,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q13.C · 15 December 2026 UTC
 
 **Modify the instantaneous proposal.** The [uniform order](Duration.md) for exact stress observations on an open interval has a contribution from [each endpoint](math/spanends.tex) as well as one from the [bulk](math/spantree.tex). A relative sign can remain invisible for a specified [positive duration](math/spantimed.tex), even in a pure state, but the budget constrains the number of successive barriers. All estimates assume a common Gaussian fluctuation state, independent copies and a prescribed spacetime. The proposed replacement is to recover invariant moments directly from singular terms, without assuming a Gaussian target.
+
+### Q14.A · 15 December 2026 UTC
+
+**Retain the conditional inverse theorem.** [Two connected orders](Channel.md) of one quadratic observable suffice for joint geometric and spectral recovery for the stated fields. Single-order replication and constant homothety are exact alternatives. The [finite-separation counterexample](math/channellimits.tex) removes any inference from the result to universal recovery in bounded experiments. A dynamical metric with a specified coupling to matter would constrain the rival preparations and must be studied separately.
