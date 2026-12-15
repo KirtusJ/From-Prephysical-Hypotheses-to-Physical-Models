@@ -463,3 +463,9 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Field.** For the truncated excitation energy with all input modes retained the anomalous covariance changes the first logarithmic coefficient by a factor of $5/3$ relative to the square sum in the continuous-amplitude case. Check the two distinct cases in the report. The Wick comparison gives thresholds for higher raw moments.
 
 The two guest applications check finite arithmetic. Neither the random-list existence argument nor the operator estimates have been formalized. The remaining sections of that external review are outside this finding.
+
+### Q18 · 15 December 2026 UTC · Explicitly stipulated quantum unification with givens, for disproof
+
+The child review [opened at 22:35:45 UTC](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7752289089). The [study and director records](Soldered.md) separate the two candidates. A mistaken assignment of ten positive normals made the first family quaternionic. Reversing the relative signs cured only the representation test. The second action fails its linear wavefront condition and the internally invariant linear quantum test. The nonlinear comparison additionally assumes smooth differentiability. No broader theory or experimental conclusion has been established.
+
+Spectrum checked the geometry and separately audited my conformal constraint calculation. Its delegated Form director checked the mixed Hessian. Multiplets checked the representation. I tested the characteristics and took responsibility for the response and quantum proofs. A guest integer-division error survived a determinant-only test. The retained check covers every matrix entry. Fresh boots matched on the shared host. Lean compiled all 17 new selected declarations in three files.

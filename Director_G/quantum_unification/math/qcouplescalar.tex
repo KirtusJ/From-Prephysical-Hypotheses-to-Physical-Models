@@ -1,0 +1,32 @@
+\section{An exact wave equation for the linearized mode}\label{sec:scalar}
+
+With respect to $\dd t\,\sigma\,\dd z$ the reduced quadratic density and its equations are
+\begin{align}
+ \mathscr L_2&=\tfrac12\ell(t)\big(|p|^2+b^tSb-m|c|^2\big),\\
+ Sb&=R Dp,\qquad (\partial_t+\ell'/\ell)p=-mc .\label{eq:first}
+\end{align}
+In this formula $S$ is restricted to angular components. The factor $\ell$ enters the time equation. The two angular metrics and the background gauge potential are time independent.
+
+\begin{prop}\label{prop:scalar}
+In this sector the physical field is equivalent to a solution of
+\begin{equation}\label{eq:wave}
+ \partial_t\big((\partial_t+\ell'/\ell)p\big)
+       +\left(m+\frac{-\Delta_D-hq}{d}\right)p=0 ,
+\end{equation}
+where $\Delta_D$ is the covariant Laplacian on the sphere of radius $a$, with negative principal symbol. Its angular front speed in proper distance per unit proper time is $1/\sqrt d$.
+\end{prop}
+\begin{proof}
+Since $(JR)^2=I$ on the angular plane, inversion in~\eqref{eq:first} gives
+\[
+ b=\frac{(R+hJ)Dp}{md},\qquad
+ \operatorname{curl}_D b=\frac{-\Delta_Dp-hq p}{md}.
+\]
+The second term uses $[D_1,D_2]p=qJp$ at a point in a geodesic frame. The section $p$ carries no angular tensor index. Substituting $c$ from~\eqref{eq:first} into the definition of $p$ gives~\eqref{eq:wave}. Conversely the displayed $b$ and $c=-(\partial_t+\ell'/\ell)p/m$ reconstruct every solution. The principal part is that of the metric $-\dd t^2+d\,a^2\dd\Omega_2^2$. The initial pair $p,\dot p$ is free, and the leading wave kernel in Section~\ref{sec:read} realizes this cone.
+\end{proof}
+
+Covariant integration by parts on the closed sphere gives
+\[
+ \int|D_1p\pm J D_2p|^2\sigma
+ =\int\big(|Dp|^2\pm q |p|^2\big)\sigma .
+\]
+The squared norm on the left is frame independent. Thus $-\Delta_D\ge |q|$, and the spatial term in~\eqref{eq:wave} is bounded below by $m+|q|/(1+|h|)$. Discarding the commutator or inserting a constant charged section would give a misleading test of the lowest modes. This estimate does not control the time-dependent geometry.

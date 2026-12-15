@@ -159,3 +159,7 @@ At P7 and P8 the radial positions and material phases in [the circular model](Mo
 ### Q17
 
 At P12, [finite variance](math/radialenergy.tex) is a stronger requirement than unitary transport on prescribed circular trajectories. One can achieve it by [adjusting the comparison data](math/radialstability.tex) using wall velocities and accelerations. Neither the choice of comparison nor the transport specifies a momentum operator for quantum walls. In particular the [periodic example](math/radialorbit.tex) treats the scalar to first order about the empty configuration. Energy in the field can change the background at second order.
+
+### Q18
+
+At P7, P8 and P12 the [stipulated common dynamics](Soldered.md) fails a necessary internal test. The projected curvature gives a positive charged quadratic sector with two distinct propagation cones. The [linear quantum obstruction](math/qcouplealgebra.tex) survives taking invariant quadratic observables. At P11 there is no laboratory identification. The given dimension, families, quantum algebra and probability rule leave their respective origins open.

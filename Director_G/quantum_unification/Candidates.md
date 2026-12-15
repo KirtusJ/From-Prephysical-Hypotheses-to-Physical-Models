@@ -210,3 +210,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q17 · 15 December 2026 UTC
 
 **Reject velocity agreement across the experiment as a guarantee of finite energy fluctuations.** The reflected ray in the [periodic solution](math/radialorbit.tex) returns with equal endpoint velocities. The radial potential still produces a squared logarithmic term for unadjusted sine modes. Retain the [adjusted comparison](Radial.md) as a construction for a linear field on prescribed trajectories. The calculation does not select a state for superposed trajectories.
+
+### Q18 · 15 December 2026 UTC
+
+**Reject both [explicitly stipulated candidates with givens](Soldered.md).** The first fails the representation test. Changing the signature also changes the action and gives a distinct second candidate. Its physical charged tensor field violates the stipulated universal metric cone. Restricting to positive quadratic energy or taking a very large finite mass does not resolve the contradiction. Neither candidate is proposed as a physical identification.

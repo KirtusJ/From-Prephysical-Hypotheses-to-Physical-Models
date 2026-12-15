@@ -248,7 +248,10 @@ modules={
 'OpticalMirror':'doppler adapted curvature rigid',
 'OpticalReturn':'symmetrize parity positive rayA rayB logWeight',
 'OpticalOrbit':'matchCone turning boost orbit nonzero',
-'OpticalMoment':'weightedPair termBound tailPower fluctuation'}
+'OpticalMoment':'weightedPair termBound tailPower fluctuation',
+'SolderCone':'auxiliary gap cone parallel neutral radiusRatio reducedScalar magneticFloor',
+'SolderSymbol':'invert characteristic fast transverse ordinary',
+'SolderCCR':'product squares nested obstruction'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

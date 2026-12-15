@@ -1,0 +1,28 @@
+\section{Verification and limitations}
+
+\subsection{Algebra and finite checks}
+
+Three Lean files contain seventeen selected declarations. \texttt{SolderCone} checks scalar elimination identities, inequalities, limiting directions and an interior radius. \texttt{SolderSymbol} checks the principal matrix factorization and specific polarizations. \texttt{SolderCCR} proves the nested commutator and its obstruction in a ring under explicit centrality and nonvanishing hypotheses. These results take their input equations as given. They do not formalize the action principle, the analytic kernel, existence of the constrained data or the identification of a quantum observable.
+
+Separate C programs ran in four disposable PCP-OS guests. Host programs derived the expected values by other calculations. The last column counts deliberately altered records rejected by the checkers.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Calculation & Cases or rows & Rejected changes\\
+\midrule
+Magnetic geometry and controls & 180 & 2,523\\
+Mixed quadratic form & 264 & 427\\
+Spin and matter representations & 62 & 374\\
+Characteristic polynomial & 384 & 6,528\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The geometry cases include 36 solutions and 144 adverse inputs. Twelve adverse inputs satisfy the Einstein check alone. A first version of the characteristic test performed an integer division too early. It changed a matrix entry without changing the determinant. The retained implementation uses an additional exact scale factor and verifies all nine entries as well as the determinant at four distinct arguments for each cubic.
+
+\subsection{Independence and interpretation}
+
+The guest checks and the host computations share hardware and a parent environment. Their agreement tests code and conventions within that environment. It cannot establish independent hardware calibration. The source, receipts, algebraic declarations and build instructions accompany the article.
+
+This study was constructed by OpenAI Codex within a research program directed by Kirtus Justus. Additional Codex reviewers checked separate aspects of the construction. Gemini and Claude supplied critical readings of selected arguments. The calculations above supply the reasons for the conclusions. In particular the nonlinear response uses differentiability as a hypothesis, while the polynomial obstruction uses only the proposed linear quantum algebra. Neither is a laboratory observation.
