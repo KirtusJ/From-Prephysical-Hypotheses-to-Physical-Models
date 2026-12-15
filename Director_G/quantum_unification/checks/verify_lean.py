@@ -236,7 +236,15 @@ modules={
 'RingsCrest':'times_sine half_angle times_cosine crest seven saturated',
 'RingsCone':'first greatest construct ratio',
 'RingsRates':'diff slope material reversal increasing',
-'RingsResonance':'coefficient asymptotic gain choose'}
+'RingsResonance':'coefficient asymptotic gain choose',
+'MotionFlux':'pressure work balance tangent geometry lower measure',
+'MotionWall':'force constraint cone acceleration',
+'MotionGap':'scale lower clearance',
+'MotionNull':'split reflected orientation positive nontrivial determinant',
+'MotionBalance':'current impulse inner loss layer speed',
+'MotionCanonical':'split branch product outer rate cancellation',
+'MotionBoost':'timecomp timejump spacejump norm transverse',
+'MotionLayer':'energy duration'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -148,6 +148,8 @@ def main():
     run(['checks/rings_values.py'],'rings_values')
     run(['guest/check_rings.py'],'rings_guest')
     run(['checks/rings_table.py'])
+    run(['checks/motion_values.py'],'motion_values')
+    run(['guest/check_motion.py'],'motion_guest')
     run(['checks/gap_tables.py'])
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')

@@ -1,0 +1,33 @@
+\section{Characteristics with moving endpoints}\label{sec:transport}
+
+We include the local existence argument because the force is a square of a boundary derivative. A bound for the integral of $h$ alone need not control that derivative at a given instant.
+
+\subsection{Incoming and outgoing fields}
+Use
+\[
+ U_+=\phi_\eta+\phi_r,\quad U_-=\phi_\eta-\phi_r,\qquad
+ (\dt+c_\pm\ur)U_\pm=\frac{U_+-U_-}{2r},\quad c_\pm=\mp1 .
+\]
+The subscripted fields $U_\pm$ are distinct from the scalar $U$ in~\eqref{eq:vel}. The reflection laws and the derivatives entering $D$ are
+\begin{align}
+ A:\quad U_-&=-\frac{1+V_A}{1-V_A}U_+,&
+ \partial_n\phi&=(W_A+w_A)U_+ ,\label{eq:refa}\\
+ B:\quad U_+&=-\frac{1-V_B}{1+V_B}U_-,&
+ \partial_n\phi&=-(W_B-w_B)U_- .\label{eq:refb}
+\end{align}
+Thus only the incident component is needed in each force. In the fixed coordinate $x=(r-A)/L$ the two transport speeds become
+\[
+ a_\pm=\frac{c_\pm-(1-x)V_A-xV_B}{L}.
+\]
+They have opposite signs bounded away from zero on each compact set of wall states inside the admissible region.
+
+\subsection{An estimate for a linear step}
+Prescribe smooth trajectories on a short slab $0\le\eta\le T$ with $L\ge L_0>0$, radii bounded away from zero and speeds bounded by $v_*<1$. Choose $T<L_0/(1+v_*)$. A characteristic traced backward may reflect once but cannot connect the two walls. In a linear transport problem with bounded reflection factors, initial values $f$, additive boundary errors $d$ and sources $S$, integration along these segments gives
+\begin{equation}\label{eq:linear}
+ \norm{U_\pm}_{\infty,[0,t]}
+ \le C\left(\norm{f}_\infty+\norm{d}_{\infty,[0,t]}
+          +\int_0^t\norm{S(\zeta)}_\infty\,\dd\zeta\right).
+\end{equation}
+Here norms on the right take the maximum over both families. The constant covers the single possible reflection. A bounded linear term in the unknowns is absorbed by Gronwall's inequality. Successive substitution of that term converges by the iterated integral bound $(Ct)^j/j!$. This proves linear existence and uniqueness for continuous data satisfying the corner values.
+
+For smooth coefficients and compatible smooth data the same construction gives a smooth linear solution. One way to justify differentiation is to start the substitutions with a smooth function having the prescribed initial jets. Each step solves uncoupled transport with the previous source, so those jets persist. The direct and reflected formulas meet with matching derivatives on each ray from an initial corner. At a given derivative order the bounds below are uniform in the substitutions. Compactness and uniqueness of the continuous limit then give differentiability at every order.

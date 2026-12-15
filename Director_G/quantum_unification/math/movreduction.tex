@@ -1,0 +1,41 @@
+\section{Gravitational action on the circular patches}\label{sec:action}
+
+This section checks that the momentum jump in~\eqref{eq:p} has its canonical normalization. We exhibit the boundary terms because omitting a moving face would change that momentum. The independent derivation from the jumps in Sections~\ref{sec:geometry}--\ref{sec:closure} will also check the gauge reduction.
+
+\subsection{Boundary signs}
+Use a common time parameter $t$ with separate polar coordinate patches and one-sided lapse traces. Write
+\[
+ f=\partial_t(C^{-1})/N,\qquad q=C N_r,\qquad R_t=\dd R/\dd t.
+\]
+In each patch the radial curvature density is
+$\sqrt{-h^{(2)}}\,\mathcal R^{(2)}=2(f_t-q_r)$.
+For example the orthonormal coframe $N\dd t,C^{-1}\dd r$ has boost connection $q\dd t+f\dd r$. The scalar curvature of the full metric is $\mathcal R^{(2)}-2r^{-1}\Box_{(2)}r$. Integrating the Einstein action over the angle gives
+\[
+ b\int\big(r(f_t-q_r)-\sqrt{-h^{(2)}}\Box_{(2)}r\big)\,\dd t\,\dd r .
+\]
+
+Use the extrinsic curvature terms on non-null faces and the rapidity terms at joints, fixing the induced geometry on the initial and final slices~\cite{jubb}. For a patch let $\epsilon_{\rm e}=+1$ at its upper radial endpoint and $-1$ at its lower endpoint. This sign applies separately to each patch. The divergence of the radial gradient cancels the angular curvature term on a radial face. At the regular axis there is no inner boundary of the spacetime. Retaining the lower limit in the radial divergence gives $+bN(0)$ per unit time there. One can obtain this term by integrating down to a vanishing radius with no added face action at the axis.
+
+Integrating $r(f_t-q_r)$ by parts leaves $C N_r$ in the volume and
+$-\epsilon_{\rm e}R(q+fR_t)$ on a moving face. Temporal face terms cancel against the spacelike extrinsic curvatures. For the unit normal directed toward increasing radius let $\zeta$ be the rapidity of the wall tangent relative to the patch frame. The remaining timelike boundary term per unit time is
+\[
+ \epsilon_{\rm e} b R\,(\partial_t^{\rm wall}\zeta+q+f R_t).
+\]
+The connection contributions therefore cancel. In integrating $R\dd\zeta$ the endpoint term $\epsilon_{\rm e}b[R\zeta]$ is canceled by the joint term. The sign also follows by requiring no endpoint variation of the boost at fixed $R$. This leaves $-\epsilon_{\rm e}b\zeta R_t$.
+
+\subsection{The lapse}
+A second radial integration by parts on $b C N_r$ yields $-bN C_r$ in the volume and $\epsilon_{\rm e} b N C$ at endpoints. The axis term cancels because $C(0)=1$. With unit exterior lapse the remote face contributes $b(\delta-1)$ after flat subtraction. Let $\lambda_R=\dd\tau_R/\dd t$. The induced metric gives $N_j=\lambda_R\cosh\zeta_j$ and $R_t=\lambda_R C_j\sinh\zeta_j$ on each side $j=i,o$.
+
+Eliminate the cyclic phases at fixed momenta by subtracting $\Pi_R\,\dd\chi_R/\dd t$ from the surface Lagrangian. The result is $-\lambda_R\mu_R$. The bulk scalar momentum is $\pi=r\phi_t/(NC)$, a vector with the same number of components as $\phi$. Thus the remaining volume integrand is
+\begin{equation}\label{eq:volact}
+ \pi\cdot\phi_t-N(b C_r+C h),\qquad
+ h=\tfrac12\left(\frac{|\pi|^2}{r}+r|\phi_r|^2\right)
+\end{equation}
+with zero field terms in vacuum. The wall contribution at each interface is
+\begin{equation}\label{eq:faceact}
+ b\left((\zeta_o-\zeta_i)R_t+
+  \lambda_R(C_i\cosh\zeta_i-C_o\cosh\zeta_o-\ell)\right).
+\end{equation}
+The lapse has no remaining derivatives. We can vary the two rapidities as independent auxiliary variables in~\eqref{eq:faceact}. Their two equations are exactly the induced velocity relations above. Eliminating them at given $\lambda_R,C_i,C_o,R_t$ returns the matched expression.
+
+Interior lapse variation gives $b C_r+C h=0$ up to the two one-sided limits. Varying $C$ gives $(NC)_r=0$ on that constraint, and its free interface traces enforce $N_j=\lambda_R\cosh\zeta_j$. Equivalently, any induced variation of the lapse near its trace multiplies the interior constraint and gives no separate surface variation. At infinity the free cone variation cancels the remote face variation. The time normalization is fixed there.

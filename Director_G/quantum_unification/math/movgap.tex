@@ -1,0 +1,40 @@
+\section{Exclusion of finite-time contact}\label{sec:gap}
+
+\subsection{Variation of the endpoint speeds}
+The force can be large during an impact. Its term in the equation for $\dot w$ has a fixed sign on each ring. In fact
+\[
+ s\dot w=\frac{U D}{\ell W}-s\,\frac{U\ell'}{\ell}.
+\]
+The second term is bounded on the compact state range of Lemma~\ref{lem:compact}. The first is nonnegative. Integrating and using the bound on $w$ gives, on every interval $I$ of existence,
+\[
+ \int_I\frac{U D}{\ell W}\,\dd\eta\le C_0+C_1|I|,
+ \qquad
+ \int_I|\dot w|\,\dd\eta\le C_0+2 C_1 |I| .
+\]
+The derivative of $V=w/(U+s\ell)$ with respect to $(R,w)$ is bounded on the range, and $|\dot R|\le v_*$. Consequently
+\begin{equation}\label{eq:bv}
+ \int_I (|\dot V_A|+|\dot V_B|)\,\dd\eta\le C_2+C_3|I|.
+\end{equation}
+All constants in this section may depend on the initial cone and material parameters. None requires a positive lower bound for $L$.
+
+\subsection{An energy with zero boundary contribution}
+Set
+\[
+ X=(B-r)V_A+(r-A)V_B,\qquad Z=\int_A^B (L h+X j)\,\dd r .
+\]
+The vector field $L\partial_\eta+X\partial_r$ is tangent to both walls. Since $|X|\le v_*L$ and $|j|\le h$,
+\begin{equation}\label{eq:z}
+ (1-v_*)LE\le Z\le(1+v_*)LE .
+\end{equation}
+Differentiation at fixed $r$ gives $X_r=\dot L$ and
+$X_\eta=(B-r)\dot V_A+(r-A)\dot V_B$. Substituting~\eqref{eq:balance} into $\dot Z$, the two terms containing $\dot L h$ cancel. The endpoint expression before taking the difference is
+\[
+ L j +X h+V(Lh+Xj)=L\big((1+V^2)j+2V h\big)=0 .
+\]
+The last equality uses the moving Dirichlet condition. In particular, a fixed-radius integration by parts would give an incorrect force contribution. It follows that
+\begin{align}
+ \dot Z &=\int_A^B (X_\eta j+Xg)\,\dd r,\label{eq:zprime}\\
+ |\dot Z| &\le \frac{|\dot V_A|+|\dot V_B|+v_*/r_-}{1-v_*}\, Z. \label{eq:zestimate}
+\end{align}
+
+If $E(0)>0$,~\eqref{eq:bv} and~\eqref{eq:zestimate} imply $Z(\eta)\ge Z(0)\exp(-C_4-C_5|\eta|)$. The upper bounds in~\eqref{eq:z} and~\eqref{eq:order} now give the stated separation. Proposition~\ref{pr:local} rules out a finite maximal endpoint. Equation~\eqref{eq:rates} proves the time assertions of Theorem~\ref{th:cont}. In particular, the argument covers a real wave with no internal rotation.

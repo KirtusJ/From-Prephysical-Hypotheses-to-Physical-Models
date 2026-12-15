@@ -1,0 +1,34 @@
+\section{Propagation of the constraints}\label{sec:closure}
+
+Use a dot for the total derivative with respect to $\eta$, including motion of the endpoint when a quantity is evaluated on a wall. The system~\eqref{eq:wave}, \eqref{eq:motion} with~\eqref{eq:co} and $\delta$ fixed is closed. We verify that reconstruction satisfies both components of~\eqref{eq:bulk}.
+
+\begin{lemma}\label{lem:propagate}
+On either boundary the cone determined algebraically by~\eqref{eq:co} satisfies
+\begin{equation}\label{eq:logwall}
+ \frac{\dot C_R}{C_R}=\frac{V D}{C_R^2}.
+\end{equation}
+If~\eqref{eq:slice} holds initially it holds on the entire existence interval.
+\end{lemma}
+\begin{proof}
+Use $\dot U=w\dot w/U$. Half the derivative of $C_R^2$ from~\eqref{eq:co} is
+\[
+ (\ell+sU)\ell' V+s\ell\,w\dot w/U=V D.
+\]
+Here the material terms cancel by~\eqref{eq:motion}. On the scalar side,
+\[
+ j+V h=-\frac{RV}{2}(1-V^2)|\phi_r|^2
+       =-\frac{b V D}{C_R^2}
+       \qquad \text{at }R .
+\]
+The transport theorem and~\eqref{eq:balance} give
+$\dot E=(j+V_Bh)|_B-(j+V_Ah)|_A$. Substitution gives the derivative of~\eqref{eq:slice} in logarithmic form.
+\end{proof}
+
+Integrate the radial equation for $C$ starting at the algebraic $C_A$. The residual $b\,\partial_\eta\log C+j$ is independent of $r$ by~\eqref{eq:balance}. Its value approached from the cavity side of $A$ is zero by~\eqref{eq:logwall} and the last identity in the proof. This recovers the momentum equation even at a turning point of a shell. The outer vacuum parameter reconstructed from the solution is the original constant $\delta$.
+
+The intrinsic metrics match by~\eqref{eq:vel}. In the vacuum charts one integrates
+\begin{equation}\label{eq:rates}
+ \frac{\dd T}{\dd\eta}=\frac{U}{dW},\qquad
+ \frac{\dd\tau}{\dd\eta}=\frac{1}{W}.
+\end{equation}
+These rates are positive. The pressures, flux condition and two extrinsic curvature jumps already agree. Hence a solution of the reduced problem gives a piecewise smooth spacetime with the stipulated thin shells. Conversely, on this open polar branch the Einstein equations and the matching conditions give the reduced problem.

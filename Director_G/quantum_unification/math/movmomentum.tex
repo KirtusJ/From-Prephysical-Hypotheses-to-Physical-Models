@@ -1,0 +1,30 @@
+\section{Momentum over a short interaction}\label{sec:momentum}
+
+The force on a wall need not be uniformly bounded as the initial energy tends to zero. We need a quantity whose evolution remains bounded even then. At each wall define the rapidities in the two adjacent frames and their jump by
+\begin{equation}\label{eq:p}
+ \zeta_j=\operatorname{arsinh}(w/C_j),\qquad
+ p_R=b(\zeta_o-\zeta_i),\qquad F_R=\frac{bD}{C_R^2}\ge0.
+\end{equation}
+Here $j=i,o$ labels a side and $C_R$ is the cavity trace. Section~\ref{sec:action} derives the conjugate momenta from the action. For the estimates one only needs the following identities.
+
+\begin{lemma}\label{lem:mom}
+With $J_f=\int_A^B j\,\dd r$ and $\mathcal P=p_A+p_B-J_f$,
+\begin{align}
+ \dot p_R&=-\frac{\mu_R'}{W_R}+s F_R,\label{eq:pdot}\\
+ \dot{\mathcal P}
+   &=-\frac{\mu_A'}{W_A}-\frac{\mu_B'}{W_B}-\int_A^B g\,\dd r .
+ \label{eq:total}
+\end{align}
+In particular $\mathcal P$ is Lipschitz with a bound independent of the field profile when the cone is bounded below and the material laws are fixed.
+\end{lemma}
+\begin{proof}
+Write $p_R/b=-s(\zeta_{\rm cav}-\zeta_{\rm vac})$. Using~\eqref{eq:logwall},
+\[
+ \frac{\dot p_R}{b}
+ =\frac{\ell\dot w}{UW}+sV^2\,\frac{D}{C_R^2}
+ =-\frac{\ell'}{W}+s\frac{D}{C_R^2}.
+\]
+Here $1/W^2=(1-V^2)/C_R^2$. At a moving wall $h+Vj=F_R$. Therefore~\eqref{eq:balance} gives $\dot J_f=F_B-F_A+\int_A^B g\,\dd r$. Subtracting cancels both instantaneous forces. Now use $|\int g|\le E/r_-$ and Lemma~\ref{lem:compact}.
+\end{proof}
+
+A constant shift of the two radii is not a symmetry of the radial problem. The right side of~\eqref{eq:total} is generally nonzero. Its boundedness is sufficient on the shrinking encounter interval. Discarding $J_f$ during the encounter would remove the cancellation.

@@ -151,3 +151,7 @@ At P6 and P8 the [product preparation bound](math/timproduct.tex) quantifies the
 ### Q16.D
 
 At P7 and P8 the [ring comparison](Rings.md) couples the reference stress to the same classical geometry as the field. Existence of two different proper rates does not guarantee that their owners can signal each other. Even a material clock which can be compared needs a [load-dependent calibration](math/rngclocks.tex). The [pressure comparison](math/rngfinitecase.tex) gives a test with equal scalar energies. P12 requires the quantum dynamics of the supports and signals as well as the field.
+
+### Q16.E
+
+At P7 and P8 the radial positions and material phases in [the circular model](Motion.md) now obey the same coupled equations as the field and geometry. An arbitrarily small field can change the measured trajectory by a finite amount near an encounter. Removing it before evolution destroys the proposed comparison. At P12 the [canonical coupling](math/movchart.tex) supplies a target for quantization. The existence of a conserved Hamiltonian does not supply a representation of the moving boundary operators.

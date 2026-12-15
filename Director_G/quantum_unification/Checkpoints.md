@@ -417,3 +417,15 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two identical 27-page builds. A 256-bit interval calculation verified the two-frequency geometry. An offline PCP-OS integration of the radial equation checked five grids and 257 phases. The tests rejected 265 mutations of the guest records and 1,181 changes to display data. Eight new Lean files compiled with 44 selected declarations, bringing the record to 1,320 in 228 files.
 
 **Limits.** This is a circular classical result. It leaves the moving boundary problem, distortions under compression, finite signal stress and quantized references outside its scope.
+
+## Q16.E · 15 December 2026 UTC
+
+[Global dynamics of a scalar field between gravitating rings](Motion.md)
+
+**Question.** Can the rings touch when their motion is determined by the field and gravity? What if the initial field energy tends to zero?
+
+**Result.** For smooth compatible circular data on the open cone with positive field energy there is no finite time contact. Empty rings can meet. At a transverse first contact the positive energy limit selects a reflected pair. The minimum gap is comparable to the initial energy in fixed units. The impulses are equal and positive. A reduced action gives the field contribution to each canonical momentum.
+
+**Checks.** Two identical 27-page builds. Two runs of the host comparison with 20 direct evolutions each. An offline PCP-OS program used the impulse equations on 225 velocity pairs. The validators rejected 228 changes to those records and 1,824 changes to displayed numerical values. Eight new Lean files compiled with 39 selected declarations, bringing the record to 1,359 in 236 files.
+
+**Limits.** No continuation law for empty contact, no conclusion for grazing limits, no microscopic material model and no quantization of the rings.

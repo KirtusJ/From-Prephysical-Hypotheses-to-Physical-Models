@@ -1,0 +1,41 @@
+\section{Junction conditions and the wall force}\label{sec:match}
+
+All radial normals point toward increasing $r$. At a given ring use $i,o$ for the smaller and larger radius sides, respectively. Write $[K]=K_o-K_i$. Let $s=-1$ at $A$ and $s=+1$ at $B$, so $s$ is the outward endpoint sign of the \emph{cavity}. In formulas for a single wall omit the subscript $R$ on its material functions. Set
+\begin{equation}\label{eq:vel}
+ w=\frac{\dd R}{\dd\tau},\quad
+ W=\frac{\dd\eta}{\dd\tau}=\sqrt{C_R^2+w^2},\quad
+ U=\sqrt{d^2+w^2},\quad
+ V=\frac{\dd R}{\dd\eta}=\frac{w}{W}.
+\end{equation}
+The vacuum value $d$ is 1 at $A$ and $\delta$ at $B$. Thus $U/d$ is the vacuum rate $\dd T/\dd\tau$. Denote by $W_i,W_o$ the two values of $\sqrt{C^2+w^2}$, with $C=d$ in vacuum.
+
+The mixed components of the extrinsic curvature are $K^\theta{}_\theta=W_j/R$ and $K^\tau{}_\tau=a_j$ on side $j$, where $a_j$ is the signed normal acceleration. The junction condition~\cite{israel} reads
+\begin{equation}\label{eq:jump}
+ W_i-W_o=\ell,\qquad a_o-a_i=8\pi G P=-\ell'.
+\end{equation}
+The derivative in $\ell'$ is with respect to radius. In particular
+\begin{equation}\label{eq:co}
+ W=U+s\ell,\qquad C_R^2=d^2+\ell^2+2s\ell U.
+\end{equation}
+At the inner ring the positive time branch requires $U-\ell>|w|$. At the outer ring $U+\ell>|w|$ holds automatically.
+
+\subsection{Normal derivative}
+The unit tangent and normal on the cavity side have components $(W,w)$ and $(w,W)$ in $(\eta,r)$. Along the wall $\phi_\eta=-V\phi_r$, so
+\begin{equation}\label{eq:D}
+ \partial_n\phi=\frac{C_R^2}{W}\phi_r,\qquad
+ D=\frac{R}{2b}|\partial_n\phi|^2,\qquad
+ g\big|_R=\frac{bD}{R C_R^2}.
+\end{equation}
+The tangential flux through the wall is zero in its rest frame. This is consistent with $\dd\mu/\dd\tau=-2\pi P\,w$ even when work is exchanged in wave time.
+
+Twice differentiating $r$ along the world line gives
+\[
+ \frac{\dd w}{\dd\tau}=
+ (\nabla\nabla r)(u,u)+a\,\partial_n r.
+\]
+In the cavity the Hessian term is $-D$ by the radial Einstein equation. It vanishes in vacuum. Thus $a_{\rm cav}=(\dd w/\dd\tau+D)/W$ and $a_{\rm vac}=(\dd w/\dd\tau)/U$. Inserting these in $s(a_{\rm vac}-a_{\rm cav})=-\ell'$ gives
+\begin{equation}\label{eq:motion}
+ \frac{\dd R}{\dd\eta}=\frac{w}{W},\qquad
+ \frac{\dd w}{\dd\eta}=\frac{U}{\ell W}(s D-W\ell').
+\end{equation}
+The term due to the field points into the cap at $A$ and toward the exterior at $B$. These signs matter for the continuation estimate. Neither step divides by the velocity.

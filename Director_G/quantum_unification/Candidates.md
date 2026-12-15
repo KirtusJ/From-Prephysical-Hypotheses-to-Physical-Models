@@ -202,3 +202,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q16.D · 15 December 2026 UTC
 
 **Retain the circular model as a test of clock calibration.** [Fixed surface actions](math/rngwalls.tex) and pressures chosen for a particular solution have different predictive content. Reject identification of material phase ratios with proper time ratios across equilibria without correcting for the [change of radius](math/rngclocks.tex). The compressive inner ring poses a stability question outside the circular sector.
+
+### Q16.E · 15 December 2026 UTC
+
+**Retain the moving circular system as a classical test of backreaction.** A small initial energy is insufficient to justify a prescribed trajectory through a transverse encounter. The [limiting impulse](math/movimpulse.tex) follows from the field and junction equations on separated rings. Extrapolation to a microscopic reflecting material or to a quantum collision would need independent control of short distances and frequencies.

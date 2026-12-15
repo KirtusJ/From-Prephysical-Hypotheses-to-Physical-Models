@@ -1,0 +1,28 @@
+\section{Eliminating the radial constraints}\label{sec:ham}
+
+Keep $p_R=b(\zeta_o-\zeta_i)$ and eliminate the common boost in~\eqref{eq:faceact}. With $z=p_R/b$, stationarity in $\zeta_i$ at fixed $z$ gives $C_i\sinh\zeta_i=C_o\sinh(\zeta_i+z)$. The coefficient of $\lambda_R$ inside the parentheses becomes
+\[
+ \sqrt{C_i^2+C_o^2-2C_i C_o\cosh z}-\ell .
+\]
+The root must have $C_i-C_o\cosh z>|C_o\sinh z|$. The square alone does not impose this orientation. Solving for the outer parameter gives
+\begin{equation}\label{eq:F}
+ \mathcal F(D,\ell,p)=D\cosh(p/b)-
+      \sqrt{\ell^2+D^2\sinh^2(p/b)},\qquad C_o=\mathcal F(C_i,\ell,p_R).
+\end{equation}
+Here $D$ denotes an incoming cone argument only in the definition of $\mathcal F$. For $C_i>\ell>0$ the displayed solution is positive for every finite $p_R$. Indeed the product of the two algebraic roots is $C_i^2-\ell^2$ and the displayed root is less than $C_i\exp(-|z|)$. The derivative of the square root in the constraint with respect to $C_o$ is $-\cosh\zeta_o<0$ there.
+
+Start with $C_i=1$ at the inner wall, integrate the radial constraint and then use the outer wall. The result is
+\begin{equation}\label{eq:reduce}
+ \begin{split}
+ C_A&=\mathcal F(1,\ell_A,p_A),\qquad C_B=C_A\e^{-E/b},\\
+ \delta&=\mathcal F(C_B,\ell_B,p_B),\qquad H=b(1-\delta).
+ \end{split}
+\end{equation}
+The energy $E$ is the integral of the density $h$ in~\eqref{eq:volact} over the annulus. The domain requires $\ell_A<1$ and $\ell_B<C_B$. The second inequality restricts both the inner momentum and the wave energy. In particular an unrestricted tensor product of independent classical phase spaces would not describe this branch.
+
+The first-order action in exterior time is
+\begin{equation}\label{eq:act}
+ \int\left[\sum_R p_R R_t+
+         \int_{A(t)}^{B(t)}\pi\cdot\phi_t\,\dd r-H\right]\dd t.
+\end{equation}
+The moving integral still uses the time derivative at fixed areal radius. Variations of $\phi$ are restricted by the moving trace condition. The argument fixes the material momenta. Restoring the cyclic variables adds $\sum_R\Pi_R\dd\chi_R$ to the canonical one-form with the same $\mu_R$ functions.

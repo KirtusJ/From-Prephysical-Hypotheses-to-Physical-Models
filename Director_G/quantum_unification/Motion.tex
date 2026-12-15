@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Global dynamics of a scalar field between gravitating rings},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Scalar fields between moving rings}
+\fancyhead[R]{\small\color{note}Q16.E}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\DI}{\mathsf D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\bt}{\beta}
+\newcommand{\al}{\alpha}
+\newcommand{\Om}{\Omega}
+\newcommand{\jump}[1]{[#1]}
+\newcommand{\sg}{\sigma}
+\newcommand{\dt}{\partial_\eta}
+\newcommand{\ur}{\partial_r}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q16.E\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{21.5}{26.0}\selectfont\bfseries\raggedright
+Global dynamics of a scalar field\\
+between gravitating rings\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent A gravitating mirror moves in response to the field it confines. We consider two circular timelike shells in Einstein gravity in $2+1$ dimensions. Each shell carries tension and a homogeneous phase with conserved momentum. A real scalar multiplet obeys the wave equation between them with homogeneous Dirichlet data at the moving boundaries. The cap is regular and the exterior is an open cone.\par
+\medskip
+A positive initial field energy excludes collision at any finite time. This remains true for a single real field, which need not have a conserved internal charge. The proof uses a vector field tangent to both walls and a bound on the total variation of their velocities. Smooth compatible solutions continue in both time directions. With the same wall laws an empty cavity can collapse to contact in finite time.\par
+\medskip
+We analyze the limit of vanishing initial field energy $\eps$ near a transverse vacuum contact. The minimum separation is of order $\eps$ and the outgoing velocities approach a relativistic elastic reflection law. The limit is independent of the field profile. The two pressure measures converge to equal positive impulses. On a fixed time interval around first contact the errors in radii and in the time of closest approach are $O(\eps\log(1/\eps))$ in fixed units. We derive a reduced Hamiltonian and compare the impact predictions with a direct numerical evolution.\par
+\vfill
+\noindent{\small\color{note}This is a classical calculation. The results assume circular symmetry, ideal reflection and zero cosmological constant. They do not establish stability against changes of shape or a quantum theory of the moving walls.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+\begingroup
+\setlength{\parskip}{0pt}
+\linespread{1.0}\fontsize{10.4}{12.2}\selectfont
+\makeatletter
+\renewcommand*\l@section[2]{\vskip 7.4pt\@dottedtocline{1}{0pt}{1.92em}{\bfseries#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\input{math/movintro}
+\input{math/movsetting}
+\input{math/movresults}
+\input{math/movgeometry}
+\input{math/movmatch}
+\input{math/movclosure}
+\input{math/movdata}
+\input{math/movtransport}
+\input{math/movregularity}
+\input{math/movgap}
+\input{math/movcontrol}
+\input{math/movmomentum}
+\input{math/movaddition}
+\input{math/movimpact}
+\input{math/movpressure}
+\input{math/movpassage}
+\input{math/movlimit}
+\input{math/movimpulse}
+\input{math/movreduction}
+\input{math/movhamiltonian}
+\input{math/movreturn}
+\input{math/movchart}
+\input{math/movscheme}
+\input{math/movnumerical}
+\input{math/movchecks}
+\input{math/movdiscussion}
+\input{math/movrefs}
+\end{document}

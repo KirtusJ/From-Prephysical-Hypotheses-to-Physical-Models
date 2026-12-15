@@ -1,0 +1,37 @@
+\section{Variation and recovery of the Einstein equations}\label{sec:return}
+
+At any oriented jump, implicit differentiation gives
+\begin{equation}\label{eq:deriv}
+ b\,\partial_p\mathcal F=-C_o\,\frac{w}{W_o},\qquad
+ \partial_{C_i}\mathcal F=\frac{C_o W_i}{C_i W_o},\qquad
+ \partial_\ell\mathcal F=-\frac{C_o}{W_o}.
+\end{equation}
+For instance $\sinh(p/b)=w\ell/(C_i C_o)$ and $\sqrt{\ell^2+C_i^2\sinh^2(p/b)}=\ell W_o/C_o$. Applying~\eqref{eq:deriv} twice yields, with $E,\mu_A,\mu_B,p_A,p_B$ treated as scalar arguments,
+\begin{equation}\label{eq:partials}
+ H_E=\frac{\delta W_B}{U_B},\qquad
+ H_{p_R}=H_E V_R,\qquad
+ H_{\mu_R}=H_E/W_R.
+\end{equation}
+In particular $\dd\eta/\dd t=H_E$ agrees with~\eqref{eq:rates}. The interior equations from~\eqref{eq:act} are $\phi_\eta=\pi/r$, $\pi_\eta=(r\phi_r)_r$. The $p_R$ equations give $R_t=H_E V_R$.
+
+\subsection{Endpoint variation}
+Let $\mathrm v$ denote a variation. At each endpoint $\mathrm v\phi=-\phi_r\,\mathrm v R$. Varying the integral of the scalar kinetic term, then integrating by parts in time, gives the boundary coefficient
+$s\pi\cdot(\phi_t+R_t\phi_r)=0$. Varying $-H$ in the scalar energy contributes
+\[
+ -s H_E(h-R|\phi_r|^2)=s H_E F_R .
+\]
+Thus $\dd p_R/\dd t=-H_{\mu_R}\mu_R'+s H_E F_R$, which recovers~\eqref{eq:pdot}. Holding the field variation at a \emph{fixed coordinate} equal to zero at the endpoint instead would miss the derivative term.
+
+\subsection{Constraint at zero velocity}
+It remains to check that this variational problem imposes the full dynamics. Energy conservation in~\eqref{eq:act} fixes $\delta$, so at either wall $p_R$ can be expressed in terms of $(R,w)$ with vacuum $d$ fixed. Differentiating this relation using~\eqref{eq:co}, before imposing~\eqref{eq:logwall}, gives
+\begin{align*}
+ \frac{\dot p_R}{b}
+ &=\frac{\ell\dot w}{UW}+sV\frac{\dot C_R}{C_R},&
+ C_R\dot C_R&=sW\ell' V+s\ell w\dot w/U,\\
+ \frac{\dot p_R}{b}
+ &=\frac{\ell W}{U C_R^2}\dot w+
+         \frac{W\ell' V^2}{C_R^2}.
+\end{align*}
+Equate this to $-\ell'/W+sD/C_R^2$ to get~\eqref{eq:motion}, including at $w=0$. For clarity, conservation of $H$ also follows directly from these canonical equations. In the chain rule use $\dot E=-\sum_R sV_R F_R$ from the wave equation. The terms in $\mu_R'$ cancel between $H_{p_R}\dot p_R$ and $H_{\mu_R}\dot\mu_R$, and the remaining terms cancel $H_E\dot E$. No radial Einstein momentum constraint was used in this check.
+
+Now Lemma~\ref{lem:propagate} and the vanishing of the interior momentum residual in Section~\ref{sec:closure} apply. Thus the coordinate choice in the reduced action has not left an undetermined radial integration function.

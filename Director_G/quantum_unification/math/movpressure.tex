@@ -1,0 +1,38 @@
+\section{Pressure and concentration estimates}\label{sec:pressure}
+
+All estimates now refer to the common bounded time interval $[0,t_c+\rho]$. The cone parameters are bounded away from zero. Inequality~\eqref{eq:zestimate} in both directions and~\eqref{eq:bv} imply
+\begin{equation}\label{eq:adiabatic}
+ c_2\eps\le L E\le c_3\eps.
+\end{equation}
+In this expression and below the $c_j$ are positive constants independent of $\eps$. The estimate is a two-sided comparison. It gives no conservation of $LE$.
+
+Let $x=(r-A)/L$, $\bar V=(1-x)V_A+xV_B$, and use
+$\Xi=\int_A^B(x-1/2)j\,\dd r$. At fixed $r$, $x_\eta=-\bar V/L$. By~\eqref{eq:balance},
+\begin{equation}\label{eq:xi}
+ \dot\Xi=\frac{F_A+F_B}{2}-\int_A^B\frac{h+\bar V j}{L}\,\dd r
+            +\int_A^B(x-1/2)g\,\dd r .
+\end{equation}
+We have $|\Xi|\le E/2$, and the middle integral lies between $(1-v_*)E/L$ and $(1+v_*)E/L$. By~\eqref{eq:pdot} both nonnegative force integrals are bounded. Thus
+\begin{equation}\label{eq:timecontrol}
+ \int_0^{t_c+\rho}\frac{E}{L}\,\dd\eta\le C,\qquad
+ \big|\{\eta:E(\eta)\ge e_0\}\big|\le C'\eps .
+\end{equation}
+The second inequality follows because $E\ge e_0$ implies $L\le c_3\eps/e_0$.
+
+Conversely, for any interval $I=[u,v]$,~\eqref{eq:xi} bounds
+\begin{equation}\label{eq:smallimpulse}
+ \int_I(F_A+F_B)\,\dd\eta
+ \le C\left(E(u)+E(v)+\int_I(E/L+E)\,\dd\eta\right).
+\end{equation}
+For a gap bounded below independently of $\eps$, this is $O(\eps)$. On any monotone leg with $|\dot L|\ge\kappa_0>0$ and $L\ge d_0>0$, possibly shrinking with $\eps$, it is $O(\eps/d_0)$. Indeed one may integrate $\eps/L^2$ with respect to $L$ and use the uniform upper bound on $L$.
+
+\subsection{One-sided acceleration}
+At fixed $R$ the derivative of $V$ is
+\[
+ \partial_w V=\frac{d^2/U+s\ell}{W^2}>0.
+\]
+For the inner ring this uses $\ell<U-|w|=1/(U+|w|)\le1/U$. In~\eqref{eq:motion} all coefficients and the material forcing are bounded. The sign of $s$ makes the field contribution to $\ddot L$ nonnegative on both sides. Hence
+\begin{equation}\label{eq:acc}
+ -C\le\ddot L\le C(1+F_A+F_B).
+\end{equation}
+There is no corresponding upper bound independent of the forces.

@@ -1,0 +1,39 @@
+\section{Smooth evolution and continuation}\label{sec:regularity}
+
+\begin{prop}\label{pr:local}
+The data of Section~\ref{sec:data} determine a unique smooth local solution. A finite endpoint of the maximal interval is impossible if the gap has a positive lower bound up to that endpoint.
+\end{prop}
+
+\begin{proof}
+We give the argument forward in $\eta$. Reversing time changes the signs of $w$ and $\phi_\eta$ and gives the backward result. The material phases are obtained by quadrature at fixed $\Pi_R$.
+
+\subsection*{Iteration}
+Store $q=(A,B,w_A,w_B)$ and the two transport fields on the fixed strip. Start with smooth extensions of their formal initial time jets. Such extensions can be constructed by summing the jet terms $f_j(x)\eta^j/j!$ multiplied by cutoffs equal to one near zero. For each $j\ge1$ shrink the support of its cutoff until all mixed derivatives through order $j-1$ of that term have norm at most $2^{-j}$. The cutoffs are rescalings of one smooth function, so the positive power of the support length makes this possible. The series converges in each fixed derivative norm and has the prescribed jets.
+
+Integrate the equations for the new proper velocities using $q$ and the incident traces of the old iterate in their right sides. Next solve $\dot R=V(R,w_{\rm new})$ with the new radius in $V$ and fixed $d$. Finally solve the linear transport problem with the new trajectories and reflection factors. This ordering enforces $\dot R=V$ at each linear step. All iterates have the same formal jets at zero, by the equations and the given compatibility.
+
+On a compact neighborhood of the initial wall state choose a bound for the fields larger than the initial-data contribution in~\eqref{eq:linear} with a fixed small time allowance for the bounded interior coupling. Enlarge it to include the seed. This bounds the incident force in~\eqref{eq:motion}. Taking $T$ small keeps $q$ in that neighborhood with a bounded first derivative and the required positive width. The bound on the fields is preserved. The iteration may be performed before imposing~\eqref{eq:slice} away from the initial slice. Lemma~\ref{lem:propagate} restores it in the limit.
+
+\subsection*{Derivative estimates}
+In the physical coordinate $r$, applying $\partial_r^k$ gives transport with the same principal part, a bounded linear term in derivatives of order $k$ and lower-order terms. For either family the $k$th derivative of its trace along a wall has highest field derivative
+\[
+ (V-c_\pm)^k\,\partial_r^k U_\pm .
+\]
+This follows inductively by replacing $\partial_\eta$ using the transport equation. Other terms use lower field derivatives and derivatives of $R$ of order at most $k$. Differentiating the reflection coefficient itself uses $q$ through order $k$. For $k\ge1$ the wall equations express these derivatives via the incident fields through order $k-1$ and lower wall derivatives, also in the split iteration. The factor for the departing family is bounded away from zero at every fixed order. Thus the boundary law for the $k$th radial derivatives has bounded reflection coefficient and bounded additive term by induction.
+
+Applying~\eqref{eq:linear} and Gronwall at each order gives uniform bounds on the same slab. In the successive substitutions for a prescribed linear step the highest derivative of the preceding source iterate occurs inside the time integral. If $b_{j+1}(t)\le C_k+C_k\int_0^t b_j(s)\dd s$, iteration of this inequality gives a uniform bound without reducing $T$. The transport equations then control the mixed derivatives. Passing to the strip preserves these bounds. Constants may grow with $k$.
+
+\subsection*{Convergence}
+Compare two new steps on the strip, where $\Delta$ denotes the difference. Smoothness on the compact wall set gives
+\[
+ \norm{\Delta q_{\rm new}}_\infty
+ \le CT\big(\norm{\Delta q_{\rm old}}_\infty+
+             \norm{\Delta U_{\rm old}}_\infty\big).
+\]
+Here $U$ in a difference norm denotes the pair of transport fields. The speed discrepancy multiplies a uniformly bounded first spatial derivative. Both this additional source and the mismatch of the boundary factors are bounded by $C\norm{\Delta q_{\rm new}}_\infty$. Equation~\eqref{eq:linear} therefore bounds the field difference by $C'\norm{\Delta q_{\rm new}}_\infty$. For small enough $T$ we have a contraction estimate in the uniform norm. The time and space derivative bounds give a smooth limit by compactness at every order. The same comparison proves uniqueness of smooth solutions.
+
+Recover $\phi$ by integrating the one-form with coefficients $(U_++U_-)/2$ in time and $(U_+-U_-)/2$ in radius. It is closed by transport, and~\eqref{eq:refa}--\eqref{eq:refb} make both boundary values constant. The initial trace sets them to zero.
+
+\subsection*{Continuation}
+With a uniform positive gap and Lemma~\ref{lem:compact}, any finite interval requires only finitely many slabs of the type used for~\eqref{eq:linear}. The undifferentiated transport estimate depends on the maximum reflection factor, not on the acceleration. It first bounds the fields and thus the accelerations. The derivative argument then bounds every fixed derivative order. One further time derivative gives convergence at the endpoint in that order. The limiting jets satisfy compatibility, the gap is positive, and the strictly positive cone bounds preserve the branch. Local existence from the limit extends the solution.
+\end{proof}

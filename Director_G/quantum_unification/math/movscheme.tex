@@ -1,0 +1,43 @@
+\section{Direct integration of an approaching pair}\label{sec:scheme}
+
+\subsection{Reference trajectory}
+Use $b=1$ and unit contact radius. In this example only, set the wave time origin at the \emph{vacuum contact}. Take
+\[
+ \ell_A(R)=0.10(R+R^{-1}),\qquad
+ \ell_B(R)=0.15(R+R^{-1}).
+\]
+At $\eta=0^-$ prescribe $w_A^0=0.24$, $w_B^0=-0.27$. The inner ring determines the intermediate $C$ and the outer one then fixes $\delta_0$. Solving~\eqref{eq:elastic} gives
+\[
+ \begin{array}{ll}
+ C^-=0.7928690155,&\delta_0=0.4648579468,\\
+ C^+=0.7650217183,&\mathcal I=0.2014111227,\\
+ w_A^+=-0.5407753572,&w_B^+=-0.0197081035 .
+ \end{array}
+\]
+Both outgoing proper velocities are negative, while $V_B^+-V_A^+>0.55$. This is one reason to distinguish the relative velocity from either individual sign.
+
+For initialization integrate the vacuum trajectory backward to $\eta=-1/4$ using 1,024 fourth-order Runge--Kutta steps. Keep the resulting radii and proper velocities and put $\phi=0$ there. For the single real initial velocity use positive multiples of
+\[
+ f_0(x)=\exp\left(4-\frac1{x(1-x)}\right),\qquad
+ f_1(x)=6(x-0.31) f_0(x)
+\]
+in $0<x<1$, extended by zero at both ends. All endpoint jets vanish. Normalize to energy $2^{-k}$ by composite Simpson quadrature and recompute the exterior cone. Only the initial energy is used to set the cone. The incoming data are numerical approximations and do not use the predicted outgoing velocities.
+
+\subsection{Grid and variables}
+The independent spatial coordinate is $x$ as in Section~\ref{sec:chart}. Use $\dd z=\dd\eta/L$, evolve $\log L$ directly, and rescale $U_\pm$ to $u_\pm=L U_\pm/\sqrt{2\eps}$. Then
+\begin{align*}
+ \partial_z u_\pm
+   &=-(c_\pm-\bar V)\partial_x u_\pm
+        +(V_B-V_A)u_\pm+\frac{L}{2r}(u_+-u_-),\\
+ \frac{\dd\eta}{\dd z}&=L,\quad
+ \frac{\dd\log L}{\dd z}=V_B-V_A,\quad
+ \frac{\dd A}{\dd z}=L V_A.
+\end{align*}
+At an endpoint let $\mathcal D_R=(1-sV_R)/(1+sV_R)$, with $s$ as in Section~\ref{sec:match}. Then $L F_R=R\eps\,\mathcal D_R u_{\rm inc}^2/L$. The proper velocity and the integral of $F_R$ are advanced simultaneously using~\eqref{eq:motion}. The powers of $L$ in these formulas prevent loss of resolution at small separations.
+
+On $N$ equal spatial cells the integration uses the classical fourth-order Runge--Kutta rule with step $1/(4N)$ in $z$. Reflection is imposed at every stage. For derivatives along the transport direction, the interior stencil at offsets $-3$ through $2$ has weights $(-2,15,-60,20,30,-3)/60$ divided by mesh size. One-sided or centered five-point formulas are used where necessary. The last step is shortened by bisection to end at $\eta=1/5$. The test records two residuals on the time mesh:
+\[
+ \left|\log(C_A/C_B)-E\right|,\qquad
+ \frac12\left|\int_0^1(u_+-u_-)\,\dd x\right| .
+\]
+They measure radial constraint drift and the integrated endpoint displacement difference in units of $\sqrt{2\eps}$. Neither is projected to zero during the evolution.

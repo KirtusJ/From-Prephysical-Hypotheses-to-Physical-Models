@@ -1,0 +1,27 @@
+\section{Initial data and geometric bounds}\label{sec:data}
+
+Specify the material constants in~\eqref{eq:matter}, radii $0<A<B$, two proper velocities and smooth $(\phi,\phi_\eta)$ on the closed annulus. Require the traces and all their formal time derivatives to vanish along the moving walls. These derivatives are calculated recursively from the equations. The starting cone values are determined before applying the recursion.
+
+At $A$ compute $U$ and $W=U-\ell_A$ with $d=1$ and require $W>|w_A|$. This fixes $C_A$. Set $C_B$ by~\eqref{eq:slice} and require
+\begin{equation}\label{eq:branch}
+ \sqrt{C_B^2+w_B^2}-\ell_B>|w_B|.
+\end{equation}
+The unique allowed exterior parameter is
+\[
+ \delta=\sqrt{C_B^2+\ell_B^2-2\ell_B\sqrt{C_B^2+w_B^2}} .
+\]
+The sign condition~\eqref{eq:branch} is essential. A positive radicand by itself permits a spurious branch. Compactly supported smooth field data in the interior are automatically compatible to all orders. Admissibility of their amplitudes still requires the two strict inequalities.
+
+\begin{lemma}[Uniform bounds away from contact]\label{lem:compact}
+For all times in the existence interval,
+\begin{equation}\label{eq:order}
+ \delta+\ell_B\le C_B\le C_A\le 1-\ell_A,\qquad
+ 0\le E\le b\log(1/\delta) .
+\end{equation}
+Both radii stay in one compact interval $[r_-,r_+]\subset(0,\infty)$ and both proper velocities stay bounded. There is a fixed $v_*<1$ with $|V_A|,|V_B|\le v_*$. These estimates need no lower bound on the gap.
+\end{lemma}
+\begin{proof}
+At $A$, $\ell_A<U-|w_A|\le1$ and $C_A^2=(1-\ell_A)^2-2\ell_A(U-1)$. At $B$, $C_B^2=(\delta+\ell_B)^2+2\ell_B(U-\delta)$. Insert~\eqref{eq:slice}. The mass functions then bound both radii above and below, and $\inf\ell_R>0$ bounds each $U$ by solving the same two equalities. It follows that $W=\sqrt{C_R^2+w^2}$ is bounded above and at least $\delta$. The speed assertion follows as $1-V^2=C_R^2/W^2$.
+\end{proof}
+
+In particular $0<\delta<1$. Proper time and exterior time are comparable to wave time by~\eqref{eq:rates}, with constants that can depend on the data. The estimates deteriorate when the cone closes or when a material term is removed.

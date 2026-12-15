@@ -1,0 +1,23 @@
+\section{Alternative computation and verification scope}\label{sec:checks}
+
+\subsection{An equation for the impulse}
+Hold the radii and $\delta_0$ at their vacuum contact values. Use $a=p_A^0(t_c^-)/b$, $d=p_B^0(t_c^-)/b$, and let $y$ represent a possible positive common impulse divided by $b$. Compute the inner and outer predictions for the intervening cone separately:
+\begin{align}
+ C_1(y)&=\mathcal F(1,\ell_A,b(a-y)),\label{eq:inimp}\\
+ C_2(y)&=\delta_0\cosh(d+y)+
+       \sqrt{\ell_B^2+\delta_0^2\sinh^2(d+y)}.\label{eq:outimp}
+\end{align}
+The second formula solves~\eqref{eq:F} for the inner argument. We need $C_1(y)=C_2(y)$. The zero root is automatic. There is exactly one strictly positive root.
+
+Indeed, $\dd\log C_1/\dd y=V_A$ and $\dd\log C_2/\dd y=V_B$ by~\eqref{eq:deriv}, using each hypothetical separate jump. The two normalized proper velocities are respectively $\sinh(a-y)/\ell_A$ and $\delta_0\sinh(d+y)/\ell_B$, where normalization here means division by the corresponding cavity cone parameter. Since $x/\sqrt{1+x^2}$ increases strictly, $V_A$ decreases and $V_B$ increases. Hence $\log(C_1/C_2)$ is strictly concave with positive initial derivative and tends to $-\infty$. Its nonzero root gives $\mathcal I/b$. This calculation checks the value of the impulse. It still requires the passage argument to establish that the evolution selects that root.
+
+\subsection{Two arithmetic implementations}
+With the same contact radii and masses as Section~\ref{sec:scheme}, use $w_A=i/100$, $w_B=-j/100$, with $i=12,14,\ldots,40$ and $j=9,11,\ldots,37$. A PCP-OS program used 27 fractional bits, integer square roots and bisection in $\exp y$ between $1+1/256$ and 4. It checked the signs at both ends for all 225 cases. It then computed the candidate outgoing proper velocities from~\eqref{eq:inimp}--\eqref{eq:outimp}. Fixed-point bisection here is a numerical comparison, not an interval proof.
+
+A host program used 64 decimal digits and~\eqref{eq:elastic}. In null components $z^\pm=z^0\pm z^1$ the reflection sends $(z^+,z^-)$ to
+$(Z^+z^-/Z^-,Z^-z^+/Z^+)$. After rounding the host values to the guest grid, the maximum discrepancies in grid units were 2 for $\delta_0$, 16 for $\exp(\mathcal I/b)$, 6 for each reconstructed cone, and 52 and 22 for the outgoing proper velocities. The record comparison rejected 225 changes to the last numerical entry of a row and three changes to status or identity information.
+
+The guest was booted under the same host that supplied its executable. It tested the algebraic limit only. The direct partial differential equation calculation in Section~\ref{sec:scheme} ran separately on the host.
+
+\subsection{Formal scope}
+The accompanying Lean modules with names beginning with \texttt{Motion} cover selected steps, including boundary cancellation, integrating factors, momentum and force algebra and the two choices of null-component decomposition. The formal statements give their exact hypotheses. They do not establish the full existence proof, the singular limit, the derivation from the action, or a continuum error bound for the time integration.
