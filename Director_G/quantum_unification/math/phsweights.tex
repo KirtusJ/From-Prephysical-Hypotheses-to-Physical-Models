@@ -1,0 +1,35 @@
+\section{Reduction to a weighted Fourier problem}\label{sec:weights}
+
+Assume incompleteness for the rest of the estimates. For $\sigma=-1,+1$ take complex smooth data $u$ of compact support in $D$, even in $a$, with transform $F(\kk,m)$. Write
+\[
+    \norm F_\sigma^2=\int\absq{F(\kk,m)}\om^\sigma\,\dd^3\kk\,\dd\mu(m),
+        \qquad
+    \norm F_0^2=\int |F|^2\,\dd^3\kk\,\dd\mu(m).
+\]
+By Proposition~\ref{prop:body}, the closures for $\sigma=-1,+1$ identify with $K_+,K_-$ by the isometries $F\mapsto\sqrt2 F,\sqrt2\im\om F$ respectively. These preserve energy projections and multipliers.
+
+\begin{lemma}\label{lem:product}
+Put $\dd\mu'=(1+m)^{-1}\dd\mu$. For either sign,
+\begin{equation}\label{eq:product}
+    \int\frac{|F(\kk,m)|^2}{1+|\kk|^2}\,\dd^3\kk\,\dd\mu'(m)
+          \le C\norm F_\sigma^2 .
+\end{equation}
+For the positive exponent one even has $\norm F_0\le C\norm F_1$.
+\end{lemma}
+
+\begin{proof}
+For the negative exponent use $\om\le(1+|\kk|^2)(1+m)$. For the positive exponent take a fixed bounded set containing every spatial support. At each $m$, Cauchy--Schwarz on that set and Plancherel give
+\[
+     \sup_\kk |F(\kk,m)|^2\le C_D\int |F(\kk,m)|^2\,\dd^3\kk .
+\]
+Choose $\kappa>0$ small enough that the ball of radius $\kappa$ has volume at most $1/(2C_D)$. At least half the integral then occurs where $\om\ge\kappa$. This proves both bounds with no uniform pointwise comparison at zero momentum.
+\end{proof}
+
+For a real smooth compact cutoff $\chi(\bs)$ put $F_\chi=\widehat{\chi u}$. If its support in the auxiliary variable is in $(-S,S)$, $0<S\le T$, then
+\begin{equation}\label{eq:sample}
+ b_\kk(m):=F_\chi(\kk,m)\in\sB_S,\qquad
+ \norm{b_\kk}_{L^2(\mu')}\le C_\chi(1+|\kk|)\norm F_\sigma .
+\end{equation}
+Indeed, first transform in $a$, and pair the result in space with $\chi(\bs)\ee^{-\im\kk\cdot\bs}$. Its spatial $H^1$ norm as a test is at most $C_\chi(1+|\kk|)$. The dual estimate followed by \eqref{eq:product} gives the claim. By Lemma~\ref{lem:weight}, $\sB_T$ is incomplete also in $L^2(\mu')$, hence so is each $\sB_S$ with $S\le T$. In particular the entire estimate is available with the coefficient $S$ in place of $T$. For fixed compact intervals of $\kk,m$, evaluation therefore extends continuously to the completion, using a cutoff equal to one on the spatial projection of $D$.
+
+We will use the following elementary relation between pointwise bounds and traces. Suppose on a space of inputs the norm of evaluation at $(\kk,m)$ is at most $B(\kk,m)$. For any orthonormal family the sum of squared values there is at most $B(\kk,m)^2$, by duality, with no factor for the length of the family. Integrating bounds the trace on that space. On $\om\le M$ the integral of the weight $\om^\sigma\,\dd^3\kk\,\dd\mu(m)$ is polynomially bounded in $1+M$ for both signs, using temperateness and local integrability of $|\kk|^{-1}$. Thus every fixed energy restriction is Hilbert--Schmidt and an exponentially small uniform evaluation bound at large $M$ gives an exponentially small trace.

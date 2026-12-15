@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Time slabs and local phase space for generalized free scalar fields},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.082}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Time slabs and local phase space}
+\fancyhead[R]{\small\color{note}Q15.D}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tl}{\widetilde}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dk}{\frac{\dd^3\mathbf k}{(2\pi)^3}}
+\newcommand{\vac}{\mathsf v}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\absq}[1]{\lvert #1\rvert^2}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\im}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sslt}{\mathcal S}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\dr}{\partial}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\aE}{\mathcal E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sB}{\mathcal B}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\rC}{\mathcal C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ep}{\mathrm e}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\om}{\omega}
+\newcommand{\av}{\mathcal V}
+\newcommand{\hf}{\widehat f}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf x}
+\newcommand{\bw}{\mathbf w}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q15.D\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{22.6}{27.2}\selectfont\bfseries\raggedright
+Time slabs and local phase space\\
+for generalized free scalar fields\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent Consider a generalized free scalar in four-dimensional Minkowski spacetime. Its positive tempered mass measure has infinitely many points of support below some finite mass. We use only the local algebra of this field. For a given $T>0$ we compare observations in a spatial ball during $|t|<T$ with those in the entire time slab.
+
+Exactly one of two alternatives holds. If even Fourier transforms of smooth time tests in $(-T,T)$ are dense in mass space, the slab generates the full vacuum algebra and the ball fails phase space compactness at some finite energy. Otherwise the slab has a nontrivial commutant and the algebra of the ball satisfies energy nuclearity. The distinction includes the critical duration. Under the local translation criterion of the preceding study, a regular density up to separation $T$ exists precisely in the second case.
+
+In that case the number of independent one-particle modes concentrated below energy $M$ grows as $A M^4$ in each time parity. We compute $A$ from the volume swept out by a wave equation with one auxiliary coordinate conjugate to mass. The measure may be singular. We obtain the leading logarithm of the nuclearity index for each commuting parity algebra and bounds of the same order for the full local algebra. The logarithms grow as the fourth power of inverse damping time.
+
+The result concerns the phase space of a specified Gaussian field. The extra integration variable in the count does not identify an extra physical dimension.\par
+\vfill
+\noindent{\small\color{note}Section~\ref{sec:tests} separates the formal and computational checks from the proofs in the continuum.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\input{math/phsoverview}
+\input{math/phsfield}
+\input{math/phsextended}
+\input{math/phsmass}
+\input{math/phsalternative}
+\input{math/phscomplete}
+\input{math/phsweights}
+\input{math/phsupper}
+\input{math/phslower}
+\input{math/phscount}
+\input{math/phsnuclear}
+\input{math/phscommuting}
+\input{math/phscomparison}
+\input{math/phsedges}
+\input{math/phsdyadic}
+\input{math/phsspin}
+\input{math/phsreturn}
+\input{math/phstests}
+\input{math/phslimits}
+\input{math/phsreferences}
+\end{document}

@@ -1,0 +1,49 @@
+\section{Damping and the full local algebra}\label{sec:nuclear}
+
+Set $X_\beta=\ee^{-\beta\om}$ on $\hh$. On Fock space $\ee^{-\beta H}=\Gamma(X_\beta)$. Write $s_j(\beta)$, $j\ge1$, for the singular values of $X_\beta E$ in decreasing order for either $E=E_+$ or $E=E_-$. Zeros from the orthogonal complement cause no ambiguity. The operator is compact because the restriction to every finite energy band is Hilbert--Schmidt and the remaining norm is exponentially small in the cutoff.
+
+\begin{lemma}\label{lem:damp}
+For some $b>0$ common to both time parities,
+\begin{align}
+ s_j(\beta)&\le \ee^{-b\beta j^{1/4}}\qquad (0<\beta\le1),\label{eq:strict}\\
+ \lim_{\beta\downarrow0}s_{\lceil y/\beta^4\rceil}(\beta)
+       &=\exp\left(-(y/A)^{1/4}\right)
+                         \qquad (y>0).\label{eq:point}
+\end{align}
+In particular $X_\beta E$ is trace class with operator norm strictly below one for every $\beta>0$.
+\end{lemma}
+\begin{proof}
+Write $\lambda_j(M)$ for the eigenvalues of the compressed energy projection. By positive operator comparison on the range of $E$ and the min--max principle,
+\begin{equation}\label{eq:dampcomp}
+ \ee^{-2\beta M}\lambda_j(M)
+ \le s_j(\beta)^2
+ \le \ee^{-2\beta M}+(1-\ee^{-2\beta M})\lambda_j(M).
+\end{equation}
+Taking $j=\lceil y/\beta^4\rceil$, $M=x/\beta$, use the left side for $Ax^4>y$ and the right side for $Ax^4<y$. Approach $x=(y/A)^{1/4}$ from both sides to get \eqref{eq:point}.
+
+For \eqref{eq:strict} choose $M=c_0 j^{1/4}$ with $c_0>0$ small enough that $\lambda_j(M)\le C\ee^{-c M}$ for large $j$. In particular this eigenvalue is at most $1/2$. With $v=\beta M$, the right side of \eqref{eq:dampcomp} is at most $1-(1-\ee^{-2v})/2$ and also at most $\ee^{-2v}+C\ee^{-cv}$ for $\beta\le1$. The second bound is exponentially decreasing with no prefactor after decreasing the rate and taking $v$ sufficiently large. The first is at most $\exp(-c' v)$ on the remaining bounded interval for some $c'>0$.
+
+To control the first finitely many indices, compactness at $\beta=1$ gives $s_1(1)<1$. Otherwise a unit vector would be supported on $\om=0$, a null set. Since $1-\ee^{-2\beta\om}\ge\beta(1-\ee^{-2\om})$ for $0<\beta\le1$,
+\[
+      s_1(\beta)^2\le1-\beta(1-s_1(1)^2).
+\]
+This supplies the missing bounds after decreasing $b$. For $\beta>1$ the singular values are bounded by those at one.
+\end{proof}
+
+A prefactor greater than one in \eqref{eq:strict} would not by itself control logarithmic singularities at $s=1$. For example an exceptional first value $1-\exp(-\beta^{-8})$ could preserve \eqref{eq:point} while dominating a log determinant.
+
+\subsection{A determinant estimate}
+The Fock space nuclearity estimate of Buchholz and Jacobi \cite[Theorem 2.1]{BJ}, in the form \cite[Theorem 3.2 and Lemma 3.4]{LS}, applies. The conjugation $J$ commutes with $X_\beta$, the complex spaces $K_\pm$ are $J$-invariant, and $\sK(O)$ is the real direct sum of their indicated parities. The trace class and strict norm conditions hold by Lemma~\ref{lem:damp}. Consequently
+\begin{equation}\label{eq:det}
+     \nu(\beta)\le
+     \prod_{\epsilon\in\{+,-\}}
+            \det(1-|X_\beta E_\epsilon|)^{-2}.
+\end{equation}
+This proves the remaining nuclearity assertion of Theorem~\ref{thm:alternative}.
+
+For either parity let $f$ be nonnegative, continuous and increasing on $[0,1)$, with $f(s)=O(s)$ at zero and $f(s)=O(1+|\log(1-s)|)$ near one. Then
+\begin{equation}\label{eq:trace}
+  \lim_{\beta\downarrow0}\beta^4\sum_j f(s_j(\beta))
+       =4A\int_0^\infty x^3 f(\ee^{-x})\,\dd x .
+\end{equation}
+Integrate the step function with value $f(s_{\lceil y/\beta^4\rceil}(\beta))$ over $y>0$. Its majorant $f(\exp(-b y^{1/4}))$ is integrable. Apply dominated convergence and substitute $y=Ax^4$. For $f(s)=-\log(1-s)$ the right side is $24 A\zeta(5)$ by the positive power series, since $\int_0^\infty x^3\ee^{-jx}\,\dd x=6/j^4$. Equation~\eqref{eq:det} proves the upper bound in \eqref{eq:both}.

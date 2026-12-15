@@ -1,0 +1,26 @@
+\section{The coefficient and its geometric dependence}\label{sec:count}
+
+\begin{proof}[Completion of Theorem~\ref{thm:weyl}]
+The constructions of Sections~\ref{sec:upper} and \ref{sec:lower} apply separately to $K_+$ and $K_-$. All eigenvalues of the compression lie in $[0,1]$. For any fixed $\delta\in(0,A)$, the trace is at least $(A-\delta)M^4(1-C\ee^{-cM})$ up to rounding, and at most $(A+\delta)M^4+C\ee^{-cM}$ up to rounding. The count above a fixed $\theta\in(0,1)$ lies between the indicated ranks for sufficiently large $M$. Letting $\delta$ decrease gives both asymptotics.
+\end{proof}
+
+The number of orthogonal vectors that can each concentrate a given fraction of their norm is a different quantity. Writing $d_\theta$ for the maximum dimension of a subspace with that property for \emph{every} unit vector, and $l_\theta$ for the maximum length of a list of orthogonal unit vectors with that property individually, we have
+\begin{equation}\label{eq:list}
+                  d_\theta\sim AM^4,\qquad
+                  l_\theta\sim AM^4/\theta .
+\end{equation}
+Indeed the first follows by the variational principle, including a possible eigenvalue equal to $\theta$. For the second, the trace gives the upper bound. Take the leading $n$ eigenvectors with $n$ slightly less than $AM^4/\theta$ and choose a basis of their span with constant diagonal for the compression. Such a real basis exists by successive choice of a unit vector of mean expectation, since the mean in the orthogonal remainder is unchanged. The sum of the first $n$ eigenvalues exceeds $n\theta$ for sufficiently large $M$ when $n=\lfloor (1-\delta)AM^4/\theta\rfloor$ and $0<\delta<1-\theta$. Here the eigenvectors can be chosen in $L_\pm$ because $J$ commutes with the compression. Approximation by smooth real tests preserves strict inequalities after orthonormalization. Thus both interpretations are available within one time parity.
+
+\subsection{The spatial ball}
+The coefficient in \eqref{eq:D} can be written without auxiliary coordinates. The section at $a$ is a three-ball of radius $r+\sqrt{T^2-a^2}$ for $|a|<T$, so
+\begin{align}
+ \vol(D)
+ &=\frac{4\pi}{3}
+    \left(2Tr^3+\frac{3\pi}{2}r^2T^2+4rT^3+\frac{3\pi}{8}T^4\right),
+   \notag\\
+ A&=\frac{\vol(D)}{64\pi^2}.
+ \label{eq:volume}
+\end{align}
+In particular, the time duration cannot in general be accounted for by multiplying the spatial volume by $2T$. The boundary of the spatial region contributes to the leading coefficient when the energy cutoff increases at fixed geometry.
+
+For the double cone the entire argument applies with $D=B_T^4$ whenever $\sB_T$ is incomplete. The proof needs only the continuous height, the support characterization and incompleteness up to that height. The resulting coefficient is $T^4/128$. The complete case for the double cone does \emph{not} follow from Section~\ref{sec:complete} at a transition. The cylinder contains a product with positive spatial volume at the full height $T$, whereas a ball in four dimensions need not. This distinction concerns a single critical width and is addressed separately in Section~\ref{sec:edges}.

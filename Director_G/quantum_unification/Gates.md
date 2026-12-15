@@ -127,3 +127,7 @@ The [linear response](Spectral.md) at P3 and P8 need not identify the source of 
 ### Q15.C
 
 At P7, conservation of a field with the stress covariance does not imply that its energy generates time translations. A [Gaussian tensor with that covariance](math/wrdgravity.tex) fails the translation test on its own trace at unrestricted separations. At P10 the [finite-separation condition](math/wrdcharge.tex) is sensitive to arbitrarily small changes at high mass. For P8 and P11 the [matched probes](math/wrdgravity.tex) fix neither this condition nor the higher correlations of the source. The result presupposes local observables and a fixed geometry. It supplies no evolution law for the geometry.
+
+### Q15.D
+
+At P8 the [shape of the laboratory](math/phsedges.tex) can change the compactness of sets of states at finite energy while the time interval stays fixed. At P10 the leading [mode count](math/phscount.tex) in the nuclear case is obtained separately for the two time parities. The [finite sign comparison](math/phsspin.tex) at P9 does not identify microscopic degrees of freedom. P7 still requires dynamics shared across scales, and P11 requires a physical identification of the measured algebra, source constraints and precision.

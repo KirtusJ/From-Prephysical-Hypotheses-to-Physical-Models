@@ -180,7 +180,15 @@ modules={
 'WardTrace':'gram_bound weighted_rows cutoff_contract collective weight_independent finite_duration',
 'WardKernel':'mass_reproduction contraction symplectic initial unequal_frequency difference_weight frequency_type',
 'WardTransfer':'square_to_trace channel_normalization packet_sign concrete_packets energy_identity strict_pair radial_pair scaling',
-'WardSampling':'energy_sum sampling_trace operator_diagonal spectral_row'}
+'WardSampling':'energy_sum sampling_trace operator_diagonal spectral_row',
+'PhaseColumn':'phase_choice partition_cost coordinate_cost coarsening perturbation',
+'PhaseCluster':'spatial_budget band_fraction separation no_small_pair no_convergent_subsequence noncharacteristic',
+'PhaseReturn':'return_column column_bound index_bound spin_parameter conditional_compose geometric occupancy_ceiling',
+'PhaseBessel':'transform weighted_derivative weighted_anti one_stationary log_sign',
+'PhaseWeight':'divided_identity divide_annihilator zero_safe multiply_annihilator zero_weight_bound',
+'PhaseDamping':'sandwich high_sheet low_sheet strict_all damping_gap',
+'PhaseMehler':'square_column root_column fourth_power odd_harmonics alternating_harmonics coefficient intermediate',
+'PhaseLens':'inside_cylinder sweep margin height grid_error'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

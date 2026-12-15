@@ -1,0 +1,67 @@
+\section{Completeness under changes of weight}\label{sec:mass}
+
+Here we isolate the analytic input. It concerns functions of mass only, before imposing the energy restriction on spatial momentum. Let $P_T^\mu$ be the projection onto the closure of $\sB_T$ in $L^2(\mu)$.
+
+\begin{lemma}[Entire estimate]\label{lem:entire}
+If $\sB_T$ is incomplete, then for any fixed $b_*>0$, uniformly over $b\in\sB_T$,
+\begin{equation}\label{eq:majorant}
+     |b(z)|\le \exp(T|\Imag z|+o(M))\norm{b}_{L^2(\mu)}
+        \qquad (|z|\le b_*M,\ M\to\infty).
+\end{equation}
+The evaluation norm is bounded on compact sets. Consequently
+$\norm{1_{[0,M]}P_T^\mu}_{\mathrm{HS}}<\infty$ for every finite $M$.
+\end{lemma}
+
+For clarity we recall the argument in \cite[Section on the large-mass count]{Ward}. It is related to weighted entire-function approximation \cite{MP}. Choose a nonzero real annihilator $h\in L^2(\mu)$, and a real $b_0\in\sB_T$ for which $b_0h\,\dd\mu$ is nonzero. This is possible by taking $b_0$ positive on a bounded interval carrying some of the norm of $h$. For $\Imag z>0$ set
+\[
+       G_b(z)=\int\frac{z\,b(m)h(m)}{m^2-z^2}\,\dd\mu(m).
+\]
+These are Cauchy transforms with kernel $(u-z)^{-1}$ of even finite measures. The even entire divided difference
+\[
+       \frac{b(m)b_0(z)-b_0(m)b(z)}{m^2-z^2}
+\]
+is in $\sB_T$ as a function of $m$, by removability and the smooth Paley--Wiener theorem \cite{PW}. Hence $b(z)G_{b_0}(z)=b_0(z)G_b(z)$. The first Cauchy factor is not identically zero, by uniqueness of the Poisson integral of a real measure.
+
+Decompose $G_{b_0}=D_+-D_-$ using the positive and negative parts of its measure. The function $F=G_{b_0}/[2(\im+D_+)(\im+D_-)]$ is analytic and $|F|\le\min(1,|G_{b_0}|)$, since $\Imag D_\pm\ge0$. Fix $d>0$ with $F(\im d)\ne0$. For $0<y<d/2$,
+\[
+     \int_{\RR}\frac{-\log|F(x+\im y)|}{1+x^2}\,\dd x\le C_d .
+\]
+Indeed map the disk onto the half-plane above height $y$, taking zero to $\im d$. Jensen's inequality for the circular means of $\log|F|$ and Fatou's lemma for its negative give the bound with Poisson weight at $\im d$, uniformly comparable to the displayed weight.
+
+For $\norm b=1$, the divided difference identity and $|G_b|\le\norm h/y$ give
+\[
+ \log^+|b(x+\im y)|\le C+\log^+(1/y)-\log|F(x+\im y)|
+\]
+in the strip. The bound also holds at $x-\im y$ by applying it to the reflected test. Average on disks of radius $d/4$ centered on the line. Subharmonicity and local comparability of the weight give a common majorant $W(x)\ge0$ for $\log^+|b(x)|$ with $\int W(x)/(1+x^2)\,\dd x<\infty$. The logarithmic singularity in $y$ is integrable.
+
+For each test, $b(z)\ee^{\im Tz}$ is bounded in the upper half-plane. Poisson majorization of the positive part of its logarithm now gives
+\[
+      \log|b(x+\im y)|\le T|y|+(P_{|y|}*W)(x),
+       \qquad P_v(x)=\frac{v}{\pi(v^2+x^2)}
+\]
+for either sign of $y\ne0$. Average on a disk of radius $\eta M$ about $z$, $0<\eta<1$. The first term costs at most $T|\Imag z|+T\eta M$. Put $b'=2(b_*+1)$. The contribution of $W$ on $|x|\le b'M$ is at most
+$C(\eta M)^{-1}\int_{|x|\le b'M} W(x)\,\dd x=o(M)$ by dominated convergence with the given weight. The rest is bounded by $C M\int_{|x|>b'M}W(x)x^{-2}\,\dd x=o(M)$. Let $\eta$ tend to zero after $M$ increases. This proves \eqref{eq:majorant}, including compact evaluation bounds. The sum of squared point values on any finite orthonormal family is bounded by the squared evaluation norm. Integrate on a compact interval, using an orthonormal basis drawn from the test space, to obtain the Hilbert--Schmidt assertion.
+
+\begin{lemma}[Weight changes]\label{lem:weight}
+Assume \eqref{eq:cluster}. For any real $p$, density in $L^2(\mu)$ is equivalent to density in $L^2((1+m)^p\mu)$. The equivalence also holds for
+\[
+       \dd\nu=w(m)\,\dd\mu,\qquad
+       c\,m^l(1+m)^{-q}\le w(m)\le C(1+m)^q
+\]
+where $q,l\ge0$. The weight at zero may vanish when $l>0$.
+\end{lemma}
+
+\begin{proof}
+Incompleteness implies that the real space of annihilators is infinite-dimensional. Otherwise the Hilbert--Schmidt estimate in Lemma~\ref{lem:entire} would hold with $P_T^\mu$ replaced by the identity, contrary to \eqref{eq:cluster}. This argument also applies to $\nu$, since the positive support points persist.
+
+For every integer $n\ge0$ there is an infinite-dimensional space of annihilators $h$ with $(1+m^2)^nh\in L^2(\mu)$. Indeed, choose $b_*\in\sB_T$ real with $b_*(\im)\ne0$. On the annihilators impose the one real condition
+\[
+    \int\frac{b_*(m)}{1+m^2} h(m)\,\dd\mu(m)=0 .
+\]
+Then $h/(1+m^2)$ is again an annihilator, by testing $h$ against
+$(b-b(\im)b_*/b_*(\im))/(1+m^2)\in\sB_T$. Iterate, retaining infinitely many directions.
+
+Given incompleteness for $\mu$, take an annihilator with sufficiently many such moments and nonzero off the origin. For $4j\ge l$, use $m^{2j}h/w$ where $w>0$ and set it to zero at a zero of $w$, choosing $j\ge1$. It belongs to $L^2(\nu)$ and annihilates the tests because $m^{2j}b\in\sB_T$. Conversely, for a sufficiently decreasing annihilator $h'$ of $\nu$, $w h'$ gives one of $\mu$. Neither transfer changes $T$.
+\end{proof}
+
+The infinite cluster assumption is used in this lemma. The proof deliberately avoids claiming uniform bounds for weights depending on a fixed spatial momentum as that momentum tends to zero.

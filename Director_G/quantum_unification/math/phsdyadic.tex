@@ -1,0 +1,60 @@
+\section{Energy nuclearity on a critical double cone}\label{sec:dyadic}
+
+\begin{theorem}\label{thm:dyadic}
+Take $\mu_2$ of \eqref{eq:examples} and $T=\pi$. The whole slab algebra is irreducible and every cylinder of half-length $T$ and positive radius fails compactness. On the double cone $|t|+|\bs|<\pi$, the eigenvalue count above a fixed threshold in $(0,1)$ and the trace in Theorem~\ref{thm:weyl} still have the stated leading term with $A=\pi^4/128$. Theorem~\ref{thm:index} holds on this double cone with that coefficient.
+\end{theorem}
+
+\subsection{A bound below the full height}
+Let $0<d\le1$, and consider an even time test $\gamma$ supported in $(-\pi+d,\pi-d)$, with transform $b$. In this section $\mu'=\mu_2/(1+m)$. Impose the conditions
+\begin{equation}\label{eq:cost}
+      b(\im)=0,\qquad b(2^j)=0
+              \quad\text{for }1\le 2^j<R,\qquad R=C_0/d,\quad j\ge0 .
+\end{equation}
+They cost at most $C(1+\log(1/d))$ dimensions. For a sufficiently large absolute $C_0$ they imply
+\begin{equation}\label{eq:defect}
+      |b(z)|\le C(1+|z|)^2 d^{-1/2}
+                  \ee^{\pi|\Imag z|}\norm b_{L^2(\mu')}.
+\end{equation}
+
+Indeed $\tilde b=b/(1+m^2)$ is the transform of an even smooth test $\tilde\gamma$ supported in the same interval by Paley--Wiener. In its cosine series on $(0,\pi)$ write $\tilde\gamma=g+h$ where $h$ contains only the missing frequencies $2^j\ge R$. The norm $\norm g_2$ is bounded by $C\norm b_{L^2(\mu')}$ by Parseval and the division. On $I=(\pi-d,\pi)$ the Gram matrix of the high missing cosines has diagonal $d/2+O(1/R)$ and total absolute off-diagonal entries $O(1/R)$ in each row. For row $n$ and column $k\ne n$ the bound is $C(|n-k|^{-1}+(n+k)^{-1})$. Sum over the at most $1+\log_2(n/R)$ smaller dyadic indices using $n-k\ge n/2$, and use a geometric sum for the larger ones. Therefore
+\[
+   c d\,\norm h_{L^2(0,\pi)}^2
+      \le \norm h_{L^2(I)}^2=\norm g_{L^2(I)}^2
+\]
+by the quadratic form estimate first for finite sums and then by closure. Fourier transformation and multiplication by $1+z^2$ prove \eqref{eq:defect}.
+
+This also finishes the assertion about shorter intervals in Section~\ref{sec:compare}. If their tests were dense in $L^2(\mu')$, the tests obeying \eqref{eq:cost} would have closure of finite codimension, since the quotient of the test space by those conditions is finite-dimensional. They have bounded evaluation on the entire compact band by \eqref{eq:defect}. Restricting to the band would then be Hilbert--Schmidt even on the full space, which is impossible. Apply Lemma~\ref{lem:weight}. Intervals shorter still are covered by inclusion.
+
+\subsection{Removing a ball about the central point}
+Write $D=B_\pi^4$. We prove for each $\delta>0$ and $P>0$ that, for large $M$,
+\begin{equation}\label{eq:polytail}
+      \lambda_j(M)\le C_{\delta,P}M^{-P}
+                       \quad(j\ge(A+\delta)M^4).
+\end{equation}
+Fix an outer spatial cover as in Section~\ref{sec:upper}. Choose one central cube with a cutoff $\chi$ equal to one in a neighborhood of zero. Take every other cutoff away from zero. The cover can be chosen with the sum in that section arbitrarily close to $\vol(D)/2$, for instance by centering a fine mesh at zero and using small overlaps. The noncentral cubes have effective heights strictly less than $\pi$ and the previous argument applies there.
+
+In the central cube split the spatial cutoff as
+\[
+       \chi=\chi\varrho(\bs/\epsilon)
+                    +\chi(1-\varrho(\bs/\epsilon)),\qquad
+       \epsilon=M^{-B}.
+\]
+Here $B>1$ is fixed later, and $\varrho$ is a smooth function equal to one on $B_1$ and zero outside $B_2$. For $|\kk|\le M$ the $H^1$ norm of the first term times $\ee^{-\im\kk\cdot\bs}$ is at most $C(\epsilon^{1/2}+M\epsilon^{3/2})$. By \eqref{eq:product} and the dual estimate in Section~\ref{sec:weights}, this bounds the $L^2(\mu')$ norm of the omitted transform at $\kk$ for every unit input. Returning to $\mu$ and integrating over the low energy ball costs at most $C M^5$ in squared norm, for $M\ge2$ and either sign. Thus the squared error from the first term is at most $C M^5\epsilon$. Choose $B>P+6$.
+
+For the second term, define $b_n$ as in Section~\ref{sec:upper} using this new cutoff. Its support in the auxiliary coordinate has height at most $\sqrt{\pi^2-\epsilon^2}\le\pi-c\epsilon^2$. Use $d=c\epsilon^2$ in \eqref{eq:cost}. The $H^1$ norms of the cutoffs themselves are uniformly bounded, so $\norm{b_n}_{L^2(\mu')}\le C(1+|k_n|)$ for unit inputs. All imposed evaluations are continuous for each $M$ by incompleteness at the reduced height. For each spatial frequency in $|k_n|\le(1+\eta)M$, impose \eqref{eq:cost} and the zeros \eqref{eq:grid} with $S=\pi$. The extra cost is $O_B(M^3\log M)$.
+
+Use Jensen's formula as in \eqref{eq:zerobound}. The right side of \eqref{eq:defect} costs $\pi|\Imag z|+O_B(\log M)$ in the logarithm for $|z|=O(M)$. Thus the same exponential gain holds on the inner band. For the remaining spatial frequencies in \eqref{eq:interp} use the estimate in $L^2(\mu')$ itself, without requiring any pointwise mass bound. Their coefficients have at most linear growth in $|k_n|$ and the spatial cutoff in \eqref{eq:tailcut} is unchanged, since its padding is at the outer faces of the original cube. The terms at $|\kk-k_n|>\eta M/2$ therefore have exponentially small total $L^2(\mu')$ norm. Integration as for the omitted term gives a polynomial cost only. The resulting rank is at most $(A+\delta/2)M^4$ for appropriate choices of the cover and margins. This proves \eqref{eq:polytail} via the min--max principle.
+
+\subsection{Summation of the bounds}
+For $j\ge (A+\delta)M^4$, apply \eqref{eq:polytail} with $\delta/2$ at $M'=(j/(A+\delta/2))^{1/4}$. Monotonicity gives
+\[
+      \lambda_j(M)\le \lambda_j(M')\le C_{\delta,P}j^{-P/4}.
+\]
+Thus the summed tail is smaller than any inverse power of $M$. The lower construction of Section~\ref{sec:lower} uses only finitely many heights below $\pi$ and is unchanged. This proves the trace and counting claims.
+
+Finally the pointwise limit \eqref{eq:point} still follows from \eqref{eq:dampcomp}. In place of \eqref{eq:strict} choose $M=c_0j^{1/4}$ with $c_0$ sufficiently small and put $v=\beta M$. For large $j$ the two upper bounds on $s_j^2$ in the proof of Lemma~\ref{lem:damp} become
+\[
+        1-\tfrac12(1-\ee^{-2v}),\qquad
+        \ee^{-2v}+C_P v^{-P},\qquad 0<\beta\le1 .
+\]
+Use the first on bounded $v$ and the second at infinity with $P>8$. These give trace class for each $\beta$ and an integrable majorant in \eqref{eq:trace}, since $v$ scales as $y^{1/4}$ in the step functions. More precisely $v\ge c_0y^{1/4}$, and the first finitely many indices have the same strict bound as before. The one-particle restrictions are compact by the trace estimate. Sections~\ref{sec:nuclear} and \ref{sec:commuting} now prove the nuclearity claim. The proof makes no exponential error assertion at this endpoint.

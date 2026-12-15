@@ -1,0 +1,54 @@
+\section{A finite measurement model for a commuting algebra}\label{sec:spin}
+
+The singular coordinates in Proposition~\ref{prop:ou} give a test of how strongly the nuclearity calculation uses Gaussian statistics. We replace each normal coordinate by an observed sum of $N$ signs. The underlying variables are classical and independent. The diagonalization can depend on $\beta$, so the comparison is at the level of a specified map, without a common microscopic dynamics or localization for different damping times.
+
+\subsection{The collective channel}
+On $N$ independent fair signs, flip each with probability $(1-s)/2$, $0\le s\le1$. Only the number $j$ of positive signs is observed. Its stationary law is $\pi_j=2^{-N}\binom Nj$. Let $P_s$ act on functions of that number by conditional expectation, and define
+\[
+        b_N(s)=\nu(P_s:\ell^\infty\longrightarrow L^2(\pi)).
+\]
+Independent rounds multiply the correlation parameters, and $P_s$ is reversible with respect to $\pi$. Put $p=(1-s^2)/2$. The two-round probability of returning to the same count is
+\begin{equation}\label{eq:spin}
+     R_j=P_{s^2}(j,j)=
+       \sum_{l=0}^{\min(j,N-j)}
+         \binom jl\binom{N-j}l p^{2l}(1-p)^{N-2l}.
+\end{equation}
+This counts equal numbers of positive and negative signs changing in the combined round. In particular the return event does not require all individual signs to return. The column norm argument of Proposition~\ref{prop:ou}, now with finitely many cells, gives
+\begin{equation}\label{eq:bn}
+    b_N(s)=\sum_{j=0}^N \sqrt{\pi_j R_j},\qquad
+    b_N(s)^2\le\sum_j R_j=\sum_{k=0}^N s^{2k}.
+\end{equation}
+Indeed $\norm{P_s 1_{\{j\}}}_2^2=\pi_j R_j$ by reversibility. The eigenvalues of $P_s$ are $s^k$ for $0\le k\le N$, one per degree, counted with multiplicity. On the full cube the products of $k$ distinct signs form an orthonormal family with that eigenvalue. Summing the products over all sets of size $k$ and normalizing produces $N+1$ orthonormal functions of the count, which exhaust its space. The squared-value spectral formula is
+\begin{equation}\label{eq:kr}
+       R_j=\pi_j\sum_{k=0}^N
+         \frac{s^{2k}}{\binom Nk}
+            \left(\sum_{l=0}^k(-1)^l
+                   \binom jl\binom{N-j}{k-l}\right)^2 ,
+\end{equation}
+where impossible binomial coefficients are zero. The inner sum is a Krawtchouk polynomial, up to the convention for the sign \cite{Kraw}.
+
+\subsection{An array of coordinates}
+At fixed $\beta$ take independent copies with parameters $s_j(\beta)$, using one of the two parities. Let $\nu_N(\beta)$ denote the index of this product channel with $L^\infty$ input and $L^2$ output for the stationary product measure. By the same column argument,
+\[
+             \log\nu_N(\beta)=\sum_{j\ge1}\log b_N(s_j(\beta)).
+\]
+Indeed the squared $L^2$ norms of the single-coordinate kernels relative to their stationary measures are $\sum_{k=0}^N s_j^{2k}$. Their product converges by $\sum_j s_j^2<\infty$ and $\sup_j s_j<1$. The finite products of kernels converge as in Proposition~\ref{prop:ou}. Thus the number of \emph{signs per coordinate} is finite. The number of coordinates is countable.
+
+\begin{prop}\label{prop:array}
+For fixed $N$,
+\[
+ \lim_{\beta\downarrow0}\beta^4\log\nu_N(\beta)=
+       4A\int_0^\infty x^3\log b_N(\ee^{-x})\,\dd x .
+\]
+For $N=1$ this is $(90/128)A\zeta(5)$. If $N=N(\beta)\to\infty$ at any rate, the limit is $(93/128)A\zeta(5)$.
+\end{prop}
+
+\begin{proof}
+The constant input gives $b_N(s)\ge1$ and \eqref{eq:bn} gives
+\[
+     0\le\log b_N(s)\le-\tfrac12\log(1-s^2).
+\]
+This bound suffices for dominated convergence as in \eqref{eq:trace}. For fixed $N$ the summand is continuous. For $N\to\infty$ and $s$ tending to a fixed value strictly below one, Theorem~\ref{thm:spinlimit} below gives convergence to the Gaussian summand. For $N=1$, $b_1(s)=\sqrt{1+s^2}$. Integration of the series gives $(3/4)\sum_{k\ge1}(-1)^{k+1}k^{-5}=90\zeta(5)/128$ times $A$.
+\end{proof}
+
+The joint limit does not require accurate Gaussian approximation in every coordinate. The least damped modes can have a different behavior, quantified next.

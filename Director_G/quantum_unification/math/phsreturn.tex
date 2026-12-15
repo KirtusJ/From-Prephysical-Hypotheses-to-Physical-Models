@@ -1,0 +1,69 @@
+\section{The limit of weak damping in one coordinate}\label{sec:return}
+
+For comparison write $b_\infty(s)=((1+s^2)/(1-s^2))^{1/4}$ for $s<1$, and use the modified Bessel function
+\[
+         I_0(c)=\frac{1}{2\pi}\int_{-\pi}^{\pi}\ee^{c\cos t}\,\dd t .
+\]
+\begin{theorem}\label{thm:spinlimit}
+Let $N$ increase and take $s=s_N\in[0,1]$, $p=(1-s^2)/2$.
+\begin{enumerate}
+\item If $Np\to\infty$, then $b_N(s)\sim((1-p)/p)^{1/4}=b_\infty(s)$.
+\item If $Np\to c\in[0,\infty)$, then
+\begin{equation}\label{eq:critical}
+          b_N(s)\sim(2\pi N)^{1/4}
+                         \sqrt{\ee^{-c} I_0(c)}.
+\end{equation}
+For $s_N<1$ the squared ratio to the Gaussian answer therefore tends to
+\[
+            h(c)=\sqrt{2\pi c}\,\ee^{-c} I_0(c).
+\]
+On $c>0$, $h$ crosses one exactly once, rises to a single maximum above one and tends to one from above.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $x=(j-N/2)/\sqrt N$. Stirling's formula gives
+\[
+      \sqrt N\,\pi_j=\sqrt{2/\pi}\,\ee^{-2x^2}+o(1)
+\]
+uniformly on compact $x$ intervals, with a bound $C\ee^{-c_0 x^2}$ everywhere. For the latter also use the ratio $\pi_{j+1}/\pi_j=(N-j)/(j+1)$ from the center outwards, and symmetry.
+
+The return probability in \eqref{eq:spin} is
+\begin{equation}\label{eq:char}
+ R_j=\frac{1}{2\pi}\int_{-\pi}^\pi
+        (1-p+p\ee^{\im t})^j(1-p+p\ee^{-\im t})^{N-j}\,\dd t .
+\end{equation}
+If $Np\to c$ finite, the integrand tends to $\exp(c(\cos t-1))$ uniformly in $t$ and bounded $x$. The imaginary first-order term has coefficient $(2j-N)p$ tending to zero. Using $R_j\le1$, the binomial bound and the mesh $1/\sqrt N$ in \eqref{eq:bn} give
+\[
+   N^{-1/4}b_N(s)
+     \longrightarrow (2/\pi)^{1/4}\sqrt{\ee^{-c}I_0(c)}
+                       \int_{\RR} \ee^{-x^2}\,\dd x .
+\]
+This is \eqref{eq:critical}.
+
+Now let $Np\to\infty$ and put $v=Np(1-p)$. The absolute integrand in \eqref{eq:char} is $(1-4p(1-p)\sin^2(t/2))^{N/2}\le\exp(-2vt^2/\pi^2)$. Rescale $t=u/\sqrt v$. For bounded $u$, expansion of the logarithm near zero gives
+\[
+      2\im x\sqrt{p/(1-p)}\,u-u^2/2+O(|u|^3/\sqrt v).
+\]
+The cubic remainder before rescaling is bounded by $C Np|t|^3$ uniformly in $0\le p\le1/2$. Gaussian integration yields
+\[
+      \sqrt v\, R_j=(2\pi)^{-1/2}
+             \exp\big(-2p x^2/(1-p)\big)+o(1)
+\]
+uniformly on compact $x$ intervals, with a uniform constant bound everywhere. Thus
+\[
+ \left(\frac{v}{N}\right)^{1/4} b_N(s)
+      =\frac{1}{\sqrt\pi}\int_{\RR}
+             \exp\big(-x^2/(1-p)\big)\,\dd x +o(1)
+      =\sqrt{1-p}+o(1).
+\]
+The Riemann sum is uniform since $1-p\in[1/2,1]$. This proves the first assertion.
+
+Finally $h(0)=0$, $h(1/2)>1$ since $\sqrt{\pi/\ee}>1$, and $h(c)\to1$ by rescaling $t$ by $1/\sqrt c$ in the defining integral, using $1-\cos t\ge2t^2/\pi^2$. Differentiating and integrating by parts gives $I_0''+I_0'/c-I_0=0$ on $c>0$ \cite{Bessel}. Substitution yields
+\begin{equation}\label{eq:ric}
+                 h''+2h'+h/(4c^2)=0 .
+\end{equation}
+Thus $\ee^{2c}h'(c)$ is strictly decreasing. The values at zero, $1/2$ and infinity force exactly one stationary point and the stated single crossing.
+\end{proof}
+
+The squared ratio can exceed one although the finite model has only $N+1$ outcomes in this channel. The comparison is sensitive to the norm, the observation of a sum rather than labeled signs, and the joint scaling of damping and system size.

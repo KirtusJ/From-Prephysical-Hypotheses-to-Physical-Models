@@ -1,0 +1,35 @@
+\section{The spatial restriction at a critical duration}\label{sec:edges}
+
+The endpoint of a time interval has a different effect when the region narrows in space. Suppose that $\sB_T$ is complete but $\sB_t$ is incomplete for every $0<t<T$. For a nonempty compact set $F_0\subset\RR^3$ consider
+\[
+   O(F_0)=\{(t,\bs): |t|+\dist(\bs,F_0)<T\}.
+\]
+This is an open union of double cones. Its data body is
+\[
+   D(F_0)=\{(\bs,a):\dist(\bs,F_0)^2+a^2<T^2\}.
+\]
+Indeed the forward support argument uses the triangle inequality, and the reverse sweep in Proposition~\ref{prop:body} uses each $\bs_0\in F_0$. A single point gives a double cone. A closed ball gives the same data space as the cylinder, though the two spacetime regions are different.
+
+\begin{theorem}\label{thm:shape}
+The finite energy restrictions on the one-particle local space of $O(F_0)$ are compact at every energy if and only if $F_0$ supports no nonzero distribution in $H^{-1/2}(\RR^3)$. If such a distribution exists, compactness on the algebra also fails.
+\end{theorem}
+Here $H^s$ denotes the $L^2$ Sobolev space with squared norm given, up to normalization, by the Fourier integral with weight $(1+|\kk|^2)^s$. The condition is a Sobolev nullity criterion \cite{HM}. A point has the required nullity, as do compact subsets of a plane \cite[Theorem 2.17]{HM}. A set containing a ball supports smooth nonzero functions.
+
+\begin{proof}
+First let $F_0$ support a nonzero real distribution $u_0\in H^{-1/2}$. Taking a real or imaginary part always permits this choice. With support restricted to a fixed compact set one has
+\begin{equation}\label{eq:minus}
+      \int\frac{|\widehat u_0(\kk)|^2}{\om}\,\dd^3\kk
+                       \le C\norm{u_0}_{H^{-1/2}}^2
+\end{equation}
+uniformly in mass. At high momentum this follows from the weight. At $|\kk|\le1$, use duality with compactly cut off plane waves, uniformly bounded in $H^{1/2}$, followed by integrability of $|\kk|^{-1}$. For each fixed real $b\in\sB_T$ the data vector $\widehat u_0 b$ is in $L_+$. Smooth $u_0$ by a real compact approximate identity. The time test producing $b$ has a strict support margin, so the products are inside $D(F_0)$ for sufficiently small smoothing radii, and \eqref{eq:minus} gives convergence. Completeness and the same bound allow arbitrary real $L^2(\mu)$ multipliers. As in Section~\ref{sec:complete}, disjoint low-mass filters give orthogonal vectors with a uniform positive fraction below a common cutoff. This proves both failures of compactness.
+
+Conversely assume the stated nullity. The estimate \eqref{eq:product} holds with denominator $(1+|\kk|^2)^{1/2}$, since $\om\le(1+|\kk|^2)^{1/2}(1+m)$ and the positive exponent bound is unchanged. Thus the domain norm controls the $L^2(\mu';H^{-1/2}_{\bs})$ norm of the data after transforming in $a$. Choose a smooth spatial cutoff $\chi$ equal to one on the projection of $\overline{D(F_0)}$. It is approximable in $H^{1/2}$ by smooth compact $\chi_j$ supported off $F_0$. Otherwise a separating functional in $H^{-1/2}$ would vanish off $F_0$ and be nonzero. Multiplying the approximants by a fixed larger cutoff keeps the convergence and the supports bounded.
+
+Fix an energy bound $M$. For each $|\kk|\le M$ the error of testing the spatial transform against $\chi-\chi_j$ is bounded in $L^2(\mu')$ by
+\[
+        C_M\norm{\chi-\chi_j}_{H^{1/2}}\norm F_\sigma ,
+\]
+using boundedness of multiplication by $\ee^{-\im\kk\cdot\bs}$ on $H^{1/2}$ for bounded $\kk$. On $m\le M$ the change back to $\mu$ costs at most $1+M$ in squared norm. Integration in $\kk$ using $\om^{-1}\le|\kk|^{-1}$ or $\om\le M$ proves operator norm convergence on the energy band. For each $j$ the cutoff stays a positive distance from $F_0$. The auxiliary height on its active support is strictly less than $T$. The restricted map with $\chi_j$ is Hilbert--Schmidt by the bounded evaluations of Section~\ref{sec:weights} at that smaller height. The limit is compact.
+\end{proof}
+
+This proof does not give a summability rate for a general critical spectrum or infer compactness of the full observable map from one-particle compactness alone. We next give a case with a quantitative bound strong enough for the full algebra.

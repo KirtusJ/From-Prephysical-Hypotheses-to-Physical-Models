@@ -1,0 +1,62 @@
+\section{An upper bound by spatial and mass sampling}\label{sec:upper}
+
+We will impose at most $(A+\delta)M^4$ linear conditions so that the entire energy band below $M$ has exponentially small trace on the remaining subspace. All geometric margins and meshes in the proof are fixed before sending $M$ to infinity.
+
+\subsection{Spatial boxes}
+Write $L(\bs)=\sqrt{\max\{0,T^2-\dist(\bs,B_r)^2\}}$. Then $\vol(D)=2\int L(\bs)\,\dd^3\bs$. Fix a finite partition of unity on the spatial projection of $\overline D$ with smooth cutoffs $\chi_j$ supported strictly inside cubes $Q_j$ of side $l_j$. Take
+\[
+       S_j=\max_{\overline Q_j}L,\qquad
+       \sum_j l_j^3 S_j \le \tfrac12\vol(D)+\delta_0 ,
+\]
+for any prescribed $\delta_0>0$. This is possible by an ordinary cubic mesh followed by a small enlargement, using continuity and compact support of $L$. Terms with $S_j=0$ can be dropped. The bounds $S_j\le T$ are essential. For each individual datum, localization by $\chi_j$ gives compact support in $|a|<S_j$.
+
+For a single cube suppress $j$, put $k_n=2\pi n/l$ for $n\in\mathbb Z^3$, and let $b_n(m)=F_\chi(k_n,m)$. There is a spatial cutoff $\psi_M$ equal to one on $\supp\chi$, supported strictly in the cube, with
+\begin{equation}\label{eq:interp}
+       F_\chi(\kk,m)=l^{-3}\sum_n b_n(m)\widehat\psi_M(\kk-k_n).
+\end{equation}
+Indeed the inverse spatial transform on the cube has the indicated Fourier series. Multiplying by $\psi_M$ removes its periodic copies.
+
+We specify $\psi_M$ to control the tails. Start with a fixed smooth cutoff $\psi$ with margins on both sides. Take a nonnegative smooth bump $\rho$ of integral one supported in a ball of radius smaller than either margin. Convolve $\psi$ with $\lfloor M\rfloor$ copies of $M^3\rho(M\cdot)$. This preserves the support and unit-value requirements. Since $\sup_{|y|\ge c_0}|\widehat\rho(y)|<1$ for every $c_0>0$, for each integer $N$ we obtain
+\begin{equation}\label{eq:tailcut}
+ |\widehat\psi_M(y)|\le C_N(1+|y|)^{-N}
+ \begin{cases}
+   1,& |y|<c_0M,\\
+   \ee^{-c M},& |y|\ge c_0M .
+ \end{cases}
+\end{equation}
+Here and below a positive exponent constant may be decreased to absorb polynomial factors.
+
+\subsection{Zeros in the mass coordinate}
+Choose small fixed $\eta,\tau>0$. Impose
+\begin{equation}\label{eq:grid}
+       b_n\left(\frac{q\pi}{S+\tau}\right)=0
+       \quad(q=0,1,\ldots),\qquad
+       |k_n|^2+\left(\frac{q\pi}{S+\tau}\right)^2
+                          \le(1+\eta)^2 M^2 .
+\end{equation}
+These are continuous conditions by \eqref{eq:sample} and Lemma~\ref{lem:entire}. On surviving unit combinations,
+\begin{equation}\label{eq:zerobound}
+       |b_n(m)|\le C\ee^{-c M}
+             \quad\text{if}\quad |(k_n,m)|\le(1+\eta/2)M .
+\end{equation}
+To prove it, ignore an identically zero $b_n$ or a zero value at the center. Put $R=\eta M/3$. Every grid point of either sign within distance $R$ of $m$ is a zero by evenness and the triangle inequality. A disk about $m$ of radius $s\le R$ contains at least $2s(S+\tau)/\pi-2$ such points. In Jensen's formula on the circle of radius $R$, the mean logarithm is bounded above by
+\[
+     2SR/\pi + o(M)
+\]
+by \eqref{eq:majorant} and \eqref{eq:sample}. The factor $1+|k_n|$ costs only $O(\log M)$. The integrated zero count from $1$ to $R$ is at least $2R(S+\tau)/\pi-O(\log R)$. Their difference gives \eqref{eq:zerobound}.
+
+For $\om\le M$ use \eqref{eq:interp}. If $|\kk-k_n|\le\eta M/2$ we have \eqref{eq:zerobound}. All other terms gain an exponential from \eqref{eq:tailcut} with $c_0=\eta/2$. On the real interval $0\le m\le M$ we have for every $n$
+\[
+             |b_n(m)|\le C(1+|k_n|)\ee^{o(M)}
+\]
+with a common error by \eqref{eq:sample}. Taking $N>6$ makes the spatial sums bounded by a polynomial in $M$ times the exponential gain. Summing over the fixed cover gives $|F|\le C\ee^{-cM}$ throughout the energy band.
+
+All estimates apply to the closed joint kernel. Indeed the dense smooth domain intersects the kernel of any finite set of continuous functionals densely in that kernel, by subtracting a right inverse on the finite-dimensional range. The trace bound at the end of Section~\ref{sec:weights} now applies.
+
+\subsection{Number of conditions}
+The lattice count for a single cube in \eqref{eq:grid} is
+\begin{equation}\label{eq:cu}
+  \frac{l^3(S+\tau)}{(2\pi)^4}
+       \vol(B^4_1)(1+\eta)^4 M^4+o(M^4).
+\end{equation}
+The lattice spacings are $2\pi/l$ in each of three directions and $\pi/(S+\tau)$ in mass. Half of the four-ball contributes, with the zero plane of lower order. Add the coefficients over the cubes, first selecting $\delta_0$ and then $\eta,\tau$ small enough for any target excess. The total is at most $(A+\delta)M^4$ for large $M$. By the variational principle, the eigenvalue sum after this rank is exponentially small. To avoid rounding issues one can use $\delta/2$ for the construction.

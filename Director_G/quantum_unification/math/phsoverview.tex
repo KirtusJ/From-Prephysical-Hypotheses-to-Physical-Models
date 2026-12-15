@@ -1,0 +1,66 @@
+\section{Question and main results}\label{sec:overview}
+
+A bounded laboratory and a whole time slab have different uses in a field theory. In the laboratory one can ask how many states can be prepared from the vacuum with bounded operators and a restriction on energy. In the slab one can ask whether the observables, with no restriction on space or energy, already generate the global algebra. Both questions involve real local data. Cyclicity of the vacuum alone answers neither.
+
+Take a real generalized free field \cite{Greenberg} in its vacuum representation in $3+1$ dimensions. Its mass measure $\mu$ on $[0,\infty)$ is positive and tempered. We impose
+\begin{equation}\label{eq:cluster}
+      \#(\supp\mu\cap[0,L])=\infty
+         \quad\text{for some }L<\infty .
+\end{equation}
+Atoms tending to a finite mass suffice. We do not assume a density, a mass gap or smoothness at large mass. For $0<T,r<\infty$ let
+\[
+ S_T=(-T,T)\times\RR^3,\qquad O_{T,r}=(-T,T)\times B_r ,
+\]
+where $B_r$ is the open spatial ball about zero. Define
+\begin{equation}\label{eq:mass}
+ \sB_T=\left\{b(m)=\int_{-T}^T g(a)\cos(am)\,\dd a
+       \ \middle|\ g\in C_c^\infty((-T,T),\CC)\right\}.
+\end{equation}
+Completeness will always mean density in $L^2(\mu)$.
+
+\begin{theorem}[Local phase space and a time slab]\label{thm:alternative}
+For each fixed $T$ exactly one of the following alternatives holds.
+\begin{enumerate}
+\item $\sB_T$ is complete. The algebra of $S_T$ is the full algebra of bounded operators. For every $r>0$ the algebra of $O_{T,r}$ fails the compactness condition of Section~\ref{sec:field} at a finite energy.
+\item $\sB_T$ is incomplete. A nonscalar Weyl operator commutes with the algebra of $S_T$. For every $r>0$ the algebra of $O_{T,r}$ satisfies energy nuclearity at every positive damping time, hence phase space compactness.
+\end{enumerate}
+In the second case, and only in that case, a regular local density can implement the two-insertion translation identity of \cite{Ward} at separations less than $T$.
+\end{theorem}
+
+The last assertion uses the generator criterion of \cite{Ward}. The criterion allows a density in a larger theory. Its finite-duration version tests all profiles of a charge and a first scalar insertion whose maximum time separation is less than $T$, against an arbitrary second insertion. It does not require a local conservation law. Adding one with relatively local currents precludes this generator in \emph{both} cases of the theorem by \eqref{eq:cluster}.
+
+For the quantitative result introduce a body in four Euclidean coordinates,
+\begin{equation}\label{eq:D}
+ D=\{(\bs,a):\dist(\bs,B_r)^2+a^2<T^2\},
+ \qquad A=\frac{\vol(D)\,\vol(B^4_1)}{2(2\pi)^4}.
+\end{equation}
+Here $a$ is Fourier dual to mass and $B^4_1$ is the four-dimensional unit ball. The factor of two comes from evenness in $a$.
+
+\begin{theorem}[Number of local modes]\label{thm:weyl}
+In the second case of Theorem~\ref{thm:alternative}, take either the even or the odd time parity of local one-particle vectors in $O_{T,r}$ and its closed complex span. Compress the projection on energies at most $M$ to that span. Its trace and the number of its eigenvalues above any fixed $\theta\in(0,1)$ are both
+\[
+                     A M^4+o(M^4)\qquad(M\to\infty).
+\]
+For any $\delta>0$, all eigenvalues up to index $(A-\delta)M^4$ differ from one by at most $C\ee^{-cM}$, and the sum beyond index $(A+\delta)M^4$ is at most $C\ee^{-cM}$. Constants can depend on $\delta$, the measure and the region.
+\end{theorem}
+
+Let $\nu(\beta)$ be the ordinary Banach nuclearity index of the vacuum map with damping $\ee^{-\beta H}$, and $\nu_\pm(\beta)$ its indices on the two time parity algebras taken separately. Each such algebra is abelian. The two need not commute with one another.
+
+\begin{theorem}[Energy nuclearity]\label{thm:index}
+In the second case,
+\begin{align}
+ \lim_{\beta\downarrow0}\beta^4\log\nu_\pm(\beta)
+      &=\frac{93}{128}A\zeta(5),\label{eq:parity}\\
+ \frac{93}{128}A\zeta(5)
+      &\le\liminf_{\beta\downarrow0}\beta^4\log\nu(\beta)
+       \le\limsup_{\beta\downarrow0}\beta^4\log\nu(\beta)
+       \le96 A\zeta(5).\label{eq:both}
+\end{align}
+\end{theorem}
+
+The logarithm uses base $\ee$. The local algebra can involve states of arbitrarily large particle number. Theorem~\ref{thm:index} requires a separate passage from the one-particle concentration problem to bounded operators.
+
+\subsection{Relation to earlier work}
+Haag and Swieca \cite{HS} introduced phase space compactness. Buchholz and Wichmann \cite{BW} used a nuclearity condition to control the number of local states, and Buchholz and Jacobi \cite{BJ} obtained the Fock space estimate used below. Garber \cite{Garber} studied the relation between the time-slice axiom, the diamond property and duality for generalized free fields. Here the assertion is about each \emph{specified open interval}, even when the answer changes for intervals of arbitrarily close length.
+
+Dütsch and Rehren \cite{DR} relate particular generalized free fields to bulk fields and discuss the time-slice property. Gesteau and Liu \cite[Section 2.3]{GL} connect time-band commutants to the exponential type problem for a spectral measure. We use even transforms in mass space, keep the spatial restriction and treat the actual open endpoint. The concentration estimates are related to time and frequency limiting \cite{Landau}. The mass measure here may have atoms or extensive gaps. A pointwise comparison with Lebesgue measure is unavailable. Section~\ref{sec:mass} supplies the needed estimate in its place.

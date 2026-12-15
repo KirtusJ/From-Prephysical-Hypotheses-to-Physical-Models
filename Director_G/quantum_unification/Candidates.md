@@ -178,3 +178,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q15.C · 15 December 2026 UTC
 
 **Retain the spectral test for local energy.** For a generalized free scalar, generation of time translations at all separations by a [regular local density](Ward.md) requires and admits a discrete spectrum with polynomial growth in the number of distinct masses. The criterion permits the density to belong to a larger theory. A continuous component rules out this interpretation of the Gaussian stress model, even with perfectly matched linear response. A projected density can satisfy a restricted commutator at finite separations in some continuous models. [Conservation](math/wrdduration.tex) with relatively local currents would remove the restriction, so the projected density cannot provide conserved energy in those models. Interacting sources and boundary charges require separate tests.
+
+### Q15.D · 15 December 2026 UTC
+
+**Retain the time-slab criterion within the generalized free scalar class.** A finite accumulation of masses is compatible with both [compactness and its failure at finite energy](Phase.md). For the stated cylinders, mass completeness decides the distinction and the irreducibility of the slab algebra. The [critical double cone](math/phsdyadic.tex) excludes extending the claim unchanged to every region of the same duration. The fourth power of the energy cutoff is a statement about spectral degrees of freedom. Neither extra physical dimensions nor classical constituents follow from the count.

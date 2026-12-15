@@ -1,0 +1,46 @@
+\section{Subspaces concentrated in the energy band}\label{sec:lower}
+
+For the lower estimate take finitely many disjoint open spatial cubes, with side lengths $l_j$ and slightly enlarged disjoint neighborhoods. Choose $0<S_j<T$ so that each enlarged closed cube times $[-S_j,S_j]$ lies in $D$ and
+\[
+            \sum_j l_j^3 S_j\ge\tfrac12\vol(D)-\delta_0.
+\]
+Use an interior mesh for the continuous height function and shrink the chosen cubes slightly. Fix a small $\tau>0$ less than all heights, and a fixed $0<\eta<1$.
+
+In one cube let $\psi_M$ equal one on that cube and vanish outside its enlargement, satisfying \eqref{eq:tailcut}. Again put $k_n=2\pi n/l$. Write $S'=S-\tau$ and define
+\begin{align}
+   y_q&=q\pi/S',\qquad q=1,2,\ldots,\notag\\
+   w_M(y)&=\frac{\sin(S'y)}{S'y}\,g(y/M)^{\lfloor M\rfloor},
+              \qquad b_q(m)=w_M(m-y_q)+w_M(m+y_q).
+              \label{eq:cardinal}
+\end{align}
+Take $g$ to be the transform of a nonnegative even smooth bump of integral one supported in $(-\tau/2,\tau/2)$. The inverse transform of $w_M$ is a multiple of the indicator of $[-S',S']$ convolved with smooth bumps of total support radius at most $\tau/2$. Thus $b_q\in\sB_S$ for large $M$, and $b_q(y_p)=1_{p=q}$ for positive indices.
+
+Use all products
+\begin{equation}\label{eq:lowerfamily}
+      \widehat\psi_M(\kk-k_n)b_q(m),
+            \qquad |(k_n,y_q)|\le(1-\eta)M .
+\end{equation}
+They come from allowed complex data. The same lattice computation as in \eqref{eq:cu} gives the count with $S-\tau$ and $1-\eta$. We must bound the escaping norm for \emph{all} combinations, since individual concentration would not suffice.
+
+Let $F$ denote a combination over the entire family, with coefficients $c_{jnq}$. By disjoint supports in space, Plancherel and ordinary Fourier orthogonality on each inner cube,
+\begin{equation}\label{eq:gram}
+   \norm F_0^2\ge (2\pi)^3\sum_j l_j^3
+        \sum_n\left\|\sum_q c_{jnq} b_{jq}\right\|_{L^2(\mu)}^2 .
+\end{equation}
+The mass evaluation bound \eqref{eq:majorant} at each $y_q$ gives
+\[
+            \max_{j,n,q}|c_{jnq}|\le C\ee^{o(M)}\norm F_0 .
+\]
+This also proves independence, even for a discrete or singular mass law.
+
+If $\om>M$, either $|\kk-k_n|>\eta M/2$ or $|m-y_q|>\eta M/2$. In the second case both mass arguments in \eqref{eq:cardinal} have modulus greater than $\eta M/2$, since $m,y_q\ge0$. As in the spatial estimate, the corresponding powers of $g$ give exponential decay, reserving one factor for integrability. In fact the squared mass functions, with any fixed positive polynomial weight, have at most polynomial integral in $M$. Up to $2M$ this uses temperateness, and beyond $2M$ it follows by rapid decay in $m/M$. The same estimates hold with an exponential gain outside the indicated mass window. For the spatial variable \eqref{eq:tailcut} gives the corresponding statements. On $\om>M>1$ all three weights $\om^\sigma$, $\sigma=-1,0,1$, are bounded by $(1+|\kk|)(1+m)$. The triangle inequality and the polynomial number of terms give
+\begin{equation}\label{eq:alltails}
+       \norm{1_{\om>M} F}_\sigma
+                 \le C\ee^{-c M}\norm F_0,\qquad \sigma=-1,0,1 .
+\end{equation}
+By Lemma~\ref{lem:product}, $\norm F_0\le C\norm F_1$. For the negative exponent use
+\[
+      \norm F_{-1}^2\ge M^{-1}\big(\norm F_0^2-
+                       \norm{1_{\om>M}F}_0^2\big).
+\]
+Consequently each leakage norm in \eqref{eq:alltails} is exponentially small relative to its \emph{own} norm. For any $\delta>0$ the number of products can be made at least $(A-\delta)M^4$ at large $M$, by choosing $\delta_0,\eta,\tau$ sufficiently small in that order. This gives the eigenvalue lower bound by the variational principle.

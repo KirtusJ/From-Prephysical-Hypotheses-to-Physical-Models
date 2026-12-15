@@ -1,0 +1,49 @@
+\section{Formal and computational checks}\label{sec:tests}
+
+\subsection{Bounds for a finite number of signs}
+The table gives $b_N(s)$ to seven decimal places, where $p=(1-s^2)/2$. The first three columns of results use fixed $Np$ and the last uses fixed $p$. They describe different limits.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $p=1/(4N)$ & $p=1/(2N)$ & $p=1/N$ & $p=1/4$\\
+\midrule
+4&1.8671857&1.6592296&1.3465233&1.3465233\\
+8&2.3034458&2.0630365&1.7132237&1.3358036\\
+16&2.7853729&2.5047295&2.1038776&1.3241267\\
+32&3.3322492&3.0027714&2.5369468&1.3197502\\
+64&3.9730255&3.5839597&3.0367490&1.3178457\\
+128&4.7306058&4.2695989&3.6229005&1.3169449\\
+256&5.6290846&5.0818558&4.3152114&1.3165059\\
+512&6.6961590&6.0459901&5.1357279&1.3162891\\
+1024&7.9643105&7.1914822&6.1098468&1.3161813\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $p=a/b$ the replay computes $b^N R_j$ in integers from \eqref{eq:spin} by successive term ratios. For each contribution $\sqrt{\pi_jR_j}$ to \eqref{eq:bn}, integer square root after scaling by $10^{42}$ inside the radical gives a lower bound in steps of $10^{-21}$. Adding $(N+1)10^{-21}$ to the sum bounds it above. Only values with common rounding throughout the interval are printed.
+
+The limiting squared ratio $h(c)$ crosses one at $c=0.257894060$ and reaches its maximum at $c=0.789978421$, each rounded to nine decimal places. The replay brackets the sign of $h^2-1$ using $2\pi c I_0^2/\exp(2c)$ and that of $h'$ using $(1-2c)I_0+2c I_1$, with $I_1=I_0'$. The positive series for $\exp(c)$, $I_0(c)$ and $I_1(c)$ on $[0,1]$ are truncated before index 22 with remainder bounded above by twice the first omitted term, by the successive ratios. For $\pi$ use the alternating arctangent series in Machin's formula. The bisections check opposite signs on a grid of spacing $10^{-11}$. Equation~\eqref{eq:ric} supplies uniqueness.
+
+\subsection{Integer comparisons on two implementations}
+One calculation uses a C program in an offline x86-64 PCP-OS guest. For $1\le N\le15$ and $p=a/16$ with $a=0,1,2,3,4,6,8$ it starts from $j$ positive signs. For each sign in sequence it counts the output totals with an independent digit of base 16. Thus the denominator is $16^N$, at most $2^{60}$. A second implementation on the host uses \eqref{eq:kr} with rational arithmetic. All $945$ return counts agree. The cases $p=0$ and $p=1/2$ test identity and complete randomization respectively.
+
+A separate count tests the half-space factor and inclusion of the zero plane in \eqref{eq:cu}. For a common integer lattice in four coordinates write $Z$ for the count on the last-coordinate zero plane, $P$ for the strictly positive half, both in the closed ball of radius $R$. The guest reflects three nonnegative coordinates with multiplicity one on each zero axis and counts the possible last coordinates directly. The host convolves two-dimensional shell counts and uses reflection of the last coordinate. Both include the origin.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$R$ & $Z$ & $P$ & $Z+P$ & $Z+2P$\\
+\midrule
+4&257&512&769&1281\\
+8&2109&9038&11147&20185\\
+16&17077&153322&170399&323721\\
+32&137065&2518052&2655117&5173169\\
+64&1097917&40852894&41950811&82803705\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full comparison covers $R=1,\ldots,24,32,48,64$. It tests integer geometry, without approximating an arbitrary mass law by those points. The combined verifier rejects each of $975$ alterations to the recorded run and six changes of prediction columns. The guest shares its emulator, compiler host and data path with the parent system.
+
+\subsection{Formal checks}
+The eight Phase modules contain 45 selected Lean declarations. \texttt{PhaseCluster} proves that orthogonal vectors with a common norm floor have no norm-convergent subsequence. \texttt{PhaseWeight} checks finite weighted versions of the division and multiplication identities. \texttt{PhaseLens} covers the support inequalities, the characteristic margin and the subtraction in the grid estimate. \texttt{PhaseDamping} includes the weighted band inequalities that precede the spectral comparison.
+
+\texttt{PhaseColumn} bounds the sum of column norms for finite real decompositions. \texttt{PhaseReturn} proves the return identity from reversibility. \texttt{PhaseMehler} checks the Gaussian exponents and constants. \texttt{PhaseBessel} obtains strict decrease of the weighted derivative and uniqueness of a stationary point from the differential and positivity hypotheses. The analytic continuation, operator domains, infinite-dimensional spectral estimates and theorems on observable algebras require the arguments in the text. The numerical table check rejects 439 changes.

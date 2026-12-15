@@ -1,0 +1,51 @@
+\section{The field and the phase space conditions}\label{sec:field}
+
+Use units $\hbar=c=1$. Write
+\[
+ \om=\sqrt{|\kk|^2+m^2},\qquad
+ \dd\lambda=\frac{\dd^3\kk\,\dd\mu(m)}{2\om},\qquad
+ \hh=L^2(\dd\lambda).
+\]
+A Fourier normalization constant has been absorbed in the measure. The possible singularity at $\kk=0$ is integrable on compact sets even for an atom at $m=0$, since $1/\om\le1/|\kk|$. The vacuum space is symmetric Fock space over $\hh$, the vacuum is $\Omega$ and $H=\dd\Gamma(\om)$. We use the convention that the scalar product is linear in the second argument.
+
+For a real smooth compact spacetime test $f$, set
+\[
+ h_f(\kk,m)=\int \ee^{\im\om t-\im\kk\cdot\bs} f(t,\bs)
+                   \,\dd t\,\dd^3\bs .
+\]
+Let $\sK(O)$ be the closed \emph{real} span of these vectors for $\supp f\subset O$. Its Weyl algebra in this paper is the von Neumann algebra
+\[
+ \sA(O)=\{W(h):h\in\sK(O)\}'',\qquad
+ W(h)=\exp\big(\im[a^*(h)+a(h)]\big).
+\]
+Continuity of $W$ in the strong operator topology permits the real closure. Two Weyl groups commute exactly when $\Imag\inner{h}{g}=0$. In these conventions
+\[
+ W(h)\Omega=\ee^{-\norm h^2/2}\bigoplus_{n=0}^\infty
+                \frac{(\im h)^{\otimes n}}{\sqrt{n!}}.
+\]
+We do not adjoin independently adjustable mass filters. Such an enlargement could change the local algebra.
+
+For $O=O_{T,r}$ time reflection splits real tests into even and odd ones. The corresponding closed real subspaces $L_+,L_-$ of $\hh$ are orthogonal for $\Real\inner{\cdot}{\cdot}$. Indeed the conjugation
+\[
+       J h(\kk,m)=\overline{h(-\kk,m)}
+\]
+implements time reflection, with real eigenvalues $+1$ and $-1$ on those spaces respectively. It commutes with $\om$. Thus
+\[
+ \sK(O)=L_+\oplus_{\RR} L_-,\qquad K_\pm=L_\pm+\im L_\pm
+\]
+with $K_\pm$ closed complex subspaces. Each $L_\pm$ has real scalar products internally, and $L_\pm=(1\pm J)K_\pm/2$. In particular $\sA_\pm=\{W(h):h\in L_\pm\}''$ are individually abelian. We denote the orthogonal projections onto $K_\pm$ by $E_\pm$.
+
+\subsection{Compactness and nuclearity}
+For a von Neumann algebra $\sM$ on the vacuum space, consider
+\begin{equation}\label{eq:maps}
+    A_0\longmapsto 1_{[0,E]}(H)A_0\Omega,\qquad
+    \Xi_\beta(A_0)=\ee^{-\beta H} A_0\Omega .
+\end{equation}
+Use the operator norm on $\sM$ and Hilbert norm on the range. Compactness requires the first map to take the unit ball to a relatively compact set for every finite $E$. Energy nuclearity here means that for all $\beta>0$ the second map has a representation
+\[
+     \Xi_\beta(A_0)=\sum_j \varphi_j(A_0)\psi_j,\qquad
+     \sum_j \norm{\varphi_j}\,\norm{\psi_j}<\infty
+\]
+with bounded complex linear functionals on $\sM$. The nuclearity index is the infimum of this sum. We specify its high-energy growth separately. Nuclearity implies compactness of the first map since $1_{[0,E]}(H)\ee^{\beta H}$ is bounded. A failure of compactness at one energy excludes nuclearity at every $\beta>0$.
+
+We will distinguish a proper slab algebra from one with a noncyclic vacuum. A nonscalar operator in the commutant suffices for the former and need not imply the latter. Also, generating an algebra by strong limits of bounded observables does not give a stable reconstruction algorithm from finite-precision laboratory data.

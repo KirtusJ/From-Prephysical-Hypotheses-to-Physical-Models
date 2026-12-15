@@ -337,3 +337,19 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two local builds of the manuscript agree byte for byte. The host and a recorded PCP-OS run agree on 108 projection and 320 ordered packet rows, including 15 nonzero pairs. The host rejects 431 record changes and seven column changes. An [integer and rational calculation](checks/concentration.py) encloses the twelve continuous examples. The [table check](checks/ward_table.py) rejects 149 alterations. The guest, compiler and comparison share the same host. A fresh Lean build checked 978 selected declarations in 172 files. The eight Ward modules add fifty of them. The continuum theorems remain paper arguments.
 
 **Next question.** For a fixed region and energy, how much local information is available when the translation criterion holds? The bounded mass example in Q15.B suggests a relation to phase space compactness. The time needed for an entire slab to generate the full algebra is a distinct observable property.
+
+## Q15.D · 15 December 2026 UTC
+
+[Time slabs and local phase space for generalized free scalar fields](output/pdf/Q15D%20-%20Time%20slabs%20and%20local%20phase%20space%20for%20generalized%20free%20scalar%20fields.pdf) · [Scope and reproduction](Phase.md)
+
+**Question.** For one generalized free scalar with a finite accumulation point in the mass support, does access to the full time slab decide how many states can be reached at finite energy in a bounded cylinder?
+
+**Mathematics.** At fixed half-duration T, completeness of the specified mass transforms gives a full slab algebra and failure of compactness in every cylinder. Incompleteness gives a proper slab algebra, nuclearity in every cylinder and the restricted translation criterion of Q15.C. The fourth-power law is sharp in each time parity, with separate upper and lower bounds on the log index for the full algebra. The [critical example](math/phsdyadic.tex) has a nuclear double cone at the duration for which every cylinder fails compactness.
+
+**Physical scope.** The geometry and precision of access matter. An ideal local phase space count neither yields a microscopic theory nor identifies how much energy a source needs. A [comparison with sums of signs](math/phsspin.tex) uses a basis that may depend on damping time. Its asymptotic agreement has no implication of a common dynamics.
+
+**Review.** Fable challenged the low-momentum weight and the ladder endpoint. The former uses a spatial support estimate, the latter an explicit cosine series. Sol independently checked the commuting index via the guest harness and questioned the sampling estimate via the parent. The upper count keeps a spatial frequency grid strictly denser than the critical grid. A contrary suggestion that any continuum of bounded masses forces noncompactness misses contributions from high masses to the norm. No independent confirmation from Neon is claimed.
+
+**Checks.** Two local builds produce the same 30-page PDF. A recorded PCP-OS run and separate host algorithms agree on 945 sign-transition rows and 27 lattice counts. The verifier rejects 975 changes to the record and six alterations of predicted columns. The [rational calculation](checks/collective.py) and [table comparison](checks/phase_table.py) include 439 table mutations. The eight new Lean files compiled with 45 selected declarations. Prior results for 172 files were retained after checking source hashes, selections, toolchain and library pin. The combined receipt covers 1,023 declarations in 180 files. These checks have a common computer and do not formalize the continuum proof.
+
+**Next question.** Does the difference in energy generation between ordinary scalar stress and the Gaussian tensor of the same covariance persist when observers have access only to the stress operators, including their products?

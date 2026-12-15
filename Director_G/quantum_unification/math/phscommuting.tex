@@ -1,0 +1,60 @@
+\section{Exact index on each abelian algebra}\label{sec:commuting}
+
+Take either $L=L_+$ or $L=L_-$. The compressed operator $E X_\beta^2 E$ commutes with $J$. Choose an orthonormal eigenbasis $h_j$ of its restriction to $K=L+\im L$, with $h_j\in L$. Thus the $h_j$ are orthonormal coordinates on the real space $L$ and the normalized images $X_\beta h_j/s_j$ are complex orthonormal, where $s_j=s_j(\beta)>0$. Here and below an eigenbasis at one $\beta$ need not work at a different $\beta$.
+
+\begin{prop}\label{prop:ou}
+For the indicated parity algebra the nuclearity index is
+\begin{equation}\label{eq:exact}
+        \nu_\pm(\beta)=\prod_{j=1}^{\infty}
+               \left(\frac{1+s_j^2}{1-s_j^2}\right)^{1/4}.
+\end{equation}
+The identity uses only the orthogonality of the images, $\sup s_j<1$ and $\sum s_j^2<\infty$.
+\end{prop}
+
+\begin{proof}
+On the Fock space over $K$ the commuting coordinates $a^*(h_j)+a(h_j)$ have independent standard normal laws in the vacuum. To see the identification, take the vacuum expectations of their joint Weyl operators. The resulting characteristic function is $\exp(-\sum t_j^2/2)$. The exponentials applied to the vacuum span densely, by expansion of exponential vectors and polarization in any finite set of real coordinates. Thus the algebra identifies isometrically with $L^\infty(\gamma)$ on $L^2(\gamma)$, where $\gamma$ is the countable product of standard normal laws. The remaining Fock factor is a multiplicity space with a fixed vacuum input.
+
+In the output choose coordinates along $X_\beta h_j/s_j$. Composing with an output isometry into the full Hilbert space does not change the nuclear norm, since its adjoint is a contractive left inverse. On each finite set of coordinates the map to $L^2(\gamma)$ is the Gaussian averaging operator
+\[
+    f\longmapsto
+    \int f\big((s_j x_j+\sqrt{1-s_j^2}\,z_j)_j\big)\,\dd\gamma(z).
+\]
+Indeed both maps agree on exponentials by the Weyl vacuum formula and second quantization. They are contractions in the $L^2$ input norm, so the identity extends by density, in particular to bounded functions. This is the Mehler representation, cf.\ \cite{OU}.
+
+In one coordinate of parameter $s$, the integral kernel relative to the standard normal measure is
+\[
+    K_s(x,y)=\frac{1}{\sqrt{1-s^2}}
+       \exp\left(\frac{2sxy-s^2(x^2+y^2)}{2(1-s^2)}\right).
+\]
+It is symmetric and convolution in the Gaussian measure composes parameters by multiplication, by addition of independent normal variables. Consequently
+\begin{align}
+   \int K_s(x,y)^2\,\dd\gamma_1(x)
+          &=K_{s^2}(y,y)=
+       \frac{\exp(s^2 y^2/(1+s^2))}{\sqrt{1-s^4}},\label{eq:diag}\\
+   \int \sqrt{K_{s^2}(y,y)}\,\dd\gamma_1(y)
+          &=\left(\frac{1+s^2}{1-s^2}\right)^{1/4},\label{eq:column}
+\end{align}
+where $\gamma_1$ denotes a single standard normal law. The integrand in \eqref{eq:diag} after integration over $x$ has integral $1/(1-s^2)$ in $y$.
+
+Let $K^{(n)}$ be the product of the first $n$ kernels and one on the remaining coordinates. These products converge in $L^2(\gamma\times\gamma)$, since their squared norms are the partial products of $(1-s_j^2)^{-1}$ and the inner product of two is the squared norm of the shorter product. Their limit represents the map, by first testing on cylindrical functions. In particular the vector columns converge in $L^1(\gamma;L^2(\gamma))$.
+
+It remains to verify that integrating the column norms gives the ordinary nuclear norm, even though $(L^\infty)^*$ contains functionals outside $L^1$. For a Bochner integrable column $v(y)$ write
+\[
+                 Tf=\int f(y)v(y)\,\dd\gamma(y).
+\]
+A simple column gives a nuclear representation of cost at most $\int\norm v\,\dd\gamma$ by using integration over each cell. Approximating in Bochner $L^1$ gives the same upper bound by completeness of the nuclear norm, or by a series of successive simple differences. For the other direction, for each finite measurable partition $\mathcal P$,
+\[
+       \sum_{B\in\mathcal P}\norm{T1_B}\le\nu(T).
+\]
+Indeed $\sum_B|\varphi(1_B)|\le\norm\varphi$ for \emph{every} bounded functional, by choosing phases on the cells. Apply this bound to any nuclear representation and take its infimum. Partitions for simple approximations to $v$ approach the integral of its norm, since both quantities change by at most the $L^1$ error. This proves equality. Now \eqref{eq:column} and column convergence give \eqref{eq:exact}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:index}]
+Apply \eqref{eq:trace} with $f(s)=\frac14\log((1+s^2)/(1-s^2))$. We have
+\[
+ 4A\int_0^\infty x^3 f(\ee^{-x})\,\dd x
+     = 2A\sum_{j\ {\rm odd}}\frac{6}{j(2j)^4}
+     = \frac{93}{128} A\zeta(5).
+\]
+Restriction to either subalgebra cannot increase the nuclear norm. This proves the lower bound for the full algebra. The argument gives no assertion of equality in \eqref{eq:det}.
+\end{proof}

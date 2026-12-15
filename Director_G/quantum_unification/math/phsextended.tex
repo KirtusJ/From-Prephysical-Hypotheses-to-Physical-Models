@@ -1,0 +1,79 @@
+\section{A spatial representation of the real local space}\label{sec:extended}
+
+Write $\widehat u(\kk,m)=\int \ee^{-\im(\kk\cdot\bs+ma)}u(\bs,a)\,\dd^3\bs\,\dd a$. Denote by $\DD_e(D)$ the real smooth functions compactly supported in \eqref{eq:D} and even in $a$. All closures in this section use the norm of $\hh$. Figure~\ref{fig:body} illustrates the two bounded geometries.
+\begin{prop}\label{prop:body}
+One has
+\begin{equation}\label{eq:body}
+ \sK(O_{T,r})=\overline{\{\widehat u+\im\om\widehat v:
+                         u,v\in\DD_e(D)\}}^{\,\RR}.
+\end{equation}
+The two terms separately generate $L_+$ and $L_-$. For $S_T$ the body is $\RR^3\times(-T,T)$. For a double cone $|t|+|\bs|<T$ it is the open four-ball of radius $T$.
+\end{prop}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.34cm,y=1.34cm,
+     every node/.style={font=\small},line cap=round,line join=round]
+\foreach \x in {0,5.9}{
+ \begin{scope}[shift={(\x,0)}]
+  \draw[->,color=note] (-2.35,0)--(2.45,0) node[right]{$x$};
+  \draw[->,color=note] (0,-1.3)--(0,1.48);
+ \end{scope}}
+\begin{scope}[on background layer]
+ \fill[link!10] (-1.22,-1) rectangle (1.22,1);
+ \fill[link!10] (4.68,-1)--(7.12,-1) arc(-90:90:1)
+        --(4.68,1) arc(90:270:1)--cycle;
+\end{scope}
+\draw[line width=.84pt,link] (-1.22,-1) rectangle (1.22,1);
+\draw[line width=.84pt,link] (4.68,-1)--(7.12,-1) arc(-90:90:1)
+        --(4.68,1) arc(90:270:1)--cycle;
+\draw[ink,densely dashed] (0,1)--(1,0)--(0,-1)--(-1,0)--cycle;
+\draw[ink,densely dashed] (5.9,0) circle(1);
+\draw[link!65,dotted] (4.68,1)--(4.68,-1) (7.12,1)--(7.12,-1);
+\foreach \x in {0,5.9}{
+ \begin{scope}[shift={(\x,0)}]
+  \node[above left,inner sep=1.5pt] at (0,1) {$T$};
+  \node[below left,inner sep=1.5pt] at (0,-1) {$-T$};
+  \node[below right,inner sep=2pt] at (1.22,0) {$r$};
+  \node[below left,inner sep=2pt] at (-1.22,0) {$-r$};
+ \end{scope}}
+\node[above] at (0,1.44) {$t$};
+\node[above] at (5.9,1.44) {$a$};
+\node at (0,-1.74) {Spacetime tests};
+\node at (5.9,-1.74) {Spatial data at $t=0$};
+\end{tikzpicture}
+\caption{Sections through one spatial axis. The cylinder gives the shaded body on the right. The dashed double cone gives just the dashed ball. Both reach times arbitrarily close to $\pm T$. At $a=T$ the closures on the right contain a spatial ball and a single point, respectively.}\label{fig:body}
+\end{figure}
+
+\begin{proof}
+The cosine and sine terms of $h_f$ give data with Fourier transforms
+\[
+ \widehat u=\int\cos(t\om)\widehat f_t(\kk)\,\dd t,\qquad
+ \widehat v=\int\frac{\sin(t\om)}{\om}\widehat f_t(\kk)\,\dd t ,
+\]
+where $f_t(\bs)=f(t,\bs)$ and the quotient has its continuous value at zero. These are even Schwartz functions in the last frequency variable, with Schwartz decay also jointly in $(\kk,m)$. Away from the origin this follows by differentiating the full transform on the two energy shells. At the origin use the power series in $\om^2$. In physical coordinates these are integrals of solutions of the ordinary wave equation in four spatial variables with initial displacement or velocity $f_t(\bs)\delta(a)$. At propagation time $t$ the support is at distance at most $|t|$ from that of the datum. This follows from finite propagation for smooth data by regularization. Compact support of $f$ in its open region gives compact support of the data in the asserted body. This proves one inclusion.
+
+For the other inclusion let $w\in\hh$ be orthogonal to the local space for the real scalar product. Form the real distribution
+\begin{equation}\label{eq:continue}
+ U(t,\bs,a)=\Real\int\overline{w(\kk,m)}
+          \ee^{\im\om t-\im\kk\cdot\bs}\cos(ma)\,\dd\lambda .
+\end{equation}
+This solves $(\dr_t^2-\Delta_{\bs}-\dr_a^2)U=0$. All traces used below exist as distributions by rapid test decay and Cauchy--Schwarz. For instance, on fixing $a$, spacetime smearing gives rapid decay also in $m$, and on fixing $t$ the four spatial frequencies give that decay directly. At $a=0$, the trace vanishes on the given region by real orthogonality. The first normal derivative vanishes by evenness.
+
+Holmgren uniqueness across $a=0$ gives zero in a neighborhood of each point of the open base \cite{Holm}. To see the Cauchy-data version, extend from either side by zero across the plane. Both traces vanish, so no source is introduced there. Apply uniqueness from the zero side. This step asserts uniqueness for a distribution which already exists, with no well-posed evolution assumed in $a$.
+
+Fix $\bs_0\in B_r$ and $0<T'<T$. Write $z=(\bs-\bs_0,a)$. The solution vanishes on an open neighborhood of the compact segment $|t|\le T'$, $z=0$. For $0<\delta<T'$ expand the closed regions
+\begin{equation}\label{eq:lens}
+  |z|\le b\left(T'-\sqrt{t^2+\delta^2}\right),
+       \qquad 0<b<1 ,
+\end{equation}
+where a negative right side gives an empty section. The tips remain in the zero neighborhood. Away from $z=0$ the boundary is analytic, with spatial normal of length one and absolute time derivative less than one. It is noncharacteristic. If the support reached one of these compact regions, there would be a first contact at positive $b$, away from the tips. The strict interior there is disjoint from the support, so Holmgren uniqueness rules out contact. Let $\delta\downarrow0$, $b\uparrow1$, $T'\uparrow T$ and vary $\bs_0$. This gives zero on
+\[
+      |t|+\dist\big((\bs,a), B_r\times\{0\}\big)<T .
+\]
+For a double cone take only $\bs_0=0$. For the slab take every $\bs_0\in\RR^3$.
+
+Pairing $U$ and $\dr_t U$ at time zero with $u$ and $v$ now makes $w$ real-orthogonal to the right side of \eqref{eq:body}. The real double orthogonal complement proves equality. Applying the two time parity projections finishes the proof.
+\end{proof}
+
+The auxiliary equation is a support argument. For a general mass law the scalar product in these data is nonlocal in $a$, and neither independent control of each mass nor an ordinary local field in an additional spatial dimension has been postulated.
