@@ -1,0 +1,44 @@
+\section{Finite readings of the unconditioned instrument}\label{sec:bounds}
+
+At $a=2$ in Section~\ref{sec:pulse} we have $G=e^Z$. The all-outcomes spectral law of the instrument of Section~\ref{sec:filter} equals the law before the filter. We give actual brackets for the unconditioned mean. In contrast to a finite energy truncation, the computation treats every configuration above the cap as a contribution at the cap.
+
+Let $h=\log X$, let $m=128$, and round each jump $Y$ down or up on the mesh $1/m$. Couple all three sums by using the same count and jumps. Since $z\mapsto \min(e^z,X)$ increases, these two lattice laws bracket the target. If $w_j$ is the probability of a lattice jump of size $j/m$, the probability $p_j$ of a \emph{total} of $j/m$ is determined by
+\[
+ p_0=e^{w_0-1},\qquad j p_j=\sum_{\ell=1}^j \ell w_\ell p_{j-\ell}.
+\]
+This is the Poisson case of the recursion in~\cite{Panjer}. Differentiate $\exp(\sum_\ell w_\ell z^\ell-1)$ to obtain it, including the possible rounded zero jump. The normalized clipped expectation is
+\[
+ 1-\sum_{j<mh}\big(1-e^{j/m-h}\big)p_j .
+\]
+Terms with $j\ge mh$ need never be generated. The constant one retains their mass.
+
+For cell width $\Delta=1/m$, one-panel Simpson error for the jump probability is at most $3\cdot4^4\Delta^5/(2880\pi)$. Indeed the characteristic representation of $\sinc^4$ has frequencies at most four in modulus, bounding the fourth derivative. We enclose each cell probability and round the coefficients outwards on a lattice of spacing $2^{-110}$. For the down-rounded jumps use upper bounds on coefficients, giving a lower bound on the displayed expectation. For the up-rounded jumps use lower bounds, giving an upper bound. All coefficients are nonnegative and the recursion is monotone. The approximate weights need not sum to one. The constant term in the last display uses the exact normalization of each underlying distribution.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$\Exp G_X/X$}&\multicolumn{2}{c}{$\Exp G_X$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$h$ & Lower & Upper & Lower & Upper\\
+\midrule
+1&0.630450752490&0.632685638595&1.71&1.72\\
+2&0.319687509655&0.322143579448&2.36&2.39\\
+4&0.057643422954&0.058404966892&3.14&3.19\\
+8&0.001715241912&0.001738812539&5.11&5.19\\
+12&0.000146505257&0.000147663003&23.84&24.04\\
+16&0.000043042866&0.000043233375&382.48&384.18\\
+24&0.000011090734&0.000011130416&293783.81&294834.95\\
+32&0.000004285082&0.000004310657&338362828.53&340382191.07\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\color{note}Table 2. Outward bounds at $X=e^h$ for the triangular displacement with $bR=2$. The two pairs of columns are rounded independently before display.}\par
+
+For this example one can go beyond the general logarithmic exponent. For $Z\ge0$ and $h$ large,
+\[
+ \Prb(Z>h)\le e^{-h}\Exp G_{e^h}
+ \le \Prb(Z>h-\sqrt h)+e^{-\sqrt h}.
+\]
+By Proposition~\ref{prop:tail} both tail terms are asymptotic to $Ch^{-3}$. Hence the leading growth of the clipped mean is $Ce^h/h^3$. The table gives bounds at finite $h$ where the limiting expression need not be accurate. In particular an experiment resolving only moderate values would see neither a divergent result on a single trial nor the asymptotic coefficient directly.

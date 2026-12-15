@@ -196,7 +196,19 @@ modules={
 'FluxFold':'argument cosine sine folded_cost fold_control distance near_grid relative_bound',
 'FluxCommutator':'right left square two_squares nested recover',
 'FluxFilter':'on_eigenvector filter_zero filter_one create rotation_plane commutation',
-'FluxSignal':'chord odd_modes shear_norm energy_budget packet_ratio leading choose_cost'}
+'FluxSignal':'chord odd_modes shear_norm energy_budget packet_ratio leading choose_cost',
+'CylHistory':'component complete summed column rigidity balance',
+'CylStrip':'sharp head remove all_zero power exact_order fractional',
+'CylSlice':'full test slice_vector independent centered scalar',
+'CylTimes':'difference powers gaps order labels',
+'CylFilter':'phase diff product bound limit vanish positive',
+'CylOverlap':'shift normal positive rows schur finish',
+'CylTail':'remove_min tends dyadic tail clip limit',
+'CylEnclosure':'step_mono law_mono bracket shift kernel',
+'CylReturn':'left right negative spectral restored detuned loss',
+'CylTuning':'crossing uniqueness reflection measured identify',
+'CylRange':'contour jet energy logarithm scale squeeze',
+'CylModes':'resolvent truncation cover subsequence'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -1,0 +1,26 @@
+\section{Alternating local and spectral factors}\label{sec:independent}
+
+We now pass from an instantaneous operation to several physical times. The basic distinction is between an identity of vectors and the weaker statement that a vector has some exponential decay. Only the identity may be divided repeatedly by $L$ without additional information.
+
+Let $\mathfrak f$ consist of complex functions analytic on a connected neighborhood of $[0,1]$ and vanishing at zero, identified by restriction. The neighborhoods may depend on the functions. A finite combination can always be treated in a common neighborhood. Use the algebraic tensor convention, so that the only identifications within a word space are complex multilinearity.
+
+\begin{lemma}\label{lm:taylor}
+On $\Omega$, consider the scalar word and all alternating tensor words in $\Mo$ and $\mathfrak f$ that end on the right with $\Mo$. Evaluate each function as $f(L)$ and each letter as its operator. This evaluation on the algebraic direct sum of word spaces is injective.
+\end{lemma}
+\begin{proof}
+A word starting with a function has value in $\DD_1$. Every word starting with a local letter has value in $\mZ$, since its tail is either the vacuum or starts with a function. Group a zero relation into these two kinds, placing the scalar on the function side. Corollary~\ref{cor:sep} shows that both sums vanish. For the local group take every slice of the first letter. The resulting tail relations are zero.
+
+For the function group, in a basis of its finite initial function span the equation reads
+\begin{equation}\label{eq:strip}
+ c\Omega+\sum_{j=1}^s g_j(L)v_j=0,\qquad v_j\in\mZ .
+\end{equation}
+Expand at zero with coefficients $g_{jk}$. We claim that $\sum_j g_{jk}v_j=0$ for every $k\ge1$. Suppose this holds for all smaller $k$. The functions can then have their Taylor terms of order below $k$ subtracted in the sum. Each remainder is divisible by $x^k$, and $\Omega=L^k\Omega$. Cancel $L^k$ by injectivity in this \emph{zero relation}. The constant terms give a vector in $\mZ$, while the vacuum and the new remainders are in $\DD$. Separation proves the claim.
+
+On a finite-dimensional space of analytic functions the Taylor coordinates span the dual, since all coordinates vanishing forces the function to vanish. Hence each $v_j$ is zero and $c=0$. We have reduced both groups to zero relations with shorter words. Induction on the maximal number of factors, starting with the scalar vacuum, proves injectivity.
+\end{proof}
+
+The same argument permits any finite linear combination of local heads with analytic tails. More precisely one can group the initial local letters in any chosen finite basis, including those coming from products when some intervening factors are omitted. If one such product has a scalar part, that part must be removed and the adjacent spectral functions multiplied. These steps strictly decrease the number of local letters. A product of functions vanishing at zero still vanishes there. A terminal function acts by its value at one on the vacuum.
+
+\begin{remark}
+The proof of~\eqref{eq:strip} would fail for an arbitrary replacement of the scalar vacuum term by a vector in $\DD$. A vector in $\DD_p$ need not survive division by $L^k$ in $\DD$ for $k\ge p$. We keep track of the number of divisions for general inputs in Section~\ref{sec:initial}.
+\end{remark}

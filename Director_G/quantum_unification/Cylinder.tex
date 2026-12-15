@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Localized preparations and the asymptotic metric in cylindrical quantum gravity},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Localized preparations and the asymptotic metric}
+\fancyhead[R]{\small\color{note}Q16.A}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tl}{\widetilde}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dk}{\frac{\dd^3\mathbf k}{(2\pi)^3}}
+\newcommand{\vac}{\mathsf v}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\absq}[1]{\lvert #1\rvert^2}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\im}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Sslt}{\mathcal S}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\dr}{\partial}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\aE}{\mathcal E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\oo}{\mathrm o}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sB}{\mathcal B}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\rC}{\mathcal C}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ep}{\mathrm e}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\om}{\omega}
+\newcommand{\av}{\mathcal V}
+\newcommand{\hf}{\widehat f}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bs}{\mathbf x}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\RC}{\mathcal R}
+\newcommand{\sW}{\mathcal W}
+\newcommand{\Ts}{\mathsf T}
+\newcommand{\dif}{\nabla}
+\newcommand{\Ord}{\mathrm O}
+\newcommand{\QG}{\mathsf G}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\EA}{\mathcal E}
+\newcommand{\Tt}{\mathscr T}
+\newcommand{\tid}{\mathscr D}
+\newcommand{\gdd}{\mathsf g}
+\newcommand{\epar}{b}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\db}{\mathfrak D}
+\newcommand{\xst}{x_*}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\sX}{\mathcal X}
+\newcommand{\mC}{\mathcal C}
+\newcommand{\mZ}{\mathcal Z}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ddG}{\mathsf G}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\cx}{\mathcal X}
+\newcommand{\scU}{\mathcal U}
+\newcommand{\Mo}{\sM^\circ}
+\newcommand{\vp}{\varphi}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\eB}{\mathfrak B}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q16.A\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{20.2}{24.8}\selectfont\bfseries\raggedright
+Localized preparations and the asymptotic\\
+metric in cylindrical quantum gravity\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent In a reduced quantization of polarized Einstein--Rosen waves with massless matter, the physical energy is bounded. The corresponding asymptotic radial metric coefficient, defined by spectral calculus in the reduced three-metric, is unbounded. We ask which preparations have finite moments of this coefficient. We specify localization by the auxiliary free fields and use the physical Hamiltonian between operations.
+
+A nonscalar bounded local operation on the vacuum gives a state with no finite positive metric moment. The obstruction is a logarithmic integral condition on the auxiliary energy tail. It holds uniformly on certain finite-dimensional spaces of states. At $m$ distinct physical times an individual outcome can have finite moments up to order $m-1$. We determine the possible orders and show that every nontrivial complete finite instrument in the algebraic class considered here has an outcome of order zero.
+
+For an input with a nonzero component off the vacuum, a finite moment above order $m-1$ excludes even a single nonscalar operation with a finite positive output moment. This threshold is sharp. At two times the obstruction for a complete instrument also has a sharp boundary. We construct a state with finite first moment and two local unitaries that return it exactly after a free evolution. The construction uses a ground state in the massless continuum. For small timing and coupling errors the mean of the reading capped at $X$ has a transition at an inverse-square scale in the error.
+
+We also exhibit a difference between finite operations and their norm closure. The conclusions depend on the symmetry reduction, the choice of observable and the class of controls.\par
+\vfill
+\noindent{\small\color{note}The operational assumptions are stated in Sections~\ref{sec:model} and~\ref{sec:domain}. Section~\ref{sec:limits} specifies the scope of the physical interpretation and verification.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+{\setlength{\parskip}{0pt}\linespread{.96}\selectfont\tableofcontents}
+\clearpage
+\input{math/cylopening}
+\input{math/cylmodel}
+\input{math/cyldomain}
+\input{math/cyltube}
+\input{math/cylgap}
+\input{math/cyltail}
+\input{math/cylthreshold}
+\input{math/cylindependent}
+\input{math/cylwords}
+\input{math/cyllayers}
+\input{math/cylrank}
+\input{math/cylinitial}
+\input{math/cylground}
+\input{math/cylreturn}
+\input{math/cyldetuning}
+\input{math/cylfilter}
+\input{math/cylpulse}
+\input{math/cyldistribution}
+\input{math/cylcomputation}
+\input{math/cylalgebra}
+\input{math/cylbounds}
+\input{math/cyllimits}
+\input{math/cylrefs}
+\end{document}

@@ -135,3 +135,7 @@ At P8 the [shape of the laboratory](math/phsedges.tex) can change the compactnes
 ### Q15.E
 
 At P7, the exact linearized Einstein equation and differential Bianchi identity put a [matter translation generator on a shell](math/flxshell.tex). This precludes relative locality to ordinary stress even with [only stress measurements in the central laboratory](math/flxreconstruction.tex). At P8 and P10 the [finite-region correction](math/flxlimit.tex) uses Huygens commutation. The [comparison field](math/flxcovariance.tex) preserves the entire ordered vacuum covariance but loses the generator property. For P11, a vector commutator norm does not establish independent operational control of either region. The argument presupposes a spacetime and a quantum matter theory.
+
+### Q16.A
+
+At P7 and P8, a [single reduced physical Hamiltonian](math/cylmodel.tex) couples two fields and determines the spectral variable that enters the chosen asymptotic radial metric. The auxiliary free time and the normalized physical time differ. At P10, [sensitivity of a return](math/cyldetuning.tex) and [finite reading ranges](math/cylbounds.tex) distinguish norm convergence from unbounded moment convergence. At P11, the observer's access to auxiliary local unitaries and to a resolved spectral function of total energy needs an operational model. P12 still requires an account of the gravitational and matter degrees of freedom beyond this symmetry sector.

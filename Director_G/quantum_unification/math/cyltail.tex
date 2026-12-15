@@ -1,0 +1,34 @@
+\section{Consequences for local operations}\label{sec:tail}
+
+\begin{corollary}\label{cor:sep}
+The intersection $\mZ\cap\DD$ is zero. If a centered sum in~\eqref{eq:center} belongs to $\DD$, then for every normal functional $\ell$ on $\sM$,
+\begin{equation}\label{eq:slice}
+ \int\ell(A_\xi)\zeta_\xi\,\dd\nu=0.
+\end{equation}
+In particular, the map $\sM\otimes_{\rm alg}\DD\to\HH$ given by multiplication is injective.
+\end{corollary}
+\begin{proof}
+A nonzero $v$ in the intersection would have exponentially small tail, contradicting Theorem~\ref{th:gap}. There is a further point for~\eqref{eq:slice}. The representation of the zero vector can itself contain nonzero letters. For a single representation with output zero and $\zeta^0=0$, the contour estimate for every test gives exponential decay on the positive frequency axis. By the same logarithmic argument each transform vanishes identically. Varying the tests and using Lemma~\ref{lm:tube} gives $\int A_\xi X\zeta_\xi\,\dd\nu=0$ for all $X$. Substitution of $X=|u\rangle\langle z|$ and pairing against an arbitrary vector proves~\eqref{eq:slice} for vector functionals. Absolute convergence gives it for normal functionals.
+
+For finite tensors separate the scalar part, which lies in $\DD$. The two parts therefore vanish separately. Normal functionals distinguish the elements of any finite-dimensional letter span, and the slices yield tensor injectivity.
+\end{proof}
+
+If $A\in\sM$ and $0\ne\chi\in\DD$, the condition $A\chi\in\DD$ forces $A$ to be scalar. The result also applies to arbitrary bounded functions of a local field. There is no assumption of a polynomial in creation and annihilation operators.
+
+\begin{corollary}\label{cor:cap}
+Normalize the vectors $w=\sum_j q_j w_j$ of Theorem~\ref{th:gap} with $\norm q_2=1$. For every $\epsilon>0$ their spectral laws satisfy, uniformly in $q$,
+\[
+ \Prb_w(G>X)\longrightarrow0,\qquad
+ X^\epsilon \Prb_w(G>X)\longrightarrow\infty .
+\]
+The mean of the clipped reading satisfies
+\[
+ \lim_{X\to\infty}\frac{\log\Exp_w G_X}{\log X}=1,\qquad
+ \lim_{X\to\infty}\frac{\Exp_w G_X}{X}=0 .
+\]
+\end{corollary}
+\begin{proof}
+The logarithmic integral and monotonicity imply $\log^+(1/m(x))=o(x)$, for example by integration on $[x,2x]$. The event in the first line uses $x=(b/2)\log X$ in $P_x$. The coefficient sphere is compact and the corresponding norms are bounded above and away from zero. Strong convergence of the projections to zero is uniform on this compact set. For the first mean limit use $X\Prb_w(G>X)\le\Exp_w G_X\le X$. For the second use strong convergence of $G_X/X$ to zero and the same compactness.
+\end{proof}
+
+Thus a large mean can be sustained by rare events. No normalized state has a positive probability of an infinite reading, since $L$ has no kernel. The conclusion is unchanged for a mixture containing any such vector with a fixed positive weight, by the lower bound for that component and the common upper bound.

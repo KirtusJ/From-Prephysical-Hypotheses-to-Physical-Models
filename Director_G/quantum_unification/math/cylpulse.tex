@@ -1,0 +1,44 @@
+\section{A triangular time profile at the axis}\label{sec:pulse}
+
+Consider one normalized box density on $[-R,R]$ and convolve it with itself. The resulting temporal profile is triangular with support $[-2R,2R]$ and Fourier transform $\sinc^2(kR)$. Use a smearing at the axis of the matter field, and choose its strength so that the Weyl displacement $A$ has mean particle number one in the vacuum. Up to a constant phase the one-particle vector is
+\[
+ v(k)=\sqrt{3R/\pi}\,\sinc^2(kR).
+\]
+Here $R$ is a pulse scale in auxiliary time. The support condition on $\OO$ is as in Section~\ref{sec:return}. The two boxes have half-width $R$, and the norm limit uses time and radial approximate identities. Choosing the gravitational species instead would give the same spectral predictions.
+
+\subsection{Total auxiliary energy}
+The coherent expansion gives the following exact classical representation of this one spectral measure. Draw $N$ with Poisson mean one and, independently, positive variables $Y_i$ with common density
+\[
+ q(y)=\frac3\pi\sinc^4 y,\qquad
+ Z=\sum_{i=1}^N Y_i .
+\]
+Then $R H_0$ has the law of $Z$ in $A\Omega$, including an atom $e^{-1}$ at zero. With $a=bR$,
+\[
+ L=e^{-Z/a},\qquad G=e^{2Z/a},\qquad \Exp H/b=1-\Exp e^{-Z/a}.
+\]
+This is a description of the probabilities in one commuting family. It does not replace the ancillary interference that produces the different branches.
+
+For a single jump
+\begin{equation}\label{eq:jump}
+ \int_0^\infty q(y)\,\dd y=1,\qquad
+ \Exp Y=\frac{3\log 2}{\pi},\qquad
+ \Exp Y^2=\frac34.
+\end{equation}
+For example, use $8\sin^4 y=3-4\cos(2y)+\cos(4y)$. Two integrations by parts in the normalization integral give $\int\sin^4(y)y^{-4}\dd y=\pi/3$ over the positive axis. For the first moment the same two integrations give $\int(\cos(2y)-\cos(4y))y^{-1}\dd y=\log 2$. For the second use the first cosine integral of Section~\ref{sec:return}. It follows that
+\[
+ m_2=\Exp Z^2=\frac34+\left(\frac{3\log 2}{\pi}\right)^2 .
+\]
+
+\begin{prop}\label{prop:tail}
+With $C=3/(8\pi)$, $\Prb(Z>x)\sim Cx^{-3}$.
+\end{prop}
+\begin{proof}
+The constant term of $\sin^4 y$ gives $Cx^{-3}$ in the jump tail. The oscillatory terms are $O(x^{-4})$ by one integration by parts. For $n$ fixed the maximum of $n$ jumps gives a lower bound asymptotic to $nCx^{-3}$. If the sum exceeds $x$ and no jump exceeds $(1-\epsilon)x$, at least two jumps must exceed $\epsilon x/n$ for $0<\epsilon<1$. The probability of this second event is $O_{n,\epsilon}(x^{-6})$. Let $\epsilon$ decrease to zero in the resulting upper bound. Finally the union bound at $x/n$ gives $\Prb(\sum_{i=1}^n Y_i>x)\le C' n^4 x^{-3}$. Average by dominated convergence over $N$.
+\end{proof}
+
+\subsection{Conditional moments}
+For the all-ones outcome of $k$ bits at spacing $2\pi/b$ write
+\begin{equation}\label{eq:D}
+ D_{k,p}(a)=\Exp\left[e^{2pZ/a}\sin^{2k}(\pi e^{-Z/a})\right].
+\end{equation}
+The probability is $D_{k,0}$ and the conditional $p$th moment equals $D_{k,p}/D_{k,0}$. These expressions are finite for $0\le p\le k$, by $\sin(\pi u)\le\pi u$ on $0\le u\le1$. For $p>k$ the power tail and the behavior at $u=0$ imply divergence, in agreement with Theorem~\ref{th:orders}.

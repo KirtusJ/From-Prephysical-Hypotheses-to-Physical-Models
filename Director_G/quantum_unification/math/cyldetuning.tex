@@ -1,0 +1,55 @@
+\section{Calibration error and finite dynamic range}\label{sec:detuning}
+
+Keep the incident order-one state $\chi$ and the operator $S$ of~\eqref{eq:return} fixed. Replace $\tau$ by $\theta\in(0,\pi)$ and the common rotation parameter $r$ by $r'>0$. We use the same erroneous value on both local operations. Set $\rho=r'/r$ and $\Delta=(\theta-\tau,\rho-1)$, with Euclidean length $d=\norm\Delta$. After discarding a scalar phase the output is
+\[
+ \chi_\Delta=c_{r'}^{-2} C_{r'}^* e^{i\theta L} B_{r'}\chi .
+\]
+Both $\chi_\Delta$ and $\chi$ are unit vectors.
+
+\begin{theorem}\label{th:error}
+For every parameter pair in the stated range other than $(\tau,r)$ $\chi_\Delta$ has order zero. Nevertheless $1-|\inner{\chi}{\chi_\Delta}|^2$ is bounded above and below by positive multiples of $d^2$ for small $d$. For fixed $\alpha>0$ let $X=d^{-\alpha}$. Uniformly in the direction of $\Delta$,
+\begin{align}
+ \Exp_{\chi_\Delta}G_X&\longrightarrow M_1(\chi) &&(0<\alpha\le2),\\
+ \frac{\log\Exp_{\chi_\Delta}G_X}{\log(1/d)}
+     &\longrightarrow \alpha-2 &&(\alpha>2).
+\end{align}
+\end{theorem}
+\begin{proof}
+The residual before the last local inverse is
+\begin{align}
+ v_\Delta&=(e^{i\theta L}B_{r'}-C_{r'})\chi
+         =-e^{i\theta L/2}D_{\theta,\rho}(L)\chi,\\
+ D_{\theta,\rho}(x)&=\cos(\theta x/2)
+              -\rho\sin(\theta x/2)\cot(\tau x/2).
+\end{align}
+The scalar function has a removable singularity at zero. In particular $v_\Delta\in\DD_1$. If it vanishes, the continuous spectral component of $\chi$ implies that $D_{\theta,\rho}$ is identically zero. This would give $\cot(\theta x/2)=\rho\cot(\tau x/2)$ near zero. Comparing the pole and linear terms implies $\tau=\rho\theta$ and $\theta=\rho\tau$, hence $\theta=\tau$ and $\rho=1$. For nonzero residual the nonscalar local factor in
+\[
+ \chi_\Delta-\chi=c_{r'}^{-2} C_{r'}^* v_\Delta
+\]
+takes it outside $\DD$. The full output has the same order-zero obstruction, since $\chi\in\DD$.
+
+For small $d$ the norm expansion is
+\begin{equation}\label{eq:jet}
+ \chi_\Delta=\chi+d\,V(q)+O(d^2),\qquad q=\Delta/d ,
+\end{equation}
+with uniform remainder, by the bounded spectral functions and smooth dependence of the bounded local unitaries on the parameter. At the tuned point, derivatives of the prefactors multiplying $D$ contribute zero. The two functions from differentiating $D$ are
+\[
+ -\frac{x}{2\sin(\tau x/2)},\qquad -\cos(\tau x/2).
+\]
+Their ratio $x/\sin(\tau x)$ is nonconstant. The quotient is extended by continuity at zero. The resulting two vectors before $C_r^*$ are complex-linearly independent members of $\DD_1$ by the continuous part of the spectral measure. Applying $C_r^*$ gives vectors independent modulo $\DD$ by Corollary~\ref{cor:sep}. Each is a centered sum plus an element of $\DD$. Thus no unit direction gives $V(q)$ proportional to $\chi$. Projecting~\eqref{eq:jet} onto $\chi^\perp$ and using compactness gives the two-sided infidelity bound.
+
+Write $D_X=G_X^{1/2}$, so $\norm{D_X}\le\sqrt X$. We have $D_X\chi\to L^{-1}\chi$. Also $D_X/\sqrt X\to0$ strongly and uniformly on compact sets of vectors. If $\alpha\le2$, $d\sqrt X\le1$ for small $d$. These facts applied to~\eqref{eq:jet} give convergence even at equality.
+
+If $\alpha>2$, the upper bound $\norm{D_X\chi_\Delta}\le O(1)+O(d\sqrt X)$ suffices for the upper logarithmic limit. For the lower bound let $P=\Id_{(X,\infty)}(G)$. By Theorem~\ref{th:gap}, uniformly on the unit directions,
+\[
+ \norm{P V(q)}\ge X^{-o(1)} .
+\]
+Since $\norm{P\chi}\le X^{-1/2}\norm{L^{-1}\chi}$, we find
+\[
+ \norm{D_X\chi_\Delta}\ \ge\
+ \sqrt X\left(d\,X^{-o(1)}-O(d^2)-O(X^{-1/2})\right).
+\]
+The first term in parentheses dominates both errors. Squaring proves the claimed limit.
+\end{proof}
+
+The scale $d^{-2}$ is for a cap on $G$ and for this two-parameter family. It does not describe independent noise on every pulse. The cap dependence concerns the mean. For example, the probability of exceeding the moving cap goes to zero for every $\alpha>0$ by norm convergence to the fixed input and absence of an atom at $L=0$.

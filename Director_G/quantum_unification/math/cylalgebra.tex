@@ -1,0 +1,55 @@
+\section{Limits of finite operations}\label{sec:algebra}
+
+An arbitrarily small change in a vector need not preserve a metric moment. There is a related distinction between the time algebra and its norm closure.
+
+\begin{theorem}\label{th:closure}
+For any $t\ne0$, $C^*(\sM,\alpha_t(\sM))$ contains $U_t$ and its weak closure is $\sB(\HH)$. If $b|t|<2\pi$, this $C^*$-algebra contains $L$ and nonscalar unitaries mapping $\Omega$ to nonvacuum vectors in $\DD_\infty$.
+\end{theorem}
+\begin{proof}
+Let $V_j=W(jf)$ for one nonzero local Weyl parameter $f$. Set $T=e^{-\omega/(2b)}$ on $\hh$ for this proof only, and $S=T^2$. Then $L^{1/2}=\Gamma(T)$ in the second-quantization notation. For $q=T(I+S)^{-1}h$,
+\begin{equation}\label{eq:weyl}
+ \Gamma(T)W(h)\Gamma(T)
+ = e^{-\inner h{(I-S)(I+S)^{-1}h}/2} W(q)\Gamma(S) W(q).
+\end{equation}
+Indeed both sides send $\mathfrak e(v)$ to a multiple of $\mathfrak e(Th+Sv)$. The linear terms in the exponent agree since $(I+S)q=Th$. The two displacements on the right supply the constant $-\inner q{(I+S)q}$, giving the equality after the indicated prefactor. In particular
+\[
+ \norm{L^{1/2}V_j V_k^*L^{1/2}}\le e^{-\gamma(j-k)^2},
+ \qquad \gamma=\tfrac12\inner f{(I-S)(I+S)^{-1}f}>0 .
+\]
+The strict sign follows from $\omega>0$ almost everywhere. The operator $T$ need not be a strict contraction in norm.
+
+Apply the bound to the block matrix of $D D^*$ where $D v=(L^{1/2}V_jv)_{j=1}^n$. The row and column sums of block norms are bounded by $C=\sum_{\ell\in\mathbb Z} e^{-\gamma\ell^2}$. The Schur estimate, or $2ab\le a^2+b^2$ on each pair, gives
+\[
+ \left\|\frac1n\sum_{j=1}^n V_j^* L V_j\right\|\le C/n.
+\]
+Writing $U_t-I=L^{1/2}F(L)L^{1/2}$ with $\norm{F(L)}\le b|t|$ therefore yields
+\[
+ \left\|\frac1n\sum_{j=1}^n V_j^*\alpha_t(V_j)-U_{-t}\right\|
+    \le b|t|C/n,
+\]
+by the same column operator $D$. The adjoint gives $U_t$. This convergence concerns an average. The individual conjugates of $L$ all have norm one.
+
+The eigenvalue $u_t(1)$ of $U_t$ has exactly the vacuum eigenspace, even when several points in the continuous spectrum give the same phase. Thus every operator commuting with $\sM$ and $\alpha_t(\sM)$ maps the vacuum into its span. By cyclicity for $\sM$ it is scalar. This proves the weak closure statement. For $b|t|<2\pi$ the phase map is one-to-one on $[0,1]$ and continuous functional calculus recovers $L$.
+
+Finally take $A=A^*\in\sM$ nonscalar and $g(x)=e^{-1/x}$ for $x>0$, $g(0)=0$. The unitaries
+\[
+ V(u)=\exp\!\big(iu\,g(L)A g(L)\big)
+\]
+belong to the asserted norm closure. The difference $(V(u)-I)\Omega$ belongs to $\ran g(L)$ by factoring the leftmost $g(L)$ out of the norm convergent series. This range lies in $\DD_\infty$. The derivative at zero has a nonzero component orthogonal to $\Omega$ since $g(L)$ is injective and $A\Omega$ is not a vacuum multiple. This gives the desired vectors for small nonzero $u$.
+\end{proof}
+
+\subsection{Complete lists converging to a unitary channel}
+The distinction persists for complete lists. For any bounded self-adjoint $X$ in this norm closure, approximate $X$ in norm by finite self-adjoint sums $X_n=\sum_\ell b_\ell V_\ell$ with real coefficients and unitary words in the two copies. This is possible since a self-adjoint contraction $B$ is the real part of the unitary $B+i\sqrt{1-B^2}$ within its own copy. Expand each letter and absorb scalar phases into the words.
+
+On an ancillary two-dimensional space use
+\[
+ J(V)=\begin{pmatrix}0&V\\ V^*&0\end{pmatrix},\qquad
+ J(V)^2=I,\qquad
+ \sum_\ell b_\ell J(V_\ell)=
+ \begin{pmatrix}0&X_n\\ X_n&0\end{pmatrix}.
+\]
+Every exponential of $i sJ(V)$ is exactly $\cos(s)I+i\sin(s)J(V)$, hence a unitary matrix over the finite time algebra. The bounded product formula approximates the exponential of $i$ times the sum in norm. For example, one step of size $1/M$ has an $O_n(M^{-2})$ error by the exponential series, and telescoping costs at most $M$ such errors. Choose $M$ separately for each $n$ to send the total error to zero.
+
+On the $+1$ eigenvector of the ancillary exchange matrix, the target exponential acts by $e^{iX_n}$. Reading the ancilla in the exchange basis therefore gives complete two-element lists converging in operator norm to $(e^{iX},0)$. This also gives convergence of the corresponding channels on density matrices uniformly in trace norm, including an arbitrary spectator, by expanding the two products and using the operator norm bounds.
+
+Apply this to $X=u g(L)A g(L)$ above. Every sufficiently close list is nonscalar and has divergent unconditioned first moment on the vacuum. Its limiting channel has every moment finite on the same input. In particular the two iterated limits of the unconditioned clipped mean, first removing the cap or first passing to the limiting channel, differ. The construction uses the algebraic allowance of repeated visits in either order. It makes no claim of a causal implementation with only two chronologically scheduled pulses.

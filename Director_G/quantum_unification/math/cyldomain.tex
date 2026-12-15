@@ -1,0 +1,41 @@
+\section{Operations and energy domains}\label{sec:domain}
+
+The inner product is linear in its second entry. For the exponential vectors $\mathfrak e(v)=\bigoplus_{n\ge0}v^{\otimes n}/\sqrt{n!}$ our convention is
+\[
+ W(f)\mathfrak e(v)=e^{-\norm f^2/2-\inner f v}\mathfrak e(v+f).
+\]
+Thus $W(f)=\exp(a^*(f)-a(f))$, with $a$ antilinear. We use the regular Fock representation of the Weyl relations~\cite{CCR}. Write $\Phi(f)=a^*(f)+a(f)$ so that $\exp(i\Phi(f))=W(if)$.
+
+For real smooth radial tests $h_a(T,r)$, compactly supported and regular at the axis, use
+\begin{equation}\label{eq:hankel}
+ f_{h,a}(k)=\frac{1}{\sqrt2}\int_{\RR}\dd T\int_0^\infty r\,\dd r\,
+      h_a(T,r)e^{ikT}J_0(kr).
+\end{equation}
+This is the field normalization of~\cite{BGV} with the radial measure included in the smearing. Take a nonempty bounded open set $\OO$ of the auxiliary radial spacetime and the von Neumann algebra
+\[
+ \sM=\{W(if_h):\supp h\subset\OO\}'' .
+\]
+Both labels can be used independently. Smearings on a time surface and the particular axis smearings below can be included when they are limits in one-particle norm of such tests. Strong continuity then puts their Weyls in $\sM$. For time-surface tests supported on radial intervals away from the axis, temporal approximate identities in~\eqref{eq:hankel} give this inclusion by rapid decay of the spatial transform.
+
+The field commutator used for locality is the radial restriction of the massless free commutator on the auxiliary plane. Indeed the angular average of a plane wave is $J_0(kr)$ and the radial one-particle measure is proportional to $k\,\dd k/k$. The commutator vanishes when all pairs of points are spacelike, in particular when the radial separation exceeds the absolute difference of the auxiliary times. This also follows from the radial wave equation and finite propagation speed. The Weyl relations pass the commutation to bounded algebras.
+
+\subsection{The input domain}
+Define
+\begin{equation}\label{eq:domain}
+ \DD_p=\ran L^p=\dom e^{pH_0/b},\qquad
+ \DD=\bigcup_{p>0}\DD_p,\qquad
+ \DD_\infty=\bigcap_{p>0}\DD_p .
+\end{equation}
+The union is a linear space. Bounded functions of $L$ preserve each domain. If a bounded function $f$ satisfies $f(x)=O(x)$ at zero, $f(L)$ maps all vectors to $\DD_1$. A finite $p$th moment of $G$ means a quadratic form is finite. It requires membership in $\DD_p$, whereas the operator $G^p$ itself is defined on $\DD_{2p}$.
+
+Write $\om_0(A)=\inner{\Omega}{A\Omega}$ and $\Mo=\ker(\om_0|_{\sM})$. The direct sum $\sM=\CC I\oplus\Mo$ is stable under adjoints. Centering is a linear convention. It does not impose any independence condition on the vacuum.
+
+\subsection{The time algebra}
+Put $U_t=e^{-ibt L}$. Up to a scalar this is $e^{itH}$. For a finite set $\TT\subset\RR$ define
+\[
+ \alpha_t(A)=U_t A U_{-t},\qquad
+ \sA_{\TT}=\operatorname{alg}\{\alpha_t(A):t\in\TT,\ A\in\sM\}.
+\]
+The algebra is unital for nonempty $\TT$, closed under adjoints, and only finite sums and products are allowed. We will say explicitly when taking an operator topology closure. All the operations in one letter may already belong to a von Neumann algebra. Finiteness refers to the number of physical-time letters. Chronological products of bounded impulsive operations in the interaction picture are included. The algebra also allows sums and orders without an assumed experimental implementation.
+
+For a normalized input $\chi$, the probability of outcome $i$ of a complete list is $\norm{K_i\chi}^2$. Its conditional vector is $K_i\chi/\norm{K_i\chi}$ when the probability is positive. Grouping several indices in a reported outcome takes a positive mixture. Thus a divergent unnormalized moment of any one branch survives grouping and forgetting outcomes. This statement assumes the usual instrument and probability rules.

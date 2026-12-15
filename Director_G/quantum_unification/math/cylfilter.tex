@@ -1,0 +1,23 @@
+\section{A finite instrument on the vacuum}\label{sec:filter}
+
+The sharp upper order in Theorem~\ref{th:orders} can be obtained with the vacuum as input. Choose a local nonscalar unitary $A$, a time step $t>0$ and $k$ ancillary bits in the uniform superposition. For a string of Hamming weight $j$ apply $A$ once at time $jt$ and include the known scalar phase $e^{-ibjt}$. This is a controlled operation at each time on the corresponding orthogonal record subspaces. After undoing the initial Hadamard transformations, read every bit. With a common final free factor removed the outcome $s\in\{0,1\}^k$ has operator
+\[
+ K_s=2^{-k}\sum_{z\in\{0,1\}^k}(-1)^{s\cdot z}
+             e^{-ibt|z|}\alpha_{|z|t}(A).
+\]
+Orthogonality of the sign table gives $\sum_s K_s^*K_s=I$ on every input, with no condition on the state law. The individual state vectors on the vacuum factor as
+\begin{equation}\label{eq:filter}
+ K_s\Omega=
+ \left(\frac{1-U_t}{2}\right)^{|s|}
+ \left(\frac{1+U_t}{2}\right)^{k-|s|}A\Omega .
+\end{equation}
+For $j=|s|$ the squared spectral multiplier is
+\[
+ \sin^{2j}(btL/2)\cos^{2(k-j)}(btL/2).
+\]
+Near $L=0$ the vector multiplier has a zero of order $j$, with nonzero leading coefficient. Thus the order of $K_s\Omega$ is exactly $j$ by local separation after cancellation of $L^j$. In particular all the outcomes have positive probability. The state for $k=0$ is simply $A\Omega$.
+
+We use $bt=2\pi$ below. This choice eliminates the vacuum component in every outcome with $j>0$, and leaves the full unconditioned $L$ distribution unchanged. The identity follows both from the binomial sum and from forgetting the path labels. The states in~\eqref{eq:filter} are obtained by ordinary operations at $k+1$ times. No control conditional on the value of $H_0$ is assumed.
+
+\subsection{Calibration of the selected outcome}
+The zeros at $L=0$ are exact coherent cancellations. For example, a constant phase error $\varphi$ per time step replaces $U_t$ in~\eqref{eq:filter} by $e^{i\varphi}U_t$. If $\varphi\notin 2\pi\mathbb Z$, the all-ones branch has nonzero leading multiplier at zero, hence order zero. At fixed cap every reading is nevertheless continuous in $\varphi$. Keeping the timing and phase errors distinct is necessary because a timing error that is compensated by the corresponding scalar phase can leave the order unchanged.

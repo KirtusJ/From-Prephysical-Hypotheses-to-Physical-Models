@@ -1,0 +1,36 @@
+\section{Asymptotics of the selected readings}\label{sec:distribution}
+
+\subsection{Large pulse scale}
+For a one-bit selection,
+\begin{equation}\label{eq:one}
+ a^2 D_{1,p}(a)\longrightarrow \pi^2m_2\quad (0\le p\le1),\qquad
+ \frac{D_{1,1}(a)}{D_{1,0}(a)}-1
+ \sim\frac{6C}{m_2}\frac{\log a}{a}.
+\end{equation}
+Indeed $e^{2p x}\sin^2(\pi e^{-x})$ is bounded on the positive axis and is asymptotic to $\pi^2 x^2$ at zero. It is therefore bounded by a constant times $x^2$. Apply dominated convergence with $x=Z/a$. For the difference between the two endpoint integrands the expansion at zero is $2\pi^2 x^3+O(x^4)$. Proposition~\ref{prop:tail} gives
+\[
+ \Exp[Z^3\Id_{Z\le a}]\sim 3C\log a,\qquad
+ \Exp[Z^4\Id_{Z\le a}]=O(a)
+\]
+by integration of the tail. The contribution from $Z>a$ is $O(a^{-3})$. Substitution proves~\eqref{eq:one}.
+
+For the two-bit selection the leading contribution instead comes from $Z$ of order $a$. Define
+\[
+ A_{2,p}=3C\int_0^\infty
+    \frac{e^{2px}\sin^4(\pi e^{-x})}{x^4}\,\dd x .
+\]
+Then for $0\le p\le2$,
+\begin{equation}\label{eq:two}
+ a^3D_{2,p}(a)\longrightarrow A_{2,p}.
+\end{equation}
+On every compact subinterval of $(0,\infty)$ the measures $a^3\Prb(Z/a\in\dd x)$ converge against continuous compactly supported functions to $3Cx^{-4}\dd x$ by convergence of their tails. Near zero the integrand before multiplying by the limiting density is bounded by a constant times $x^4$. The truncated fourth-moment estimate bounds the scaled contribution from $0<Z\le\delta a$ by $O(\delta)$ for large $a$. Above $Z=Ma$ boundedness gives $O(M^{-3})$. This proves the passage to the full integral, also for $p=2$.
+
+In particular the conditional mean for two bits tends to $A_{2,1}/A_{2,0}$, strictly greater than one. In this limit the unconditioned physical energy tends to zero by dominated convergence. A rare conditioned subset therefore has a nonvanishing metric excess. The integral argument extends to any fixed $k\ge2$ on replacing $\sin^4$ by $\sin^{2k}$ and using boundedness at infinity for $p\le k$.
+
+\subsection{Small pulse scale}
+Off its atom the law of $Z$ has density $f=e^{-1}\sum_{n\ge1}q^{*n}/n!$. It is bounded, since $\norm{q^{*n}}_\infty\le\norm q_\infty$, and $f(0+)=3/(\pi e)$ because the higher convolutions vanish there. For $k\ge1$ the atom contributes zero to~\eqref{eq:D}. If $0\le p<k$, substitution $Z=ax$ and dominated convergence give
+\[
+ \frac{D_{k,p}(a)}{a}\longrightarrow
+ B_{k,p}=\frac{3}{\pi e}\int_0^\infty e^{2px}\sin^{2k}(\pi e^{-x})\,\dd x .
+\]
+At $p=k$ the unscaled integrand tends to $\pi^{2k}$ for each fixed $Z>0$, bounded by the same constant. Thus $D_{k,k}\to(1-e^{-1})\pi^{2k}$. The distinction between the two endpoints affects both the success probability and the conditional moments. For instance, the one-bit mean grows like $1/a$ while the two-bit mean has a finite limit at this end.

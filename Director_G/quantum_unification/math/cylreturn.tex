@@ -1,0 +1,51 @@
+\section{Return at two times and selection at more times}\label{sec:return}
+
+\subsection{A complete two-time operation}
+Take $k=1$ in Theorem~\ref{th:ground}. Denote the dimensionless delay by $\tau$ and put $U=e^{i\tau L}=U_{-\tau/b}$. Define
+\[
+ B_r=-\tfrac12(I+i r S),\qquad C_r=B_r+I,\qquad
+ c_r=\tfrac12\sqrt{1+r^2}.
+\]
+Both $B_r/c_r$ and $C_r/c_r$ are local unitaries. The scalar identity $(e^{ix}-1)^{-1}=-(1+i\cot(x/2))/2$ on $0<x<\pi$ and the ground equation give
+\begin{equation}\label{eq:return}
+ (U-I)^{-1}\chi=B_r\chi,\qquad
+ U B_r\chi=C_r\chi .
+\end{equation}
+The inverse is used on its domain, which contains $\chi\in\DD_1$. Act first by $B_r/c_r$, evolve for time $\tau/b$ and act by $C_r^*/c_r$. Apart from the common scalar from free evolution the final vector is exactly $\chi$. Between the operations it has no finite positive moment, since the first unitary is nonscalar and free evolution preserves the spectral law of $G$.
+
+In the interaction picture the operation is $U^*C_r^*U B_r/c_r^2$. This element of the two-time algebra is nonscalar by its nonzero length-two tensor. It forms a complete one-element list. With Theorem~\ref{th:initial} this gives the sharp input threshold for two times. It says nothing about preparing the particular incident state by bounded local means from the vacuum.
+
+\subsection{Size of the incident moment}
+An explicit choice near the axis gives a scale for this example. Let $D>0$ and choose the two functions proportional to $is\sinc^3(Ds)$ and $-s^2\sinc^3(Ds)$ in one species. These are first and second temporal derivatives, up to real signs, of the time convolution of three normalized boxes on $[-D,D]$ smeared at the axis. Choose $\OO$ to contain a small neighborhood of the corresponding time segment. A translation to another interior time is immaterial. Temporal smoothing and a nonnegative radial approximate identity give smooth tests converging in one-particle norm, by dominated convergence and $|J_0|\le1$. Both infrared conditions hold.
+
+Rescale the pair to canonical commutator and equal vacuum variances. Its symmetrized cross covariance is zero. The common variance is $d_0/2$, where
+\[
+ d_0=\frac{\sqrt{I_2 I_4}}{I_3},\qquad
+ I_j=\int_0^\infty x^j\sinc^6 x\,\dd x.
+\]
+Indeed the ratio of the product of the two norms to the absolute imaginary pairing is $d_0$. For clarity, using $32\sin^6 x=10-15\cos(2x)+6\cos(4x)-\cos(6x)$ gives
+\[
+ I_2=\frac{\pi}{8},\qquad I_3=\frac{24\log 2-9\log 3}{16},
+ \qquad I_4=\frac{3\pi}{16}.
+\]
+For $I_2,I_3$ integrate by parts twice to reduce to $\int(1-\cos ax)x^{-2}\dd x=\pi a/2$ and $\int(\cos ax-\cos bx)x^{-1}\dd x=\log(b/a)$ over the positive axis, for $a,b>0$. These follow by exponential damping followed by removal of the damping. Direct use of the first integral gives $I_4$.
+
+Equation~\eqref{eq:projector} and the vacuum Weyl characteristic function give $\om_0(P_0)=2/(1+d_0)$. Thus $w_0=\om_0(S)=(3-d_0)/(1+d_0)>0$. The vacuum trial vector gives $r\le c_0/w_0$. Since $z\cot z$ decreases on $(0,\pi/2)$, $T(E)\ge c_0 e^{E/b}$ when $k=1$. Taking norms in the ground equation yields
+\begin{equation}\label{eq:groundbound}
+ 1<M_1(\chi)\le (r/c_0)^2\le w_0^{-2}<1.325 .
+\end{equation}
+The strict lower inequality uses the absence of a nonvacuum eigenvector at energy zero. The upper estimate uses only the vacuum trial state.
+
+\subsection{A selected outcome at any attained integer order}
+The threshold in Theorem~\ref{th:initial} for a single nonscalar operation is sharp for all $m\ge2$. Take $k=m-1$ in Theorem~\ref{th:ground} and define polynomials
+\[
+ h(z)=i^k(z+1)^k=\sum_{j=0}^k h_j z^j,\qquad
+ p(z)=(z-1)^k=\sum_{j=0}^k p_j z^j .
+\]
+Then $h(U)\chi=p(U)rS\chi$. For a nonscalar local unitary $A$ form
+\[
+ K=\sum_{j=0}^k U^{-j} A U^j(h_j I-p_j rS).
+\]
+Its length-two term for $j=k$ is nonzero. In $K\chi$ replacing each leftmost $U^{-j}$ by $I$ gives zero. The differences contain a factor $L$, hence $K\chi\in\DD_1$. Adding a scalar multiple of the identity if necessary ensures a nonzero output and preserves membership in $\DD_1$.
+
+This finite sum can be realized up to a common scale as an outcome of a finite instrument. Expand into unitary histories $V_\ell$ with coefficients $a_\ell$. Prepare an ancillary superposition with probabilities $|a_\ell|/\sum |a_\ell|$, execute each history coherently with its coefficient phase, undo the preparation and read the ancilla. Projection onto the initial basis label gives the sum divided by $\sum |a_\ell|$. All histories use the same time grid. They act optionally by $S$ at zero and by $A$ at the indicated time. A common free factor is irrelevant to the moments. This construction alone does not establish simultaneous regularity of every outcome when $m>2$.

@@ -1,0 +1,623 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (11544 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x2969000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 265 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 34 timer periods; the timer took the processor back 34 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 52 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (11544 bytes, SHA-256 73c378f2560facd1c312b31503fd79c26c3dda74843349942237c86e4b272f02)
+Q16A 1 256 1 1 41354
+Q16A 1 256 1 2 39038
+Q16A 1 256 1 3 38278
+Q16A 1 256 1 4 37901
+Q16A 1 256 1 5 37676
+Q16A 1 256 1 6 37527
+Q16A 1 256 1 7 37420
+Q16A 1 256 1 8 37341
+Q16A 1 256 1 9 37279
+Q16A 1 256 1 10 37230
+Q16A 1 256 1 11 37189
+Q16A 1 256 1 12 37156
+Q16A 1 256 1 13 37127
+Q16A 1 256 1 14 37103
+Q16A 1 256 1 15 37082
+Q16A 1 256 1 16 37063
+Q16A 1 256 1 17 37047
+Q16A 1 256 1 18 37033
+Q16A 1 256 1 19 37020
+Q16A 1 256 1 20 37008
+Q16A 1 256 1 21 36998
+Q16A 1 256 1 22 36988
+Q16A 1 256 1 23 36979
+Q16A 1 256 1 24 36971
+Q16A 1 256 1 25 36964
+Q16A 1 256 1 26 36957
+Q16A 1 256 1 27 36951
+Q16A 1 256 1 28 36945
+Q16A 1 256 1 29 36940
+Q16A 1 256 1 30 36935
+Q16A 1 256 1 31 36930
+Q16A 1 256 1 32 36925
+Q16A 1 256 1 33 36921
+Q16A 1 256 1 34 36917
+Q16A 2 256 1 11415 7779
+Q16A 1 256 2 1 45943
+Q16A 1 256 2 2 41354
+Q16A 1 256 2 3 39806
+Q16A 1 256 2 4 39038
+Q16A 1 256 2 5 38581
+Q16A 1 256 2 6 38278
+Q16A 1 256 2 7 38062
+Q16A 1 256 2 8 37901
+Q16A 1 256 2 9 37776
+Q16A 1 256 2 10 37676
+Q16A 1 256 2 11 37595
+Q16A 1 256 2 12 37527
+Q16A 1 256 2 13 37469
+Q16A 1 256 2 14 37420
+Q16A 1 256 2 15 37378
+Q16A 1 256 2 16 37341
+Q16A 1 256 2 17 37308
+Q16A 1 256 2 18 37279
+Q16A 1 256 2 19 37253
+Q16A 1 256 2 20 37230
+Q16A 1 256 2 21 37208
+Q16A 1 256 2 22 37189
+Q16A 1 256 2 23 37172
+Q16A 1 256 2 24 37156
+Q16A 1 256 2 25 37141
+Q16A 1 256 2 26 37127
+Q16A 1 256 2 27 37115
+Q16A 1 256 2 28 37103
+Q16A 1 256 2 29 37092
+Q16A 1 256 2 30 37082
+Q16A 1 256 2 31 37072
+Q16A 1 256 2 32 37063
+Q16A 1 256 2 33 37055
+Q16A 1 256 2 34 37047
+Q16A 2 256 2 22030 15526
+Q16A 1 256 4 1 54057
+Q16A 1 256 4 2 45943
+Q16A 1 256 4 3 42903
+Q16A 1 256 4 4 41354
+Q16A 1 256 4 5 40424
+Q16A 1 256 4 6 39806
+Q16A 1 256 4 7 39367
+Q16A 1 256 4 8 39038
+Q16A 1 256 4 9 38784
+Q16A 1 256 4 10 38581
+Q16A 1 256 4 11 38415
+Q16A 1 256 4 12 38278
+Q16A 1 256 4 13 38161
+Q16A 1 256 4 14 38062
+Q16A 1 256 4 15 37976
+Q16A 1 256 4 16 37901
+Q16A 1 256 4 17 37835
+Q16A 1 256 4 18 37776
+Q16A 1 256 4 19 37723
+Q16A 1 256 4 20 37676
+Q16A 1 256 4 21 37633
+Q16A 1 256 4 22 37595
+Q16A 1 256 4 23 37559
+Q16A 1 256 4 24 37527
+Q16A 1 256 4 25 37497
+Q16A 1 256 4 26 37469
+Q16A 1 256 4 27 37444
+Q16A 1 256 4 28 37420
+Q16A 1 256 4 29 37398
+Q16A 1 256 4 30 37378
+Q16A 1 256 4 31 37359
+Q16A 1 256 4 32 37341
+Q16A 1 256 4 33 37324
+Q16A 1 256 4 34 37308
+Q16A 2 256 4 34949 26610
+Q16A 1 256 8 1 65390
+Q16A 1 256 8 2 54057
+Q16A 1 256 8 3 48840
+Q16A 1 256 8 4 45943
+Q16A 1 256 8 5 44132
+Q16A 1 256 8 6 42903
+Q16A 1 256 8 7 42019
+Q16A 1 256 8 8 41354
+Q16A 1 256 8 9 40837
+Q16A 1 256 8 10 40424
+Q16A 1 256 8 11 40087
+Q16A 1 256 8 12 39806
+Q16A 1 256 8 13 39570
+Q16A 1 256 8 14 39367
+Q16A 1 256 8 15 39192
+Q16A 1 256 8 16 39038
+Q16A 1 256 8 17 38904
+Q16A 1 256 8 18 38784
+Q16A 1 256 8 19 38677
+Q16A 1 256 8 20 38581
+Q16A 1 256 8 21 38494
+Q16A 1 256 8 22 38415
+Q16A 1 256 8 23 38343
+Q16A 1 256 8 24 38278
+Q16A 1 256 8 25 38217
+Q16A 1 256 8 26 38161
+Q16A 1 256 8 27 38110
+Q16A 1 256 8 28 38062
+Q16A 1 256 8 29 38018
+Q16A 1 256 8 30 37976
+Q16A 1 256 8 31 37937
+Q16A 1 256 8 32 37901
+Q16A 1 256 8 33 37867
+Q16A 1 256 8 34 37835
+Q16A 2 256 8 37529 29583
+Q16A 1 256 16 1 77142
+Q16A 1 256 16 2 65390
+Q16A 1 256 16 3 58487
+Q16A 1 256 16 4 54057
+Q16A 1 256 16 5 51023
+Q16A 1 256 16 6 48840
+Q16A 1 256 16 7 47206
+Q16A 1 256 16 8 45943
+Q16A 1 256 16 9 44943
+Q16A 1 256 16 10 44132
+Q16A 1 256 16 11 43463
+Q16A 1 256 16 12 42903
+Q16A 1 256 16 13 42428
+Q16A 1 256 16 14 42019
+Q16A 1 256 16 15 41665
+Q16A 1 256 16 16 41354
+Q16A 1 256 16 17 41081
+Q16A 1 256 16 18 40837
+Q16A 1 256 16 19 40620
+Q16A 1 256 16 20 40424
+Q16A 1 256 16 21 40248
+Q16A 1 256 16 22 40087
+Q16A 1 256 16 23 39941
+Q16A 1 256 16 24 39806
+Q16A 1 256 16 25 39683
+Q16A 1 256 16 26 39570
+Q16A 1 256 16 27 39464
+Q16A 1 256 16 28 39367
+Q16A 1 256 16 29 39276
+Q16A 1 256 16 30 39192
+Q16A 1 256 16 31 39112
+Q16A 1 256 16 32 39038
+Q16A 1 256 16 33 38969
+Q16A 1 256 16 34 38904
+Q16A 2 256 16 24805 16234
+Q16A 1 256 32 1 86461
+Q16A 1 256 32 2 77142
+Q16A 1 256 32 3 70416
+Q16A 1 256 32 4 65390
+Q16A 1 256 32 5 61526
+Q16A 1 256 32 6 58487
+Q16A 1 256 32 7 56048
+Q16A 1 256 32 8 54057
+Q16A 1 256 32 9 52407
+Q16A 1 256 32 10 51023
+Q16A 1 256 32 11 49848
+Q16A 1 256 32 12 48840
+Q16A 1 256 32 13 47967
+Q16A 1 256 32 14 47206
+Q16A 1 256 32 15 46536
+Q16A 1 256 32 16 45943
+Q16A 1 256 32 17 45415
+Q16A 1 256 32 18 44943
+Q16A 1 256 32 19 44517
+Q16A 1 256 32 20 44132
+Q16A 1 256 32 21 43782
+Q16A 1 256 32 22 43463
+Q16A 1 256 32 23 43171
+Q16A 1 256 32 24 42903
+Q16A 1 256 32 25 42656
+Q16A 1 256 32 26 42428
+Q16A 1 256 32 27 42216
+Q16A 1 256 32 28 42019
+Q16A 1 256 32 29 41836
+Q16A 1 256 32 30 41665
+Q16A 1 256 32 31 41505
+Q16A 1 256 32 32 41354
+Q16A 1 256 32 33 41213
+Q16A 1 256 32 34 41081
+Q16A 2 256 32 10767 4240
+Q16A 1 256 64 1 92553
+Q16A 1 256 64 2 86461
+Q16A 1 256 64 3 81400
+Q16A 1 256 64 4 77142
+Q16A 1 256 64 5 73522
+Q16A 1 256 64 6 70416
+Q16A 1 256 64 7 67730
+Q16A 1 256 64 8 65390
+Q16A 1 256 64 9 63337
+Q16A 1 256 64 10 61526
+Q16A 1 256 64 11 59920
+Q16A 1 256 64 12 58487
+Q16A 1 256 64 13 57203
+Q16A 1 256 64 14 56048
+Q16A 1 256 64 15 55004
+Q16A 1 256 64 16 54057
+Q16A 1 256 64 17 53195
+Q16A 1 256 64 18 52407
+Q16A 1 256 64 19 51686
+Q16A 1 256 64 20 51023
+Q16A 1 256 64 21 50412
+Q16A 1 256 64 22 49848
+Q16A 1 256 64 23 49325
+Q16A 1 256 64 24 48840
+Q16A 1 256 64 25 48388
+Q16A 1 256 64 26 47967
+Q16A 1 256 64 27 47574
+Q16A 1 256 64 28 47206
+Q16A 1 256 64 29 46860
+Q16A 1 256 64 30 46536
+Q16A 1 256 64 31 46231
+Q16A 1 256 64 32 45943
+Q16A 1 256 64 33 45672
+Q16A 1 256 64 34 45415
+Q16A 2 256 64 3551 636
+Q16A 1 512 1 1 41354
+Q16A 1 512 1 2 39038
+Q16A 1 512 1 3 38278
+Q16A 1 512 1 4 37901
+Q16A 1 512 1 5 37676
+Q16A 1 512 1 6 37527
+Q16A 1 512 1 7 37420
+Q16A 1 512 1 8 37341
+Q16A 1 512 1 9 37279
+Q16A 1 512 1 10 37230
+Q16A 1 512 1 11 37189
+Q16A 1 512 1 12 37156
+Q16A 1 512 1 13 37127
+Q16A 1 512 1 14 37103
+Q16A 1 512 1 15 37082
+Q16A 1 512 1 16 37063
+Q16A 1 512 1 17 37047
+Q16A 1 512 1 18 37033
+Q16A 1 512 1 19 37020
+Q16A 1 512 1 20 37008
+Q16A 1 512 1 21 36998
+Q16A 1 512 1 22 36988
+Q16A 1 512 1 23 36979
+Q16A 1 512 1 24 36971
+Q16A 1 512 1 25 36964
+Q16A 1 512 1 26 36957
+Q16A 1 512 1 27 36951
+Q16A 1 512 1 28 36945
+Q16A 1 512 1 29 36940
+Q16A 1 512 1 30 36935
+Q16A 1 512 1 31 36930
+Q16A 1 512 1 32 36925
+Q16A 1 512 1 33 36921
+Q16A 1 512 1 34 36917
+Q16A 2 512 1 11415 7779
+Q16A 1 512 2 1 45943
+Q16A 1 512 2 2 41354
+Q16A 1 512 2 3 39806
+Q16A 1 512 2 4 39038
+Q16A 1 512 2 5 38581
+Q16A 1 512 2 6 38278
+Q16A 1 512 2 7 38062
+Q16A 1 512 2 8 37901
+Q16A 1 512 2 9 37776
+Q16A 1 512 2 10 37676
+Q16A 1 512 2 11 37595
+Q16A 1 512 2 12 37527
+Q16A 1 512 2 13 37469
+Q16A 1 512 2 14 37420
+Q16A 1 512 2 15 37378
+Q16A 1 512 2 16 37341
+Q16A 1 512 2 17 37308
+Q16A 1 512 2 18 37279
+Q16A 1 512 2 19 37253
+Q16A 1 512 2 20 37230
+Q16A 1 512 2 21 37208
+Q16A 1 512 2 22 37189
+Q16A 1 512 2 23 37172
+Q16A 1 512 2 24 37156
+Q16A 1 512 2 25 37141
+Q16A 1 512 2 26 37127
+Q16A 1 512 2 27 37115
+Q16A 1 512 2 28 37103
+Q16A 1 512 2 29 37092
+Q16A 1 512 2 30 37082
+Q16A 1 512 2 31 37072
+Q16A 1 512 2 32 37063
+Q16A 1 512 2 33 37055
+Q16A 1 512 2 34 37047
+Q16A 2 512 2 22030 15526
+Q16A 1 512 4 1 54057
+Q16A 1 512 4 2 45943
+Q16A 1 512 4 3 42903
+Q16A 1 512 4 4 41354
+Q16A 1 512 4 5 40424
+Q16A 1 512 4 6 39806
+Q16A 1 512 4 7 39367
+Q16A 1 512 4 8 39038
+Q16A 1 512 4 9 38784
+Q16A 1 512 4 10 38581
+Q16A 1 512 4 11 38415
+Q16A 1 512 4 12 38278
+Q16A 1 512 4 13 38161
+Q16A 1 512 4 14 38062
+Q16A 1 512 4 15 37976
+Q16A 1 512 4 16 37901
+Q16A 1 512 4 17 37835
+Q16A 1 512 4 18 37776
+Q16A 1 512 4 19 37723
+Q16A 1 512 4 20 37676
+Q16A 1 512 4 21 37633
+Q16A 1 512 4 22 37595
+Q16A 1 512 4 23 37559
+Q16A 1 512 4 24 37527
+Q16A 1 512 4 25 37497
+Q16A 1 512 4 26 37469
+Q16A 1 512 4 27 37444
+Q16A 1 512 4 28 37420
+Q16A 1 512 4 29 37398
+Q16A 1 512 4 30 37378
+Q16A 1 512 4 31 37359
+Q16A 1 512 4 32 37341
+Q16A 1 512 4 33 37324
+Q16A 1 512 4 34 37308
+Q16A 2 512 4 34949 26610
+Q16A 1 512 8 1 65390
+Q16A 1 512 8 2 54057
+Q16A 1 512 8 3 48840
+Q16A 1 512 8 4 45943
+Q16A 1 512 8 5 44132
+Q16A 1 512 8 6 42903
+Q16A 1 512 8 7 42019
+Q16A 1 512 8 8 41354
+Q16A 1 512 8 9 40837
+Q16A 1 512 8 10 40424
+Q16A 1 512 8 11 40087
+Q16A 1 512 8 12 39806
+Q16A 1 512 8 13 39570
+Q16A 1 512 8 14 39367
+Q16A 1 512 8 15 39192
+Q16A 1 512 8 16 39038
+Q16A 1 512 8 17 38904
+Q16A 1 512 8 18 38784
+Q16A 1 512 8 19 38677
+Q16A 1 512 8 20 38581
+Q16A 1 512 8 21 38494
+Q16A 1 512 8 22 38415
+Q16A 1 512 8 23 38343
+Q16A 1 512 8 24 38278
+Q16A 1 512 8 25 38217
+Q16A 1 512 8 26 38161
+Q16A 1 512 8 27 38110
+Q16A 1 512 8 28 38062
+Q16A 1 512 8 29 38018
+Q16A 1 512 8 30 37976
+Q16A 1 512 8 31 37937
+Q16A 1 512 8 32 37901
+Q16A 1 512 8 33 37867
+Q16A 1 512 8 34 37835
+Q16A 2 512 8 37529 29583
+Q16A 1 512 16 1 77142
+Q16A 1 512 16 2 65390
+Q16A 1 512 16 3 58487
+Q16A 1 512 16 4 54057
+Q16A 1 512 16 5 51023
+Q16A 1 512 16 6 48840
+Q16A 1 512 16 7 47206
+Q16A 1 512 16 8 45943
+Q16A 1 512 16 9 44943
+Q16A 1 512 16 10 44132
+Q16A 1 512 16 11 43463
+Q16A 1 512 16 12 42903
+Q16A 1 512 16 13 42428
+Q16A 1 512 16 14 42019
+Q16A 1 512 16 15 41665
+Q16A 1 512 16 16 41354
+Q16A 1 512 16 17 41081
+Q16A 1 512 16 18 40837
+Q16A 1 512 16 19 40620
+Q16A 1 512 16 20 40424
+Q16A 1 512 16 21 40248
+Q16A 1 512 16 22 40087
+Q16A 1 512 16 23 39941
+Q16A 1 512 16 24 39806
+Q16A 1 512 16 25 39683
+Q16A 1 512 16 26 39570
+Q16A 1 512 16 27 39464
+Q16A 1 512 16 28 39367
+Q16A 1 512 16 29 39276
+Q16A 1 512 16 30 39192
+Q16A 1 512 16 31 39112
+Q16A 1 512 16 32 39038
+Q16A 1 512 16 33 38969
+Q16A 1 512 16 34 38904
+Q16A 2 512 16 24805 16234
+Q16A 1 512 32 1 86461
+Q16A 1 512 32 2 77142
+Q16A 1 512 32 3 70416
+Q16A 1 512 32 4 65390
+Q16A 1 512 32 5 61526
+Q16A 1 512 32 6 58487
+Q16A 1 512 32 7 56048
+Q16A 1 512 32 8 54057
+Q16A 1 512 32 9 52407
+Q16A 1 512 32 10 51023
+Q16A 1 512 32 11 49848
+Q16A 1 512 32 12 48840
+Q16A 1 512 32 13 47967
+Q16A 1 512 32 14 47206
+Q16A 1 512 32 15 46536
+Q16A 1 512 32 16 45943
+Q16A 1 512 32 17 45415
+Q16A 1 512 32 18 44943
+Q16A 1 512 32 19 44517
+Q16A 1 512 32 20 44132
+Q16A 1 512 32 21 43782
+Q16A 1 512 32 22 43463
+Q16A 1 512 32 23 43171
+Q16A 1 512 32 24 42903
+Q16A 1 512 32 25 42656
+Q16A 1 512 32 26 42428
+Q16A 1 512 32 27 42216
+Q16A 1 512 32 28 42019
+Q16A 1 512 32 29 41836
+Q16A 1 512 32 30 41665
+Q16A 1 512 32 31 41505
+Q16A 1 512 32 32 41354
+Q16A 1 512 32 33 41213
+Q16A 1 512 32 34 41081
+Q16A 2 512 32 10767 4240
+Q16A 1 512 64 1 92553
+Q16A 1 512 64 2 86461
+Q16A 1 512 64 3 81400
+Q16A 1 512 64 4 77142
+Q16A 1 512 64 5 73522
+Q16A 1 512 64 6 70416
+Q16A 1 512 64 7 67730
+Q16A 1 512 64 8 65390
+Q16A 1 512 64 9 63337
+Q16A 1 512 64 10 61526
+Q16A 1 512 64 11 59920
+Q16A 1 512 64 12 58487
+Q16A 1 512 64 13 57203
+Q16A 1 512 64 14 56048
+Q16A 1 512 64 15 55004
+Q16A 1 512 64 16 54057
+Q16A 1 512 64 17 53195
+Q16A 1 512 64 18 52407
+Q16A 1 512 64 19 51686
+Q16A 1 512 64 20 51023
+Q16A 1 512 64 21 50412
+Q16A 1 512 64 22 49848
+Q16A 1 512 64 23 49325
+Q16A 1 512 64 24 48840
+Q16A 1 512 64 25 48388
+Q16A 1 512 64 26 47967
+Q16A 1 512 64 27 47574
+Q16A 1 512 64 28 47206
+Q16A 1 512 64 29 46860
+Q16A 1 512 64 30 46536
+Q16A 1 512 64 31 46231
+Q16A 1 512 64 32 45943
+Q16A 1 512 64 33 45672
+Q16A 1 512 64 34 45415
+Q16A 2 512 64 3551 636
+Q16A fail 0
+Research ended DONE: exit 0 after 3 s; 982 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 258 pages at the end, 0 of them the display's, 0 both writable and executable; 264 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

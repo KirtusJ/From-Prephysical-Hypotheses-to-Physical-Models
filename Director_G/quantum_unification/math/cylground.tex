@@ -1,0 +1,66 @@
+\section{A massless ground state for the exceptional inputs}\label{sec:ground}
+
+For $0<\tau<\pi$ and an integer $k\ge1$ let
+\begin{equation}\label{eq:T}
+ T(E)=\cot^k\!\left(\frac{\tau}{2}e^{-E/b}\right),\qquad
+ c_0=T(0)>0 .
+\end{equation}
+The spectral function is comparable to $e^{kE/b}$ on $[0,\infty)$. We use $T(H_0)$ as a variational operator for selecting an input state. The physical time evolution remains that in~\eqref{eq:model}.
+
+\subsection{A local reflection}
+Choose two real field observables $\Phi(f),\Phi(g)$ in one species localized in $\OO$, with $2\Imag\inner f g=1$. Here localization means that their Weyl groups are in $\sM$. Require $f/\omega,g/\omega\in\hh$. For instance, take first and second time derivatives of a smooth nonzero field smearing. The one-particle functions differ by a factor $i\omega$ up to a sign, with nonzero pairing after suitable choice of the test. Real rescaling and a sign choice give the normalization.
+
+Write $Q=\Phi(f)$, $P=\Phi(g)$, so $[Q,P]=iI$ on the oscillator core. Let $P_0$ be the oscillator ground projection for $(Q^2+P^2)/2$, including all multiplicities. It is local. Indeed the regular one-mode representation is the Schrödinger representation with multiplicity~\cite{CCR}, and
+\begin{equation}\label{eq:projector}
+ P_0=\frac{1}{2\pi}\int_{\RR^2}e^{-(u^2+v^2)/4}
+                    e^{i(uQ+vP)}\,\dd u\,\dd v .
+\end{equation}
+In the Schrödinger representation the right side has kernel $\pi^{-1/2}\exp[-(x^2+y^2)/2]$, by first integrating in $u$. Thus $S=2P_0-I$ is a nonscalar local self-adjoint unitary. The commutation of annihilators with Weyls gives, in the distributional notation for the active species,
+\begin{equation}\label{eq:commS}
+ [a(s),S]= f(s)B_1+g(s)B_2 ,
+\end{equation}
+where the fixed bounded operators $B_1,B_2$ come from inserting $2iu$ or $2iv$ in~\eqref{eq:projector}. The inactive species contributes zero. These identities hold after smearing on the square-root number domain. For justification, commute the annihilation field through each displacement there. The shift adds at most $\norm{uf+vg}$ times the input norm to the $L^2$ norm of the annihilation field. The Gaussian integrates this bound, so the strong integral preserves that domain by closedness.
+
+\begin{theorem}\label{th:ground}
+For each $r>0$ the self-adjoint operator $T(H_0)-rS$ has a normalized ground vector. There is exactly one $r>0$ at which the bottom of the spectrum is zero. At that value any normalized ground vector $\chi$ has order exactly $k$.
+\end{theorem}
+
+\subsection{Existence without a spectral gap}
+The proof uses a compactness argument of the kind used for massless boson fields~\cite{HHS}. The nonlinear spectral function and bounded reflection require estimates for the present problem. In particular we take no existence statement for a linear field coupling as an assumption.
+
+Put $z=(\tau/2)e^{-E/b}$. Logarithmic differentiation yields
+\[
+ \frac{T'(E)}{T(E)}=\frac{k z}{b\sin z\cos z}.
+\]
+Hence $T'(E)\ge c>0$ and $T'(E)/T(E)\le C$ on the whole half-line. Replace $s$ by the upper dyadic step $s_n=2^{-n}\lceil 2^n s\rceil$ and let $H_n=\dd\Gamma(s_n)$. In each bin keep as active modes the restrictions of $f,g$ to that bin, taking their complex span. The direct sum of these spans and its orthogonal complement reduce the step multiplication operator. $S$ acts on the active Fock factor alone. The number of active modes below every finite energy is finite and the least one-particle energy is at least $2^{-n}$. Thus the restriction of $T(H_n)$ to the active factor has compact resolvent. A bounded perturbation preserves compact resolvent.
+
+Take a unit ground vector on that factor tensored with the inactive vacuum. Monotonicity of $T$ in the commuting active and inactive energies makes this a ground vector $\psi_n$ on the entire space. Denote its eigenvalue by $E_n$. We have $c_0-r\le E_n\le c_0+r$ by the vacuum trial vector. For each $n$, $\psi_n$ lies in the square-root number domain because $H_n\ge 2^{-n}\dd\Gamma(1)$ and $T$ grows exponentially. No uniform particle count has yet been assumed.
+
+For $v>0$ put $R_n(v)=(T(H_n+v)-rS-E_n)^{-1}$. The lower derivative bound gives $\norm{R_n(v)}\le1/(cv)$. The annihilation field satisfies
+\begin{equation}\label{eq:pull}
+ a(s)\psi_n=r R_n(s_n)\,[f(s)B_1+g(s)B_2]\psi_n
+\end{equation}
+almost everywhere. For a test supported in a single bin of energy $v$, pair the ground equation with the creation operator of that test applied to a vector of bounded $H_n$ spectral support. Creation raises energy by $v$ on that bin. Moving it across the pairing and using~\eqref{eq:commS} gives the resolvent equation weakly on a core for $T(H_n+v)-rS-E_n$. Bounded invertibility gives~\eqref{eq:pull} after varying the test. This avoids any prior assumption about the domain of the shifted exponential on the annihilated vector.
+
+Consequently $\norm{a(s)\psi_n}\le C_r(|f(s)|+|g(s)|)/s$. The square is dominated by an integrable function, giving a uniform mean particle count and uniformly small tails outside compact subintervals of $(0,\infty)$.
+
+\subsection{Compactness in Fock space}
+A bound on particle number alone does not give norm compactness. On each compact interval of $v>0$ the resolvents are uniformly norm Lipschitz. In fact, with $D_v=T(H_n+v)$,
+\[
+ \norm{(D_v-D_w)D_w^{-1}}\le e^{C|v-w|}-1,\qquad
+ D_w R_n(w)=I+(rS+E_n)R_n(w).
+\]
+The common domains follow from the same ratio bound. Apply the resolvent identity and the estimate on $\norm{R_n(v)}$.
+
+Fix a compact frequency interval away from zero. Partition it into small intervals $J$. In~\eqref{eq:pull} replace $R_n(s_n)$ on each $J$ by $R_n(v_J)$ for one $v_J\in J$. The error in the $L^2$ norm is bounded by a constant times the mesh plus $2^{-n}$, by the preceding estimate. The resulting functions of $s$ have their one-particle dependence in the fixed finite span of $\Id_J f,\Id_J g$. Together with the tail bounds, and enlarging the span for finitely many early indices, this gives for each $\epsilon>0$ a finite-rank one-particle projection $Q_\epsilon$ such that
+\[
+ \sup_n\inner{\psi_n}{\dd\Gamma(I-Q_\epsilon)\psi_n}<\epsilon .
+\]
+Here the expectation denotes the quadratic form. The squared norm outside the Fock space over $Q_\epsilon\hh$ is no greater than that expectation. Cutting total particle number at $N$ costs at most $\sup_n\Exp_{\psi_n}\dd\Gamma(1)/(N+1)$ in squared norm. The two projections commute. Their joint range is finite-dimensional, proving norm precompactness.
+
+On joint cutoffs of bounded $H_0$ and bounded number $N$, $H_0\le H_n\le H_0+2^{-n}N$ as multiplication operators. Thus $T(H_n)$ converges on a graph core of $T(H_0)-rS$. The lower bound on $E_n$ by $\inf\sigma(T(H_0)-rS)$ follows from pointwise monotonicity. Testing on the core gives the reverse limit superior. Passing along a norm convergent subsequence in the eigenvalue equation tested against the core gives a normalized ground vector of the proposed operator.
+
+\subsection{Choice of coupling and exact order}
+Write $E(r)=\inf\sigma(T(H_0)-rS)$. As an infimum of affine functions with slopes in $[-1,1]$ it is concave and Lipschitz. We have $E(0)=c_0$. There exists a unit vector in the operator domain with strictly positive expectation of $S$, by density and the nonzero positive eigenspace of $S$. Thus $E(r)<0$ eventually. Concavity and $E(0)>0$ give uniqueness of the zero on the positive axis. At the zero, $r>c_0$. Indeed equality would require a ground vector in the vacuum line with $S\Omega=\Omega$, impossible by Corollary~\ref{cor:sep}.
+
+The equation $T(H_0)\chi=rS\chi$ gives $\chi\in\DD_k$ by comparison of spectral functions. If $\chi\in\DD_{k+\epsilon}$ for any $\epsilon>0$, then $S\chi\in\DD_\epsilon$, contradicting local separation. This proves Theorem~\ref{th:ground}.\hfill$\square$

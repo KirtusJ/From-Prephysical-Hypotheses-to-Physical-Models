@@ -1,0 +1,33 @@
+\section{Dependence on the initial state}\label{sec:initial}
+
+\begin{theorem}\label{th:initial}
+Suppose $\chi\in\DD_p$ for some $p>m-1$, where $m=|\TT|$. If $\chi$ has a nonzero component off the vacuum, then \emph{every} nonscalar $K\in\sA_{\TT}$ has $K\chi\notin\DD$. In particular any nonscalar complete list, on any nonzero input satisfying this domain hypothesis, has an order-zero branch.
+\end{theorem}
+\begin{proof}
+Take $K$ of largest local length $n>0$ and suppose $K\chi\in\DD$. Use~\eqref{eq:word} and the internal gap expansion as before. Keep the final function on $\chi$ rather than evaluating it on the vacuum. After multiplying neighboring letters and separating scalar parts the terms with $\ell>0$ local letters read
+\begin{equation}\label{eq:general}
+ g_0(L)A_1 g_1(L)\cdots g_{\ell-1}(L)A_\ell g_\ell(L)\chi,
+\end{equation}
+where $g_1,\ldots,g_{\ell-1}$ vanish at zero, all $A_j$ are centered and all functions are analytic. The scalar-length terms are $h(L)\chi$.
+
+Replace $g_0$ by $g_0(0)$ modulo $\DD$. What remains of the positive-length terms is a centered sum in $\DD$, so every slice on $A_1$ gives a zero relation on the tails. In such a relation separate terms of the form $h(L)\chi$ and write the rest as $\sum_j g_j(L)v_j$, now with $g_j(0)=0$ and $v_j$ centered sums. For each $k=1,\ldots,m-1$, subtract the already vanishing lower Taylor combinations and divide the zero equation by $L^k$. The terminal term $h(L)\chi$ is then in $\DD_{p-k}\subset\DD$. Hence the coefficient of order $k$ in the other terms is a centered sum in $\DD$. Taking its first-letter slices gives new zero relations.
+
+Repeat this procedure until all $n$ letters have been sliced. Divisions do not accumulate on the terminal vector. The divided scalar-length term is discarded at the current separation. The next zero relations involve the original tails with unchanged $\chi$ and scalar coefficients from slicing. A shorter word is discarded before it can contribute to the $n$th slice.
+
+For any fixed list of top basis letters let $a(t_1,\ldots,t_n)$ denote its coefficients. After removing nonzero constants, the result for every $k_j\in\{1,\ldots,m-1\}$ is
+\begin{equation}\label{eq:jettest}
+ \sum_{t_1,\ldots,t_n}
+ a(t_1,\ldots,t_n)
+ \left[\prod_{j=1}^{n-1}(t_{j+1}-t_j)^{k_j}\right]
+ U_{-t_n}\chi=0.
+\end{equation}
+The sum is over reduced time lists. When $n=1$ the product is empty and no division is needed. If $m=1$ this is the only positive length.
+
+The terminal vectors $U_{-s}\chi$ for distinct $s$ are linearly independent. Indeed a vanishing combination would give an exponential polynomial vanishing on a set of positive Lebesgue measure in $(0,1)$ by the nonvacuum spectrum of $L$. Analyticity and the Vandermonde test imply all coefficients are zero. Thus~\eqref{eq:jettest} separates each last time. For fixed last time, the possible preceding gaps form a set of at most $m-1$ distinct nonzero numbers. Interpolate using powers $1,\ldots,m-1$. Proceed backward one time at a time. Every top coefficient vanishes, a contradiction.
+
+The vacuum case of the complete-list conclusion is Theorem~\ref{th:complete}. For the other inputs the first centered sum in the argument must be nonzero, so the window and cap estimates apply.
+\end{proof}
+
+There is an additional useful qualification. Let $p_*=\sup\{p:\chi\in\DD_p\}>0$. If $p_*$ is finite, the argument for a nonvacuum vector still works for arbitrarily many times unless $p_*$ is a positive integer \emph{and} $\chi\in\DD_{p_*}$. To see this, consider a zero relation $h(L)\chi+\sum g_j(L)v_j=0$ at any of the above stages. If some Taylor combination of the $v_j$ is nonzero, the first such order $k$ gives the second term exact attained order $k$, by~\eqref{eq:order}. If $h$ vanishes identically this is impossible. Otherwise $h(L)\chi$ has supremum $p_*+\operatorname{ord}_0 h$, attained exactly when $p_*$ is attained. Indeed near zero $|h(x)|$ is comparable to $x^{\operatorname{ord}_0 h}$ and away from zero every inverse power is bounded. The orders cannot match if the supremum is nonintegral or unattained. Thus all Taylor combinations vanish and full extraction is valid.
+
+This argument identifies an actual issue at integer order. In the next sections we realize it at order one, without changing the field algebra.

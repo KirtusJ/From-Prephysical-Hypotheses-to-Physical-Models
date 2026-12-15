@@ -1,0 +1,37 @@
+\section{Positive auxiliary translates of the exterior}\label{sec:tube}
+
+Choose $R_0$ so large that the exterior annuli $r>R_0$ at time zero remain spacelike to $\OO$ when translated by $|T|<\delta$, for some $\delta>0$. We use Weyls of real, smooth, compactly supported time-zero field and time derivative tests in these annuli. The latter follow by temporal difference quotients of the smeared field in the one-particle space, using the rapid decrease of the spatial transforms. Write $\beta_T(B)=e^{iTH_0}B e^{-iTH_0}$. The two timing conventions $\beta$ and $\alpha$ will play different roles. General timelike tube results~\cite{Tube} motivate the use of translates. We need only the following free radial version with access to the whole exterior.
+
+\begin{lemma}\label{lm:tube}
+Every Weyl operator is a strong limit of individual operators $\beta_t(B)$ with $t>0$ and $B$ an exterior Weyl. In particular their linear span is ultraweakly dense in $\sB(\HH)$.
+\end{lemma}
+\begin{proof}
+It suffices by strong continuity to approximate Weyl parameters $if$ for $f$ smooth with compact frequency support bounded away from zero. Work in each species. Write $\mathcal J h(k)=\int r\,\dd r\,J_0(kr)h(r)$ for the radial Hankel transform. The one-particle parameter of the field plus its time derivative at time zero has the form
+\[
+ \frac{1}{\sqrt2}(\mathcal J h+i k\mathcal J g),
+\]
+before multiplication by $i$ in the Weyl convention. For $q_t(k)=e^{-ikt}f(k)$ take real radial tests $h_t,g_t$ with
+\[
+ \mathcal J h_t=\sqrt2\,\Real q_t,\qquad
+ \mathcal J g_t=\frac{\sqrt2}{k}\,\Imag q_t .
+\]
+They are Schwartz functions at every fixed $t$. On any fixed disk the functions and their first spatial derivatives tend to zero pointwise as $t\to\infty$ by the Riemann--Lebesgue lemma applied in the inverse transform with measure $k\,\dd k$. They are uniformly bounded there, including at the axis, by the angular representation of $J_0$.
+
+Cut away the disk $r\le R_0$ with a fixed smooth radial cutoff, zero also on a neighborhood of that disk and one for $r\ge R_0+1$. The pieces removed tend to zero in $L^1$ and in spatial $H^1$ by dominated convergence. These two norms control the required one-particle norm. Indeed for $k<1$ use the $L^1$ bound on both transforms, and for $k\ge1$ use
+\[
+ \int_1^\infty \big(|\mathcal J h|^2+k^2|\mathcal J g|^2\big)\,\dd k
+ \le\int_0^\infty \big(|\mathcal J h|^2+k^2|\mathcal J g|^2\big) k\,\dd k .
+\]
+The last integral is controlled by radial Fourier Plancherel. At each fixed $t$ one may now cut off the remaining spatial tails in both norms with error tending to zero along the chosen sequence of times. Evolution forward by $t$ preserves the one-particle error. Thus the single translated exterior Weyls approximate $W(if)$. Irreducibility of the Weyl representation gives the last assertion, since the Weyl linear span is a unital algebra.
+\end{proof}
+
+\begin{lemma}\label{lm:cyclic}
+The vacuum is cyclic for $\sM$.
+\end{lemma}
+\begin{proof}
+Choose a time-surface test in a small rectangle inside $\OO$ for each species, with a nonzero spatial transform $f$. Its auxiliary time shifts in an open interval are allowed. If $g$ is complex-orthogonal to these parameters, the Fourier transform of $\bar g f\in L^1(\RR_+)$ vanishes on that interval. It is continuous up to the real line and holomorphic above it. Reflection across the zero interval, the identity theorem and Fourier uniqueness give $\bar g f=0$. The test can be chosen with nonzero integral, so its entire Hankel transform has only isolated real zeros. Thus the complex span of the local real space is dense.
+
+If a vector is orthogonal to the local coherent vectors, its pairings with exponential vectors at every real linear combination vanish. Differentiation with respect to finitely many real coefficients at zero tests every finite symmetric product of local parameters. Those products have dense complex span in each sector, proving cyclicity.
+\end{proof}
+
+The annulus and its data may depend on the time in the approximation. Only a finite set of fixed exterior tests will be used in the estimates below. Cyclicity in Lemma~\ref{lm:cyclic} alone would not justify approximation by single translated Weyls.

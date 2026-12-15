@@ -1,0 +1,92 @@
+\section{Separation by an energy tail}\label{sec:gap}
+
+Write $P_x=\Id_{(x,\infty)}(H_0)$. We give the estimate in a form allowing integrals. A \emph{centered sum} is a vector
+\begin{equation}\label{eq:center}
+ v=\int A_\xi\zeta_\xi\,\dd\nu(\xi),\qquad
+ A_\xi\in\Mo,\qquad
+ \int\norm{A_\xi}\,\norm{e^{aH_0}\zeta_\xi}\,\dd\nu(\xi)<\infty
+\end{equation}
+for some $a>0$, with positive measure and strongly measurable vector fields. On operators, measurability on every vector suffices. Finite sums with $\zeta_\xi\in\DD$ are included. Let $\mZ$ denote the linear space of these sums.
+
+\begin{theorem}\label{th:gap}
+Let $v_1,\ldots,v_d$ be linearly independent centered sums, and $\zeta_1^0,\ldots,\zeta_d^0\in\DD$. For $w_j=v_j+\zeta_j^0$ define
+\[
+ m(x)=\min_{\norm{q}_2=1}\norm{P_x\sum_{j=1}^d q_j w_j}.
+\]
+Here $q$ is a complex Euclidean unit vector. Then $m(x)>0$ for every finite $x$, and
+\begin{equation}\label{eq:logtail}
+ \int_1^\infty \frac{\log^+(1/m(x))}{1+x^2}\,\dd x<\infty .
+\end{equation}
+There is also a bound in any fixed proportional energy window. For $0<a<b'$,
+\begin{equation}\label{eq:window}
+ \min_{\norm q_2=1}\norm{\Id_{(a x,b'x)}(H_0)\sum_j q_j w_j}
+     \ge e^{-o(x)}\quad(x\to\infty).
+\end{equation}
+This means a lower bound $e^{-\epsilon x}$ eventually for each $\epsilon>0$. The negative logarithm of this minimum is also integrable with weight $(1+x^2)^{-1}$ at infinity.
+\end{theorem}
+
+A related one-sided logarithmic condition for measures with a Fourier gap is Levinson's theorem, in the form of Theorem~7 of~\cite{Gap}. We prove the estimate because the minimizing direction is allowed to depend on $x$. Applying a scalar uniqueness theorem to each fixed direction would leave this issue open.
+
+\subsection{Separating tests}
+For a representation of $w=\zeta^0+\int A_\xi\zeta_\xi\,\dd\nu$ define a normal linear map
+\[
+ \Psi_w(X)=X\zeta^0+\int A_\xi X\zeta_\xi\,\dd\nu-Xw .
+\]
+Normality here means ultraweak continuity of all scalar pairings. Each integral pairing has a trace-class representative, by integration of rank-one operators with integrable trace norm. For combinations of the $w_j$ we take the corresponding linear combinations of the displayed maps.
+
+Use the single-operator paths $X(t)=\beta_t(B)$ where $B$ is an exterior Weyl. Write $h_w(t)=\inner y{\Psi_w(X(t))}$ for any fixed vector $y$ of bounded $H_0$ spectral support. This is a bounded continuous function, zero for $|t|<\delta$ by commutation.
+
+If all these functions vanish for $t>0$, density of the vectors $y$ and Lemma~\ref{lm:tube} give $\Psi_w(X)=0$ for all bounded $X$. Substituting $X=\vert\Omega\rangle\langle z\vert$ and pairing with $\Omega$ gives $\inner z{w-\zeta^0}=0$ by centering. Thus the positive-time tests separate the given coefficient space. Laplace uniqueness on $(0,\infty)$ implies the same for the scalar tests $\int_0^\infty e^{-\eta t}h_w(t)\,\dd t$ with $\eta>0$. Indeed their vanishing for all positive $\eta$ implies vanishing in the right half-plane by analyticity, then Fourier uniqueness applies.
+
+Choose $d$ tests making an invertible matrix at zero. Keep their paths, vectors and $\eta_\ell>0$ fixed, and put
+\begin{equation}\label{eq:laplace}
+ F_{\ell j}(z)=\int_0^\infty e^{(iz-\eta_\ell)t} h^\ell_{w_j}(t)\,\dd t .
+\end{equation}
+Its determinant is holomorphic and bounded on the upper half-plane, continuous on the boundary and nonzero at zero.
+
+\subsection{A uniform estimate on the positive frequency axis}
+Fix a row and use $w=\sum q_j w_j$ with $\norm{q}_2=1$. For $x\ge1$ replace the half-line indicator in~\eqref{eq:laplace} by
+\[
+ \Theta_x(t)=\sqrt{x/\pi}\int_0^\infty e^{-x(t-s)^2}\,\dd s .
+\]
+The resulting full-line integral differs by $O(e^{-c x})$ for some $c>0$. Indeed the discrepancy is a Gaussian tail outside the interval on which $h$ vanishes, including after multiplication by $e^{-\eta_\ell t}$ at negative $t$. Constants may depend on the chosen finite family, uniformly over the coefficient sphere.
+
+We estimate the integral separately for the terms
+\[
+ X(t)\zeta^0,\qquad A_\xi X(t)\zeta_\xi,\qquad -X(t)w.
+\]
+For the first two, truncate the right vector of $X(t)$ to energies at most $x/2$. This costs $O(e^{-c x})$ by the exponential norms and the identity
+\[
+ \int_{\RR}e^{-\eta_\ell t}\Theta_x(t)\,\dd t=\eta_\ell^{-1}e^{\eta_\ell^2/(4x)}.
+\]
+At imaginary height $u>0$, $e^{itH_0}B e^{-itH_0}$ acting on the truncated vector has norm bounded by $e^{xu/2}$ times the input norm, and $|\Theta_x(t+iu)|\le e^{xu^2}\Theta_x(t)$. Moving up to $u=1/4$, the oscillatory factor supplies $e^{-xu}$, giving a combined bound proportional to $e^{-x/16}$.
+
+In the last term take $0<\rho<1$ and let $Q_x=\Id_{((1-\rho)x,(1+\rho)x)}(H_0)$. Split the right vector $w$ into low, middle and high energies at these two thresholds. For the low part take $u=\rho/2$ and move upward. The total exponential is bounded by $e^{-x\rho^2/4}$. For the high part move \emph{down} by the same amount. The vector $y$ on the left has spectral support in $[0,E_y]$. This bounds the resulting factor by
+\[
+ \exp\!\big(xu+xu^2+uE_y-u(1+\rho)x\big)
+       = e^{uE_y-x\rho^2/4}.
+\]
+The low-energy truncation was needed on the right for the upward contour. Bounded energy of $y$ is needed on the left for the downward contour. In both cases the vertical integrals vanish by Gaussian decay at the negative end and exponential decay at the positive end. One may first move from a small nonzero height and pass to the real axis by strong continuity. The bounds are integrable in~\eqref{eq:center}.
+
+Leave the middle part on the real axis. We obtain for all unit coefficient vectors
+\[
+ \norm{F(x)q}_2\le C_\rho\left(e^{-c_\rho x}+
+         \norm{Q_x\sum_j q_j w_j}\right).
+\]
+Complete any minimizing vector to a unitary matrix. The other columns after multiplication by $F$ are uniformly bounded. For $m_\rho(x)$ the minimum with $Q_x$ in place of $P_x$ this proves
+\begin{equation}\label{eq:det}
+ |\det F(x)|\le C'_\rho(e^{-c_\rho x}+m_\rho(x)).
+\end{equation}
+
+\subsection{Logarithmic integration}
+A nonzero bounded holomorphic function in the upper half-plane with continuous boundary values has integrable negative boundary logarithm against $(1+x^2)^{-1}\dd x$. To see this, map the disk center to a point where the function is nonzero, scale the bound to one, and apply Jensen's formula on circles followed by Fatou's lemma. The resulting Poisson weight is comparable to the stated weight.
+
+For~\eqref{eq:window} choose $a<a'<b''<b'$ and $\rho$ sufficiently small that $((1-\rho)y,(1+\rho)y)\subset (ax,b'x)$ whenever $a'x\le y\le b''x$. If some unit combination had window norm less than $e^{-\epsilon x}$,~\eqref{eq:det} would bound $|\det F(y)|$ by $C e^{-c' x}$ throughout this interval. Its contribution to the integral of the negative logarithm would be bounded below by a fixed positive number for all sufficiently large such $x$. This contradicts the vanishing of the integral over tails.
+
+For the corresponding integral take $y=rx$ with $r\in(a',b'')$. The minimum on the larger window dominates the exponential error by the bound just proved. Thus $|\det F(rx)|$ is bounded above by a fixed constant times that minimum for large $x$, giving the asserted integrability.
+
+For~\eqref{eq:logtail} take $\rho=1/2$ and $\sigma=1/2$. Since $m_\rho(x)\le m(\sigma x)$,~\eqref{eq:det} implies integrability of $\min(c_\rho x,\log^+(1/m(\sigma x)))$ with that weight on $[1,\infty)$. The nondecreasing function $a(x)=\log^+(1/m(x))$ cannot take an infinite value at any finite $x$. Comparing the integral on dyadic intervals to the left endpoint gives
+\[
+ \sum_{k\ge0}\min\{c_\rho,2^{-k}a(\sigma\,2^k)\}<\infty .
+\]
+The minimum eventually equals its second entry. A right-endpoint comparison now gives~\eqref{eq:logtail}. This proves Theorem~\ref{th:gap}.\hfill$\square$

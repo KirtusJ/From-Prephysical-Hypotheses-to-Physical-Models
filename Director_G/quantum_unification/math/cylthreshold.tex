@@ -1,0 +1,35 @@
+\section{The allowable auxiliary energy weights}\label{sec:threshold}
+
+The previous obstruction admits a converse for the existence of some local operation with a prescribed spectral weight. Results of Ingham type for Fourier transforms and compact support provide mathematical context~\cite{Ingham}. The relevant energy is the \emph{sum} of the single-particle frequencies, so a construction on the one-particle space alone would be insufficient.
+
+\begin{theorem}\label{th:weight}
+For any finite, nonnegative, nondecreasing $w$ on $[0,\infty)$, the following statements are equivalent.
+\begin{enumerate}
+\item There exists a nonscalar $A\in\sM$ with $A\Omega\in\dom e^{w(H_0)}$.
+\item The integral $\int_1^\infty w(x)(1+x^2)^{-1}\dd x$ is finite.
+\end{enumerate}
+If $w$ is also subadditive, one can take $A$ to be a Weyl unitary.
+\end{theorem}
+\begin{proof}
+For necessity, $\norm{P_x A\Omega}\le e^{-w(x)}\norm{e^{w(H_0)}A\Omega}$. Centering $A$ does not change this tail. The centered vector is nonzero by Corollary~\ref{cor:sep}. Apply Theorem~\ref{th:gap}.
+
+For sufficiency we need a nonnegative temporal density $f$ of mass one with arbitrarily small compact support about zero and
+\[
+ \sup_{x\ge0} e^{w(x)}|\widehat f(x)|<\infty,\qquad
+ \widehat f(x)=\int e^{ixt}f(t)\,\dd t.
+\]
+For $j\ge J$ take $m_j=\lceil 2(w(2^{j+1})+j^2)\rceil$ independent centered uniform variables on intervals of length $4\,2^{-j}$. Use the distribution of their sum over all $j$. Its support has length at most $4\sum_{j\ge J}m_j2^{-j}$, finite by the integral condition and tending to zero with $J\to\infty$. On $2^j\le |x|<2^{j+1}$ each of the $m_j$ factors has modulus $|\sinc(2^{1-j}x)|\le 1/2$, where $\sinc x=\sin(x)/x$ with value one at zero. The resulting transform has the required bound and decreases faster than every inverse power. Fourier inversion gives a smooth density.
+
+Choose a local Weyl $V$ in a smaller region, with nonzero one-particle component, and keep the indicated translates inside $\OO$. Set $A=\int f(t)\beta_t(V)\,\dd t$ in the strong sense. It lies in $\sM$, with norm at most one. Its vacuum vector is $\widehat f(H_0)V\Omega$ and retains a nonzero one-particle component since $\widehat f$ is entire and $\widehat f(0)=1$.
+
+For a Weyl construction apply the same time average to the one-particle parameter $v$ of $V$, giving $v'=\widehat f(\omega)v$. Real Riemann sums and strong continuity give $W(v')\in\sM$. The squared weighted norm on the vacuum is
+\[
+ e^{-\norm{v'}^2}
+ \sum_{n=0}^\infty\frac1{n!}
+ \int e^{2w(k_1+\cdots+k_n)}
+     \prod_{j=1}^n\left(\sum_a|v'_a(k_j)|^2\,\dd k_j\right).
+\]
+The zero-particle term is finite. For $n\ge1$ subadditivity bounds the integral by $\norm{e^{w(\omega)}v'}^{2n}$, giving convergence.
+\end{proof}
+
+For example, take $w(x)=x/\log^p(e^{p+1}+x)$ for $p>0$. Its derivative is positive and $w(x)/x$ decreases, so it is subadditive. Existence holds exactly for $p>1$. Some local states can therefore have very rapid decay in the free energy while missing every positive metric moment. The logarithmic condition does not supply a uniform probability bound over all possible preparations.

@@ -1,0 +1,49 @@
+\section{Evaluation of the pulse probabilities}\label{sec:numerical}
+
+\subsection{Two computations in the continuum}
+The characteristic function of a sum of four independent uniform variables on $[-1,1]$ is $\sinc^4 x$. On the positive half-line the density of this symmetric sum is $\big[(4-t)_+^3-4(2-t)_+^3\big]/96$, obtained by convolving the four boxes. Integrating the resulting cosine representation with $e^{-sx}$ gives, for $s>0$,
+\begin{align}
+ J(s,d)&=\int_0^d\frac{s(d-t)^3}{s^2+t^2}\,\dd t,\\
+ g(s)=\Exp e^{-sY}&=\frac{J(s,4)-4J(s,2)}{16\pi},\qquad
+ \Exp e^{-sZ}=\exp(g(s)-1).
+\end{align}
+With $v=\arctan(d/s)$ and $w=(s/2)\log(1+d^2/s^2)$, division of the numerator yields
+\[
+ J=d^3v-3d^2w+3d(ds-s^2v)-sd^2/2+s^2w .
+\]
+Use $g(0)=1$. For integer $p\le k$ expand $\sin^{2k}(\pi L)$ by cosine reduction and then in even powers through degree 144. The powers below $2k$ vanish identically. After division by $L^{2p}$ each remaining term uses $\Exp e^{-2(j-p)Z/a}$. The sum of the absolute cosine weights is at most one. The Taylor remainder is bounded by $(2k\pi)^{146}/146!$ for $0\le L\le1$ after division, for the $k=1,2$ used here.
+
+A second computation integrates the jump density directly, substituting $v=sx$ and stopping at $v=98$ with remainder at most $3e^{-98}/(\pi s)$. It expands the one-bit probability through degree 78, then convolves its polynomial with itself for the two-bit case. If $e_0=(2\pi)^{80}/(2\cdot80!)$, the pointwise one-bit error is at most $e_0 L^{80}$, so $e_0(2+e_0)$ bounds the divided two-bit error. Both computations use Arb ball arithmetic~\cite{Arb,Integral}. The direct quadrature and closed expression give the same twelve-place roundings for all six quantities at every scale.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$a$ & $\Exp H/b$ & $P_1$ & $\mu_1$ & $P_2$ & $\mu_2$ & $m_{2,2}$\\
+\midrule
+0.25&0.540566&0.114153&47.18568&0.077787&8.08678&645.9268\\
+0.50&0.459433&0.220302&20.63363&0.155265&7.53955&253.1574\\
+1&0.346103&0.349491&9.11007&0.266100&6.09783&86.4935\\
+2&0.228585&0.375295&4.43794&0.295831&4.24933&28.1693\\
+4&0.135387&0.248045&2.54115&0.162336&2.84979&10.4431\\
+8&0.074470&0.107665&1.72929&0.042399&2.04640&5.0307\\
+16&0.039190&0.035509&1.36007&0.006357&1.64700&3.2911\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\color{note}Table 1. The incoming energy refers to the displaced vacuum. $P_k=D_{k,0}$ is the probability of the all-ones result, $\mu_k$ the corresponding conditional mean of $G$ and $m_{2,2}$ its conditional second moment for $k=2$.}\par
+
+\subsection{Constants and independent arithmetic}
+For the large-scale limits we find
+\[
+ \frac{A_{2,1}}{A_{2,0}}\simeq 1.692153455864,\qquad
+ \frac{A_{2,2}}{A_{2,0}}\simeq 4.110692164689 .
+\]
+To integrate at the origin factor $\sin(\pi e^{-x})/x$ as
+\[
+ \pi e^{-x/2}\sinc(ix/2)\sinc\big(\pi(1-e^{-x})\big).
+\]
+Above $x=1$ use $\sin(\pi e^{-x})=\pi e^{-x}\sinc(\pi e^{-x})$. Integration ends at $M=38$. For $p<k$ the remaining integral before the external constant is at most $\pi^{2k}e^{-2(k-p)M}/[2(k-p)]$, with or without $x^{-4}$. For $A_{2,2}$ include the tail $\pi^4/(3M^3)$ before the factor $3C$. Its relative error with respect to this tail estimate is bounded by $2\pi^2 e^{-2M}/3$ using $1-\sinc^4 u\le2u^2/3$ for small positive $u$.
+
+A separate fixed-point program in PCP-OS uses 45 fractional bits, composite Simpson quadrature after scaling by $\min(1,1/s)$, grids of 256 and 512 steps per scaled unit, and an upper integration limit with $sx\ge32$. It evaluates two cosine series with 34 nonconstant terms. On the seven scales the 476 rounded Laplace values and 14 pairs of probabilities agreed with the reference calculations to five decimal places. The guest serves as a check on implementation and units. Its arithmetic does not supply the interval bounds and its emulated hardware shares a parent computer.

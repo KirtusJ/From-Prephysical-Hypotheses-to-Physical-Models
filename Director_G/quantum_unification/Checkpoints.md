@@ -367,3 +367,13 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two builds give the same 30-page PDF. Direct integration with a tail bound and a logarithmic formula agree on 13 examples. The [table check](checks/flux_table.py) rejects 162 single-entry changes. A fresh emulated PCP-OS run and a host comparison agree on 392 tensor contractions and 26 integrations. The [guest checker](guest/check_flux.py) rejects 421 altered records and nine column changes. Eight new Lean files compiled with 55 selected declarations. Checking previous source hashes, toolchain, library and selections gives a combined receipt for 1,078 declarations in 188 files. The analytical proofs exceed the scope of these checks.
 
 **Open issue.** To infer an obstruction in a dynamical theory requires control of the source law, the gravitational constraint and the dressing of interior operations to the same order.
+
+## Q16.A · 15 December 2026 UTC
+
+[Localized preparations and the asymptotic metric in cylindrical quantum gravity](output/pdf/Q16A%20-%20Localized%20preparations%20and%20the%20asymptotic%20metric%20in%20cylindrical%20quantum%20gravity.pdf) · [Research summary](Cylinder.md)
+
+**Result.** Finite preparations in a reduced gravitational theory have a sharp order bound on the vacuum, an exceptional family of nonvacuum inputs and an order of limits dependence in the mean of a bounded reading as its range increases. A [two-time return](math/cylreturn.tex) is possible at the first input moment, even though a moment strictly above one excludes it under the stated conditions. The proof includes a [uniform energy-window estimate](math/cylgap.tex) and [compactness in the continuum](math/cylground.tex).
+
+**Checks.** Two local builds give the same 32-page PDF. Two computations give identical twelve-decimal roundings at seven pulse scales. The [PCP-OS comparison](guest/check_cylinder.py) matched 476 transforms and 14 probability pairs at five places, rejecting 493 altered records and five column changes. The [printed tables](checks/cyl_table.py) rejected 89 altered cells. Twelve new files compiled with 70 selected Lean declarations. Together with the previous source and receipt checks the record covers 200 files and 1,148 selected declarations. The [limitations](math/cyllimits.tex) apply.
+
+**Next question.** How far does the restriction extend to continuous local control paths with finite ancillary memory? Finite sums and norm limits already give different answers.

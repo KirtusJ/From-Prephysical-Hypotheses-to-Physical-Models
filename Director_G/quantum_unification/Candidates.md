@@ -186,3 +186,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q15.E · 15 December 2026 UTC
 
 **Retain the finite-shell obstruction for a fixed linear equation.** [Both realizations](Flux.md) have positive energy and obey the same tensor identities with their respective sources. One has the original matter translation law and the other has relative locality. They cannot share both properties under the hypotheses. This distinction holds for every finite positive number of species. Agreement of fixed products in the large-species limit permits a substantial response if the energy budget also increases. A nonlinear constraint, a relationally defined observable or an approximate equation with errors on the same energy scale requires an additional calculation.
+
+### Q16.A · 15 December 2026 UTC
+
+**Retain the conditional domain obstruction and its exception.** In the [specified cylindrical reduction](Cylinder.md), the physical energy saturates while a chosen asymptotic metric coefficient has no finite positive moments in a broad class of states. The result changes with the incident state, conditioning, limiting topology and detector range. The [calibrated return](math/cylreturn.tex) prevents extending the obstruction to all positive input moments. Bounded energy is insufficient as a criterion of metric regularity. The Hamiltonian, symmetry reduction, quantization and localization net are input assumptions. No physical gate is closed by this calculation.

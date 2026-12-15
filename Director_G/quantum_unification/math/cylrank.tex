@@ -1,0 +1,23 @@
+\section{Completeness across outcomes}\label{sec:rank}
+
+For a fixed finite instrument choose bases of the finite letter spaces used at each position in the reduced expansions. It is convenient to enlarge them to one common finite-dimensional adjoint-stable subspace of $\Mo$, and take a basis of self-adjoint elements. Let $n>0$ be the largest local length over the list. Regard each coefficient of a length-$n$ basis word as a column in $\CC^N$, where $N$ is the number of outcomes.
+
+\begin{lemma}\label{lm:orthogonal}
+For a complete list, the spans of the top columns belonging to distinct first times are orthogonal.
+\end{lemma}
+\begin{proof}
+Let $w,v$ be two length-$n$ basis words with different first times. The product $w^*v$ is reduced and has length $2n$. Its split into the reversed adjoint word and the second word is unique. An equal-time meeting in the middle reduces length, as does use of a shorter word anywhere. The coefficient of this basis tensor in $\sum_i K_i^*K_i$ is therefore the inner product of the two columns. By Theorem~\ref{th:free} and completeness the coefficient vanishes.
+\end{proof}
+
+\begin{theorem}\label{th:complete}
+In a nonscalar complete list at least one vacuum outcome has order zero. Its probability is positive and its mean clipped reading has logarithmic growth exponent one. The same exponent holds for the unconditioned mean.
+\end{theorem}
+\begin{proof}
+Suppose every output belongs to $\DD$. In the proof of Theorem~\ref{th:orders} this forces $R_0=0$ for every outcome. For fixed gap list and letter list of length $n$, the top coordinate is therefore
+\[
+ \sum_{t\in\TT} u_{-t_n}(1)\,a_{t}=0 ,
+\]
+where $a_t$ now denotes the column \emph{before} the terminal phase and $t_n$ is determined by $t$ and the gaps. Its squared norm is the sum of squared column norms, by Lemma~\ref{lm:orthogonal}. All columns must vanish, a contradiction. Apply Corollary~\ref{cor:cap} to an outcome with $R_0\ne0$.
+\end{proof}
+
+The top column argument uses an operator identity. It would not be justified by $\sum_i\norm{K_i\Omega}^2=1$. Conversely, an individual selected outcome can cancel its top coordinate across several first times. Section~\ref{sec:filter} constructs such a list without omitting its other outcomes.

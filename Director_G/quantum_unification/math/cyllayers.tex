@@ -1,0 +1,35 @@
+\section{Moment orders for individual outcomes}\label{sec:layers}
+
+\begin{theorem}\label{th:orders}
+Let $|\TT|=m\ge1$. For each nonscalar $K\in\sA_{\TT}$, $K\Omega$ has order $j$ with $0\le j\le m-1$. Moreover $L^{-j}K\Omega$ satisfies the conclusions of Corollary~\ref{cor:cap}.
+\end{theorem}
+\begin{proof}
+Group the expansion by its first local letter after reductions. It has the form
+\[
+ K\Omega=c\Omega+\sum_{\nu=1}^N g_\nu(L)v_\nu,\qquad
+ v_\nu\in\mZ ,
+\]
+where each $g_\nu$ is analytic and may have a constant term. Form the vector coefficients
+\[
+ R_k=\sum_{\nu=1}^N \frac{g_\nu^{(k)}(0)}{k!}v_\nu .
+\]
+These coefficient vectors are local-headed words, with the leading scalar function removed. If $R_0,\ldots,R_{j-1}$ vanish and $R_j\ne0$, subtraction of the lower Taylor terms gives
+\begin{equation}\label{eq:order}
+ K\Omega=L^j(R_j+\zeta),\qquad \zeta\in\DD .
+\end{equation}
+Indeed the vacuum is unchanged by $L^j$ and the remaining higher terms contain an additional factor of $L$. By Theorem~\ref{th:gap} the vector in parentheses is nonzero and outside $\DD$. Since $L$ is injective it follows that $K\Omega\in\DD_j$ (take $\DD_0=\HH$) and $K\Omega\notin\DD_{j+\epsilon}$ for every $\epsilon>0$.
+
+To locate a nonzero $R_j$, take the largest local length $n$ in the reduced time expansion. For a fixed ordered gap list and fixed basis letters in~\eqref{eq:toptensor}, let $a_t$ be the coefficient for first time $t$, including the terminal phase. Absent words have coefficient zero. The corresponding coordinate in $R_k$ has value
+\[
+ \frac{(-ib)^k}{k!}\sum_{t\in\TT}t^k a_t .
+\]
+Lemma~\ref{lm:taylor} ensures that the coordinate cannot be altered by a shorter word. Vanishing of $R_k$ for all $0\le k<m$ would force every such $a_t$ to be zero, contradicting the choice of $n$.
+\end{proof}
+
+\subsection{The size of a divergent moment}
+For $K\Omega=L^j w$ as in~\eqref{eq:order} one can take the same measurement at different powers. For $q>j$,
+\[
+ \lim_{X\to\infty}
+ \frac{\log\Exp_{K\Omega}(\min(G,X)^q)}{\log X}=q-j .
+\]
+For the upper bound, $G^{-j}\min(G,X)^q\le X^{q-j}$. For the lower bound fix $0<\delta<1$. In the window $X^{1-\delta}<G<X$ the same integrand is at least $X^{(1-\delta)(q-j)}$. By~\eqref{eq:window} with $x=(b/2)\log X$ the squared spectral mass there for $w$ is at least $X^{-o(1)}$. Divide by the fixed normalization and let $\delta\downarrow0$. This step uses the window estimate. The integral of the logarithm of the whole tail by itself would not suffice.
