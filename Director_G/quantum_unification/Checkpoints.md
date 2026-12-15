@@ -405,3 +405,15 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two matching 34-page builds. The finite test uses 216-bit enclosures and a bound between samples. A PCP-OS program reported 255 groups of minima and checksums on five rounded columns. The host tested the sine reference separately. Twelve additional Lean files compiled with 78 selected declarations, bringing the record to 1,276 in 220 files. The interval arguments, entropy analysis and existence proofs have parts outside Lean.
 
 **Gravity.** If both clocks receive exactly the same unknown shift, invariant readouts lose the signal. A physical application therefore needs an account of how a reference and a measured clock couple differently and how their readings can be compared.
+
+## Q16.D · 15 December 2026 UTC
+
+[Gravitating clocks and energy bounds for a circular scalar cavity](Rings.md)
+
+**Question.** Can a relative proper time shift between massive references be measured when both references gravitate?
+
+**Result.** Direct transmission fails for fixed pressureless rings with positive field energy. Reflecting supports allow transmission by a distinct test signal. For all time the scalar energy in gravitational units has supremum $1-A/B$ with two components and half this value at generic shapes with one. Exact resonances give strict exceptions. A load-dependent change of circumference reverses the ordering of phase and proper rate comparisons for a specified material model.
+
+**Checks.** Two identical 27-page builds. A 256-bit interval calculation verified the two-frequency geometry. An offline PCP-OS integration of the radial equation checked five grids and 257 phases. The tests rejected 265 mutations of the guest records and 1,181 changes to display data. Eight new Lean files compiled with 44 selected declarations, bringing the record to 1,320 in 228 files.
+
+**Limits.** This is a circular classical result. It leaves the moving boundary problem, distortions under compression, finite signal stress and quantized references outside its scope.

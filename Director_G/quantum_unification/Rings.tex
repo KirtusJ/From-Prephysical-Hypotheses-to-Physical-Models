@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Gravitating clocks and energy bounds for a circular scalar cavity},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Gravitating clocks in a circular cavity}
+\fancyhead[R]{\small\color{note}Q16.D}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\DI}{\mathsf D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\bt}{\beta}
+\newcommand{\al}{\alpha}
+\newcommand{\Om}{\Omega}
+\newcommand{\jump}[1]{[#1]}
+\newcommand{\sg}{\sigma}
+\newcommand{\dt}{\partial_\eta}
+\newcommand{\ur}{\partial_r}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q16.D\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{21.5}{26.0}\selectfont\bfseries\raggedright
+Gravitating clocks and energy bounds\\
+for a circular scalar cavity\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent Two concentric rings carry clocks in circularly symmetric Einstein gravity in $2+1$ dimensions. A massless scalar field occupies the intervening annulus. We compute the clock rates, the mass at infinity and the surface stresses from the field equations. When both rings are pressureless and remain at rest in vacuum gaps, nonzero radiation prevents even one direct signal from crossing the annulus within that interval. Reflecting rings with appropriate stresses allow a direct rate comparison.
+
+Let $a$ be the ratio of the radii and let $b=1/(4G)$. The ratio of the proper clock rates is $\exp(-E/b)$, where $E$ is the conserved energy of the reduced radial wave. We require a nondegenerate conical exterior and impose the dominant energy condition on both rings. With two real field components the supremum of $E$ over solutions satisfying these requirements for all time is $b(1-a)$. With one real component the supremum is $b(1-a)/2$ outside a countable set of radius ratios. Exceptional ratios at which this last value is exceeded are dense in an open interval. We give an example with two frequencies in exact ratio seven.
+
+The proof uses a boundary identity and rational independence of radial frequencies for generic annuli. For every finite duration, a single component can approach the two-component bound. We give the corresponding restrictions at fixed ring masses. The stresses can be realized along individual solutions by surface fields. Specifying both equilibrium pressures in advance permits at most one energy for fixed masses and radii. The results delimit the use of such rings as physical references in reduced gravitational models.\par
+\vfill
+\noindent{\small\color{note}The model and results are stated in Sections~\ref{sec:conditions} and~\ref{sec:results}. The material assumptions and limits on interpretation are discussed in Sections~\ref{sec:walls}--\ref{sec:clocks} and~\ref{sec:discussion}.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+\begingroup
+\setlength{\parskip}{0pt}
+\linespread{1.0}\fontsize{10.4}{12.2}\selectfont
+\makeatletter
+\renewcommand*\l@section[2]{\vskip 7.4pt\@dottedtocline{1}{0pt}{1.92em}{\bfseries#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\input{math/rngintro}
+\input{math/rngconditions}
+\input{math/rngresults}
+\input{math/rnggeometry}
+\input{math/rngjunction}
+\input{math/rngdust}
+\input{math/rngreflecting}
+\input{math/rngmeasurements}
+\input{math/rngpressure}
+\input{math/rngvirial}
+\input{math/rngnecessity}
+\input{math/rngmodes}
+\input{math/rngsharp}
+\input{math/rngfixed}
+\input{math/rngregular}
+\input{math/rnggeneric}
+\input{math/rngsingle}
+\input{math/rngresonances}
+\input{math/rngfinite}
+\input{math/rngcalibration}
+\input{math/rngwalls}
+\input{math/rngclocks}
+\input{math/rngfinitecase}
+\input{math/rngrecords}
+\input{math/rngdiscussion}
+\input{math/rngrefs}
+\end{document}

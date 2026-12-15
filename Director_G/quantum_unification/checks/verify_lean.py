@@ -228,7 +228,15 @@ modules={
 'TimingSine':'product step_difference telescope sum_cos overlap normalization',
 'TimingProfile':'rate cumulative endpoint height averaged slope_gain margin',
 'TimingSector':'same_label relative both transfer matching compression commutation',
-'TimingLocal':'band outside interval phase term squares'}
+'TimingLocal':'band outside interval phase term squares',
+'RingsWalls':'match_static rates dust capacity wall_surplus ceiling doubled sharp_choice',
+'RingsVirial':'current weighted potential gradient correction window bound',
+'RingsParity':'odd_int odd_product bessel integral_sum twice_sum parity nonzero',
+'RingsMoments':'separate triangular independence',
+'RingsCrest':'times_sine half_angle times_cosine crest seven saturated',
+'RingsCone':'first greatest construct ratio',
+'RingsRates':'diff slope material reversal increasing',
+'RingsResonance':'coefficient asymptotic gain choose'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

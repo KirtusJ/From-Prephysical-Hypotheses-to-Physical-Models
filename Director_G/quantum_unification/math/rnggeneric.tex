@@ -1,0 +1,33 @@
+\section{Nonvanishing of the frequency coefficients}\label{sec:generic}
+
+Put $W=\nu_n/y$ and $q=x^2/(8y^2)$. Integrating $\theta_m'$ between the two Bessel arguments, using $t=\nu_n(1+xs)/x$, gives the following identity for formal expansions at $x=0$:
+\begin{equation}\label{eq:implicit}
+ W\int_0^1
+ \frac{\dd s}{\mathcal F\bigl(8q/[W^2(1+xs)^2]\bigr)}=1 .
+\end{equation}
+At this stage $n$ is fixed. The large-argument expansion can be used to any fixed order uniformly in $s\in[0,1]$ because $\nu_n\to y>0$. The leading term of $\mathcal F$ is one, so inversion of the truncated expansion preserves the required order of remainder. These are asymptotic expansions of an analytic eigenfrequency. Their coefficients are therefore its Taylor coefficients. Convergence of the infinite series for $\mathcal F$ is unnecessary.
+
+Now regard $q$ and $x$ as separate formal variables. Equation~\eqref{eq:implicit} uniquely specifies a series $\mathcal W(x,q)$ with constant term one. In fact the terms of the integrand other than one carry a factor $q$. At a given positive total degree only lower coefficients of $\mathcal W$ enter these terms. Integrating polynomials in $s$ coefficient by coefficient gives a recursion over the rationals. Substituting $q=x^2/(8y^2)$ recovers $W$ by uniqueness.
+
+\begin{lemma}\label{lem:odd}
+For every $j\ge0$, $j![q^j]\mathcal W(0,q)$ is an odd integer.
+\end{lemma}
+\begin{proof}
+Write $w(q)=\mathcal W(0,q)$ and $w_n=w^{(n)}(0)$. Then
+$w=\mathcal F(8q/w^2)$. Define $Q(\ell,j)=(w^{-\ell})^{(j)}(0)$ for nonnegative integers $\ell,j$. We have $Q(\ell,0)=1$, $w_0=1$, and
+\begin{align}
+ w_n&=a_n+\sum_{j=1}^{n-1}\binom n j a_j Q(2j,n-j),\quad n\ge1,\label{eq:odd1}\\
+ Q(\ell,n+1)&=-\ell\sum_{i=0}^n\binom n i w_{i+1}Q(\ell+1,n-i).\label{eq:odd2}
+\end{align}
+The second line follows by differentiating $w^{-\ell}$ once, then using Leibniz's rule. In increasing order of $n$, compute $w_n$ first and then all $Q(\ell,n)$. The second line ensures that each positive-order derivative is an integer divisible by $\ell$ for $\ell>0$. All correction terms in the first line are therefore even. Equation~\eqref{eq:odd} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ann}]
+For every $j\ge0$, the coefficient of $x^{2j}$ in $\nu_n$ is $y P_j(y^{-2})$, where $P_j$ has degree at most $j$. Its leading coefficient is $w_j/(8^j j!)\ne0$ by the lemma. Thus $P_0,\ldots,P_{N-1}$ span all polynomials of degree less than $N$.
+
+If a relation among $N$ distinct frequency functions holds on an open interval, analyticity extends it to the expansion at zero. For its coefficients $d_n$ we obtain $\sum_n d_n y_n P(y_n^{-2})=0$ for every polynomial of degree below $N$, where $y_n=n\pi$. Interpolating at the distinct points $y_n^{-2}$ gives $d_n y_n=0$ for each $n$. This proves the first assertion. Each nontrivial finite integer combination is consequently a nonzero analytic function and has a discrete zero set in $(0,1)$. The collection of such combinations, including the choice of $m$, is countable.
+\end{proof}
+
+\begin{remark}
+The proof uses the integer order. At order $1/2$ the potential in~\eqref{eq:thin} vanishes, $a_1=0$, and $\nu_n=n\pi$ for every shape. Even the first two frequencies then have a fixed integer relation.
+\end{remark}

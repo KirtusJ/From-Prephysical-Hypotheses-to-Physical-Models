@@ -1,0 +1,24 @@
+\section{Boundary loads and admissibility}\label{sec:pressure}
+
+Define the two dimensionless functions and their limits by
+\begin{equation}\label{eq:loads}
+ X=\frac{A h_A}{b},\quad Y=\frac{B h_B}{b},\qquad
+ U=\frac{\alpha}{c},\quad V_*=\frac{\beta}{k}.
+\end{equation}
+For a fixed wave, the surface and exterior conditions become
+\begin{equation}\label{eq:support}
+ X(\eta)\le U,\qquad Y(\eta)\le V_*,\qquad V_*<1 .
+\end{equation}
+There is an absolute upper bound on the outer load because further increasing the outer mass would close the asymptotic cone. The inner load has no analogous absolute bound when the inner mass is allowed to approach $b$. For a given wave the inner mass also changes $k$, so simultaneous satisfaction requires checking both inequalities.
+
+\begin{lemma}\label{lem:masschoice}
+A wave with bounded $X$ can be supported for the specified time by some positive masses satisfying~\eqref{eq:support} if and only if $\sup Y<1$.
+\end{lemma}
+\begin{proof}
+Necessity follows from the constant $V_*$. Conversely choose $0<c<1/(1+\sup X)$ and then $k\sup Y<\beta<k$, with $\beta>0$. This gives strict margins and the reconstruction in Section~\ref{sec:reflect} applies.
+\end{proof}
+
+The lemma does not specify a material which will adapt its pressure to any prescribed wave. It supplies a criterion for the stress tensors in the problem.
+
+\subsection{Energy normalization}
+For either endpoint $R$, the Dirichlet condition gives $h_R=R|\phi_r(R)|^2/2$. The dimensionless pressure tested by~\eqref{eq:support} thus contains $R^2$, not just the factor $R$ in the radial energy measure. For a monochromatic field the relevant distinction is between its time-averaged load and its maximum. The two are equal for a circular motion in an internal plane. For a single real sinusoidal boundary derivative, the maximum is twice the time average. When many modes are present, whether they can approach their extrema together becomes part of the physical condition.

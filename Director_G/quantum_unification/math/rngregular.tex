@@ -1,0 +1,44 @@
+\section{Frequency dependence on the radius ratio}\label{sec:regular}
+
+To determine the one-component peak we need an arithmetic property of the spectrum. We prove it also for the other fixed integer angular orders of the ordinary planar Dirichlet annulus. The gravitational calculation only uses order zero.
+
+\begin{theorem}\label{th:ann}
+Fix $m\in\{0,1,\ldots\}$. The positive frequencies $\omega_{m,n}$, $n\ge1$, of
+\[
+ u''+r^{-1}u'+(\omega^2-m^2/r^2)u=0,\qquad u(A)=u(B)=0
+\]
+have the following properties.
+\begin{enumerate}
+ \item As functions of the shape $A/B$, the dimensionless frequencies $(B-A)\omega_{m,n}$ are linearly independent over $\RR$ on each open subinterval of $(0,1)$.
+ \item Except on a countable set of shapes, the values at a given shape are rationally independent. The same exceptional set can be used for all integer $m$ when testing relations separately within each order.
+\end{enumerate}
+\end{theorem}
+
+Part 1 concerns functions. Part 2 concerns numerical values, for which linear independence over $\RR$ would be impossible for two frequencies. We make no assertion about relations between different angular orders.
+
+\subsection{Regularity at the thin annulus limit}
+Let $x=(B-A)/A$, $s=(r-A)/(B-A)$, $\nu_n=(B-A)\omega_{m,n}$ and $y=n\pi$. Up to normalization, $\sqrt r\,u$ is a Dirichlet eigenfunction of
+\begin{equation}\label{eq:thin}
+ -\partial_s^2+\frac{(m^2-1/4)x^2}{(1+xs)^2},\quad 0<s<1,
+\end{equation}
+with eigenvalue $\nu_n^2$. The ordered frequencies are real analytic in $x>0$ and extend analytically through $x=0$, with $\nu_n(0)=y$. For clarity, take the solution $v$ of~\eqref{eq:thin} at spectral parameter $\ell$ with $v(0)=0$, $v'(0)=1$. Iteration of the integrated equation on $[0,1]$ converges locally uniformly in the complex variables $x,\ell$ near each real point of interest, by the factorial bound for a Volterra series. Thus $v(1)$ is analytic. At a Dirichlet eigenvalue,
+\[
+  v'(1)\partial_\ell v(1)=\int_0^1 v^2\,\dd s>0 .
+\]
+This follows by differentiating the equation and integrating its Wronskian. The implicit function theorem and positivity give the claim. The nodes label the same branch throughout, by simplicity and continuity.
+
+\subsection{Phase increment}
+Use $J_m(t)+\ii Y_m(t)=M_m(t)\exp(\ii\theta_m(t))$ on $t>0$, with continuous phase. The Wronskian gives $M_m^2\theta_m'=2/(\pi t)$, so the phase increases strictly. The solution vanishing at $A$ is proportional to
+\[
+ J_m(\omega A)Y_m(\omega r)-Y_m(\omega A)J_m(\omega r).
+\]
+At its $n$th zero after $A$ the phase change is $n\pi$. This numbering also follows by continuation from $x=0$, using the large-argument phase derivative. Define the formal series $\mathcal F$ by the fixed-order expansion~\cite[10.18.8, 10.18.17]{dlmf}
+\begin{equation}\label{eq:bessel}
+ \frac{\pi t}{2}M_m^2(t)\ \sim\ \mathcal F(t^{-2}),\qquad
+ \mathcal F(8z)=\sum_{j\ge0}a_j\frac{z^j}{j!}.
+\end{equation}
+Here $a_0=1$ and
+\begin{equation}\label{eq:odd}
+ a_j=(2j-1)!!\prod_{\ell=1}^j\bigl(4m^2-(2\ell-1)^2\bigr).
+\end{equation}
+Every $a_j$ is an odd integer. This normalization is useful because the product rule in exponential series uses integer binomial coefficients.

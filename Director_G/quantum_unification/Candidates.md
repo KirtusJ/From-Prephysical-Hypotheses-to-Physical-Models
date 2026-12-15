@@ -198,3 +198,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q16.C · 15 December 2026 UTC
 
 **Condition the clock claim on the way the two systems were prepared.** For the [one-sided shift](TimeDecision.md), a small signal and a large independent reference can realize an invariant measurement. The optimal exponents change when common classical choices are available. A fixed total energy also permits a pure entangled realization. These are conditional models of a reference. They leave open how a dynamical theory supplies the one-sided shift.
+
+### Q16.D · 15 December 2026 UTC
+
+**Retain the circular model as a test of clock calibration.** [Fixed surface actions](math/rngwalls.tex) and pressures chosen for a particular solution have different predictive content. Reject identification of material phase ratios with proper time ratios across equilibria without correcting for the [change of radius](math/rngclocks.tex). The compressive inner ring poses a stability question outside the circular sector.

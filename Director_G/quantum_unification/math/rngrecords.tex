@@ -1,0 +1,21 @@
+\section{Reproducibility and independent calculations}\label{sec:records}
+
+\subsection{Interval calculation and display}
+The interval inequalities in Section~\ref{sec:finitecase} concern a root in a box. All pressure and energy comparisons use enclosures on that box. The four controls which move the centre by two radii in either coordinate fail the displacement test. The certificate depends on the correctness of the ball arithmetic and special-function enclosures. It does not require the exploratory root search. The accompanying table check compares fourteen printed entries, the two root centres, plotted samples and the pressure limit against the exported data. These comparisons check transcription.
+
+\subsection{Integration without Bessel functions}
+A separate C computation in PCP-OS used the coordinates $s=\log(r/A)$, $x=\omega r$, $u=\phi_{\rm radial}$ and $v=\dd u/\dd s$. For $j=1,7$ the integration started at $x=j\widehat X$, $u=0$, $v=1$, where $\widehat X$ is $X_*$ rounded to the fixed point grid. The integration equations are
+\[
+ \frac{\dd}{\dd s}(x,u,v,I)
+       = (x,v,-x^2u,v^2+x^2u^2),\qquad I(0)=0.
+\]
+The endpoint $s=\log(Z/X_*)$ was also rounded. At a root the predicted squared slope ratio is $1/v^2$. For the energy, the computation used the integrated value $I/v^2$ in place of $1-r_j$ in~\eqref{eq:mixenergy}. This follows directly from integrating the radial energy and averaging the two phase quadratures. The equality $I=v^2-1$ at the endpoint also follows by differentiating $v^2+x^2u^2$ and using equipartition for a Dirichlet mode.
+
+The calculation used fourth-order Runge--Kutta steps with 48 fractional bits. At 512, 1,024, 2,048, 4,096 and 8,192 steps, the absolute residuals in $u$ for the higher frequency, rounded in units of $10^{-9}$, were
+\[
+ 168765,\quad 10713,\quad 672,\quad 42,\quad 2 .
+\]
+At the finest mesh the energy rounded to $0.509951875$. The two normalized loads at 257 phases agreed with the rounded host samples to within $5.0\times10^{-8}$. The comparison script rejected 265 changes to the numerical and execution records. The guest used a UEFI boot under the same host. This calculation checks the numerical example by a different method. It cannot establish exact resonance or independent hardware calibration.
+
+\subsection{Formal checks}
+The Lean sources whose names begin with \texttt{Rings} accompany this article. They check selected implications including the two derivative recurrences in Lemma~\ref{lem:odd}, the triangular and moment elimination steps, the trigonometric peak inequality and algebra in the energy estimates. They do not derive the Einstein equations, justify the asymptotic expansions, implement interval evaluation of the Bessel functions or establish the full statements of the theorems in a proof assistant. The proof inputs are recorded with the source files.

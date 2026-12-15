@@ -147,3 +147,7 @@ At P10 and P11, [regular joint output](Drives.md) constrains the entire measurem
 ### Q16.C
 
 At P6 and P8 the [product preparation bound](math/timproduct.tex) quantifies the price of an independent phase reference. At P10 and P11 a [stationary separable construction](math/timseparable.tex) shows why local dimension exponents do not establish entanglement. The [field application](math/timranges.tex) still assumes the readout and a duration given in boundary time. A common unknown shift gives no signal to a readout invariant under that shift. Deriving a usable relative operation inside the same gravitational model remains open.
+
+### Q16.D
+
+At P7 and P8 the [ring comparison](Rings.md) couples the reference stress to the same classical geometry as the field. Existence of two different proper rates does not guarantee that their owners can signal each other. Even a material clock which can be compared needs a [load-dependent calibration](math/rngclocks.tex). The [pressure comparison](math/rngfinitecase.tex) gives a test with equal scalar energies. P12 requires the quantum dynamics of the supports and signals as well as the field.

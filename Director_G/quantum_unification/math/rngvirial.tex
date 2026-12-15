@@ -1,0 +1,48 @@
+\section{Identities on a finite time interval}\label{sec:virial}
+
+For the rest of the cavity analysis all fields have zero Dirichlet values. Put $v=\sqrt r\,\phi$ and $V=1/(4r^2)$. With the integrals here taken from $A$ to $B$,
+\[
+ v_{\eta\eta}=v_{rr}+Vv,\qquad
+ E=\frac12\int\bigl(|v_\eta|^2+|v_r|^2-V|v|^2\bigr)\dd r,\qquad
+ h_R=\tfrac12|v_r(R)|^2 .
+\]
+The energy formula follows by one integration by parts. For
+\[
+ J=\int v_\eta\cdot v_r\,\dd r,\quad
+ M=\int r\,v_\eta\cdot v_r\,\dd r,\quad
+ I=\frac14\int |v|^2r^{-3}\,\dd r
+\]
+we claim
+\begin{equation}\label{eq:virial}
+ J'=h_B-h_A+I,\qquad M'=B h_B-A h_A-E .
+\end{equation}
+A prime on a time-dependent integral means $\dd/\dd\eta$. Indeed
+\[
+ \dt(v_\eta\cdot v_r)
+ =\tfrac12\ur\bigl(|v_r|^2+|v_\eta|^2+V|v|^2\bigr)
+      -\tfrac12 V'|v|^2 .
+\]
+Integration gives the first identity. Multiplication by $r$ before integration gives the second since $r V'=-2V$. The signs of the potential terms are important. Dropping the potential in the transformed equation would remove the strict comparison between the two time averages.
+
+\begin{lemma}\label{lem:outmult}
+For $F=M-AJ$ and $H=BJ-M$ one has
+\begin{align}
+ F'&=L h_B-E-A I,& |F|&\le L E,\label{eq:F}\\
+ H'&=E-L h_A+B I,& |H|&\le L C_a E,\qquad
+ C_a=\sqrt{1+\tfrac18\log^2(1/a)}.\label{eq:H}
+\end{align}
+\end{lemma}
+\begin{proof}
+The derivative formulas follow from~\eqref{eq:virial}. For the first bound use
+\begin{align*}
+ \int (r-A)^2|v_r|^2\dd r
+ &=\int (r-A)^2 r|\phi_r|^2\dd r\\
+ &\quad +\int \left(\frac{(r-A)^2}{4r}-(r-A)\right)|\phi|^2\dd r\\
+ &\le L^2\int r|\phi_r|^2\dd r .
+\end{align*}
+Here the mixed product was integrated by parts. Cauchy--Schwarz followed by the arithmetic--geometric mean inequality gives the bound on $F$. For $H$, use
+\[
+ |\phi(r)|^2\le\log(r/A)\int_A^B s|\phi_r(s)|^2\dd s .
+\]
+The identity $\int |v_r|^2=\int r|\phi_r|^2+\int|\phi|^2/(4r)$ now gives $\int|v_r|^2\le C_a^2\int r|\phi_r|^2$. Bound the weight $B-r$ in $H$ by $L$ and apply the same two inequalities.
+\end{proof}

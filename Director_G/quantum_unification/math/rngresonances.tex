@@ -1,0 +1,56 @@
+\section{Exceptional radius ratios}\label{sec:resonances}
+
+We now show that the single-component conclusion genuinely depends on the shape. Set $B=1$, $A=a$ by rescaling lengths and times, and use only $m=0$. Define
+\[
+ D(a)=\frac{(1-a)^2}{8\pi^2 a}.
+\]
+
+\subsection{Uniform high-frequency estimates}
+On compact subintervals of $0<a<1$, as $n\to\infty$,
+\begin{align}
+ \frac{(1-a)\omega_n}{\pi}&=n-D(a)/n+O(n^{-3}),\label{eq:freq}\\
+ \frac{1-\rho_n}{1-a}
+    &=1-\frac{(1+a)D(a)}{n^2}+O(n^{-3}).\label{eq:ratio}
+\end{align}
+For the first equation use $\theta_0'(t)=1+1/(8t^2)+O(t^{-4})$ in the phase increment. Thus
+$n\pi=(1-a)\omega_n+(a^{-1}-1)/(8\omega_n)+O(\omega_n^{-3})$.
+The leading estimate in Section~\ref{sec:modes} then gives~\eqref{eq:freq}.
+
+For the second, renormalize the transformed eigenfunction to satisfy $v_n'(a)=\omega_n$. Its integral equation is
+\[
+ v_n(r)=\sin(\omega_n(r-a))-
+ \frac{1}{\omega_n}\int_a^r
+   \sin(\omega_n(r-u))V(u)v_n(u)\,\dd u .
+\]
+Since $V$ is uniformly bounded on the indicated shape interval, the integral term is $O(\omega_n^{-1})$ uniformly. The identity for $S_n'$ in Section~\ref{sec:modes}, with one integration by parts for the double-frequency cosine, gives
+\[
+ v_n'(1)^2=\omega_n^2-\frac{a^{-2}-1}{8}+O(\omega_n^{-1}).
+\]
+Using $\rho_n=a\,\omega_n^2/v_n'(1)^2$ yields~\eqref{eq:ratio}.
+
+\subsection{Existence of resonances}
+Fix a target $a_0$ with $2D(a_0)>1+a_0$. For each large $n$ take an odd positive integer $j_n$ nearest to $n/D(a_0)$ and let $\ell_n=n j_n-1$. On a compact interval containing $a_0$ in its interior,~\eqref{eq:freq} implies
+\[
+ \frac{1-a}{\pi}(\omega_{\ell_n}-j_n\omega_n)
+   =-1+\frac{j_n}{n}D(a)+O(n^{-2})
+   \longrightarrow -1+\frac{D(a)}{D(a_0)}
+\]
+uniformly. The limit has opposite signs at the two ends since $D$ is strictly decreasing. There are exact resonances at shapes $a_n\to a_0$. This targets an arbitrary point of an open interval. Convergence to a single preassigned shape alone would not prove density.
+
+\subsection{Controlling the pressure at every phase}
+At such a shape write $j=j_n$, $s=\omega_n\eta$. Normalize the outer boundary trace $g$ of Section~\ref{sec:single} to
+\begin{equation}\label{eq:mix}
+ g=\sqrt p\,\frac{\cos s-j^{-2}\cos(js)}{1-j^{-2}},\qquad 0<p<1 .
+\end{equation}
+Both component amplitudes can be set by initial data since the two endpoint slopes are nonzero. The inequality $|\sin(ju)|\le j|\sin u|$ follows by induction using the addition formula. At $u=s/2$ it gives $1-\cos(js)\le j^2(1-\cos s)$. Applying the same inequality at $s+\pi$ and using odd $j$ gives the opposite extremum. Consequently $\sup Y=p$ exactly, including all phases between the two maxima of $Y$ in one period.
+
+Averaging the two distinct frequencies yields
+\begin{equation}\label{eq:mixenergy}
+ z=\frac{p}{2}\,
+ \frac{1-\rho_n+j^{-4}(1-\rho_{\ell_n})}{(1-j^{-2})^2}.
+\end{equation}
+At $p=1$ the expression is a limiting value only. Its ratio to $(1-a_n)/2$ has the expansion
+\[
+ 1+\frac{2D(a_0)^2-(1+a_0)D(a_0)}{n^2}+o(n^{-2}) .
+\]
+The coefficient is positive. For each sufficiently large $n$, choose $p<1$ close enough to one to retain the strict improvement. The other boundary trace is bounded, so Lemma~\ref{lem:masschoice} gives strict admissibility. This proves the density assertion of Theorem~\ref{th:energy}. A countable subset of an interval may be dense there. We have not classified all exceptional ratios or optimized the excess at each one.

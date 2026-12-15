@@ -1,0 +1,26 @@
+\section{Finite observations at an arbitrary shape}\label{sec:finite}
+
+The time required for a collection of modes to attain nearly simultaneous maxima need not be uniformly bounded. This permits the two limits in Theorem~\ref{th:energy} to differ.
+
+\begin{prop}\label{pr:finite}
+Fix $0<a<1$, $T<\infty$, positive masses and a positive $z$ satisfying~\eqref{eq:open} with $\lambda=1$. A single real field with that energy can satisfy both wall inequalities strictly throughout $0\le\eta\le T$.
+\end{prop}
+\begin{proof}
+Let $P(s)=\sum_{j\in J} d_j\cos(js)$ be a Fejér mean of $\sgn(\cos s)$. Its index set consists of positive odd integers. The normalized Fejér kernel
+\[
+ \frac{1}{N+1}\left|\sum_{\ell=0}^N \exp(\ii\ell s)\right|^2
+\]
+is nonnegative and has mean one. Thus $|P|\le1$. Its mean square $m_P=\frac12\sum d_j^2$ approaches one by Parseval, since the Fourier multipliers $(1-|j|/(N+1))_+$ converge to one. Take a fixed polynomial with $m_P$ sufficiently close to one.
+
+Use the modes $jn$ for $j\in J$ with outer normalized trace
+\[
+ g_B(\eta)=D_n\sum_{j\in J} d_j\cos(\omega_{jn}\eta),\qquad
+ D_n^2=\frac{2z}{\sum_{j\in J}(1-\rho_{jn})d_j^2}.
+\]
+The energy is exactly $bz$, by spatial orthogonality or the unrestricted time average of the free evolution. No wall inequality outside the observation interval is invoked. Also $D_n^2\to z/[(1-a)m_P]$. For each fixed $j$,
+$\omega_{jn}-jn\pi/L=O(1/n)$. Hence the trace differs from $D_nP(n\pi\eta/L)$ by $o(1)$ uniformly on the specified interval.
+
+The inner derivative of mode $jn$ relative to its outer derivative in the load normalization has magnitude $\sqrt{\rho_{jn}}$ and sign $(-1)^{jn}$ by the node count. The signs coincide for all the chosen $j$. Thus $g_A(\eta)$ differs uniformly from $(-1)^n\sqrt a\,D_n P(n\pi\eta/L)$ by $o(1)$. The strict inequalities in~\eqref{eq:open} leave room to take $m_P$ close enough to one and then $n$ large enough that both peak loads on the interval are admissible.
+\end{proof}
+
+The proposition and Lemma~\ref{lem:masschoice}, or the mass choices in~\eqref{eq:exactcone}, show that $U_{d,T}(a)\ge1-a$ for every finite $T$. Inequality~\eqref{eq:finite} gives the matching limit from above. This completes the proof of Theorem~\ref{th:energy}. The construction uses increasing frequencies. At a generic ratio with $z>(1-a)/2$, a continuation of these same waves and fixed radii must violate at least one pressure inequality eventually.
