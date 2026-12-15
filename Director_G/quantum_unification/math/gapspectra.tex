@@ -1,0 +1,60 @@
+\section{Reduction to spatial spectra}\label{sec:spectra}
+
+Put $Z=(\partial_t\phi,\partial_1\phi,\partial_2\phi,\partial_3\phi,\mu\phi)$, omitting the last entry if $\mu=0$. For spacelike events $x,y$, local commutativity makes $W_{ij}(x,y)=\langle Z_i(x)Z_j(y)\rangle$ real. Wick contraction gives
+\begin{equation}\label{eq:positive}
+       \cov(\rho(x),\rho(y))=\tfrac12\sum_{i,j} W_{ij}(x,y)^2 .
+\end{equation}
+Consequently either zero condition implies the same zeros in each cross kernel. This linear constraint is preserved by averaging the two-point functions. One may form the centered quasifree state with the averaged two-point function because the commutator and positivity are preserved. Directly averaging the density covariances of states with different means of $\rho$ would not justify this step.
+
+Conversely, vanishing of all the $W_{ij}$ makes the Wick moments between the two groups factorize. On any list of events satisfying the condition pairwise, every connected density correlation of order at least two therefore vanishes. This argument uses both Gaussianity and centering. Connected terms from a displacement or a fourth cumulant are not controlled by the sum of squares.
+
+\subsection{Symmetry and the zero mode}
+
+For homogeneous states average the two-point functions under spatial rotations, acting also on the vector indices, and under time reversal about the midpoint with complex conjugation. The energy expectation is unchanged. These compact averages preserve the smooth vacuum difference. The symmetrized displacement--velocity cross covariance at time zero vanishes, and the momentum covariances are radial. In what follows a hat denotes spatial transform with phase $e^{-i\mathbf k\cdot\mathbf x}$ and inversion measure $\dd^3\mathbf k/(2\pi)^3$. Set
+\[
+     k=|\mathbf k|,\qquad w=k^2+\mu^2,\qquad
+     \omega=\sqrt w,\qquad \vac(k)=1/(2\omega).
+\]
+Write $F_t,G_t$ for the spatial spectra of the equal-time displacement and velocity covariances. Write $F=F_0$, $G=G_0$ and $D=G-wF$.
+
+If $\mu>0$, the two equal-time kernels have support in the closed unit ball by \eqref{eq:positive}. If $\mu=0$, $G_t$ still has this property but only the spatial Hessian of the displacement kernel is immediately known to vanish outside the ball. The kernel there is affine and even, hence constant. Subtract this constant when defining its compact part. In momentum space this removes a measure at zero, invisible to the derivatives. More explicitly, a translation-invariant displacement covariance is of positive type and has a positive tempered spectral measure. An atom at zero has nonnegative weight. At $t=0$ it has no mixed part by time reversal and no accompanying velocity atom because $G$ is an ordinary function. It represents a spatially and temporally constant fluctuation and may be omitted throughout. This argument does not discard any nonzero momentum.
+
+We say that an entire function has type at most $a$ if, for some $C,N$,
+\begin{equation}\label{eq:type}
+             |f(z)|\le C(1+|z|)^N e^{a|\Imag z|}.
+\end{equation}
+We use the distributional Paley--Wiener theorem for a ball \cite{pw}. A radial distribution supported in the ball of radius $a$ has an even entire spectrum of type at most $a$ in the scalar variable $k$. Conversely, such a spectrum gives a distribution with that support in every spatial dimension. Indeed $f(\sqrt{z\cdot z})$ is entire by evenness, and the square root has imaginary part of modulus at most $|\Imag z|$ by $|z\cdot z|\le |z|^2$. This also proves the several-variable growth estimate. In particular $F_t,G_t$ have type at most one.
+
+\subsection{Positivity and excitation energy}
+
+At nonzero momentum, positivity of the equal-time field and velocity matrix with its prescribed imaginary part is equivalent to
+\begin{equation}\label{eq:uncertain}
+ \begin{pmatrix}F&i/2\\-i/2&G\end{pmatrix}\succeq0,
+ \qquad F>0,\qquad FG\ge\tfrac14 .
+\end{equation}
+Here and below the two conditions on the right describe the matrix on the left. This follows by testing on arbitrary smooth pairs of functions localized in momentum. Continuity gives the conditions also at zero for the compact parts. Conversely \eqref{eq:uncertain} and free propagation define a centered quasifree state.
+
+Define the nonnegative spectral energy above the vacuum by
+\begin{equation}\label{eq:e}
+ e=\tfrac12(G+wF-\omega)=wF+D/2-\omega/2,\qquad
+ \CE(F,D)=\frac{1}{2\pi^2}\int_0^\infty k^2 e(k)\,\dd k.
+\end{equation}
+Inversion of the vacuum-subtracted Cauchy kernels gives the mean density $\CE$. To check convergence, note that the equal-time difference from the vacuum is smooth everywhere. Outside a ball it is minus the vacuum kernel after subtraction of any constant. The vacuum displacement kernel is
+\[
+ V_\mu(\mathbf x)=\frac{1}{16\pi^2}
+       \int_0^\infty u^{-2}\exp\!\left(-\mu^2u-\frac{|\mathbf x|^2}{4u}\right)\dd u .
+\]
+The velocity kernel is $(-\Delta+\mu^2)V_\mu$. Each spatial derivative of order $j$ of $V_\mu$ is $O(|\mathbf x|^{-2-j})$ away from zero, by scaling under this integral, with exponential decay for positive mass. Integration by parts to arbitrarily high order, also after multiplying by spatial monomials, shows that $F-\vac$ and $G-w\vac$ decay rapidly with all derivatives at large $k$. We use this large-momentum qualification throughout, since the vacuum spectra at zero mass are singular at the origin. Conversely these rapid bounds and local integrability ensure a smooth vacuum difference after free propagation.
+
+For $w>0$ set
+\begin{equation}\label{eq:b}
+ \bb(w,D)=\frac{\sqrt{w+D^2}-D}{2w}
+        =\frac1{2(\sqrt{w+D^2}+D)} .
+\end{equation}
+Solving \eqref{eq:uncertain} for $F$ gives
+\begin{align}
+       F&\ge\bb(w,D), \label{eq:admit}\\
+       e&\ge\frac{\sqrt{w+D^2}-\omega}{2}
+          =\frac{D^2}{2(\sqrt{w+D^2}+\omega)}. \label{eq:emin}
+\end{align}
+Indeed $(wF+G)^2-D^2=4wFG$. We only use formulas dividing by $w$ away from the simultaneous zero of $k$ and $\mu$.

@@ -1,0 +1,56 @@
+\section{Finite energy and smooth approximation}\label{sec:smooth}
+
+A spatial average of states in expanding laboratories need not have smooth vacuum difference in the limit. For the lower bound in \eqref{eq:bulk} we must therefore know whether ordinary finite energy, without the high-frequency regularity, can lower the homogeneous infimum.
+
+\begin{lemma}\label{lem:density}
+In Proposition~\ref{prop:types}, replace the rapid decay requirement by finiteness of \eqref{eq:e}, retaining the same type and positivity conditions. The infimum is unchanged.
+\end{lemma}
+
+\begin{proof}
+For $T\ge1$ this was proved by \eqref{eq:lower} and the zero-mass obstruction. Let $\delta=1-T>0$. We construct smooth competitors for any finite-cost pair $F,D$. In this proof smoothness refers to the vacuum difference in spacetime.
+
+First note that
+\begin{equation}\label{eq:Ddecay}
+       |D(k)|\le2e(k)+2\sqrt{\omega e(k)},\qquad
+       D(k)=O((1+|k|)^{-1/2}).
+\end{equation}
+The inequality follows by squaring \eqref{eq:emin} after moving $\omega/2$ to the left. To prove the decay reproduce $D$ by convolution with a Schwartz kernel $K$ equal in Fourier space to one on a neighborhood of its support interval. The energy $e$ is bounded on compact sets and belongs to $L^1$ on the line. For $k$ large, the contribution from $|v|\ge k/2$ of $e(v)$ is $O(k^{-2})$ by the weighted integral. That of $\sqrt{\omega(v)e(v)}$ is bounded by $\norm{K}_2(\int_{|v|\ge k/2}\omega(v)e(v)\,\dd v)^{1/2}=O(k^{-1/2})$. On $|v|<k/2$ the convolution kernel is rapidly decreasing in $k$, and the same integrals grow at most polynomially. This proves \eqref{eq:Ddecay}.
+
+\subsection*{Contraction at fixed mass}
+
+For $r<1$ close to one set
+\[
+ D_r(k)=D(rk)/r,\qquad F_{\rm pre}(k)=rF(rk),\qquad
+ \Delta=\mu^2(r^{-2}-1).
+\]
+These operations preserve positivity for squared frequency $w+\Delta$, since $(rk)^2+\mu^2=r^2(w+\Delta)$. They also rescale the energy integrand at that frequency to $e(rk)/r$. If $\mu=0$ put $F_r=F_{\rm pre}$ and no further correction is needed. Suppose $\mu>0$. For $w\le v\le w+\Delta$ one has
+\begin{align}
+ -\partial_v\bb(v,D_r)
+    &=\frac{1}{4\sqrt{v+D_r^2}\,(\sqrt{v+D_r^2}+D_r)^2}\notag\\
+    &\le\frac{1}{4w^{3/2}}+C(1+|k|)^{-9/2} .
+       \label{eq:contract}
+\end{align}
+Indeed $D_r/\sqrt v=O(|k|^{-3/2})$ at infinity uniformly in $r$, and on compact sets $v\ge\mu^2$ and $D_r$ is bounded.
+
+Choose an even entire $g$ of type at most $1/2$ majorizing the last bound and differing from $1/(4w^{3/2})$ by $O((1+|k|)^{-9/2})$. Use the approximation of Section~\ref{sec:elapsed} on the first term and the power-decay version of \eqref{eq:major} on the second. Then $F_r=F_{\rm pre}+\Delta g$ satisfies \eqref{eq:admit} at the original mass and has type at most $r$. Its energy integrand obeys
+\begin{align}
+ e_r(k)&=\frac{e(rk)}r+\Delta\left(
+      -F_{\rm pre}+\frac1{2(\sqrt{w+\Delta}+\sqrt w)}+wg\right)\notag\\
+ &\le\frac{e(rk)}r+C'\Delta (1+|k|)^{-5/2}.
+      \label{eq:contractcost}
+\end{align}
+To see the cancellation, $F_{\rm pre}\ge\bb(w+\Delta,D_r)\ge 1/(2\sqrt w)-O((1+|k|)^{-5/2})$ by \eqref{eq:Ddecay}. The next term is at most $1/(4\sqrt w)$ and the last is $1/(4\sqrt w)+O((1+|k|)^{-5/2})$. Omitting this cancellation would give an error too large for the next step.
+
+\subsection*{Preserving the support conditions}
+
+Choose a fixed smooth admissible pair $F_c,D_c$ with types at most $1/2,\delta/2$. For positive mass take a stationary competitor at spatial distance $1/2$ by rescaling the construction in Section~\ref{sec:regular}. For zero mass use \eqref{eq:upper} at a sufficiently small positive shortfall and rescale the spatial distance by $1/2$. Explicitly the spectra at distance $a$ are $aF(ak)$ and $D(ak)/a$ for the unit problem at mass $a\mu$.
+
+Let $W$ be a real even Schwartz function with $0\le W\le1$, $W(0)=1$, of type below $\delta/2$, obtained as a squared transform of a smooth compact density. Form
+\[
+   (\tl F,\tl D)=W((1-r)k)(F_r,D_r)
+                 +\big(1-W((1-r)k)\big)(F_c,D_c).
+\]
+At each real $k$ this is a convex combination of positive covariance matrices with the same commutator. The types of the two entries are at most one and $\delta$, respectively. On the real line the entire functions before smoothing and their derivatives have polynomial growth, so the new pair has rapid decay of the vacuum difference.
+
+The weighted cost of the error in \eqref{eq:contractcost} after multiplication by $W((1-r)k)$ is $O(\Delta(1-r)^{-1/2})=o(1)$. The leading term converges to the original cost by changing variables, and the contribution from the fixed competitor tends to zero by domination. This proves the lemma without changing either the duration or the separation in the final states.
+\end{proof}

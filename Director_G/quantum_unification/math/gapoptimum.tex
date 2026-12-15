@@ -1,0 +1,48 @@
+\section{An extremal displacement covariance}\label{sec:optimum}
+
+Assume $\mu>0$ and return to $R=1/2$. We first allow finite energy without requiring the vacuum difference to be smooth. The relaxed calculation is useful even though its optimizer cannot be the two-point function of an admissible Hadamard state.
+
+\subsection{Interpolation of the resolvent}
+
+For $s\ge0$ put $t=\sqrt{\mu^2+s^2}$. Define
+\begin{equation}\label{eq:majorant}
+ M_t(z)=\frac{1-A(z)^2/A(it)^2}{z^2+t^2},\qquad
+ F_*(x)=\frac1\pi\int_0^\infty M_t(x)\,\dd s.
+\end{equation}
+Oddness removes the two apparent poles of $M_t$. Equation~\eqref{eq:S} gives
+\[
+        A(it)=-i\alpha\sinh(Rt)L_\mu(t),
+\]
+including at $t=\mu$. Thus $M_t$ is an entire function of type at most one, majorizing $(x^2+t^2)^{-1}$ on the real axis. Since $\pi^{-1}\int_0^\infty (x^2+\mu^2+s^2)^{-1}\,\dd s=\vac(x)$, the excess is
+\begin{equation}\label{eq:K}
+ F_*(x)-\vac(x)=A(x)^2 K(x),\qquad
+ K(x)=\frac1\pi\int_0^\infty
+       \frac{\dd s}{(x^2+t^2)|A(it)|^2}.
+\end{equation}
+For fixed $\mu$, $c/(1+x^2)\le K(x)\le C/(1+x^2)$ with $c>0$. For the lower bound restrict $s$ to $[0,1]$. For the upper use the first summand of \eqref{eq:series} in $L_\mu$ and the exponential growth of $\sinh(Rt)$. As $A(x)=O((1+|x|)^{-2})$, this gives finite cost and contact at every $x\in\mathcal X$.
+
+The integral of $M_t$ has the requisite type. For a direct support check, test in one real momentum dimension against a Schwartz function whose inverse transform vanishes in a neighborhood of $[-1,1]$. Each $M_t$ gives zero by its type. The interchange is justified by $M_t(x)\ge0$ and the bound on $F_*$ just obtained. Thus the inverse transform of $F_*$ is supported in $[-1,1]$. It extends to an even entire spectrum of type at most one and the radial statement follows as in Section~\ref{sec:spectra}.
+
+\subsection{Lower bound and equality}
+
+For any stationary Hadamard competitor $F$, the difference $f=F-F_*$ satisfies Lemma~\ref{lem:sample}. It follows that
+\begin{equation}\label{eq:lower}
+  \CE(F,0)-\CE(F_*,0)=\frac1{4\pi}\sum_{x\in\mathcal X}
+                                  w_x(F(x)-\vac(x))\ge0 .
+\end{equation}
+This lower bound also applies to a finite-cost majorant without the rapid decay requirement. Indeed $P|f|$ is integrable. The function $f$ is bounded because it is of type one and integrable on the real line. Convolution with a Schwartz kernel whose Fourier transform is one on a neighborhood of $[-1,1]$ reproduces it. Apply the quadrature to
+\[
+ f((1-\eps)z)\,\sinc^8(\eps z/8),\qquad
+ \sinc v=\sin(v)/v .
+\]
+The integral converges to $\int P f$ by a change of variable and domination. The negative part of the node sum is controlled, uniformly for $0<\eps<1/2$, by $Cw_x(1+|x|)^{-6}$ from \eqref{eq:K}. Fatou's lemma therefore gives the lower bound.
+
+If equality holds for a Hadamard competitor, $f$ has double zeros at every node, since both majorants touch $\vac$ there. Hence $f/A^2$ is entire. On the four sides of the expanding squares used for the quadrature, $|A(z)|\ge c |z|^{-2}e^{R|\Imag z|}$ and \eqref{eq:growth} applied to $z^6 f$ bounds the quotient by $C|z|^{-2}$. The maximum principle gives $f=0$. But along $x=(n+1/2)\pi/R$, \eqref{eq:K} bounds $F_*-\vac$ below by a positive multiple of $x^{-6}$ for large $n$. This excludes Hadamard regularity. Symmetry averaging excludes attainment by an unsymmetrized homogeneous state as well.
+
+\subsection{Approximation by Hadamard states}\label{sec:regular}
+
+Let $R_j\uparrow R$ with $R_j>R/2$. Form $A_{R_j}$ by \eqref{eq:HJ}, using the corresponding value of $\alpha$. Let $\eta$ be a smooth even nonnegative density on $(-1,1)$ with compact support and integral one. Replace $A$ throughout \eqref{eq:majorant} by
+\[
+       A_j(z)=A_{R_j}(z)\widehat\eta((R-R_j)z).
+\]
+Its type is at most $R$. The extra factor has modulus at most one on the real line and is at least one on the imaginary axis by symmetry. Denote the resulting $F_*,K$ by $F_j,K_j$. Both bounds on $K_j$ in \eqref{eq:K} are uniform in $j$, since $R_j$ stays away from zero and the factors on bounded imaginary intervals are uniformly bounded. Also $A_j(x)=O((1+|x|)^{-2})$ uniformly. For each $j$, $A_j$ is rapidly decreasing on the real line with all derivatives. The differentiated integrals defining $K_j$ have polynomial bounds. Consequently $F_j-\vac$ is Schwartz and $F_j$ is admissible. Domination in \eqref{eq:K} and \eqref{eq:statcost} gives $\CE(F_j,0)\to\CE(F_*,0)$. We have proved $E_*(\mu)=\CE(F_*,0)$ and nonattainment.

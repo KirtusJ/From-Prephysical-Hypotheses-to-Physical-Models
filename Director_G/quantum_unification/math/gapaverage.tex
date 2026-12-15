@@ -1,0 +1,58 @@
+\section{A lower bound without spatial homogeneity}\label{sec:average}
+
+Suppose there is a sequence $L\to\infty$ of cubic laboratories and states satisfying \eqref{eq:equal} there, with
+\[
+       \langle H_{\rm vac}\rangle/L^3\longrightarrow C<\infty .
+\]
+We show $C\ge E(\mu,T)$. A bound on a spatial integral of a locally normal-ordered density does not by itself bound its integral over a subregion, because a local expectation can be negative. We use a positive operator on the one-particle space instead.
+
+\subsection{A uniform bound for translated tests}
+
+Write $\dd\nu=\dd^3\mathbf k/(2\pi)^3$. In the momentum representation put
+\[
+                  a_E(g)=a(\sqrt\omega\,g),\qquad
+                  g_z(\mathbf k)=e^{i\mathbf k\cdot z}g(\mathbf k).
+\]
+Use the convention that $a$ is antilinear. The positive form $\langle a_E(g)^*a_E(g)\rangle$ is represented on $L^2(\dd\nu)$ by a positive trace-class operator $\Gamma_L$ of trace $\langle H_{\rm vac}\rangle$. For example, in the Fock expansion of a vector sum the one-particle partial traces of the $n$-particle sectors, weighted by $n$ and with $\sqrt\omega$ on both sides. Their total trace is exactly the energy. Sum over a spectral decomposition for a mixed state. This construction requires finite energy, even if the unweighted mean particle number is infinite.
+
+Center the cube at the origin. Choose smooth $0\le\chi_L\le1$ supported a distance $\sqrt L$ inside the cube, equal to one at distance $2\sqrt L$ or more from its boundary, with $\|\nabla\chi_L\|_\infty=O(L^{-1/2})$. Use $V_L=\int\chi_L\,\dd^3 z\sim L^3$. Average the two-point forms of the translated states with weight $\chi_L/V_L$. For the normal form, Plancherel gives
+\begin{equation}\label{eq:av}
+ N_L(g,g)=\frac1{V_L}\int\chi_L(z)
+       \langle a_E(g_z)^*a_E(g_z)\rangle\,\dd^3z
+       \le\frac{\tr\Gamma_L}{V_L}\|g\|_\infty^2 .
+\end{equation}
+Indeed for each eigenvector $u$ of $\Gamma_L$ of norm one the unweighted integral of $|\langle u,g_z\rangle|^2$ is $\int|u|^2|g|^2\,\dd\nu$. The averaged anomalous form satisfies
+\begin{equation}\label{eq:an}
+  |M_L(g,f)|^2
+   \le\left(N_L(g,g)+\int\omega |g|^2\,\dd\nu\right)N_L(f,f)
+\end{equation}
+by Cauchy--Schwarz and the commutator. The exact normalization by $V_L$ is needed in this equation.
+
+\subsection{A common limit, including small momenta}
+
+Use the test norm $\|g\|_\infty+\|g\|_{L^2(\omega\dd\nu)}$. A separable space sufficient for the argument consists of continuous functions on $[0,\infty)\times S^2$ vanishing uniformly at infinity and finite in this norm, with the first factor the radial variable. It is a subspace of the product of two separable spaces. Directional limits at zero are allowed. This covers Schwartz tests multiplied by the velocity, spatial gradient and mass multipliers of $a_E$, proportional respectively to $1$, $k_i/\omega$ and $\mu/\omega$. It is invariant under translations, rotations and the continuous action of $e^{\pm i\omega t}$. In the massless case it need not include the unsmeared-in-momentum displacement multiplier $1/\omega$ at zero.
+
+By \eqref{eq:av}--\eqref{eq:an}, a diagonal subsequence on countable dense sets yields joint limits on this space. These limits are invariant under fixed translations. In detail, translating the weight by a fixed vector changes it by $O(L^{-1/2})$ in sup norm and on a set of volume $O(L^3)$. For the difference of normal forms use \eqref{eq:av} with the absolute weight difference. For the anomalous forms apply Cauchy--Schwarz with that same positive weight, including the commutator term proportional to its integral divided by $V_L$. Both differences tend to zero. Positivity and the commutator relations survive the limit.
+
+For each pair of times the component kernels converge as distributions. Indeed the test norm after application of each field multiplier is bounded by a fixed finite sum of Schwartz seminorms of the spatial test. Convergence on products with a common such bound gives convergence on general tests by the Schwartz kernel theorem, or by an absolutely convergent expansion into products of Schwartz functions. The same subsequence applies to every time by the common test space. For compact spatial tests at separation greater than one on any one slice, all translated pairs in the support of the averaging weight eventually lie in the cube. Their two-point functions vanish by \eqref{eq:positive}. The limiting equal-time component kernels, now functions of the spatial difference in the distributional sense, thus have support in the closed unit ball.
+
+Average the limiting forms over rotations, rotating the gradient indices as well, and under time reversal with conjugation. These are positive two-point forms with the same commutator and bound \eqref{eq:av} in the limit. No pointwise products of spectral distributions are taken in this averaging.
+
+\subsection{Reconstruction of ordinary spectra}
+
+The velocity spectrum $G$ and the spatial gradient tensor $T_{ij}$ at the midpoint are entire by the support just proved. Off zero momentum we may reconstruct the displacement using derivatives. The scalar field relations persist on punctured tests and give
+\[
+       T_{ij}(\mathbf k)=k_i k_j F(k),\qquad
+       F(k)=\frac{\tr T(\mathbf k)}{k^2}\quad(k\ne0).
+\]
+For $\mu>0$ the mass component directly supplies the entire $F$. For $\mu=0$, continuity and the displayed rank-one form force $T(0)=0$. Indeed the limiting tensor must be a multiple of the projector onto each approach direction. Along a fixed axis the radial trace is even, so division by $k^2$ gives a removable singularity and the same type bound for $F$. A concentration of energy at arbitrarily small momentum could a priori have carried directional information. It cannot add a term supported just at zero to these entire spectra.
+
+Only now apply positivity on punctured tests. The mixed symmetrized covariance there vanishes by time reversal, so the continuous spectra satisfy \eqref{eq:uncertain} pointwise by localization of the tests. The free time evolution and the same reasoning on each slice give \eqref{eq:flow}, first away from zero and then by entire continuation. For instance $wF_t$ at zero mass is the trace of the equal-time gradient tensor, without any need to extract a limiting displacement distribution at zero.
+
+For clarity, the energy bound also follows on the punctured space alone. Translation invariance implies that the normal form is diagonal in momentum. Equivalently, express the free annihilation coefficient as $(\omega\widehat\phi+i\widehat{\partial_t\phi})/\sqrt{2\omega}$, before multiplication by $\sqrt\omega$. On tests supported off zero its normal form is the integral of $|g|^2(G+wF-\omega)/2$ against $\dd\nu$, the last term coming from the commutator. By \eqref{eq:av} this is at most $C$ for smooth compact $|g|\le1$ away from zero. Exhaust the punctured space and use $e\ge0$. Thus $\CE(F,D)\le C$. A possible loss of energy at zero or infinity cannot reverse this inequality.
+
+Lemma~\ref{lem:duration} now imposes the appropriate type on $D$, and Lemma~\ref{lem:density} gives $E(\mu,T)\le C$. Taking subsequences at the lower limit proves
+\[
+       \liminf_{L\to\infty} A_L/L^3\ge E(\mu,T).
+\]
+In particular bounded cost per volume is impossible for the massless field at $T=1$, including for spatially inhomogeneous preparations. The proof made no compactness assumption about their local smooth remainders.

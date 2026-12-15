@@ -1,0 +1,107 @@
+\section{The joint small-mass and shortfall limit}\label{sec:scaling}
+
+We now prove Theorem~\ref{thm:joint}. Keep $h=\delta^{2/3}$ and $\mu/h\to\lambda$ finite. The scaling $h^3=\delta^2$ will balance two lower bounds on disjoint sets of momenta.
+
+\subsection{An evaluation bound with fourth moment}
+
+\begin{lemma}\label{lem:ball}
+If $U$ is even, entire of type at most one, nonnegative on the real line, and has finite fourth moment there, then
+\begin{equation}\label{eq:ball}
+             \int_0^\infty k^4 U(k)\,\dd k\ge720\pi U(0).
+\end{equation}
+For $U(0)=1$, the bound can be approached by even nonnegative Schwartz functions of type strictly below one, strictly positive on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Use $\mu=0$ in Lemma~\ref{lem:sample}. The zero node has weight $45/R^5=1440$. As in Section~\ref{sec:optimum}, $U$ is bounded by convolution, and $U((1-\eps)z)\sinc^8(\eps z/8)$ meets the decay condition. Keep only the zero node, divide by two and pass to the limit.
+
+For sharpness take in three dimensions
+\[
+  v(\mathbf x)=\frac{15}{8\pi R^5}(R^2-|\mathbf x|^2)_+,\qquad R=1/2.
+\]
+Radial integration gives $\int v=1$ and $\int|\nabla v|^2=45/(4\pi R^5)=360/\pi$. Plancherel makes $U=|\widehat v|^2$ an extremizer. A slight contraction and mollification give nonnegative smooth radial densities supported strictly inside this ball and converging in $H^1$. Their real transforms are positive on $[0,1]$ because $\cos(\mathbf k\cdot\mathbf x)\ge\cos(1/2)$ there. Their squared transforms give the required approximants.
+\end{proof}
+
+\subsection{Compactness and the lower bound}
+
+Consider any sequence of competitors for which $h\CE$ is bounded. Define
+\[
+          U_h(k)=hF(k),\qquad V_h(y)=D(y/\delta)/h .
+\]
+These even entire functions have type at most one. Both are uniformly bounded on the real axis. Here are details for the two different bounds.
+
+If $M=\sup F$, \eqref{eq:growth} gives an interval of fixed positive length to the right of a maximum on the nonnegative axis on which $k\ge c>0$ and $F\ge M/2$. There $e\ge wF/2-\omega/2$ by $G\ge0$. For $M$ larger than a fixed constant depending on $c$, $e\ge wM/8$ throughout the interval. Integration yields $M\le C(1+\CE)$.
+
+For $V_h$ use \eqref{eq:emin} with $y=\delta k$. Writing $a_y^2=y^2+\delta^2\mu^2$ gives
+\begin{equation}\label{eq:high}
+ h\CE\ge\frac{1}{4\pi^2}\int_0^\infty
+       \frac{y^2 V_h(y)^2}{\sqrt{a_y^2+h^2\delta^2 V_h(y)^2}+a_y}\,\dd y .
+\end{equation}
+If $N=\sup |V_h|>0$, take an interval of fixed length with $y\ge c>0$, $|V_h|\ge N/2$. The denominator is bounded above by $C y(1+h\delta N)$ there. Thus $N^2/(1+h\delta N)$ is bounded, proving the assertion.
+
+Extract locally uniform limits $U_h\to U$ and $V_h\to V$ along a subsequence. Let $a=U(0)$, $p=V(0)$. The determinant condition at $k=0$ gives
+\begin{equation}\label{eq:origin}
+          \lambda^2 a^2+pa\ge\tfrac14,\qquad a>0 .
+\end{equation}
+For bounded $k$, $h e(k)\to k^2 U(k)$ locally uniformly, since $D(k)=hV_h(\delta k)$. For fixed positive $y$ the integrand in \eqref{eq:high} without the prefactor tends to $yV(y)^2/2$. To use both bounds, first integrate the exact cost on $0\le k\le K$ and the lower estimate on $\eps\le\delta k\le K$ for fixed $0<\eps<K$. These intervals are disjoint for small $\delta$. After taking the lower limit, exhaust both intervals. Lemmas~\ref{lem:disk} and~\ref{lem:ball} give
+\begin{align}
+ \liminf h\CE
+  &\ge \frac{1}{2\pi^2}\int_0^\infty k^4 U(k)\,\dd k
+       +\frac{1}{8\pi^2}\int_0^\infty yV(y)^2\,\dd y\notag\\
+  &\ge \frac{360}{\pi}a+\frac{p^2}{4\pi^2} .
+       \label{eq:twolower}
+\end{align}
+Replacing a negative $p$ by $|p|$ only relaxes \eqref{eq:origin}. Minimization in $a$ now gives the lower bound in \eqref{eq:joint}.
+
+\subsection{A family attaining the limit}
+
+Take $p>0$, $a>0$ with $\lambda^2a^2+pa>1/4$. Choose $U,V$ among the smooth approximants in Lemmas~\ref{lem:ball} and~\ref{lem:disk} with value one at zero. The following three auxiliary functions can be chosen real, even and of type less than $1/3$, with estimates uniform for small $\mu$.
+\begin{enumerate}
+ \item $H_\mu$ is Schwartz with $H_\mu(i\mu)=1$. Use the transform of a fixed nonnegative smooth even density of small compact support, normalized by its value at $i\mu$.
+ \item $B_\mu$ is bounded on compact sets and, for $|k|\ge1$, satisfies $B_\mu\ge\vac+|H_\mu|/(2k^2)$ with $B_\mu-\vac$ rapidly decreasing at infinity.
+ \item $Q$ is bounded on compact sets, majorizes $|k|^{-3}$ for $|k|\ge1$ and differs from it by a rapidly decreasing function at infinity.
+\end{enumerate}
+For the last two items extend the specified power symbols smoothly through $|k|<1$, with a fixed cutoff near zero. Apply the approximation procedure in Section~\ref{sec:elapsed} and \eqref{eq:major}. In item 2 use that last operation also to dominate the tail involving $|H_\mu|$.
+
+Set
+\begin{equation}\label{eq:upper}
+ \begin{split}
+  D(k)&=p h V(\delta k),\\
+  F(k)&=\frac{a}{h}U(k)+B_\mu(k)
+       -\frac{D(k)(1-H_\mu(k))}{2w}
+       +\frac14 D(k)^2 Q(k).
+ \end{split}
+\end{equation}
+For $\mu>0$ the numerator in the quotient vanishes at $\pm i\mu$. For $\mu=0$ it vanishes to order at least two at zero. In either case $(1-H_\mu)/w$ is uniformly bounded on compact real intervals, by the power series in $k^2$ or the divided difference between $k^2$ and $-\mu^2$. For small $\delta$ all the types fit Proposition~\ref{prop:types} and the required large-momentum decay holds.
+
+For $|k|\ge1$ and small $h$, $|D|\le1$. Using the second and third items above,
+\[
+ F+\frac{D}{2w}\ge \vac+\frac{D^2}{4\omega^3}
+                    \ge\frac{\sqrt{w+D^2}}{2w}.
+\]
+For $0\le k\le1$ one has $hF=aU+O(h)$ and $D/h\to p$ uniformly. Near zero use
+\[
+       F(wF+D)\ge (\mu/h)^2(hF)^2+(D/h)(hF).
+\]
+On a sufficiently small fixed interval the right side exceeds $1/4$ by the strict choice of $a,p$ and continuity of $U$. On the remaining compact interval $U$ has a strictly positive minimum and $w$ is bounded below. This proves admissibility. Taking the mass identically zero supplies a competitor for every sufficiently small $\delta>0$ and hence, by restriction, for every shorter interval.
+
+In the cost the term linear in $D$ cancels except for $D H_\mu/2$. This remainder and $wB_\mu-\omega/2$ have uniformly bounded weighted integrals. For the quadratic term use $h^3=\delta^2$ and $k w Q(k)$ bounded uniformly and tending to one at infinity. Dominated convergence after the change $y=\delta k$ gives
+\[
+ \lim h\CE=\frac{a}{2\pi^2}\int_0^\infty k^4 U(k)\,\dd k
+         +\frac{p^2}{8\pi^2}\int_0^\infty y V(y)^2\,\dd y .
+\]
+Let both approximations tend to equality, then remove the slack in \eqref{eq:origin}. This proves the upper bound.
+
+\subsection{Evaluation of the minimum}
+
+Put $q=\sqrt{\lambda^2+p^2}+p$, so $2p=q-\lambda^2/q$. For $q>0$ the objective is
+\[
+        \Jj(q)=\frac{180}{\pi q}+\frac{(q-\lambda^2/q)^2}{16\pi^2}.
+\]
+There is a root $r>\lambda$ of $r^4=1440\pi r+\lambda^4$, by continuity (when $\lambda=0$ choose the positive root). Direct subtraction gives
+\[
+  \Jj(q)-\Jj(r)=
+   \frac{(q-r)^2}{16\pi^2}
+          \left(1+\frac{2r}{q}+\frac{\lambda^4}{q^2r^2}\right).
+\]
+Thus the minimizer is unique and interior. When $\lambda=0$ it has $p=(180\pi)^{1/3}$, giving \eqref{eq:zero}. This completes Theorem~\ref{thm:joint}.

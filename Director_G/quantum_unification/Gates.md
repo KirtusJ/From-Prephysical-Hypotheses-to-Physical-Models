@@ -107,3 +107,7 @@ At P2, P3 and P8 an [inverse result](Stress.md) about free scalars uses exact me
 ### Q14.A
 
 At P2, P3 and P8, [energy-density correlations](Channel.md) determine the local metric and scalar mass content under a specified free-field and measurement law. The event manifold, canonical commutators, local Hadamard condition and arbitrarily fine access remain inputs. With a positive separation margin, [finite-energy states](math/channellimits.tex) can defeat every connected order in a bounded laboratory. Neither inference derives the spacetime equations or identifies the postulated detector with a physical record. The next consistency question is whether the recovered mean stress can source the recovered geometry in a common choice of units.
+
+### Q14.B
+
+The [energy cost](Range.md) of eliminating all separated correlations links the readout assumptions at P8 and P11 to the consistency of the geometry at P3. Energy positivity in the vacuum representation controls the spatial average in the large-volume limit, under precise free-field and separation hypotheses. The distribution of the renormalized local stress is a separate question. It is not established that any of the minimizing states can source the stipulated geometry. Treating their sampled mean stress as a constraint would test a semiclassical equation. It would still leave the quantum status of the metric and the physical origin of the preparation and readout unresolved.

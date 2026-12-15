@@ -1,0 +1,63 @@
+\section{Restrictions from the duration of observation}\label{sec:support}
+
+On a mode with frequency $\omega$ write $c_t=\cos(\omega t)$ and $s_t=\sin(\omega t)/\omega$, with the continuous value at zero. Its Cauchy evolution has rows $(c_t,s_t)$ and $(-w s_t,c_t)$. With the time symmetry imposed in Section~\ref{sec:spectra},
+\begin{align}
+  F_t&=c_t^2 F+s_t^2G,&G_t&=w^2s_t^2 F+c_t^2G, \notag\\
+  D_t&=G_t-wF_t=\cos(2\omega t)D,& G_t+wF_t&=G+wF .
+       \label{eq:flow}
+\end{align}
+The first equation in the second line contains the factor two responsible for the duration threshold.
+
+\begin{lemma}\label{lem:duration}
+If \eqref{eq:equal} holds, then $D$ has type at most $1-T$ for $T<1$. For $T\ge1$ one has $D=0$. The conclusions apply also to radial entire $F,G$ obeying \eqref{eq:flow}, \eqref{eq:uncertain} and finite \eqref{eq:e}, if $D_t$ has type at most one for every $t\in I$.
+\end{lemma}
+
+\begin{proof}
+Fix $0<t<\min(T/2,1/2)$. Outside a horizontal strip the factor $\cos(2t\sqrt{z^2+\mu^2})$ has modulus at least $c_t' e^{2t|\Imag z|}$ for some $c_t'>0$. In fact, near infinity take the square root with expansion $z+O(1/z)$, and use $|\cos(a+ib)|\ge|\sinh b|$. Division of the entire identity in \eqref{eq:flow} bounds $D$ there by a polynomial times $e^{(1-2t)|\Imag z|}$. Within the strip the initial type bound is polynomial. Each such $t$ puts the inverse transform in the ball of radius $1-2t$. Intersect the closed balls. For $T\ge1$ only the origin remains. A distribution supported at the origin is a finite linear combination of derivatives of the point mass, so its transform is a polynomial. No nonzero polynomial can satisfy \eqref{eq:emin} with finite \eqref{eq:e}. For example a nonzero constant already forces divergence of $\int^\infty k^2 e\,\dd k$.
+\end{proof}
+
+This argument uses all times in an open interval and makes no assumption on data at the endpoints.
+
+\begin{prop}\label{prop:types}
+The infimum $E(\mu,T)$ is obtained as an infimum of \eqref{eq:e} over even real entire $F,D$ satisfying \eqref{eq:admit} and rapid decay of $F-\vac,D$ with all derivatives at infinity, with $F$ of type at most one. For $T<1$ require $D$ of type at most $\delta=1-T$, and for $T\ge1$ require $D=0$. The infimum is unchanged under \eqref{eq:both}.
+\end{prop}
+
+\begin{proof}
+Necessity after symmetry averaging follows from Sections~\ref{sec:spectra} and~\ref{sec:support}. Given the two symbols, the spatial spectrum of the full two-point function is
+\begin{equation}\label{eq:W}
+              c_{t-s}F+s_t s_s D-\tfrac i2 s_{t-s}.
+\end{equation}
+The inverse transforms of $c_t$ and $s_t$ are supported in the ball of radius $|t|$ by finite propagation \cite{bar}. The first term in \eqref{eq:W} is therefore supported within radius $1+|t-s|$. When the middle term occurs its radius is at most $\delta+|t|+|s|<1$. The commutator term is supported within radius $|t-s|$. All required derivatives vanish on the open complement, giving \eqref{eq:both} and proving the reduction.
+\end{proof}
+
+For $D=0$ the symmetrized preparation is stationary, with $F\ge\vac$. At $\mu=0$, an entire $F$ cannot dominate $1/(2k)$ as $k\downarrow0$. This proves the obstruction at and above the critical duration. We will construct competitors for every shorter duration, including at zero mass, in Section~\ref{sec:scaling}. No stationarity assumption on the original preparations has been used.
+
+\subsection{Two analytic estimates}
+
+We record details to clarify the type convention. If $f$ satisfies \eqref{eq:type} and is bounded by $M$ on the real axis, then
+\begin{equation}\label{eq:growth}
+ |f(x+iy)|\le M e^{a|y|},\qquad
+ \sup_{\RR}|f'|\le \mathrm e\, a M\quad (a>0).
+\end{equation}
+In the upper half-plane apply the maximum principle on expanding semicircles to $f(z)e^{iaz}(1-i\eps z)^{-N-1}$, then let $\eps\downarrow0$. Use the reflected argument below. The derivative bound follows on circles of radius $1/a$. Applied to $z^j f(z)$ this gives the same exponential estimate with a factor $|z|^{-j}$ away from zero whenever $x^j f(x)$ is bounded on the line. Uniform bounds in \eqref{eq:growth} give compact convergence along subsequences by the normal family theorem.
+
+We will also use the following way of producing majorants. For an even rapidly decreasing function $r$ on the real line, not necessarily smooth, and a chosen $a>0$, there exists a nonnegative even Schwartz function of type at most $a$ dominating $|r|$. To see this take $B=|\widehat\theta|^2$ on the real line with $\theta$ smooth, real, even, supported in $(-a/2,a/2)$ and of integral one. Then
+\begin{equation}\label{eq:major}
+       B*\left(\frac{\sup_{|v-\,\cdot\,|\le1}|r(v)|}
+                 {\int_{-1}^1 B(u)\,\dd u}\right)
+\end{equation}
+has the desired properties. We use continuous or piecewise continuous majorized functions with measurable local suprema. The integral over $|v-x|\le1$ in the convolution proves the bound. The inverse transform is supported in $[-a,a]$ by the autocorrelation, and decay follows by differentiating $B$. The same procedure on an $O((1+|k|)^{-b})$ function for $b>1$ gives that order of decay, with the specified type. All estimates persist for uniform families with common bounds.
+
+\subsection{A positive cost at any duration}
+
+Choose any nonzero, nonnegative, radial test function $f$ of compact support strictly outside the unit ball. The velocity kernel gives $\int \widehat f G\,\dd\nu=0$, with $\dd\nu=\dd^3\mathbf k/(2\pi)^3$. The vacuum pairing $I_f=\int \widehat f\,\omega\,\dd\nu/2$ is strictly negative. Indeed
+\[
+ \omega/2=\frac{1}{4\sqrt\pi}\int_0^\infty
+                (1-e^{-sw})s^{-3/2}\,\dd s ,
+\]
+and, off the spatial origin, only the negative heat kernel term contributes. By \eqref{eq:emin}, $|D|\le 2e+2\sqrt{\omega e}$. Since $G-\omega/2=e+D/2$, we obtain
+\begin{equation}\label{eq:positivecost}
+ |I_f|\le 2\|\widehat f\|_\infty\CE
+          +\sqrt{\CE}\left(\int\omega|\widehat f|^2\,\dd\nu\right)^{1/2}.
+\end{equation}
+Thus even a single equal-time restriction imposes a positive lower bound in the homogeneous problem, independent of $T$.

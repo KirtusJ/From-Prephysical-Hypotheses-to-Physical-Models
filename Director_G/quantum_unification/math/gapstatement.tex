@@ -1,0 +1,85 @@
+\section{Question and results}\label{sec:statement}
+
+The same free field can have very different correlations in different states. In particular, a positive minimum spatial separation can allow all measured connected correlations to vanish in a bounded laboratory \cite[Section~10]{previous}. This presents a difficulty for determining the mass from local energy measurements. We ask how much energy a preparation requires to produce these zeros, and how the answer depends on the size of the laboratory and the observation time.
+
+\subsection{Observation and energy conventions}
+
+Use $\hbar=c=1$. Consider a canonical real Klein--Gordon field $\phi$ of mass $m\ge0$ in four-dimensional Minkowski spacetime. Fix an inertial frame and measure the density
+\[
+ \rho=\tfrac12:\!\big((\partial_t\phi)^2+|\nabla\phi|^2+m^2\phi^2\big)\!:
+\]
+with normal ordering relative to the Minkowski vacuum. We work with centered quasifree Hadamard states. In particular their higher moments obey Wick's rule and their two-point distributions differ smoothly from that of the vacuum \cite{khavkine}. The ordinary two-event covariance of $\rho$ is smooth for spacelike pairs. A state-independent scalar added to $\rho$ would cancel in that covariance. We keep the vacuum convention in defining the cost.
+
+Measure lengths and times in units of a separation $d>0$. Write $\mu=md$ and $T$ for the duration in these units. Thus $I=(-T/2,T/2)$, where $0<T<\infty$. We use two alternative requirements for $\cov(\rho(t,\mathbf x),\rho(s,\mathbf y))=0$:
+\begin{align}
+ t=s\in I,\qquad &|\mathbf x-\mathbf y|>1,
+       \label{eq:equal}\\
+ t,s\in I,\qquad &|\mathbf x-\mathbf y|>1+|t-s|.
+       \label{eq:both}
+\end{align}
+The second includes the first. No condition is imposed on closer pairs. The separation is defined in this frame. In particular a fixed invariant proper distance would impose a different condition.
+
+For a spatially translation-invariant state on all of space, the expectation of $\rho$ is constant in both space and time by stress conservation. Write $E(\mu,T)$ for its infimum under \eqref{eq:equal}, in the units just specified. In a cube of side $L$ impose \eqref{eq:equal} only for positions in the cube, and minimize the expectation of the \emph{global} free Hamiltonian $H_{\rm vac}=\dd\Gamma(\sqrt{-\Delta+\mu^2})$. Here $\dd\Gamma$ denotes second quantization. Require a normal state in vacuum Fock space with finite energy expectation, and allow arbitrary spatial dependence. Denote this infimum by $A_L$. Write $B_L$ for the same cost with \eqref{eq:both}. The cost excludes the apparatus and any work spent preparing an auxiliary field. A physical density in the original units is obtained by multiplying the dimensionless value by $d^{-4}$.
+
+\begin{theorem}[Volume limit and duration]\label{thm:volume}
+For each $\mu\ge0$ and $T>0$, $A_L$ and $B_L$ are finite for every finite $L$, and
+\begin{equation}\label{eq:bulk}
+    \lim_{L\to\infty}\frac{A_L}{L^3}
+   =\lim_{L\to\infty}\frac{B_L}{L^3}=E(\mu,T).
+\end{equation}
+The homogeneous infimum is unchanged by replacing \eqref{eq:equal} with \eqref{eq:both}. For $T\ge1$ it equals the stationary homogeneous infimum $E_*(\mu)$. This value is infinite for $\mu=0$ and finite for $\mu>0$. For $0<T<1$ the cost is strictly positive, finite and strictly below $E_*(\mu)$.
+\end{theorem}
+
+The infinite value in \eqref{eq:bulk} means divergence of the cost \emph{per volume}. This is compatible with finite expected total energy at each fixed $L$. Equation~\eqref{eq:bulk} is a pointwise limit in $(\mu,T)$. We give no estimate here of the box size required as the two parameters vary.
+
+\subsection{Quantitative results}
+
+Set $R=1/2$. For $x\ge0$ define the continuous functions
+\begin{equation}\label{eq:u}
+ u(x)=\frac{Rx\cothop(Rx)-1}{x^2},\qquad
+ L_\mu(t)=\frac{u(\mu)-u(t)}{t^2-\mu^2},
+\end{equation}
+using limits at the removable singularities. For $t>0$ put
+\begin{equation}\label{eq:gamma}
+ \gamma_\mu(t)=\frac{1+Rt+u(\mu)t^2}
+ {4\pi t(e^{2Rt}-1)L_\mu(t)} .
+\end{equation}
+In particular $u(0)=R^2/3$, $L_0(0)=R^4/45$ and $L_\mu(t)>0$.
+
+\begin{theorem}[Positive mass]\label{thm:cost}
+For $\mu>0$,
+\begin{equation}\label{eq:exact}
+ E_*(\mu)=\frac{2}{\pi}\int_0^\infty\gamma_\mu\big(\sqrt{\mu^2+s^2}\big)\,\dd s .
+\end{equation}
+The infimum in the homogeneous Hadamard class for $T\ge1$ is not attained. Its limiting forms are
+\begin{align}
+ E_*(\mu)&=\frac{180}{\pi\mu}+O(1) &&(\mu\downarrow0), \label{eq:small}\\
+ E_*(\mu)&\sim\frac{\sqrt2}{\pi^{3/2}}\,\mu^{7/2}e^{-\mu}
+                  &&(\mu\to\infty). \label{eq:large}
+\end{align}
+At each fixed positive mass, as $\delta=1-T\downarrow0$,
+\begin{equation}\label{eq:fixed}
+ E(\mu,1-\delta)=E_*(\mu)-\pi^2\gamma_\mu(\mu)^2\delta^2+o(\delta^2).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[The joint limit]\label{thm:joint}
+Let $h=\delta^{2/3}$, $\delta\downarrow0$, $\mu/h\to\lambda\in[0,\infty)$. Then
+\begin{equation}\label{eq:joint}
+ hE(\mu,1-\delta)\ \longrightarrow\
+ \min_{p\ge0}\left\{\frac{180}{\pi(\sqrt{\lambda^2+p^2}+p)}
+                  +\frac{p^2}{4\pi^2}\right\}.
+\end{equation}
+A zero denominator has value $+\infty$. In particular,
+\begin{equation}\label{eq:zero}
+ E(0,1-\delta)\sim\frac{135}{\pi(180\pi)^{1/3}}\,\delta^{-2/3}.
+\end{equation}
+\end{theorem}
+
+The quadratic improvement in \eqref{eq:fixed} is not uniform down to zero mass. Indeed $\gamma_\mu(\mu)\sim180/(\pi\mu^2)$. In \eqref{eq:joint} the two summands arise from momenta of different orders. A low-momentum covariance is constrained by its value at zero, while the time dependence requires excitation at momenta of order $1/\delta$.
+
+\subsection{Relation to existing results}
+
+Sanders \cite[Theorem~3.2]{separable} constructs homogeneous stationary quasifree Hadamard states for positive mass with an exact product property for regions separated by a spatial gap. His energy estimate is an upper bound. We study the infimum for a specified zero covariance, its duration dependence and the total energy required in a sequence of finite laboratories. A separable state may have ordinary correlations. The results here impose no lower bound on the energy of all separable states. The algebraic independence of separated regions is also a distinct question \cite{split}.
+
+The stationary minimization belongs to the theory of one-sided approximation by entire functions. Carneiro and Littmann \cite{cl} develop extremal functions for classes of weights and radial data using de Branges spaces. We derive the quadrature for our particular nonhomogeneous weight directly. For the volume upper bound we use Fewster's localized preparation by rotation of two copies of the field \cite{prep}, in the framework of localized field couplings \cite{fv}. We verify the energy and vacuum representation properties needed for growing boxes. Neither the product-state existence result nor the local rotation protocol is claimed as an original construction here.

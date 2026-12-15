@@ -1,0 +1,55 @@
+\section{Finite laboratories and the matching upper bound}\label{sec:local}
+
+We show that any of the smooth homogeneous competitors of Proposition~\ref{prop:types} can be reproduced on the required region with global energy at most its density times the box volume plus a boundary correction. A pointwise rotation of two independent sets of Cauchy data by a spatially varying angle would not directly prove this. The derivatives of the angle can multiply the short-distance singularity of the vacuum. Instead we use a smooth interaction over a time interval.
+
+\subsection{Preparation by local exchange}
+
+Following Fewster \cite[Sections~2--3]{prep}, introduce a second field of the same mass. Use a product state with the vacuum in the first copy and the desired state of density $E_0$ in the second. Let $J_0$ be the real skew matrix generating rotations in the two-dimensional copy space. In a fixed compact time interval ending strictly before $I$, use the normally hyperbolic equation
+\begin{equation}\label{eq:connection}
+    \big[(\partial_t+\theta'(t)\zeta_L(\mathbf x)J_0)^2
+        -\Delta+\mu^2\big]\Phi=0 ,
+\end{equation}
+where $\theta'$ is smooth with support in the preparatory interval and integral $\pi/2$. The time coordinate in \eqref{eq:connection} is dimensionless. Use initial data where the connection is zero and evaluate after it is zero again. The equation is formally self-adjoint and its Cauchy map preserves the canonical symplectic form between these slices. The product evolves to a quasifree state. The Hadamard property propagates for this smooth vector-valued hyperbolic problem, and restriction to the first copy in the outgoing free region gives a free Hadamard state \cite{fewster,prep}. Extend that state by free evolution from the outgoing data.
+
+Take $\zeta_L=1$ on the cube enlarged in every direction by a fixed distance greater than the time from the beginning of the interaction through the end of $I$. Take it zero outside a slightly larger cube. Choose a product of one-dimensional smooth cutoffs with fixed translated end profiles. Inside the dependence region of the observation cube, multiplication by $e^{\theta(t)J_0}$ reduces \eqref{eq:connection} to the free equation. Hence the first outgoing field there is the second incoming free field up to sign. In the far exterior the first field is unchanged. Both statements follow from finite propagation of the Cauchy problem. In particular the two-point function on the laboratory agrees with that of the chosen preparation, including pairs at unequal times.
+
+Fix an outgoing slice before $I$. The subtracted local density equals $E_0$ on the interior cube, and zero outside a cube enlarged by a fixed distance. On the remaining layer it is bounded in absolute value uniformly in large $L$. In fact the past neighborhoods relevant to the density near any face, edge or corner meet at most one translated end profile in each coordinate. They are translates of finitely many fixed local problems evaluated on compact sets. Each profile can be extended with compact support outside the relevant neighborhood, preserving the local solution. Translation invariance of the input states and smoothness of the subtracted kernels give the uniform bound. The integrated density is therefore $E_0L^3+O(L^2)$. The constant can depend on the chosen state and interval.
+
+\subsection{Representation and total energy}\label{sec:fock}
+
+We verify that this spatial integral is the expectation of the vacuum Fock Hamiltonian. The argument must control the low frequencies as well as the local singularities. Fix $L$ for this part. Write $B_{ab}(\mathbf x,\mathbf y)$ for the outgoing difference from the vacuum of the first-copy Cauchy two-point functions, with $a,b$ either displacement or velocity. These kernels are smooth and real because the commutators agree. They vanish if both arguments are outside a fixed large ball. When one argument, say $\mathbf y$, is sufficiently far outside and $\mathbf x$ is in a fixed compact set,
+\begin{equation}\label{eq:tail}
+       |\partial_{\mathbf x}^\alpha\partial_{\mathbf y}^\beta
+                    B_{ab}(\mathbf x,\mathbf y)|
+          \le C_{\alpha\beta,L}(1+|\mathbf y|)^{-2-|\beta|}.
+\end{equation}
+To justify this, express the coupled Cauchy map relative to the freely propagated data on the same slice. Its difference from the identity has compact output support and, there, uses data in a fixed compact set by finite propagation. The exterior leg is exactly the first free field. By independence the difference can contract with that leg only through the first-copy vacuum. The incoming covariances on the compact input set against that leg are smooth with the displayed decay by the formula for $V_\mu$, including all derivatives. Continuity of free backward and coupled forward evolution on smooth data on these compact sets proves \eqref{eq:tail}. No decay assumption on the auxiliary state at spatial infinity is required.
+
+Split $B$ by smooth cutoffs into terms compact in one leg. Use a Fourier kernel with phases $e^{i\mathbf k\cdot\mathbf x-i\mathbf l\cdot\mathbf y}$. In an exterior leg a smooth partition into shells of radii $r=2^j\ge1$ gives transform bounds
+\[
+        C_N r(1+r|\mathbf l|)^{-N}
+\]
+by integration by parts using \eqref{eq:tail}. In the other leg one gains arbitrarily many powers of $(1+|\mathbf k|)^{-1}$. The shell bounds sum to $O(1/|\mathbf l|)$ at zero, with rapid decay at infinity. They are summable in local $L^1$ as well, leaving no distribution concentrated at zero. Thus the two-variable transform off the axes is continuous and bounded for every $N$ by
+\[
+ C_N(1+|\mathbf k|+|\mathbf l|)^{-N}
+                 (1+|\mathbf k|^{-1}+|\mathbf l|^{-1}).
+\]
+In the annihilation number kernel $n(\mathbf k,\mathbf l)$ one multiplies each leg by a factor proportional to $\sqrt\omega$ or $1/\sqrt\omega$. For $\mu=0$ its diagonal is consequently $O(|\mathbf k|^{-2})$ near zero. Both $n(\mathbf k,\mathbf k)$ and $\omega n(\mathbf k,\mathbf k)$ are integrable in three spatial dimensions.
+
+On compact annuli the kernel is continuous and positive. Projecting on successively finer partitions into piecewise constant modes shows that the trace equals the diagonal integral there. Exhaustion by annuli yields a positive trace-class number operator, since the traces bound the norms of all finite restrictions on the dense union. The weighted trace is obtained by the same exhaustion. The anomalous form extends by the commutator bound as in \eqref{eq:an}. Annular truncation recovers the initial test-data covariances by the Fourier estimates, also for the displacement smearing with a factor $\omega^{-1/2}$. The worst one-variable product at zero then has order $|\mathbf k|^{-2}$, still locally integrable.
+
+For completeness, choose increasing finite mode spaces exhausting the one-particle Hilbert space and extend the corresponding regular finite-mode density matrices by vacuum on the complement. In every larger finite restriction the probability of any particle in the added modes is bounded by the remaining number trace. If $P_0$ projects onto their vacuum and this bound is $\eta$, the trace norm of the difference between the density matrix and its compression by $P_0$ is at most $2\sqrt\eta+\eta$, by factoring the off-diagonal blocks through its square root. Taking the partial trace of that compression changes the original smaller marginal by at most $\eta$. The extended density matrices are Cauchy in trace norm. Their limit is a normal state agreeing on the finite modes and hence on the original test functions by continuity.
+
+Finally the spatial Fourier transform of the subtracted density integrates the differentiated two-momentum kernel at fixed momentum difference. That integral is continuous at zero difference, by the rapid bounds and uniform local integrability of the one-leg singularities under translation. At zero it gives
+\[
+ \frac12\int\big(\widehat B_{pp}(\mathbf k,\mathbf k)
+                 +\omega^2\widehat B_{qq}(\mathbf k,\mathbf k)\big)\dd\nu
+      =\int\omega n(\mathbf k,\mathbf k)\,\dd\nu .
+\]
+Here $q,p$ denote displacement and velocity. The imaginary cross term in the annihilation formula integrates to zero by reality and interchange of the two legs. The right side is the free Hamiltonian expectation, proving the desired identification even for zero mass.
+
+\subsection{Completion of the volume limit}
+
+When $E(\mu,T)$ is finite, take any smooth homogeneous competitor satisfying \eqref{eq:both}. The preparation above gives $\limsup B_L/L^3\le E_0$. First let $L$ grow, then take the infimum in $E_0$. Together with $A_L\le B_L$ and Section~\ref{sec:average} this proves \eqref{eq:bulk} in the finite case. In the infinite case the lower bound alone forces both limits to be infinite.
+
+To see directly that each finite cost exists even in the latter case, choose $b>\sqrt3 L+T+1$ and a smooth radial cutoff $\eta$ supported away from zero and infinity, equal to one on $1\le|\mathbf x|\le b$. Set $J_1=-\eta V_\mu$. As in \cite[Section~10]{previous}, add to $\widehat J_1$ a radial nonnegative Schwartz majorant of $|\widehat J_1|$ whose inverse transform is supported strictly inside the unit ball. Formula~\eqref{eq:major} in three variables, using a radial test function, gives such a majorant. Call the resulting nonnegative spectrum $K$. The free stationary covariance with spectrum $\vac+K$ has smooth vacuum difference, and its displacement covariance vanishes on the open annulus $1<|\mathbf x|<b$. The first time derivative at coincidence in time is supported at the spatial origin. Finite propagation gives the desired zeros for $1+|t-s|<|\mathbf x-\mathbf y|<b-|t-s|$. Apply the local preparation just proved to this particular homogeneous state. Its density may depend on $L$ and the argument makes no uniform bound on it. This completes Theorem~\ref{thm:volume}.

@@ -147,7 +147,13 @@ modules={
 'DensityRoute':'identity solve straight transverse separate detector zeroFactor legAssignments',
 'DensityFusion':'commutator mixed recover trace transverse timeCross spaceCross tensorMass meanScale',
 'DensityJets':'consecutive positive first pivots later scalarCancel angular difference scalarThird',
-'DensityTilt':'massSecond massFirst total even indistinguishableAtRest secondDifference flatTrace'}
+'DensityTilt':'massSecond massFirst total even indistinguishableAtRest secondDifference flatTrace',
+'GapDynamics':'preserve cost sym kernel difference floorEnergy rootTest coefficient',
+'GapCrossover':'parameter scaled remainder minimal unique massless squareCost',
+'GapResidues':'phase modulus realNode splitSquare num denominator simplifyWeight interpolation',
+'GapContraction':'compress shifted cancellation costRange mixDet geometric mix',
+'GapPanels':'divisor squareDisk diskSum tail moment positiveExact',
+'GapBeam':'boundary stencil sumByParts relation norm total closed residual sharp'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -1,0 +1,57 @@
+\section{Evaluation of the stationary cost}\label{sec:formula}
+
+We evaluate the interpolation error in two ways to check its sign and normalization. For $t>\mu$ let
+\[
+ I(t)=\int_{\RR}\frac{H(x)^2}
+                {x^2(x^2+\mu^2)(x^2+t^2)}\,\dd x.
+\]
+The apparent singularity at zero is removable. The excess from a single resolvent has weighted integral $I(t)/|A(it)|^2$.
+
+\subsection{Real-axis calculation}
+
+Writing $H(x)^2=B(x)+C(x)\cos(2Rx)+xN(x)\sin(2Rx)$ gives
+\begin{align*}
+ B(x)&=((x^2-\alpha)^2+(R\alpha x)^2)/2,\\
+ C(x)&=((R\alpha x)^2-(x^2-\alpha)^2)/2,\qquad
+ N(x)=R\alpha(x^2-\alpha).
+\end{align*}
+For each $q\in\{0,\mu,t\}$ the denominator in the partial-fraction coefficient is $\prod_{r\in\{0,\mu,t\},\,r\ne q}(r^2-q^2)$. For $q>0$ the integrated numerator is
+\begin{align}
+ &\frac{\pi}{q}
+      \left[B(iq)+e^{-2Rq}\big(C(iq)+qN(iq)\big)\right]\notag\\
+ &\hspace{26mm}=\frac{\pi}{q}(q^2+\alpha+R\alpha q)e^{-Rq} S(q).
+       \label{eq:num}
+\end{align}
+This uses $\int_{\RR}\cos(bx)/(x^2+q^2)\,\dd x=\pi e^{-bq}/q$ for $b\ge0$ and the corresponding sine integral with numerator $x$ for $b>0$. These follow by closing the exponential contour, or by Fourier transformation of $e^{-q|b|}$. The sine integral is taken as a symmetric improper integral. At $q=0$ the first two numerators combine into $B(0)(1-\cos(2Rx))$ and the remaining term is $N(0)\sin(2Rx)/x$ after division. Their integrals cancel, also the continuous limit of \eqref{eq:num}. At $q=\mu$ the numerator vanishes by \eqref{eq:S}. Thus
+\begin{equation}\label{eq:real}
+ I(t)=\frac{\pi\alpha}{t}\sinh(Rt)e^{-Rt}
+      (t^2+\alpha+R\alpha t)L_\mu(t),\qquad
+ \frac{I(t)}{8\pi^2|A(it)|^2}=\gamma_\mu(t).
+\end{equation}
+The continuous limit gives the same formula for $t=\mu$.
+
+For a second derivation integrate $P(z)[M_t(z)-(z^2+t^2)^{-1}](J/H+i)$ on the contour of Lemma~\ref{lem:sample}. Each real residue is zero. At $it$ the bracket has residue $-1/(2it)$. Using $P(it)=t^2(t^2-\mu^2)$ and $H(it)=-i S(t)$ gives
+\[
+ \frac{I(t)}{|A(it)|^2}=
+     \pi t(t^2-\mu^2)\frac{(t^2+\alpha+R\alpha t)e^{-Rt}}{S(t)},
+\]
+in agreement with \eqref{eq:real}. Integrate \eqref{eq:real} against $\dd s/\pi$ and multiply by $1/(4\pi^2)$ after restoring the factor $8\pi^2$. Positivity permits the interchange. This proves \eqref{eq:exact}.
+
+\subsection{The two mass limits}
+
+As $0<\mu\le t\le1$ tends to zero, \eqref{eq:series} gives $L_\mu(t)=R^4/45+O(t^2)$. The linear term in the numerator of \eqref{eq:gamma} cancels the first correction from the exponential. Uniformly on this range,
+\[
+ 4\pi\gamma_\mu(t)=\frac{45}{2R^5 t^2}+O(1).
+\]
+For $t\ge1$ the first summand of $L_\mu$ bounds the remaining tail by an integrable polynomial times $e^{-2Rt}$ uniformly for $\mu\le1$. As $t^2=\mu^2+s^2$, the leading term of \eqref{eq:exact} is $45/(8\pi R^5\mu)$, giving \eqref{eq:small} at $R=1/2$.
+
+For the other limit take $R=1/2$ and set $s=\sqrt\mu\,y$. For fixed $y$, $t-\mu\to y^2/2$ and
+\[
+ u(\mu)\sim R/\mu,\qquad L_\mu(t)\sim R/(2\mu^3).
+\]
+The latter follows by applying the mean value theorem in the squared argument to $u$, using its differentiated hyperbolic expression. Hence
+\[
+ \mu^{-3} e^\mu\,4\pi\gamma_\mu(t)\longrightarrow 4 e^{-y^2/2}.
+\]
+For domination use the terms $\kappa_n\le\mu$ in \eqref{eq:series}. There are at least $c\mu$ of them for large $\mu$, whence $L_\mu(t)\ge c'/(\mu t^2)$. Since $t/\mu\le1+y$ and
+$t-\mu=y^2/(1+\sqrt{1+y^2/\mu})\ge y^2/(2+y)$, an integrable majorant is $C(1+y)^3e^{-y^2/(2+y)}$. Substitution in \eqref{eq:exact} yields \eqref{eq:large}.

@@ -1,0 +1,98 @@
+\section{Numerical and formal checks}\label{sec:checks}
+
+\subsection{Positive mass}
+
+Table~\ref{tab:mass} evaluates the stationary infimum and the coefficient of $\delta^2$ in the decrease from stationarity. The two columns have different uses. For example at $\mu=1$ the coefficient is much larger than the cost itself. Extrapolating the quadratic correction to a short observation would give a negative cost, outside the validity of \eqref{eq:fixed}.
+
+\begin{table}[ht]
+\centering
+\caption{Values rounded to nine significant digits. Both quantities refer to unit spatial separation.}\label{tab:mass}
+\medskip
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\mu$ & $E_*(\mu)$ & $\pi^2\gamma_\mu(\mu)^2$\\
+\midrule
+$1/1024$ & $5.86558047\times10^{4}$ & $3.56241743\times10^{16}$\\
+$1/16$ & $9.01742570\times10^{2}$ & $2.12277403\times10^{9}$\\
+$1/4$ & $2.14444584\times10^{2}$ & $8.25745670\times10^{6}$\\
+$1$ & $4.35137917\times10^{1}$ & $3.01690029\times10^{4}$\\
+$4$ & $3.90039921$ & $4.12617404\times10^{1}$\\
+$16$ & $6.76432684\times10^{-4}$ & $3.77719767\times10^{-7}$\\
+$64$ & $9.30711667\times10^{-23}$ & $2.01114604\times10^{-45}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \texttt{checks/gap\_cost.py} uses Arb real balls at 256-bit precision via python-flint \cite{arb,flint}. Set $B(s)=4\pi\gamma_\mu(\sqrt{\mu^2+s^2})$. For a panel of center $c$ and half-width $l$ write $t_c=\sqrt{\mu^2+c^2}$ and require $l\le t_c/12$. On the complex disk $|s-c|\le t_c/3$, the branch $t=\sqrt{\mu^2+s^2}$ with positive real part satisfies
+\[
+ \Real(t^2)\ge 2t_c^2/9,\qquad \Real t\ge t_c/3,\qquad
+ |t|\le 4t_c/3 .
+\]
+Indeed $|t^2-t_c^2|\le7t_c^2/9$. The terms in \eqref{eq:series} defining $L_\mu(t)$ have positive real parts. Retaining the first and using $36<4\pi^2<40$ gives
+\[
+ \Real L_\mu(t)\ge
+   \frac{72}{(40+\mu^2)(40+2t_c^2)^2}.
+\]
+Since $|e^t-1|\ge t_c/3$ and $u(\mu)\le 1/12$, the analytic integrand satisfies
+\[
+             |B|\le M=\frac{(1+t_c)^2(40+\mu^2)(40+2t_c^2)^2}{8t_c^2}.
+\]
+Cauchy's estimate bounds the remainder of its Taylor polynomial through degree $2n-1$ on the panel by $4M/(3\cdot4^{2n})$. The positive $n$-node Gauss--Legendre rule is exact on that polynomial \cite[Section~3.5(v)]{dlmfg}. Each of integration and quadrature contributes at most $2l$ times the remainder bound to the error.
+
+For $s\ge L_{\rm cut}\ge\max(\mu,8)$ the first summand of $L_\mu(t)$ gives
+$B(s)\le5(40+\mu^2)s^3 e^{-s}$, using $s\le t\le\sqrt2s$. The integral of $s^3e^{-s}$ from $x$ to infinity is $(x^3+3x^2+6x+6)e^{-x}$. The code includes both analytic error allowances and encloses the rule evaluations. Two runs use $(n,L_{\rm cut})=(48,\mu+128)$ and $(57,\mu+157)$. The saved decimal intervals cover both enclosures, with endpoints one unit apart at the fourteenth significant digit. The two runs use the same arithmetic library. Additional comparisons evaluate the two expressions in Section~\ref{sec:formula} and the divided difference at three values of $t/\mu$ per row, and check \eqref{eq:resgamma} from the endpoint derivative.
+
+\subsection{Discrete spatial calculations}
+
+A freestanding C program, \texttt{guest/Q14B\_Range.c}, ran under PCP-OS in an x86-64 UEFI guest. It computed the number $N$ of lattice sites strictly inside a two-dimensional disk of radius $n$, and the sum $M$ and forward-bond energy $B$ of $v_i=(n^2-|i|^2)_+$ on the three-dimensional grid, with unit lattice steps and all boundary bonds included. It also summed a discrete clamped profile. With $q_0=q_1=q_{n+2}=q_{n+3}=0$ put
+\[
+ S(q)=\sum_{j=0}^{n+1}q_{j+1},\qquad
+ C(q)=\sum_{j=0}^{n+1}(q_{j+2}-2q_{j+1}+q_j)^2 .
+\]
+For $n\ge1$ define $v^{\rm c}_{j+1}=j(j+1)(n+1-j)(n+2-j)$ on $-1\le j\le n+2$. The fourth difference on the free sites equals 24. Summing by parts twice yields
+\[
+  C(v^{\rm c})=24 S(v^{\rm c}),\quad
+  S(v^{\rm c})=\frac{n(n+1)(n+2)(n+3)(n+4)}{30},
+  \qquad C(q)S(v^{\rm c})\ge24 S(q)^2 .
+\]
+The last inequality follows by expanding $C(S(v^{\rm c})q-S(q)v^{\rm c})\ge0$. Thus $(n+2)^5$ times the minimum at $S(q)=1$ tends to $720$. This provides a separate discrete fourth-moment comparison.
+
+\begin{table}[ht]
+\centering
+\caption{Selected values from the integer sums. The continuum limits in the first two columns follow by Riemann integration of the disk and the compact parabolic profile, respectively.}\label{tab:disc}
+\medskip
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $2\pi n^2/N$ & $(2n)^5B/M^2$ & $(n+2)^5 C(v^{\rm c})/S(v^{\rm c})^2$\\
+\midrule
+8   & 2.08354 & 105.4763 & 757.5758\\
+16  & 2.02837 & 109.9351 & 731.2570\\
+32  & 2.00748 & 112.3873 & 723.1255\\
+64  & 2.00295 & 113.4681 & 720.8272\\
+128 & 2.00167 & 114.0317 & 720.2131\\
+\midrule
+Limit & $2$ & $360/\pi$ & $720$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The host program \texttt{guest/check\_range.py} sums one-dimensional column formulas, using the three equivalent axes for the bond norm, and evaluates the clamped sums in closed form. All 190 integer values agreed over 38 grid sizes. The host rejected 41 modified records and five modified predictions. The parent supplies the compiler, emulator and comparison, so a common implementation error remains possible. These checks concern the discretizations. They cannot establish a continuum limit by themselves.
+
+The separate program \texttt{checks/gap\_tables.py} compares the twelve numerical rows of Tables~\ref{tab:mass} and~\ref{tab:disc} with the saved enclosures and guest sums at the stated precision. In disposable strings it changes each digit of the result entries one at a time. All 268 alterations are rejected.
+
+\clearpage
+\subsection{Scope and attribution}
+
+The six Lean~4.19.0 files with names beginning \texttt{Gap} check 45 selected declarations. They cover the mode identities, determinant condition, real residue signs, partial-fraction algebra, variational minimum, contraction cost algebra, positive quadrature estimates and the finite clamped inequality for every $n>0$. The field theory, Fourier analysis, limiting arguments and analytic quadrature proof are mathematical arguments in the text. The Lean files do not constitute a formalization of those arguments.
+
+OpenAI Codex prepared the study and its computation files for the research program directed by Kirtus Justus. Claude Fable 5.2 examined the stationary calculation and the massless limit of spatial averages. OpenAI GPT-6.2 Sol checked scaling and local preparation arguments and suggested the auxiliary functions used in \eqref{eq:upper}. These were technical critiques of selected steps. No experimental measurement or independent human peer review is reported.
+
+\section{Physical interpretation}\label{sec:scope}
+
+In the original length units, for a laboratory observed for at least $d$ the small positive mass cost per unit volume is asymptotic to $180/(\pi m d^5)$ as $md$ tends to zero. The reference for this comparison is the vacuum of the same mass. An additive shift of the local stress convention would leave the separated observations unchanged. It would change an absolute energy comparison unless one subtracted the same reference value.
+
+The distinction between three restrictions is material. Finiteness of the total energy in an individual laboratory allows all the separated data to vanish. A common bound on the total energy divided by volume can preclude that outcome along growing cubes. Finally a bound on a local average of the renormalized density is a different condition. The comparison in Section~\ref{sec:average} uses the positive global Hamiltonian and does not by itself prove a bound from a local measurement. A direct local criterion would be relevant when the exterior is unknown.
+
+The joint limit determines both the momentum ranges and their leading costs. In spatial units of $d$, the construction uses modes at momenta of order one and modes at momenta of order $(1-T)^{-1}$. Its cost accounts for every mode, including ones outside a detector's bandwidth. The formulas neither supply a finite bandwidth protocol nor establish the full function $E(\mu,T)$ for intermediate durations.
+
+The results concern one state class and exact correlations of a specified local observable. They provide no bound for approximate zeros, for all non-Gaussian states, or for observations made with an unspecified detector. In particular the stress associated with the optimizing preparations has not been required to source the Minkowski metric. Including its gravitational effect would change the problem.

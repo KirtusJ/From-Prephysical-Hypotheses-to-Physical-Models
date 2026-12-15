@@ -1,0 +1,80 @@
+\section{A quadrature formula for the energy weight}\label{sec:quad}
+
+For a stationary state the minimization is over entire majorants of $\vac$. On the full real axis the energy weight and normalization are
+\begin{equation}\label{eq:statcost}
+ P(z)=z^2(z^2+\mu^2),\qquad
+ \CE(F,0)=\frac{1}{4\pi^2}\int_{\RR}P(x)(F(x)-\vac(x))\,\dd x .
+\end{equation}
+We first derive a sampling identity for differences of competitors. It avoids separate integrals of the divergent terms in \eqref{eq:statcost}.
+
+Temporarily allow any $R>0$, with $u,L_\mu$ still given by \eqref{eq:u}. The partial fraction expansion of the hyperbolic cotangent \cite[Eq.~4.36.3]{dlmfh} gives, with $\kappa_n=\pi n/R$,
+\begin{equation}\label{eq:series}
+ u(t)=2\sum_{n\ge1}\frac1{\kappa_n^2+t^2},\qquad
+ L_\mu(t)=2\sum_{n\ge1}\frac1{(\kappa_n^2+t^2)(\kappa_n^2+\mu^2)} .
+\end{equation}
+The values at zero follow from the Taylor series. Put $\alpha=1/u(\mu)$ and
+\begin{align}
+ H(z)&=(z^2-\alpha)\sin(Rz)+R\alpha z\cos(Rz),\notag\\
+ J(z)&=(z^2-\alpha)\cos(Rz)-R\alpha z\sin(Rz),&
+ A(z)&=H(z)/P(z).
+ \label{eq:HJ}
+\end{align}
+We have $\alpha\ge3/R^2$ with equality only for zero mass.
+
+\begin{lemma}\label{lem:zeros}
+The function $A$ is odd and entire of type at most $R$. Its zeros are simple and form the set $\mathcal X=\{0,\pm x_1,\pm x_2,\ldots\}$ with $\kappa_n<x_n<\kappa_{n+1}$. Moreover $x_n=\kappa_{n+1}+O(1/n)$. The residues $w_x=\Res_x(PJ/H)$ are positive. For nonzero $x\in\mathcal X$,
+\begin{equation}\label{eq:phase}
+   w_x=\frac{P(x)}{\Psi(x)},\qquad
+   \Psi(z)=\frac{Rz^2[z^2+\alpha(R^2\alpha-3)]}
+                    {(z^2-\alpha)^2+(R\alpha z)^2}.
+\end{equation}
+At the origin,
+\begin{equation}\label{eq:w0}
+  w_0=\begin{cases}
+    \alpha\mu^2/[R(R^2\alpha/3-1)], &\mu>0,\\
+    45/R^5,&\mu=0 .
+  \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Away from the poles,
+\[
+ \frac{H(z)}{z^2\sin(Rz)}=1-2\alpha
+               \sum_{n\ge1}(\kappa_n^2-z^2)^{-1}.
+\]
+For nonreal $z^2$ the summands have imaginary parts of one strict sign. For real $z^2$ the sum increases strictly between successive poles. Below the first pole it attains $1/(2\alpha)$ only at $-\mu^2$. In every later interval it attains it once. The nonzero endpoints themselves are not zeros of $H$. At a large real zero, $\tan(Rx)=-R\alpha x/(x^2-\alpha)$ gives the stated position. At zero the leading term of $H$ is $R(1-R^2\alpha/3)z^3$ for $\mu>0$, and $-R^3z^5/15$ for $\mu=0$. Division by $P$ leaves just a simple zero there. These computations prove the assertion on $A$ and \eqref{eq:w0}. Direct differentiation gives $(JH'-HJ')/(J^2+H^2)=\Psi$ with $J^2+H^2=(z^2-\alpha)^2+(R\alpha z)^2$. At nonzero real nodes $\Psi=H'/J>0$.
+\end{proof}
+
+\begin{lemma}[Quadrature]\label{lem:sample}
+Let $f$ be real on the real line, entire of type at most $2R$ and $O((1+|x|)^{-6})$ there. Then
+\begin{equation}\label{eq:quad}
+    \int_{\RR} P(x) f(x)\,\dd x=\pi\sum_{x\in\mathcal X} w_x f(x).
+\end{equation}
+For $\mu>0$ suppose instead that $f=f_0+D(z)/(2(z^2+\mu^2))$, with $f_0,D$ entire of type at most $2R$, $D$ real even, and the same real-axis decay of $f$. The right side then has the additional term
+\begin{equation}\label{eq:pole}
+             -\frac{\pi\mu^2 D(i\mu)}{\Psi(i\mu)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate $P f(J/H+i)$ over the upper half of a square of half-width $X=(n+1/2)\pi/R$. Indent into the upper half-plane at each real node, clockwise. In the first case $PJ/H$ is regular at $i\mu$ when $\mu>0$. In the second, the extra residue is $-\mu^2 D(i\mu)/(2\Psi(i\mu))$, because $(P f)(i\mu)$, interpreted as the limiting product, equals $-\mu^2 D(i\mu)/2$.
+
+For the outer sides,
+\[
+      J/H+i=\frac{(z^2-\alpha+iR\alpha z)e^{iRz}}{H(z)} .
+\]
+There $|\sin(Rz)|$ is bounded below by a fixed multiple of $e^{R|\Imag z|}$ for large $X$, so $|H(z)|\ge c|z|^2 e^{R|\Imag z|}$. Apply \eqref{eq:growth} to $z^2 P f$, entire and bounded on the real line. The product on the contour is $O(X^{-2})$ and the three outer integrals vanish in the limit. The imaginary part of the integral on the straight real segments tends to $\int P f$, and each indentation contributes $-\pi w_x f(x)$ to the imaginary part. The node series converges absolutely since $w_x\sim x^4/R$ and the nodes have asymptotic spacing $\pi/R$. The residue theorem gives both identities.
+\end{proof}
+
+For $\mu>0$, $\Psi(i\mu)>0$. To see this let
+\begin{equation}\label{eq:S}
+ S(t)=(t^2+\alpha)\sinh(Rt)-R\alpha t\cosh(Rt)
+     =\alpha t^2\sinh(Rt)(t^2-\mu^2)L_\mu(t).
+\end{equation}
+Then $H(it)=-i S(t)$, $H'(i\mu)=-2\alpha\mu^3\sinh(R\mu)L_\mu(\mu)$ and
+$J(i\mu)=-(\mu^2+\alpha+R\alpha\mu)e^{-R\mu}$. Both are negative. In particular
+\begin{equation}\label{eq:resgamma}
+             \frac{\mu^2}{4\pi\Psi(i\mu)}=\gamma_\mu(\mu).
+\end{equation}
+Here $\gamma_\mu$ uses the same $R$ as $H$.

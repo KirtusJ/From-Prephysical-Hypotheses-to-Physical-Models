@@ -158,3 +158,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q14.A · 15 December 2026 UTC
 
 **Retain the conditional inverse theorem.** [Two connected orders](Channel.md) of one quadratic observable suffice for joint geometric and spectral recovery for the stated fields. Single-order replication and constant homothety are exact alternatives. The [finite-separation counterexample](math/channellimits.tex) removes any inference from the result to universal recovery in bounded experiments. A dynamical metric with a specified coupling to matter would constrain the rival preparations and must be studied separately.
+
+### Q14.B · 15 December 2026 UTC
+
+**Retain with an energy qualification.** The separated zero data persist at finite expected total energy on every bounded laboratory. The [volume limit](math/gapaverage.tex) rules out a bounded energy per volume at zero mass over a full light-crossing time of the separation. Above zero mass there is a [positive infimum](math/gapformula.tex) with explicit dependence on the product of separation and mass. The [shorter interval](math/gapscaling.tex) permits time-dependent preparations. No lower bound for arbitrary separable states or experimental detector is inferred. A test of the local stress condition is needed before any extension to a dynamical geometry.
