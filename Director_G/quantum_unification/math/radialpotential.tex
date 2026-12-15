@@ -1,0 +1,24 @@
+\section{Propagation through the radial potential}\label{sec:potential}
+
+We now estimate the full evolution. A cutoff between tilted spacelike graphs can create a jump in a fixed-time spatial section of the potential. An estimate for a smooth spatial Fourier series at each time would not account for that jump.
+
+\subsection{Extension and incoming data}
+Reflect $s_0,s_1$ and $W$ evenly across the two ends of the strip and extend them periodically in $\xi$. Keep $W$ only between the two graphs and set it to zero elsewhere, calling the result $\widehat W$. Extend the field oddly. The solution is then free both below and above the slab. Its Cauchy data agree with the interior data at each cut because the potential is bounded and introduces no measure on a cut. Equivalently one may solve the full-line integral equation below and restrict it to the slab. Uniqueness and reflection symmetry give zero trace at the walls.
+
+Let $g=\Lambda_0^{-1}$. For the incoming mode with index $m$, suppress the normalization $1/\sqrt m$ for the moment. Put
+\[
+ p_m(u)=\e^{-\ii\pi m g(u)},\qquad
+ q_m^0(\tau,\xi)=p_m(\tau+\xi)-p_m(\tau-\xi),\qquad
+ q_m=q_m^0+w_m .
+\]
+The phase $g$ can have derivative jumps. Fix a rectangle in time and one spatial period large enough to describe the evolution from below both cuts to above both cuts. Integrals on the spatial line use the periodic extension. For $\tau_*$ before both cuts, d'Alembert's formula gives
+\begin{equation}\label{eq:duhamel}
+ w_m(\tau,\xi)=-\tfrac12\int_{\tau_*}^\tau
+    \int_{\xi-(\tau-s)}^{\xi+(\tau-s)}
+    \widehat W(s,z)(q_m^0+w_m)(s,z)\,\dd z\,\dd s .
+\end{equation}
+
+\subsection{Uniform regularity along rays}
+On a bounded segment of a null ray, a graph is crossed at most once. Indeed $s-s_j(u-s)$ is strictly increasing with derivative at least $1-\norm{s_j'}_\infty$ almost everywhere. The analogous assertion holds for the other family. Only a bounded number of translated seams are traversed, and the variation of the cut potential along each segment is uniformly bounded. These facts do not require a bound on the number of intersections with a horizontal line.
+
+In null coordinates each section of a past cone at fixed $U$ or $V$ is an interval. Integrate the term $p_m(U)$ first in $U$ at fixed $V$, and the term $p_m(V)$ in the reverse order. The primitive of $p_m$ on any bounded interval has norm $O(1/m)$ by substitution through $g$ and bounded variation of the inverse derivative. Integration against a uniformly bounded function of bounded variation therefore gains one power of $m$ in both terms.

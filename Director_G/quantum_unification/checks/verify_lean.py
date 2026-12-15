@@ -244,7 +244,11 @@ modules={
 'MotionBalance':'current impulse inner loss layer speed',
 'MotionCanonical':'split branch product outer rate cancellation',
 'MotionBoost':'timecomp timejump spacejump norm transverse',
-'MotionLayer':'energy duration'}
+'MotionLayer':'energy duration',
+'OpticalMirror':'doppler adapted curvature rigid',
+'OpticalReturn':'symmetrize parity positive rayA rayB logWeight',
+'OpticalOrbit':'matchCone turning boost orbit nonzero',
+'OpticalMoment':'weightedPair termBound tailPower fluctuation'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

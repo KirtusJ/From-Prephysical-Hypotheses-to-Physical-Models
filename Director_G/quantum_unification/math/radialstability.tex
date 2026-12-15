@@ -1,0 +1,25 @@
+\section{Adjusting the comparison at a moving wall}\label{sec:adjust}
+
+We prove Corollary~\ref{cor:adjust} by constructing $\chi$ independently at each cut. At a wall of signed velocity $v$ and acceleration $\dot v$, let $+$ refer to the $F$ arc in~\eqref{eq:psi} and $-$ to the $G$ arc. Thus at the outer wall the plus arc is to the left of the seam. Write $b_\pm=(\log\psi')'_\pm$. Differentiating the reflection identity along the wall gives
+\begin{align}
+ (1+v)\psi'_+&=(1-v)\psi'_-,\\
+ (1+v)b_+-(1-v)b_-&=-\frac{2 L\dot v}{1-v^2}.
+ \label{eq:second}
+\end{align}
+For the second equation take the time derivative of the logarithm of $F'(t+R)(1+v)=G'(t-R)(1-v)$ and convert null derivatives to $y$ derivatives.
+
+\subsection{Adjustment of the first derivative}
+Choose $\chi'_\pm=c/(1\pm v)$ at each wall, where $c>0$ is a common normalizing constant. One may interpolate the logarithms of these positive densities smoothly on each arc, keeping the densities constant near the endpoints. Choose the constant so the total integral is two and integrate, taking $\chi(0)=0$. Then $\Lambda'=(\psi'/\chi')\circ\chi^{-1}$ is continuous. This construction uses the velocities alone.
+
+If $\chi'$ is constant near the four sides of the seams, the difference of the two one-sided logarithmic derivatives of $\Lambda'$ at this wall, in plus-minus order, is
+\[
+ -\frac{2L\dot v}{c(1-v^2)} .
+\]
+When a wall has nonzero acceleration and there is no other seam on the corresponding ray at the opposite cut, this produces a jump in $h''$. The first coefficient of Theorem~\ref{th:weights} is then strictly positive even though the mean is finite. The periodic inner orbit gives examples by taking two sufficiently close cuts at a phase away from the minimum of the proper mass, with neither endpoint at a turning point.
+
+\subsection{Adjustment of the second derivative}
+Retain the endpoint values of $\chi'$ before normalization. Prescribe the endpoint logarithmic derivatives $d_\pm=(\log\chi')'_\pm$ so that
+\[
+ (1+v)d_+-(1-v)d_-=-2L\dot v/(1-v^2).
+\]
+For example take $d_-=0$ and solve for $d_+$. Cubic interpolation of the logarithms realizes the values and first derivatives on each arc. Normalization leaves the derivatives of the logarithms unchanged. Now $(b_\pm-d_\pm)/\chi'_\pm$ agrees at the wall by~\eqref{eq:second}. Hence $\Lambda''$ is continuous, and so is $h''$. This proves the corollary. The calibration changes the comparison state at each endpoint. It does not remove energy from an already specified state.

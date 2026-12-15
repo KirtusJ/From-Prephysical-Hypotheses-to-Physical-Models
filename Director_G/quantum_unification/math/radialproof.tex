@@ -1,0 +1,20 @@
+\section{A static comparison at higher spectral weights}\label{sec:higher}
+
+The absence of a divergence at the second weight leaves open the higher moments of the mode distribution. At static radii, put $\sigma=T/L$, $U(x)=L^2/(4(A+Lx)^2)$ and $U_o=(U(x)-U(1-x))/2$. The companion calculation Q17.C uses an output cutoff with the entire input basis. It gives
+\begin{equation}
+ \sum_{n\le N,\,m\ge1}n^3|\beta_{nm}|^2=c(\sigma)\log N+O_\sigma(1),\qquad
+ c(\sigma)=\begin{cases}
+ \norm U_2^2/(8\pi^4),&\sigma\notin\mathbb Z,\\
+ \norm{U_o}_2^2/(4\pi^4),&\sigma\in2\mathbb Z+1,\\
+ 0,&\sigma\in2\mathbb Z .
+ \end{cases}
+\end{equation}
+We include the reason for the distinction between odd and even integer times. Write $\mathsf D_{nn}=\pi n$, $K=\mathsf D^{-1/2} U\mathsf D^{-1/2}/2$ in the normalized sine basis, and $Y_{nm}=K_{nm}/(\pi(n+m))$. The first negative frequency term, up to conjugation, is
+\[
+ Y\e^{\ii\sigma\mathsf D}-\e^{-\ii\sigma\mathsf D}Y.
+\]
+The factor $\sin(\pi(n+m)\sigma/2)$ in its modulus vanishes for every pair at even integer times. At odd integer times it vanishes on the diagonal but survives on the first off-diagonal since $U$ is strictly decreasing. In particular a diagonal calculation alone cannot decide the question.
+
+For an estimate of the rest, the sine matrix of $U$ is the difference of cosine coefficients $u_{n-m}-u_{n+m}$, where $u_k=\int_0^1 U(x)\cos(k\pi x)\dd x$. Two integrations by parts give $|u_k|\le C(1+|k|)^{-2}$. Two more show cancellation of the leading endpoint contributions for widely separated indices, since $n-m$ and $n+m$ have equal parity. Writing $S$ for the doubled propagator on positive and negative modes, one integration of the off-diagonal equation using $\mathsf D Y+Y\mathsf D=K$ makes the error a sum of terms with $Y(S_{22}-\e^{\ii\sigma\mathsf D})$, $K\beta$ and $YK S_{ij}$, with free phases and time integration as appropriate. The row estimates in Q17.C give norm $O_\sigma(n^{-3})$ for the error. This is sufficient to sum its cubic square and its product with the first term.
+
+At a nonzero even integer the next term contains $YJ+JY$ with $J_{nn}=K_{nn}=O(n^{-1})$. Omitting that factor would predict a spurious cubic divergence. The sharper calculation in Q17.C puts the first divergent integer weight at these times at five. These are single-particle spectral weights. We make no identification with the third or fifth central moment of the full Hamiltonian.

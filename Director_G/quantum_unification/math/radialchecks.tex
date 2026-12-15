@@ -1,0 +1,33 @@
+\section{Numerical and formal checks}\label{sec:checks}
+
+\subsection{Ray weights and the cutoff dependence}
+For Section~\ref{sec:example}, a fixed-point computation in PCP-OS integrated the two legs of each ray by midpoint quadrature with $8,16,\ldots,8192$ panels per leg. Each contribution was rounded to the nearest multiple of $2^{-46}$. The parent calculation used the exact reciprocal differences. It tested the absolute error on a leg $[l,r]$ of weight $w/24$ against
+\[
+ \frac{w}{24}\frac{(r-l)^3}{24g^2}\frac6{l^4}+g2^{-47}
+\]
+at $g$ panels. At the finest grid the larger error of the two integrated sums was below $2.33\times10^{-10}$.
+
+The same guest evaluated the positive and alternating parts of the singular kernel in~\eqref{eq:jumpB}. In the example $h$ is the identity modulo two and the jumps are one unit apart. Define
+\[
+ P_\delta(N)=\sum_{\substack{1\le n,m\le N\\n+m\equiv\delta\pmod2}}
+        \frac{n}{m(n+m)^2} .
+\]
+The jump contribution to the weighted sum is
+$((J_A+J_B)^2P_0+(J_A-J_B)^2P_1)/(4\pi^4)$.
+The guest evaluated the double sum with 49 fractional bits. For a separate check note the exact identity
+\[
+ \frac{n}{m(n+m)^2}+\frac{m}{n(n+m)^2}
+ =\frac1{mn}-\frac2{(n+m)^2}.
+\]
+With $H_N=\sum_{j=1}^N 1/j$ and $G_N=\sum_{j=1}^N(-1)^j/j$ this yields
+\[
+ P_\delta=\frac{H_N^2+(-1)^\delta G_N^2}{4}
+ -\sum_{\substack{2\le s\le2N\\s\equiv\delta\pmod2}}
+      \frac{\min(s-1,2N+1-s)}{s^2}.
+\]
+The subtracted term is of order $\log N$. Omitting it preserves the leading coefficient but fails the finite comparison. The parent used this single sum with rational arithmetic on nine grids through $N=2048$. The largest absolute error was below $7.42\times10^{-13}$. These checks concern the singular contribution, not a numerical evolution of the entire quantum system.
+
+\subsection{Other comparisons}
+Separate PCP-OS boots checked the free optical integral (Q17.A), transport of reflection factors (Q17.B), static spectra (Q17.C) and the sign of the frozen form (Q17.D). Each had its own executable, temporary disk and serial transcript. They used a common parent, reference disk, emulator and compilation tools. Their numerical checks cannot certify the infinite sums.
+
+Four Lean modules named \texttt{OpticalMirror}, \texttt{OpticalOrbit}, \texttt{OpticalReturn} and \texttt{OpticalMoment} check 19 selected identities and inequalities. They include endpoint matching, cone bounds, the two ray values, parity algebra and a variance estimate under explicit scalar hypotheses. The analytic estimates on partial differential equations, the quantization and the spectral asymptotics are paper arguments.

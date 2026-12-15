@@ -1,0 +1,25 @@
+\section{Matched slopes with a discontinuous amplitude}\label{sec:matching}
+
+Suppose $h'$ continuous but $\Lambda_1'$ discontinuous. The first boundary terms for $B$ in~\eqref{eq:AB} give, up to a common unit factor,
+\begin{equation}\label{eq:jumpB}
+ B_{nm}=\frac{1}{2\pi^2\sqrt{nm}}\sum_z\frac{[a]_z e_z}{n+m h'(z)}
+       +O\left(\frac{1}{\sqrt{nm}(n+m)^2}\right).
+\end{equation}
+At one site write $d=h'(z)>0$. Its diagonal contribution apart from the coefficient is
+\begin{align}
+ \sum_{m\le N}\frac1m\sum_{n\le N}\frac{n}{(n+md)^2}
+ &=\sum_{m\le N}\frac{\log(N/m)+O_d(1)}{m}\notag\\
+ &=\tfrac12(\log N)^2+O_d(\log N).
+\end{align}
+The inner approximation follows by summing $1/n+O_d(m/n^2)$ for $n\ge m$ and bounding the rest by a constant. For distinct sites the factor $n/((n+md_1)(n+md_2))$ has total variation and supremum $O(1/m)$. Summation by parts in $n$ controls the cross terms by $C\sum m^{-2}$, even when the phases are rationally related. This gives the coefficient $1/(8\pi^4)$.
+
+\subsection{Size of the mixed products}
+The remainder in~\eqref{eq:jumpB} has finite second weight, as does the continuous part of $E$. Their mixed products with the leading term are $O(1+\log N)$ by Cauchy--Schwarz. For the sawtooth part of $E$, use
+\[
+ C\sum_{m,n\le N}
+ \frac{n^2}{\sqrt{nm}(n+m)}\frac1{(nm)^{3/2}}
+ =C\sum_{m,n\le N}\frac1{m^2(n+m)}=O(1+\log N).
+\]
+The mixed product of $\beta^0$ with $B$ is at most $C\sum_{n,m\le N} n^2/(n+m)^4=O(1+\log N)$ by~\eqref{eq:bend}. Both the free term and $E$ have second weight of logarithmic order at most. This proves the second alternative of Theorem~\ref{th:weights}.
+
+The additional logarithm comes from widely separated mode indices. Restricting the sum to $c\le n/m\le C$ for fixed positive constants gives at most logarithmic growth. An estimate based only on pairs with nearly equal indices can miss the leading contribution.

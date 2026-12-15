@@ -1,0 +1,19 @@
+\section{Free propagation and jumps of the first derivative}\label{sec:free}
+
+For scalar potentials modulo constants, the free coefficient is
+\begin{equation}\label{eq:free}
+ \beta^0_{nm}=\tfrac12\sqrt{n/m}\int_{-1}^1
+          \e^{-\ii\pi(ny+mh(y))}\,\dd y .
+\end{equation}
+A choice of phases for the modes fixes the immaterial overall sign. The derivative of the phase divided by $-\pi$ has magnitude $d=n+mh'\asymp n+m$. Write $e_z=\exp(-\ii\pi(nz+mh(z)))$. Integration by parts on the smooth arcs gives, up to a common factor of modulus one,
+\[
+ \beta^0_{nm}=\frac{\sqrt{nm}}{2\pi}\sum_z
+   \frac{[h']_z e_z}{(n+m h'(z-))(n+m h'(z+))}
+    +O\left(\frac{\sqrt{nm}}{(n+m)^3}\right).
+\]
+Indeed the first integral term differentiates $1/d$ and has size $O(m/(n+m)^2)$ before normalization. Another integration by parts gains a factor $1/(n+m)$, including the boundary terms. The argument uses bounded derivatives on each closed arc.
+
+\subsection{Divergence without cancellation}
+If one jump is nonzero, its squared leading term summed over $K\le m,n<2K$ is bounded below by a positive constant. The other diagonal contributions are nonnegative. At two distinct jump locations $z,w$ modulo two, the phase contains $\exp(-\ii\pi n(z-w))$ with bounded partial sums. For fixed $m$ in the same block the nonoscillating product has supremum and total variation $O(K^{-2})$ in $n$, by rescaling the smooth rational factors. Summation by parts gives $O(K^{-1})$ for the whole cross term on the block. The displayed remainder contributes $o(1)$ to the block square sum, including its cross term. Summing disjoint dyadic blocks proves failure of the Hilbert--Schmidt condition. A rational relation between the two locations does not affect this proof.
+
+If $h'$ is continuous, the remainder bound alone gives $S_p^0(\infty)<\infty$ for $p<2$. Thus unitarity and a finite mean hold for the free problem in precisely the same cases. The next order determines the variance.

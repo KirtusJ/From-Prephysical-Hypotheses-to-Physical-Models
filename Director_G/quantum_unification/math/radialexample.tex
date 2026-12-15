@@ -1,0 +1,41 @@
+\section{A translating interval}\label{sec:example}
+
+Take $A(t)=A_0+vt$, $B(t)=A(t)+L$, $0<|v|<1$, with $A>0$ throughout, and first use the auxiliary coordinates
+\begin{equation}
+ U=\frac{t+r-A_0}{L(1+v)},\qquad V=\frac{t-r+A_0}{L(1-v)} .
+\end{equation}
+In this notation $\psi_t$ equals $t/L$ plus $y/(1+v)$ on the positive arc and $y/(1-v)$ on the negative arc. These coordinates have strip width $1/(1-v^2)$. To use~\eqref{eq:moore} one must multiply both by $1-v^2$.
+
+In the normalized coordinates $\psi_t(y)=(1-v^2)t/L+(1\mp v)y$, where the upper sign is for $y>0$. At
+\[
+ T=L/(1-v)+L/(1+v)=2L/(1-v^2)
+\]
+the unadjusted free map is the identity modulo two. Both derivative jumps of $\Lambda_1$ are nonzero. The full problem has finite mean but infinite variance for this comparison.
+
+\subsection{Ray integrals}
+The coordinate normalization must cancel out of the physical coefficient. In the original unscaled $U,V$ coordinates let $D_A,D_B$ denote the integrals at the two seams. In the normalized coordinates each integral is divided by $1-v^2$, while the endpoint derivatives are multiplied by $1-v^2$. Thus the two jumps in~\eqref{eq:jumpB} are
+\[
+ J_A=-\frac{2v}{1-v^2}D_A,\qquad
+ J_B=\frac{2v}{1-v^2}D_B .
+\]
+For a leg between radii $r_1,r_2$, its contribution in the unscaled coordinates is
+\[
+ \frac{L}{8}\left|\frac1{r_1}-\frac1{r_2}\right|
+ \begin{cases}
+ 1-v,&\text{outward},\\
+ 1+v,&\text{inward}.
+ \end{cases}
+\]
+This follows by using $W=-L^2(1-v^2)/(4r^2)$ and $\dd\tau/\dd t=1/(L(1\pm v))$ for outward and inward legs, respectively.
+
+Take $A_0=L=1$, $v=1/3$. The two paths have radii
+\[
+ (1,5/2,7/4),\qquad (2,5/4,11/4).
+\]
+Thus $D_A=11/140$, $D_B=19/220$, and the coefficient of $(\log N)^2$ is
+\begin{equation}\label{eq:value}
+ \frac{9}{128\pi^4}\left[\left(\frac{11}{140}\right)^2+
+               \left(\frac{19}{220}\right)^2\right]
+ =9.84005015\times10^{-6}\quad\text{to the digits shown}.
+\end{equation}
+This trajectory is prescribed. The next construction satisfies the material equations.

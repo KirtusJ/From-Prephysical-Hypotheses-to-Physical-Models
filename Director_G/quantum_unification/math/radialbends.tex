@@ -1,0 +1,24 @@
+\section{The second derivative of the optical map}\label{sec:bends}
+
+Assume $h'$ continuous. Put $a_z=h'(z)$ and $J_z=[h'']_z$. A further integration by parts in~\eqref{eq:free} yields, up to a common unit factor,
+\begin{equation}\label{eq:bend}
+ \beta^0_{nm}=\frac{\sqrt{nm}}{2\pi^2}
+  \sum_z\frac{J_z e_z}{(n+m a_z)^3}
+       +O\left(\frac{\sqrt{nm}}{(n+m)^4}\right).
+\end{equation}
+Here the second boundary values are those of $mh''/d^3$. Differentiating on the arcs and integrating once more gives the indicated remainder, since $m/d$ is bounded. In the $n^2$ sum the square of this remainder and its mixed product with the leading term converge absolutely.
+
+For two distinct sites apply the previous oscillatory estimate at fixed $m$ on $1\le n\le N$. The rational factor is proportional to
+\[
+ \frac{n^3 m}{(n+m a_z)^3(n+m a_w)^3}.
+\]
+Its supremum and total variation are $O(m^{-2})$ by scaling $n/m$. Thus the off-site sum is uniformly bounded. For one diagonal term the infinite sum over $m$ at fixed $n$ is
+\[
+ \sum_{m\ge1}\frac{n^3m}{(n+m a_z)^6}
+ =\frac1n\int_0^\infty\frac{t\,\dd t}{(1+a_z t)^6}
+    +O(n^{-2})
+ =\frac{1}{20a_z^2 n}+O(n^{-2}).
+\]
+The Riemann error follows from integrability of the derivative. Restricting $m\le N$ for $n\le N$ removes at most $C\sum_{n\le N}n^3\sum_{m>N}m^{-5}=O(1)$. This proves the first coefficient of Theorem~\ref{th:weights} for the free problem.
+
+For example take $h(y)=(y+y^2)/2$ on $[0,1]$ and $h(2-y)=2-h(y)$ on the remaining arc. The two slopes are $1/2,3/2$ and the second derivative jumps are $2,-2$. The coefficient is $2/(9\pi^4)$. This example tests the optical calculation without requiring a specified mirror trajectory.

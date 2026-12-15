@@ -1,0 +1,26 @@
+\section{Unitary implementation and the energy observable}\label{sec:energy}
+
+For a bounded real symplectic isomorphism of the one-particle spaces, denote its two frequency blocks by $\alpha,\beta$. We use Shale's criterion~\cite{nam,derez}. A unitary implementing the map on Fock spaces exists precisely when $\beta$ is Hilbert--Schmidt, equivalently $S_0(\infty)<\infty$. The unitary is then determined up to phase. Section~\ref{sec:scatter} establishes the required boundedness including the potential.
+
+\subsection{Moments of the outgoing measurement}
+Let $b_n$ be the outgoing annihilators. In dimensionless units take
+\[
+ H_{\rm out}=\sum_{n\ge1} n b_n^\dagger b_n .
+\]
+It counts excitations relative to the declared comparison state. Multiplication by $\pi/L(T)$ restores the frequency scale for the unadjusted sine measurement. An adjusted comparison defines its own oscillators and need not diagonalize an instantaneous generator. For convergence of the first two moments we may replace $n$ by any comparable positive frequencies.
+
+\begin{prop}\label{pr:variance}
+In the unitarily implementable case the mean of $H_{\rm out}$ in the evolved incoming vacuum is $S_1(\infty)$. At finite mean the variance is finite if and only if $S_2(\infty)$ is finite.
+\end{prop}
+\begin{proof}
+Let $N_{ij}=\langle b_j^\dagger b_i\rangle$ and $M_{ij}=\langle b_i b_j\rangle$. Then $N$ is positive trace class with diagonal $\sum_m|\beta_{im}|^2$. Purity gives $MM^\dagger=N+N^2$. For example, with $b=U_0 a+V_0 a^\dagger$ in incoming vacuum variables we have $N=V_0 V_0^\dagger$, $M=V_0 U_0^t$ and $U_0^t\overline U_0=I+V_0^\dagger V_0$.
+
+For a finite output cutoff $K$, commuting the annihilators through the vacuum products gives
+\begin{equation}\label{eq:variance}
+ \operatorname{Var}H_K=\sum_{i\le K} i^2N_{ii}
+ +\sum_{i,j\le K}ij\big(|N_{ij}|^2+|M_{ij}|^2\big).
+\end{equation}
+The last sum is bounded by $(1+2\norm N)\sum_{i\le K} i^2N_{ii}$ by $2ij\le i^2+j^2$, symmetry of the moduli and the row sums of $N^2$ and $MM^\dagger$ on the diagonal. All terms are nonnegative. The commuting number operators admit a joint occupation basis, so monotone convergence applies to the measurements of both $H_K$ and $H_K^2$. This gives the result, including the domain assertion for the second moment.
+\end{proof}
+
+The sum in~\eqref{eq:variance} uses the entire incoming basis even at finite $K$. Our square cutoffs $S_p(N)$ exhaust the same infinite series by positivity. We give rates of divergence for these square sums only. In particular the calculation does not replace the anomalous covariance $M$ by zero.

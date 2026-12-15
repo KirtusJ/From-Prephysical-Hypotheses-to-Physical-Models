@@ -1,0 +1,27 @@
+\section{The outgoing derivative}\label{sec:bounds}
+
+The preceding estimate bounds the part of~\eqref{eq:duhamel} containing $q_m^0$ by $C/m$. The remaining part is bounded at time $\tau$ by $C\int_{\tau_*}^\tau\norm{w_m(s,\cdot)}_\infty\dd s$. The integral equation has a unique solution by Volterra iteration on the finite interval. Gronwall's inequality and differentiation of the cone limits then give
+\begin{equation}\label{eq:err}
+ \norm{w_m}_\infty\le C/m,\qquad
+ \norm{\partial_\tau w_m}_\infty+\norm{\partial_\xi w_m}_\infty\le C .
+\end{equation}
+For the second estimate the derivatives are weak derivatives. The formula for each is a sum of two ray integrals of the bounded source. One can obtain it first for a smooth source and then by integration against a test function.
+
+Write $\sigma_j(u)$ for the intersection time of $\xi=u-\tau$ with graph $j$. These functions are periodic, Lipschitz, piecewise smooth and strictly ordered, by the same transversality argument. Define
+\begin{equation}\label{eq:ray}
+ D(u)=-\tfrac12\int_{\sigma_0(u)}^{\sigma_1(u)}
+                 W(\tau,u-\tau)\,\dd\tau>0 .
+\end{equation}
+Inside this integral $W$ denotes its even extension within the slab. Splitting at integer crossings of $\xi$ gives a continuous piecewise smooth $D$. A change of splitting order occurs only when an endpoint lies on a seam, at finitely many labels modulo two.
+
+Let $p^{\rm out}_m$ be the outgoing free scalar on the circle. The identity
+$(\partial_\tau-\partial_\xi)(\partial_\tau+\partial_\xi)q_m=-\widehat W q_m$
+along $U=u$ yields
+\begin{align}
+ (p^{\rm out}_m)'(u)-p_m'(u)&=D(u)p_m(u)+R_m(u),\label{eq:out}\\
+ R_m(u)&=\tfrac12\int_{\sigma_0(u)}^{\sigma_1(u)}
+ W(\tau,u-\tau)\big(p_m(2\tau-u)-w_m(\tau,u-\tau)\big)\,\dd\tau .
+\end{align}
+The factor $1/2$ comes from $(\partial_\tau+\partial_\xi)q=2p'(U)$ for free data. The reflected field is odd, so the other family gives the same chiral function up to the irrelevant constant.
+
+We claim $\norm{R_m}_\infty\le C/m$ and $\operatorname{Lip}(R_m)\le C$. For the oscillatory term use $v=2\tau-u$. The limits $2\sigma_j(u)-u$ are Lipschitz, and the integral is now against $p_m(v)$, with no $u$ in the phase. One integration against its primitive gives the first bound. For the second, vary $u$ at fixed $v$ and use the Lipschitz bound of the interior coefficient and the speeds of both limits. The even extension is Lipschitz up to the seams. It may be extended across the graphs for this estimate, for example by clamping the time between the two graphs at fixed $\xi$. The term involving $w_m$ obeys both estimates by~\eqref{eq:err}.

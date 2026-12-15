@@ -1,0 +1,26 @@
+\section{Weighted bounds on the remainder}\label{sec:remainder}
+
+For any matrix $X$ use $S_p(X,N)$ for the weighted square sum of Section~\ref{sec:statements}. One integration by parts in~\eqref{eq:AB} gives
+\[
+ |B_{nm}|\le\frac{C}{\sqrt{nm}(n+m)} .
+\]
+This suffices for $S_1(B,\infty)<\infty$ since $\sum_n(n+m)^{-2}\le1/m$. Also $S_1(E,\infty)<\infty$ by Parseval and $\sum m^{-1}\norm{r_m}_2^2<\infty$. Hence the potential cannot change the free implementability criterion. When the free comparison is implementable the full mean is finite.
+
+\subsection{Continuous endpoint derivatives}
+Suppose $h'$ and $\Lambda_1'$ are continuous. Then the first boundary terms for $B$ all vanish, since $a/(n+mh')$ is continuous. The next integration, including both one-sided values, gives
+\[
+ |B_{nm}|\le \frac{C}{\sqrt{nm}(n+m)^2}.
+\]
+In particular $S_p(B,\infty)$ converges for $1\le p<3$. For $r_m$ continuous we have $\norm{r_m}_2\le C/m$ and $\norm{r_m'}_2\le C$. Interpolating the two squared Fourier sums by Hölder's inequality gives
+\[
+ \sum_{n\ge1} n^{p-1}|\widehat r_m(n)|^2
+ \le C m^{p-3},\qquad 1\le p\le3.
+\]
+Summing after division by $m$ proves $S_p(E,\infty)<\infty$ for $p<3$. The mixed term with the free coefficient in $S_2$ is bounded uniformly by Cauchy--Schwarz with weights $2-\epsilon$ and $2+\epsilon$, for any $0<\epsilon<1$. This proves the first alternative of the theorem, including the bounded error.
+
+\subsection{A discontinuous output derivative}
+For each break $z$ choose a fixed periodic sawtooth with jump one there and no other jumps. Subtract from $r_m$ the sum of these functions times their corresponding jumps. The continuous remainder has the same $L^2$ and first derivative estimates just used. Each sawtooth has Fourier coefficients $O(1/n)$ at positive $n$, with multiplier $O(1/m)$. It follows that
+\[
+ S_2(E,N)\le C+C\sum_{m\ge1}m^{-3}\sum_{n\le N}n^{-1}=O(1+\log N).
+\]
+We will use the decomposition itself to bound the mixed product with $B$.

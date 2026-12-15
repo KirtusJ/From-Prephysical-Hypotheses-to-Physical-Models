@@ -155,3 +155,7 @@ At P7 and P8 the [ring comparison](Rings.md) couples the reference stress to the
 ### Q16.E
 
 At P7 and P8 the radial positions and material phases in [the circular model](Motion.md) now obey the same coupled equations as the field and geometry. An arbitrarily small field can change the measured trajectory by a finite amount near an encounter. Removing it before evolution destroys the proposed comparison. At P12 the [canonical coupling](math/movchart.tex) supplies a target for quantization. The existence of a conserved Hamiltonian does not supply a representation of the moving boundary operators.
+
+### Q17
+
+At P12, [finite variance](math/radialenergy.tex) is a stronger requirement than unitary transport on prescribed circular trajectories. One can achieve it by [adjusting the comparison data](math/radialstability.tex) using wall velocities and accelerations. Neither the choice of comparison nor the transport specifies a momentum operator for quantum walls. In particular the [periodic example](math/radialorbit.tex) treats the scalar to first order about the empty configuration. Energy in the field can change the background at second order.

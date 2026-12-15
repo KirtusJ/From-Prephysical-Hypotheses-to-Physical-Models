@@ -150,6 +150,7 @@ def main():
     run(['checks/rings_table.py'])
     run(['checks/motion_values.py'],'motion_values')
     run(['guest/check_motion.py'],'motion_guest')
+    run(['guest/q17/replay.py'])
     run(['checks/gap_tables.py'])
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')

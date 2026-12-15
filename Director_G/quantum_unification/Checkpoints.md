@@ -429,3 +429,15 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two identical 27-page builds. Two runs of the host comparison with 20 direct evolutions each. An offline PCP-OS program used the impulse equations on 225 velocity pairs. The validators rejected 228 changes to those records and 1,824 changes to displayed numerical values. Eight new Lean files compiled with 39 selected declarations, bringing the record to 1,359 in 236 files.
 
 **Limits.** No continuation law for empty contact, no conclusion for grazing limits, no microscopic material model and no quantization of the rings.
+
+## Q17 · 15 December 2026 UTC
+
+[Energy fluctuations of a radial quantum field between moving boundaries](Radial.md)
+
+**Question.** What does reflection at the two cuts imply about the first two moments of outgoing excitations?
+
+**Result.** The [classification](math/radialsummary.tex) separates jumps of the relative optical slope, the individual slopes and the next derivatives. A [classical periodic orbit](math/radialorbit.tex) realizes finite mean and infinite variance for a linear scalar at exact return in the unadjusted comparison.
+
+**Checks.** Two identical 19-page builds. Four new Lean modules with 19 selected declarations bring the record to 1,378 in 240 files. Six separate guest applications include an independent [clock task](guest/q17/clocks/report.md). The [ray and parity checks](guest/q17/radial/report.md) compare fixed-point sums with rational expressions.
+
+**Limits.** Linearization at empty rings, prescribed trajectories in the quantum calculation, no quantum wall momentum or backreaction. [Higher static spectral weights](guest/q17/spectrum/report.md) depend on the return time.

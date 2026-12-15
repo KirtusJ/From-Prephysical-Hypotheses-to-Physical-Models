@@ -1,0 +1,38 @@
+\section{Statements of the results}\label{sec:statements}
+
+On $0\le t\le T$, with $T>0$, take smooth trajectories $0<A(t)<B(t)$ with $|A'|,|B'|<1$. Write $L=B-A$. Consider the Dirichlet problem
+\begin{equation}\label{eq:wave}
+ q_{tt}-q_{rr}-\frac{q}{4r^2}=0,\qquad q(t,A)=q(t,B)=0.
+\end{equation}
+The unadjusted comparison uses massless sine modes of the data $(q,Lq_t)$ in $x=(r-A)/L$. Adjustments are specified by increasing maps $\chi_j$ at the initial and final cuts $j=0,1$. Section~\ref{sec:circle} constructs the maps $\Lambda_j$ from comparison coordinates to null coordinates. Put
+\[
+ h=\Lambda_0^{-1}\circ\Lambda_1,\qquad
+ S_p(N)=\sum_{n,m=1}^{N}n^p|\beta_{nm}|^2 .
+\]
+Here $\beta$ is the negative frequency output from positive frequency input. The weights compare the incoming vacuum with the outgoing oscillators.
+
+\begin{theorem}[Endpoint classification]\label{th:weights}
+For the comparisons of Section~\ref{sec:circle}, the evolution is unitarily implementable precisely when $h'$ is continuous. In that case the mean outgoing excitation energy is finite. The following alternatives determine the variance.
+\begin{enumerate}
+\item If $\Lambda_1'$ is continuous, then
+\[
+ S_2(N)=\frac{\log N}{80\pi^4}
+       \sum_z\left(\frac{[h'']_z}{h'(z)}\right)^2+O(1).
+\]
+In particular the variance is finite precisely when $h''$ is continuous.
+\item If $\Lambda_1'$ jumps, then
+\[
+ S_2(N)=\frac{(\log N)^2}{8\pi^4}\sum_z [a]_z^2+O(\log N),
+ \qquad a(y)=\Lambda_1'(y)\,D(\Lambda_1(y)),
+\]
+where $D>0$ is the integral in~\eqref{eq:ray}. In particular the variance is infinite.
+\end{enumerate}
+\end{theorem}
+
+The second alternative uses the sign of the potential in~\eqref{eq:wave}. For the free one-dimensional wave, the first formula holds whenever $h'$ is continuous, independently of the regularity of the separate $\Lambda_j'$.
+
+\begin{corollary}\label{cor:adjust}
+There are comparison states depending on the two instantaneous wall velocities for which the mean energy is finite on every compact slab. Allowing also the accelerations and length gives states for which the variance is finite.
+\end{corollary}
+
+This last prescription is sufficient. Individual adjustments may be unnecessary for a particular pair of cuts. Section~\ref{sec:orbit} gives an example of the second alternative on a gravitational background. Throughout, finite energy refers to the declared normal-ordered observable.

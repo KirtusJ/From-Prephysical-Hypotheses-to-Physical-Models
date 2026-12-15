@@ -206,3 +206,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q16.E · 15 December 2026 UTC
 
 **Retain the moving circular system as a classical test of backreaction.** A small initial energy is insufficient to justify a prescribed trajectory through a transverse encounter. The [limiting impulse](math/movimpulse.tex) follows from the field and junction equations on separated rings. Extrapolation to a microscopic reflecting material or to a quantum collision would need independent control of short distances and frequencies.
+
+### Q17 · 15 December 2026 UTC
+
+**Reject velocity agreement across the experiment as a guarantee of finite energy fluctuations.** The reflected ray in the [periodic solution](math/radialorbit.tex) returns with equal endpoint velocities. The radial potential still produces a squared logarithmic term for unadjusted sine modes. Retain the [adjusted comparison](Radial.md) as a construction for a linear field on prescribed trajectories. The calculation does not select a state for superposed trajectories.
