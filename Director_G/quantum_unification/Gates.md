@@ -119,3 +119,7 @@ In the [flat calculation](Flat.md) the mean equation at P3 is now imposed jointl
 ### Q15.A
 
 The [expanding geometry](Radiation.md) connects P3, P8, P10 and P11. With canonical free fields and a prescribed mean gravitational equation, a finite exclusion distance can prevent determination of even the field count. Duration, expansion rate and the cosmological term can restrict that ambiguity. The [count threshold](math/radfields.tex) does not specify a detector or an actual preparation. The metric remains classical. The next question is whether the metric response to fluctuations would distinguish states with the same mean geometry.
+
+### Q15.B
+
+The [linear response](Spectral.md) at P3 and P8 need not identify the source of the logarithm if the mediating fields are unknown. At P11, positive energy and causal exchange pass for the constructed classical response. The Gaussian quantum realization fails a separate [local compactness test](math/spcobservable.tex). A positive discontinuity alone is insufficient for stability. The computation uses externally prescribed probes in a flat vacuum. Extending it to the [radiation background](Radiation.md), coupling the sources back to the fields and recovering a quantum dynamics of geometry are open.

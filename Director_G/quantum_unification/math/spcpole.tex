@@ -1,0 +1,30 @@
+\section{Analytic structure of the reference response}\label{sec:pole}
+
+It is useful to distinguish a local low-momentum expansion from a retarded equation in which the same logarithm is used at all momenta. Put $F^*=f_\alpha[\LL_M]$. With the convention of \eqref{eq:positive}, the cut density is
+\begin{equation}
+ \rho^*_\alpha(s)=-\frac1\pi\Imag F^*(-s+\im0)
+   =\frac{B}{(1+\alpha s B\log(M^2/s))^2+(\alpha\pi B s)^2},
+   \qquad s>0 .                                               \label{eq:cut}
+\end{equation}
+It is positive for either sign of $\alpha$. This alone does not give a representation of $F^*$ by \eqref{eq:positive}.
+
+\begin{lemma}\label{lem:pole}
+For every real $\alpha\ne0$, $F^*$ has a pole in $\DD$. For $\alpha<0$ it is simple, positive and unique. For $\alpha>0$ there are two positive poles, one double positive pole, or a complex conjugate pair, according as $1/(\alpha B M^2)$ lies below, at, or above $1/\ee$.
+\end{lemma}
+
+\begin{proof}
+Put $w=z/M^2$. The equation is $w\log w=-1/(\alpha B M^2)$. The numerator cannot vanish there. For negative $\alpha$, the imaginary parts of $\log w$ and of a positive constant divided by $w$ have opposite signs off the real axis. On $(1,\infty)$ the function $w\log w$ increases strictly from zero to infinity.
+
+For positive $\alpha$ the positive real analysis follows from the minimum of $w\log w$. If $w=r\ee^{\im\theta}$ and $0<\theta<\pi$, the imaginary part forces $\log r=-\theta\cot\theta$. The negative of the real part then equals
+\[
+  \Phi(\theta)=\frac{\theta}{\sin\theta}\ee^{-\theta\cot\theta}.
+\]
+This ranges from $1/\ee$ to infinity. Its logarithmic derivative times $\theta\sin^2\theta$ equals
+$(\sin\theta-\theta\cos\theta)^2+\theta^2\sin^2\theta>0$. Conjugation gives the other root. Only the real minimum gives multiplicity greater than one.
+\end{proof}
+
+A transform \eqref{eq:positive} is holomorphic on $\DD$. The identity theorem and Lemma~\ref{lem:pole} exclude exact equality there or on any open positive interval avoiding the poles. For $\alpha=0$ the target is simply a logarithm. Equality would violate positivity on the ray $z>M^2$.
+
+In the Laplace variable at small spatial wave number a pole in $\DD$ gives a pole with $\Real p>0$. A causal inversion to its right generally includes exponential growth. Order reduction, a prescription discarding such solutions, and an exact solution of the unmodified equation can give different predictions \cite{hrv,amm}. Our construction changes the kernel. It makes no assertion that any pole obtained by extrapolating \eqref{eq:target} is a physical instability. In particular, the stability analysis in \cite[Section IV]{amm} distinguishes the low-energy range from solutions at scales where the approximation is in doubt.
+
+Two conventions are important below. Agreement of low-momentum functions refers to germs near $z=0$, with comparison of boundary values where stated. And $\rho^*_\alpha$ denotes the discontinuity in \eqref{eq:cut}, even when additional pole terms are required in a dispersion formula. Keeping that discontinuity and simply deleting the poles will in general change the low-momentum coefficients.

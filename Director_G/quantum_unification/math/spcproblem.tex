@@ -1,0 +1,49 @@
+\section{The comparison}\label{sec:problem}
+
+A measurement of the mean metric can leave the matter content undetermined. For example, on a finite expanding slab, different numbers of scalar fields can produce the same prescribed mean geometry and agree on density correlations measured at a distance \cite{radiation}. A response experiment asks a different question. After a known stress is added, how does the geometry change?
+
+Here the background is flat. The state, coupling, sources and observations are specified in advance. The logarithm from a massless matter loop is of particular interest because finite local counterterms cannot change its coefficient. Within the specified family, the coefficient determines a field count. We ask how much of this conclusion survives when the mediating fields are also unknown.
+
+We use units in which $\hbar$ and the speed of light are one. Put $\kappa=8\pi G>0$ and use signature $(-,+,+,+)$. The symbols $S$ and $T$ denote smooth compactly supported conserved real symmetric test tensors on Minkowski space. The response is the pairing of $S^{ab}/2$ with the first metric perturbation produced by $T_{ab}$. Raising indices and taking traces refer to the background metric $\eta$. Two bilinear forms on the conserved arguments suffice,
+\begin{align}
+  P_2(S,T)&=S^{ab}T_{ab}-\tfrac13\tr S\,\tr T ,
+   &P_0(S,T)&=\tfrac13\tr S\,\tr T .                         \label{eq:forms}
+\end{align}
+We display these as momentum space contractions, with the first argument at the opposite momentum. Their off-shell projector interpretation is given in Section~\ref{sec:response}.
+
+Write $z$ for the symbol of $-\Box$, with $z=p^2+|\kk|^2$ for temporal Laplace parameter $p$ and spatial wave vector $\kk$. Put
+\[
+  \DD=\CC\mathbin{\backslash}(-\infty,0],\qquad
+  B=\frac{N}{960\pi^2},\qquad
+  \LL_M(z)=B\log(M^2/z),\qquad
+  f_\alpha[X](z)=\frac{X(z)}{1-\alpha z X(z)} .
+\]
+We use the principal logarithm. The integer $N\ge1$ counts free minimally coupled real massless scalars. Their vacuum stress on flat spacetime is set to zero. Two fixed positive scales $M_2,M_0$ encode independent finite curvature-squared terms. The response to be compared is
+\begin{align}
+ {\cal G}_{\rm ref}
+ &=\frac{\kappa}{z}(P_2-P_0/2)
+       +\kappa^2 F^{\rm ref}_2 P_2+\frac{5\kappa^2}{2} F^{\rm ref}_0 P_0 ,
+                                                              \label{eq:exchange}\\
+ F^{\rm ref}_2&=f_\kappa[\LL_{M_2}],\qquad
+ F^{\rm ref}_0=f_{-5\kappa}[\LL_{M_0}].                        \label{eq:target}
+\end{align}
+Only repeated insertions of the specified linear matter response are included. In particular, the series below is in a momentum variable at fixed couplings. It contains no graviton loops or additional matter interactions.
+
+\begin{definition}\label{def:comparison}
+A positive comparison has the form \eqref{eq:exchange}, with each $F^{\rm ref}_j$ replaced by a Stieltjes transform
+\begin{equation}
+ F_j(z)=\int_{[0,\infty)}\frac{\dd\mu_j(s)}{z+s},
+ \qquad \mu_j\ge0,\qquad \mu_j([0,\infty))<\infty .            \label{eq:positive}
+\end{equation}
+The variable $s$ is mass squared. The two responses agree to all orders at low momentum if $F_j-F^{\rm ref}_j=\OO(z^n)$ as $z\downarrow0$ for every integer $n\ge0$ and both $j$. The massless Einstein term is the same in both responses.
+\end{definition}
+
+For instance, the series to be matched in one channel begins with $\LL_M$, $\alpha z\LL_M^2$, and $\alpha^2 z^2\LL_M^3$. The definition rules out even a different constant at order zero. It places no bound on the size of the momentum interval on which a fixed truncation is accurate.
+
+\begin{theorem}[Positive comparison]\label{thm:joint}
+For every $\kappa,N,M_2,M_0$ above there exist positive comparisons agreeing to all orders. The measures can have densities smooth on $s>0$, positive on the interior of a single bounded support interval extending to zero. The upper endpoints and total weights can be made arbitrarily small together. Agreement extends to the two boundary values on the cut and to every fixed derivative of the differences there.
+
+The comparison admits positive-energy free fields and causal response for the specified conserved probes and linearized curvature. It has no additional poles in $\DD$. No positive comparison agrees with the reference functions on an open interval of positive $z$.
+\end{theorem}
+
+The construction changes the spectrum at arbitrarily small masses. Section~\ref{sec:weights} characterizes exactly how smooth the change can be. Section~\ref{sec:plateau} quantifies what remains possible if the density must be unchanged near zero. The physical meaning of the construction, its static limit and the hypotheses still needed for nonlinear dynamics are discussed in Sections~\ref{sec:observable}--\ref{sec:scope}.

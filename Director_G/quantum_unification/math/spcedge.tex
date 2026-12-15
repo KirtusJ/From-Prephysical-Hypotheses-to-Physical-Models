@@ -1,0 +1,47 @@
+\section{Averaging the mass scale}\label{sec:edge}
+
+Take a smooth probability density $g$ on $[u,v]\subset(0,\infty)$, positive on its interior, with all derivatives vanishing at the endpoints. Choose $v/u>2$ and
+\[
+              \int g(m_0)\log m_0\,\dd m_0=\log M .
+\]
+One common change of units in the logarithms cancels. Starting with any such shape, rescale its argument and normalize it to obtain the desired geometric mean. Define
+\begin{equation}
+            X(z)=\int g(m_0)X_{m_0}(z)\,\dd m_0 .             \label{eq:avg}
+\end{equation}
+
+\begin{prop}\label{prop:avg}
+The density of $X$ satisfies the assumptions of Proposition~\ref{prop:positive}, with upper endpoint $L=b^2v^2/t_1^2$. For fixed $g$,
+\[
+      L\le bv^2/2,\qquad H\le 2B v\norm{g}_\infty L .
+\]
+The difference $X-\LL_M$, with every fixed complex derivative, is $\OO(|z|^n)$ for each $n$, uniformly in $\DD$ down to both sides of the cut as $z\to0$.
+\end{prop}
+
+\begin{proof}
+Average the indicator functions in \eqref{eq:bands}. In the variable $\sqrt s$ the $j$th interval sweeps from $bu/(\pi j)$ to $bv/t_j$. These ranges overlap strictly, since $t_{j+1}/(\pi j)<(j+1)/j\le2$. Thus the density is strictly positive in $(0,L)$. Away from zero only finitely many bands can contribute locally. Each contribution is the integral of the smooth compactly supported $g$ from $t_j\sqrt s/b$ to $\pi j\sqrt s/b$, times $2B$. This gives smoothness for $s>0$ including the upper endpoint.
+
+Since $b=1-\cos t_1\le t_1^2/2$, the asserted bound on $L$ follows. A scale contributing at $s$ must have $m_0\ge v\sqrt{s/L}$. At any fixed scale at most one band contributes. Therefore
+\begin{equation}
+  0\le\rho(s)\le 2Bv\norm{g}_\infty(1-\sqrt{s/L})
+          \le 2Bv\norm{g}_\infty(1-s/L)                         \label{eq:cap}
+\end{equation}
+on the interval. This proves the bound on $H$.
+
+For the behavior at zero, average \eqref{eq:flat}. For fixed $k$ one has $\lambda=kb/\sqrt z$ with $\Real\lambda\ge0$ up to the banks. For integers $j,r\ge0$,
+\begin{equation}
+ \left|\int m_0^j g(m_0)\ee^{-\lambda m_0}\,\dd m_0\right|
+     \le |\lambda|^{-r}\norm{(m_0^j g)^{(r)}}_1 .               \label{eq:parts}
+\end{equation}
+Each derivative of fixed order $h$ of the averaged exponential is a finite sum of terms of this form multiplied by constants times $z^{-h}\lambda^j$, $j\le h$. Choose $r$ sufficiently large in each term. Since $|d_k|\le4/k$, the differentiated series then converges uniformly up to either bank at small $|z|$, with an arbitrary power of $|z|$ to spare. The constant logarithmic term is the scale average $\LL_M$. Taking imaginary parts on the upper bank shows that $\rho-B$ and all its derivatives extend to zero with zero values.
+\end{proof}
+
+\begin{proof}[Proof of the spectral assertions of Theorem~\ref{thm:joint}]
+Take a scale density separately for each $M_j$ and one sufficiently small $b$. This makes $\kappa H<1$ in the tensor channel. Proposition~\ref{prop:positive} gives both required positive measures. Their masses tend to zero as $b\downarrow0$ by Lemma~\ref{lem:bands} and the mass formula in that proposition. For each channel,
+\begin{equation}
+ f_\alpha[X]-f_\alpha[\LL_M]
+      =\frac{X-\LL_M}{(1-\alpha zX)(1-\alpha z\LL_M)} .       \label{eq:transfer}
+\end{equation}
+The denominators tend uniformly to one in the slit domain. Their fixed-order derivatives cost at most powers of $1/|z|$ there, so the assertion follows from Proposition~\ref{prop:avg}. Lemma~\ref{lem:pole} excludes equality on an open positive interval. Section~\ref{sec:observable} supplies the field realization.
+\end{proof}
+
+The comparison is nonuniform. At any fixed positive $z$ the added terms in \eqref{eq:positive} are bounded by the corresponding masses divided by $z$, and can therefore be made arbitrarily small. At fixed $b$, taking $z$ to zero first recovers the full logarithmic divergence. The scale at which an asymptotic prediction becomes accurate is extra information.

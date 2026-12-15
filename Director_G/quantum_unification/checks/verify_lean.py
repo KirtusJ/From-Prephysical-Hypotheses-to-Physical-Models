@@ -165,7 +165,14 @@ modules={
 'RadCost':'critical excess resolved bound attained grid highCoefficient',
 'RadChord':'inverse power point quad chord slope',
 'RadDual':'tangent scale gap minimum equal lowEndpoint lowerZero sharpZero',
-'RadPositive':'det excess high low mixedPrice cancellation tune core'}
+'RadPositive':'det excess high low mixedPrice cancellation tune core',
+'SpectralFlat':'sandwich upper err bound flat',
+'SpectralTensor':'angular tensorDensity traceDensity exchange kinetic cutTrace mismatch',
+'SpectralPositive':'component plane point imagNumerator negative noZero signed',
+'SpectralThreshold':'root summability boundary bump weight',
+'SpectralEdge':'width bandEnd outer strip mass bound extraPole',
+'SpectralPole':'low mono existsRoot uniqueRoot derivativeSign angularDerivative',
+'SpectralPlateau':'certificates derivative integrals evenBudget both'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

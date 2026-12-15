@@ -1,0 +1,66 @@
+\section{Numerical and formal checks}\label{sec:tests}
+
+The following calculations test the transforms with freely chosen positive constants. They use dimensionless arguments, with $M=B=\kappa=1$. In particular $B=1$ is a test of the analytic formulas and does not select an integer number of scalar fields.
+
+\subsection{A smooth example}
+
+Set $b=1/128$ and use the probability measure
+\[
+   g(m_0)\,\dd m_0=Z^{-1}\exp[-1/(1-u^2)]\,\dd u,\qquad
+             u=\log m_0,\quad -1<u<1 .
+\]
+Symmetry gives geometric mean one. Restricting to $|u|\le1/2$ gives $Z>\exp(-4/3)$. Also $\norm g_\infty\le 1/Z$ since $m_0^{-1}\le\ee$ and the exponential is at most $\ee^{-1}$. Hence $H\le2\ee^{1+4/3}L$. The endpoint and majorant satisfy
+\[
+  0.0288258882<L<0.0288258883,\qquad
+  0.5945200230<2\ee^{1+4/3}L<0.5945200231 .
+\]
+The table uses $z=4^{-k}$, $F_2=f_1[X]$, $F_0=f_{-5}[X]$. The last column compares the input transform to the logarithm, evaluated directly as a difference before rounding.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$&$\LL_1$&$X$&$F_2$&$F_0$&$\log_{10}|X-\LL_1|$\\
+\midrule
+2&$2.772589$&$0.158382$&$0.159965$&$0.150912$&$0.417340$\\
+4&$5.545177$&$1.531651$&$1.540870$&$1.487162$&$0.603526$\\
+6&$8.317766$&$5.646925$&$5.654721$&$5.608266$&$0.426648$\\
+8&$11.090355$&$10.465238$&$10.466910$&$10.456889$&$-0.204039$\\
+10&$13.862944$&$13.851758$&$13.851941$&$13.850843$&$-1.951341$\\
+12&$16.635532$&$16.635532$&$16.635549$&$16.635450$&$-7.196250$\\
+14&$19.408121$&$19.408121$&$19.408122$&$19.408114$&$-25.049051$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For enclosures the program uses 220-bit ball arithmetic \cite{arb} and integrates on $|u|\le399/400$. The discarded weight before normalization is at most $\exp(-160000/799)/200$. On the real interval the absolute error kernel in \eqref{eq:flat} is bounded by $2\log\coth(x/2)\le4/x$ by the ratio bound used in \eqref{eq:bound}. Here $1/x\le128\ee$. Hence the two unnormalized tail errors are each below $10^{-84}$. The analytic quadrature uses the logarithm of the ratio in \eqref{eq:flat} with its branch checked on integration enclosures. The table illustrates the nonuniformity discussed after \eqref{eq:transfer}. It does not test an asymptotic statement by extrapolating seven entries.
+
+\subsection{Checks of the spectral representation}
+
+Two contrasts distinguish pole types. The extrapolated scalar target has its positive pole at
+$1.1840206456<z_*<1.1840206457$.
+For the unsmoothed $b=m_0=1$ spectrum, the total weight is $2/3$. Nevertheless the tensor transform has an exterior atom. On $R>4/\pi^2$,
+$X_1(-R)=2\log(x\cot x)$ with $x=1/\sqrt R$. The zero of $1+R X_1(-R)$ lies at
+$0.7622387756<R<0.7622387757$.
+This is a pole on the negative real axis, outside the input support. Monotonicity as in Section~\ref{sec:stable} gives uniqueness on that exterior ray. The input density reaches the endpoint with nonzero height, so its $H$ diverges.
+
+For 25 choices of the band parameter and positive momentum, direct summation of the first 64 bands bounds the analytic expression from below. Adding the full height $2B$ from zero up to the lower end of the last band bounds it from above. Both inequalities are checked by interval arithmetic. Separately, expansion in monomials with rational coefficients verifies 82 instances of the two integral identities for $I(T)$ in Section~\ref{sec:plateau}, through polynomial degree 81.
+
+A second implementation uses integer arithmetic. For $m_0=1$ and
+\[
+             b\in\{1/128,\,1/16,\,1/2,\,1,\,3/2\}
+\]
+we compare twenty coefficients at infinity for each of $X_1$, $f_1[X_1]$ and $f_{-5}[X_1]$. A C program in a PCP-OS guest used the hyperbolic series in \eqref{eq:band}, logarithmic differentiation and the denominator recurrence. It ran modulo $1000003$, $1000033$ and $1000037$. A host calculation instead integrated powers over the bands. With $Q_0(y)=y$ and $Q_{j+1}(y)=(1+y^2)Q_j'(y)$, the endpoint sums used there are
+\begin{equation}
+ \sum_{j\ge1}t_j^{-2n}
+  =\frac{Q_{2n-1}(\cot(t_1/2))}{2^{2n}(2n-1)!},\qquad
+ \sum_{j\ge1}(\pi j)^{-2n}=\frac{\zeta(2n)}{\pi^{2n}} .
+\end{equation}
+The first follows by differentiating the cotangent partial fractions. Since $\cot^2(t_1/2)=(2-b)/b$, it is rational, as is the second by the Bernoulli formula \cite{products,zeta}. Composing the resulting series with a geometric expansion of the resolvent avoids the guest's recurrence.
+
+All 300 rational coefficients agreed in all three residue fields, giving 900 matches. The host also checked 300 positive elimination pivots of the ordinary and once-shifted moment matrices through size ten. Interchanging the two resolved channels changed all 300 modular rows. The replay rejected 303 changes to the archived records and seven altered columns of expected data. The stored record includes the guest exit status, displayed kernel and program digests, serial output and host comparisons. These outputs share a physical host and mathematical definitions. They give no independent calibration of the machine and agreement modulo three primes is weaker than a rational identity.
+
+\subsection{Formal scope}
+
+Seven Lean files add 42 selected declarations. They check parts of the angular contraction and channel normalization, the pole calculation, the positivity estimates, the small-exponential and band endpoint bounds, the sequence estimates and the integral certificates in Section~\ref{sec:plateau}. For example the last file assumes the adjacent-polynomial relations for the algebraic step and proves the two integrated derivative values from their endpoint data and differentiability hypotheses. It does not verify Legendre orthogonality or the quadrature existence proof. Complex analysis, the sector theorem, the direct integral of fields and the physical interpretation are outside the formal verification. Section numbers and file names in the accompanying index distinguish the analytic proofs from these checks.

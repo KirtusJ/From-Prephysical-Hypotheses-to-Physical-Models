@@ -1,0 +1,49 @@
+\section{A logarithm with a bounded positive spectrum}\label{sec:bands}
+
+Choose a parameter $0<b<2$ and a mass $m_0>0$. In this section $b$ is dimensionless. Put $a=b-1$, $c=b m_0$ and $x=c/\sqrt z$ with $\Real x>0$. Define
+\begin{equation}
+ X_{m_0}(z)=2B\log\left(\frac{x(\cosh x+a)}{b\sinh x}\right).              \label{eq:band}
+\end{equation}
+Here and in the proof we take the analytic logarithm continued from positive $z$. The index $b$ is suppressed.
+
+\begin{lemma}\label{lem:bands}
+For $j\ge1$ let $t_j$ be the unique root of $\cos t_j=-a$ in $((j-1)\pi,j\pi)$. Then $X_{m_0}$ is the Stieltjes transform of density $2B$ on the disjoint intervals
+\begin{equation}
+ \left[\frac{c^2}{(\pi j)^2},\frac{c^2}{t_j^2}\right],
+ \qquad j\ge1 ,                                                \label{eq:bands}
+\end{equation}
+and zero elsewhere. The total mass is $B m_0^2 b(1-b/3)$.
+\end{lemma}
+
+\begin{proof}
+The zeros of $\cosh x+a$ are precisely $\pm\im t_j$. Indeed a zero with nonzero real part would have vanishing imaginary part of $\cosh x$, hence real part of absolute value at least one. The product factorizations are
+\[
+ \frac{\cosh x+a}{b}=\prod_{j\ge1}(1+x^2/t_j^2),\qquad
+ \frac{\sinh x}{x}=\prod_{j\ge1}(1+x^2/(\pi j)^2).
+\]
+One can use the sine product \cite{products}. Factor $\cosh x-\cos t_1$ as
+$2\sin((t_1+\im x)/2)\sin((t_1-\im x)/2)$, divide by the value at zero, and pair the terms. The roots obtained are $t_1$ and $2\pi n\pm t_1$ for $n\ge1$. Both products converge normally on compact sets.
+
+Each paired logarithm on the positive axis is
+\[
+ \log\frac{z+c^2/t_j^2}{z+c^2/(\pi j)^2}
+             =\int_{c^2/(\pi j)^2}^{c^2/t_j^2}\frac{\dd s}{z+s}.
+\]
+The disjoint bands lie in a bounded interval. Analytic continuation gives \eqref{eq:band} throughout $\DD$. At large positive $z$ the coefficient of $1/z$ is
+$2B c^2(1/(2b)-1/6)$, as claimed.
+\end{proof}
+
+At small $z$ a different form of \eqref{eq:band} is more useful. Write $q=\exp(-x)$. Then
+\begin{align}
+ X_{m_0}(z)-\LL_{m_0}(z)
+     &=2B\log\frac{1+2a q+q^2}{1-q^2}
+       = 2B\sum_{k\ge1} d_k q^k ,\label{eq:flat}\\
+ d_k&=\frac{2}{k}\left(\mathbf1_{2\mid k}-\cos(k t_1)\right).
+\end{align}
+The numerator factors as $(1-\ee^{\im t_1}q)(1-\ee^{-\im t_1}q)$. The series converges absolutely for $|q|<1$. The error is exponentially small in $1/\sqrt{|z|}$ on every closed angular subsector separated from the cut. Along the positive axis, for $x\ge1$, the estimate
+\begin{equation}
+             |X_{m_0}-\LL_{m_0}|\le 8B\ee^{-x}                  \label{eq:bound}
+\end{equation}
+follows by bounding the ratio in \eqref{eq:flat} between $(1-q)/(1+q)$ and its reciprocal. Here $q\le1/2$.
+
+There is no corresponding uniform conclusion at this stage for timelike momenta. The imaginary part on the cut still alternates between two distinct values at arbitrarily small masses. In particular, substituting the low-momentum expansion into a boundary value without an additional argument would discard the bands. This issue also occurs in comparisons of Euclidean expansions with timelike spectral data in other theories \cite{duality}.

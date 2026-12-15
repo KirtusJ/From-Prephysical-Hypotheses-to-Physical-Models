@@ -1,0 +1,39 @@
+\section{Stationary gravitational field}\label{sec:newton}
+
+A static source provides a normalization check with a known correspondence limit. Use a stationary point mass $\mathfrak m$ with $T_{00}=\mathfrak m\,\delta^{(3)}(\mathbf x)$ and no other components. This is a conserved distribution. Define the comparison at zero frequency by the decaying spatial Green function, and evaluate at $r=|\mathbf x|>0$. This idealization lies outside the compact spacetime sources in Section~\ref{sec:observable}. We do not switch on a point mass abruptly or apply the finite energy estimate \eqref{eq:energy} to it.
+
+The scalar spatial inverse for mass squared $s$ is $\ee^{-r\sqrt s}/(4\pi r)$. In the $00$ entry the tensor and trace projectors have factors $2/3$ and $1/3$, respectively. In isotropic spatial coordinates their coefficients of $\delta_{ij}$ are $1/3$ and $-1/3$ after removal of the spatial Hessian. Write $h_{ij}=h_{\rm iso}\delta_{ij}$. We obtain
+\begin{align}
+ \frac{h_{00}}{2\mathfrak m}
+    &=\frac{\kappa}{8\pi r}+\frac{\kappa^2}{4\pi r}
+       \int_0^\infty\ee^{-r\sqrt s}
+              \left(\tfrac23\rho_2(s)+\tfrac56\rho_0(s)\right)\dd s ,
+                                                        \label{eq:static00}\\
+ \frac{h_{\rm iso}}{2\mathfrak m}
+    &=\frac{\kappa}{8\pi r}+\frac{\kappa^2}{4\pi r}
+       \int_0^\infty\ee^{-r\sqrt s}
+              \left(\tfrac13\rho_2(s)-\tfrac56\rho_0(s)\right)\dd s .
+                                                        \label{eq:staticij}
+\end{align}
+The spin-zero contribution changes sign between the two expressions. Keeping only the $00$ term would miss this check.
+
+Both output densities are $B+\OO(s|\log s|)$ at the origin, in fixed units. Since $\int_0^\infty\ee^{-r\sqrt s}\dd s=2/r^2$, the two fractional corrections to the common Einstein value are
+\[
+       \frac{6\kappa B}{r^2}+\OO(r^{-4}\log r),
+            \qquad -\frac{2\kappa B}{r^2}+\OO(r^{-4}\log r).
+\]
+Here and below logarithms of distances in error estimates refer to a fixed choice of length unit. The same integral estimate with a factor $\sqrt s$ controls radial derivatives.
+
+To compare the spatial answer in areal coordinates let $r_{\rm a}=r(1+h_{\rm iso}/2)$ to first order in the source. Then
+$h^{\rm a}_{rr}=-r\,\dr_r h_{\rm iso}$ at that order. This multiplies the $1/r^3$ term by three without changing the $1/r$ term. Substituting $6\kappa B=NG/(20\pi)$, we find
+\begin{align}
+  h_{00} &= \frac{2G\mathfrak m}{r_{\rm a}}
+     \left[1+\frac{NG}{20\pi r_{\rm a}^2}
+                +\OO(r_{\rm a}^{-4}\log r_{\rm a})\right], \\
+  h^{\rm a}_{rr} &= \frac{2G\mathfrak m}{r_{\rm a}}
+     \left[1-\frac{NG}{20\pi r_{\rm a}^2}
+                +\OO(r_{\rm a}^{-4}\log r_{\rm a})\right].
+\end{align}
+For $N=1$ these coefficients agree with the minimally coupled scalar contribution calculated by Park and Woodard \cite[Eqs.~(55)--(56)]{pw}. Their calculation concerns the field of a prescribed source. The comparison here is to that contribution, with no graviton, source or vertex loop effects added.
+
+For any pair of the stable constructions with the same parameters, the two spatial fields differ by less than every inverse power at large distance. On $0<s<\delta$ use a bound $C_n s^n$ for the difference of densities and integrate after $x=r\sqrt s$. Above $\delta$ use the total weights and exponential decay. In contrast, at any fixed $r>0$ the corrections in \eqref{eq:static00} and \eqref{eq:staticij} can tend to zero as the total weights are reduced. The leading long-distance coefficient gives neither a uniform distance for observability nor a unique microscopic explanation.

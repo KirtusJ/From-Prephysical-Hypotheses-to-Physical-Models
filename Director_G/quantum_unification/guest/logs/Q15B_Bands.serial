@@ -1,0 +1,433 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (11632 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x2969000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 265 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 56 timer periods; the timer took the processor back 56 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 53 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 15 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (11632 bytes, SHA-256 a309c595c34f0322a7374197702a6dfecaf4d21cea4fee6fad6a6e18b744fb11)
+Q15B 1000003 1 128 1 301657 857412 974742
+Q15B 1000003 1 128 2 604226 538656 679606
+Q15B 1000003 1 128 3 190591 450068 419104
+Q15B 1000003 1 128 4 923974 930163 14339
+Q15B 1000003 1 128 5 561855 610891 290659
+Q15B 1000003 1 128 6 862131 101424 537889
+Q15B 1000003 1 128 7 740739 930192 564027
+Q15B 1000003 1 128 8 231720 78856 818673
+Q15B 1000003 1 128 9 227099 641775 519945
+Q15B 1000003 1 128 10 368018 52353 663320
+Q15B 1000003 1 128 11 745862 622035 630817
+Q15B 1000003 1 128 12 347693 107116 397315
+Q15B 1000003 1 128 13 559356 365689 55819
+Q15B 1000003 1 128 14 517094 137107 441414
+Q15B 1000003 1 128 15 531587 959708 910052
+Q15B 1000003 1 128 16 499748 116889 411218
+Q15B 1000003 1 128 17 948417 977607 832242
+Q15B 1000003 1 128 18 116912 556708 690641
+Q15B 1000003 1 128 19 141300 729297 923835
+Q15B 1000003 1 128 20 361318 713434 355857
+Q15B 1000003 1 16 1 118490 44383 412763
+Q15B 1000003 1 16 2 782421 150851 910975
+Q15B 1000003 1 16 3 907771 606041 970051
+Q15B 1000003 1 16 4 629383 118560 310559
+Q15B 1000003 1 16 5 780755 875324 454331
+Q15B 1000003 1 16 6 337712 495154 942154
+Q15B 1000003 1 16 7 490045 791715 482416
+Q15B 1000003 1 16 8 181038 330466 177940
+Q15B 1000003 1 16 9 501440 617387 333781
+Q15B 1000003 1 16 10 968215 919415 675162
+Q15B 1000003 1 16 11 677265 73925 484200
+Q15B 1000003 1 16 12 433372 742716 844609
+Q15B 1000003 1 16 13 486385 224609 527511
+Q15B 1000003 1 16 14 445587 467127 244996
+Q15B 1000003 1 16 15 388643 308532 286928
+Q15B 1000003 1 16 16 52397 146349 77427
+Q15B 1000003 1 16 17 790475 613531 610721
+Q15B 1000003 1 16 18 358686 860805 15168
+Q15B 1000003 1 16 19 978023 409772 165557
+Q15B 1000003 1 16 20 80627 463949 69302
+Q15B 1000003 1 2 1 83334 571431 216217
+Q15B 1000003 1 2 2 609724 159184 551353
+Q15B 1000003 1 2 3 513980 3927 364011
+Q15B 1000003 1 2 4 746801 830799 518982
+Q15B 1000003 1 2 5 406304 921885 430556
+Q15B 1000003 1 2 6 313884 286071 294966
+Q15B 1000003 1 2 7 583818 39342 224988
+Q15B 1000003 1 2 8 710293 79293 859772
+Q15B 1000003 1 2 9 383331 674047 333548
+Q15B 1000003 1 2 10 341229 500161 765226
+Q15B 1000003 1 2 11 881054 889793 689576
+Q15B 1000003 1 2 12 528309 792999 113985
+Q15B 1000003 1 2 13 79641 218782 83256
+Q15B 1000003 1 2 14 529646 225427 337020
+Q15B 1000003 1 2 15 140760 999718 78781
+Q15B 1000003 1 2 16 51473 446075 209975
+Q15B 1000003 1 2 17 530812 561385 158793
+Q15B 1000003 1 2 18 325561 214976 756919
+Q15B 1000003 1 2 19 45652 49170 920847
+Q15B 1000003 1 2 20 319910 32909 421815
+Q15B 1000003 1 1 1 333335 2 461540
+Q15B 1000003 1 1 2 88889 800001 513611
+Q15B 1000003 1 1 3 122399 328256 224938
+Q15B 1000003 1 1 4 408361 541313 199689
+Q15B 1000003 1 1 5 430020 692610 968068
+Q15B 1000003 1 1 6 15304 560628 822910
+Q15B 1000003 1 1 7 90454 468861 223998
+Q15B 1000003 1 1 8 805336 340622 269649
+Q15B 1000003 1 1 9 6421 458999 69738
+Q15B 1000003 1 1 10 155530 893889 355160
+Q15B 1000003 1 1 11 432691 488781 296554
+Q15B 1000003 1 1 12 515657 684013 5624
+Q15B 1000003 1 1 13 793874 801730 853822
+Q15B 1000003 1 1 14 721473 864373 999368
+Q15B 1000003 1 1 15 427444 72989 679748
+Q15B 1000003 1 1 16 876264 485598 877264
+Q15B 1000003 1 1 17 765033 281289 40279
+Q15B 1000003 1 1 18 696383 377558 421191
+Q15B 1000003 1 1 19 570742 438678 656151
+Q15B 1000003 1 1 20 798320 120171 696331
+Q15B 1000003 3 2 1 750003 3 631581
+Q15B 1000003 3 2 2 75000 199997 454849
+Q15B 1000003 3 2 3 79353 189648 522603
+Q15B 1000003 3 2 4 985464 254015 993553
+Q15B 1000003 3 2 5 559557 604022 830928
+Q15B 1000003 3 2 6 90729 81743 540682
+Q15B 1000003 3 2 7 393940 17152 62061
+Q15B 1000003 3 2 8 848671 90652 318676
+Q15B 1000003 3 2 9 196587 209973 494873
+Q15B 1000003 3 2 10 384841 183711 603035
+Q15B 1000003 3 2 11 69094 830414 129139
+Q15B 1000003 3 2 12 176403 827465 147640
+Q15B 1000003 3 2 13 304963 822649 125953
+Q15B 1000003 3 2 14 537867 836906 594350
+Q15B 1000003 3 2 15 110750 659129 563922
+Q15B 1000003 3 2 16 643756 692751 95647
+Q15B 1000003 3 2 17 887064 282629 140558
+Q15B 1000003 3 2 18 981344 610644 816706
+Q15B 1000003 3 2 19 240480 169028 187502
+Q15B 1000003 3 2 20 623599 589899 91920
+Q15B 1000033 1 128 1 584024 577271 750999
+Q15B 1000033 1 128 2 632515 163610 952364
+Q15B 1000033 1 128 3 125792 607477 280634
+Q15B 1000033 1 128 4 973690 123742 75590
+Q15B 1000033 1 128 5 252673 935575 377575
+Q15B 1000033 1 128 6 334519 491392 550756
+Q15B 1000033 1 128 7 96481 944861 798686
+Q15B 1000033 1 128 8 463496 627098 277446
+Q15B 1000033 1 128 9 820209 602412 871
+Q15B 1000033 1 128 10 72809 141895 455777
+Q15B 1000033 1 128 11 295167 645958 643992
+Q15B 1000033 1 128 12 623649 787940 31173
+Q15B 1000033 1 128 13 883473 904626 811333
+Q15B 1000033 1 128 14 197599 166048 129892
+Q15B 1000033 1 128 15 957553 59452 493883
+Q15B 1000033 1 128 16 309654 773582 134552
+Q15B 1000033 1 128 17 149293 339169 733630
+Q15B 1000033 1 128 18 111200 537127 611103
+Q15B 1000033 1 128 19 656855 634369 761998
+Q15B 1000033 1 128 20 692577 507527 758266
+Q15B 1000033 1 16 1 813829 822496 975107
+Q15B 1000033 1 16 2 933425 997879 739365
+Q15B 1000033 1 16 3 516554 316643 273758
+Q15B 1000033 1 16 4 525097 856641 425534
+Q15B 1000033 1 16 5 978327 764473 853315
+Q15B 1000033 1 16 6 339014 858092 223289
+Q15B 1000033 1 16 7 719062 795774 12261
+Q15B 1000033 1 16 8 282441 240565 455712
+Q15B 1000033 1 16 9 108722 928215 134301
+Q15B 1000033 1 16 10 952244 749676 468311
+Q15B 1000033 1 16 11 449560 234098 230632
+Q15B 1000033 1 16 12 663005 558187 585537
+Q15B 1000033 1 16 13 749462 838730 874898
+Q15B 1000033 1 16 14 76881 822002 554715
+Q15B 1000033 1 16 15 936991 896951 731797
+Q15B 1000033 1 16 16 138373 439930 218848
+Q15B 1000033 1 16 17 293604 90982 121540
+Q15B 1000033 1 16 18 245207 771181 938759
+Q15B 1000033 1 16 19 401647 123786 117786
+Q15B 1000033 1 16 20 592278 500685 455968
+Q15B 1000033 1 2 1 583353 714310 378391
+Q15B 1000033 1 2 2 318066 506139 64867
+Q15B 1000033 1 2 3 114470 760196 721207
+Q15B 1000033 1 2 4 119700 222901 615288
+Q15B 1000033 1 2 5 399116 59808 450745
+Q15B 1000033 1 2 6 655662 123247 293623
+Q15B 1000033 1 2 7 580824 398828 920795
+Q15B 1000033 1 2 8 811570 288594 562496
+Q15B 1000033 1 2 9 717320 488137 149013
+Q15B 1000033 1 2 10 29874 827706 831891
+Q15B 1000033 1 2 11 776393 706219 990520
+Q15B 1000033 1 2 12 166575 154278 156167
+Q15B 1000033 1 2 13 935403 245238 767018
+Q15B 1000033 1 2 14 319372 379891 339712
+Q15B 1000033 1 2 15 587545 512515 275667
+Q15B 1000033 1 2 16 250455 115126 597396
+Q15B 1000033 1 2 17 66693 770127 223894
+Q15B 1000033 1 2 18 474216 285102 662240
+Q15B 1000033 1 2 19 657533 807011 348223
+Q15B 1000033 1 2 20 737602 447343 794403
+Q15B 1000033 1 1 1 333345 2 230777
+Q15B 1000033 1 1 2 422236 800025 856833
+Q15B 1000033 1 1 3 720306 109211 274993
+Q15B 1000033 1 1 4 748067 989598 412735
+Q15B 1000033 1 1 5 870227 56298 24707
+Q15B 1000033 1 1 6 562068 889799 337890
+Q15B 1000033 1 1 7 725138 240149 386308
+Q15B 1000033 1 1 8 851931 918339 560801
+Q15B 1000033 1 1 9 278709 993803 521252
+Q15B 1000033 1 1 10 688898 200803 637265
+Q15B 1000033 1 1 11 978093 414120 265132
+Q15B 1000033 1 1 12 234604 689541 1013
+Q15B 1000033 1 1 13 761670 514887 202165
+Q15B 1000033 1 1 14 680146 768944 502503
+Q15B 1000033 1 1 15 42137 157 22389
+Q15B 1000033 1 1 16 448051 235249 793011
+Q15B 1000033 1 1 17 274690 239088 138131
+Q15B 1000033 1 1 18 540580 567703 292271
+Q15B 1000033 1 1 19 168376 66438 655968
+Q15B 1000033 1 1 20 799975 516282 803790
+Q15B 1000033 3 2 1 250009 3 473700
+Q15B 1000033 3 2 2 825027 200003 285882
+Q15B 1000033 3 2 3 663080 328944 279929
+Q15B 1000033 3 2 4 153107 805581 257701
+Q15B 1000033 3 2 5 928535 786122 648910
+Q15B 1000033 3 2 6 405245 964554 322601
+Q15B 1000033 3 2 7 629045 692011 995711
+Q15B 1000033 3 2 8 212784 635778 468738
+Q15B 1000033 3 2 9 225667 422210 864613
+Q15B 1000033 3 2 10 908412 610016 357032
+Q15B 1000033 3 2 11 297496 43071 156368
+Q15B 1000033 3 2 12 846212 319164 657107
+Q15B 1000033 3 2 13 331199 653111 216629
+Q15B 1000033 3 2 14 615511 949095 423953
+Q15B 1000033 3 2 15 40227 423040 982638
+Q15B 1000033 3 2 16 165255 94665 400122
+Q15B 1000033 3 2 17 949343 307313 919633
+Q15B 1000033 3 2 18 86167 87212 369590
+Q15B 1000033 3 2 19 924868 239509 302623
+Q15B 1000033 3 2 20 995567 956497 68173
+Q15B 1000037 1 128 1 312125 952300 226221
+Q15B 1000037 1 128 2 866337 655898 487541
+Q15B 1000037 1 128 3 691996 560177 374505
+Q15B 1000037 1 128 4 577547 354871 625139
+Q15B 1000037 1 128 5 37689 147414 605447
+Q15B 1000037 1 128 6 981579 690291 748447
+Q15B 1000037 1 128 7 857405 860918 56754
+Q15B 1000037 1 128 8 865430 446658 938422
+Q15B 1000037 1 128 9 500055 795527 244408
+Q15B 1000037 1 128 10 93449 698857 334523
+Q15B 1000037 1 128 11 964891 369826 763260
+Q15B 1000037 1 128 12 511320 910539 963324
+Q15B 1000037 1 128 13 815131 172320 495742
+Q15B 1000037 1 128 14 308574 969482 639565
+Q15B 1000037 1 128 15 963314 284693 153075
+Q15B 1000037 1 128 16 908472 559986 865393
+Q15B 1000037 1 128 17 594486 136522 439460
+Q15B 1000037 1 128 18 21708 150622 75106
+Q15B 1000037 1 128 19 428235 870450 811490
+Q15B 1000037 1 128 20 611918 767883 862104
+Q15B 1000037 1 16 1 662785 693507 107681
+Q15B 1000037 1 16 2 574760 595290 374210
+Q15B 1000037 1 16 3 888764 459246 240586
+Q15B 1000037 1 16 4 548469 503886 83110
+Q15B 1000037 1 16 5 632473 354364 58663
+Q15B 1000037 1 16 6 650197 797970 527070
+Q15B 1000037 1 16 7 542855 338512 297983
+Q15B 1000037 1 16 8 61071 880143 585897
+Q15B 1000037 1 16 9 640405 938198 982775
+Q15B 1000037 1 16 10 218953 432488 147994
+Q15B 1000037 1 16 11 66437 235784 324108
+Q15B 1000037 1 16 12 988118 653276 318526
+Q15B 1000037 1 16 13 196168 657390 719061
+Q15B 1000037 1 16 14 881143 225249 145991
+Q15B 1000037 1 16 15 137179 502431 612486
+Q15B 1000037 1 16 16 858291 755083 99372
+Q15B 1000037 1 16 17 818535 802721 467920
+Q15B 1000037 1 16 18 293236 816617 445536
+Q15B 1000037 1 16 19 376861 769666 390296
+Q15B 1000037 1 16 20 140976 695648 899723
+Q15B 1000037 1 2 1 916701 428588 864897
+Q15B 1000037 1 2 2 556965 412260 205413
+Q15B 1000037 1 2 3 533495 755965 543120
+Q15B 1000037 1 2 4 911590 949649 466507
+Q15B 1000037 1 2 5 899749 869931 611684
+Q15B 1000037 1 2 6 774109 350784 503880
+Q15B 1000037 1 2 7 610496 995675 371394
+Q15B 1000037 1 2 8 860070 73640 400956
+Q15B 1000037 1 2 9 424306 674563 607756
+Q15B 1000037 1 2 10 669219 521202 547665
+Q15B 1000037 1 2 11 765613 456940 910829
+Q15B 1000037 1 2 12 613726 430570 204904
+Q15B 1000037 1 2 13 15574 631084 275000
+Q15B 1000037 1 2 14 343905 897123 179318
+Q15B 1000037 1 2 15 971655 303743 370268
+Q15B 1000037 1 2 16 634300 566681 455862
+Q15B 1000037 1 2 17 255190 718406 938310
+Q15B 1000037 1 2 18 539936 4483 161725
+Q15B 1000037 1 2 19 11427 219197 161388
+Q15B 1000037 1 2 20 912392 397054 149392
+Q15B 1000037 1 1 1 666692 2 153852
+Q15B 1000037 1 1 2 577799 200006 853286
+Q15B 1000037 1 1 3 247981 205088 921812
+Q15B 1000037 1 1 4 547216 254252 595554
+Q15B 1000037 1 1 5 926469 124678 803679
+Q15B 1000037 1 1 6 978464 635622 974477
+Q15B 1000037 1 1 7 866507 262980 360480
+Q15B 1000037 1 1 8 443998 336188 911263
+Q15B 1000037 1 1 9 701133 421020 665162
+Q15B 1000037 1 1 10 475114 982003 732419
+Q15B 1000037 1 1 11 582359 693459 652846
+Q15B 1000037 1 1 12 383131 659551 19399
+Q15B 1000037 1 1 13 199351 300881 605937
+Q15B 1000037 1 1 14 547021 370236 153496
+Q15B 1000037 1 1 15 68634 190584 697565
+Q15B 1000037 1 1 16 573252 897129 840347
+Q15B 1000037 1 1 17 556108 287039 544385
+Q15B 1000037 1 1 18 181669 958324 364288
+Q15B 1000037 1 1 19 467108 42162 618986
+Q15B 1000037 1 1 20 605821 451544 755663
+Q15B 1000037 3 2 1 250010 3 684236
+Q15B 1000037 3 2 2 925034 800026 567334
+Q15B 1000037 3 2 3 826928 710388 810932
+Q15B 1000037 3 2 4 862813 457866 441791
+Q15B 1000037 3 2 5 72179 93106 94738
+Q15B 1000037 3 2 6 1879 30706 408785
+Q15B 1000037 3 2 7 641071 917148 442249
+Q15B 1000037 3 2 8 645874 731599 891646
+Q15B 1000037 3 2 9 441962 214544 43593
+Q15B 1000037 3 2 10 73133 243637 634417
+Q15B 1000037 3 2 11 165881 911222 952098
+Q15B 1000037 3 2 12 562508 316218 106762
+Q15B 1000037 3 2 13 906261 340218 29731
+Q15B 1000037 3 2 14 859844 885553 507068
+Q15B 1000037 3 2 15 15110 129195 14538
+Q15B 1000037 3 2 16 550298 561457 464537
+Q15B 1000037 3 2 17 191459 139103 975502
+Q15B 1000037 3 2 18 936292 785743 350241
+Q15B 1000037 3 2 19 735072 725079 551390
+Q15B 1000037 3 2 20 656167 49829 669752
+Q15B fail 0
+Research ended DONE: exit 0 after 0 s; 602 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 258 pages at the end, 0 of them the display's, 0 both writable and executable; 264 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

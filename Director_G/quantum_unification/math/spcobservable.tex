@@ -1,0 +1,78 @@
+\section{Fields, sources and observables}\label{sec:observable}
+
+\subsection{Realization of the exchange}
+
+Write $\rho_2,\rho_0$ for the two output densities \eqref{eq:after}, extended by zero outside their supports. Begin with ordinary massless linearized gravity $h^{\rm E}$, sourced with coupling $\kappa$ and with vanishing incoming field. Add a direct integral with measure $\dd s$ of independent massive Fierz--Pauli fields $B_{ab}(s)$ and real Klein--Gordon fields $\phi(s)$. In this section the argument $s$ and the indices distinguish $B_{ab}(s)$ from the constant $B$. For each physical polarization use the real oscillator normalization with energy $(\dot q^2+\omega^2 q^2)/2$. The perturbation coupled to $T^{ab}$ is
+\begin{equation}
+ u_{ab}=\tfrac12 h^{\rm E}_{ab}
+   +\kappa\int_0^\infty
+    \left[\sqrt{\rho_2(s)} B_{ab}(s)
+            +\sqrt{5\rho_0(s)/6}\,\eta_{ab}\phi(s)\right]\dd s .
+                                                               \label{eq:fields}
+\end{equation}
+The source term in the action is $\int T^{ab}u_{ab}\,\dd^4x$. The formula specifies the field on conserved tests. The restriction is important for the term with spin two.
+
+For a conserved source $C_{ab}=\kappa\sqrt{\rho_2(s)}\,T_{ab}$ the tensor equation at $s>0$ is
+\[
+     2G'_{ab}[B]+s(B_{ab}-\eta_{ab}\tr B)=C_{ab}.
+\]
+Divergence and trace first give $\dr^aB_{ab}=\dr_b\tr B$ and $\tr B=-\tr C/(3s)$. Hence \cite[Eqs.~(3.8)--(3.9)]{massive}
+\begin{equation}
+ (-\Box+s) B_{ab}
+  =C_{ab}-\tfrac13\eta_{ab}\tr C+\frac{\dr_a\dr_b\tr C}{3s}.      \label{eq:fp}
+\end{equation}
+The scalar equation is $(-\Box+s)\phi=\kappa\sqrt{5\rho_0(s)/6}\,\tr T$. Use retarded inverses in both equations. The Hessian in \eqref{eq:fp} vanishes in the conserved pairing at each mass. It also has zero linearized Riemann tensor by commutation of partial derivatives. We remove it in these observables \emph{before} integrating over masses. The uncontracted expression can involve an integral of order $\int_0^\delta\dd s/s$.
+
+For example a compact smear of the linearized Riemann tensor gives a conserved test by the formal adjoint of the linearized curvature operator. Its divergence vanishes since linearized curvature kills infinitesimal diffeomorphisms on the flat background. Such measurements are therefore included. Substitution in \eqref{eq:fields} gives exactly the required massive contributions to \eqref{eq:exchange}. The factor $5/6$ multiplies $\tr S\,\tr T$ and therefore gives $5P_0/2$.
+
+\subsection{Causality and the energy of excitation}
+
+The massive retarded inverses have causal support, as does the massless retarded solution in a hyperbolic gauge. On a bounded time interval their scalar multipliers in spatial Fourier space are bounded by the elapsed time. The tensor and scalar coefficients left after the conserved pairing are independent of momentum apart from the source factors. Thus integration against the finite spectral weights is permitted distributionally and preserves support. Only oscillatory free modes remain after a compact drive, with no exponentially growing pole. This assertion concerns linear stability. It supplies no estimate for a large drive in a nonlinear extension.
+
+With Fourier convention $\widehat T(\omega,\kk)=\int\ee^{\im\omega t-\im\kk\cdot\mathbf x}T(t,\mathbf x)\,\dd t\,\dd^3\mathbf x$, abbreviate
+\[
+  \omega_s=\sqrt{|\kk|^2+s},\qquad
+  T_s=\widehat T(\omega_s,\kk),\qquad
+  W_s(T)=\rho_2(s)P_2(\overline T_s,T_s)
+              +\tfrac52\rho_0(s)P_0(\overline T_s,T_s).
+\]
+On a timelike shell conservation sets all time components to zero in its rest frame. The two forms are then squared norms of the traceless and trace parts of a spatial tensor. At a null momentum the Einstein form $P_2-P_0/2$ equals the squared norm of the traceless part on the two-dimensional transverse plane. This follows directly by choosing the null vector along the third axis and canceling the longitudinal entries by conservation. These checks give nonnegative residues in the physical polarizations.
+
+The energy in the added modes after the source has ceased is
+\begin{equation}
+        \frac{\kappa^2}{2}\int_0^\infty\dd s\int\dk\,W_s(T).
+                                                               \label{eq:energy}
+\end{equation}
+Indeed an initially unexcited oscillator driven by $j(t)$ receives $|\widehat j(\omega)|^2/2$ by the sine solution. For spatial Fourier modes take the real field and combine opposite wave vectors. The polarization sum is the conserved numerator of \eqref{eq:fp} on shell, as can also be seen in the rest frame. Although an individual polarization basis can be singular in a boost as $s\downarrow0$, the contracted expressions are bounded by a constant times the component norm squared of $T_s$ in the laboratory coordinates. Schwartz decay makes \eqref{eq:energy} finite.
+
+There is also a vacuum Fock realization on this observable space. The contribution of the new fields to the vacuum two-point norm is
+\begin{equation}
+             \kappa^2\int_0^\infty\dd s\int\frac{\dd^3\kk}
+                  {(2\pi)^3\,2\omega_s}\,W_s(T).               \label{eq:two}
+\end{equation}
+The additional factor is locally integrable even at $s=|\kk|=0$. Quotient the null directions, complete the complex positive-frequency space and use symmetric Fock space. The commutator is the integral of the free shell commutators. It vanishes for spacelike separated supports. This is the generalized free field construction on the indicated tensor tests \cite{dr}. One can add the ordinary massless vacuum contribution independently. None of these steps gives a local stress operator for the continuum, or specifies its coupling to a changing background. This proves the field assertions of Theorem~\ref{thm:joint}.
+
+\subsection{Comparison of measurements on large scales}
+
+For two stable comparisons constructed for the same reference, let $S_R(x)=R^{-4}S(x/R)$ and similarly for $T_R$. As $R\to\infty$ the difference of retarded pairings on $S_R,T_R$ decays faster than $R^{-n}$ for every $n$. The same holds for differences of the corresponding vacuum two-point functions. To see this, the massless terms cancel. Near momentum zero the remaining retarded difference is bounded by $C_n|k|_{\rm E}^{2n}$, using the Euclidean norm of the four components. Proposition~\ref{prop:avg} and \eqref{eq:transfer} give this uniformly up to the null cone from both sides, since $|z|\le |k|_{\rm E}^2$ at real momentum. The boundary values are locally integrable functions there. The two-point comparison follows from the same estimates on the timelike discontinuity. Away from zero the differences are tempered and $\widehat S(Rk)$ and $\widehat T(Rk)$ decrease rapidly. Rescale in the small ball and use a smooth cutoff for its complement.
+
+This is a statement about two stable models at fixed parameters and fixed test shapes. It gives no control uniform in the complexity of a source varying with $R$. Nor does it compare their retarded solutions with an exponentially growing solution of the extrapolated reference equation.
+
+\subsection{Failure of local compactness for bounded spectra}\label{sec:compact}
+
+Positive energy and local commutators leave a substantial physical difficulty. In any bounded open laboratory $O$, consider the von Neumann algebra generated by the Weyl operators for the real conserved tests in $O$. One phase-space requirement is relative compactness of
+\begin{equation}
+     \{\,{\bf1}_{[0,E]}(\mathsf H) A\Omega:
+             A\ \text{in the local algebra},\ \norm A\le1\,\}   \label{eq:hs}
+\end{equation}
+for each finite $E$, with Hamiltonian $\mathsf H$ and vacuum $\Omega$ \cite{hs,bv}. This is a form of the Haag--Swieca condition. The bounded spectra constructed here fail it, even when the different masses cannot be addressed independently.
+
+Indeed choose a real compact scalar smear $f$ in $O$ and take
+\[
+             T_{ab}=(\eta_{ab}\Box-\dr_a\dr_b)f .
+\]
+It is conserved. Its massive spin-two component vanishes, as does the massless physical part. Its remaining norm has scalar mass weight proportional to $s^2\rho_0(s)$. Choose $f$ with nonzero Fourier transform near zero. On some closed subinterval of $(0,L_0)$ the shell norm is continuous and bounded below, where $L_0$ is the scalar endpoint. A fixed finite energy cutoff retains at least half the squared norm at each mass on that subinterval by uniform decay.
+
+Partition this interval into countably many disjoint intervals of positive length. For each of them restrict the one-particle vector of $f$ to the interval and normalize. All these real-subspace vectors are locally available in norm closure. Indeed real polynomials in $\Box$ on $f$ preserve support and multiply its shell value by the corresponding polynomial in $s$. On a bounded mass interval polynomials are dense in the $L^2$ space of its finite shell measure. The Weyl operators of the limits belong to the local algebra by strong continuity.
+
+For a unit vector $v$ the one-particle component of $\exp(\im(a^*(v)+a(v)))\Omega$ is $\im\ee^{-1/2}v$. After the fixed energy cutoff the resulting one-particle components are orthogonal with norms bounded below. Thus even the projection of \eqref{eq:hs} onto one particle fails relative compactness. The argument uses the availability of arbitrarily high derivatives in one laboratory. The condition on bounded \emph{operators} supplies no bound on the cost of implementing their test functions. This objection concerns the quantum model as a local field theory and does not alter the classical retarded exchange calculation.

@@ -1,0 +1,77 @@
+\section{The obstruction from the cut}\label{sec:necessity}
+
+Let $F$ be a proposed positive transform satisfying the hypotheses of Theorem~\ref{thm:criterion}, and put $R=F-F^*$. A mass at zero is impossible because the target grows at most logarithmically on the positive ray. For a sufficiently small $\delta>0$ we can write
+\begin{equation}
+            R(z)=A_0(z)+\int_0^\delta\frac{r(s)}{s+z}\,\dd s,   \label{eq:local}
+\end{equation}
+where $A_0$ is analytic in a disk around zero and $r$ is the difference of the two densities. For $F$ split the spectral measure. For $F^*$ take a small slit disk avoiding every pole. Cauchy's formula on its two banks gives \eqref{eq:cut}, the outer arc contributes an analytic function near zero and the small inner arc contributes zero in the limit. This local calculation does not rely on a global dispersion formula without pole terms.
+
+\begin{lemma}\label{lem:flatcut}
+If $R$ is smaller than every power on the positive ray and $r$ is smooth at zero, then $r$ is flat there. If $r$ also satisfies \eqref{eq:reg}, then on a smaller slit disk
+\begin{equation}
+                 |R^{(n)}(z)|\le C_1 A_1^n D_n                  \label{eq:uniform}
+\end{equation}
+uniformly up to both banks, and all these derivatives tend to zero at the vertex.
+\end{lemma}
+
+\begin{proof}
+If the first nonzero derivative of $r$ has order $k$, write $r(s)=s^k u(s)$, $u(0)\ne0$. Polynomial division in \eqref{eq:local} leaves, in addition to an analytic term,
+\[
+           (-z)^k\int_0^\delta\frac{u(s)}{s+z}\,\dd s
+                  =(-z)^k[-u(0)\log z+\OO(1)]
+\]
+on the positive ray. The analytic term cannot cancel the logarithm. Hence every derivative of $r$ vanishes at zero.
+
+For \eqref{eq:uniform} differentiate $n$ times and integrate by parts $n$ times using $\dr_z(s+z)^{-1}=\dr_s(s+z)^{-1}$. The endpoint at zero contributes nothing. For $|z|<\delta/2$ the terms at $\delta$ are bounded in sum by
+\[
+       \sum_{j<n}|r^{(j)}(\delta)|(n-1-j)!(2/\delta)^{n-j}
+                          \le C_2 A_2^n D_n .
+\]
+Indeed $V_j V_1^{n-j}\le V_n$ by log-convexity. The analytic part of \eqref{eq:local} also satisfies such an estimate on a sufficiently small disk.
+
+In the remaining integral subtract $r^{(n)}(u)$, where $u=\max(0,-\Real z)$. Then $|s-u|\le|s+z|$, so the integral of the difference in absolute value is at most $\delta\norm{r^{(n+1)}}_\infty$. The term added back is bounded by
+\[
+    |z|\,\norm{r^{(n+1)}}_\infty
+              |\log(\delta+z)-\log z| .
+\]
+Moderate growth now gives \eqref{eq:uniform}. The bounded next derivative gives a limit of each derivative on the positive ray. These limits vanish by Taylor's formula and the assumed agreement there. Integrating the next derivative on arcs of radius $|z|$ gives the same limits uniformly in angle, including the two one-sided limits at the cut.
+\end{proof}
+
+There is a consequence requiring no quantitative regularity estimate. On \emph{every} interval $(0,\eps)$ the difference $r$ must take both signs. Indeed, if it vanishes near zero, $R$ extends analytically and flatness gives equality, already excluded. Otherwise its flatness makes each integral $\int_0^\delta r(s)s^{-n-1}\dd s$ finite. Expanding along the positive ray to any fixed order in \eqref{eq:local} bounds these integrals by $C A^n$ from the Taylor coefficients of $A_0$. An eventual single sign contradicts this bound. Choose $\delta$ within the interval of that sign and then a smaller subinterval where $r$ is nonzero, with upper endpoint less than $1/A$.
+
+\subsection{Passage to an unbounded sector}
+
+Assume \eqref{eq:uniform}. Choose $d>0$ small and set
+\[
+             g_0(w)=\frac{d\,w}{(1+\sqrt w)^2},\qquad w\in\DD .
+\]
+The map sends $\DD$ into the small slit disk because $\sqrt w/(1+\sqrt w)$ has positive real part and modulus less than one. Also $|g_0(w)|\le d|w|$. There is an absolute constant $K$ such that
+\begin{equation}
+  \frac{|g_0^{(j)}(w)|}{j!}
+         \le K^j \frac{|g_0(w)|}{|w|^j},\qquad j\ge1.          \label{eq:g0}
+\end{equation}
+In fact in a disk of radius $|w|/4$ about $w$ use the local branch $\sqrt w\sqrt{1+(\zeta-w)/w}$. It continues across a bank if needed. The change in the denominator factor $1+\sqrt w$ has modulus at most $|\sqrt w|/4$, whereas $|1+\sqrt w|\ge|\sqrt w|$. Cauchy's estimate gives \eqref{eq:g0}.
+
+Radial Taylor integration from the vertex gives, for $0\le k\le n$,
+\[
+       |R^{(k)}(z)|\le C_1 A_1^n D_n |z|^{n-k}/(n-k)! .
+\]
+In the coefficient of degree $n\ge1$ of the composition, the $k$ positive orders from \eqref{eq:g0} can sum to $n$ in $\binom{n-1}{k-1}$ ordered ways. Consequently
+\[
+ \frac{|(R\circ g_0)^{(n)}(w)|}{n!}
+ \le C_1 (K A_1 d)^n D_n
+    \sum_{k=1}^n\frac{\binom{n-1}{k-1}}{k!(n-k)!}
+ \le C_1 (4K A_1 d)^n\frac{D_n}{n!}.
+\]
+The composed function is bounded and flat at zero. If \eqref{eq:criterion} diverges, the sector theorem with $V_n=D_n/n!$ forces it to vanish identically. The image of $g_0$ is open, giving a contradiction by analytic continuation. This proves necessity.
+
+\subsection{An elementary check at order three}
+
+For the logarithm itself, the Gevrey boundary admits a separate argument related to the square-root condition for determinacy of Stieltjes moments \cite{hardy}. Write $\dd\lambda=\dd\mu-B\,\dd s$. The estimates at zero make $s^{-2}\dd\lambda$ a finite signed measure. Expanding after subtracting the logarithm gives
+\[
+               \int_0^\infty s^{-j-2}\,\dd\lambda(s)=0,
+                       \qquad j\ge0.
+\]
+For example, one can take $\LL_M(z)$ in the subtracted form \eqref{eq:subtract} and compare the coefficients of degrees $j+1$. All remainders of any fixed order are controlled by finite inverse moments. Taylor's remainder bound at $\sigma=3$ gives $|r(s)|\le C(As)^n(n!)^2$ for every $n$. Taking $n$ proportional to $1/\sqrt s$ with sufficiently small constant gives $|r(s)|\le C'\exp(-c/\sqrt s)$.
+
+Push $s^{-2}\dd\lambda$ forward by $s\mapsto s^{-1/2}$ and symmetrize on the real line. Its Fourier transform is analytic in a strip and every derivative at zero vanishes. The measure must be zero. That would require a constant density on the whole half-line, of infinite total weight. The sector argument applies also to the resolved response and the finer boundary in \eqref{eq:logweight}.

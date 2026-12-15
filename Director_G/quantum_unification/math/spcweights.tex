@@ -1,0 +1,44 @@
+\section{Regularity of the change in spectral density}\label{sec:weights}
+
+The discrepancy in the spectrum can be smooth and smaller than every power of $s$. A stronger assumption on the growth of its derivatives can nevertheless rule out the comparison. We give a criterion for this distinction. All regularity conditions refer to the variable $s$, the squared mass.
+
+Let $D=(D_n)_{n\ge0}$ be a positive sequence with $D_0=1$. Assume
+\begin{enumerate}
+\item $V_n=D_n/n!$ is log-convex, with $V_{n+1}/V_n\to\infty$.
+\item There is a constant $C_0\ge1$ with
+$D_{j+k}\le C_0^{j+k} D_j D_k$ for all $j,k\ge0$.
+\end{enumerate}
+Log-convexity means that the successive quotients are nondecreasing. The second assumption is often called moderate growth. In particular $D_{n+1}$ is bounded by $D_n$ times a constant to the power $n+1$.
+
+\begin{definition}
+A function $r$ obeys the derivative bound $D$ near zero if on some $[0,\delta]$ it is smooth from the right at zero and
+\begin{equation}
+        \sup_{[0,\delta]}|r^{(n)}|\le C A^n D_n               \label{eq:reg}
+\end{equation}
+for all $n$, for some finite positive $C,A$. A function is flat at zero if all its derivatives there, including its value, are zero.
+\end{definition}
+
+\begin{theorem}[Derivative criterion]\label{thm:criterion}
+Let $B,M>0$, $\alpha\in\RR$ and $F^*=f_\alpha[\LL_M]$. A Stieltjes transform of a finite positive measure can agree to all orders with $F^*$ and have density near zero differing from \eqref{eq:cut} by a function obeying \eqref{eq:reg} if and only if
+\begin{equation}
+             \sum_{n\ge1}\left(\frac{D_{n-1}}{D_n}\right)^{1/3}
+                      <\infty .                               \label{eq:criterion}
+\end{equation}
+For $\alpha=0$ the comparison density is measured relative to the constant $B$. The existence conclusion holds with all the support, stability and boundary properties of Theorem~\ref{thm:joint}.
+\end{theorem}
+
+For the weight $(n!)^\sigma$ the series in \eqref{eq:criterion} is the $p$-series with $p=\sigma/3$. In particular the boundary $\sigma=3$ is excluded. Orders at most one are also excluded by inclusion in a larger class. A finer distinction holds for
+\begin{equation}
+ D_n=(n!)^3\prod_{j=1}^{n}\big[\log(\ee+j)\big]^q ,
+             \qquad q\ge0 .                                  \label{eq:logweight}
+\end{equation}
+The criterion is then $q>3$. To check moderate growth, for $1\le j\le k$ use
+$\log(\ee+n+j)/\log(\ee+j)\le(n+j)/j$, since $\log(\ee+x)/x$ decreases. The product of the right sides is $\binom{n+k}k\le 2^{n+k}$. Log-convexity of $D_n/n!$ follows directly from the quotients. The reference cut for nonzero $\alpha$ contains $s\log s$. Applying the derivative condition to the whole density in that case would change the statement.
+
+The proof of necessity uses a sector theorem of Rodríguez Salinas \cite[Theorem 3.4]{jgs}. For a positive log-convex sequence $V$ as above and an unbounded sector of opening $\gamma\pi$, the following class has an injective asymptotic Taylor map under the divergence condition given below.
+\[
+   |f^{(n)}(z)|\le C A^n n! V_n\quad\text{throughout the sector},
+   \qquad \sum_{n\ge1}
+        \left(\frac{V_{n-1}}{n V_n}\right)^{1/(\gamma+1)} .
+\]
+Here $f$ is holomorphic and the constants are allowed to depend on $f$. We apply only the injectivity implication, with $\gamma=2$. Bounds on proper subsectors, and bounds on remainders in place of all derivatives, have different criteria. We therefore give the passage to the entire unbounded sector explicitly.

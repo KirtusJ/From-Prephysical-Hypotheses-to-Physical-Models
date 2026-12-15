@@ -7,7 +7,7 @@ studies={'Q1':'Foundations','Q2':'Records','Q3':'Gravity','Q4':'Capture','Q5':'C
          'Q6':'Layer','Q7':'Energy','Q8':'Hidden','Q8B':'FiniteWave','Q8C':'FixedMagnitude','Q8D':'ScalarGeometry',
          'Q10B':'ClockMemory','Q10C':'FieldPhase','Q11':'FieldVisits','Q11B':'FieldReturn','Q12':'Polarization',
          'Q13':'Stress','Q13B':'Spectrum','Q13C':'Duration','Q14':'Channel','Q14B':'Range','Q14C':'Flat',
-         'Q15':'Radiation'}
+         'Q15':'Radiation','Q15B':'Spectral'}
 def need(ok,s):
     if not ok:raise RuntimeError(s)
 def digest(p):

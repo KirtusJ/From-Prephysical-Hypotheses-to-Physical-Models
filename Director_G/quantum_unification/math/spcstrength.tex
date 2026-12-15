@@ -1,0 +1,54 @@
+\section{Construction under the derivative bound}\label{sec:strength}
+
+Suppose \eqref{eq:criterion} converges. Set $W_n=D_n^{1/3}$ and $w_n=W_n/W_{n-1}$. These quotients are nondecreasing. Since $\sum 1/w_n<\infty$, the estimate $n/w_n\le\sum_{j=1}^n1/w_j$ gives $w_n\ge c n$ with $c>0$. All bounds below allow multiplication of $W_n$ by a fixed geometric sequence. We take $w_n\ge n$ after this change, retaining $W_0=1$. We use $C,A$ for finite positive constants whose values can increase from line to line. They can depend on $b$ and on the chosen mass scale.
+
+\subsection{A scale density}
+
+Let $h_n$ be the uniform probability density on $[-1/w_n,1/w_n]$ for $n\ge1$, and let $h_0$ be the uniform density on a fixed nondegenerate interval centered at zero. The convolution of all these laws exists as the law of an absolutely convergent sum and has compact support. Differentiate the first $r$ factors after $h_0$ once each in the distributional sense. Since $\norm{h_j'}_{\rm TV}=w_j$ for $j\ge1$, the result has norm bounded by $W_r$ in $L^1$ and by $\norm{h_0}_\infty W_r$ in $L^\infty$. It is continuous, since one unused box convolved with $h_0$ is continuous and all other factors have finite variation. These estimates for every $r$ give a smooth density.
+
+The support is the full interval between the extreme sums. For an interior point take a finite convolution so long that the full tail interval translated to this point lies strictly inside the finite support. The finite density is positive there, hence so is its tail average. Translate and rescale this construction to obtain $g$ as in Section~\ref{sec:edge}. The interval can first be placed in $(0,\infty)$ with $v/u>2$ and then dilated to set the geometric mean. We have
+\begin{equation}
+     \norm{g^{(r)}}_1\le C A^r W_r,\qquad
+     \norm{(m_0^j g)^{(r)}}_1\le C A^{r+j}W_r .               \label{eq:box}
+\end{equation}
+Indeed the term with $l$ derivatives on the polynomial costs a combinatorial factor $\binom{j}{l} r!/(r-l)!$, and $W_{r-l}r!/(r-l)!\le W_r$.
+
+\subsection{Uniform estimates at the cut}
+
+Put $E=X-\LL_M$ for the average \eqref{eq:avg}. We claim that for some small $\delta>0$,
+\begin{equation}
+ \sup_{\substack{z\in\DD\\ |z|<\delta}} |E^{(n)}(z)|
+                       \le C A^n D_n .                         \label{eq:Ebound}
+\end{equation}
+For each term of \eqref{eq:flat} set $\lambda=kb/\sqrt z$ and $Y=|\lambda|$. To differentiate the scale average of $\exp(-\lambda m_0)$, first expand $(1+h/z)^{-1/2}-1$ in positive powers of $h/z$. The moduli of its coefficients are at most one. In its $j$th power the coefficient of degree $n$ has modulus at most $2^n$. Expanding the exponential of the increment therefore bounds the $n$th derivative by
+\[
+ 2^n |z|^{-n}\sum_{j=0}^n \frac{n!}{j!} Y^j
+       \left|\int m_0^j g(m_0)\ee^{-\lambda m_0}\,\dd m_0\right| .
+\]
+Take $r=2n+j+2$ in \eqref{eq:parts} and apply \eqref{eq:box}. Moderate growth, applied successively to the indices $n,n,j,2$, gives
+\[
+ W_{2n+j+2}\le C A^n W_n^2 W_j,\qquad
+                      W_j\,n!/j!\le W_n .
+\]
+The derivative is thus bounded by $C A^n D_n |z|/(kb)^{2n+2}$, since the rescaling of $W_n^3$ also costs only an exponential in $n$. The sum with $|d_k|\le4/k$ gives \eqref{eq:Ebound}. This estimate holds to the banks, where decay in the real part of $\lambda$ alone would give no bound. Flatness for each fixed derivative follows from Section~\ref{sec:edge}.
+
+\subsection{The resolved response}
+
+Write $U=(1-\alpha z\LL_M)^{-1}$. On a sufficiently small slit disk it satisfies
+\[
+            |U^{(j)}(z)|\le C A^j j! |z|^{-j}.
+\]
+Use the local continuation of the logarithm on a disk of radius $|z|/4$ with center $z$. The imaginary part of that logarithm is bounded there, and the denominator stays away from zero. If $E_1$ is flat and obeys \eqref{eq:Ebound}, Taylor integration gives
+\[
+             |E_1^{(n-j)}(z)|\le C A^n D_n |z|^j/j! .
+\]
+Leibniz's rule therefore gives \eqref{eq:Ebound} and flatness for $E_1U$ as well. For flatness with extra powers one uses the same estimate at a higher order.
+
+Functions obeying \eqref{eq:Ebound} are closed under products and reciprocals bounded away from singularities. To see this, divide the $n$th derivative by $n!$. Products use $V_iV_{n-i}\le V_n$. For reciprocals, expand the reciprocal about the value at the given point. Each ordered composition $j_1+\cdots+j_k=n$ with $j_i\ge1$ costs at most $C A^n V_n$ by the same inequality and the lower bound on the denominator. There are at most $2^n$ such compositions. In particular
+\begin{equation}
+           f_\alpha[X]-f_\alpha[\LL_M]
+                   =E U^2(1-\alpha z E U)^{-1}                \label{eq:resolved}
+\end{equation}
+is flat and satisfies \eqref{eq:Ebound} after reducing the disk if necessary. The factor $z$ itself satisfies the bound there.
+
+Choose $b$ small enough for Proposition~\ref{prop:positive}. The imaginary part on the upper bank of \eqref{eq:resolved}, divided by $-\pi$, equals the change in density. Differentiation along that bank preserves the bound, proving the sufficiency assertion of Theorem~\ref{thm:criterion}. The estimates hold for each chosen comparison and need not be uniform as its support is reduced.

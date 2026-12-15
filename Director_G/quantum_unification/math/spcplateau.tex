@@ -1,0 +1,67 @@
+\section{An exact bound for an unchanged mass interval}\label{sec:plateau}
+
+The preceding construction requires changes at arbitrarily small squared mass. At a prescribed finite order one can leave an interval unchanged. We solve this problem for the logarithm \emph{before} the insertion sum, that is, $\alpha=0$. For $j\ge0$ set $H_j=\sum_{i=1}^j 1/i$, with $H_0=0$.
+
+\begin{theorem}\label{thm:plateau}
+Let $p\ge0$ be an integer and $L>0$. A finite positive measure $\mu$ equal to $B\,\dd s$ on $0<s<L$ can satisfy
+\begin{equation}
+      \int\frac{\dd\mu(s)}{z+s}-B\log(M^2/z)=\OO(z^{p+1})
+                    \qquad(z\downarrow0)                      \label{eq:finite}
+\end{equation}
+if and only if
+\begin{equation}
+         \log(M^2/L)\ \ge\ H_{\lfloor p/2\rfloor}
+                              +H_{\lceil p/2\rceil}.          \label{eq:budget}
+\end{equation}
+A finite set of additional masses in $[L,\infty)$ suffices. An atom at $L$ is allowed.
+\end{theorem}
+
+\begin{proof}
+There can be no atom at zero. Push the remaining measure on $[L,\infty)$ forward under $u=L/s$, weighting it by $1/(B s)$, and denote the result by $\nu$. It is a measure on $(0,1]$. The prescribed interval contributes $B\log((L+z)/z)$ and the remaining term divided by $B$ is $\int(1+uz/L)^{-1}\dd\nu(u)$. Matching Taylor coefficients gives
+\begin{equation}
+  \nu(1)=\log(M^2/L),\qquad \nu(u^k)=1/k,\quad 1\le k\le p ,
+                                                               \label{eq:moments}
+\end{equation}
+where $\nu(f)=\int f\,\dd\nu$. Conversely a finite atomic solution of \eqref{eq:moments} away from zero gives \eqref{eq:finite} by reversing the change of variables. For $p=0$ any nonnegative total, including zero, is possible.
+
+\subsection*{The lower bound}
+
+For each polynomial $T$ of degree at most $p$ with $T(0)=1$,
+\begin{equation}
+       \nu(T)=\nu(1)+I(T),\qquad
+       I(T)=\int_0^1\frac{T(u)-1}{u}\,\dd u .                 \label{eq:IT}
+\end{equation}
+Thus every such $T\ge0$ gives a bound on the total. Let $p_n(u)=P_n(1-2u)$, with $P_n$ the Legendre polynomial normalized at $1$. For $n\ge1$ define
+\[
+  H=p_n+p_{n-1},\qquad D=p_n-p_{n-1},\qquad R=\frac{H}{2(1-u)} .
+\]
+Here $H$ denotes the polynomial, distinct from the harmonic numbers $H_j$. The quotient $R$ is a polynomial of degree $n-1$ with $R(0)=1$. The adjacent Legendre identities \cite{legendre} give
+\[
+             uH'=nD,\qquad (1-u)D'=-nH .
+\]
+Equivalently one can substitute the coefficients $(-1)^j\binom nj\binom{n+j}j$ of $p_n$. Consequently
+\begin{align}
+   \frac{p_n^2-p_{n-1}^2}{u}
+                  &=\left(\frac{H^2}{2n}\right)',\\
+   \frac{(1-u)R^2-p_{n-1}^2}{u}
+                  &=\left(\frac{H^2-HD}{4n}\right)' .
+\end{align}
+Since $H(0)=2$, $D(0)=H(1)=0$, their integrals are $-2/n$ and $-1/n$. Starting with $I(1)=0$, we obtain
+\[
+       I(p_n^2)=-2H_n,\qquad
+       I((1-u)R^2)=-H_{n-1}-H_n .
+\]
+These polynomials are nonnegative on $[0,1]$ and have degrees $2n$ and $2n-1$. Equation~\eqref{eq:IT} proves \eqref{eq:budget}.
+
+\subsection*{Attainment}
+
+For $p=2n$ use the $n$ roots of $p_n$ as quadrature nodes for $\dd u$ on $[0,1]$. For $p=2n-1$ use the $n-1$ roots of $R$ together with the endpoint $1$. These are the Gaussian and right Radau rules, respectively \cite{quad}. For the latter, $R$ is orthogonal in $(1-u)\dd u$ to degrees at most $n-2$, since $(1-u)R=(p_n+p_{n-1})/2$. For either weight the orthogonal polynomial has all its roots simple and interior. Otherwise the product of its interior sign-changing factors would have smaller degree and nonzero inner product with it.
+
+For clarity, interpolate at the indicated nodes and integrate the interpolant. Division by the node polynomial gives exactness on degrees through $p-1$. In the even case the quotient has degree at most $n-1$ and is orthogonal to $p_n$. In the odd case it has degree at most $n-2$ and integrates to zero against $(1-u)R$. Each weight is the integral of the square of the respective Lagrange polynomial, by exactness to at least degree $2n-2$, so all weights are positive.
+
+Divide each quadrature weight by its node. The resulting measure has the required moments of degrees one through $p$, and the corresponding nonnegative polynomial in \eqref{eq:IT} vanishes at every node. Thus the total is the lower bound. In fact equality forces this measure, since it forces support on those nodes and the first $n$ positive moments fix the weights.
+
+For any larger prescribed total, first construct a solution of the positive moments with a still larger total. Use a $p$-node Gaussian rule for $\dd u$ and add a small weight $\eps>0$ at a node $t$ arbitrarily close to zero. Restore its moments of degrees $0$ through $p-1$ by changing the original weights by $\OO(\eps)$ uniformly in $t$. The matrix is a fixed invertible Vandermonde matrix, so we can keep all weights positive. Division by the nodes gives a total at least $\eps/t$. Interpolating by a convex combination with the minimizing measure proves the claim.
+\end{proof}
+
+For example $p=1$ requires $\log(M^2/L)\ge1$, attained with one mass at $L$. For $p=2$ the minimum is two, attained with one mass at $2L$. The largest possible $L/M^2$ is asymptotic to $4\ee^{-2\gamma_{\rm E}}/p^2$ as $p\to\infty$, where $\gamma_{\rm E}$ is Euler's constant. The bound is on squared mass. Its proof does not constrain the ultraviolet endpoint of the extra measure. Nor does it imply the same bound for an unchanged interval of the density \eqref{eq:cut} after the insertion sum.

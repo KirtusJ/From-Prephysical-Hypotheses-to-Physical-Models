@@ -1,0 +1,33 @@
+\section{A criterion for positive exchange}\label{sec:stable}
+
+Consider a density $\rho$ supported in $[0,L]$, positive for $0<s<L$, smooth on this open interval, with finite mass $m$. Suppose it extends smoothly to both endpoints from within, vanishes to all orders at $L$, and has $\rho(0)=B$. Write
+\begin{equation}
+ X(z)=\int_0^L\frac{\rho(s)}{z+s}\,\dd s,\qquad
+ H=\int_0^L\frac{L}{L-s}\rho(s)\,\dd s .                    \label{eq:edge}
+\end{equation}
+Both $m$ and $H$ have units of squared mass if $X$ is dimensionless.
+
+\begin{prop}\label{prop:positive}
+If $\alpha\le0$, or if $\alpha>0$ and $\alpha H<1$, then $f_\alpha[X]$ is a positive Stieltjes transform. Its entire measure has the density
+\begin{equation}
+  \rho_\alpha(s)=\frac{\rho(s)}{|1+\alpha s X(-s+\im0)|^2},
+       \qquad 0<s<L,                                         \label{eq:after}
+\end{equation}
+and has total weight $m/(1-\alpha m)$. There are no additional point masses.
+\end{prop}
+
+\begin{proof}
+For $z=x+\im y$, $y>0$, put $I=\int_0^L \rho(s)|z+s|^{-2}\dd s$. Cauchy--Schwarz gives $|X|^2\le mI$ and $-\Imag X=y I$. In particular
+\[
+ \Imag(1/X-\alpha z)\ge y(1/m-\alpha)>0 .
+\]
+So the denominator cannot vanish off the real axis. For $z>0$ use $0<zX(z)<m$. On the other exterior ray $z=-R$, $R>L$, we have
+\[
+        m<(-R)X(-R)=\int_0^L\frac{R}{R-s}\rho(s)\dd s\le H .
+\]
+The sign and strict bound at the endpoint follow as well. The imaginary part of $X(-s+\im0)$ is $-\pi\rho(s)$, so an interior boundary value of the denominator cannot vanish. Taking the imaginary part of the quotient gives \eqref{eq:after}.
+
+For completeness, the boundary formula follows by subtracting the value of $\rho$ at the proposed pole in the integral and integrating the constant exactly. The same subtraction near zero gives a logarithmic bound on $X$. At $-L$ it gives a continuous limit since the density vanishes there. Thus shrinking circles at the endpoints give zero in the Cauchy integral for $f_\alpha[X]$. At infinity $X=m/z+\OO(z^{-2})$, so the outer circle also gives zero. The integral along the two sides of the cut is precisely the Stieltjes integral of \eqref{eq:after}. Its mass follows by multiplying by $z$ and taking $z\to+\infty$.
+\end{proof}
+
+The weaker inequality $\alpha m<1$ does not exclude an extra stable particle. For a single input mass $X=m/(z+s_0)$, $s_0>0$, $0<\alpha m<1$, the new pole is at $-s_0/(1-\alpha m)$. Even a density with no input atoms can give an output atom. If $\alpha>0$ and $\alpha m<1<\alpha H$, the function $(-R)X(-R)$ decreases strictly from $H$ to $m$ on $L<R<\infty$, so there is a simple pole beyond the support. Gaps inside the support can produce further poles. We will control the endpoint and remove the gaps before applying the proposition.
