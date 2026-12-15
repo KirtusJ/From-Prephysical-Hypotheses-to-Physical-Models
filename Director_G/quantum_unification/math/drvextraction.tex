@@ -1,0 +1,35 @@
+\section{Extraction of the ordered coefficients}\label{sec:extraction}
+
+After a first slice in Proposition~\ref{prop:first} the result is a \emph{zero vector}. Regroup such a relation, including the memory actions of any previous slices in their original order, as
+\begin{equation}\label{eq:relation}
+ h(L)\psi+\sum_{k\ge0}L^k v_k=0 .
+\end{equation}
+Here $h$ is entire with bounded-operator coefficients on the memory, $h(L)=\sum_n L^n\otimes h_n$, and each $v_k$ is a centered sum. All sums converge with the bounds just given.
+
+\begin{lemma}\label{lem:extract}
+For $\psi\in\DD_\infty$, each $v_k$ and all its first slices vanish, and $h(L)\psi=0$. The same holds for $\psi=\chi\otimes\eta$ with $\chi\in\DD$ unless
+\[
+ p_*=\sup\{p:\chi\in\DD_p\}
+\]
+is a positive integer and $\chi\in\DD_{p_*}$.
+\end{lemma}
+\begin{proof}
+Suppose $k$ is the first index with $v_k\ne0$. The second term in~\eqref{eq:relation} is $L^k(v_k+Lz)$ with $z$ a vector. By Lemma~\ref{lem:slice} the parenthesis has no positive moment. Since $L$ is injective, the second term has largest attained order $k$, using $\DD_0$ for the whole space. This cannot balance a vector with all moments.
+
+For the product assertion, $h(x)\eta$ is either identically zero or its norm is comparable to $x^l$ near $0^+$ for an integer $l\ge0$, by its first nonzero coefficient. Away from zero inverse powers of $L$ are bounded. Thus for finite $p_*$ the supremum for $h(L)\psi$ is $p_*+l$, with the same attainment status. The two sides cannot balance under the hypothesis. Once each $v_k=0$, Lemma~\ref{lem:slice} gives all its slices.
+\end{proof}
+
+\subsection{Terminal operators}
+Iterate the lemma. For every $j\ge1$, take $k_0=0$, fix the $j-1$ positive internal powers and prescribe matrix elements for the $j$ letters. The sum of the remaining terms with exactly these letters sliced, retaining the variable terminal power, is an operator function $h(L)$ annihilating $\psi$. More explicitly the coefficient for $x^{k_j}$ is the integral of the product
+\[
+ A_1[z_1,u_1]\,A_2[z_2,u_2]\cdots A_j[z_j,u_j]
+\]
+with the weights in~\eqref{eq:ordered} and all contributions of the chosen pattern. This follows by induction on the number of slices. The term without a next letter is the $h(L)\psi$ of the current relation. Every term with another letter goes into one of the new $v_k$. The argument never divides a terminal vector by more powers than its domain permits.
+
+For the spectral representation of $L$ on $\HH$, write $\psi(\lambda)$ in its multiplicity space tensored with $\KK$. Let $K_\lambda$ be the support in $\KK$ of this vector, equivalently the closed span of its partial inner products against the multiplicity space. The identities just proved give
+\begin{equation}\label{eq:point}
+ h(\lambda)K_\lambda=0
+\end{equation}
+for almost every $\lambda$, simultaneously for all patterns and all slices. To make this precise use a scalar measure of maximal spectral type and a countable dense set of field test vectors. Take a common conull set and then use continuity in each of the finitely many test vectors. We may exclude zero because $L$ has no kernel. The closed span of the resulting $K_\lambda$ is $\KK_\psi$, after removing a null set on which the fibers might have been chosen outside it. This follows by testing the partial inner products against a countable dense set, or by taking the kernel of the integral of the positive partial densities.
+
+For a product input with a component off the vacuum,~\eqref{eq:point} yields $h(\lambda)\eta=0$ for \emph{all} complex $\lambda$ by analytic uniqueness on the continuous component. For a vacuum input the only required value is $\lambda=1$.

@@ -1,0 +1,41 @@
+\section{Regularity after a static interaction}\label{sec:damping}
+
+Write
+\[
+ f(q)=\exp(i\tau e^{-q/b})-1,\qquad \tau\ne0.
+\]
+We use two properties. First, $e^{q/b}|f(q)|\le|\tau|$ for real $q$. Second, for large positive $q$ the imaginary part of $f(q)$ has constant sign and magnitude at least $(|\tau|/2)e^{-q/b}$. In particular the real zeros in a lower bounded spectral range are bounded above.
+
+\begin{theorem}\label{th:criterion}
+Let $\psi\in\DD$. The vector $\UU_D\psi$ is regular if and only if
+\begin{equation}\label{eq:criterion}
+ \psi=Jv,\qquad v\in\HH\otimes\BB,\qquad
+ \exp(i\tau L\otimes e^{-S/b})v\in\HH\otimes\BB .
+\end{equation}
+When these conditions hold the free energy distributions before and after the operation agree.
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from~\eqref{eq:rep} and~\eqref{eq:bareJ}. The exponential commutes with the free energy projections in the representation of~\eqref{eq:rep}, and $J$ preserves those projections on the two vectors in~\eqref{eq:criterion}.
+
+For necessity suppose the output is regular. The correction
+$\zeta=f(D)\psi$ is free regular by subtraction, and $e^{D/b}\zeta$ has finite norm. Hence $\zeta\in J(\HH\otimes\BB)$ by the last observation of Section~\ref{sec:intertwine}. Let $Q=I-JJ^*$. Since $Q$ reduces $D$,
+\[
+ f(D)Q\psi=0 .
+\]
+Thus $Q\psi$ has bounded $D$ spectrum. Also $Q$ commutes with all $\alpha_s(B)$, as their adjoints as well as the operators themselves preserve the range of $J$. Apply Lemma~\ref{lem:mixed} to $Q$ from the free to the coupled space, using~\eqref{eq:short}. For every $e\in\KK_\psi$, $x\mapsto Q(x\otimes e)$ is an intertwiner. Its range is orthogonal to all such ranges, so it is zero. This places $\psi$ and its whole free cyclic subspace in $\ran J$.
+
+Set $v=J^*\psi$, let $P$ project onto $\BB$ in $\NN$, and put $M=e^{-S/(2b)}$. The operator $M$ is bounded, positive and injective. The vector $(I\otimes P)v$ is free regular by~\eqref{eq:bareJ}, since this projection corresponds to taking the $K_{\rm b}$ component of $\psi$. We cannot yet assume regularity of $v$ in the new field representation.
+
+Use the free energy variable $x$ and suppress the multiplicity identity. The vector $g(x)=f(x+S)v(x)$ lies in the range of $P$ for almost every $x$ by the result for $\zeta$. Uniformly for sufficiently large $x$, the two properties of $f$ imply
+\begin{align}
+ \tfrac12|\tau|e^{-x/b}\norm{M v(x)}^2
+ &\le \abs{\Imag\inner{v(x)}{g(x)}}
+       \le \norm{P v(x)}\norm{g(x)},\label{eq:imag}\\
+ \norm{g(x)}
+ &\le |\tau|e^{-x/b}\norm{M}\norm{M v(x)} .
+\end{align}
+It follows that $\norm{M v(x)}\le 2\norm{M}\norm{Pv(x)}$ at high energy. Thus $(I\otimes M)J^*\psi$ is free regular. This estimate is useful even when the spectrum of $M$ approaches zero.
+
+Now apply Lemma~\ref{lem:mixed} to $R=(I\otimes M)J^*$ between free representations. It intertwines the short free translates by~\eqref{eq:short} and~\eqref{eq:inter}. It follows that $J^*$ itself intertwines every free field operator on $\HH\otimes\KK_\psi$, by injectivity of $I\otimes M$. No unbounded inverse acts on a limit of vectors. Hence $J^*(x\otimes e)=x\otimes Z$ there, where $Z\in\NN$ depends on $e$. Since $JJ^*(x\otimes e)=x\otimes e$, necessarily $Zx=x\otimes e$ for every $x$. Therefore $Z\in\BB$ and $v$ is bare. Adding the bare correction proves~\eqref{eq:criterion}.
+\end{proof}

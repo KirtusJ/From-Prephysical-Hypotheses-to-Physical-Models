@@ -1,0 +1,42 @@
+\section{Time required for a uniform guarantee}\label{sec:uniform}
+
+Write $\Delta=\delta+w_-+w_+>\delta$ and $\epsilon_*=(1-D_{\rm g})/2$. For $E>0$ set
+\[
+ c=1-e^{-E},\qquad c_0=\min\{c,1/2\},\qquad
+ N=\lceil16/\delta\rceil,\qquad
+ m=\left\lfloor \frac{|\tau|c}{\pi(N-1)}\right\rfloor .
+\]
+
+\begin{theorem}\label{th:duration}
+For the interval experiment at finite duration,
+\begin{equation}\label{eq:bounds}
+ \frac14\exp\!\left(-\frac{\pi|\tau|c_0}{1/\delta-1/\Delta}\right)
+ \ \le\ \epsilon_*\ \le\ 2^{-m/2}.
+\end{equation}
+For $m\ge1$ the upper bound uses at most $1+m(N-1)$ distinct apparatus levels, each of dimensionless cost at most $E$.
+\end{theorem}
+\begin{proof}
+For any device with worst error $\epsilon\le1/2$, purify the preparation. Put $q=1-e^{-x}$. By concavity its mean is at most $c$. Use either $q$ or $1-q$ as $q'$ so that $\int q'\dd\mu\le c_0$. The function
+\[
+ F(z)=\int \exp(i|\tau|zq')\,\dd\mu
+\]
+is bounded by one in the upper half-plane. Its boundary modulus on the two intervals $\delta\le|t|\le\Delta$ is at most $2\sqrt{\epsilon(1-\epsilon)}$ by applying the equal-prior bound to every pair. Denote the latter number by $\sigma$. A zero value was excluded in Section~\ref{sec:bands}. Jensen's inequality for real exponentials, followed by the harmonic measure bound for $\log|F|$, gives
+\[
+ -|\tau|u c_0\le\log F(iu)
+ \le\frac2\pi\left(\arctan\frac{\Delta}{u}
+                -\arctan\frac{\delta}{u}\right)\log\sigma ,
+ \qquad u>0.
+\]
+The upper bound follows from the disk argument in Lemma~\ref{lem:tails} centered at $iu$, retaining the boundary integral. Divide by $u$ and take $u\downarrow0$. Since $\sigma^2\le4\epsilon$, this gives the lower bound.
+
+For the upper bound, use a single phase register with $N$ equally weighted amplitudes $e^{i\pi j y}/\sqrt N$ for $0\le j<N$, conjugating if needed. The Fourier measurement on the circle of circumference two has effects $\vert v_z\rangle\langle v_z\vert\,\dd z/2$, where $(v_z)_j=e^{i\pi jz}$. Orthogonality gives normalization. For signed circular displacement $u=z-y$ in $[-1,1]$ its density is
+\[
+ \frac{1}{2N}\left(\frac{\sin(N\pi u/2)}{\sin(\pi u/2)}\right)^2 .
+\]
+The circular distance between the intervals is at least $\delta$ because the labels lie in $[0,1]$. A nearest-interval error requires $|u|\ge\delta/2$. Using $|\sin(\pi u/2)|\ge |u|$, the probability is at most $2/(N\delta)\le1/8$.
+
+For $m$ registers, sum the indices to $j$ and assign the energy parameter $x_j=-\log(1-\pi j/|\tau|)$. The largest index $m(N-1)$ obeys $\pi j/|\tau|\le c$, so that $x_j\le E$. The joint phase depends only on the sum. Within each sum subspace only the equal superposition is used, so the apparatus and its readout can be compressed to the stated dimension. Conditional on a sharp label the separate trials in the product realization are independent. Even counting ties as errors, at least $m/2$ wrong decisions are needed. The binomial bound $2^m(1/8)^{m/2}$ gives the claim. Integrating the conditional bound handles a common unknown spectral label without assuming independence after averaging.
+\end{proof}
+
+At fixed $\Delta/\delta>1$, the duration for small error therefore has order
+$\log(1/\epsilon)/(b c\delta)$. In fact the same order holds with uniform constants when $\Delta/\delta$ is bounded below by a number greater than one, since $c/2\le c_0\le c$. The constant in the converse deteriorates for shrinking widths at fixed gap. This agrees with the possibility of a finite perfect time for two exact labels.

@@ -1,0 +1,50 @@
+\section{Two intervals of possible energies}\label{sec:bands}
+
+Let $I_-$ and $I_+$ be disjoint closed subintervals of $[0,1]$ in increasing order, with widths $w_-,w_+$ and nearest gap $\delta>0$. Optimize the worst conditional probability of a correct decision over all labels on both sides with a single readout. Write this probability as $(1+D_{\rm g})/2$ after optimization. In~\eqref{eq:law} averaging over any packet supported on a given side respects this guarantee. Conversely narrow packets approach each allowed continuous label. A singleton outside the point spectrum is understood as a formal test of the response function.
+
+\begin{theorem}\label{th:bands}
+For positive budget and time, set $\theta=|\tau|\delta$. In the strictly subcritical case of Theorem~\ref{th:clock},
+\begin{equation}\label{eq:band}
+ D_{\rm g}=D_* \quad\Longleftrightarrow\quad
+ k w_-\le\pi-z_*,\qquad k w_+\le\pi-z_*,
+ \qquad k=z_*/\delta .
+\end{equation}
+If either width is positive then $D_{\rm g}<1$ for every finite time, including in the perfect two-label regime.
+\end{theorem}
+
+\begin{proof}
+The two nearest endpoints give the upper bound $D_*$. On the optimal two-level state the endpoint difference has opposite nonzero eigenvalues. Its positive spectral projection gives the Helstrom measurement. Let $m$ be the midpoint between the endpoints and name the output signs in increasing order of label. Directly from the off-diagonal entry of the two-level density matrix, the signed expectation of this measurement is
+\begin{equation}\label{eq:sin}
+ 2\sqrt{p(1-p)}\,\sin(k(y-m)).
+\end{equation}
+At the nearest endpoints the two conditional success probabilities coincide. The correctly signed sine remains at least $\sin(z_*/2)$ throughout the intervals precisely under the two inequalities~\eqref{eq:band}.
+
+For necessity we account for arbitrary memory dimension and for a supremum over devices. Take a sequence approaching the optimal guarantee. Purify each preparation and use the spectral laws $\mu_n$ in~\eqref{eq:character}. The mean bound gives tightness and along a subsequence weak convergence to a law with mean at most $E$. For any finite list of labels the Gram matrices converge, since every entry is an integral of a bounded continuous function. If $G_n$ denotes such a matrix and $B_n$ its matrix of pairings with the effect for the positive decision, then
+\[
+ 0\le B_n\le G_n .
+\]
+One can take a further subsequential limit $0\le B\le G$. It is realized by a positive contraction on the span of vectors with Gram matrix $G$. Indeed the form defined by $B$ descends to the quotient by $\ker G$ and is bounded by the inner product there.
+
+If $D_{\rm g}=D_*$ below threshold, the limit law must attain the nearest-pair optimum. By Theorem~\ref{th:clock} it is the unique two-point law. In the limiting span the closest two states span the entire space and determine the unique optimal effect. This follows by saturating the trace bound on the two nonzero eigenvectors of their difference. If a width condition fails, include a label where~\eqref{eq:sin} fails in the finite list. The limiting effect would then violate the required guarantee there.
+
+For a perfect guarantee the limiting law would give zero overlap for every cross-interval difference, by the pure-state trace distance bound. Those differences contain an interval of positive length if either width is positive. The overlap is entire in the difference because the phase generator is bounded. It equals one at zero. This rules out even a supremum of one.
+\end{proof}
+
+\subsection{A case requiring more than two levels}
+Take symmetric widths $w>0$, and $m$ as above. Put $k_0=\pi/(\delta+w)$ and
+$d_0=\sin(k_0\delta/2)$. Any preparation with a spectral law on at most two levels has guaranteed bias at most $d_0$, irrespective of its energy cost. To see this, consider each symmetric pair $m\pm u$, with $\delta/2\le u\le\delta/2+w$. Its trace distance is at most $|\sin(k' u)|$ for the phase frequency difference $k'$ of the preparation. If this phase interval includes a zero, the worst bias is zero. Otherwise let it lie within $(j\pi,(j+1)\pi)$, $j\ge0$. Its minimum distance to the ends of this lobe is bounded above by
+\[
+ \min\{k'\delta/2-j\pi,\ (j+1)\pi-k'(\delta/2+w)\}.
+\]
+The maximum of this minimum over $k'$ occurs when the two arguments are equal. The value is $\pi(\delta/2-jw)/(\delta+w)$, at most $k_0\delta/2$. This proves the bound, also for degenerate levels by purification.
+
+Use instead three two-level systems with balanced weights, each at phase difference $k_0$. These three responses can be realized by one generator with levels
+\[
+ x_j=-\log(1-j k_0/|\tau|),\qquad
+ \Prb\{j\}=2^{-3}\binom{3}{j},\qquad 0\le j\le3,
+\]
+provided $|\tau|>3k_0$ and the mean cost is available. Indeed a product of the three phase states has a fixed symmetric span of dimension four, and one may compress its readout to this span. The individual signed expectations have magnitude at least $d_0$ with the correct sign. The majority decision thus has guaranteed bias
+\[
+ \frac{3d_0-d_0^3}{2}>d_0.
+\]
+This is a separation from every two-level law. The number of levels needed for a strict improvement can be reduced.

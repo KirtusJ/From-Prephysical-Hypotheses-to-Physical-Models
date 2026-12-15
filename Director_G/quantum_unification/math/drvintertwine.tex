@@ -1,0 +1,39 @@
+\section{Field representations inside the coupled system}\label{sec:intertwine}
+
+Define $\NN_+$ to be the space of bounded maps $Z:\HH\to\HH\otimes\KK$ such that
+\begin{equation}\label{eq:inter}
+ \alpha_s(B) Z= Z\beta_s(B)
+      \qquad (B\in\EO,\ s>0).
+\end{equation}
+These maps intertwine the two sets of exterior observables. For $Z_1,Z_2\in\NN_+$, the operator $Z_1^*Z_2$ commutes with the positive free translates, so it is a scalar. Define $\inner{Z_1}{Z_2}I=Z_1^*Z_2$, using the inner product linear in its second argument. This makes $\NN_+$ a Hilbert space. Its norm is the operator norm and its defining conditions are closed. Evaluation on any fixed unit field vector embeds it isometrically in a separable space. The map
+\begin{equation}\label{eq:embedding}
+ J:\HH\otimes\NN_+\longrightarrow\HH\otimes\KK,\qquad
+ J(x\otimes Z)=Zx
+\end{equation}
+is an isometry, as follows by computing inner products on elementary tensors.
+
+\begin{lemma}\label{lem:dressed}
+Every $Z\in\NN_+$ satisfies~\eqref{eq:inter} for all real $s$. Write $\NN=\NN_+$. The range of $J$ reduces $D$ and
+\begin{equation}\label{eq:rep}
+ J^*D J=H_0\otimes I+I\otimes S
+\end{equation}
+as a self-adjoint operator on the tensor product, where $S$ is self-adjoint and bounded below.
+\end{lemma}
+\begin{proof}
+For $t\ge0$ the map $Z\mapsto e^{-itD}Ze^{itH_0}$ is an isometry of $\NN_+$ into itself, by shifting the common time in~\eqref{eq:inter} from $s$ to $s+t$. It is strongly continuous in the Hilbert norm, as seen by evaluation on one fixed unit vector. Denote it by $U_t$. Then
+\begin{equation}\label{eq:semigroup}
+ e^{-itD}J=J(e^{-itH_0}\otimes U_t),\qquad t\ge0 .
+\end{equation}
+Invariance of $\ran J$ for positive times implies invariance at all real times. For $v$ in the range and $w$ orthogonal to it, $\inner w{e^{-itD}v}$ extends to the lower half-plane and vanishes on a positive real interval. It vanishes everywhere. Thus $U_t$ is onto for every $t\ge0$ and extends to a unitary group $e^{-itS}$.
+
+The formula for $U_tZ$ now holds for negative $t$ as well. Applying~\eqref{eq:inter} to $U_t Z$ and shifting gives all real times in~\eqref{eq:inter}. The generator of~\eqref{eq:semigroup} gives~\eqref{eq:rep}, with the domain of the spectral sum. Restricting to the free vacuum in the first factor gives the lower bound for $S$.
+\end{proof}
+
+\subsection{Untransformed copies}
+Inside $\NN$ write $\BB$ for the closed subspace of maps of the form $Z_e x=x\otimes e$. We call them bare copies. The map $e\mapsto Z_e$ identifies a closed subspace $K_{\rm b}\subset\KK$ isometrically with $\BB$. The operators $J$ and $J^*$ on these subspaces just implement this identification. In particular
+\begin{equation}\label{eq:bareJ}
+ J(\HH\otimes\BB)=\HH\otimes K_{\rm b}.
+\end{equation}
+The proof of Lemma~\ref{lem:dressed} uses invariance of \emph{all} intertwiners under time shifts. It gives no corresponding invariance of $\BB$.
+
+By Lemma~\ref{lem:mixed} and~\eqref{eq:short}, any vector regular for the free field and in $\AD(D)$ belongs to $\HH\otimes K_{\rm b}$. Indeed apply the lemma to the identity from the free representation to the coupled one. Its conclusion says that every $Z_e$ on the memory support of the vector is an intertwiner.

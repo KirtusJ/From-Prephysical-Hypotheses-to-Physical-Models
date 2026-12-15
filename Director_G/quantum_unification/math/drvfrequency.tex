@@ -1,0 +1,28 @@
+\section{Consequences for local drives}\label{sec:frequency}
+
+\subsection{Recovery of the occupied subspace}
+We now prove Theorem~\ref{th:drive}. Suppose first that the output is regular. For each of the incident spectral fibers in~\eqref{eq:point}, Theorem~\ref{th:single} gives
+\[
+ W_t^*(A\otimes I)W_t(x\otimes e)=Ax\otimes e
+\]
+at both endpoints and almost everywhere in the interior. Here $e\in K_\lambda$ and $x$ is arbitrary. Choose countably many such $e$ with dense linear span in $\KK_\psi$, and countable dense families of $x$ and of unitaries $A$ as in Section~\ref{sec:fixed}. This gives simultaneous equality by continuity. Thus the map $x\mapsto W_t(x\otimes e)$ intertwines every field operator with its amplification. Taking matrix units shows it is $x\mapsto x\otimes U_t e$. Linearity and isometry follow from $W_t$. The moving frame generator $ibW_t^*LW_t$ is then $ibL$ on the entire incident subspace. The integral equation gives the claimed factorization and its converse.
+
+If~\eqref{eq:indep} fails, Proposition~\ref{prop:first} and the regularity of the terms outside its first group give~\eqref{eq:firstgrowth}. The product assertion uses the second case of Lemma~\ref{lem:extract}. For a product with a nonvacuum component and unrestricted separable memory, the variable-frequency argument following~\eqref{eq:zero} gives the same result without~\eqref{eq:stable}.\hfill$\square$
+
+\subsection{Separable memory}
+For general inputs as in Theorem~\ref{th:drive}, the proof uses only~\eqref{eq:stable} in place of finite memory. One example is a path given on each of finitely many open time intervals by
+\[
+ W_t=e^{-i(t-t_0)D_1}W'
+\]
+with a self-adjoint $D_1$ bounded on one side, possibly different on each interval. We retain the hypothesis that the path is local. Indeed $z\in\FF_s$ is characterized by
+\[
+ (B\otimes I)W_t z=W_t X_T(B)z
+\]
+for almost every $t>s$ and every field $B$. If this holds on an open subinterval in a segment it holds on that whole segment. The scalar matrix elements on the two sides have a common holomorphic half-plane by the one-sided spectral bound and agree on the subinterval by continuity. Reflection of their difference gives uniqueness. For each $a<T$, choose $s>a$ in the first open segment to the right of $a$, with no boundary between them. This proves~\eqref{eq:stable}. The same argument by real analyticity applies to piecewise norm-analytic paths.
+
+If the spaces in~\eqref{eq:fixed} increase immediately to the right of $a$, the support proof still gives a restriction. A first variation at $a$ can only take values in $\FF_s$ before $(a+s)/2$, for each $s>a$. This does not imply that all such values are in $\FF_a$ on any one neighborhood. We do not infer the fixed-frequency theorem for arbitrary measurable paths on infinite memory.
+
+\subsection{Conditioning and mixed states}
+For a regular input covered by the theorem, every nontrivial action on the occupied memory has an irregular joint output. If the memory is finite, resolving it in any orthonormal basis must give at least one branch with no positive moment. Otherwise the minimum of the finitely many available positive orders would work for the joint state. A finite list of record-dependent drives can be treated coherently when it has a dilation by the prescribed local path. The argument does not imply that every individual branch is irregular.
+
+In particular, if the incident field is the vacuum and the memory begins in a mixed state of finite rank on a finite-dimensional memory, the same conclusion holds on its support. Positivity bounds each occupied eigenvector contribution by the total moment divided by its weight. Apply Theorem~\ref{th:drive} on those eigenvectors and use linearity. In a mixed field preparation the same reasoning requires a moment hypothesis for each pure component to which the theorem is applied.

@@ -139,3 +139,7 @@ At P7, the exact linearized Einstein equation and differential Bianchi identity 
 ### Q16.A
 
 At P7 and P8, a [single reduced physical Hamiltonian](math/cylmodel.tex) couples two fields and determines the spectral variable that enters the chosen asymptotic radial metric. The auxiliary free time and the normalized physical time differ. At P10, [sensitivity of a return](math/cyldetuning.tex) and [finite reading ranges](math/cylbounds.tex) distinguish norm convergence from unbounded moment convergence. At P11, the observer's access to auxiliary local unitaries and to a resolved spectral function of total energy needs an operational model. P12 still requires an account of the gravitational and matter degrees of freedom beyond this symmetry sector.
+
+### Q16.B
+
+At P10 and P11, [regular joint output](Drives.md) constrains the entire measurement path for a local drive on the vacuum with finite memory. Including a static apparatus inside the energy conversion instead permits a [total-energy measurement](math/drvinstrument.tex). The [duration bound](math/drvuniform.tex) includes preparation energy but leaves the time and phase standards external. The construction does not yet realize this operation with a gravitationally coupled reference and a specified observer. P12 remains open.

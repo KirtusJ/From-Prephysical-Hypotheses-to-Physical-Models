@@ -1,0 +1,66 @@
+\section{The case of a single incident frequency}\label{sec:fixed}
+
+\subsection{A support estimate}
+We include the one-sided version of the support argument. In contrast to a bound on real Laplace transforms of positive measures, the estimate must also handle cancellation and derivatives. For context on support functions and Fourier--Laplace transforms see~\cite{Distribution}.
+
+\begin{lemma}\label{lem:support}
+Let $D_1$ be the distributional derivative of a bounded Hilbert-space-valued function extended by constants outside $[0,T]$. Let $R_1$ be a bounded map into a second Hilbert space. If
+\[
+ \nrm{R_1\langle D_1,e^{(i\nu-r)t}\rangle}
+       \le C(1+r)^m e^{-cr}\qquad(r>1)
+\]
+then $R_1D_1$ is supported in $[c,T]$.
+\end{lemma}
+\begin{proof}
+Test against a continuous linear functional, multiply the distribution by $e^{i\nu t}$ and push it forward under $y=e^{-t}$. The result $\mu$ is a compactly supported distribution of order at most one. Its nonnegative integer moments $m_j$ satisfy the displayed bound with $r=j$ for $j\ge2$. The Cauchy transform $\langle\mu,(z-y)^{-1}\rangle$ agrees for $|z|>1$ with $\sum_{j\ge0}m_j z^{-j-1}$. The geometric series and its first derivative converge on the support there. The moment bounds continue the series to $|z|>e^{-c}$. It agrees with the original transform in both open half-planes of this region by uniqueness.
+
+For a smooth test compactly supported in $(e^{-c},\infty)$, the difference of the lower and upper boundary integrals divided by $2\pi i$ tends to zero by continuation. It also tends to the action of $\mu$, since the resulting convolution of the test with the Poisson kernel converges together with its first derivative. Thus $\mu$ vanishes on that interval. Undo the change of variables and the nonvanishing phase and use separation by linear functionals.
+\end{proof}
+
+\subsection{Subspaces fixed after a given time}
+For $0\le s<T$ define the closed subspace
+\begin{equation}\label{eq:fixed}
+ \FF_s=\{z:\ X_t(B)z=X_T(B)z
+       \text{ for a.e. }t\in(s,T)\text{ and every field }B\}.
+\end{equation}
+Use a countable strongly dense family of unitaries and their adjoints. Taking spans and bounded strong limits gives the same space, since every bounded operator is a linear combination of unitaries. This convention permits a common null set. Write $P_s$ for the orthogonal projection onto $\FF_s$.
+
+The spaces increase with $s$. They are invariant under all the $X_T(A)$ because
+\[
+ X_t(B)X_T(A)z=X_t(BA)z=X_T(BA)z\qquad(z\in\FF_s)
+\]
+for almost every $t>s$. By the commutant of the full field factor,
+\begin{equation}\label{eq:memory}
+ W_T\FF_s=\HH\otimes E_s
+\end{equation}
+for closed $E_s\subset\KK$. Also, by taking adjoints,
+\begin{equation}\label{eq:projected}
+ P_s F(t)=P_s F(T)\quad\text{for a.e. }t>s.
+\end{equation}
+Our sufficient condition on a path is
+\begin{equation}\label{eq:stable}
+ \text{for each }0\le a<T\text{ there is }a<s<T
+             \text{ with }\FF_s=\FF_a.
+\end{equation}
+When $\dim\KK<\infty$ this follows by nesting,~\eqref{eq:memory} and $\FF_a=\bigcap_{s>a}\FF_s$. The intersection identity follows by taking a sequence decreasing to $a$.
+
+\begin{theorem}\label{th:single}
+For any fixed $\nu>0$,~\eqref{eq:zero} and~\eqref{eq:tri} for all field unitaries $B$ force $\dd F=0$ under~\eqref{eq:stable}.
+\end{theorem}
+\begin{proof}
+If the derivative has nonempty support let $a$ be its first point. Up to $a$ the function equals its initial value almost everywhere. Subtract that constant in~\eqref{eq:wr} to obtain $\norm{w_r}\le C e^{-ar}$, since $\int_a^T e^{-rt}\dd t\le e^{-ar}/r$. If $a=T$ the only change is an endpoint jump, ruled out by~\eqref{eq:zero}. Otherwise fix $a<s<T$.
+
+Take the real part of the pairing of the vector on the left in~\eqref{eq:tri} with $C_T w_r$. The exact identity for this pairing is
+\begin{equation}\label{eq:positive}
+ \norm{w_r}^2+\frac r2\int_0^T e^{rt}
+                   \norm{(C_t-C_T)w_r}^2\,\dd t .
+\end{equation}
+Indeed $C_T$ and $C_t$ preserve norm, and $r\int_0^T e^{rt}\dd t=e^{rT}-1$. Thus the bounded operator
+\[
+ R_s^B z=\big(t\mapsto (C_t-C_T)z\big)
+             \in L^2((s,T),\HH\otimes\KK)
+\]
+satisfies $\norm{R_s^B w_r}\le C' e^{-(a+s)r/2}$. Apply Lemma~\ref{lem:support} to each $B$ in the countable family. On the open half-line below $(a+s)/2$, all values of the distribution $\dd F$ on test functions belong to $\FF_s$. There is no lower spectral bound assumed for $R_s^B$.
+
+Choose $s$ according to~\eqref{eq:stable}. By~\eqref{eq:projected} and constancy before $a$, the derivative $P_a\dd F$ is just the jump $P_a(F(T)-F(0))$ at $a$. Its transform at $r=0$ vanishes by~\eqref{eq:zero}. A single point mass cannot have this property unless zero. The complementary projection of the derivative vanishes below $(a+s)/2$ by the preceding paragraph. This contradicts the choice of $a$.
+\end{proof}

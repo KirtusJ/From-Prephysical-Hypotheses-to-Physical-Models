@@ -377,3 +377,17 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Checks.** Two local builds give the same 32-page PDF. Two computations give identical twelve-decimal roundings at seven pulse scales. The [PCP-OS comparison](guest/check_cylinder.py) matched 476 transforms and 14 probability pairs at five places, rejecting 493 altered records and five column changes. The [printed tables](checks/cyl_table.py) rejected 89 altered cells. Twelve new files compiled with 70 selected Lean declarations. Together with the previous source and receipt checks the record covers 200 files and 1,148 selected declarations. The [limitations](math/cyllimits.tex) apply.
 
 **Next question.** How far does the restriction extend to continuous local control paths with finite ancillary memory? Finite sums and norm limits already give different answers.
+
+## Q16.B · 15 December 2026 UTC
+
+[Local apparatus couplings and energy measurements in cylindrical quantum gravity](output/pdf/Q16B%20-%20Local%20apparatus%20couplings%20and%20energy%20measurements%20in%20cylindrical%20quantum%20gravity.pdf) · [Research summary](Drives.md)
+
+**Question.** What information can an apparatus obtain while the incident and outgoing field each have a finite positive moment of the chosen asymptotic radial metric?
+
+**Mathematics.** For a local drive in physical time and a finite memory, a regular vacuum return forces the whole path to act independently of the field on the occupied memory. A triangular three-copy argument uses one variable intermediate frequency. For a static coupling in auxiliary energy, an intertwiner criterion characterizes regular returns. One nonvacuum product test is sufficient for a reducing additive sector. The binary phase test then has an exact optimum under a mean energy constraint. On symmetric bands there is a regime in which three apparatus energies are necessary and sufficient for strict improvement over two.
+
+**Adversarial checks.** A smooth path passes the two-copy part of the drive test while failing the full identity. A separate OpenAI model proposed a counterexample to an earlier identification of the untransformed copies with a reducing sector. The [explicit vacuum return](math/drvexample.tex) and [revised proof](math/drvdamping.tex) use the full space of intertwiners. Gemini contributed a narrower third-harmonic construction and examined the perturbative three-level proof. The headroom and endpoint stability conditions enter explicitly. Model responses carry no evidentiary weight on their own.
+
+**Computations.** Two matching 31-page builds, 98 [guest rows](guest/check_drives.py), 112 rejected table changes and 387 plot coordinates. A fresh rebuild through Q16.A matched 1,148 selected Lean declarations in 200 files. Eight further files compiled with 50 selected declarations. The receipt now covers 1,198 selections. It does not cover the complete analytic proofs.
+
+**Physics.** The phase reference and boundary time are external resources. Within the stipulated reduction the static readout can distinguish some total-energy laws. The construction leaves unresolved the response of a material apparatus and a reference included in the same constrained system.

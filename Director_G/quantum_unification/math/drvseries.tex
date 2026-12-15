@@ -1,0 +1,32 @@
+\section{Ordered expansion of a drive}\label{sec:series}
+
+Our use of~\eqref{eq:drive} expands only the bounded spectral factor. This avoids a differentiability assumption on the control. Write $W(t,s)=W_t W_s^*$. The term of degree $n\ge1$ at $T$ is
+\begin{equation}\label{eq:ordered}
+ (ib)^n\!\!\int_{0<t_1<\cdots<t_n<T}
+ W(T,t_n)LW(t_n,t_{n-1})L\cdots L W(t_1,0)\,\dd^n t .
+\end{equation}
+The term of degree zero is $W_T$. The product integral follows by iteration, with norm at most $(bT)^n/n!$. The inverse and unitarity follow from the bounded integral equation in the $W$ frame. All statements about convergence of individual integrals are on vectors.
+
+\subsection{Reduced terms}
+Replace each local factor $A$ by $I\otimes\CE(A)$ plus its centered remainder. Move the memory operators past $L$ and multiply them into neighboring centered factors. This preserves centering. A term with $j>0$ surviving letters now reads
+\begin{equation}\label{eq:reduced}
+ L^{k_0} A_1 L^{k_1} A_2 \cdots L^{k_{j-1}} A_j L^{k_j}\psi ,
+\end{equation}
+where the two end powers may be zero, the interior powers are positive and the sum of all powers is $n$. There are also terms with no letters, of the form $(I\otimes B_n)L^n\psi$. For clarity, the indices in~\eqref{eq:reduced} run from left to right. The rightmost operation acts first.
+
+The integral of the product of the norm bounds for all factors, summed over the terms of degree $n$, is at most
+\begin{equation}\label{eq:majorant}
+ 3^{n+1}(bT)^n/n! .
+\end{equation}
+At each split the bounds are one and two. The resulting series converges even with a factor $R^n$ for any fixed $R>0$. Initial slices of a fixed number of letters against prescribed vectors cost at most a fixed extra factor. Measurability of the splits follows by evaluating on a countable dense set. This majorant is used for regrouping the actual ordered integrals. No injectivity of an infinite completed tensor product is assumed.
+
+If $\psi\in\DD_p$ then all terms starting with $L$ sum to an element of $\DD_1$. All terms with no letters sum to an element of $\DD_p$. Terms starting with a centered letter sum to a single centered sum with exponent $\min(1,p)$ in~\eqref{eq:sum}. Indeed the tail after that letter starts either with a positive power of $L$ or with a terminal power acting directly on the input. The same estimates hold after any fixed set of initial slices and removal of their preceding powers of $L$.
+
+\begin{prop}\label{prop:first}
+If $\UU_L(T)\psi$ is regular, the sum of the terms with $j>0$ and $k_0=0$ vanishes, as does every slice of its first letter. If that sum is nonzero, the output satisfies~\eqref{eq:firstgrowth}.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:slice}, including the regular remainder in its last assertion.
+\end{proof}
+
+Only the first group has so far been eliminated. Positive powers of $L$ on the left would obscure information if we tried to identify all coefficients directly from moment finiteness.

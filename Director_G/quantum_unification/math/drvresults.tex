@@ -1,0 +1,53 @@
+\section{Two prescriptions and principal results}\label{sec:results}
+
+\subsection{Local drive in physical time}
+Let $T>0$ and let $W_t\in\sM\,\overline\otimes\,\sB(\KK)$ be a strongly measurable unitary path on $[0,T]$ with $W_0=I$. Define the evolution, omitting a common phase, by
+\begin{equation}\label{eq:drive}
+ \UU_L(t)=W_t V_L(t),\qquad
+ V_L(t)=I+ib\int_0^t W_s^* L W_s V_L(s)\,\dd s .
+\end{equation}
+The integral is strong on vectors. For an integrable bounded self-adjoint control $K(t)$ with $\dot W_t=-iK(t)W_t$, the full generator is $H+K(t)$ after restoring $e^{-ibt}$. Equation~\eqref{eq:drive} also defines the operation for paths with jumps. Interior values on a null set are immaterial. The endpoint $W_T$ is part of the prescription. Memory, including intermediate records, is retained until the end.
+
+For an incident vector $\psi$ let $\KK_\psi$ be the closed support of its reduced apparatus state. Say that the path is \emph{independent of the field on the input support} if there are isometries $U_t:\KK_\psi\to\KK$ such that
+\begin{equation}\label{eq:indep}
+ W_t(x\otimes e)=x\otimes U_t e
+ \quad(x\in\HH,\ e\in\KK_\psi)
+\end{equation}
+for almost all $t$ and at both endpoints. The isometries may vary in time.
+
+\begin{theorem}\label{th:drive}
+Let $\dim\KK<\infty$ and $\psi\in\DD_\infty$. Then $\UU_L(T)\psi$ is regular if and only if~\eqref{eq:indep} holds. When it holds, the operation on $\HH\otimes\KK_\psi$ is $e^{ibTL}\otimes U_T$. Otherwise
+\begin{equation}\label{eq:firstgrowth}
+ \lim_{X\to\infty}
+ \frac{\log\inner{\UU_L(T)\psi}{G_X\UU_L(T)\psi}}{\log X}=1.
+\end{equation}
+For a regular product input the result continues to hold unless the largest available order of a finite field moment is an attained positive integer.
+\end{theorem}
+
+The exception to the hypotheses matters. At an attained first moment, two timed local unitaries can return a specially prepared state exactly~\cite{Cylinder}. Theorem~\ref{th:drive} concerns the joint output. A projection onto a particular memory state can suppress a large tail.
+
+We will also prove the result for separable memory under an explicit condition on the late part of the path. A nonvacuum product input with the stated moment qualification permits arbitrary separable memory even without this condition.
+
+\subsection{Interaction in auxiliary energy}
+Now let $D$ be a self-adjoint operator bounded below on $\HH\otimes\KK$. Write $\alpha_s(B)=e^{isD}(B\otimes I)e^{-isD}$ on field operators. Require
+\begin{equation}\label{eq:short}
+ \alpha_s(B)=\beta_s(B)\otimes I
+ \qquad (B\in\EO,\ |s|<3d).
+\end{equation}
+For example $D=\xH+I\otimes S_0+V$ with $S_0$ bounded below and $V$ a bounded self-adjoint element of $\sM\,\overline\otimes\,\sB(\KK)$ satisfies this condition. In the interaction picture for the additive part, each translate of $V$ in the short interval commutes with the exterior by the localization assumption. Equivalently one can differentiate the propagation of the free exterior observable between the two evolutions in the weak Duhamel formula.
+
+Use the static operation
+\begin{equation}\label{eq:static}
+ \UU_D=\exp(i\tau e^{-D/b}),\qquad \tau=bT .
+\end{equation}
+Here too the common phase has been removed. This prescription posits a particular way of including apparatus energy in the reduction. It is not derived from a stress tensor of a material device.
+
+\begin{theorem}\label{th:static}
+Let $\KK$ be separable. Take a product input $\chi\otimes\eta$ with $\chi\in\DD$ and a nonzero component of $\chi$ off the vacuum. If $\UU_D(\chi\otimes\eta)$ is regular for one $T>0$, there is a closed memory space $K_0\ni\eta$ such that $\HH\otimes K_0$ reduces $D$ and
+\begin{equation}\label{eq:bare}
+ D\big|_{\HH\otimes K_0}=H_0\otimes I+I\otimes S_0
+\end{equation}
+for some self-adjoint $S_0$ bounded below. Conversely this form preserves the entire field energy law on that space at every time. If the output is irregular,~\eqref{eq:firstgrowth} holds with $\UU_D$ in place of $\UU_L(T)$.
+\end{theorem}
+
+There is no attained-order exception in Theorem~\ref{th:static}. Its nonvacuum hypothesis cannot be dropped. Section~\ref{sec:quench} gives the general criterion, including correlated inputs. Even with~\eqref{eq:bare}, conversion to physical energy couples the two systems. This will give a nontrivial measurement in Section~\ref{sec:instrument}.

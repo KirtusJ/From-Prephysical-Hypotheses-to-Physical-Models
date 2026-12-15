@@ -1,0 +1,66 @@
+\section{Optimal binary discrimination at fixed cost}\label{sec:clock}
+
+Take equal prior probabilities for two labels separated by $\delta>0$ and set $\theta=|\tau|\delta$. A label means the conditional operation~\eqref{eq:signal}. Except at the vacuum, sharp labels are limits of narrow spectral packets. We treat intervals next.
+
+Use $D_{\rm tr}(\rho,\rho')=\frac12\norm{\rho-\rho'}_1$. The optimum success probability is $(1+D_{\rm tr})/2$, by the positive and negative spectral parts of the state difference~\cite{Chefles}. For unit vectors with overlap $m$, diagonalizing on their span gives $D_{\rm tr}=\sqrt{1-|m|^2}$. We may optimize over pure preparations. A mixed state can be purified with the same energy law by tensoring the generator with the identity and only gains possible readouts. Equivalently, the optimum is found by minimizing
+\begin{equation}\label{eq:character}
+ \left|\int e^{iz(x)}\,\dd\mu(x)\right|,\qquad
+ z(x)=\theta(1-e^{-x}),\qquad
+ \int x\,\dd\mu(x)\le E,\quad x\ge0 ,
+\end{equation}
+where $\mu$ is the probability law of $X_{\rm a}$. The removed phase and the choice of sign do not affect the modulus.
+
+This is related to the arbitrary-fidelity Margolus--Levitin bound~\cite{HS,Chau}. That problem constrains the mean energy of the generator of the relative phase. In~\eqref{eq:character} the corresponding mean is proportional to $\int (1-e^{-x})\dd\mu$, while the cost is the mean of $x$. The logarithmic cost as a function of the phase changes the optimizer.
+
+\begin{theorem}\label{th:clock}
+Let $D_*$ be the largest trace distance in~\eqref{eq:character}. If $E=0$ or $\theta=0$ then $D_*=0$. For $E,\theta>0$ perfect discrimination is possible precisely when
+\begin{equation}\label{eq:perfect}
+ \theta(1-e^{-2E})\ge\pi .
+\end{equation}
+Otherwise there is a unique $x_*>2E$ with $z_*=z(x_*)<\pi$ satisfying
+\begin{equation}\label{eq:root}
+ \frac{x_*-2E}{x_*-E}=x_*(\theta-z_*)\cot(z_*/2).
+\end{equation}
+With $p=E/x_*$ the answer is
+\begin{equation}\label{eq:bias}
+ D_*=2\sqrt{p(1-p)}\sin(z_*/2).
+\end{equation}
+The unique optimizing spectral law in this latter case has probabilities $1-p,p$ at $0,x_*$.
+\end{theorem}
+
+\begin{proof}
+The zero cases are immediate. Under~\eqref{eq:perfect} put half the mass at zero and half at $x_\pi=-\log(1-\pi/\theta)$. This gives cancellation at cost $x_\pi/2\le E$.
+
+Below this threshold the left side of~\eqref{eq:root} increases strictly from zero. The right side factors as
+\[
+ \frac{2x}{e^x-1}\,\frac{z}{2}\cot(z/2),
+\]
+positive and strictly decreasing for $0<z<\pi$. It tends to zero at the upper endpoint, whether $z$ reaches $\pi$ or $x$ tends to infinity. Hence the solution exists and is unique.
+
+For a global bound write $r e^{i\phi}=1-p+p e^{iz_*}$ with $r>0$ and $0<\phi<z_*$. Set $\lambda=(\theta-z_*)\sin(z_*-\phi)>0$ and
+\[
+ g(u)=\cos(u-\phi)-\lambda\log(1-u/\theta),
+             \qquad 0\le u<\theta.
+\]
+Equation~\eqref{eq:root} gives $g(0)=g(z_*)$. Indeed
+\begin{align*}
+ r\big(\cos\phi-\cos(z_*-\phi)\big)&=(1-2p)(1-\cos z_*),\\
+ r\lambda x_*&=x_*(\theta-z_*)(1-p)\sin z_* .
+\end{align*}
+Also $g'(z_*)=0$. The function increases up to $\phi$. On the first interval of positive sine its derivative has the sign of
+$\lambda-(\theta-u)\sin(u-\phi)$. The product subtracted here is strictly log concave, so there are at most two zeros. Since $g$ initially increases and returns to the same value at $z_*$, its derivative must be negative somewhere before $z_*$. Thus $z_*$ is the second zero and a minimum. If $u>\phi+\pi$ is allowed, $g(u)>g(\phi+\pi)$ because the cosine at the latter point is $-1$ and its cost is lower. The only global minima are $0,z_*$.
+
+Taking a real part and applying the mean constraint now gives
+\[
+ \left|\int e^{iz(x)}\dd\mu(x)\right|
+ \ge\int\cos(z(x)-\phi)\dd\mu(x)
+ \ge g(0)-\lambda E=r .
+\]
+Equality requires both contact points with the prescribed probabilities. The two-dimensional pure state realizes this law. Computing $1-r^2$ proves~\eqref{eq:bias}. Its strict inequality from one proves necessity in~\eqref{eq:perfect}.
+\end{proof}
+
+If $E>0$ the minimum time for perfect separation of two exact labels is
+\[
+ T_*=\frac{\pi}{b\,\delta(1-e^{-2E})}.
+\]
+For labels $X^{-1/2}$ and $\kappa X^{-1/2}$ at fixed $\kappa>1$ this grows as $\sqrt X$ once both labels are available. This tests two stipulated alternatives. It does not recover the full mean of $G_X$ in an unknown state.

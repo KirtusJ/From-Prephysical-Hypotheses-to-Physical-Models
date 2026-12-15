@@ -1,0 +1,62 @@
+\section{An estimate from exterior time translations}\label{sec:tools}
+
+We recall the logarithmic estimate of~\cite{Cylinder} with the variants used below. Its relation to uniqueness results for Fourier gaps~\cite{Gap} is through the negative logarithm of a bounded analytic function.
+
+\begin{lemma}\label{lem:tails}
+Let $w$ be a vector in the joint space. Suppose there is a bounded continuous scalar function $h$ vanishing near zero, nonzero somewhere on $(0,\infty)$, of the form
+\[
+ h(s)=a(s)-\inner{y}{\beta_s(B)w}.
+\]
+Here $y$ has bounded $H_0$ spectral support and $B$ is bounded. Suppose $a$ continues to a bounded holomorphic function on some horizontal strip $0<\Imag s<c$ with the stated boundary values. For any $0<l<r$,
+\begin{equation}\label{eq:window}
+ \norm{\Id_{(l x,r x)}(H_0)w}\ \ge\ \exp[-o(x)]
+ \qquad(x\longrightarrow\infty).
+\end{equation}
+The convention is that for each $\epsilon>0$ the lower bound $e^{-\epsilon x}$ holds eventually. In particular $w\notin\DD$ and its clipped mean has logarithmic exponent one.
+\end{lemma}
+
+\begin{proof}
+Consider $F(z)=\int_0^\infty e^{(iz-1)s}h(s)\,\dd s$. It is bounded and analytic for $\Imag z>0$, continuous at the boundary and nonzero as a function by Fourier uniqueness. Jensen's formula on the disk, after mapping an interior nonzero point to the center and using Fatou's lemma, gives
+\[
+ \int_{\RR}\log^+(1/|F(x)|)\frac{\dd x}{1+x^2}<\infty .
+\]
+At $x>0$ replace the positive half-line indicator by
+$\Theta_x(s)=\sqrt{x/\pi}\int_0^\infty e^{-x(s-u)^2}\dd u$ and integrate over the line. The error is $O(e^{-c_1x})$ by the gap near zero. On moving to height $v$, the smoothing factor is bounded by $e^{xv^2}\Theta_x(s)$ in modulus, and $\int_{\RR}e^{-s}\Theta_x(s)\dd s=e^{1/(4x)}$.
+
+Fix $0<\rho<1$. Split $w$ at the two energies $(1\pm\rho)x$. For $a$ and the low part, move up by $0<v<\min(c,\rho)$. The net bound is $O(\exp[x(v^2-\rho v)])$. For the high part move down by $v$, obtaining the same estimate with an extra constant from the energy cutoff of $y$. Indeed the left vector supplies at most $e^{vE_y}$ and the right supplies $e^{-v(1+\rho)x}$. The contour ends vanish by the Gaussian and the exponential weight. The middle part stays on the real line. Thus
+\[
+ |F(x)|\le C\left(e^{-c_2 x}+
+    \norm{\Id_{((1-\rho)x,(1+\rho)x)}(H_0)w}\right).
+\]
+Take $l<l'<r'<r$ and $\rho$ so small that for $u\in[l'x,r'x]$ the middle window at $u$ lies in $(lx,rx)$. If~\eqref{eq:window} failed, the logarithmic integral on those intervals would stay bounded away from zero along an unbounded sequence.
+
+For the clipped mean use a window above $(b/2)\log X$, where $G_X=X$. This bounds the mean below by $X^{1-o(1)}$, while it is at most $X\norm w^2$.
+\end{proof}
+
+\subsection{Centering with a memory}
+Write $A[v,u]=(\langle v|\otimes I)A(|u\rangle\otimes I)$ for field matrix elements of a joint operator. Denote by $\CE(A)=A[\Omega,\Omega]$ the vacuum matrix element. A local $A\in\sM\,\overline\otimes\,\sB(\KK)$ is centered if $\CE(A)=0$. We call
+\begin{equation}\label{eq:sum}
+ v=\int A_j\zeta_j\,\dd\nu(j),\qquad
+ \int\norm{A_j}\,\norm{L^{-p}\zeta_j}\,\dd\nu(j)<\infty
+\end{equation}
+a centered sum if $p>0$ and all $A_j$ are centered. We use positive measures, strongly measurable vectors and operators measurable on vectors. Scalars of either sign or phase may be absorbed in the vectors.
+
+\begin{lemma}\label{lem:slice}
+If $v$ in~\eqref{eq:sum} is regular, then $v=0$ and
+\[
+ \int (I\otimes A_j[z,u])\zeta_j\,\dd\nu(j)=0
+ \qquad(u,z\in\HH).
+\]
+If $v\ne0$,~\eqref{eq:window} holds for $v+\zeta$ for every $\zeta\in\DD$.
+\end{lemma}
+\begin{proof}
+Set $w=v+\zeta$. In Lemma~\ref{lem:tails} test
+\[
+ h(s)=\Big\langle y,\ \beta_s(B)\zeta+
+ \int A_j\beta_s(B)\zeta_j\,\dd\nu(j)-\beta_s(B)w\Big\rangle,
+ \qquad B\in\EO .
+\]
+The first two terms have the required continuation by the exponential norms, with height strictly inside their common bound. Commutation gives the gap. If every such test vanishes at positive times, replace $\beta_s(B)$ by arbitrary bounded field $X$. This follows from the density in Section~\ref{sec:framework} and normality of the pairings. For example, the integral pairings have trace-class representatives obtained by integrating partial traces of rank-one operators with integrable trace norms.
+
+With $X=|\Omega\rangle\langle x|$, the vacuum compression on the left gives $(\langle x|\otimes I)v=0$. Now $X=|u\rangle\langle x|$ and left compression by $\langle z|$ give all the slices, since $x$ is arbitrary. Otherwise Lemma~\ref{lem:tails} applies. This proves both conclusions.
+\end{proof}

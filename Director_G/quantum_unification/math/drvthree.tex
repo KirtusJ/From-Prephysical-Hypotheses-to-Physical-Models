@@ -1,0 +1,67 @@
+\section{Minimum dimension for a strict improvement}\label{sec:three}
+
+Consider the symmetric intervals of Section~\ref{sec:bands} with $w_-=w_+=w>0$. Use the same $k_0$ and $d_0$, and put $t_0=k_0\delta/2\in(0,\pi/2)$. The upper bound $d_0$ for two levels was independent of the energy budget. We now give a strict improvement with three levels and locate the time at which the improvement can first occur when the energy budget is sufficient.
+
+\begin{theorem}\label{th:three}
+If $|\tau|\le k_0$, two levels suffice for the optimum at every finite budget. For $|\tau|>k_0$ and
+\[
+ E\ge-\tfrac12\log(1-k_0/|\tau|)
+\]
+the largest two-level guaranteed bias is $d_0$, and a three-level law achieves strictly more.
+\end{theorem}
+\begin{proof}
+In the first regime, with positive budget and duration, $z_*<\theta\le k_0\delta<\pi$. The width condition~\eqref{eq:band} follows from $k\le k_0$. Zero cost or duration is immediate. In the second regime a balanced pair with phase difference $k_0$ achieves $d_0$ at the displayed cost. The preceding two-level upper bound proves optimality in that class.
+
+Use the angular variable $t=k_0|y-m|$, so $t_0\le t\le \pi-t_0$. For $0<h<1/2$ choose the three phase frequencies
+\[
+ 0,\quad k_h/2,\quad k_h,\qquad k_h=k_0(1+\gamma h).
+\]
+The controller costs are $-\log(1-\omega/|\tau|)$ at frequency $\omega$. Use probabilities $(1-h)/2,h,(1-h)/2$ for the moment. The phase origin can be shifted to $m$ by the choice of the effect. For definiteness, take the state amplitudes as the positive square roots multiplied by $e^{i\omega(y-m)}$, using the conjugate readout for the other sign convention. The signed observable is $-i$ times the real skew matrix whose entries above the diagonal are
+\[
+ A_{12}=A_{23}=\sqrt h,\qquad A_{13}=\sqrt{1-2h}.
+\]
+The eigenvalues of the observable are $0,1,-1$ by its characteristic polynomial, so $(I\pm(-iA))/2$ give a binary measurement. On either side the correctly signed expectation is
+\begin{align}
+ f_h(t)={}&(1-h)\sqrt{1-2h}\sin((1+\gamma h)t)\notag\\
+ &+2\sqrt{2}\,h\sqrt{1-h}\sin((1+\gamma h)t/2).\label{eq:three}
+\end{align}
+
+At $h=0$ the two endpoint values are $d_0$. Their derivatives with respect to $h$ are the endpoint values of
+\[
+ -2\sin t+\gamma t\cos t+2\sqrt2\sin(t/2).
+\]
+Choose $\gamma$ to make these equal, namely
+\[
+ \gamma=\frac{2\sqrt2\big(\cos(t_0/2)-\sin(t_0/2)\big)}{\pi\cos t_0}.
+\]
+Their common derivative, computed by averaging with weights $1-u,u$ for $u=t_0/\pi$, is
+\[
+ -2d_0+2\sqrt2\big((1-u)\sin(t_0/2)+u\cos(t_0/2)\big)>0.
+\]
+Indeed the strict inequality reduces to
+\[
+ \frac{u}{\sin(\pi u/2)}+
+ \frac{1-u}{\sin(\pi(1-u)/2)}>\sqrt2 .
+\]
+The function $v\mapsto v/\sin(\pi v/2)$ is strictly convex on $(0,1)$. With $x=\pi v/2$, the sign of the second derivative is that of $x(1+\cos^2 x)-2\sin x\cos x$. This expression vanishes at zero and has derivative $3\sin^2x-2x\sin x\cos x>0$ by $\sin x>x\cos x$. Apply strict midpoint convexity since $u\ne1/2$.
+
+For sufficiently small $h$, the minimum is still at an endpoint. The derivatives in $t$ keep the original signs in neighborhoods of both endpoints, and on the remaining compact interval $\sin t$ has strict slack. The frequency condition $k_h<|\tau|$ holds for such $h$. If the cost constraint binds at $h=0$, shift probability $C h$ from the last to the first level. The unshifted mean cost is differentiable at zero and the extreme cost difference has a strictly positive limit, so one fixed finite $C$ suffices. The two extreme amplitudes enter~\eqref{eq:three} by their product and their sum. At equal endpoint weights these have zero first variation under the opposite shifts. The resulting change in $f_h$ and its $t$ derivative is $O(h^2)$ uniformly. The strict first-order improvement survives.
+\end{proof}
+
+This result concerns the minimum number of levels needed to improve on two in the stated regime. It gives neither the optimum among three-level laws nor a classification at every intermediate cost.
+
+\subsection{An explicit alternative for wider intervals}
+A different choice gives a closed expression without a small parameter when $w>\delta$ and $|\tau|>3k_0$. Let $s=\sin t_0$, $c=\cos(2t_0)>0$ and
+\[
+ \rho=\frac{1-s}{2(1+sc)}.
+\]
+Take frequencies $0,k_0,3k_0$ with probabilities $1/2,(1-\rho)/2,\rho/2$. This requires
+\[
+ E\ge-\tfrac12\big[(1-\rho)\log(1-k_0/|\tau|)+\rho\log(1-3k_0/|\tau|)\big].
+\]
+Use the same convention for the signed observable, with upper entries $\sqrt{1-\rho},\sqrt\rho,0$ in row order. Its norm is one. On either interval the correctly signed expectation equals
+\[
+ (1-\rho)\sin t+\rho\sin(3t)
+   =(1+2\rho)v-4\rho v^3,\qquad v=\sin t\in[s,1].
+\]
+The polynomial is concave on this interval and the two endpoint values coincide. Its guaranteed bias is $s(1+c)/(1+sc)>s$. This construction uses a larger frequency range than the perturbation in Theorem~\ref{th:three}.

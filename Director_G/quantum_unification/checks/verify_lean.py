@@ -208,7 +208,15 @@ modules={
 'CylReturn':'left right negative spectral restored detuned loss',
 'CylTuning':'crossing uniqueness reflection measured identify',
 'CylRange':'contour jet energy logarithm scale squeeze',
-'CylModes':'resolvent truncation cover subsequence'}
+'CylModes':'resolvent truncation cover subsequence',
+'DriveFrame':'fromLower toLower rightColumn leftRow generator transport reduced check',
+'DriveChain':'right_stable matrix_products kernel_value first_support gap',
+'DriveIntegral':'pairing exact_pair test_bound scale isolate',
+'DriveDamping':'cancel control weighted strip orthogonal bare',
+'DriveShift':'forward_closed shift_cancel backward_closed all_times restricted',
+'DriveDual':'ratio contact bias value supporting budget_tight lossless',
+'DriveThree':'derivative deriv_pos convex_gap balance average strict_improvement',
+'DriveInterval':'width lobe pair vote better vote_mono phase_cost exponential'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

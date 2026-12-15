@@ -190,3 +190,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q16.A · 15 December 2026 UTC
 
 **Retain the conditional domain obstruction and its exception.** In the [specified cylindrical reduction](Cylinder.md), the physical energy saturates while a chosen asymptotic metric coefficient has no finite positive moments in a broad class of states. The result changes with the incident state, conditioning, limiting topology and detector range. The [calibrated return](math/cylreturn.tex) prevents extending the obstruction to all positive input moments. Bounded energy is insufficient as a criterion of metric regularity. The Hamiltonian, symmetry reduction, quantization and localization net are input assumptions. No physical gate is closed by this calculation.
+
+### Q16.B · 15 December 2026 UTC
+
+**Keep the two prescriptions distinct.** In the [cylindrical theory](Drives.md), the proposed apparatus energy can enter either before or after the nonlinear conversion to physical time. The two choices give different answers under the same metric regularity test. The [static restriction](math/drvquench.tex) follows already from one qualifying product return. A [vacuum-only test](math/drvexample.tex) is insufficient. The resulting total-energy clock needs a phase reference and cannot distinguish fields with the same total-energy distribution. A physical choice between the prescriptions needs a model of the apparatus.

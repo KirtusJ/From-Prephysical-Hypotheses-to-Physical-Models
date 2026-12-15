@@ -1,0 +1,40 @@
+\clearpage
+\section{Numerical comparisons}\label{sec:data}
+
+\subsection{Two labels}
+The table gives the larger energy $x$ in units of $b$, the probability $p$ of that energy, optimal bias $D_*$, success probability and maximum width on each side in units of the nearest gap. In the perfect regime we list the first antipodal choice of Theorem~\ref{th:clock}. It may leave some of the budget unused.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$E$ & $\theta$ & $x$ & $p$ & $D_*$ & Success & $w_{\max}/\delta$\\
+\midrule
+1/32&1&1.228936&0.025428&0.109053&0.554526&3.441065\\
+1/32&3&0.830721&0.037618&0.284986&0.642493&0.855861\\
+1/32&5&0.531054&0.058845&0.403514&0.701757&0.524989\\
+1/32&9&0.295645&0.105701&0.561710&0.780855&0.363812\\
+1/8&1&1.355044&0.092248&0.209842&0.604921&3.233587\\
+1/8&3&0.942209&0.132667&0.537843&0.768921&0.716059\\
+1/8&5&0.615837&0.202976&0.734099&0.867050&0.366470\\
+1/8&9&0.361646&0.345641&0.931204&0.965602&0.150243\\
+1/2&1&1.877624&0.266294&0.363318&0.681659&2.708877\\
+1/2&3&1.437052&0.347934&0.867002&0.933501&0.373603\\
+1/2&5&0.989718&0.500000&1.000000&1.000000&0.000000\\
+1/2&9&0.429347&0.500000&1.000000&1.000000&0.000000\\
+2&1&4.253657&0.470184&0.472335&0.736168&2.186885\\
+2&3&4.042368&0.494760&0.995232&0.997616&0.065911\\
+2&5&0.989718&0.500000&1.000000&1.000000&0.000000\\
+2&9&0.429347&0.500000&1.000000&1.000000&0.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The host computation used Arb interval arithmetic~\cite{Arb} with a 292-bit working precision. For the subcritical rows the signs of
+\[
+ (x-2E)\sin(z/2)-x(x-E)(\theta-z)\cos(z/2)
+\]
+bracket the root. The upper trial point was $30$ for $\theta<\pi$ and $x_\pi$ otherwise. After 148 bisections both endpoints were included in the interval evaluation. The perfect rows used the analytic formula. Printed decimal rounding was checked for each enclosure.
+
+A separate signed fixed-point calculation with 45 fractional bits in PCP-OS searched directly for a maximum of the squared bias over this family of two-level preparations. It used ternary search on the subcritical first lobe and bisection for the antipodal phase when available. The two computations agreed on $x,p$ to three decimal places and on the squared bias to eight. The guest check of~\eqref{eq:osc} integrated the linear system at sixteen settings by fourth-order Runge--Kutta with 4096 steps per period. Both real components agreed to six places, including the removable limits. The integrations provide numerical comparisons without a certified discretization error.

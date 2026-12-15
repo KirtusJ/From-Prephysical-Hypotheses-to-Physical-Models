@@ -1,0 +1,32 @@
+\section{Propagation of exterior identities}\label{sec:static}
+
+We turn to the static prescription~\eqref{eq:static}. The gap in~\eqref{eq:short} is an equality of field observables for short times. We need a condition under which it gives identities at arbitrary times on a subspace. The argument uses the positive-energy continuation familiar from the Reeh--Schlieder property and the timelike tube theorem~\cite{Analytic,Tube}. The translated exterior that enters the proof is the one specified in Section~\ref{sec:framework}.
+
+\begin{lemma}\label{lem:mixed}
+Let $D_j$ be two self-adjoint generators bounded below, possibly on different Hilbert spaces, and $B_j$ representations of the same exterior observables. Set
+$B_j(s)=e^{isD_j}B_j e^{-isD_j}$.
+Suppose a bounded map $R$ from the first space to the second satisfies
+\[
+ R B_1(s)=B_2(s)R
+\]
+for all exterior letters in a common open interval of $s$. If $u\in\AD(D_1)$ and $Ru\in\AD(D_2)$ then
+\[
+ R B_1(s)=B_2(s)R
+\]
+for all real $s$ on the closed cyclic subspace of $u$ under all exterior translates of the first system.
+\end{lemma}
+
+\begin{proof}
+For a list of $n$ letters compare the two ordered products on $u$ with $R$ outside the product on the first side and acting on $u$ on the second. Equality holds initially in an open box in $\RR^n$. Use variables
+\[
+ z_1=s_1,\qquad z_j=s_j-s_{j-1}\quad(2\le j\le n).
+\]
+In these variables either product has the form
+\[
+ e^{iz_1D}B^{(1)}e^{iz_2D}B^{(2)}\cdots
+              e^{iz_n D}B^{(n)}e^{-i(\sum z_j)D}u'
+\]
+up to a bounded left factor. With the other variables real, each variable separately continues to a strip of positive imaginary parts. The left exponentials use the lower bound and the last factor uses $u'\in\AD(D)$. The transformed open box contains a smaller product of intervals. Pair with any test vector and use one-variable boundary uniqueness on each interval in turn. This gives equality for every real list, without restrictions on order. Apply this to a word and to the same word with one additional letter at the left. Density in the cyclic subspace gives the result.
+\end{proof}
+
+When the first generator is $\xH$, this cyclic space is $\HH\otimes\KK_u$. Indeed the field translates generate the full bounded algebra, and rank-one maps give the partial inner products. With free generators on both sides, a map intertwining all these translates on that space has the form $I\otimes R_0$ there. The proof also shows that acting on an analytic vector, exterior words with times in any open interval have the same closed linear span as words with unrestricted times. Pair with a vector annihilating the restricted words to see this.

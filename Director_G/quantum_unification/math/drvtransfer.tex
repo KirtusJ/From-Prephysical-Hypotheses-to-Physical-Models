@@ -1,0 +1,64 @@
+\section{Replacement of the free spectral factor}\label{sec:transfer}
+
+Make $m$ copies of the field space and let each local operator act diagonally on the copies, keeping a common memory. In~\eqref{eq:drive} replace $ibL$ by an arbitrary bounded operator $Y$ on $\HH^{\oplus m}$ tensored with the memory identity. Denote the resulting evolution by $\mathcal V_Y$. It need not be unitary. This replacement is a test of coefficient identities, with no interpretation as an available operation.
+
+\begin{prop}\label{prop:transfer}
+Assume the output in Proposition~\ref{prop:first} is regular and the input satisfies Lemma~\ref{lem:extract}. Let $\lambda$ be as in~\eqref{eq:point}, $e\in K_\lambda$ and $\nu=b\lambda$. For any $Y$, column $q$ and bounded row $P$ on the field copies satisfying
+\[
+ Yq=i\nu q,\qquad PY=0 ,
+\]
+we have
+\begin{equation}\label{eq:transfer}
+ (P\otimes I)\mathcal V_Y(T)(q\otimes e)=0 .
+\end{equation}
+For a nonvacuum product input in the lemma one may set $e=\eta$ and vary $\nu$ over the positive axis.
+\end{prop}
+
+\begin{proof}
+Make the same expansion with $L$ replaced by $Y/(ib)$. Powers at the extreme left are killed by $P$ and the terms with no letters vanish since $Pq=0$. In the remaining patterns the terminal powers give $\lambda^{k_j}$. Fixing one such pattern up to its terminal power, insert finite-rank field projections on both sides of each internal power and at the two outer ends of the string of letters. The resulting row evaluated on a field test vector is a finite sum of the identities~\eqref{eq:point}, with coefficients from field matrix multiplication. A matrix element of a diagonally repeated local letter is just a sum over the copy index of field slices of that same letter. There is no commutation of memory operators past one another.
+
+The projections can tend strongly to the identity. For fixed pattern the bounds of Section~\ref{sec:series} give dominated convergence, including the sum over the terminal power. Multiplication by bounded operators on the copies costs at most an exponential factor in the total degree. Thus all patterns may be summed. The larger range of $\nu$ follows from the last observation in Section~\ref{sec:extraction}.
+\end{proof}
+
+\subsection{Two copies}
+For any bounded field $A$ put
+\[
+ X_t(A)=W_t^*(A\otimes I)W_t,\qquad
+ \xi=x\otimes e,\qquad F(t)=X_t(A)\xi.
+\]
+For $r\ge0$ define
+\begin{equation}\label{eq:wr}
+ w_r=F(0)-e^{(i\nu-r)T}F(T)
+             +(i\nu-r)\int_0^T e^{(i\nu-r)t}F(t)\,\dd t .
+\end{equation}
+Use $Y=R\diag(i\nu,0)R^{-1}$ with
+$R=\left(\begin{smallmatrix}I&0\\ A&I\end{smallmatrix}\right)$, $q=R(x,0)^{\mathsf T}$ and $P$ the bottom row of $R^{-1}$. In the $W$ frame the coefficient is conjugated by the same triangular matrix with $A$ replaced by $X_t(A)$. The first component is $e^{i\nu t}\xi$. The second starts at $F(0)$ and has derivative $i\nu e^{i\nu t} F(t)$. Undoing the triangular matrix at $T$ in~\eqref{eq:transfer} gives
+\begin{equation}\label{eq:zero}
+ w_0=0 .
+\end{equation}
+
+Extend $F$ by its initial and final values to the two exterior half-lines. Then $w_r$ is minus the transform of its distributional derivative $\dd F$ against $e^{(i\nu-r)t}$. This specifies also how the endpoints enter in the absence of continuity. When $\nu$ varies on an interval,~\eqref{eq:zero} implies $\dd F=0$ by analytic continuation and uniqueness of the Fourier transform. A function with this derivative is constant almost everywhere, and the extension fixes both endpoint values.
+
+\subsection{Three copies}
+For fixed $\nu>0$ choose a unitary $B$ on the field space, $C_t=X_t(B)$, and
+\[
+ R=\begin{pmatrix}I&0&0\\ A&I&0\\0&B&I\end{pmatrix},
+ \quad Y=R\diag(i\nu,r,0)R^{-1},\qquad r>1.
+\]
+Again use the first column of $R$ on $x$ and the bottom row of $R^{-1}$. The frame equation for the second and third components $q_2,q_3$ now reads
+\begin{align*}
+ q_2'&=r q_2+(i\nu-r)e^{i\nu t}F(t), &q_2(0)&=F(0),\\
+ q_3'&=r C_t v(t), &q_3(0)&=0,\qquad
+ v(t)=q_2(t)-e^{i\nu t}F(t).
+\end{align*}
+The endpoint equation is $q_3(T)=C_T v(T)$, where $v(T)=e^{rT}w_r$. Solving for $q_2$ backwards from $T$ gives
+\[
+ v(t)-e^{rt}w_r=e^{r(t-T)+i\nu T}F(T)-e^{i\nu t}F(t)
+ -(i\nu-r)\int_t^T e^{r(t-u)+i\nu u}F(u)\,\dd u .
+\]
+The right side is uniformly bounded for $r>1$. It follows that
+\begin{equation}\label{eq:tri}
+ \nrm{\left(e^{rT} C_T-r\int_0^T e^{rt}C_t\,\dd t\right)w_r}
+ \le c(1+r).
+\end{equation}
+The constant can be taken independent of $B$. Positivity will enter through the isometries $C_t$, even though $Y$ itself is not skew-adjoint.
