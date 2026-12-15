@@ -152,6 +152,7 @@ def main():
     run(['guest/check_motion.py'],'motion_guest')
     run(['guest/q17/replay.py'])
     run(['guest/q18/replay.py'])
+    run(['checks/solder_tuning.py'])
     run(['checks/gap_tables.py'])
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')

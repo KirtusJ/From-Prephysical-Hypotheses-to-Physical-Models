@@ -214,3 +214,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q18 · 15 December 2026 UTC
 
 **Reject both [explicitly stipulated candidates with givens](Soldered.md).** The first fails the representation test. Changing the signature also changes the action and gives a distinct second candidate. Its physical charged tensor field violates the stipulated universal metric cone. Restricting to positive quadratic energy or taking a very large finite mass does not resolve the contradiction. Neither candidate is proposed as a physical identification.
+
+### Q18.2 · 15 December 2026 UTC
+
+**Reject the [stipulated successor with givens](Tuning.md) under the stated linear uniqueness requirement.** At zero background tensor the added term removes a wider cone in the regular principal calculation. The same coefficient can annihilate both algebraic blocks on a smooth nonzero perturbation at a critical magnetic field. Its initial data and all jets vanish. A different theory might restrict admissible backgrounds or change the dynamical variables. Neither move is part of this candidate.

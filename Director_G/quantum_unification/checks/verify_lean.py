@@ -251,7 +251,8 @@ modules={
 'OpticalMoment':'weightedPair termBound tailPower fluctuation',
 'SolderCone':'auxiliary gap cone parallel neutral radiusRatio reducedScalar magneticFloor',
 'SolderSymbol':'invert characteristic fast transverse ordinary',
-'SolderCCR':'product squares nested obstruction'}
+'SolderCCR':'product squares nested obstruction',
+'SolderTuning':'radical nullRadical cost common critical squareTerm'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

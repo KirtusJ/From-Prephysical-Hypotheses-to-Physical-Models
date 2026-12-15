@@ -163,3 +163,7 @@ At P12, [finite variance](math/radialenergy.tex) is a stronger requirement than 
 ### Q18
 
 At P7, P8 and P12 the [stipulated common dynamics](Soldered.md) fails a necessary internal test. The projected curvature gives a positive charged quadratic sector with two distinct propagation cones. The [linear quantum obstruction](math/qcouplealgebra.tex) survives taking invariant quadratic observables. At P11 there is no laboratory identification. The given dimension, families, quantum algebra and probability rule leave their respective origins open.
+
+### Q18.2
+
+At P7 and P12, the [modified interaction](Tuning.md) separates two tests. Exclusion of non-null characteristic covectors in the constrained tensor equations at invertible $L$ is insufficient for uniqueness on all allowed backgrounds. The counterexample concerns the linearized equations with the originally stipulated gauge transformations. The physical gates remain open.
