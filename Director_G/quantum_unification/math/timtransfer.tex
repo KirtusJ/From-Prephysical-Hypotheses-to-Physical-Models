@@ -1,0 +1,45 @@
+\subsection{Overlap of the groups}
+Although the lengths $m_i-i$ can be large, the weighted sum satisfies
+\begin{equation}\label{eq:count}
+ \sum_{i=0}^{N-1}\frac{I(S;Y_{m_i}\mid Y_i)}{u_i}
+ \le\frac4c I(S;Y) .
+\end{equation}
+Indeed, expand each numerator as the sum of increments
+\[
+ I(S;Y_{j+1})-I(S;Y_j),\qquad i\le j<m_i .
+\]
+These are nonnegative because the cells are nested. Fix any $j$ occurring in the sum and let $h$ be the smallest contributing $i$. It has weight $1/u_h\le1/c$. Each other contributing $i$ satisfies $h<i\le j<m_h$. Minimality in~\eqref{eq:firsthit} for the group starting at $h$ gives $4^{h-i}u_i>u_h/8$, whence
+\[
+ \sum_{i:\,i\le j<m_i}1/u_i
+ \le\frac{1+8\sum_{b=1}^\infty 4^{-b}}{u_h}
+ =\frac{11}{3u_h}\le \frac4c .
+\]
+The sum of all unweighted increments is at most $I(S;Y)$. This proves~\eqref{eq:count}. The choice of a separate stopping index for each group avoids a factor proportional to $\log(1/c)$.
+
+\subsection{Integration over scales}
+For each $i$ integrate~\eqref{eq:rootlocal} over $[a^2/3,4a^2/3]$. These intervals are disjoint up to endpoints and cover $[t_-,t_+]=[4^{-(N-1)}/3,4/3]$. Each interval has length $a^2$ and on it $a^2\le3t$. By~\eqref{eq:count},
+\[
+ \frac18\int_{t_-}^{t_+}J(t)\,\dd t
+ \le\frac1{16}\int_{t_-}^{t_+}tB(t)\,\dd t+\frac{8}{c}I(S;Y).
+\]
+The derivative identity~\eqref{eq:heatid} gives
+\[
+ \int_{t_-}^{t_+}tB(t)\,\dd t
+ =t_-J(t_-)-t_+J(t_+)+\int_{t_-}^{t_+}J(t)\,\dd t
+ \le 1+\int_{t_-}^{t_+}J(t)\,\dd t .
+\]
+Hence
+\[
+ h(t_+)-h(t_-)=\tfrac12\int_{t_-}^{t_+} J(t)\,\dd t
+ \le\tfrac12+\frac{64}{c}I(S;Y).
+\]
+At each endpoint the differential entropy is $\frac12\log(2\pi e t)$ plus the mutual information between $X$ and the noisy observation, which lies in $[0,\HHs(X)]$. Since $t_+/t_-=4^N$, the difference is at least $N\log2-\HHs(X)$. This proves Lemma~\ref{lem:heat}.\hfill$\square$
+
+\subsection{Role of the variance assumption}
+The proof required conditional spread on a sequence of nested cells. Large total variance alone cannot suffice. For example take $Y$ uniform on $\{0,2^N\}$ and $X$ constant. Then $I(S;Y)=\log 2$ and $\HHs(X)=0$, independently of $N$. All the conditional variances in the lemma vanish.
+
+The dependence on $c$ in~\eqref{eq:heat} is necessary up to a constant factor. Take $0<c\le1/16$ and $X=0$. With probability $p=16c$, draw $Y$ uniformly on the $2^N$ consecutive multiples of $2^{-N}$ in $[0,1)$. Otherwise put $Y=0$. Conditional on drawing from the grid and on $Y_i$, the variance is
+\[
+ 4^{-i}(1-4^{-(N-i)})/12\ge4^{-i}/16\qquad(i<N).
+\]
+Conditioning on the component can only reduce the expected conditional variance, so the hypothesis holds. Here $I(S;Y)=\HHs(Y)\le\log 2+pN\log 2$. Sending $N$ to infinity shows that a coefficient smaller than $1/(16c)$ cannot work with a loss bounded in $N$.

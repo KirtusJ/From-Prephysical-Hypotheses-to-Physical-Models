@@ -391,3 +391,17 @@ The clearest mathematical result to retain is the pair of distinct analytic matt
 **Computations.** Two matching 31-page builds, 98 [guest rows](guest/check_drives.py), 112 rejected table changes and 387 plot coordinates. A fresh rebuild through Q16.A matched 1,148 selected Lean declarations in 200 files. Eight further files compiled with 50 selected declarations. The receipt now covers 1,198 selections. It does not cover the complete analytic proofs.
 
 **Physics.** The phase reference and boundary time are external resources. Within the stipulated reduction the static readout can distinguish some total-energy laws. The construction leaves unresolved the response of a material apparatus and a reference included in the same constrained system.
+
+## Q16.C · 15 December 2026 UTC
+
+[Dimension and energy coherence for binary decisions with a quantum clock](TimeDecision.md)
+
+**Question.** A fixed binary readout must identify the sign of a time displacement of unknown magnitude between 1 and R, with bias at least D. How many energies must the clock occupy, and what changes if its reference has to be included?
+
+**Results.** The optimal number of occupied energies has order R to the power D. The minimum asymmetry for mixed inputs has a logarithmic correction absent for pure inputs. The correction depends on the allowed dimension. With a measurement invariant under simultaneous time translation and the signal shifted alone, a product input at the optimal dimension on the signal side requires a reference of at least linear dimension in R. This follows from an explicit [entropy inequality](math/timheat.tex) for sums of independent variables and a [weighted estimate across scales](math/timtransfer.tex). A stationary pure pair admits optimal dimensions on both sides. A stationary separable pair attains both exponents with extra logarithmic factors, including the local labels that record the common choice.
+
+**Review.** Gemini and OpenAI models examined the entropy and shared-randomness arguments. An asymptotic comparison using separate lower limits can fail for alternating devices. The paper gives a pointwise bound for each device. In the separable construction the mean response outside an interval must be controlled after earlier decisions in the schedule. The [argument](math/timseparable.tex) uses independence conditional on the intervals and a separate calculation for the first pair. The remaining logarithmic factors could matter for distinguishing preparations.
+
+**Checks.** Two matching 34-page builds. The finite test uses 216-bit enclosures and a bound between samples. A PCP-OS program reported 255 groups of minima and checksums on five rounded columns. The host tested the sine reference separately. Twelve additional Lean files compiled with 78 selected declarations, bringing the record to 1,276 in 220 files. The interval arguments, entropy analysis and existence proofs have parts outside Lean.
+
+**Gravity.** If both clocks receive exactly the same unknown shift, invariant readouts lose the signal. A physical application therefore needs an account of how a reference and a measured clock couple differently and how their readings can be compared.

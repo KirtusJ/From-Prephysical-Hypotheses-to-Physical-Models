@@ -216,7 +216,19 @@ modules={
 'DriveShift':'forward_closed shift_cancel backward_closed all_times restricted',
 'DriveDual':'ratio contact bias value supporting budget_tight lossless',
 'DriveThree':'derivative deriv_pos convex_gap balance average strict_improvement',
-'DriveInterval':'width lobe pair vote better vote_mono phase_cost exponential'}
+'DriveInterval':'width lobe pair vote better vote_mono phase_cost exponential',
+'TimingSchur':'entry row columns block_bound cross',
+'TimingModes':'prefix_sum row_prefix root_ne_one eigen_product eigen distinct_cancel',
+'TimingRank':'chord scalar_tail tail small_term small_sum rank_estimate',
+'TimingFlow':'root_identity root_bound fourth_bound pair_lower via_mixture absorption time_interval boundary integrated',
+'TimingOverlap':'quarter_sum geometric from_first overlap count',
+'TimingInterpolation':'subtract_quad subtract_linear adjusted_concave interpolation cell first_cell',
+'TimingWindows':'combine desired preemption covered inactive mixture early net',
+'TimingGibbs':'log_term binary compare weight deficit slack second_moment',
+'TimingSine':'product step_difference telescope sum_cos overlap normalization',
+'TimingProfile':'rate cumulative endpoint height averaged slope_gain margin',
+'TimingSector':'same_label relative both transfer matching compression commutation',
+'TimingLocal':'band outside interval phase term squares'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

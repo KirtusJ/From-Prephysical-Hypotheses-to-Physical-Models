@@ -1,0 +1,32 @@
+\section{Dimension and coherence bounds}\label{sec:bounds}
+
+Let $d_*(R,D)$ be the least dimension for which~\eqref{eq:promise} holds. Write $\qmin_d(R,D)$ for the infimum of $\AAc_H(\rho)$ among admissible clocks of dimension at most $d$. A subscript $\infty$ means the infimum over all finite sizes. Use $\qmin^{\rm pure}_\infty$ when a pure preparation is required. These definitions permit an arbitrary finite bandwidth for each device.
+
+\begin{theorem}\label{th:dim}
+For fixed $0<D<1$ as $R\to\infty$,
+\[
+ d_*(R,D)=\Theta_D(R^D),\qquad
+ \qmin^{\rm pure}_\infty(R,D)=D\log R+O_D(1).
+\]
+The dimension lower bound also holds for the number of distinct occupied energies. The upper bounds hold simultaneously with a pure preparation, a fixed readout for each $R$, and bandwidth bounded independently of $R$.
+\end{theorem}
+
+\begin{theorem}\label{th:mixed}
+Put $L=\log R$. For fixed $0<D<1$,
+\begin{equation}\label{eq:unlim}
+ \qmin_\infty(R,D)=D L-(1-D+o(1))\log L .
+\end{equation}
+More generally let $d=d(R)$ and put
+\[
+ M=\min\{L,\log d-DL\}.
+\]
+If $M\to\infty$ then
+\begin{equation}\label{eq:cost}
+ \qmin_d(R,D)=D L-(1-D+o(1))\log M .
+\end{equation}
+If $d\ge d_*(R,D)$ and $\log d-DL$ stays bounded above, then $\qmin_d(R,D)=D L+O(1)$.
+\end{theorem}
+
+For instance, a guaranteed $75\%$ correct decision requires dimension of order $\sqrt R$. With a dimension limit proportional to $R$ the optimal entropy falls below $\frac12\log R$ by $(\frac12+o(1))\log\log R$. With a feasible limit proportional to $\sqrt R$, the saving is bounded.
+
+The upper bound in~\eqref{eq:cost} has the following precise meaning. For each fixed $q$ with $D<q<1$ we construct devices with cost at most $D L-(1-q)\log M+O_{D,q}(1)$ and bandwidth bounded in terms of $D,q$. The limiting coefficient follows by letting $q$ decrease to $D$ after taking the asymptotic bound. We do not assert a bandwidth bound uniform in this second limit.

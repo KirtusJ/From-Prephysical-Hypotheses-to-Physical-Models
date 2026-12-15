@@ -143,3 +143,7 @@ At P7 and P8, a [single reduced physical Hamiltonian](math/cylmodel.tex) couples
 ### Q16.B
 
 At P10 and P11, [regular joint output](Drives.md) constrains the entire measurement path for a local drive on the vacuum with finite memory. Including a static apparatus inside the energy conversion instead permits a [total-energy measurement](math/drvinstrument.tex). The [duration bound](math/drvuniform.tex) includes preparation energy but leaves the time and phase standards external. The construction does not yet realize this operation with a gravitationally coupled reference and a specified observer. P12 remains open.
+
+### Q16.C
+
+At P6 and P8 the [product preparation bound](math/timproduct.tex) quantifies the price of an independent phase reference. At P10 and P11 a [stationary separable construction](math/timseparable.tex) shows why local dimension exponents do not establish entanglement. The [field application](math/timranges.tex) still assumes the readout and a duration given in boundary time. A common unknown shift gives no signal to a readout invariant under that shift. Deriving a usable relative operation inside the same gravitational model remains open.

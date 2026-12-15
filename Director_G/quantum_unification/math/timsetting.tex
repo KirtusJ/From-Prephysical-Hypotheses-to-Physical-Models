@@ -1,0 +1,23 @@
+\section{Clock and decision rule}\label{sec:setting}
+
+Let $H$ be a Hermitian matrix on a complex space of dimension $d$ and put $U_t=e^{-itH}$. The units of time are fixed by the smallest permitted magnitude, and $\hbar=1$. Let $\rho$ be a state and let $B$ be a Hermitian contraction. The effects for the two answers are $(I+B)/2$ and $(I-B)/2$. Set
+\[
+ b(t)=\tr B U_t\rho U_t^*,\qquad f(t)=\tfrac12\big(b(t)-b(-t)\big).
+\]
+For $R\ge2$ and $0<D<1$, call the clock admissible if
+\begin{equation}\label{eq:promise}
+ b(t)\ge D,\qquad b(-t)\le-D\qquad (1\le t\le R).
+\end{equation}
+Its worst conditional success probability is at least $(1+D)/2$. In particular $f(t)\ge D$ on $[1,R]$. We need only this consequence for the lower bounds. The constructions give odd $b$. There is no prior on $t$ and no rejection outcome.
+
+The preparation, generator and effects are chosen before the unknown time is specified. A stored control register used by the clock counts toward $d$. Its energy may be degenerate. In particular, a classical label that specifies a different generator on each trial is outside this fixed-device model unless incorporated into the system. A scalar shift of $H$ has no effect. The bandwidth is $\max\spec H-\min\spec H$, where $\spec H$ denotes the set of eigenvalues of $H$.
+
+\subsection{Energy coherence}
+For the distinct spectral projections $P_j$ of $H$ define
+\begin{equation}\label{eq:pinch}
+ \Delta_H(\rho)=\sum_j P_j\rho P_j=\sigma,\qquad
+ \AAc_H(\rho)=S(\sigma)-S(\rho)=\DI(\rho\Vert\sigma).
+\end{equation}
+Here $S(\rho)=-\tr\rho\log\rho$ and $\DI(\rho\Vert\sigma)=\tr\rho(\log\rho-\log\sigma)$ on the support of $\rho$. All logarithms are natural. The support of $\sigma$ contains that of $\rho$. It reduces $H$, so we may restrict to it, compressing $B$ and leaving all readings unchanged. The identity in~\eqref{eq:pinch} follows by taking the trace against the block diagonal $\log\sigma$.
+
+This cost measures coherence between distinct energies. It ignores coherence within an eigenspace. For a pure state it is the Shannon entropy of the energy law. For a mixed state it need not be. We count neither the mean energy nor a separate reference in~\eqref{eq:pinch}. We discuss these distinctions in Sections~\ref{sec:ranges} and~\ref{sec:reference}.

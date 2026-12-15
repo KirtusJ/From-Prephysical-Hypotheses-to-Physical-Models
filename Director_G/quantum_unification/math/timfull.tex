@@ -1,0 +1,20 @@
+\section{Completion of the dimension and entropy proofs}\label{sec:full}
+
+\subsection{Pure preparations}
+At $q=1$ we have $h(L)=D L+O_D(1)$. The selected spectrum has $d\le C_D R^D$ distinct energies and the preparation is uniform and pure. Its energy coherence is $\log d$. Proposition~\ref{pr:dim} and~\eqref{eq:purecost} give the two lower bounds. This proves Theorem~\ref{th:dim}.
+
+\subsection{Mixed preparations}
+Let the allowed dimension be $d_{\rm max}$ and let $M=\min\{L,\log d_{\rm max}-D L\}$ tend to infinity. In the unrestricted case set $M=L$. For fixed $D<q<1$ the chosen device has
+\[
+ \log d=D L+\frac{D(1-q)}{1+q}M+O_{D,q}(1).
+\]
+The coefficient multiplying $M$ is strictly less than one. Thus $d\le d_{\rm max}$ eventually under the dimension constraint. By Lemma~\ref{lem:noise} its cost is at most $D L-(1-q)\log M+O_{D,q}(1)$. For the infimum of the cost this gives
+\[
+ \liminf_{R\to\infty}\frac{D L-\qmin_{d_{\rm max}}(R,D)}{\log M}\ge1-q .
+\]
+Take $q$ down to $D$ and combine with Section~\ref{sec:lower}. This proves Theorem~\ref{th:mixed}, including~\eqref{eq:unlim}.
+
+\subsection{Dependence on the design parameters}
+The order of choices in the proof is significant. After fixing $D,q,a$ choose $\beta$ sufficiently small and $K,J$ sufficiently large for Lemma~\ref{lem:angle}. Choose $\lambda$ in Lemma~\ref{lem:mean} and enlarge $K$ if needed, keeping $M\ge K/a$. Choose the constants for the polynomial and the net, then take $C_2$ large. The constants in the asymptotic estimates need not be economical for a particular finite $R$. The existence argument does not give the smallest possible size at any specified $R$.
+
+At fixed $D$ the same dimension and entropy rates hold if one requires the frequencies to lie on a grid of step $c/R$ for a sufficiently small constant $c$, allowed to depend on $q$ in the mixed construction. To see this, every gap in~\eqref{eq:inc} is at least $e^{-J}/R$ after rescaling. Choose $c<e^{-J}/2$ and round to the nearest grid points. Distinct energies remain distinct and the cost is unchanged. The change of any reading is at most $ct/R$ at positive $t$, by the norm bound on the two unitaries. This fits inside half the margin in~\eqref{eq:extra} for small enough $c$. The total number of grid positions available is then $O(R)$, while the construction occupies only the selected positions.

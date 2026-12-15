@@ -1,0 +1,38 @@
+\section{The angle of the characteristic function}\label{sec:angle}
+
+For a constant $J>1$, the common law of the increments $X_j$ is specified by
+\begin{equation}\label{eq:inc}
+ \Prb\{\log X_j\in \dd y\}
+    =Z_0^{-1} e^{-h(y)}\Id_{[-J,L+J]}(y)\,\dd y .
+\end{equation}
+The normalization $Z_0$ is bounded above and below by positive constants depending only on $D,p_+,J$. Its lower bound can be made arbitrarily large by increasing $J$, using the negative part of the interval. Set $\ell(s)=e^{-h(s)}/Z_0$.
+
+\begin{lemma}\label{lem:angle}
+For all $0\le s\le L$, the constants can be chosen so that
+\begin{align}
+ 1-|z(s)|\asymp |1-z(s)|\asymp\ell(s),\qquad
+ |G(z(s))-p(s)|\le E(s)/8 .\label{eq:angle}
+\end{align}
+The comparison constants in the first assertion can depend on $D,p_+$ alone.
+\end{lemma}
+\begin{proof}
+For $0<p<1$ the identity needed to determine the angle is
+\[
+ \int_{\RR}(1-e^{i e^u}) e^{-pu}\,\dd u
+ =\int_0^\infty (1-e^{ix})x^{-1-p}\,\dd x
+ =\frac{\Gamma(1-p)}{p}e^{-i\pi p/2}.
+\]
+For the last equality replace $-i$ by a positive real parameter in $1-e^{-zx}$ and integrate by parts. Extend the formula by holomorphy to $\Real z>0$ and let $z$ tend to $-i$ from that half-plane. The integrable majorant is a constant times $\min(1,x)x^{-1-p}$ near this limit.
+
+In~\eqref{eq:inc} substitute $y=s+u$. Then $(1-z(s))/\ell(s)$ is the same integral in $u$, on $[-J-s,L+J-s]$, except that the exponential factor is $e^{h(s)-h(s+u)}$. The mean value inequality for the exponential bounds the difference of the factors by the right side of~\eqref{eq:taylor} times the larger factor. After multiplication by $|1-e^{ie^u}|$, either factor is bounded by $2 e^{-\kappa |u|}$. For $u\ge0$ this uses the lower slope bound, and for $u<0$ the upper slope bound and $|1-e^{ie^u}|\le e^u$. The error over the integration interval is at most $C(\beta+1/K)E(s)$. The two omitted tails together cost at most
+\[
+ C e^{-\kappa J}\big(e^{-\kappa s}+e^{-\kappa(L-s)}\big)
+ \le C e^{-\kappa J}E(s)/a.
+\]
+
+The model integral has magnitude and real part bounded below on $[D,p_+]$. Its argument is $-\pi p/2$. Choose $\beta$ small, $K$ large and $J$ large so the two error bounds give the claimed accuracy in the argument and preserve half the lower bound on the real part. Increase $J$ if needed so that $\ell$ is uniformly small. Then
+\[
+ 1-|z|^2=2\Real(1-z)-|1-z|^2\asymp\ell.
+\]
+All the estimates hold for any subsequent increase of $K$ when $M\ge K/a$.
+\end{proof}

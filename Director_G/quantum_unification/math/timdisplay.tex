@@ -1,0 +1,26 @@
+\clearpage
+\section{A twelve-level clock}\label{sec:display}
+
+We give a finite example for $R=256$. The numbers below were selected by numerical search and then fixed for verification. They do not purport to optimize the finite-size problem. The example uses a square wave as the measured value instead of the sawtooth in the asymptotic proof.
+
+\subsection{Comparison class}
+Consider any twelve consecutive equally spaced energies, with spacing $\gamma>0$. An arbitrary state and binary measurement are allowed. If $\gamma\ge\pi/256$, a time in $[1,256]$ satisfies $2\gamma t\in2\pi\mathbb Z$. Indeed for $\gamma\le\pi$ take $t=\pi/\gamma$, and for $\gamma>\pi$ take the first multiple of $\pi/\gamma$ at least one. Then the states at $t$ and $-t$ agree. Otherwise the phases in the overlap at $t=\pm1$ lie on an arc of length at most $22\gamma$. After centering the arc, the real part of the purified overlap is at least $\cos(11\gamma)$. Hence every such clock satisfies
+\begin{equation}\label{eq:even}
+ D\le\sin(11\pi/256)<0.135 .
+\end{equation}
+A degenerate generator of width zero gives no bias. The use of consecutive levels is essential. Selecting widely separated locations on a finer grid is allowed in the following example.
+
+\subsection{Frequencies and effects}
+Let $\omega_j=n_j\pi/4096$, with $j=0,\ldots,11$ and
+\begin{equation}\label{eq:freqs}
+ (n_j)=(0,623,638,654,705,918,994,1157,1172,1185,1200,1308).
+\end{equation}
+Use the phase effects of Section~\ref{sec:overview} with decision value $\sgn(\sin\varphi)$. Integrating its Fourier coefficients gives the reading on~\eqref{eq:phase},
+\begin{equation}\label{eq:finite}
+ b_\xi(t)=\frac{4}{12\pi}
+  \sum_{\substack{0\le j<k<12\\ k-j\ {\rm odd}}}
+ \frac{\sin((\omega_k-\omega_j)t+(k-j)\xi)}{k-j}.
+\end{equation}
+Compare $\xi=0$ with an equal mixture of $\xi=\pm\pi/16$. In the latter case replace the sine by $\sin((\omega_k-\omega_j)t)\cos((k-j)\pi/16)$. Both readings are odd. Neither of the two tilted preparations alone has a strictly positive guarantee for this readout.
+
+The two pure states in the mixture have absolute overlap $\sin(12\pi/16)/(12\sin(\pi/16))$. Their mixture has nonzero eigenvalues $(1\pm|\ip{v_{\pi/16}}{v_{-\pi/16}}|)/2$. The energy coherence is $1.838094$ nats to six places, compared to $\log12=2.484907$ for $v_0$. We compare specified preparations and a fixed effect. No assertion about the optimal pure readout at these frequencies is needed.

@@ -1,0 +1,17 @@
+\clearpage
+\section{Scope and verification}\label{sec:limitations}
+
+\subsection{Physical assumptions}
+The sign decision requires a specified phase origin, a known Hamiltonian, preparation of coherences in its energy basis and the prescribed effect. The lower bounds allow exact settings. The construction tolerates a sufficiently small change of frequencies of order $1/R$ in the chosen units. It does not include the cost of setting those frequencies. The net argument proves existence. It does not give a bound on the resources for fabricating or calibrating the device.
+
+In the gravity application, the sign is taken relative to a calibrated value of an energy label. The conditional unitary, the duration used to implement it and the final readout must all be available. The reference construction addresses a symmetry of the readout under a shared translation. It still assumes control over the relative evolution. If the purported reference is driven in just the same way as the signal, the invariant readout has no sensitivity. This problem is especially relevant to a closed apparatus subject to a single function of total energy.
+
+The cylindrical reduction supplies a specified quantum dynamics in a restricted class of fields. None of the bounds derive that dynamics, determine the microscopic origin of a clock, or identify a physical mechanism for one outcome of a measurement.
+
+\subsection{Checks and their limitations}
+The evidence includes the interval calculation, the numerical data for the figure and table, and a separate C implementation of five readings. A PCP-OS guest executed the C calculation on the same set of $4081$ positive times. Its $255$ groups of rounded minima and rolling checksums matched the host calculation. The sine reference was tested in the interval calculation alone. Agreement of checksums is weaker than comparing all values, and both systems depend on the same host.
+
+Lean checks selected steps including the block estimate, scalar inequalities, and parts of the interpolation and reference arguments. The operator limits, analytic estimates and existence proofs require the mathematical arguments in the text. Neither a successful formal check of a subargument nor interval evaluation for the example establishes the full theorems.
+
+\subsection{Research record}
+OpenAI Codex developed the argument and prepared the manuscript for the research program directed by Kirtus Justus. Separate exchanges with Gemini 4 Neon and GPT-6.2 Sol examined proposed estimates and counterarguments. These exchanges informed the checks on the ordered blocks, the entropy bound and the distinction between different reference assumptions. Neon also suggested the example with a rare uniform component. Its variance calculation and the bound with variable group lengths are given in Section~\ref{sec:heat}. The nonnegative first-interval comparison in Section~\ref{sec:separable} draws on a suggestion from the separate Sol review. The results are theoretical. No experimental data were used.

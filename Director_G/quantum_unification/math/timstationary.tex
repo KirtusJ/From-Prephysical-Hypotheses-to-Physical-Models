@@ -1,0 +1,38 @@
+\section{Stationary pairs and an unknown relative shift}\label{sec:stationary}
+
+A correlated preparation can have stationary marginals and still encode a relative displacement. This distinction is familiar in the study of synchronism and internal reference frames~\cite{JB,Shared,Internal}. We give the corresponding minimum correlation costs for the present binary decision.
+
+Let $H_A,H_B$ be finite Hamiltonians, with identities on the other side implicit. Use a joint state $\zeta$ and a binary measurement which both commute with $H_A+H_B$. The unknown evolution is $e^{-itH_A}$ on $A$ alone. Write
+\[
+ I(A:B)_\zeta=S(\zeta_A)+S(\zeta_B)-S(\zeta),\qquad
+ \zeta'=\Delta_{H_A}(\zeta).
+\]
+Here the pinching acts on the joint space. Since the marginals commute with their own Hamiltonians, $\zeta'$ has the same marginals as $\zeta$. Moreover $\Delta_{H_A}(\zeta)=\Delta_{H_B}(\zeta)$, since a surviving matrix entry has equal total energies, and equality of either local energy then implies the other. Consequently
+\begin{equation}\label{eq:relative}
+ I(A:B)_\zeta-I(A:B)_{\zeta'}=\AAc_{H_A}(\zeta)=\AAc_{H_B}(\zeta).
+\end{equation}
+
+\begin{theorem}\label{th:relative}
+With arbitrary finite local dimensions, the infimum of $I(A:B)$ under~\eqref{eq:promise} and joint stationarity is
+\[
+ DL-(1-D+o(1))\log L .
+\]
+The same asymptotic value holds if the joint state must be separable. If instead it must be pure, the infimum is $2D L+O_D(1)$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{th:mixed} to the joint state and generator $H_A$, using~\eqref{eq:relative} and nonnegativity of mutual information. For the upper bound take the product construction of Proposition~\ref{pr:ref} and pinch the input in total energy. This leaves all readings unchanged because the measurement commutes with total energy and so does the unknown evolution. The pinching is a limit of averages of common translations, hence the new state is separable and stationary. Its further pinching in $H_A$ is the product of the locally pinched states. By~\eqref{eq:relative} its mutual information is the asymmetry of the joint state under $H_A$. Relative entropy data processing for the total pinching, which commutes with the local pinching, bounds this by the original signal asymmetry. The construction of Section~\ref{sec:full} gives the claimed upper value.
+
+For a stationary pure state the vector lies in one total energy eigenspace. Its local energy probabilities have entropy $S_{\rm en}$, equal to the asymmetry of the pure joint state under $H_A$. Thus $S_{\rm en}\ge D L-O(1)$ by~\eqref{eq:purecost}. The reduced state of $A$ is block diagonal in local energy and its entropy is at least $S_{\rm en}$. Purity gives $I(A:B)=2S(\zeta_A)$. Conversely encode the pure clock with distinct energies $\omega_j\in[0,W_0]$ by the isometry
+\[
+ |j\rangle\longmapsto |j\rangle_A |j\rangle_B,\qquad
+ H_A(j)=\omega_j,\quad H_B(j)=W_0-\omega_j .
+\]
+The image has a common total energy. Transport the signal effect to this image and extend it by a fair decision on the complement. The response is identical and the uniform input has reduced entropy $\log d=D L+O(1)$.
+\end{proof}
+
+In both constructions neither marginal changes with the unknown time. The relative operation is crucial. No sign decision would be possible under evolution of the pair by a function of total energy alone.
+
+\subsection{Comparison at fixed success probability}
+Consider again a target success of $75\%$, so $D=1/2$. The pure stationary construction uses order $\sqrt R$ levels on each side. The two local energy values are exactly anticorrelated, preserving coherence between the alternatives inside a single total energy sector. If the same vector is replaced by the mixture with its off-diagonal terms deleted in the displayed basis, both marginals remain unchanged. Every reading is now constant, since this mixture commutes with $H_A$.
+
+Under independent preparation with the same success target, a signal using order $\sqrt R$ levels requires order $R$ levels in the reference at optimum. Sharing a random common time origin through total pinching can make such a device stationary and separable without changing its readings. It does not decrease the number of occupied levels. The theorem on mutual information permits arbitrary finite local sizes. The next construction instead constrains both dimensions.

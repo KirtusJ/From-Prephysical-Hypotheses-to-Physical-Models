@@ -1,0 +1,32 @@
+\section{Phase mixing and its entropy cost}\label{sec:noise}
+
+For $q=1$ let $\xi=0$ identically. For $D<q<1$ put $b_0=\lambda/Z_0$, with a small fixed $\lambda>0$ chosen below. Define an even angle law $\nu$ as follows.
+\begin{itemize}
+ \item With probability $1-q$, draw $v$ uniformly from $[h_0,h_0+V]$ and set $\xi=\pm b_0 e^{-v}$ with equal probabilities.
+ \item With probability $q$, use a uniform angle on $[-b_0 e^{-h(L)},b_0 e^{-h(L)}]$.
+\end{itemize}
+The outer and inner densities meet only at their boundaries. Choose $b_0<1$. Let $\rho$ be the average of the phase states~\eqref{eq:phase} under this law. All $d$ energies are distinct because the increments are positive, so $\Delta_H(\rho)=I/d$.
+
+\begin{lemma}\label{lem:noise}
+For the mixed preparation,
+\begin{equation}\label{eq:noise}
+ \AAc_H(\rho)\le D L-(1-q)\log M+O_{D,q}(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The uniform distribution $u$ on the whole circle prepares $I/d$. Relative entropy cannot increase under preparation, hence
+\[
+ \AAc_H(\rho)\le \DI(\nu\Vert u).
+\]
+One may apply finite-alphabet data processing to a refining partition, replacing each angle by the midpoint of its cell. The classical divergence of the cell probabilities is bounded by the integral divergence by convexity. The prepared states converge in trace norm and the reference tends to a full-rank state.
+
+The density on the outer region is $(1-q)/(2V|\xi|)$. The inner density is $q e^{h(L)}/(2 b_0)$. Thus the upper bound is exactly
+\begin{align*}
+ &(1-q)\left(h_0+\frac V2+\log\frac{\pi(1-q)}{V b_0}\right)
+      +q\left(h(L)+\log\frac{\pi q}{b_0}\right)\\
+ &\hspace{24pt}=h_0+\frac{1+q}{2}V-(1-q)\log V+O_{D,q}(1).
+\end{align*}
+Use~\eqref{eq:averageheight} and $V\asymp M$. The constants are independent of $d$ and of the selected frequencies.
+\end{proof}
+
+The calculation discards the value of the offset. Retaining an accessible label that allows the readout to undo the shift would describe a different state and a different resource accounting.

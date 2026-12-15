@@ -1,0 +1,40 @@
+\section{Energy spread and independent references}\label{sec:spread}
+
+We now prove that the larger reference is necessary when the signal has nearly minimum dimension. Both systems are finite. We impose neither a bandwidth bound nor a common spacing for the lower bound. The initial state must be a product and the measurement must commute with total energy as in Section~\ref{sec:reference}. Write $X,Y$ for independent random variables distributed according to the local energy laws, and $S=X+Y$. We use $\HHs$ for discrete entropy in nats, $I$ for mutual information, and $Y_i=\lfloor 2^i Y\rfloor$. The statements below apply without change to degenerate spectra.
+
+\begin{lemma}\label{lem:product}
+For a constant $C$ independent of the device,
+\begin{equation}\label{eq:pair}
+ \HHs(X\mid S)=\HHs(Y\mid S)\ge D\log R-C .
+\end{equation}
+For integers $i\ge0$, $k\ge1$ with $2^{i+k}\le R$,
+\begin{equation}\label{eq:local}
+ \HHs(Y_{i+k}\mid Y_i)\ge D k\log 2-C .
+\end{equation}
+The last assertion also holds for $X$.
+\end{lemma}
+\begin{proof}
+Purify each system separately using an additional space of zero energy. Extend the effect by identities. Pinching in total energy leaves all readings unchanged. The resulting ensemble is pure conditional on $S$ and the energy law of $A$ in each member is the law of $X$ conditional on $S$. Apply the proof of~\eqref{eq:purecost} to the ensemble. The integrated lower bound uses only the average reading, and the upper bound on the transform is the average energy entropy plus $C_0$. This gives~\eqref{eq:pair}, since $X$ and $Y$ determine one another at fixed $S$.
+
+For~\eqref{eq:local} use the individual device on the reference, with the sign reversed, from Section~\ref{sec:reference}. Purify it and apply~\eqref{eq:order} on the interval of times $[2^i,2^{i+k}]$ with frequencies multiplied by $2^i$, range $2^k$ and $r=1$. Write $C',F'$ for the coarse and fine cell indices of $Y$ in this construction. At each partition, decompose the pure input into its normalized projections on the coarse cells with their probabilities. This leaves the expectation of $T$ unchanged. Lemma~\ref{lem:rank} at rank one applied within each such cell gives
+\[
+ \cp\tr\rho T\le\HHs(F'\mid C')+C_0.
+\]
+Each coarse intersection meets at most two dyadic cells of width $2^{-i}$. Each dyadic cell of width $2^{-i-k}$ meets at most three fine intersections. The chain rule therefore gives
+\[
+ \HHs(F'\mid C')\le \log 2+\HHs(Y_{i+k}\mid Y_i)+\log 3 .
+\]
+Average and apply~\eqref{eq:order}. The same reasoning applies to the signal.
+\end{proof}
+
+\subsection{A consequence for conditional variance}
+Choose $k=k(D)$ large enough that $C+\log 6\le Dk\log 2/2$. In each coarse dyadic cell consider the fine labels within distance $2^{-i-k}$ of the conditional mean, including any label whose cell meets that interval. There are at most three. The probability of a label outside the list is at most
+\[
+ 4^{i+k}\Ex\var(Y\mid Y_i)
+\]
+by the second moment bound. Record whether the label belongs to the list, then use at most $\log 3$ nats on the list or $k\log 2$ nats off it. Equation~\eqref{eq:local} gives
+\begin{equation}\label{eq:variance}
+ \Ex\var(Y\mid Y_i)\ge c\,4^{-i},\qquad
+ c=\tfrac12 D\,4^{-k},\qquad 0\le i\le\lfloor\log_2 R\rfloor-k .
+\end{equation}
+The constant here can be small. What matters is that it is positive at fixed $D$ and the same bound holds on every indicated scale.

@@ -1,0 +1,34 @@
+\section{Mean response at each time}\label{sec:mean}
+
+We next justify why the density of offsets was chosen in terms of $h$. Define
+\[
+ \overline G(s)=\int G(z(s)e^{i\xi})\,\dd\nu(\xi).
+\]
+
+\begin{lemma}\label{lem:mean}
+With the preceding choices and $\lambda$ sufficiently small, followed if necessary by an increase of $K$,
+\begin{equation}\label{eq:mean}
+ \overline G(s)\ge D+E(s)/2\qquad (0\le s\le L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the pure case this is~\eqref{eq:angle} and~\eqref{eq:rate}. In the mixed case write $z=z(s)$ and $\ell=\ell(s)$. By~\eqref{eq:arg} and $1-|z|\gtrsim\ell$,
+\[
+ |G(ze^{i\xi})-G(z)|\le C|\xi|/\ell .
+\]
+Consequently the inner part, after normalization to mass one, has mean within $C\lambda e^{h(s)-h(L)}\le C\lambda e^{-D(L-s)}$ of $G(z)$. Choose $\lambda$ small enough that this costs at most $E(s)/8$.
+
+Let $g_s(v)$ denote the average of $G(ze^{i\xi})$ for the two signs with $|\xi|=b_0 e^{-v}$. We claim
+\begin{equation}\label{eq:cut}
+ \big|g_s(v)-\Id_{\{v\ge h(s)\}}G(z)\big|\le C_\lambda e^{-|v-h(s)|}.
+\end{equation}
+For $v\ge h(s)$ apply the last derivative bound. For $v<h(s)$, use $G(e^{i|\xi|})+G(e^{-i|\xi|})=0$ as a boundary identity. When $|1-z|\le|1-e^{i\xi}|/2$, the change of argument on moving from $1-e^{i\xi}$ to $1-ze^{i\xi}$ costs at most $2|1-z|/|1-e^{i\xi}|$. Since $|\xi|\le1$, this is $O(\ell/|\xi|)$. The same estimate holds for the other sign. When the condition fails, $\ell/|\xi|$ is bounded below and $|G|\le1$ suffices. This proves~\eqref{eq:cut}.
+
+Integrating the exponential error over the outer interval and dividing by $V$ costs at most
+\[
+ \frac{C_\lambda}{M}\,e^{-D(s_0-s)_+}.
+\]
+Take $K$ large enough for this to be at most $E(s)/8$, using $\beta<D$. The fraction of the outer interval above $h(s)$, multiplied by $1-q$ and added to the inner mass $q$, is precisely $m(s)$. The bound~\eqref{eq:angle} and~\eqref{eq:rate} now give the result. All constants in the error estimates used to choose $\lambda$ and $K$ are uniform under the slope restrictions already imposed.
+\end{proof}
+
+Thus a larger slope on the final part of the range compensates for the offsets that obscure the phase at small times. The average so far concerns an infinite Fourier series. The next two steps prove a uniform guarantee on one finite device.

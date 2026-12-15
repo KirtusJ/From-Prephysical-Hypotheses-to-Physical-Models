@@ -1,0 +1,44 @@
+\section{A distribution across energy scales}\label{sec:profile}
+
+Fix $D<q\le1$. Use $q=1$ for the pure case. In the mixed case choose any scale length $M\le L$ tending to infinity. In the pure case take $M=L$. Put $s_0=L-M$. Constants may depend on $D,q$ but will be independent of $L,M$ for all sufficiently large $M$. Write $a\lesssim b$ for $a\le Cb$ with a constant of that kind and $a\asymp b$ for the two inequalities. We indicate below where uniformity in the auxiliary constants is needed.
+
+\subsection{The slope}
+Choose $a>0$ small enough that $p_+=(D+3a)/q<1$. Use positive constants $\beta,K$ with $\beta$ small and $K$ large. Set
+\begin{equation}\label{eq:margin}
+ E(s)=a(e^{-\beta s}+e^{-\beta(L-s)})+
+       \frac{K}{M}e^{-\beta(s_0-s)_+}.
+\end{equation}
+We take $K\ge1$ and $M\ge K/a$. The slope on the first part of the interval is $h'(s)=D+E(s)$, with $h(0)=0$. Define
+\[
+ h_0=h(s_0),\quad
+ V=\frac{2}{1+q}\int_{s_0}^L(D+E(s))\,\dd s,\qquad
+ F(v)=1-\frac{(1-q)v}{V}\quad(0\le v\le V).
+\]
+For $s\in[s_0,L]$ determine $h$ by
+\begin{equation}\label{eq:profile}
+ \int_0^{h(s)-h_0} F(v)\,\dd v
+   =\int_{s_0}^s(D+E(y))\,\dd y .
+\end{equation}
+The left side increases strictly to $(1+q)V/2$, so the definition is unique and $h(L)=h_0+V$. Put $m(s)=1$ before $s_0$ and $m(s)=F(h(s)-h_0)$ thereafter. Then
+\begin{equation}\label{eq:rate}
+ h'(s)m(s)=D+E(s),\qquad D\le h'(s)\le p_+<1 .
+\end{equation}
+The positive margin has bounded integral, since the two end terms together integrate to at most $2a/\beta$ and the third to at most $K(1+1/(\beta M))$. In particular,
+\begin{align}
+ h_0+(1+q)V/2 &= D L+O(1),\label{eq:averageheight}\\
+ h(L) &= D L+D\frac{1-q}{1+q}M+O(1).\label{eq:height}
+\end{align}
+
+\subsection{Variation of the slope}
+Extend $h$ affinely on each exterior half-line using its endpoint slope. Write $p=h'$ and $\kappa=\min\{D,1-p_+\}>0$. The function $p$ is continuous and piecewise differentiable. On the interior pieces, $|E'|\le\beta E$. On the second piece the derivative of $m$ has magnitude at most $(1-q)p_+/V$. Since $V\ge D M$ and $E\ge K/M$ on that piece, we have
+\[
+ |p'(y)|\le C(\beta+1/K) E(y)
+ \qquad (0<y<L,\ y\ne s_0)
+\]
+with $C$ independent of $\beta,K$. For $s\in[0,L]$, $E(y)\le E(s)e^{\beta |y-s|}$ on this interval. Outside it $p$ is constant on each side. Integration twice gives, for all real $u$,
+\begin{equation}\label{eq:taylor}
+ |h(s+u)-h(s)-p(s)u|
+ \le C(\beta+1/K) E(s) u^2 e^{\beta|u|}.
+\end{equation}
+
+We use this estimate for all scales, including those close to $s_0$. Take $\beta<\kappa/8$ and eventually decrease it further if needed.

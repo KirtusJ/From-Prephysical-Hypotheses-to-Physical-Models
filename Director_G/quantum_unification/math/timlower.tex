@@ -1,0 +1,31 @@
+\section{Lower bound for mixed preparations}\label{sec:lower}
+
+For any Hermitian $Y$ put $Z=\tr e^Y$. Suppose $\tr e^Y P\le K$ for $K\ge1$. Apply relative entropy data processing~\cite{Lieb} to the binary measurement $\{P,I-P\}$ on $\rho$ and $e^Y/Z$. Since the first probability on the latter state is at most $K/Z$,
+\begin{equation}\label{eq:gibbs}
+ -S(\rho)-\tr\rho Y+\log Z
+ \ge p\log Z-\log K-\log2 .
+\end{equation}
+This uses the binary entropy bound and the nonnegativity of the second cross-entropy term. The estimate includes $p=0,1$ by continuity.
+
+\subsection{Without a dimension restriction}
+Take $L\ge2$ and $s=\cp-1/L$. For $Y=X_s$, Lemma~\ref{lem:trace} gives $Z\le1/\sin(1/L)\le2L$ and $K=2/\eta$. By~\eqref{eq:gibbs},
+\[
+ \AAc_H(\rho)
+ \ge s\tr\rho T-(1-p)\log(2L)-\log(4/\eta).
+\]
+Use~\eqref{eq:coarse} and average over partitions. Multiplying the lower bound in~\eqref{eq:order} by $s/\cp$ gives $D L-O_r(1)$. Consequently
+\begin{equation}\label{eq:infLow}
+ \AAc_H(\rho)\ge D L-
+ (1-D+4r+C'_r\sqrt\eta)\log L-O_{r,\eta}(1).
+\end{equation}
+In particular the coefficient can be brought arbitrarily close to $1-D$ by fixing $r$ small and then $\eta$ sufficiently small at that $r$.
+
+\subsection{A dimension restriction}
+Set $A=\max\{1,\log d-DL\}$ and $\eps=1/A$. This time use $Y=(1+\eps)X_{\cp}$. By~\eqref{eq:Zrank}, $Z\le 2 e^{2C_0}A$. Since $X_{\cp}\le C_0 I$, functional calculus and~\eqref{eq:mass} give $K=2 e^{C_0}/\eta$. Expanding~\eqref{eq:gibbs} yields
+\begin{align*}
+ \AAc_H(\rho)\ge{}&(1+\eps)\cp\tr\rho T-\eps S(\sigma)\\
+ &-(1-p)\log(2 e^{2C_0}A)-\log(2K).
+\end{align*}
+The average of the first line is at least $D L-O_r(1)$, since $S(\sigma)\le\log d$ and $\eps(\log d-DL)\le1$. Thus we also have~\eqref{eq:infLow} with $\log A$ replacing $\log L$ in its second term. The bounds are uniform in the device.
+
+Taking the better estimate proves the lower bounds of Theorem~\ref{th:mixed}. When $M$ diverges, divide the deficit $DL-\AAc_H(\rho)$ by $\log M$, take a limit superior, then send $\eta$ to zero at fixed $r$ and finally $r$ to zero. For bounded $A$, feasibility and $\AAc_H(\rho)\le\log d$ give the matching upper bound at once.

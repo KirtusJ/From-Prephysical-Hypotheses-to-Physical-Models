@@ -1,0 +1,31 @@
+\section{A bound from the number of energies}\label{sec:sign}
+
+We first give a direct calculation with the ordered sign matrix. It isolates the leading constant without invoking an asymptotic formula for a multiplier norm.
+
+\begin{prop}\label{pr:dim}
+If a device meets~\eqref{eq:promise} with $m$ distinct occupied energies, then
+\[
+ D\log R\le\log m+C
+\]
+for an absolute constant $C$. If a classical random choice of device precedes the experiment, independently of $t$, the same proof bounds $D\log R$ by the expected logarithm of its occupied energy count plus $C$, whenever the averaged conditional probabilities meet the requirement.
+\end{prop}
+\begin{proof}
+Use $r=2$ in~\eqref{eq:order}. In bounding $\tr \rho T$ at each partition we may decompose $\rho$ into pure states. For a unit vector, group its projections by coarse cells. Within one such cell the nonzero fine projections are mutually orthogonal. Write their lengths as $a_1,\ldots,a_l$ in frequency order. Compress $B$ to their normalized vectors. This gives a contraction, so the absolute contribution is bounded by
+\[
+ \norm{D_a N_l D_a}_1,\qquad
+ D_a=\diag(a_1,\ldots,a_l),\qquad (N_l)_{jk}=i\sgn(j-k),
+\]
+where $\norm{\cdot}_1$ denotes trace norm. The common sign choice in the trace pairing is immaterial for this estimate.
+
+For $z^l=-1$ the vector with entries $z^j/\sqrt l$ for $0\le j<l$ is an eigenvector of $N_l$. Subtract successive rows and use $(1+z)/(z-1)$, or sum the geometric series. The eigenvalues are $\cot((2j+1)\pi/(2l))$, $0\le j<l$. These eigenvectors are orthonormal with constant modulus in each coordinate. The rank-one expansion therefore gives
+\[
+ \norm{D_a N_l D_a}_1\le \frac{\sum_j a_j^2}{l}\norm{N_l}_1.
+\]
+For $l=1$ the contribution is zero. Otherwise symmetry and $\cot x\le 1/x$ on $(0,\pi/2]$ imply
+\[
+ \frac{\cp}{l}\norm{N_l}_1
+  \le 2\sum_{j=0}^{\lfloor l/2\rfloor-1}\frac1{2j+1}
+  \le \log l+2 .
+\]
+For the last inequality bound all but the first term by an integral. Since $l\le m$, summing the squared lengths over all coarse cells proves the result by~\eqref{eq:order}. All estimates before averaging are linear bounds on the response. The randomized claim follows by integrating them.
+\end{proof}

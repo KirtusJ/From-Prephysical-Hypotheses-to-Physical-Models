@@ -1,0 +1,26 @@
+\section{Odd part of the measured response}\label{sec:readout}
+
+Order an orthonormal eigenbasis by the eigenvalues $\omega_j$ of $H$. Define a Hermitian matrix
+\[
+ K(t)_{jk}=i\sin\!\big(t(\omega_j-\omega_k)\big) B_{jk}.
+\]
+Then $f(t)=\tr \rho K(t)$ and $\norm{K(t)}\le1$, since $K(t)=(U_t^*BU_t-U_t B U_t^*)/2$. Throughout the article $\norm{\cdot}$ without a subscript denotes operator norm for matrices.
+
+\subsection{A positive logarithmic average}
+For $n=\lfloor R\rfloor$ and a fixed scale $r>0$, set
+\[
+ W(t)=\sinc^2(rt/(2n))-\sinc^2(rt/2),\qquad
+ \sinc x=\sin(x)/x,\qquad \sinc 0=1 .
+\]
+The integer choice of $n$ gives $W\ge0$ by $|\sin(nx)|\le n|\sin x|$. Integration with lower and upper cutoffs and a change of variable yield
+\[
+ \int_0^\infty W(t)\,\frac{\dd t}{t}=\log n.
+\]
+Indeed the two integrals cancel except on an interval of ratio $n$ near each end. The lower contribution tends to $\log n$ and the upper one tends to zero.
+
+The mass outside $[1,R]$ is bounded by a constant depending only on $r$. For $0<t<1$ use $1-\sinc^2(rt/2)\le r^2t^2/12$, by the integral representation of $\sinc$ as an average of cosines. Above $R$ use $W(t)\le4n^2/(rt)^2$. Therefore
+\begin{equation}\label{eq:average}
+ \int_0^\infty f(t) W(t)\,\frac{\dd t}{t}
+ \ge D\log R-C_r .
+\end{equation}
+For example one may use $C_r=\log 2+2(r^2/24+2/r^2)$. No condition on $f$ at very long times beyond $|f|\le1$ has entered. In particular, the estimate is uniform in the largest frequency and applies to mixtures of readings under a common bound on dimension.

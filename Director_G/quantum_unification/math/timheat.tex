@@ -1,0 +1,65 @@
+\section{An entropy inequality for independent sums}\label{sec:heat}
+
+Hochman's inverse theorem for convolution~\cite[Theorem 2.7]{Hochman} relates slow entropy growth to the structure of the summands at many scales. Here we need a finite, additive estimate for the special hypothesis~\eqref{eq:variance}. We give a direct argument using Gaussian smoothing. All variables in the lemma have finite support before smoothing.
+
+\begin{lemma}\label{lem:heat}
+Suppose $X,Y$ are independent real random variables, $S=X+Y$, and $\Ex\var(Y\mid Y_i)\ge c\,4^{-i}$ for $i=0,\ldots,N-1$, with $N\ge1$ and $c>0$. Then
+\begin{equation}\label{eq:heat}
+ \HHs(X)+\frac{64}{c} I(S;Y)\ \ge\ N\log 2-\tfrac12 .
+\end{equation}
+\end{lemma}
+
+\subsection{Identities under Gaussian smoothing}
+Let $Z$ be an independent standard normal variable. For $t>0$ write $p=p_t$ for the density of $X+\sqrt t Z$, $g=\sqrt p$ and $v=\log p$. Use primes for spatial derivatives of these functions. Define differential entropy, Fisher information and its dissipation by
+\[
+ h(t)=-\int p v,\qquad J(t)=\int p (v')^2,\qquad B(t)=\int p (v'')^2 .
+\]
+With variance $t$ as parameter, the heat identities~\cite{Ledoux} are
+\begin{equation}\label{eq:heatid}
+ h'(t)=J(t)/2,\qquad J'(t)=-B(t),\qquad tJ(t)\le1 .
+\end{equation}
+For completeness, $\partial_t p=p''/2$ and $\partial_t v=(v''+(v')^2)/2$. Integrating by parts gives the first identity. In differentiating $J$ the terms after one integration by parts are
+\[
+ J'(t)=\int p v'v'''+\int p(v')^2v''=-\int p(v'')^2 .
+\]
+These operations are justified on compact positive time intervals by Gaussian decay and polynomial bounds for the indicated derivatives of $\log p$, obtained by differentiating the finite mixture. The score $v'$ is the conditional expectation of $-Z/\sqrt t$ at the noisy observation. Its second moment is at most $1/t$.
+
+We also need a bound on a derivative of the square root. Since $\int(p(v')^3)'=0$,
+\begin{equation}\label{eq:root}
+ \norm{g'}_2^2=J/4,\qquad
+ \norm{g''}_2^2=\int p\left(\frac{v''}2+\frac{(v')^2}{4}\right)^2
+ =\frac B4-\frac1{48}\int p(v')^4\le\frac B4 .
+\end{equation}
+In this section the subscript $2$ denotes the function norm in $L^2(\RR)$.
+
+\subsection{Information about one group of digits}
+For every $j\ge0$ put $u_j=4^j\Ex\var(Y\mid Y_j)$. For $i<N$ let $m_i$ be the first index $m>i$ for which
+\begin{equation}\label{eq:firsthit}
+ 4^{i-m}u_m\le u_i/8 .
+\end{equation}
+This index exists since $u_j\le1$ at every scale and $u_i\ge c$. Thus the expected conditional variance has fallen by a factor of at least eight. Use $a=2^{-i}$, $C=Y_i$ and $F=Y_{m_i}$. Write $q_C,q_F$ for the conditional densities of $S+\sqrt t Z$ given the indicated label. Write $g_y(x)=g(x-y)$. For a displacement $u$, Plancherel's identity gives
+\begin{equation}\label{eq:translate}
+ u^2J/4-u^4B/48
+ \le\norm{g_{y+u}-g_y}_2^2\le u^2J/4 .
+\end{equation}
+Use $z^2-z^4/12\le 2-2\cos z\le z^2$ with the angular Fourier variable and~\eqref{eq:root}. The scalar inequalities follow by integrating $1-z^2/2\le\cos z\le1$ twice.
+
+Set $V_i=\Ex\norm{g_Y-\sqrt{q_C}}_2^2$. For conditionally independent draws $Y,Y'$ given $C$, the conditional mean of $g_Y$ minimizes mean squared distance in the Hilbert space. Consequently
+\begin{align}
+ V_i&\ge \tfrac12\Ex\norm{g_Y-g_{Y'}}_2^2
+ \ge u_i a^2 J/4-u_i a^4 B/48 .\label{eq:rootlower}
+\end{align}
+Indeed $\Ex(Y-Y')^2=2u_i a^2$ and $|Y-Y'|\le a$.
+
+For an upper bound, insert $\sqrt{q_F}$ between the two functions. The squared distance between square roots is convex in the second density by concavity of the square root. Conditional on $F$, the density $q_F$ is the mixture of the translates of $p$. For independent draws conditional on $F$, the mean squared displacement after averaging is $2\cdot4^{-m_i}u_{m_i}$. The upper bound in~\eqref{eq:translate} gives
+\[
+ \Ex\norm{g_Y-\sqrt{q_F}}_2^2\le 4^{-m_i}u_{m_i}J/2 .
+\]
+Also $\norm{\sqrt{q_F}-\sqrt{q_C}}_2^2\le\DI(q_F\Vert q_C)$ by $-\log x\ge 2(1-\sqrt x)$. The average divergence is $I(S+\sqrt t Z;F\mid C)$ since $C$ is a function of $F$. This is at most $I(S;F\mid C)$ by data processing. Squaring the triangle inequality and using $(x+y)^2\le2(x^2+y^2)$ gives
+\begin{equation}\label{eq:rootupper}
+ V_i\le4^{-m_i}u_{m_i}J+2I(S;F\mid C).
+\end{equation}
+Compare~\eqref{eq:rootlower} and~\eqref{eq:rootupper}. Divide by $u_i a^2$ and use~\eqref{eq:firsthit} to obtain
+\begin{equation}\label{eq:rootlocal}
+ J(t)/8\le a^2B(t)/48+\frac{2}{u_i a^2}I(S;Y_{m_i}\mid Y_i).
+\end{equation}

@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Dimension and energy coherence for binary decisions with a quantum clock},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Binary decisions with a quantum clock}
+\fancyhead[R]{\small\color{note}Q16.C}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\DI}{\mathsf D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Kop}{\mathcal K}
+\newcommand{\ssig}{\mathcal S}
+\newcommand{\cp}{c_\pi}
+\newcommand{\wgt}{\mathcal W}
+\newcommand{\Prj}{\mathsf P}
+\newcommand{\qmin}{\mathcal C}
+\newcommand{\Int}{\mathcal I}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q16.C\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{21.5}{26.0}\selectfont\bfseries\raggedright
+Dimension and energy coherence for\\
+binary decisions with a quantum clock\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent A finite quantum system evolves for an unknown signed time. One binary measurement must decide the sign for every magnitude between $1$ and $R$. We require success probability at least $(1+D)/2$, with $0<D<1$ fixed. The minimum dimension grows as $R^D$ up to constant factors. The lower bound allows arbitrary frequencies. The upper bound uses a single spectrum in a bounded interval and one fixed measurement.
+
+We also determine the first two asymptotic orders of the minimum relative entropy of time-translation asymmetry. Write $L=\log R$. A pure preparation requires $D L+O(1)$ nats at optimum. With mixed preparations the minimum is
+\[
+ D L-(1-D+o(1))\log L .
+\]
+Under a dimension bound $d$, the logarithm in this correction becomes $\log\min\{L,\log d-D L\}$ when its argument diverges. Within a constant factor of minimum dimension, mixing can save only a bounded amount.
+
+The lower bounds use ordered partitions of the spectrum, triangular matrices and a trace exponential estimate. For the construction we choose the energy gaps by a probability law with slowly varying exponent. We prove that one realization works on the full time interval. A finite example compares twelve unequally spaced energies with every twelve-level equally spaced clock. If the measurement uses an independent reference and commutes with total energy, a clock of dimension $O(R^D)$ needs a reference of dimension at least of order $R$. This is attainable. With a separable correlated state, both local dimensions can have exponent $D$. We also give an application to field energy in a cylindrical reduction of gravity.\par
+\vfill
+\noindent{\small\color{note}The clock model and principal results are in Sections~\ref{sec:setting} and~\ref{sec:bounds}. Section~\ref{sec:limitations} states the physical assumptions and the limits of verification.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+\begingroup
+\setlength{\parskip}{0pt}
+\linespread{1.0}\fontsize{10.4}{12.2}\selectfont
+\makeatletter
+\renewcommand*\l@section[2]{\vskip 6.9pt\@dottedtocline{1}{0pt}{1.92em}{\bfseries#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\input{math/timintro}
+\input{math/timsetting}
+\input{math/timbounds}
+\input{math/timreadout}
+\input{math/timfilter}
+\input{math/timsign}
+\input{math/timentropy}
+\input{math/timgibbs}
+\input{math/timlower}
+\input{math/timoverview}
+\input{math/timprofile}
+\input{math/timangle}
+\input{math/timnoise}
+\input{math/timmean}
+\input{math/timfinite}
+\input{math/timconcentration}
+\input{math/timfull}
+\input{math/timranges}
+\input{math/timreference}
+\input{math/timspread}
+\input{math/timheat}
+\input{math/timtransfer}
+\input{math/timproduct}
+\input{math/timstationary}
+\input{math/timseparable}
+\input{math/timlabels}
+\input{math/timdisplay}
+\input{math/timtest}
+\input{math/timlimitations}
+\input{math/timrefs}
+\end{document}

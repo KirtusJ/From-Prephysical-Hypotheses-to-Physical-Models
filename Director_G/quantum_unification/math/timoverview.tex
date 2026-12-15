@@ -1,0 +1,34 @@
+\section{Construction of a single clock}\label{sec:overview}
+
+We now prove achievability. It is useful to describe the construction before fixing its constants. Choose ordered frequencies $\omega_j$ as partial sums of positive increments divided by $R$. In a basis numbered from $0$ to $d-1$, let
+\begin{equation}\label{eq:phase}
+ v_\xi=d^{-1/2}\sum_{j=0}^{d-1}e^{-ij\xi}|j\rangle.
+\end{equation}
+We use $v_0$ for the pure construction. The mixed state is an average of $|v_\xi\rangle\langle v_\xi|$ with an even law of $\xi$ on the circle. The offset is unrecorded. In both cases the evolution and the measurement will be fixed.
+
+Use the normalized phase effects
+\[
+ \frac{\dd\varphi}{2\pi}|u_\varphi\rangle\langle u_\varphi|,
+ \qquad (u_\varphi)_j=e^{-ij\varphi}.
+\]
+Their integral is the identity by orthogonality. Assign the bounded real value
+\begin{equation}\label{eq:saw}
+ g(\varphi)=1-\varphi/\pi \quad(0<\varphi<2\pi)
+\end{equation}
+periodically, with value zero at the jump. The resulting Hermitian contraction determines a single binary measurement. Equivalently one outputs the positive decision with conditional probability $(1+g(\varphi))/2$. Conjugation takes the prepared ensemble at $t$ to that at $-t$ and reverses the sign of the measured value. The reading is odd also for each fixed choice of the frequencies.
+
+\subsection{Purpose of the increment distribution}
+For $t>0$ use the coordinate $s=\log(R/t)$. When $1\le t\le R$ this gives $s\in[0,L]$. If adjacent rescaled gaps $X_j=R(\omega_j-\omega_{j-1})$ are independent with a common law, put
+\[
+ z(s)=\Ex\exp(i e^{-s}X_j).
+\]
+The $m$th circular moment of the phase measurement, averaged over these gaps for fixed $\xi$, is $(1-m/d)_+ z(s)^m e^{im\xi}$ for $m>0$. Indeed the terms with indices separated by $m$ contain just $m$ independent increments. The factor $1-m/d$ counts the available pairs when $m<d$.
+
+If we temporarily omit the finite-size factor, the moments belong to the Poisson probability law on the circle with parameter $z(s)e^{i\xi}$ whenever $|z(s)|<1$. Its mean of~\eqref{eq:saw} is
+\begin{equation}\label{eq:arg}
+ G(z e^{i\xi})=\frac{2}{\pi}\Imag\sum_{m\ge1}\frac{z^m e^{im\xi}}m
+             =-\frac{2}{\pi}\arg(1-z e^{i\xi}).
+\end{equation}
+The first equality follows by integrating the Fourier coefficients of the sawtooth against the absolutely convergent Poisson series. Use the argument between $-\pi/2$ and $\pi/2$.
+
+We choose a function $h$ so that $|1-z(s)|$ is comparable to $e^{-h(s)}$ and $G(z(s))$ is close to $h'(s)$. The mixed preparation reduces this last response by a calculable factor. A small positive margin will cover this approximation, the finite section of the matrix and the passage from an average to a single spectrum.

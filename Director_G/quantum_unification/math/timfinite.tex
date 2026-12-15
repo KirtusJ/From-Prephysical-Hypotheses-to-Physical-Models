@@ -1,0 +1,47 @@
+\section{A finite Fourier estimate}\label{sec:finite}
+
+The observable in the construction remains the one determined by $g$ in~\eqref{eq:saw}. To bound a lower tail we will use an auxiliary trigonometric polynomial which is allowed to depend on the time in the proof. Its pointwise inequality is what permits this dependence.
+
+Fix $t\in[1,R]$, set $u=t^{-\beta}$ and use $s=\log(R/t)$, $\ell=\ell(s)$. We have $E(s)\ge a u$. For an integer $N$ let
+\[
+ \kappa_N(x)=\frac{1}{2\pi N}\left(\frac{\sin(Nx/2)}{\sin(x/2)}\right)^2
+\]
+on the circle, with its continuous value at zero. This Fejér density integrates to one, has Fourier coefficients $(1-|j|/N)_+$ in the probability convention, and has mass at most $C/(Nr)$ on $r<|x|\le\pi$. These facts follow by expanding the squared geometric sum and using $|\sin(x/2)|\ge |x|/\pi$.
+
+\begin{lemma}\label{lem:minor}
+There is a real polynomial in the Fourier modes of orders $|j|<N$, with
+\[
+ N=\left\lceil C_1 \ell^{-1}u^{-2}\right\rceil ,
+\]
+whose value $g_t$ satisfies $g_t\le g$ almost everywhere and $\norm{g_t}_\infty\le4$. Its nonconstant complex Fourier coefficients have modulus at most $1/(\pi |j|)$. Its integral against the mixture of Poisson laws of Section~\ref{sec:mean} is at least $D+3E(s)/8$.
+\end{lemma}
+\begin{proof}
+Set $r_1=c_1\ell u$ with $c_1>0$ small and let $\alpha$ denote the mass of $\kappa_N$ outside $[-r_1,r_1]$. Use
+\[
+ g_t(\varphi)=\int g(\varphi-r_1-x)\kappa_N(x)\,\dd x
+                         -2r_1/\pi-2\alpha .
+\]
+For $|x|\le r_1$ the argument moves to the left by at most $2r_1$. The linear part can increase by at most $2r_1/\pi$ and crossing the jump in this direction decreases the value. The exceptional mass costs at most $2\alpha$. This proves domination. The Fourier formula gives the coefficient bound.
+
+Every Poisson law here has density at most $C/\ell$ with respect to angle, since $1-|z|\gtrsim\ell$. The probability of a jump on the nonexceptional part is at most $2Cr_1/\ell$. Thus the loss in mean relative to $\overline G(s)$ is at most
+\[
+ C'\big(r_1/\ell+1/(Nr_1)\big)
+ \le C'\big(c_1+1/(C_1c_1)\big)u .
+\]
+First choose $c_1$ small, then $C_1$ large, giving a loss at most $au/8$ and the claimed norm bound. Apply Lemma~\ref{lem:mean}.
+\end{proof}
+
+\subsection{The finite section}
+Set $d=\lceil C_2 e^{h(L)}\rceil$. In the pure and mixed constructions we have
+\begin{equation}\label{eq:size}
+ d\ell(s)\gtrsim C_2 e^{D(L-s)}= C_2 t^D
+\end{equation}
+because $Z_0$ is bounded above. Choose $C_2$ large so that $N\le d$ at every time, using $2\beta<D$. Write $b_t^{\rm pol}$ for the response at $t$ with the auxiliary polynomial. Its expectation over the increments includes the factors $1-j/d$ for $1\le j<N$. The difference from the Poisson mean of this polynomial is at most
+\[
+ \frac{2}{\pi d}\sum_{j=1}^{N-1}|z|^j\lesssim \frac1{d\ell(s)}.
+\]
+This is at most $E(s)/8$ for large $C_2$. Therefore
+\begin{equation}\label{eq:meanfinite}
+ \Ex b_t^{\rm pol}\ge D+E(s)/4,\qquad b(t)\ge b_t^{\rm pol}.
+\end{equation}
+The second inequality holds for each list of increments by integrating against the actual phase density, which is absolutely continuous for finite $d$.

@@ -1,0 +1,49 @@
+\section{An entropy estimate for ordered blocks}\label{sec:entropy}
+
+To distinguish pure and mixed preparations we need more than a bound on $\norm T$. Throughout this section the nested partitions are fixed. For an orthogonal projection of rank $k\ge1$ let $\xi$ be the projection divided by $k$. Let $V$ be its coarse pinching and $W$ its fine pinching. Thus both are states between zero and $I/k$.
+
+\begin{lemma}\label{lem:rank}
+With $C_0=1/2+2\log 2$,
+\begin{equation}\label{eq:costrank}
+ \cp\tr \xi T\le S(W)-\log k+C_0.
+\end{equation}
+For any positive definite density matrix $\sigma$ diagonal in fine blocks, let
+\[
+ X=\log \sigma+\cp T .
+\]
+The eigenvalues in decreasing order satisfy $\lambda_k(X)\le C_0-\log k$.
+\end{lemma}
+\begin{proof}
+Index blocks by fine cells in increasing order. Form the skew-Hermitian matrix $J$ with blocks $J_{ab}=\sgn(a-b)V_{ab}$. Pairing $iJ$ with $B$ up to a sign gives $\tr\xi T$, so $|\tr\xi T|\le\norm J_1$. We use the identity
+\begin{equation}\label{eq:det}
+ \cp\norm J_1=\int_0^\infty\log|\det(I+tJ)|\,\frac{\dd t}{t^2}.
+\end{equation}
+For an eigenvalue $iy$ this is the scalar integral of $\frac12\log(1+t^2y^2)$ against $\dd t/t^2$. Integration by parts gives $\pi|y|/2$.
+
+The Hilbert--Schmidt norm satisfies $\norm J_2^2\le\tr V^2\le1/k$. Thus the integral up to $k$ is at most $1/2$ by $\log(1+x)\le x$. To bound the rest, observe that
+\begin{equation}\label{eq:acc}
+ |\det(I+tJ)|\le|\det(I+tJ+tV)|=\det(I+tW).
+\end{equation}
+For $Z=I+tJ+uV$ the real part is positive definite for $u\ge0$. In particular $Z$ is invertible and $\Real Z^{-1}=(Z^{-1})^*(\Real Z)Z^{-1}\ge0$. The derivative in $u$ of the log modulus is $\Real\tr(Z^{-1}V)\ge0$. Integrate up to $u=t$. In $J+V$ the strict upper blocks then vanish and the diagonal is $W$.
+
+Each positive eigenvalue $w$ of $W$ contributes at most
+\begin{align*}
+ \int_k^\infty\log(1+tw)\,\frac{\dd t}{t^2}
+ &= w\left(\frac{1+kw}{kw}\log(1+kw)-\log(kw)\right)\\
+ &\le w\big(2\log2-\log(kw)\big).
+\end{align*}
+Indeed $0<kw\le1$ and the first term in parentheses is increasing, by $\log(1+x)\le x$. Summation gives~\eqref{eq:costrank}.
+
+Since $\tr \xi\log\sigma=\tr W\log\sigma\le-S(W)$ by nonnegativity of relative entropy, $\tr \xi X\le C_0-\log k$. Apply this to the normalized projection onto the first $k$ eigenvectors of $X$. Their average eigenvalue is at least $\lambda_k(X)$.
+\end{proof}
+
+\subsection{Consequences}
+For a pure preparation, $k=1$ and $S(W)\le S(\Delta_H\rho)$, since refinement of the pinching is a mixture of unitary conjugations. Thus~\eqref{eq:order} gives
+\begin{equation}\label{eq:purecost}
+ \AAc_H(\rho)\ge D L-C_r-C_0.
+\end{equation}
+For general $\rho$ take $\sigma=\Delta_H\rho$ on its support. The eigenvalue estimate gives, for $0<\eps\le1$,
+\begin{equation}\label{eq:Zrank}
+ \tr e^{(1+\eps)X}\le e^{2C_0}(1+1/\eps)
+\end{equation}
+by summing $k^{-1-\eps}$. This dimension-independent bound will be applied with a parameter determined by the allowed dimension.

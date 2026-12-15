@@ -1,0 +1,31 @@
+\section{Ordered partitions of the spectrum}\label{sec:filter}
+
+The positive average can be written as the expectation of a matrix on a partition of the spectrum. We use two shifted grids because the sine integral produces a squared triangular weight.
+
+\subsection{The scalar transform}
+For $a>0$ put $q_a(v)=(1-|v|/a)_+^2$, where $x_+=\max(x,0)$. We have
+\begin{equation}\label{eq:sine}
+ \int_0^\infty \sin(vt)\sinc^2(at/2)\,\frac{\dd t}{t}
+ =\frac{\pi}{2}\sgn(v)(1-q_a(v)).
+\end{equation}
+To see this, $\sinc^2(at/2)$ is the characteristic function of the difference $Z$ of two independent variables uniform on $[0,a]$. Insert a factor $e^{-\eps t}$ in the integral. Fubini's theorem and integration of the damped cosine transform give $\Ex\arctan((v+Z)/\eps)$. Let $\eps$ decrease to zero. The integral on the left has integrable absolute value and the arctangent is bounded. The right hand side follows by integrating the triangular density of $Z$.
+
+\subsection{Nested cells}
+Make a grid of intervals of length $r$ on the frequency axis, with a shift uniform on $[0,r)$. Subdivide each into $n$ equal cells. Repeat independently and intersect the two coarse partitions. Intersect the two fine partitions in the same fashion. Each fine cell lies in one coarse cell. We ignore empty cells and use half-open intervals. The chance of sharing a coarse cell for two frequencies differing by $v$ is $q_r(v)$, since both grids must agree. For fine cells it is $q_{r/n}(v)$, because the same shifts reduced modulo $r/n$ are uniform.
+
+Let $B_0$ be the block diagonal compression of $B$ to the coarse cells. For a fixed partition define $T$ by
+\[
+ T_{jk}=
+ \begin{cases}
+ i\,\sgn(\omega_j-\omega_k)(B_0)_{jk}
+     &\text{if the two fine cells differ},\\
+ 0   &\text{otherwise}.
+ \end{cases}
+\]
+The matrix $T$ is Hermitian. With $\cp=\pi/2$, applying~\eqref{eq:sine} to the difference of the tapers gives
+\begin{equation}\label{eq:order}
+ \cp\Ex\tr\rho T
+ =\int_0^\infty f(t)W(t)\frac{\dd t}{t}
+ \ge D L-C_r .
+\end{equation}
+The shifts in this identity are mathematical integration variables. The device uses no random choice of energy grids.

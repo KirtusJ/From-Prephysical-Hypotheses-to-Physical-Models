@@ -1,0 +1,28 @@
+\section{Readout with a separate phase reference}\label{sec:reference}
+
+\subsection{A necessary resource on both sides}
+If the effect on a single clock commutes with $H$, its probability is constant. Consider an external system with Hamiltonian $H_{\rm r}$, prepared in $\rho_{\rm r}$ independently of the signal. Only the signal undergoes the unknown time translation. Require a joint Hermitian contraction $B_{\rm joint}$ to commute with $H\otimes I+I\otimes H_{\rm r}$. This models a measurement with a separate reference subject to a shared time-translation symmetry~\cite{Frames}.
+
+By conjugating both systems at once, the response is unchanged if we instead leave the signal fixed and translate the reference by $-t$. Fixing either input gives a Hermitian contraction on the other system by partial expectation. Thus the dimension and coherence lower bounds apply to \emph{each} side separately, reversing the decision on the reference side. If both systems undergo the same unknown time translation, every such joint effect has constant expectation. These statements depend on which system receives the parameter and on the product preparation.
+
+\subsection{An invariant realization}
+For a signal with frequencies $n_j\gamma$, $n_j$ integers, prepare a reference of $N_{\rm r}$ consecutive energies $m\gamma$, $0\le m<N_{\rm r}$, in the pure state with real amplitudes $a_m$, extended by zero to all integers. For each total index $l$, the basis vectors
+\[
+ |j\rangle\otimes|l-n_j\rangle,\qquad 0\le l-n_j<N_{\rm r},
+\]
+are indexed by a subset of the signal basis. On this block place the corresponding principal compression of $B$. The direct sum is a contraction and commutes with total energy. Taking expectation in the reference multiplies $B_{jk}$ by
+\begin{equation}\label{eq:ref}
+ \Gamma(n_j-n_k)=\sum_m a_m a_{m+n_j-n_k}.
+\end{equation}
+For uniform amplitudes $\Gamma(k)=(1-|k|/N_{\rm r})_+$. This multiplies the Fourier coefficients of the reading by a triangular weight, or equivalently averages the reading over shifts of time with density $\gamma\kappa_{N_{\rm r}}(\gamma u)$ on $[-\pi/\gamma,\pi/\gamma]$.
+
+\begin{prop}\label{pr:ref}
+For the constructions of Section~\ref{sec:full} a separate reference of dimension $O(R)$ and bounded bandwidth suffices without changing the stated orders for the signal. Constants in the mixed construction may depend on $q$.
+\end{prop}
+\begin{proof}
+First require the stronger guarantee on $1/2\le|t|\le2R$ by applying~\eqref{eq:extra} at $2t$ with range $4R$ and doubling the frequencies. For the mixed case keep the same length $M$ of the last scale interval, which remains at most $\log(4R)$. This adds only a bounded amount to the log dimension and the cost. There is strict slack in the coefficient of $M$ in~\eqref{eq:height}. Round the spectrum as in Section~\ref{sec:full}, leaving a positive margin proportional to $|t|^{-\beta}$ throughout the enlarged range.
+
+Use $\gamma=c/R$ and $N_{\rm r}=\lceil C R\rceil$. For $1\le t\le R$, all shifts $|u|\le t/2$ stay in the enlarged positive interval and retain a margin at least $c' t^{-\beta}$. The probability of larger shifts is at most $C'/(N_{\rm r}\gamma t)$ by the Fejér tail bound. The reading is bounded by one in magnitude even there. Choose $C$ sufficiently large, using $\beta<1$. Oddness gives the other side. The frequency width of the reference is at most $C c$.
+\end{proof}
+
+This is an upper bound for the size of one particular reference. The individual lower bound is only of order $R^D$. Section~\ref{sec:product} determines the order needed when the signal itself has dimension $O(R^D)$. The symmetry imposed here concerns the generator of the encoded parameter. In~\eqref{eq:gravityH} it need not agree with additivity of auxiliary energy. If a reference is included inside the same gravitational energy conversion and the effect commutes with total apparatus energy, that common phase carries no readable signal.

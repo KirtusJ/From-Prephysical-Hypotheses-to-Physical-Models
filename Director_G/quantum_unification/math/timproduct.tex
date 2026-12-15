@@ -1,0 +1,27 @@
+\section{Dimension tradeoff for a product preparation}\label{sec:product}
+
+\begin{theorem}\label{th:product}
+For fixed $0<D<1$ there are constants $K_D\ge1$ and $C_D<\infty$ such that every admissible product device of Section~\ref{sec:reference} satisfies
+\begin{align}
+ \log d_A+K_D(\log d_B-D\log R)&\ge\log R-C_D,\notag\\
+ \log d_B+K_D(\log d_A-D\log R)&\ge\log R-C_D .\label{eq:product}
+\end{align}
+Here $d_A,d_B$ can count distinct occupied energies. In particular $d_A\le C'R^D$ forces $d_B\ge c'R$ for some $c'>0$ depending only on $C'$ and $D$.
+\end{theorem}
+\begin{proof}
+Use the value of $c$ in~\eqref{eq:variance} and $N=\lfloor\log_2 R\rfloor-k+1$. For $N\ge1$, Lemma~\ref{lem:heat} and~\eqref{eq:pair} give
+\[
+ \log R-O_D(1)
+ \le\HHs(X)+\frac{64}{c} I(S;Y)
+ \le\log d_A+\frac{64}{c}\big(\log d_B-D\log R+C\big)
+\]
+with $K_D=64/c$. Interchange $X,Y$ for the second inequality. The case $N<1$ has bounded $\log R$ and is covered by enlarging $C_D$.
+\end{proof}
+
+Proposition~\ref{pr:ref} attains the pair of orders $(R^D,R)$ with bounded bandwidth on both sides. Swapping the preparations and reversing the decision attains $(R,R^D)$ by invariance. The two lower bounds also imply
+\[
+ \max\{d_A,d_B\}\ge c_D R^{D+(1-D)/(1+K_D)}
+\]
+for each device, by~\eqref{eq:product}. In particular both factors cannot have exponent $D$ on a common sequence. If $\log d_A/\log R\to D$, the limit inferior of $\log d_B/\log R$ is at least one. Comparing two separate limit inferiors would give an incorrect statement. Alternating the two constructions gives limit inferior $D$ on both sides.
+
+These results concern the endpoints of the tradeoff. The coefficient $K_D$ is an estimate and the optimal intermediate boundary is undetermined. Independence is essential to applying Lemma~\ref{lem:heat}. The physical measurement constraint alone does not imply independence.

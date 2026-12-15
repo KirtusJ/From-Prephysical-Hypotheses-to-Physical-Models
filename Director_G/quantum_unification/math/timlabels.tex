@@ -1,0 +1,38 @@
+\subsection{Choosing intervals and making one decision}
+On the circle formed by identifying the endpoints of $[\log T,\log R]$, take an arc at a uniform random starting point, extending over a fraction
+\[
+ p=D+32\epsilon<1
+\]
+of the circumference. Cutting at the endpoints produces one or two windows after exponentiation. Each time in $[T,R]$ is covered with probability $p$. In the two-window case the intervals are $[T,b_1]$ and $[a_2,R]$, with
+\begin{equation}\label{eq:arc}
+ a_2/b_1=(R/T)^{1-p}\ge2/\epsilon
+\end{equation}
+for large $R$, since $1-D>0$ is fixed.
+
+Use one pair of clocks for each window and one pair for the first interval. Given the arc, use independent choices of $\lambda$ in these comparisons and a tensor product of their preparations. Return the first nonzero value in order of decreasing lower endpoint, placing the first interval last. The first interval decides with probability one if reached. All comparisons can be made jointly and combined into one binary effect by this rule. The effect is invariant under common time translations.
+
+If $t\in[T,R]$ is covered, the relevant comparison returns $+1$ with probability at least $1-3\epsilon$. In the two-window case a later window can precede the relevant one only when $t\le b_1$. By~\eqref{eq:arc} its chance to intervene is then at most $\epsilon$. The combined mean is at least $1-8\epsilon$. At an uncovered $t$, each window contributes its mean times the probability of reaching it, by independence conditional on the arc. There are at most two windows, each with mean at least $-8\epsilon$, and the last comparison has nonnegative mean. Thus the total mean averaged over the arc at every $t\in[T,R]$ is at least
+\[
+ p(1-8\epsilon)-(1-p)16\epsilon\ge D+16\epsilon.
+\]
+At $1\le t\le T$, an earlier decision can lower the mean of the last comparison only when that earlier decision is negative. The total loss is at most $4\epsilon$. This again gives at least $D+16\epsilon$ for large $R$. All response functions are odd by symmetry of the noise and of the rule.
+
+\subsection{Finite shared labels}
+For each complete choice of windows and spacings the largest local frequency is bounded by a constant $W_D$. Indeed the first comparison has width at most $C_D$, and each later window has width at most $C_1\epsilon^{-2}/a\le C_1$. The sum of the local generators on the factors on one side therefore has bounded width. The reading for each choice is $W_D$-Lipschitz.
+
+Draw $M=\lceil C'_D(\log R)^3\rceil$ independent complete choices. On a net in $[1,R]$ of mesh at most $\epsilon/W_D$, the probability that the empirical mean falls more than $2\epsilon$ below the expectation at some point is at most
+\[
+ (2+W_D R/\epsilon)\exp(-2M\epsilon^2)
+\]
+by bounded differences, since one replacement changes the mean by at most $2/M$. Choose $C'_D$ large so this is less than one. The Lipschitz estimate and oddness give a fixed finite list whose equally weighted response satisfies~\eqref{eq:promise}.
+
+Use the direct sum of the corresponding local devices on each side. Choose the same summand on both sides, uniformly, with its product preparation. The Hamiltonians are fixed direct sums. On matching labels take the indicated joint measurement and on different labels take a fair decision. This commutes with total energy. Pinch the state in total energy, equivalently averaging common translations as in Section~\ref{sec:stationary}. The resulting state is stationary and separable and retains every reading.
+
+The product of the ratios $b/a$ of the windows is $(R/T)^p$. Counting the two possible windows, the first comparison and the shared label, the dimension on each side is at most
+\[
+ C''_D M\, T\,\epsilon^{-4}(R/T)^p
+ \le C'''_D R^D(\log R)^9,
+\]
+since $R^{32\epsilon}=e^{32}$. This proves Theorem~\ref{th:sep}.\hfill$\square$
+
+The finite list uses a shared classical choice of label. Two independent draws from this list would generally place the two sides in different summands. The preparation and the effect would then fail to implement the assigned comparison. The product restriction in Theorem~\ref{th:product} cannot be replaced by separability.

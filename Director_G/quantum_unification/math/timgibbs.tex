@@ -1,0 +1,65 @@
+\section{A trace bound and the coarse energy cells}\label{sec:gibbs}
+
+The next estimate uses the contraction property of the original measurement. Fix the partition and let $\sigma=\Delta_H\rho$ throughout. The trace is taken on its support.
+
+\begin{lemma}\label{lem:trace}
+For $0\le s\le\cp$ put $X_s=\log\sigma+sT$. Then
+\begin{equation}\label{eq:mass}
+ \cos s\ \tr e^{X_s}\le1,\qquad
+ \tr e^{X_s}(I-B_0^2)\le 2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Stahl's theorem~\cite[Theorems 1 and 2]{Stahl}, there is a positive measure $\mu$ on $[-1,1]$ such that
+\[
+ \tr\exp(X_s+iuB_0)=\int e^{iux}\,\dd\mu(x)
+ \qquad(u\in\RR).
+\]
+Indeed apply the Laplace transform theorem to $I-B_0\ge0$, whose eigenvalues lie in $[0,2]$. The representing measure is supported between its extreme eigenvalues. Continue the compactly supported transform to imaginary arguments and remove the scalar shift. The mass is $\tr e^{X_s}$.
+
+At $u=s$ the sum $T+iB_0$ is block triangular, so the trace on the left is the sum, over fine cells $a$, of
+\[
+ \tr\exp(\log\sigma_a+is(B_0)_{aa}).
+\]
+Here $\sigma_a$ is the compression to that cell. The modulus of each term is at most $\tr\sigma_a$. To verify this, apply the product formula with $N$ factors $\sigma_a^{1/N} e^{is(B_0)_{aa}/N}$ and use the trace Hölder inequality with exponent $N$ for each. Commutation within a cell is unnecessary. It follows that
+\[
+ \int\cos(sx)\,\dd\mu(x)\le1.
+\]
+
+The first inequality of~\eqref{eq:mass} follows from $\cos(sx)\ge\cos s$. Also $\cos(sx)\ge1-|x|\ge(1-x^2)/2$ by concavity on $[0,\pi/2]$. Differentiating twice at zero using the integral derivative of the exponential gives
+\[
+ \int x^2\,\dd\mu(x)=
+ \int_0^1\tr e^{(1-v)X_s}B_0 e^{vX_s}B_0\,\dd v
+ \le\tr e^{X_s}B_0^2 .
+\]
+In a basis diagonalizing $X_s$, apply the weighted arithmetic--geometric mean inequality to each product of exponentials, then sum using self-adjointness of $B_0$. This proves the second assertion.
+\end{proof}
+
+\subsection{Weight required outside an almost unitary compression}
+Let $0<\eta<1$ and let $P$ project onto the spectrum of $I-B_0^2$ in $[\eta,1]$. Put $Q=I-P$. Thus both projections are block diagonal on coarse cells. We need a lower bound on $p=\tr\rho P$ for every partition.
+
+\begin{lemma}\label{lem:coarse}
+For a constant $C'_r$ independent of the shifts, spectrum and dimension,
+\begin{equation}\label{eq:coarse}
+ p\ge D-4r-C'_r\sqrt\eta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a nonnegative smooth weight $\phi$ of integral one compactly supported in $(1,2)$. Replace each frequency by the left endpoint of its first-grid coarse interval and call the resulting operator $H'$. Since $\norm{H'-H}\le r$, the time evolutions differ in norm by at most $2r$ on this interval. Thus the odd response operator averaged with $\phi$ for $H'$, denoted by $Y$, has $\norm Y\le1$ and $\tr\rho Y\ge D-4r$.
+
+Write $E_a$ for the coarse intersection projections and $u_a$ for their rounded energies. At most two nonempty cells share any rounded energy. We have
+\[
+ E_a Y E_b=\ii v(u_a-u_b)E_a B E_b,\qquad
+ v(w)=\int\phi(t)\sin(wt)\,\dd t.
+\]
+The diagonal coefficients vanish. The absolute row and column sums of the scalar coefficients are at most $2\sum_{j\in\mathbb Z}|v(jr)|<\infty$, by integration by parts.
+
+For $x\in E_b Q\HH$, contractivity gives
+\[
+ \norm{(I-E_b)Bx}^2
+ \le\norm x^2-\norm{B_0x}^2\le\eta\norm x^2 .
+\]
+Thus the norm of each block of $YQ$ is at most $\sqrt\eta\,|v(u_a-u_b)|$. Apply the scalar Schur bound to these block norms and the list of lengths of the input components. This gives $\norm{YQ}\le C'_r\sqrt\eta/2$. Self-adjointness yields $\norm{Y-PYP}\le C'_r\sqrt\eta$. Since $PYP\le P$, the result follows.
+\end{proof}
+
+The last estimate needs summable row and column bounds. Small norm of each block by itself would allow a dimension-dependent loss.

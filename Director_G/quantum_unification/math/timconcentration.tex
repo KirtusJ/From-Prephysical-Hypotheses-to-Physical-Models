@@ -1,0 +1,36 @@
+\section{From the mean to a single spectrum}\label{sec:concentration}
+
+\subsection{Changing a block of gaps}
+At fixed $t$ the matrix obtained from $g_t$ has entries zero when the index difference is at least $N$, and its operator norm is at most four. Partition the $d-1$ independent increments into consecutive groups of length $N$ with a possibly shorter last group. Upon replacing one group, all amplitudes before it are unchanged. All amplitudes after it are multiplied by a common phase. Hence a changed term in the quadratic form must have both indices within a window of at most $3N+2$ consecutive positions around that group. Indeed indices farther away can only pair on the same unchanged or commonly rotated side.
+
+For each offset, the squared norm of the state restricted to the window is the number of positions divided by $d$. The difference between the two compressed quadratic forms has absolute value at most $8(3N+2)/d$. This estimate survives averaging over the preparation offsets. The group count is at most $2d/N$. Thus the sum of squared bounded differences is $O(N/d)$.
+
+Apply the bounded differences inequality~\cite{Duchi} to these independent groups and use~\eqref{eq:meanfinite}. For fixed positive constants independent of $C_2,t,L,M$,
+\begin{align}
+ \Prb\{b(t)<D+E(s)/8\}
+ &\le \exp(-c E(s)^2 d/N)\notag\\
+ &\le \exp(-c' C_2 t^{D-4\beta}).\label{eq:prob}
+\end{align}
+Here $N\lesssim\ell^{-1}t^{2\beta}$, $E(s)\ge a t^{-\beta}$ and~\eqref{eq:size} applies. We used a separate lower estimate for each time. The observable in the event on the left is the same for all times.
+
+\subsection{Bandwidth and interpolation}
+Start at frequency zero and add successive gaps $X_j/R$. The expected largest frequency is bounded by $C_3 C_2$ for $C_2\ge1$. To see this, use $p_+<1$ in
+\[
+ \Ex X_j=Z_0^{-1}\int_{-J}^{L+J} e^{y-h(y)}\,\dd y
+          \lesssim e^{L-h(L)} .
+\]
+The part below $L$ is bounded by integrating a decreasing exponential in $L-y$, and the segment above $L$ has fixed length. Now use the choice of $d$. Markov's inequality shows that the bandwidth is at most $4C_3 C_2$ with probability at least $3/4$.
+
+For any spectrum of width $W_0$, the actual reading is $W_0$-Lipschitz. Subtract the spectral midpoint from $H$ and bound the norm of the commutator with $B$. In each nonempty interval $[2^j,2^{j+1}]\cap[1,R]$, $j\ge0$, take a deterministic net of mesh at most $c_4 C_2^{-1}2^{-j\beta}$. The total probability of failure of~\eqref{eq:prob}'s target at any net point is at most
+\[
+ \sum_{j\ge0} C_4(1+C_2\,2^{j(1+\beta)})
+      \exp(-c' C_2\,2^{j(D-4\beta)}).
+\]
+Since $D>4\beta$ the sum tends to zero as $C_2$ increases. The bandwidth event and all the net inequalities therefore hold together with positive probability. This argument uses no independence between these events.
+
+Taking $c_4$ small gives $b(t)\ge D$ by interpolation. More precisely $E(s)$ changes by at most a fixed ratio within each dyadic interval, since its three terms do. By a further decrease of $c_4$, the Lipschitz cost is at most half the net margin. Thus for one fixed spectrum
+\begin{equation}\label{eq:extra}
+ b(t)\ge D+c_5\big(t^{-\beta}+(t/R)^\beta\big)
+             \qquad(1\le t\le R)
+\end{equation}
+for $c_5>0$ independent of $L,M$. Oddness gives the negative side. The input, the energy list and the binary effect can all be fixed before use.

@@ -1,0 +1,38 @@
+\section{Local dimensions with separable correlations}\label{sec:separable}
+
+The product restriction is consequential even among states with no entanglement. We show that the dimension obstruction in~\eqref{eq:product} does not extend to all separable states.
+
+\begin{theorem}\label{th:sep}
+For fixed $0<D<1$ and all sufficiently large $R$, there is an admissible stationary separable pair, with the unknown translation on $A$ alone and the measurement commuting with total energy, for which
+\[
+ d_A,d_B\le C_D R^D(\log R)^9 .
+\]
+The local bandwidths are bounded in terms of $D$ alone. The dimensions include registers specifying the measurement and the generators.
+\end{theorem}
+
+Both local dimensions must be at least of order $R^D$. Apply Proposition~\ref{pr:dim} to the joint state with generator $H_A$, then with $-H_B$ by invariance. Thus the exponents in Theorem~\ref{th:sep} are optimal. Whether the logarithmic factors can be omitted is a separate question.
+
+\subsection{A comparison of two phases}
+Put $\epsilon=1/\log R$ and $T=\epsilon^{-2}$. We first use continuous random choices to design a finite list. For a window $[a,b]\subset[T,R]$, choose a parameter $\lambda$ uniformly on $[0,1]$. Each side holds the same uniform superposition on $n$ levels of spacing $\lambda/b$. Use the phase effects of Section~\ref{sec:overview} on both sides and retain only the phase difference. The effects of this difference commute with the sum of the two Hamiltonians, since a common translation shifts both phase variables equally. In particular this prescription defines a joint measurement without retaining either absolute phase.
+
+For the product of these superpositions the measured angle in $(-\pi,\pi]$ has the law of $\lambda t/b+\eta$ modulo $2\pi$, where $\eta$ is the circular difference of two independent errors of density $\kappa_n$. By the tail estimate of Section~\ref{sec:finite}, $\Prb(|\eta|>x)\le C/(nx)$ for $0<x\le\pi$. Set
+\[
+ r=\epsilon a/b,\qquad n=\lceil C_1 \epsilon^{-2} b/a\rceil .
+\]
+Choose $C_1$ so that $\Prb(|\eta|>r/2)\le\epsilon$. Return zero for $|\varphi|\le r$ and $\sgn\varphi$ elsewhere, using zero at $\pi$ as well. Write $g_r$ for this periodic rule. A zero leaves the decision to another factor.
+
+\subsection{Performance of a window}
+For small $\epsilon$ the following properties hold at positive times, with probabilities averaged over $\lambda$ and the measured phases.
+\begin{enumerate}
+\item For $a\le t\le b$ the probability of returning $+1$ is at least $1-3\epsilon$. Indeed on $\{\lambda>2\epsilon,\ |\eta|\le r/2\}$ the angle lies between $r$ and $\pi$.
+\item For $t\le\epsilon a/2$ the probability of a nonzero return is at most $\epsilon$. For all $t\le b$ the probability of a negative return is at most $\epsilon$. Both follow by using $|\eta|\le r/2$.
+\item The mean return is at least $-8\epsilon$ for every $t>0$.
+\end{enumerate}
+For the last assertion the previous property suffices below $b$. Otherwise put $z=t/b\ge1$. The primitive $\int_0^z g_r(x)\,\dd x$ is nonnegative since the function is nonnegative on the first half-period and odd. Translating the interval by $\eta$ changes the integral by at most $2|\eta|$. The average over $\lambda$ divides the integral by $z$. Thus the mean is at least $-2\Ex|\eta|/z\ge-(1+2\pi)\epsilon$.
+
+\subsection{The first interval}
+For $[1,T]$ use a separate comparison with no zero region, spacing $\lambda/T$ and $n_0=\lceil C_D T\rceil$. The value is $\sgn(\sin\varphi)$. Its mean is nonnegative for \emph{all} $t>0$. Indeed the sine coefficients of the square wave are $4/(\pi j)$ for odd positive $j$ and zero otherwise. The noise multiplies these by $(1-j/n_0)_+^2$, leaving only a finite sum. Averaging over $\lambda$ takes $\sin(j\lambda t/T)$ to
+\[
+ \frac{1-\cos(jt/T)}{jt/T}\ge0 .
+\]
+For $1\le t\le T$, the mean is at least $(1+D)/2$ for large enough $C_D$. To see this put $e=(1-D)/16$ and require $\lambda>2e$ and $|\eta|\le e/T$. The first event fails with probability $2e$ and the second with probability at most $e$ by choice of $C_D$. The decision is correct on their intersection. The lower bound $1-6e$ on the mean exceeds $(1+D)/2$. Here these are bounds on bias, before converting to success probability.
