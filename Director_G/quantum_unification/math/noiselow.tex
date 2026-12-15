@@ -1,0 +1,35 @@
+\section{How a distant sign escapes every short test}\label{sec:lower}
+\paragraph{Finishing the energy estimate.}
+Counting a sine-cosine pair as two real modes gives
+\[
+ E_{\rm fl}=\frac{1}{4\ell}\sum_{k\in\ZZ^3} e(\ell\abs k),
+ \qquad e(u)=R(u)+u^2 L(u)-2u \quad (u\ge0).
+\]
+This includes \(e(0)=R(0)\). The arithmetic-geometric mean bound gives \(e\ge0\). It is bounded near zero and rapidly decreasing at infinity. The number of sites with \(j\le\ell\abs k<j+1\) is at most \(C\ell^{-3}(1+j)^3\) for \(\ell\le1\). Summing proves Lemma~8. In fact \(\ell^4 E_{\rm fl}\) tends to the positive constant \(\frac14\int_{\RR^3} e(\abs u)\dd^3 u\) by Riemann sums.
+
+\turn{The adverse pair}
+Choose two smooth real nonzero velocity profiles supported in separated small balls. Write \(\Delta>0\) for the distance between their supports. Set the field displacements on the slice to zero. Use the two velocities \(v_1+v_2\) and \(v_1-v_2\) in a single species, with zero means for the other species. Both preparations use the same centered state of Lemma~8 per species.
+
+They are inequivalent. Near the first packet a common orthogonal transformation would have to fix its species direction, and near the second negate the same direction. Their mean stress tensors agree initially. The velocity profiles may be rescaled together to require arbitrarily little additional energy. They must remain nonzero.
+
+At order \(m\), any sign-sensitive term in Section~\ref{sec:tables} must use an open path between the two supports, with \(m-1\) centered links. No such path contributes if \((m-1)\ell<\Delta\). This also excludes every lower order.
+\clearpage
+
+\turn{A whole interval of time}
+In \(\abs t<T\), the two mean supports grow by at most \(T\) each. In the two arguments of a centered contraction the wave equation acts independently. Thus the spatial range of a link grows to at most \(\ell+2T\), for the field values or their derivatives. This support assertion follows by applying finite propagation to the two Cauchy test functions. It applies to the full Wightman kernel, including its commutator part.
+
+For every mutually spacelike list with at most \(m\) points, the two models therefore give identical stress cumulants whenever
+\begin{equation}\label{eq:separation}
+              (m-1)(\ell+2T)<\Delta-2T .
+\end{equation}
+This remains true for components that mix time and space. The contraction rule holds independently for each set of slots, and polarization then gives the full tensors. The one-point functions agree too in the stated regime.
+
+For large \(E\), take \(\ell=(C/E)^{1/4}\) with the constant in Lemma~8. This meets the energy cap. At small \(T\) inequality~\eqref{eq:separation} rules out orders below a constant times
+\[
+      \frac1{\ell+2T}\asymp\min\{E^{1/4},1/T\}.
+\]
+If either \(E\) is bounded or \(T\) is bounded below, the claimed lower comparison follows by decreasing the constant and using \(M\ge2\). This proves the lower half of~\eqref{eq:rate}.
+
+\turn{Order of the quantifiers}
+We may change the centered state with the requested order. No pair in this class stays hidden at all orders. The adverse states have smooth, deliberately localized data. They need not obey~\eqref{eq:jet}. The example does not require corrupting the stress records, using unknown labels for the points or denying access to normal derivatives.
+\clearpage

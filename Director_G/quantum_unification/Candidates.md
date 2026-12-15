@@ -136,3 +136,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Reject a proposed counterexample.** Averaging over an unknown interaction time within a fixed positive interval does not suppress the grid test for an independent broad Gaussian. The [follow-up computation](Polarization.md) also separates an unshifted grid from a bounded random translation in two-sided exponential noise. The uniform lower bound under arbitrary time and charge correlations at higher costs remains open.
 
 **Preserve the apparatus question.** The count test accepts separable preparations if one control bit leaks in advance. The readout and independence assumptions need a physical origin. The result cannot by itself decide what produces the gravitational interaction.
+
+## Q13.A · Stress correlations
+
+**Retain the conditional inverse.** It separates the analytic mean fields of Q8.D even if the common covariance within one preparation is allowed to differ from that in another. The [smooth case](Stress.md) uses higher connected correlations. A fixed torus and homogeneous fluctuations give a sharp order in the excitation budget and time window.
+
+**Reject the implication to a uniquely quantum readout.** For the prescribed mutually spacelike observations, a classical generalized field reproduces all the contractions entering the data. A mean metric also supplies far less than the assumed stress data. The gravity and apparatus questions remain open.
+
+**Separate the next test.** Without spatial homogeneity the argument that bounds every nearby link from the global energy fails. Check whether this is a problem with the estimate or a true failure of uniform identification.

@@ -87,6 +87,8 @@ def main():
     run(['checks/visit_clock.py'],'visit_clock')
     run(['guest/check_loops.py'])
     run(['guest/check_polar.py'],'polar')
+    run(['guest/check_chains.py'],'chains')
+    run(['checks/gaussian_chains.py'])
     run(['checks/polar_axes.py'])
     run(['checks/field_return.py'],'field_return')
     run(['checks/wick_shells.py'],'wick_shells')

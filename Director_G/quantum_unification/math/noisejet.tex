@@ -1,0 +1,42 @@
+\section{Recovering both coefficient tables}\label{sec:decoder}
+\turn{Proposition 5. A finite inverse}
+Data through order \(l+1\) determine \(P,Q\) on every list of \(l\ge2\) distinct spacelike slots at distinct points, where the extra observations are those of Lemma~3. No assumption about the pattern of zero entries in \(C\) is needed.
+
+\paragraph{Proof.}
+The constant and singleton coefficients are known from Theorem~1. Suppose all coefficients on proper subsets of \(S\) are known, \(\abs S\ge2\). Set the variables outside \(S\) to zero. Write \(1+p,q\) for the current polynomials with the two missing top coefficients set to zero. Thus
+\[
+ P=1+p+\delta z_S,\qquad Q=q+\eta z_S.
+\]
+Subtract \(H_0=N\log(1+p)+q/(1+p)\) from the observed series. For the monomials \(z_S\) and \(z_i z_S\) the only relevant terms are
+\begin{equation}\label{eq:diff}
+ H-H_0 = z_S\big(N\delta+\eta-\delta q\big)
+       +\text{terms of total degree at least }\abs S+2.
+\end{equation}
+Indeed \(p\) starts at degree two, \(q\) at degree one and \(z_S^2\) already has degree at least \(\abs S+2\). The cross term \(-\delta q\) comes from the denominator of \(Q/P\).
+
+Equation~\eqref{eq:book} therefore determines
+\[
+ N\delta+\eta,\qquad \delta A_{ii}\quad(i\in S).
+\]
+If some \(A_{ii}>0\), these determine both unknowns. Otherwise all mean vectors on \(S\) vanish, so \(Q\) restricted to \(S\) vanishes and \(\eta=0\). This finishes the induction. Only one duplicate with positive diagonal is needed at a given stage when one exists.
+
+\clearpage
+\turn{Signs on a finite set}
+Every coefficient of \(P\) is the corresponding principal minor of \(C\) times \((-1)^{\abs S}\). Minors of order two give \(c_{ij}^2\). Make a graph with an edge exactly where \(c_{ij}\ne0\). For two admissible matrices the ratio of their entries on an edge is a sign.
+
+On a chordless cycle of length \(k\ge3\), the induced graph has just the cycle edges. Permutations contributing to the determinant use either disjoint transpositions or one of the two full cycle orientations. Diagonal entries vanish. Transpositions give only known squares. The two orientations contribute
+\[
+  2(-1)^{k-1}\prod_{\{i,j\}\ \mathrm{on\ cycle}} c_{ij}.
+\]
+This fixes the sign product. A chord splits a cycle into two shorter cycles with the sign of the chord used twice. Therefore every cycle has ratio product one.
+
+Choose a root in each component. Assign to each vertex the product of edge ratios on a path from that root. This is path independent, including when edges are traversed twice. Writing those signs as \(\sigma_i\) gives
+\begin{equation}\label{eq:gauge}
+  c'_{ij}=\sigma_i \sigma_j c_{ij}.
+\end{equation}
+Isolated vertices cause no problem. This elementary proof is a special case of the principal-minor theory of
+\href{https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs062.pdf}{Engel and Schneider, Theorem 3.5}.
+
+\turn{A limit of the finite inverse}
+The signs above could a priori be different on different lists. Also \(Q\) cannot see \(A_{ij}\) across disconnected components. Each term in its ratio with \(P\) uses a path in \(C\). The next section explains why the full family of point choices resolves both problems.
+\clearpage

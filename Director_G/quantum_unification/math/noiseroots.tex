@@ -1,0 +1,45 @@
+\section{An extra point without a self-contraction}\label{sec:zeros}
+For general smooth means, knowing the gradient Gram locally can leave relative orientations of distant patches undetermined. Higher orders allow comparisons through the centered field. A limiting observation supplies the missing coefficient of a finite polynomial.
+
+\turn{Lemma 3. Choosing a duplicate from the data}
+Fix a distinct finite list of points, each with a spacelike slot. For an index \(i\), perform the scan in Section~\ref{sec:scan} about \(x_i\). At each sufficiently small \(r\), take the first zero of the measured \(D\) on the specified parameter interval, starting from its positive-\(c\) end. Call this new slot \(i'\).
+
+The zero exists since the continuous \(c\) changes sign and \(c=0\) implies \(D=0\). The first zero has \(c\ge0\), since \(c\) cannot already have crossed zero. At that point
+\[
+  c=0\quad\text{or}\quad Nc=-2a .
+\]
+When \(A>0\), the latter is impossible at small radius. Even if \(A=0\), the bound \(\abs{Nc}\le2\sup\abs{a-A}\) holds. Therefore
+\[
+ c_{ii'}\longrightarrow0,\qquad a_{ii'}\longrightarrow A,\qquad
+ c_{i'j}\longrightarrow c_{ij},\quad a_{i'j}\longrightarrow a_{ij}\quad(j\ne i).
+\]
+Every chosen point is distinct from the list for \(r\) small enough. These limits hold for any competitor seeing the same data along the same scan.
+
+\turn{What the limit supplies}
+In a separated Wick expansion all cross contractions now have finite limits. Thus the correlations simulate a second label with exactly the same row as \(i\), a zero link between the copies and the same mean vector. A zero on the diagonal of a contraction table below is a convention for excluded self-pairs. It does not specify a point variance.
+
+\clearpage
+\turn{A two-site calculation}
+Use \(Y=X/2\). Write \(\kappa\) for connected correlations of \(Y\). For two distinct sites with \(a=a_{12}\) and \(c=c_{12}\), the original data and two possible duplications obey
+\begin{align}
+ 2\kappa(1,2)&=Nc^2+2ca,\label{eq:twosite}\\
+ 2\kappa(1,1',2)&=2\abs{F_1}^2 c^2,\qquad
+ 2\kappa(1,2,2')=2\abs{F_2}^2 c^2.
+\end{align}
+The last line denotes limits. For example, connecting \(1,1'\) and \(2\) requires both legs of \(2\) to contract, one with each copy. Contracting the copies together would cost a zero factor. The only remaining data on those copies are their mean vectors.
+
+Here are two real Gram tables for \(N=2\), with \(\abs{F_1}^2=1\), \(\abs{F_2}^2=4\). Each entry in the rightmost three columns is twice a cumulant.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(c\)& \(a\)& Pair & Duplicate 1 & Duplicate 2\\
+\midrule
+\(1\)& \(2\)& 6 & 2 & 8\\
+\(3\)& \(-2\)& 6 &18 &72\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are finite algebra examples. Realizing a table and an entire angular scan in one Hadamard state is a separate question. In particular the table alone is no counterexample to Theorem~2.
+
+A nonzero \(\abs{F_i}^2\) permits division to recover \(c^2\). With two zero diagonals, \(a=0\) and the pair suffices. But even when \(c^2\) is known, the sign of \(c\) and the value of \(a\) across a zero link need further work.
+\clearpage

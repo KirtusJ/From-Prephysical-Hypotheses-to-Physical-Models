@@ -1,0 +1,54 @@
+\section{Two polynomials encode all the finite lists}\label{sec:tables}
+Choose \(l\) distinct points with a single slot at each. Form real symmetric matrices \(C,A\) of order \(l\), with entries
+\[
+ C_{ij}=c_{ij}\ (i\ne j),\quad C_{ii}=0,\qquad A_{ij}=a_{ij}.
+\]
+Use \(Z=\diag(z_1,\ldots,z_l)\) and write \(z_S=\prod_{j\in S}z_j\). Define
+\begin{equation}\label{eq:P}
+ P=\det(I-Z C),\qquad
+ Q=\left.\frac{\dd}{\dd t}\det(I-Z(C+tA))\right|_{t=0}.
+\end{equation}
+Each variable enters through a single row. Thus both polynomials are multiaffine, of degree at most one in each variable. The constant terms are \(1,0\) and the linear terms \(0,-\sum_i A_{ii}z_i\), respectively.
+
+\turn{Lemma 4. Connected coefficients}
+In the formal power series
+\[
+ H=N\log P+Q/P ,
+\]
+one has, for \(\abs S\ge2\) and \(i\in S\),
+\begin{equation}\label{eq:book}
+ [z_S]H=-2\kappa(S),\qquad
+ [z_i z_S]H=-\kappa(S,i').
+\end{equation}
+Here the extra label denotes Lemma~3 applied to \(S\).
+
+\paragraph{Derivation.}
+First replace \(C\) by any real positive definite covariance, including its diagonal, and take \(N\) independent real Gaussian columns with those fluctuations and mean rows \(F_i\). For the sum of their half-squares at each row, completing the square gives a log moment generating function
+\[
+ -\tfrac N2\log\det(I-Z C)
+ +\tfrac12\tr\big[(I-Z C)^{-1} Z A\big].
+\]
+Differentiating the determinant gives \(Q/P=-\tr[(I-Z C)^{-1} Z A]\).
+\clearpage
+
+\paragraph{From finite Gaussians to Wick polynomials.}
+For any fixed monomial, both the connected Wick sum and this series coefficient are polynomials in the covariance entries, with the same values on the open positive definite cone. They therefore agree on all symmetric matrices. Setting the diagonal to zero deletes every self-contraction. For distinct labels in a connected term of order at least two, any self-contraction would have isolated that entire vertex anyway.
+
+This proves the first identity of~\eqref{eq:book}. The argument does not assign an ordinary Gaussian probability law to the zero-diagonal matrix. Its singleton entry in \(-H/2\) is \(A_{ii}/2\) by convention. No measured one-point stress is used.
+
+For a literal copy of a row and column, with the same mean, the series changes by substituting \(z_i+z_{i'}\) for \(z_i\). This follows first for a duplicated finite random variable, then by the same polynomial identity, or by collecting equal labels in each trace. With zero diagonal, Lemma~3 produces exactly these limiting entries. The coefficient of \(z_i z_{i'}\) in \((z_i+z_{i'})^2\) is two. This accounts for the different factors in~\eqref{eq:book}.
+
+\turn{A second way to compute the same number}
+Expanding the traces gives
+\[
+ -H=N\sum_{k\ge1}\frac{\tr[(ZC)^k]}{k}
+       +\sum_{k\ge0}\tr[(ZC)^k Z A].
+\]
+At distinct labels the first sum runs around oriented cycles, counting each starting point before division by \(k\). The second runs along ordered paths with one classical inner product closing the endpoints. This is the formula used in the guest calculation of Section~\ref{sec:bench}. It will also determine how far one correlation can reach.
+
+For an independent finite check, a Gaussian vector \(G\) with mean \(m\) and covariance \(B\) satisfies
+\[
+  \E[G_i p(G)]=m_i\E[p(G)]+\sum_j B_{ij}\E[(\da_jp)(G)] .
+\]
+Using this identity on monomials avoids starting with any connected graph formula. The test \texttt{checks/gaussian\_chains.py} uses this route.
+\clearpage

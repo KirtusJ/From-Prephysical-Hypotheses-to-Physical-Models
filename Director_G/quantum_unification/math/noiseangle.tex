@@ -1,0 +1,42 @@
+\section{Counting fields and reading the diagonal}\label{sec:scan}
+For a pair of points and slots write \(c,a\) for the two bilinear forms in Section~\ref{sec:input}. Wick's rule gives the connected two-point datum
+\begin{equation}\label{eq:noise}
+ D=\cov(X(x,u),X(y,v))=2N c^2+4ca .
+\end{equation}
+Two ways to contract both legs give the first term. Choosing one leg at either end to contract leaves two mean values and gives the second. Independence forces the contracted species to agree.
+
+\turn{Theorem 1. Two local quantities from stress noise}
+The data of order two fix \(N\) and the quadratic form \(\abs{F_x(u)}^2\) at every \(x\). The covariance used for the subtraction need not be supplied.
+
+\paragraph{Pole.}
+Choose a unit tangent \(n\) to \(\Sigma\) at \(x\). Move to \(y=\exp^\Sigma_x(rn)\) and extend the two slots smoothly in a local frame. Uniformly in \(n\), for fixed limiting slots \(u,v\),
+\begin{equation}\label{eq:pole}
+ r^4 c\ \longrightarrow\
+ h_n(u,v)=\frac{g(u,v)-4g(u,n)g(v,n)}{2\pi^2}.
+\end{equation}
+Indeed the leading Hadamard term is \(1/(4\pi^2 s^2)\), where \(s^2\) is squared spacetime interval. Differentiating in opposite arguments gives~\eqref{eq:pole}. The smooth numerator tends to one. The spacetime chord is \(rn+O(r^2)\) in normal coordinates. The remaining logarithmic and smooth terms contribute \(o(r^{-4})\) after differentiation. All estimates hold on a sufficiently small compact coordinate patch.
+
+With \(u=v\) unit spatial and perpendicular to \(n\), the limit of \(r^8D\) is \(2N/(2\pi^2)^2\). This fixes the count including species whose mean is constant.
+\clearpage
+
+\paragraph{Angular minimum.}
+Take \(u\) spacelike, with \(v(y)\) extending \(u\). Write \(A=\abs{F_x(u)}^2\). Rotate \(n\) continuously from perpendicular to parallel to the spatial part of \(u\). At the first direction \(h_n(u,u)>0\). At the last it is negative, since the squared length of the spatial part is at least \(g(u,u)>0\).
+
+Use one such closed parameter interval for the scan. As \(r\) decreases, \(a\) tends to \(A\) uniformly along the interval. Thus \(Nc+a\) crosses zero. The exact identity
+\begin{equation}\label{eq:minimum}
+ ND=2(Nc+a)^2-2a^2
+\end{equation}
+gives a lower bound everywhere and a matching limit at the crossing. Consequently
+\[
+  \lim_{r\downarrow0}\min_n D=-2 A^2/N,\qquad
+  A=\sqrt{-\tfrac N2\lim_{r\downarrow0}\min_n D}.
+\]
+For example, a uniform bound \(\abs{a-A}\le e\) yields
+\(\abs{N\min D+2A^2}\le4Ae+2e^2\).
+The crossing is used to prove the minimum formula. Locating the crossing separately is unnecessary.
+
+The nonnegative root is fixed by the real positive species metric. Quadratic forms agreeing on the open cone of spacelike vectors agree everywhere, including on the normal. This proves Theorem~1.
+
+\turn{Why the angle matters}
+A purely normal slot gives a leading coefficient of one sign in every spatial direction. A survey with only spatial derivatives misses a field with vanishing spatial gradient but nonzero normal velocity. Tilted spacelike slots make both steps possible. Negative values of a covariance at separated points are allowed. The scan never assigns a finite variance to a stress at a single point.
+\clearpage

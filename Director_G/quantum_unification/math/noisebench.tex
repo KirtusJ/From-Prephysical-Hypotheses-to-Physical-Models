@@ -1,0 +1,35 @@
+\section{Examples and checks on the inverse}\label{sec:bench}
+\turn{An ambiguity in the classical geometry}
+On an initial torus take zero scalar displacements. For each spatial vector \(k\) in one of the lists below, take two normal velocities \(\sqrt{w_k}\,(\cos(k\cdot x),\sin(k\cdot x))\). The third component of every \(k\) is zero. Pad with vanishing mean fields to use six species.
+\[
+\begin{array}{c|c|c}
+ &\text{planar wave vectors}&\text{weights}\\ \hline
+ 1&(5,0),(0,5)&1/2,\ 1/2\\
+ 2&(3,4),(-4,3)&1/2,\ 1/2\\
+ 3&(5,0),(3,4),(3,-4)&14/64,\ 25/64,\ 25/64
+\end{array}
+\]
+Every vector has squared length \(25\). Each list has \(\sum w_k k k^\top=(25/2)I_2\) in the plane. With a common time amplitude the classical Einstein and scalar equations in the planar model of
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/7606b3c87d367449de11ed0567fdb47b3fa580c1/Director_G/quantum_unification/math/fieldtorus.tex}{Q8.D} therefore give the same metric.
+
+On that prescribed background the normal Gram between points separated by \(d\) along the first axis is \(\sum w_k\cos(k_1d)\). The constant and quadratic coefficients are \(1\) and \(-25/4\). In list order the fourth coefficients are
+\[
+  625/48,\qquad 337/48,\qquad 400/48 .
+\]
+The different fourth coefficients exclude a common orthogonal map at fixed spatial labels. Theorem~2 therefore separates every pair by order-two stress data even with different centered Hadamard backgrounds in the stated class. The measured quantity is the full slot polynomial. Comparing just the normal entry by subtraction as in the earlier study required keeping the centered state fixed.
+\clearpage
+
+\turn{Six-site cases with equal lower orders}
+The program \texttt{guest/Q13\_Chains.c} enumerates labelled connected terms. On six labels take a path with edge weights \(2,-1,3,1,-2\). Use one species and mean row entries \(1,0,0,0,0,\pm2\). Every proper subset misses a vertex needed to join the two nonzero endpoints, or omits an endpoint. Duplicating a retained vertex cannot restore a missing one. For all six labels the two ordered paths give
+\[
+ 2\kappa(1,\ldots,6)=2\cdot12\cdot(\pm2)=\pm48 .
+\]
+Alternatively set all means to zero, take \(N=2\) and close the cycle with weight \(\pm1\). Proper induced subgraphs are forests. Their edge signs can be removed by changing vertex signs, including on a duplicated row. The same two values now come from the two orientations of the full cycle.
+
+\turn{Adverse controls}
+The remaining cases compare a dense table with a vertex sign change, two disconnected tables with inequivalent mean pairings, and the pair tie of Section~\ref{sec:zeros}. In the disconnected case even the full table of measured coefficients agrees. This is intentional. The inverse determines \(P,Q\), and needs an actual path to determine a remote classical pairing.
+
+Each of ten inputs gives 57 subsets of at least two labels. The calculation used \(626{,}100\) permutations and returned \(2{,}430\) signed values. A host program obtained every value by determinants, then recovered all coefficients of \(P,Q\) from the recorded values using only \(N\) and the mean diagonals as extra information.
+
+A third calculation completed the diagonals in two ways to give strictly positive definite Gaussian covariances. It used integration by parts for ordinary moments, combined independent species and removed partitions recursively. All \(4{,}860\) comparisons agreed. This checks the connected formula independently of the cycle expansion. No continuum state or curved spacetime was simulated.
+\clearpage

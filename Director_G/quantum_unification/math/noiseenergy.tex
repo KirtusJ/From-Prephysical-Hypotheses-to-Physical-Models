@@ -1,0 +1,40 @@
+\section{The cost of shortening correlations}\label{sec:energy}
+For the rest of the study use the flat static spacetime with spatial torus \(\TC^3=(\RR/(2\pi\ZZ))^3\), volume \(V=(2\pi)^3\) and central slice \(t=0\). Fix the length unit by the torus. Let \(M(E,T)\) be the least order that guarantees the conclusions of Theorem~6 for targets with spatially homogeneous centered fluctuations and energy at most \(E>0\) per field in those fluctuations. Means may be inhomogeneous. Competitors remain in the class of Section~\ref{sec:input}. For \(T=0\) use the slice. For \(T>0\) allow mutually spacelike data anywhere in \(\abs t<T\).
+
+\turn{Theorem 7. Order as a function of energy and time}
+With \(1/0=+\infty\) in the comparison,
+\begin{equation}\label{eq:rate}
+       M(E,T)\asymp 1+\min\{E^{1/4},1/T\}.
+\end{equation}
+The constants are independent of \(N,E,T\). The upper bound for \(T>0\) involving only \(T\) does not require homogeneity. The order is the maximum number of points in one cumulant. This is neither a sample count nor an error estimate.
+
+\paragraph{Energy convention.}
+Use orthonormal plane waves \(V^{-1/2}\ee^{\im k\cdot x}\), \(k\in\ZZ^3\). Write \(\omega_k=\abs k\). In the centered state set
+\[
+ E_{\rm fl}=\tfrac12\br{p_0^2}+\sum_{k\ne0}\omega_k n_k,
+ \qquad n_k=\br{a_k^\dagger a_k}.
+\]
+The nonzero oscillators have their ground energies removed. The spatially constant mode is a free particle with canonical momentum \(p_0\). There is no normalizable zero-momentum ground vector assumed here. A centered Gaussian pair with finite conjugate variances supplies a reference at zero.
+\clearpage
+
+\turn{Why squeezing does not invalidate this upper bound}
+At time zero the nonzero part of the centered field is
+\[
+ \sum_{k\ne0}\frac{a_k\ee^{\im k\cdot x}+a_k^\dagger\ee^{-\im k\cdot x}}
+                          {\sqrt{2V\omega_k}} .
+\]
+Its time derivative multiplies the annihilator and creator by \(-\im\omega_k,+\im\omega_k\). Homogeneity permits occupations \(n_k\) and anomalous pairs \(\br{a_k a_{-k}}\). It forbids correlations between zero and nonzero modes.
+
+Add the temporal and three spatial diagonal components of the mixed derivative covariance with \emph{positive} signs. Call the result \(D_+(x-y)\). In an anomalous pair, the temporal multiplier is \(-\omega_k^2\) and the summed spatial multiplier is \(+\omega_k^2\). They cancel. Relative to the nonzero-mode vacuum contribution \(D_{\rm vac}\) one gets
+\[
+ D_+(z)-D_{\rm vac}(z)
+   =V^{-1}\Big(\br{p_0^2}+2\sum_{k\ne0}\omega_k n_k\cos(k\cdot z)\Big).
+\]
+Its absolute value is at most \(2E/V\). The trace of~\eqref{eq:pole} with the same positive weights gives
+\[
+   D_{\rm vac}(z)\sim-\frac{1}{\pi^2\abs z^4}.
+\]
+Indeed the temporal coefficient is \(-1/(2\pi^2)\) and the sum of the spatial coefficients is also \(-1/(2\pi^2)\).
+
+All distinct pairs closer than \(c_0(1+E)^{-1/4}\) are therefore adjacent for some fixed \(c_0>0\). Subdividing shortest spatial geodesics gives graph diameter \(O((1+E)^{1/4})\). Theorem~6 proves the energy upper bound. The cancellation used here is specific to opposite momenta. A global energy budget does not supply a uniform pointwise bound by this argument for arbitrary backgrounds.
+\clearpage

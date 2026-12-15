@@ -1,0 +1,62 @@
+\section{A quantum state of strictly finite range}\label{sec:range}
+To show that the energy exponent cannot be improved, one needs admissible covariances with many exact zeros. Simply cutting off the vacuum covariance in position space could violate the uncertainty relation. The next construction enforces that relation before periodization.
+
+\turn{Lemma 8. A massless torus construction}
+For all sufficiently small \(\ell>0\) there is a homogeneous centered quasifree Hadamard state with \(E_{\rm fl}\le C\ell^{-4}\) whose four Cauchy covariance kernels vanish at separations greater than \(\ell\). We impose no time-translation invariance. Compare the massive stationary construction of
+\href{https://arxiv.org/abs/2304.03120}{Sanders, Theorem 3.2}.
+
+\paragraph{An even profile.}
+Take a nonnegative, even Schwartz function \(\chi\) on the line, normalized to integrate to one. Its transform must vanish outside \([-1,1]\). Use \(\widehat f(\xi)=\int f(u)\ee^{-\im u\xi}\dd u\). For instance square the inverse transform of a nonzero real even smooth function supported inside \([-1/2,1/2]\), then normalize. Write
+\[
+ \begin{aligned}
+ R(u)&=\int_{\RR}\abs{u-y}\chi(y)\dd y,&
+ b(u)&=\int_{\abs u}^\infty y\chi(y)\dd y,\\
+ S(u)&=R'(u)/u=2\int_0^1\chi(tu)\dd t,&
+ L(u)&=S(u)+K b(u).
+ \end{aligned}
+\]
+The formula for \(S\) includes \(u=0\). All profiles are smooth and even. \(R\) has its minimum at zero and \(R(0)>0\). Also \(b(1)>0\), since the nonzero band-limited density cannot vanish on an open ray. Choose
+\[
+ K\ge\max\{2,\,[R(0)b(1)]^{-1}\}.
+\]
+Here \(R\) and \(L\) determine the two variances. The construction uses no information about the mean fields.
+
+
+\clearpage
+
+\paragraph{Uncertainty at every wave number.}
+For \(0\le u\le1\), \(R(u)L(u)\ge R(0)K b(1)\ge1\).
+For \(u\ge1\) set \(A(u)=\int_u^\infty\chi(y)\dd y\). Then
+\[
+ R(u)=u+2\int_u^\infty (y-u)\chi(y)\dd y,\qquad
+ uL(u)=1-2A(u)+Ku b(u)\ge1 .
+\]
+The last inequality uses \(b(u)\ge u A(u)\). Thus \(R L\ge1\) everywhere. Moreover \(R(u)-u\) and \(L(u)-1/u\) decrease faster than any inverse power as \(u\to+\infty\).
+
+The convolution smooths the momentum symbol \(\abs u\) without changing its large-\(u\) expansion to any algebraic order. Taking its reciprocal directly would control uncertainty, but could spread the spatial kernel beyond the required radius. The term \(K b\) instead raises the position variance while keeping the Fourier support bounded.
+
+Use the following variances on each real normalized torus mode of frequency \(\omega=\abs k\), including \(k=0\).
+\begin{equation}\label{eq:pq}
+   Q_k=\tfrac{\ell}{2}L(\ell\omega),\qquad
+   P_k=\tfrac1{2\ell}R(\ell\omega),\qquad
+   \cov_{\rm sym}(q,p)_k=0 .
+\end{equation}
+Here \(q,p\) are the canonical Cauchy variables. The inequality \(Q_k P_k\ge1/4\) gives a positive quantum covariance. Identical cosine and sine entries give spatial translation invariance. The antisymmetric cross term is fixed by the canonical commutator.
+
+\paragraph{Regularity.}
+For fixed \(\ell\) the high-frequency changes from the vacuum are rapidly decreasing. Free evolution preserves smoothness of the difference in both arguments since each derivative costs at most polynomial growth in \(\omega\). The zero-mode evolution is affine in time. Hence these are Hadamard states, using the torus reference described below. The derivative bounds need not be uniform as \(\ell\downarrow0\).
+
+The profile is allowed to be mixed. A pure state with zero symmetric cross term would require equality in the uncertainty bound for each mode. Lemma~8 does not give a lower bound in that smaller homogeneous class.
+\clearpage
+
+\paragraph{Reference and support.}
+A useful local check on the reference is to cut the flat-space vacuum Cauchy kernels off with a smooth spatial window equal to one near zero and supported inside one torus chart. Their symbols before cutoff are \(1/(2\abs k)\) and \(\abs k/2\) in the continuous variable. Convolution with the window transform changes these symbols by rapidly decreasing terms at large \(\abs k\). Taylor expand on shifts of size at most \(\abs k/2\). All higher moments of the transform vanish, and the omitted tail is rapid, including the locally integrable singularity at zero. Periodization now samples the symbols at integer \(k\). The vacuum series with the chosen zero mode thus has the local Cauchy singularities of the Minkowski vacuum. Finite propagation and the Hadamard propagation theorem give the reference used here.
+
+For the new state, the one-dimensional transforms of \(R\), \(uL(u)\) and \(uR(u)\) are supported in \([-1,1]\). Indeed \(R''=2\chi\), \(b'=-u\chi\) and \(uL=R'+Kub\). Multiplication by frequency only raises a possible exception at zero, already in that interval.
+
+With inverse transform normalized by \((2\pi)^{-d}\), the three-dimensional radial inverse transform of \(f(\abs k)\), away from \(r=0\), is
+\[
+   -\frac1{2\pi r}\frac{\dd}{\dd r}\,\FF^{-1}_{1} f(r).
+\]
+This follows by integrating over the sphere for even Schwartz functions. Multiply our profiles by \(\exp(-\epsilon u^2)\) and pass to the distributional limit on annuli to get the same identity here. The derivative only needs the transform of \(uf\). Thus both Cauchy kernels in~\eqref{eq:pq} have radius at most \(\ell\) after scaling. Periodizing them gives the required torus Fourier coefficients. The equal-time commutator is supported on the diagonal.
+\clearpage

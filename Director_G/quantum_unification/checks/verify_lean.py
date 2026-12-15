@@ -120,7 +120,12 @@ modules={
 'SpinDFT':'orth invert uniform',
 'SpinCharge':'parityPeriod evenRoot sameParityLaw',
 'SpinAngle':'zero flip absolute multiples reach edge supported endpoints erase',
-'SpinBudget':'evenSquares oddSquares oddTotal evenTotal price sharp'}
+'SpinBudget':'evenSquares oddSquares oddTotal evenTotal price sharp',
+'NoiseJet':'flat.add flat.mul remainder step unique',
+'NoiseDecode':'act inj read flat_one last recover',
+'NoisePole':'complete forced bracket first',
+'NoiseRange':'small large cost trace closeEdge',
+'NoiseReach':'outward inward blind'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

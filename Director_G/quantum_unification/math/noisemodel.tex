@@ -1,0 +1,39 @@
+\section{The field, the state and the observation}\label{sec:input}
+The same classical metric can be sourced by different scalar waves. For explicit examples see the program's
+\href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/7606b3c87d367449de11ed0567fdb47b3fa580c1/Director_G/quantum_unification/ScalarGeometry.tex}{study Q8.D}. Each example preserves the inner products of gradients at the \emph{same} event. Inner products between gradients at \emph{different} events can resolve that ambiguity. This study asks when correlations of the stress tensor supply them.
+
+\turn{Givens and stipulations}
+Fix a known smooth globally hyperbolic spacetime of dimension four, signature \((-+++)\), with a connected spacelike Cauchy surface \(\Sigma\). Use units \(c=\hbar=1\). Take \(N\ge1\) real free massless scalar fields, canonically normalized, minimally coupled, with wave equation \(\Box_g\phi_\alpha=0\).
+
+Give each field its own smooth mean \(m_\alpha\). Subtract the means. Assume the centered fields are independent copies of the same unknown quasifree Hadamard state. In particular they obey Wick's rule. Their two-point functions have the form \(\delta_{\alpha\beta}W(x,y)\).
+
+At a point \(x\) choose a spacetime vector \(u\), called a slot. Define
+\[
+ \begin{aligned}
+ F_x(u)&=(\da_u m_1(x),\ldots,\da_u m_N(x)),\\
+ a(x,u\mid y,v)&=F_x(u)\cdot F_y(v),\\
+ c(x,u\mid y,v)&=\da_u^x\da_v^y W(x,y).
+ \end{aligned}
+\]
+At distinct points of \(\Sigma\), \(c\) is real and symmetric under exchanging the two point-slot pairs. No symmetry exchanging just the slots is assumed. The task is to identify \(N,a,c\) from stress alone.
+\clearpage
+
+\turn{Exactly what is supplied}
+The data are all joint connected stress correlations of orders \(2,\ldots,m\) at pairwise distinct points on \(\Sigma\), with the full tensor at each point. The order \(m\) can be unbounded. These are point values on the spacelike configuration space, where the correlations are smooth. In particular we never restrict a product of composite fields to coincident points. A variant admits mutually spacelike configurations in a time interval.
+
+For commuting variables, the joint connected correlation is the joint cumulant. It is the coefficient of \(\prod_i z_i\) in the formal logarithm of the expectation of \(\prod_i(1+z_i X_i)\). Deterministic shifts of individual \(X_i\) disappear at order two and above.
+
+In four dimensions, trace reversal gives the observable
+\begin{equation}\label{eq:H}
+ X(x,u)=u^\mu u^\nu\left(T_{\mu\nu}
+ -\tfrac12g_{\mu\nu} T^\lambda{}_\lambda\right)
+ =\sum_{\alpha=1}^N :\!(\da_u\phi_\alpha)^2\!:\quad
+ \text{up to a scalar.}
+\end{equation}
+This follows by contracting the minimal massless stress tensor. Its local subtraction terms and the usual conserved geometric ambiguities are scalar here. The model excludes improvement terms that would change the field polynomial. See Section~\ref{sec:prior}.
+
+\turn{What constitutes identification}
+Compare any two models in this class producing exactly the supplied data. We ask which parameters must agree. No query of a time derivative of a measured stress is assumed. Access to the components containing the normal to \(\Sigma\) is essential to the argument.
+
+The tensor data could equally be supplied as all directional evaluations in~\eqref{eq:H}. Polarization recovers the tensor. Many steps below use only spacelike slots, including ones tilted in time.
+\clearpage
