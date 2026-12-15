@@ -1,0 +1,105 @@
+{
+  "date_utc": "2026-12-15",
+  "purpose": "Two-path transport. No test of an AI model for truth.",
+  "pcp_os": {
+    "revision": "181b7fce1d4117778918cec441925fda9271fabf",
+    "compiler": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "target": "x86_64-unknown-none",
+    "stdlib": "069edc1d99b45efd97f1d9746289667dc4dc38d8532da547bcc3d0d735420d16",
+    "handoff": "40a6a8de487acb8ec48d8b39201294800f767f8ff224d45af4dc8ef15160f1d7",
+    "measurement": "8337c67cc9b1b9b1177cca6b2b808a3850bd9b45b4c7490f08a904d60d693d8e",
+    "cpuid_compat": {
+      "arch.rs": "fe6033df19e630790851c57c816373940d39549379ba20b69bdf8689d9a71656",
+      "arch/elapsed.rs": "d3cffa0ae9f97e9bddcbcfdde3c6bc0cc4267648a570b58c18f435b5d707e6a7"
+    },
+    "image": "21eab034adc30a089538ebb4f35c5b2301eb0a21711813e7529015957f966306",
+    "features": [
+      "guest-ethernet",
+      "proposals"
+    ]
+  },
+  "original_disk_sha256": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "local_checks": 60,
+  "adverse_boots": [
+    {
+      "rejected": "grant",
+      "model_calls": 0
+    },
+    {
+      "rejected": "udp",
+      "model_calls": 0
+    },
+    {
+      "rejected": "nonce",
+      "model_calls": 0
+    },
+    {
+      "rejected": "crc",
+      "model_calls": 0
+    }
+  ],
+  "local_maximum": {
+    "scope": "test-only",
+    "ethernet": {
+      "driver": "virtio-net-pci",
+      "path": "ARP + IPv4 + UDP",
+      "uefi": true,
+      "frames_reclaimed": 276,
+      "boot_frames_ignored": 2,
+      "frames_from_guest": 81,
+      "frames_to_guest": 81,
+      "bytes_from_guest": 16384,
+      "reply_bytes": 32768,
+      "readback": true,
+      "kernel": "8337c67cc9b1b9b1177cca6b2b808a3850bd9b45b4c7490f08a904d60d693d8e",
+      "program": "9cf755152bbbacaf08762cc73c0fb0d870752bacd0e5e86141b57620e080af85"
+    }
+  },
+  "live": [
+    {
+      "model": "gemini-4-neon",
+      "path": "parent",
+      "claim": "real determinant",
+      "provider_complete": true
+    },
+    {
+      "model": "gemini-4-neon",
+      "path": "guest",
+      "claim": "real determinant",
+      "provider_complete": true,
+      "ethernet": {
+        "boot_frames_ignored": 2,
+        "bytes_from_guest": 205,
+        "driver": "virtio-net-pci",
+        "frames_from_guest": 4,
+        "frames_to_guest": 4,
+        "kernel": "8337c67cc9b1b9b1177cca6b2b808a3850bd9b45b4c7490f08a904d60d693d8e",
+        "path": "ARP + IPv4 + UDP",
+        "program": "f85f20255a0c9549b5b7f0e6971894949f7a2896846c9b4f164ece61f46217c2",
+        "readback": true,
+        "reply_bytes": 14,
+        "uefi": true
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "path": "guest",
+      "claim": "Hilbert-Schmidt criterion",
+      "provider_complete": true,
+      "ethernet": {
+        "boot_frames_ignored": 2,
+        "bytes_from_guest": 409,
+        "driver": "virtio-net-pci",
+        "frames_from_guest": 4,
+        "frames_reclaimed": 272,
+        "frames_to_guest": 4,
+        "kernel": "8337c67cc9b1b9b1177cca6b2b808a3850bd9b45b4c7490f08a904d60d693d8e",
+        "path": "ARP + IPv4 + UDP",
+        "program": "a5314925ee157f5a6e1576cc48affb3afba04925319d589f577c042d9362b1fb",
+        "readback": true,
+        "reply_bytes": 948,
+        "uefi": true
+      }
+    }
+  ]
+}
