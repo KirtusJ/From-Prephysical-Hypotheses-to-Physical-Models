@@ -1,0 +1,49 @@
+\section{Counting signs instead of jumps}
+\label{sec:roots}
+
+\turn{Lemma 1. Extrapolation with zeros allowed}
+Let \(v\) be real and integrable on \([0,T]\), with \(T\le C_1 N\) and \(m\le N\) sign changes. This means that one can put \(m\) cuts between the successive alternating signs, with zeros allowed on either side. If
+\(\sup_{|\xi|\le c}|\xi\widehat v(\xi)|\le E\), then for \(R\ge1\)
+\begin{equation}\label{eq:signbound}
+ \sup_{|\xi|\le R}|\widehat v(\xi)|\le
+ e^{C_2 N}(1+R)^m E ,
+\end{equation}
+where \(C_2\) depends only on \(c,C_1\). Arbitrarily many interruptions by zeros do not count as additional changes of sign.
+
+\turn{Proof}
+Choose \(h=d_0/N\) with \(d_0>0\) so small that \(hT\le\pi/6\) and all nodes \(\xi_j=(j-m/2+1/4)h\), \(0\le j\le m\), lie in \([-c,c]\). The quarter step gives \(|\xi_j|\ge h/4\), so all samples have magnitude at most \(4E/h\). Put \(z=e^{\im ht}\), \(z_i=e^{\im hr_i}\) at the \(m\) sign cuts \(r_i\), and \(P(z)=\prod_i(z-z_i)\). The identity
+\[
+ z^{-m/2}P(z)=(2\im)^m e^{\im h\sum_i r_i/2}
+             \prod_i\sin(h(t-r_i)/2)
+\]
+makes \(v(t)z^{-m/2}P(z)\) lie on a single complex ray. The additional factor \(z^{1/4}\) tilts it through at most \(\pi/24\). Consequently
+\begin{equation}\label{eq:cert}
+ \int_0^T |v(t)||P(z)|\dd t
+ \le 2\left|\int_0^T v(t)z^{1/4-m/2}P(z)\dd t\right|
+ \le 2^{m+3} E/h.
+\end{equation}
+The last inequality uses the coefficient norm of \(P\). This also treats \(m=0\), using the empty product and the triangle inequality for every target frequency.
+\clearpage
+
+\subsection{Keeping the exponential cost under control}
+
+For \(m\ge1\), take \(0\le\xi\le R\), and let
+\(\alpha=\xi/h+m/2-1/4\). Use \(z^\alpha\) on the right half-plane, real on the positive real axis. Its analytic branch on the short arc gives \(e^{\im\xi t}=z^{1/4-m/2}z^\alpha\). Let \(Q\) be its Newton interpolant at the sign cuts. The convex hull of the arc lies in \(1/2\le|z|\le1\), and \(\alpha\ge0\). There
+\[
+ \frac{|(z^\alpha)^{(j)}|}{j!}\le
+ \frac{[2(\alpha+m)]^j}{j!},\qquad 0\le j\le m.
+\]
+The divided difference formula used in Section~\ref{sec:filter} bounds the interpolation coefficients. With \(z\) itself as the last node it also bounds the remainder, including by continuity at the nodes. Thus
+\[
+ \norm Q_{\ell^1(\text{coefficients})}+
+ \sup_{z\text{ on arc}}\left|\frac{z^\alpha-Q(z)}{P(z)}\right|
+ \le 2\sum_{j=0}^m\frac{[C N(1+R)]^j}{j!}
+ \le e^{C' N}(1+R)^m .
+\]
+The last step uses the exponential series after taking out only \((1+R)^m\). There is no \(N^m\) loss.
+
+Integrate the interpolant against \(v(t)z^{1/4-m/2}\), using the sample bounds. Integrate the remainder using~\eqref{eq:cert}. Absorb \(1/h\) and \(2^m\) into \(e^{C_2 N}\). Reality gives the negative frequencies. This proves the lemma.
+
+\turn{Why the exponent changes}
+One qubit has at most \(\lfloor N/2\rfloor\) visits. Its sign changes between nonzero visits number at most \(\lfloor N/2\rfloor-1\). Returning to zero at each switch could double the number of boundaries. The entire function \(G_v\) sees the boundaries. The product in~\eqref{eq:cert} only sees the signs.
+\clearpage

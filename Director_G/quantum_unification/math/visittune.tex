@@ -1,0 +1,48 @@
+\section{Tuning the actual gate}
+\label{sec:tune}
+
+We need a construction with the \emph{exact} value and derivatives
+\[
+ \Theta(1)=-\pi/4,\qquad
+ \Theta^{(l)}(1)=0\quad(1\le l<d).
+\]
+Let \(V\) be the matrix that maps the coefficients of \(\lambda^{2j+1}\), \(1\le j\le d\), to their derivatives of orders \(0,\ldots,d-1\) at one, including the value. It is invertible by the same falling-factorial argument as before.
+
+Write \(J_n(x)\) for the vector of these derivatives of the exact \(\Theta\) in the coordinates~\eqref{eq:param}. Define
+\[
+ L_{j,n}=-\frac{g^2}{2}\,\mu_{2j+1}C_j
+             b^{2j+1} n^{(2d-2j)/(2d+1)},\qquad
+ L_n=\diag(L_{1,n},\ldots,L_{d,n}).
+\]
+Subtract the two expansions in~\eqref{eq:multiphase}, divide by two, apply \(V^{-1}\), and only then divide each entry by its own \(L_{j,n}\). By~\eqref{eq:warpm},
+\[
+ L_n^{-1}V^{-1}J_n(x)=x+e_n(x),\qquad
+ \sup_x |e_n(x)|\to0 .
+\]
+The errors are continuous in \(x\). For fixed \(n\) the finitely many cuts move continuously. A change of their ordering still gives convergence in \(L^1\) of both signs and continuity of the exact phase integrals and derivatives.
+
+Let \(J_*=(-\pi/4,0,\ldots,0)^T\). Choose \(b\) so large that \(L_n^{-1}V^{-1}J_*\) lies in the concentric ball of half the radius for all \(n\). This is possible since every exponent of \(n\) in the diagonal is nonnegative. For large \(n\) the continuous map
+\[
+ x\longmapsto L_n^{-1}V^{-1}J_*-e_n(x)
+\]
+takes the closed ball into itself. Brouwer's fixed point theorem gives the required exact setting.
+\clearpage
+
+\subsection{Error of the resulting schedule}
+
+At that setting the polynomial coefficients in~\eqref{eq:multiphase} for the half-difference are bounded. Indeed the exact derivative vector equals \(J_*\), and the remainder tends to zero in \(C^d\). Apply \(V^{-1}\) once more. Hence \(\sup|\Theta^{(d)}|\le C\) on the whole dilation interval. Taylor's theorem gives
+\[
+ |\Theta(\lambda)+\pi/4|\le C\Delta_N^d .
+\]
+For the displacement, use \(n=\lfloor N/(2M)\rfloor\) and \(k=n(M-d)-1\). Each branch sign has Fourier transform bounded by \(T(3WT/2)^k/k!\) on the enlarged band. The additional dilation factor is bounded. Since \(\log T=(2d/(2d+1))\log n+O(1)\), the resulting worst error is at most
+\begin{equation}\label{eq:hier}
+ C\Delta_N^{qd}+
+ \exp\left[-\frac{1-d/M}{2d+1}N\log N+O_{M,d,g,\mu}(N)\right]
+\end{equation}
+with \(q=2\) for both infidelities and \(q=1\) for diamond distance. This uses the entrywise estimates from Section~\ref{sec:state}. In particular an unwanted coherent phase contributes linearly to the channel distance but quadratically to the infidelity.
+
+First take the limit inferior of the normalized negative logarithm for fixed \(d,M\). Then take \(M\) arbitrarily large at that fixed \(d\). Since the optimal error cannot exceed that of any of these schedules, its rate is at least \(\min(qd\beta,1/(2d+1))\) for each \(d\). Maximizing proves Theorem 3. For \(\beta>0\) the maximum is attained at a finite integer.
+
+\turn{A second way to state the result}
+At exactly calibrated time, if the first \(d-1\) derivatives of the useful phase must vanish, the optimal normalized rate is \(1/(2d+1)\). For \(d>1\) the converse uses~\eqref{eq:poly} with \(d-1\) terms. Attainment of the rate here means an asymptotic infimum over schedules. The proof supplies no efficient algorithm for finding all their cuts.
+\clearpage

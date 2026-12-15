@@ -1,0 +1,44 @@
+\section{What a small record forces in time}
+\label{sec:filter}
+
+The remaining estimates are converses. Constants in \(O(N)\) in exponents are independent of \(T\) and of the schedule. Fix an interval \([a_0,b_0]\) strictly inside the band in~\eqref{eq:band}. Here \(a_0,b_0\) refer to frequencies.
+
+\turn{First continuation estimate}
+For \(v=f,p\) or \(s\), put \(G_v(\xi)=\im\xi\widehat v(\xi)\). This is an exponential sum with at most \(N+1\) terms, one for each time boundary. Its \(L^2\) norm on \([a_0,b_0]\) is at most \(C\rms\). We need
+\begin{equation}\label{eq:local}
+ \sup_{|\xi|\le c}|G_v(\xi)|\le e^{CN}\rms
+\end{equation}
+for a fixed \(c>0\). The Turán--Nazarov inequality gives this estimate. Here is an elementary version that also explains the cost of counting every time boundary.
+
+Write \(G_v(\xi)=\sum_{\ell=1}^m d_\ell e^{\im\xi t_\ell}\) with \(1\le m\le N+1\). Take \(c\) small, \(k=Lm\) with \(L\) a large fixed integer. Choose \(h\) in an interval of length \(c'/m\) such that
+\[
+ \xi+(k-j)h\in[a_0,b_0],\qquad |\xi|\le c,\quad 0\le j<m .
+\]
+For example center \(kh\) at the band midpoint, vary it by one eighth of the width, take \(c\) smaller than that eighth and \(b_0/L\) smaller still.
+
+For each fixed \(\xi\), averaging the sum of the \(m\) squared sample values in \(h\) makes it at most \(C m\rms^2\), by change of variables. Some \(h\) has this bound. It remains to extrapolate the values by a distance of \(k\) grid steps. The frequencies \(t_\ell\) in this interpolation need not be separated.
+\clearpage
+
+\subsection{A duration bound without a clock assumption}
+
+Interpolate \(z^k\) at \(e^{-\im h t_\ell}\), retaining just the distinct nodes, to get a polynomial of degree at most \(m-1\). Its coefficient \(\ell^1\) norm is at most
+\[
+ \sum_{j=0}^{m-1}2^j\binom{k}{j}\le 3^k.
+\]
+Indeed the Newton coefficient of order \(j\) is a divided difference bounded by \(\binom{k}{j}\) on the closed unit disk. Each product of \(j\) monic linear factors has coefficient sum in absolute value at most \(2^j\). For the divided difference bound one can integrate the \(j\)-th derivative over the simplex of convex combinations of its nodes, of volume \(1/j!\). This identity follows by induction from the fundamental theorem of calculus along a segment, integrating at fixed weights on the common interior nodes.
+
+Multiply the polynomial identities by \(d_\ell e^{\im(\xi+kh)t_\ell}\) and sum. They express \(G_v(\xi)\) as a combination of the controlled samples with the displayed coefficient cost. This proves~\eqref{eq:local} even when several nodes coincide.
+
+\turn{Why very long visits do not defeat the bound}
+Choose a nonnegative Schwartz kernel \(k_0\) of integral one with Fourier support inside \([-c,c]\). The normalized squared modulus of a Schwartz function supported in half that band in frequency suffices. Then Fourier inversion gives
+\[
+ \norm{(k_0*s)'}_\infty\le C e^{CN}\rms .
+\]
+Choose \(R_0\) with kernel mass outside \([-R_0,R_0]\) less than \(1/8\). At \(-R_0\) the convolution has absolute value at most \(1/8\). If a visit lasts at least \(2R_0\), take the first such visit and a point \(R_0\) from its start. The convolution there has magnitude at least \(3/4\). The points are at most \(2NR_0\) apart.
+
+Consequently, for a sufficiently large \(C_0\),
+\begin{equation}\label{eq:duration}
+ \rms\le e^{-C_0 N}\quad\Longrightarrow\quad T\le 2R_0N .
+\end{equation}
+The fact that \(s\) has magnitude one throughout the schedule is essential here.
+\clearpage

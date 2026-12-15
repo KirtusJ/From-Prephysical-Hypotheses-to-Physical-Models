@@ -1,0 +1,32 @@
+\section{A faster gate with one extra visit}
+\label{sec:five}
+
+Choose \(z>0\) small and set
+\[
+ y=z^{3/2},\qquad x=\frac{z^2}{2(z+y)}.
+\]
+Use the following schedule. Every entry is one visit.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+Force sign&\(b\)&\(a\)&\(-a\)&\(-b\)&\(b\)\\
+Length&\(x\)&\(y\)&\(y\)&\(z\)&\(z-x\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both controls integrate to zero. The first moments are
+\[
+ \int t f(t)\dd t=-y^2,\qquad
+ \int t p(t)\dd t=z(z-2x)-2xy=0.
+\]
+The two adjacent \(f\)-visits give \(|\Fh(w)|\le w y^2\), by shifting one onto the other and subtracting. The two vanishing moments give \(|\Ph(w)|\le w^2 T^3/2\) by Taylor expansion. Thus \(\rms=O(z^3)\).
+
+Write \(F_1,P_1\) for the two primitives from zero. The first is a triangle of area \(y^2\). The second is constant at height \(x\) throughout this triangle. Both primitives vanish at the endpoints. Integrating \(|t-r|\) against the product of the controls therefore gives \(-2\int F_1P_1=-2xy^2\). From~\eqref{eq:cross},
+\[
+ \Theta=-2g^2\mu_3 xy^2+O_W(g^2 T^5)
+       =-g^2\mu_3 z^4(1+o(1)).
+\]
+The exact expression is continuous in \(z\). Bracket \(z g^{1/2}\) on either side of \((\pi/(4\mu_3))^{1/4}\) and solve for \(-\pi/4\). Then \(g^2\rms^2=O(g^{-1})\).
+
+The two short visits have length of order \(g^{-3/4}\), the others of order \(g^{-1/2}\). At four visits the exponent of the error was only \(2/3\). The fifth visit improves it to one. This completes Theorem 2.
+\clearpage

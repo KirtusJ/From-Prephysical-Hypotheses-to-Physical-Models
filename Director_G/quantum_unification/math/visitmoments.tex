@@ -1,0 +1,101 @@
+\section{Independent control of inverse moments}
+\label{sec:moments}
+
+Take an integer \(M>d\), initially large at fixed \(d\). For a small real vector \(\alpha\in\RR^d\) define
+\begin{equation}\label{eq:inner}
+ B_\alpha(z)=z^M\frac{1+\sum_{l=1}^d\alpha_l z^{-l}}
+                            {1+\sum_{l=1}^d\alpha_l z^l},\qquad
+ u_\alpha(\theta)=\sgn\ii B_\alpha(e^{\im\theta}).
+\end{equation}
+The apparent singularity at zero is removable and the zero there has order at least \(M-d\). The denominator is nonzero on the closed disk when \(\sum|\alpha_l|<1\). On the unit circle the two sums are conjugate. The phase
+\[
+ M\theta-2\arg(1+\textstyle\sum_l\alpha_l e^{\im l\theta})
+\]
+is strictly increasing near \(\alpha=0\), in the sense of uniform positivity of its \(\theta\)-derivative for all sufficiently small parameters. It equals \(jM\pi\) at \(\theta=j\pi\). Thus \(u_\alpha\) is an odd periodic sign with \(M\) constant intervals on every half-period starting at \(j\pi\).
+
+Let \(c_k\) denote its complex Fourier coefficients, with the integral divided by \(2\pi\). For \(k>0\),
+\begin{equation}\label{eq:sines}
+ c_k=\frac{2}{\im\pi}\sum_{h\ge1,\ h\text{ odd}}
+              \frac{[z^k]B_\alpha(z)^h}{h}.
+\end{equation}
+Use the sine series of \(\sgn\sin\) composed with the increasing phase. Convergence in \(L^2\) is preserved by its bounded inverse derivative and finite degree. Negative powers on the boundary are conjugates and contribute no positive frequencies. For fixed \(k\) the sum is finite. In particular \(c_k=0\) for \(|k|<M-d\).
+
+\turn{Lemma 2}
+The vectors \(m(\alpha)\) with coordinates \(m_j=\sum_{k\ne0}|c_k|^2/k^{2j}\), \(1\le j\le d\), contain an open ball in their image for parameters arbitrarily near zero, for every \(M>d\).
+\clearpage
+
+\subsection{The derivative that vanishes, and the one that works}
+
+The switching points depend smoothly on \(\alpha\), by the strictly increasing phase. Integration on the constant intervals gives \(c_k=O_M(1/|k|)\), first derivatives \(O_M(1)\), and second derivatives \(O_M(|k|)\). These bounds hold uniformly in a small parameter ball. Consequently the moment sums through second derivatives converge uniformly, including for \(j=1\). This step avoids taking an \(L^2\) derivative of a moving jump.
+
+At zero the positive frequencies are \(hM\) for \(h\) positive odd. In \(B_\alpha^h/z^{hM}\), the linear coefficient for \(\alpha_l\) is \(h(z^{-l}-z^l)\). The coefficient of \(\alpha_l^2\) at frequency zero is \(-h^2\), from the product of the two linear terms. Mixed quadratic coefficients have no constant term. Shifts through order two are at most \(2d<2M\), the distance between odd centers. Thus there is no linear term in \(m\) and there are no mixed quadratic terms. From~\eqref{eq:sines},
+\[
+ m_j(\alpha)=m_j(0)+\sum_{l=1}^d D_{jl}\alpha_l^2+o(|\alpha|^2),
+\]
+where
+\begin{align*}
+ D_{jl}=\frac8{\pi^2}\sum_{h\ge1,\ h\text{ odd}}\big[&
+ (hM-l)^{-2j}+(hM+l)^{-2j}\\
+ &\hspace{50pt}-2(hM)^{-2j}\big].
+\end{align*}
+Both signs of the Fourier index are counted in this formula.
+
+At first glance the columns of \(D\) seem proportional for large \(M\), because every column begins with a multiple of \(l^2\). Keeping the next \(d-1\) orders is essential. Write \(s_k=\sum_{h\ge1,\ h\text{ odd}} h^{-k}\). Factoring \(16M^{-2j}/\pi^2\) out of row \(j\) gives the convergent series
+\[
+ \sum_{r\ge1}\binom{2j+2r-1}{2r}
+     s_{2j+2r}\,l^{2r} M^{-2r}.
+\]
+\clearpage
+
+\subsection{The determinant has a nonzero leading term}
+
+Expand the determinant in powers of \(M^{-2}\). Repeated values of \(r\) give proportional columns in the coefficient expansion and hence zero determinant. The first possible power is \(1+\cdots+d\). Its coefficient is the product of
+\[
+ \det\left[\binom{2j+2r-1}{2r}s_{2j+2r}\right]_{j,r=1}^d
+ \quad\text{and}\quad
+ \det[l^{2r}]_{r,l=1}^d .
+\]
+The second determinant is nonzero by the Vandermonde formula. Multiplying row \(j\) in the first by \((2j-1)!\) and column \(r\) by \((2r)!\) gives the matrix
+\[
+ (2j+2r-1)!\,s_{2j+2r}
+ =\int_0^\infty t^{2j}t^{2r}
+     \left(\sum_{h\ge1,\ h\text{ odd}} e^{-h t}\right)\frac{\dd t}{t}.
+\]
+This is a positive definite Gram matrix. The integral converges at both ends and a nonzero polynomial in \(t^2\) cannot vanish on an interval. The coefficient is nonzero, so \(D\) is invertible for all sufficiently large \(M\).
+
+Now fix such an \(M\). At \(\alpha=(v,\ldots,v)\) the Jacobian is \(2vD+o(v)\) as \(v\to0\), by continuity of the second derivatives. For small nonzero \(v\) the inverse function theorem supplies a local inverse near that point \(\alpha_0\). In particular we may use
+\begin{equation}\label{eq:param}
+ x=m(\alpha)-m(\alpha_0)
+\end{equation}
+as a coordinate in a closed ball about \(0\), with a continuous choice of the signs through their switching times. This proves Lemma 2 for large \(M\).
+
+\turn{A numerical warning}
+The derivative at zero itself vanishes. The theorem asserts local freedom at nearby nonzero parameters. It gives no useful lower bound on the radius of the ball as \(d\) or \(M\) grows. We will keep both fixed until after taking a large visit limit.
+\clearpage
+
+\subsection{An exact determinant for every admissible size}
+
+There is also a proof that needs no large-\(M\) qualification. Write
+\[
+ S_j(x)=\sum_{k\in\ZZ}(2k+1+x)^{-2j},\qquad |x|<1.
+\]
+The partial fraction formula for the squared cosecant, shifted by a half period (NIST DLMF 4.22.4), gives \(S_1(x)=(\pi/2)^2 Y\), where \(Y=\sec^2(\pi x/2)\). Differentiating the normally convergent series on compact subintervals gives \(S_j''=2j(2j+1)S_{j+1}\). Since
+\[
+ (Y^k)''=(\pi/2)^2\left[2k(2k+1)Y^{k+1}-4k^2Y^k\right],
+\]
+\(S_j\) is a polynomial of degree \(j\) in \(Y\) with leading coefficient \((\pi/2)^{2j}\).
+
+The entry \(D_{jl}\) is precisely
+\[
+ \frac8{\pi^2}M^{-2j}\left[S_j(l/M)-S_j(0)\right].
+\]
+Subtracting the value at zero means subtracting the polynomial's value at \(Y=1\). Thus the new polynomials have zero constant term in \(Y-1\). Set \(v_l=\tan^2(\pi l/(2M))\). Triangular elimination down the rows gives
+\begin{equation}\label{eq:jacobian}
+ \det D=\left[\prod_{j=1}^d \frac8{\pi^2}
+      \left(\frac{\pi}{2M}\right)^{2j} v_j\right]
+      \prod_{1\le i<l\le d}(v_l-v_i)>0 .
+\end{equation}
+This proves the same rank result for every \(M>d\).
+
+Each \(D_{jl}\) is positive by strict convexity in the paired summands. Thus each component has a strict minimum at zero. The image of a sufficiently small neighborhood of zero contains open sets but is itself not open. A linearization at the symmetric waveform misses precisely the freedom needed in the construction.
+\clearpage

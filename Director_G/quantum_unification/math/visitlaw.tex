@@ -1,0 +1,55 @@
+\section{A count that charges for every visit}
+\label{sec:law}
+
+Let \(\mu\) be a probability measure on \([0,W]\), \(0<W<\infty\). Assume
+\begin{equation}\label{eq:band}
+ \mu\ge c_0\,\mathbf1_{[w_1,w_2]}\dd w,\qquad 0<w_1<w_2,\quad c_0>0.
+\end{equation}
+Atoms, gaps elsewhere and an integrable singularity at the upper edge are allowed. Write \(\avg u=\int u(w)\dd\mu(w)\), \(\mu_j=\avg{w^j}\). Time and frequency are in reciprocal units. The coupling \(g>0\) is fixed unless stated otherwise.
+
+\turn{The rules}
+Two qubits with \(Z\) eigenvalues \(a,b\in\{1,-1\}\) start in the equal superposition of the four joint values. A bosonic field over \(L^2(\mu)\) starts in its vacuum. During a visit the applied force divided by \(gw\) is exactly one of \(a,-a,b,-b\). Thus
+\[
+ y(t)=a f(t)+b p(t),\quad
+ (f,p)\in\{(1,0),(-1,0),(0,1),(0,-1)\}.
+\]
+The controls are constant on at most \(N\) successive intervals of arbitrary positive lengths covering \([0,T]\). No idle intervals or extra pulses are supplied. A sign reversal starts another visit. The total time is free. No measurement, feedback or direct qubit interaction is allowed during the sequence.
+
+In the free interaction picture the generator in a branch is
+\[
+ g\,y(t)\,[\,a^\dagger(w e^{\im wt})+a(w e^{\im wt})\,].
+\]
+Only in this display do \(a^\dagger,a\) denote creation and annihilation. The force profile, including the factor \(w\), matters. Section~\ref{sec:state} gives the equivalent exact coherent-state evolution and fixes its phase.
+
+Read both qubits after tracing out the entire field. Let \(\err_N(g)\) be the infimum, over these schedules, of one minus the greatest squared overlap with a pure maximally entangled two-qubit state. For a mixed output \(\rho\) the squared overlap with \(\psi\) means \(\br{\psi,\rho\psi}\).
+\clearpage
+
+\subsection{The results}
+
+\turn{Theorem 1. Fixed coupling}
+For every \(g>0\) and every measure satisfying~\eqref{eq:band},
+\begin{equation}\label{eq:rate}
+ \log\frac1{\err_N(g)}=\frac{N}{3}\log N+O_{g,\mu}(N).
+\end{equation}
+A construction attains this accuracy in time \(T\eqq N^{2/3}\).
+Any family attaining~\eqref{eq:rate} up to an \(O(N)\) error in the logarithm requires \(T\ge cN^{2/3}\) eventually. Constants can depend on that error. In particular, as the target infidelity \(\delta\) decreases to zero, the least sufficient number of visits is asymptotic to
+\[
+ \frac{3\log(1/\delta)}{\log\log(1/\delta)} .
+\]
+The same rates hold for diamond distance to the specified gate \(\exp(-\im\pi Z\otimes Z/4)\). This follows from the matching phase construction and the lower bound using just the prescribed input.
+
+\turn{Theorem 2. Fixed visit count}
+Two visits cannot entangle the qubits. Three can, yet
+\(\inf_{g>0}\err_3(g)>0\). For fixed \(N\ge4\), as \(g\to\infty\),
+\begin{equation}\label{eq:fixed}
+ \err_N(g)\eqq
+ \begin{cases}
+ g^{-2/3},&N=4,\\
+ g^{-1},&N=5,\\
+ g^{\,2-4\lfloor N/2\rfloor/3},&N\ge6 .
+ \end{cases}
+\end{equation}
+Here \(u\eqq v\) means that their ratio stays between strictly positive finite constants. The same powers hold for the gate distance. The exceptional fifth visit permits a short pair of opposite forces inside a longer sequence. A uniform rescaling of the four-visit design misses this possibility.
+
+Both statements concern a continuum. On a single oscillator different histories can close exactly. The lower bound in~\eqref{eq:band} rules out relying on isolated zeros of a Fourier transform.
+\clearpage

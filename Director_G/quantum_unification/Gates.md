@@ -87,3 +87,9 @@ At P8 and P12 the [two prescriptions](Ordering.md) agree on two leading observat
 ## Q10.4 · Which energy, on which states?
 
 P7 and P10 require a domain test even after one proves Hilbert-space convergence. The [moment theorem](math/wickquestion.tex) separates the energy of the free detector, the admissible preparation and the regulator. With finite mean input energy, the cube root of the output energy has finite mean after the fourth-power operation. This power is optimal. The [joint preparation bound](math/wickdual.tex) applies even when both endpoint states can change. At P8 and P12 the [choice of volume](Volume.md) can remove a kinetic difference without resolving this obstruction. A spacetime observable, an operational energy assignment and a common matter dynamics are still missing.
+
+## Q11 · When calibration changes what can be inferred
+
+At P4 and P7 the [conditional field drive](math/visitstate.tex) has a joint phase. The entangling output excludes a restricted noise model but uses the tensor product, state rule and a joint mediator. At P9 and P11 a fixed clock uncertainty permits a [finite, uniformly tested gate](math/visitdata.tex). This is a mathematical specification of an externally timed apparatus. In particular a shared dilation is different from separate timing errors.
+
+At P8 and P12 an uncontrolled continuum or physical detector may multiply the apparent coupling. Even if each fixed calibration admits an ideal test in the limit, [the family need not](math/visitcost.tex). A microscopic proposal should derive the interaction, count intervening operations, and test whether different permissible preparations keep the same gain. Convergence for a fixed schedule cannot justify increasing its visit count as the regulator changes without additional estimates.

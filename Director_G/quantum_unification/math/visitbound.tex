@@ -1,0 +1,51 @@
+\section{Why the exponent is one third}
+\label{sec:bound}
+
+The preceding estimate reaches frequencies well above the actual field band. We now show that at least one such frequency must carry signal if the joint phase is appreciable.
+
+\turn{Two tail bounds}
+Take a smooth real even compactly supported function \(\chi\) equal to one on \([-1,1]\), and \(L=\max(1,T)\). Put
+\[
+ k_w(t)=\chi(t/L)\sin(w|t|).
+\]
+This does not change~\eqref{eq:cross} on the square of integration. Uniformly for \(w\in[0,W]\), \(|\widehat k_w|\le C L\), and
+\begin{equation}\label{eq:kernel}
+ |\widehat k_w(\xi)|\le C_W/|\xi|^2,\qquad |\xi|>2W+1.
+\end{equation}
+Indeed on the positive half-axis the transform is a sum of two sine integrals with frequencies \(w+\xi,w-\xi\). Integrating twice by parts gives \(1/v+O(1/(Lv^2))\) at each frequency \(v\). The sum of the two leading terms is \(2w/(w^2-\xi^2)\).
+
+For \(v=f,p\) and \(R>0\),
+\begin{equation}\label{eq:BV}
+ \int_{|\xi|>R}|\widehat v(\xi)|^2\dd\xi\le C\min(T,N/R).
+\end{equation}
+The first bound is Plancherel. For the second, use
+\(\int|v(t+h)-v(t)|^2\dd t\le C Nh\) for \(h>0\), since a change requires crossing a time boundary. Average over \(0<h<2/R\). On the Fourier side the multiplier \(2-2\sin(2\xi/R)/(2\xi/R)\) is at least one when \(|\xi|>R\).
+
+One bound knows how long the apparatus acted. The other knows how often it switched. Using only the first would leave open the possibility of an advantage from a very long schedule.
+\clearpage
+
+\subsection{Combining the costs}
+
+By Fourier inversion, the inner integral in~\eqref{eq:cross} equals
+\((2\pi)^{-1}\int \overline{\Fh(\xi)}\Ph(\xi)\widehat k_w(\xi)\dd\xi\).
+Suppose \(\rms\le e^{-C_0N}\), so \(T\le 2R_0N\). Let \(v\) be the control with fewer visits. If either has none, the phase is zero. Otherwise~\eqref{eq:kernel},~\eqref{eq:BV} and Cauchy--Schwarz give for \(R>2W+1\)
+\[
+ \frac{|\Theta|}{g^2}\le
+ C\left[N^2 R\sup_{|\xi|\le R}|\widehat v(\xi)|
+    +\min\left(\frac{T}{R^2},\frac N{R^3}\right)\right].
+\]
+We have used only the length bound for the other control on the inner frequency interval. Applying~\eqref{eq:local} and~\eqref{eq:signbound},
+\begin{equation}\label{eq:master}
+ \frac{|\Theta|}{g^2}\le e^{C N}(1+R)^{N/2}\rms+
+ C\min\left(\frac{T}{R^2},\frac N{R^3}\right).
+\end{equation}
+The extra \(R\) fits because at most \(N/2-1\) sign changes were needed.
+
+Fix \(g\). When infidelity is small, the left side is bounded below by a positive constant. Set \(R=C_* N^{1/3}\) with \(C_*\) sufficiently large. The last term is then too small to suffice. Hence
+\[
+ \rms^2\ \ge\ \exp[-\tfrac13N\log N-O(N)].
+\]
+The complementary cases of larger \(\rms\) or infidelity already satisfy the needed bounds. This proves the converse in~\eqref{eq:rate}.
+
+For a family attaining that rate, \(\rms\le\exp[-N\log N/6+O(N)]\) by purity. Now take \(R=c_*N^{1/3}\) with sufficiently small fixed \(c_*>0\). The first term of~\eqref{eq:master} tends to zero, forcing \(T\ge cR^2\). This proves the time bound. Inverting~\eqref{eq:rate} gives the visit count in Theorem 1.
+\clearpage

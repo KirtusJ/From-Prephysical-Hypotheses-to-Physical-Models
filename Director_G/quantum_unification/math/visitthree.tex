@@ -1,0 +1,44 @@
+\section{Why three visits can already entangle}
+\label{sec:three}
+
+If only one qubit is ever addressed, the result is a product. With all contacts to one qubit followed by all contacts to the other, condition on the field just before the latter block. More precisely, the two possible final field unitaries for the last qubit are \(U_+,U_-\). Remove \(U_+\) on the left, which leaves the partial trace unchanged. Use the spectral measure of \(U_+^*U_-\). The final qubit state is a mixture of the first qubit conditioned on this measure and the second qubit with the corresponding local phase. This follows by taking the two diagonal entries and the single off-diagonal entry in the last qubit. It is separable even if the field was entangled with the first qubit. This proves the two-visit obstruction.
+
+\turn{A test for a different ordering}
+Partial transposition on the second qubit sends the entry with indices \(ab,a'b'\) to the one with indices \(ab',a'b\). A separable state remains positive because transposing a positive single-qubit matrix preserves positivity. By~\eqref{eq:rho} the new matrix commutes with simultaneous reversal of both signs. In the subspace of parity \(\eta=\pm1\), take normalized combinations of \(++\) with \(--\), and \(+-\) with \(-+\). The diagonal entries of \(4\rho^\Gamma\) are
+\[
+ 1+\eta e^{-2(A+B-2C)},\qquad 1+\eta e^{-2(A+B+2C)}.
+\]
+The off-diagonal entry is \(e^{-2B-2\im(\Theta+D)}+\eta e^{-2A+2\im(\Theta-D)}\). Thus the determinant in this block equals
+\begin{equation}\label{eq:ppt}
+ 4e^{-2(A+B)}\left[
+ \sinh(2A)\sinh(2B)+\eta\big(\sinh^2(2C)+\sin^2(2\Theta)\big)
+ \right].
+\end{equation}
+The overlap phase \(D\) has canceled from the determinant. This is specific to the test and symmetry. A negative sign in the odd block suffices to certify entanglement with no discarded trials.
+\clearpage
+
+\subsection{An explicit three-interval witness}
+
+Take three successive visits of length \(\tau\), with forces proportional to \(a,b,a\) in that order. Put \(z=w\tau\) and \(d=2-2\cos z\). Summing the two outer intervals gives \(X=2\cos z\,Y\), pointwise. The two interactions across neighboring intervals give equal contributions to~\eqref{eq:cross}. Therefore
+\[
+ \begin{aligned}
+ A&=4g^2\avg{d\cos^2 z},&B&=g^2\avg d,\\
+ C&=2g^2\avg{d\cos z},&\Theta&=2g^2\avg{d\sin z}.
+ \end{aligned}
+\]
+Since \(0\le w\le W\), the three Gram entries are \(O_g(\tau^2)\). The determinant of the Gram matrix obeys
+\[
+ 0\le AB-C^2\le B\norm{X-2Y}^2=O_g(\tau^8).
+\]
+The bound follows by minimizing over real multiples of \(Y\). In contrast, \(\Theta=2g^2\mu_3\tau^3+O_g(\tau^5)\), and \(\mu_3>0\).
+
+For \(\eta=-1\) the square bracket in~\eqref{eq:ppt} is consequently
+\[
+ 4(AB-C^2)-4\Theta^2+O_g(\tau^8)
+ =-16g^4\mu_3^2\tau^6+O_g(\tau^8).
+\]
+For each fixed \(g>0\) this is strictly negative for all sufficiently short positive visits. The state is close to a product, but already entangled.
+
+\turn{What this test excludes}
+A prescribed classical random force independent of the controls, with phases added separately on the two addressed qubits, gives a mixture of product unitaries. It fails this test. The argument does not exclude a direct joint interaction or a model supplied with nonlocal readout rules. Nor does it establish separation in space. The contacts here use a common field operator.
+\clearpage

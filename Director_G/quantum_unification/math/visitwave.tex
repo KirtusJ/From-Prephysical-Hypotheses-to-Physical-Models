@@ -1,0 +1,45 @@
+\section{From a periodic sign to a finite schedule}
+\label{sec:wave}
+
+Use \(\zeta(\theta)=(1-\cos\theta)/2\), \(0\le\theta\le\pi\). For each integer \(n\) put
+\[
+ U_{n,\alpha}(\zeta(\theta))=u_\alpha(n\theta).
+\]
+Choose \(s(t)=U_{n,\alpha}(t/T)\), \(d'(t)=U_{n,\alpha_0}(t/T)\) as the two branch signs. Here \(d'\) names the second waveform, with \(d\) still the number of moments. The union of their partitions uses at most \(2Mn\) visits. By the frequency gap and the argument in Section~\ref{sec:rule}, both have zero time moments up to degree \(n(M-d)-2\).
+
+Write \(I_{j,n}(\alpha)\) for the integral on the unit interval of the squared \(j\)-th successive primitive of \(U_{n,\alpha}\), each primitive starting at zero. For each fixed \(j\), uniformly on our closed ball,
+\begin{equation}\label{eq:warpm}
+ n^{2j} I_{j,n}(\alpha)=C_j m_j(\alpha)+O(1/n),\qquad
+ C_j=\int_0^\pi \zeta'(\theta)^{2j+1}\dd\theta>0 .
+\end{equation}
+Use the same moment formula for \(j>d\) when estimating the error.
+
+\turn{Proof}
+Let \(V_j\) be the successive zero-mean periodic primitives of \(u_\alpha\). They are uniformly bounded for each fixed \(j\), by integration over a period. Parseval gives \(\int_0^{2\pi} |V_j|^2/(2\pi)=m_j\), with angular integration understood. The time primitive at \(\zeta(\theta)\) equals
+\[
+ \int_0^\theta
+  \frac{(\zeta(\theta)-\zeta(r))^{j-1}}{(j-1)!}\,
+  \zeta'(r)u_\alpha(nr)\dd r .
+\]
+Integrate by parts \(j+1\) times using the periodic primitives. At \(r=0\) the smooth factor is odd. Its even derivatives vanish there and the other terms contain an even-order primitive \(V_{2l}(0)=0\) by oddness.
+\clearpage
+
+\subsection{An expansion uniform in the unknown dilation}
+
+At \(r=\theta\) the first nonzero boundary contribution is \(n^{-j}\zeta'(\theta)^j V_j(n\theta)\). All remaining terms are \(O(n^{-j-1})\) uniformly. Square and integrate with the extra factor \(\zeta'\). Replacing \(V_j(n\theta)^2\) by its mean costs \(O(1/n)\) after scaling, since the difference has a bounded periodic primitive in its fast argument. This proves~\eqref{eq:warpm}.
+
+Set \(T=b n^{2d/(2d+1)}\), \(b>0\) fixed. For either branch, repeated use of~\eqref{eq:byParts} yields
+\begin{equation}\label{eq:multiphase}
+ \Phi_\lambda(s)=
+ -g^2\sum_{j=1}^d\mu_{2j+1}\lambda^{2j+1}
+                 T^{2j+1} I_{j,n}(\alpha)
+ +o_{C^d}(1) .
+\end{equation}
+We justify the remainder before using the formula. Take \(J\) integrations of the type~\eqref{eq:byParts}, with \(J\) fixed but large. Endpoint terms vanish by the moment conditions for all sufficiently large \(n\). From~\eqref{eq:warpm} the terms \(d<j\le J\) cost \(O(T^{2j+1}n^{-2j})=o(1)\), including their first \(d\) dilation derivatives. The triangular remainder has derivatives of these orders bounded by
+\[
+ C_{J,d}(1+T)^d T^{2J+2} n^{-2J}.
+\]
+This uses the \(L^2\) bound of the \(J\)-th primitive and a factor at most \(T\) per derivative of the sine. Choose \(J>d(d+2)\). The exponent of \(n\) is then strictly negative. This estimate holds uniformly over the parameter ball and \(1/2\le\lambda\le3/2\).
+
+One must keep the actual finite \(I_{j,n}\) in~\eqref{eq:multiphase} while calibrating. Multiplying a small error in a moment by a diverging time factor could leave a measurable phase.
+\clearpage

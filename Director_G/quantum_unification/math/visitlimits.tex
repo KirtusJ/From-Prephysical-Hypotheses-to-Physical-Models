@@ -1,0 +1,28 @@
+\section{What was paid for}
+\label{sec:limits}
+
+\turn{Inputs}
+The field Hamiltonian, vacuum, coupling law, tensor factors, unitary evolution, state rule and final readout have been supplied. The clock in Sections~\ref{sec:clock}--\ref{sec:fixedclock} can run at a wrong rate. It is still classical and externally programmed. No model of the mechanism that changes an address or a force sign was required. Work, spatial support, switching bandwidth and the cost of calibrating \(g\) remain outside the count.
+
+\turn{Interpretation}
+The common field retains a sign-dependent displacement and an ordered phase. Only the latter can act as the desired coherent interaction here. A classical joint controller instructed to apply that interaction would trivially pass the gate test. The separability argument excludes the narrower comparison in Section~\ref{sec:three}. Even for the quantum field, a small record refers to the final field. It places no comparable bound on the record at intermediate times.
+
+A formal application to a reduced theory of gravity would need to identify the mediator, derive the band and gain from a physical state, justify each control on the constrained Hilbert space, and pass from a finite schedule to an actual experiment. Convergence of a model for each fixed schedule need not be uniform in the number or frequency of controls. This study supplies no such passage by itself.
+
+\turn{Limits of the results}
+Theorems 1 and 2 optimize in different orders. Their constants are not claimed uniform in a joint limit of large gain and many visits. Theorem 3 resolves the leading coefficient of \(N\log N\), whereas Theorem 4 leaves a gap between two powers of \(N\). Neither fixes the optimal exponent for a fixed fractional tolerance. Theorem 5 concerns approximation without a rate. The examples with integer lifts are a warning against reading a cost bound into a closure criterion.
+\clearpage
+
+\subsection{Evidence and verification boundaries}
+
+\turn{Analytic arguments}
+The general statements rest on the proofs above. The finite calculations check normalizations, proposed schedules, and several ways they can fail. They do not exhaust the space of controls.
+
+\turn{Formal checks}
+In Lean 4.19, \texttt{VisitAlgebra.lean} checks the parity determinant reduction, the widths and moments of the five-visit sequence, and its overlap scaling. \texttt{VisitClock.lean} proves the finite moment interpolation and the derivative obstruction in the power basis, as well as a three-interval realization of two cell averages. The power-basis test uses the Euler derivative \(\lambda\mathrm d/\mathrm d\lambda\) at one. Its positive orders span the same derivative rows as ordinary positive derivatives. \texttt{VisitAnalytic.lean} checks the complex rectangle bound, the reality constraint, and the gain inequality. The full operator and asymptotic proofs have not been formalized.
+
+\turn{Computational checks}
+The real enclosures in \texttt{checks/visits.py} and \texttt{checks/visit\_clock.py} run on the host. An additional C calculation in a PCP-OS guest evaluates finite-field versions of the nested grids and the five-visit identities. It uses the prime \(2013265921\), replacing the angle grid by powers of a root of unity. It checks 11404 zero moments and 66 first nonzero moments across 33 grids. A displacement of one cut spoils the zeroth moment in 256 further tests.
+
+The host verifier uses closed forms for the grid overlaps. Nine alterations to the record are rejected. These are modular identities and integrity tests. The guest and host share a machine, and the host supplies compilation, emulation and interpretation. The guest run is neither a hardware experiment nor independent calibration.
+\clearpage

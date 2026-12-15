@@ -110,7 +110,12 @@ modules={
 'MomentTransfer':'smallPart largePart endpoint mixture',
 'SpectralTest':'tail radial vacuum',
 'PairCommutator':'pair telescoping vacuum',
-'SoftGram':'cross generating surplus variance varianceBound same opposite angular coefficient'}
+'SoftGram':'cross generating surplus variance varianceBound same opposite angular coefficient',
+'LatticeJet':'fourth sixth midpoint midpointLoss sixthHeat midpointQuadratic volumeResidual',
+'CreatorEstimate':'cross creator pairScale',
+'VisitAlgebra':'parity odd widths moments forced scaling',
+'VisitClock':'noFlat hasSlope moments flat3 duty',
+'VisitAnalytic':'bounded rectangle vertical realOnRay endpoints uncertainty'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

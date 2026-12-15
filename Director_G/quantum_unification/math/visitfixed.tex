@@ -1,0 +1,125 @@
+\section{An interval that does not shrink}
+\label{sec:fixedclock}
+
+At zero normalized rate, a basic question is still unanswered. Is a fixed fractional error in the clock fatal, or can enough visits compensate for it?
+
+\turn{Theorem 4. Fixed clock interval}
+Fix \(0<a_0<b_0<\infty\) and allow every \(\lambda\in[a_0,b_0]\), with \(g>0\) fixed. For any probability law supported in \([0,W]\) with \(\mu_3>0\), the optimal worst error \(D_N\) satisfies
+\begin{equation}\label{eq:fixedclock}
+ c N^{-C}\ \le\ D_N\ \le\ C' N^{-c'}
+\end{equation}
+for positive constants independent of \(N\). The statement holds for both infidelities and unsquared diamond distance. Equivalently, \(\log(1/D_N)\eqq\log N\). We do not determine the power. This result does not need a continuum of modes. Even one positive frequency suffices.
+
+\turn{A bounded analytic response}
+Combine phase and displacement into one function of a complex clock setting,
+\[
+ H(z)=g^2\avg{(zw)^2\iint f(t)p(r)
+                e^{\im zw|t-r|}\dd t\dd r}.
+\]
+The function is entire for each finite schedule, real on the imaginary axis, and satisfies \(H(-\overline z)=\overline{H(z)}\). On the real axis,
+\[
+ \ii H(\lambda)=\Theta(\lambda),\qquad
+ |\re H(\lambda)|\le (A(\lambda)+B(\lambda))/2.
+\]
+Indeed the cosine of the absolute difference equals the cosine of the signed difference. Its integral gives the real part of the displacement inner product.
+
+In the upper half-plane, two visits of lengths \(u,v\) with gap \(h\ge0\) contribute, apart from signs and \(g^2\), the spectral average of
+\[
+ -e^{\im zwh}(1-e^{\im zwu})(1-e^{\im zwv}).
+\]
+Its modulus is at most four. All pairs between \(f,p\) are disjoint in time. Hence \(|H|\le 4g^2N^2\) throughout the closed upper half-plane, independently of the duration.
+\clearpage
+
+\subsection{A power-law obstruction independent of time}
+
+Suppose the worst error is \(\delta\ll1\), and let \(q=2\) for either infidelity and \(q=1\) for diamond distance. The phase argument of Section~\ref{sec:clock} gives a single \(Q\) with \(|Q|\ge\pi/4\) and
+\[
+ |H(\lambda)-\im Q|\le C\delta^{1/q}
+ \qquad (a_0\le\lambda\le b_0).
+\]
+Consider \(h=H/Q-\im\). Its modulus at \(\im y\), \(y=\sqrt{a_0 b_0}\), is at least one because \(H(\im y)\) is real. On the positive interval it is at most \(C\delta^{1/q}\) and on the reflected interval at most three by symmetry. Everywhere else on the real line it is bounded by \(C_g N^2\).
+
+The Poisson weight of either interval as seen from \(\im y\) is
+\[
+ \theta=\int_{a_0}^{b_0}\frac{y}{\pi(x^2+y^2)}\dd x
+       =\frac1\pi\arcsin\frac{b_0-a_0}{b_0+a_0}\in(0,1/2).
+\]
+The submean inequality for \(\log|h|\) therefore gives
+\[
+ 1\le(C\delta^{1/q})^\theta\,3^\theta
+           (C_g N^2)^{1-2\theta}.
+\]
+For details, map the unit disk to the upper half-plane by
+\(\im y(1+\zeta)/(1-\zeta)\). Apply the inequality to the maximum of \(\log|h|\) and a negative constant on concentric circles. Pass to the boundary using bounded convergence. The one point at infinity has zero measure. Then lower the truncation. The boundary measure is the displayed Poisson density.
+
+It follows that \(\delta\ge c N^{-2q(1-2\theta)/\theta}\).
+Duration is necessary too. Apply the same argument to \(h(z)/(z+\im)^2\). Its modulus at \(\im y\) is at least \((1+y)^{-2}\). The original integral gives \(|H(z)|\le g^2 W^2 |z|^2T^2\) in the upper half-plane. Thus the same bound holds with \(1+T\) replacing \(N\), up to a constant. A finite set has zero Poisson weight and needs a different analysis.
+\clearpage
+
+\subsection{A signed approximation with controlled coefficients}
+
+We give an upper construction, first allowing the two branch functions \(s,d'\) to take arbitrary values in \([-1,1]\). They will be converted into legal signs at the end.
+
+Write \(x=\lambda^2\), \(A_0=a_0^2,\ B_0=b_0^2\). On \([A_0,B_0]\), approximate \(-\pi x^{-3/2}/4\) by a polynomial \(P_m(x)=\sum_{j<m} p_j x^j\). There are constants \(L>1,\ \rho<1\), independent of \(m\), for which
+\[
+ \sup|P_m+\pi x^{-3/2}/4|\le C\rho^m,\qquad
+ \sum_{j<m}|p_j|\le L^m .
+\]
+Truncate the binomial series in \(1-x/B_0\). Its coefficients grow at most linearly, and \(0\le 1-x/B_0\le1-A_0/B_0<1\). Expanding back into powers of \(x\) costs at most an exponential factor.
+
+Choose \(2m\) equally spaced \(r_i\) on \([1/2,1]\) including the ends. For \(0<\tau<1\) small, set
+\[
+ R_i(x)=\avg{\frac{w^3}{1-\tau r_i x w^2}} .
+\]
+We require that \(\sum_i c_i R_i\) have the first \(2m\) Taylor coefficients of \(P_m\), with \(p_j=0\) for \(m\le j<2m\). This amounts to
+\begin{equation}\label{eq:inverse}
+ \sum_{i=1}^{2m}c_i r_i^j=\frac{p_j}{\tau^j\mu_{3+2j}},
+                  \qquad 0\le j<2m .
+\end{equation}
+The denominators are positive. In fact \(\mu_{3+2j}\ge c\,u^{2j}\) for some \(c,u>0\), by restricting to \(w\ge u\) of positive measure. The right-hand side is bounded by \(C_0^m\tau^{-m}\) with \(C_0\) independent of \(\tau\). The zeros in its second half are essential to this estimate.
+\clearpage
+
+\subsection{From coefficients to off-resonant blocks}
+
+The inverse Vandermonde in~\eqref{eq:inverse} has rows equal to the coefficients of the Lagrange polynomials \(\prod_{j\ne i}(x-r_j)/(r_i-r_j)\). For \(l=2m-1\), their coefficient norm is at most
+\[
+ \frac{2^l(2l)^l}{(i-1)!(2m-i)!}
+ \le\frac{(8l)^l}{l!}\le(8\ee)^l.
+\]
+Thus \(\sum_i|c_i|\le C_1^m\tau^{-m}\). Take \(\tau B_0 W^2<1/2\). The sum of the Taylor tails is bounded by
+\[
+ 2\mu_3 C_1^m\tau^{-m}(\tau B_0 W^2)^{2m}.
+\]
+Choose \(\tau>0\) once, small enough that this is \(O(2^{-m})\). Consequently for some \(C_2>1\) and \(\sigma<1\)
+\begin{equation}\label{eq:approx}
+ \sum_i |c_i|\le C_2^m,\qquad
+ \sup_{\lambda\in[a_0,b_0]}
+ \left|\lambda^3\sum_i c_i R_i(\lambda^2)+\frac{\pi}4\right|
+ \le C\sigma^m .
+\end{equation}
+
+\turn{Generating the kernels}
+Give each index its own block of length \(L_m=B^m\), \(B\) a sufficiently large fixed number. In its local time variable put
+\[
+ y_i(t)=a_i\cos(\Omega_i t),\qquad
+ \Omega_i=(\tau r_i)^{-1/2},\qquad
+ a_i^2=\frac{4|c_i|\Omega_i^2}{g^2 L_m}.
+\]
+Take the branch pair \((s,d')=(y_i,0)\) if \(c_i<0\) and \((0,y_i)\) otherwise. Then the difference of the branch phases implements a signed sum. For \(B\) large the amplitudes are at most one and \(\sum_i|a_i|\) decreases exponentially in \(m\). All carrier frequencies lie in a fixed compact interval strictly above \(b_0 W\).
+\clearpage
+
+\subsection{Displacements, cross terms and legal visits}
+
+For \(v=\lambda w\), \(0\le v\le b_0W\), integration of the two exponentials gives \(|\widehat y_i(v)|\le C|a_i|\) on its block. The integral
+\[
+ \int_0^t\sin(v(t-u))\cos(\Omega_i u)\dd u
+   =\frac{v}{\Omega_i^2-v^2}\left[\cos(vt)-\cos(\Omega_i t)\right]
+\]
+gives \(\osc_v(y_i)=-a_i^2v L_m/[2(\Omega_i^2-v^2)]+O(a_i^2)\), uniformly. Multiply by \(g^2\lambda^2 w^2\), average, and take the half-difference of the two branches. The leading term is exactly \(c_i\lambda^3R_i(\lambda^2)\). Each cross term between blocks factors into two Fourier integrals and costs \(O(|a_i a_j|)\), including arbitrary block origins. Thus the record size and deviation of the joint phase from \(-\pi/4\) are both exponentially small in \(m\).
+
+Now split \(T=2mL_m\) into \(K=\lfloor N/3\rfloor\) equal cells, width \(\ell=T/K\). Replace each branch by a sign that starts positive and is positive for fraction \((1+\text{cell mean})/2\) of the cell. Their union gives at most three visits per cell. Drop zero lengths. No idle period is used.
+
+On each cell the difference has mean zero. Subtract the kernel at the left endpoint to bound the change in a Fourier integral by \(CT\ell\). For the triangular phase use half the square integral with \(\sin(v|t-u|)\). On each cell rectangle the old and new products have identical integrals. Lipschitz continuity, including on the diagonal, gives phase error \(CT^2\ell\). Dilation factors stay bounded.
+
+Choose \(m=\lfloor c_*\log N\rfloor\) with \(3c_*\log B<1\). Both the averaging errors and the original block errors decay at least as a positive power of \(1/N\). Section~\ref{sec:state} now proves the upper bound in~\eqref{eq:fixedclock}. This construction can waste many visits. It proves the order of the logarithm.
+\clearpage

@@ -1,0 +1,67 @@
+\section{How many powers of the clock survive?}
+\label{sec:kernel}
+
+On \(1/2\le\lambda\le3/2\), \(C^k\) will mean uniform control through \(k\) derivatives in \(\lambda\), for fixed \(k\). The kernel from Section~\ref{sec:bound} satisfies for \(|\xi|>4W+1\)
+\begin{equation}\label{eq:ktaylor}
+ \widehat k_{\lambda w}(\xi)=
+ -2\sum_{j=1}^d\frac{(\lambda w)^{2j-1}}{\xi^{2j}}
+ +O_{C^k}(|\xi|^{-2d-2}) .
+\end{equation}
+To check uniformity, the half-axis integral at frequency \(v=\lambda w\pm\xi\) has leading term \(1/v\). After \(P\) integrations by parts, all further boundary terms vanish since \(\chi=1\) near zero. The remainder is a real or imaginary part of a constant times
+\[
+ v^{-P}\int_0^\infty L^{-P}\chi^{(P)}(t/L)e^{\im vt}\dd t .
+\]
+Taking up to \(k\) derivatives costs at most \(C L^k\) for \(|v|>1\). Taking \(P\ge 2d+2+k\) suffices since \(L\ge1\). Adding the two leading terms and expanding the geometric series gives~\eqref{eq:ktaylor}.
+
+Suppose along a subsequence the nominal infidelity is at most \(\exp[-(r+o(1))N\log N]\) with \(r>0\). Thus \(T=O(N)\). Take \(0<b<r\), \(R=N^b\). By the sign lemma the less visited control has transform bounded by
+\[
+ \exp[-\tfrac12(r-b+o(1))N\log N]\qquad (|\xi|\le R).
+\]
+For fixed \(k\), this beats the polynomial growth of the other transform and all required derivatives of the kernel there. On \(|\xi|>R\), use~\eqref{eq:ktaylor} with~\eqref{eq:BV}. If \(b(2d+3)>1\), the integrated remainder is \(O(N/R^{2d+3})=o(1)\).
+\clearpage
+
+\subsection{A finite list of odd powers}
+
+Since~\eqref{eq:cross} also supplies \(\lambda^2\), we have shown
+\begin{equation}\label{eq:poly}
+ \Theta(\lambda)=\sum_{j=1}^d c_{j,N}\lambda^{2j+1}+o_{C^k}(1),
+ \qquad r>1/(2d+3).
+\end{equation}
+The coefficients can grow. Their common omission of a constant term matters. In particular, if the nominal infidelity attains the logarithmic rate in~\eqref{eq:rate} including the \(O(N)\) remainder, we can take \(R=c_* N^{1/3}\) with \(c_*\) small, as in Section~\ref{sec:bound}. Then
+\[
+ \Theta(\lambda)=\lambda^3\Theta(1)+O_{C^k}(N^{-2/3}),\qquad
+ |\Theta(1)|=O(1).
+\]
+The last bound uses \(CN/R^3\) for the first term of the expansion. At this rate, canceling the first derivative of a useful phase is impossible.
+
+More generally, if the first \(d\) derivatives at \(1\) tend to zero, all \(c_{j,N}\) in~\eqref{eq:poly} tend to zero. Indeed the derivative matrix has columns indexed by \(p_j=2j+1\) and rows of falling factorials \((p_j)_l\), \(1\le l\le d\). Divide each column by \(p_j\). The remaining rows evaluate monic polynomials of successive degrees \(0,\ldots,d-1\) at distinct points. Invertibility contradicts~\eqref{eq:closephase} at \(\lambda=1\).
+
+\turn{From an interval to derivatives}
+Let a subsequence have worst error with positive logarithmic rate \(r\). By Theorem 1, \(r\le1/3\). Pick the integer \(d\ge1\) such that
+\[
+ 1/(2d+3)<r\le 1/(2d+1).
+\]
+For infidelity put \(q=2\), and for unsquared distance put \(q=1\). If \(r>qd\beta\), choose \(\beta'>\beta\) with \(r>qd\beta'\). The case \(\beta=\infty\) needs no extra bound.
+\clearpage
+
+\subsection{Proof of the upper bound on the rate}
+
+Put \(h=\exp(-\beta'N\log N)/(d+1)\). All points \(1+lh\), \(0\le l\le d\), are allowed for large \(N\). At these points the phase differs from one constant by at most
+\[
+ C\exp[-(r/q+o(1))N\log N].
+\]
+For \(1\le j\le d\), form the \(j\)-th forward difference divided by \(h^j\). The constant cancels. The bound tends to zero even at \(j=d\). This difference is an average of the \(j\)-th derivative over shifts of length at most \(jh\), by repeated integration. Replacing it by the derivative at \(1\) costs at most
+\[
+ jh\,\sup_{[1,1+jh]}|\Theta^{(j+1)}|.
+\]
+The derivative grows at most polynomially in \(N\) directly from~\eqref{eq:cross} and \(T=O(N)\). Hence this term tends to zero too.
+
+This is precisely the combination of derivatives excluded on the preceding page. It follows that
+\[
+ r\le\min\{1/(2d+1),\,qd\beta\}.
+\]
+This argument applies to every positive subsequential rate, including for schedules within a factor two of the infimum. Thus the maximum over \(d\) is an upper bound on the limit superior in Theorem 3. If \(\beta=0\) the bound is already sharp at this normalization, since the infidelity is at most one and diamond distance at most two.
+
+\turn{What the converse leaves to construct}
+For each \(d\) we must simultaneously retain a useful phase, cancel its first \(d-1\) derivatives and keep both field displacements exponentially small on the scale \(N\log N\). Simply choosing \(d\) independently timed copies of the gate and concatenating them would divide the visit budget among the copies. The following construction uses the full time interval for every moment condition.
+\clearpage

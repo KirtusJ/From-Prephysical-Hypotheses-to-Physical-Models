@@ -1,0 +1,71 @@
+\section{What strong coupling can buy}
+\label{sec:speed}
+
+Now \(N\) is fixed. Label the less visited qubit by \(f\). Let \(j\le\lfloor N/2\rfloor\) be its number of visits, necessarily at least one for nonzero phase. Write \(m\le j-1\) for its sign changes ignoring zeros. We use the following consequences of the sign proof, with constants allowed to depend on \(N\). They apply for all sufficiently small \(\rms\) by~\eqref{eq:duration}.
+\begin{align}
+ |\Fh(\xi)|&\le C_N\rms(1+|\xi|)^m,\label{eq:fixfreq}\\
+ \int |f(t)|\prod_{i=1}^m |t-r_i|\,\dd t&\le C_N\rms,
+ \qquad \left|\int t^k f(t)\dd t\right|\le C_{N,k}\rms .
+ \label{eq:fixmom}
+\end{align}
+The product estimate uses~\eqref{eq:cert} and \(|e^{\im ht}-e^{\im hr_i}|\ge c_N|t-r_i|\) on the short arc. For the last bound interpolate \(z^{m/2-1/4}(\log z/(\im h))^k\) on that arc instead of the power in Section~\ref{sec:roots}. All derivatives needed are bounded for fixed \(N,k\) on the convex hull. For \(m=0\) use the estimate of \(\int |f|\).
+
+Let \(L_f=\int |f|\). Delete neighborhoods of radius \(L_f/(4m)\) around the cuts if \(m>0\). At least half the mass remains, and the product there is at least \((L_f/(4m))^m\). Thus
+\[
+ L_f\le C_N\rms^{1/j},\quad L_p\le C_N\rms^{1/(N-j)},\quad
+ T\le C_N\rms^{1/(N-j)} .
+\]
+For \(p\) we have simply used its upper bound of \(N-j\) visits. This last time bound is useful when one of the probes is visited only once or twice.
+\clearpage
+
+\subsection{The shorter control limits the phase}
+
+Put \(k(t)=\int_0^T p(r)\sin(w|t-r|)\dd r\). On the time interval
+\[
+ \norm{k}_\infty\le C T^2,\quad
+ \norm{k'}_\infty\le C T,\quad
+ k''=2w p-w^2 k
+\]
+in the weak sense. In particular \(k'\) is Lipschitz with a bounded constant. The estimates are uniform over \(w\) in the band.
+\begin{itemize}
+\item For \(j=1\), \(|\int f k|\le C_N\rms T^2\).
+\item For \(j=2\) and one sign change, subtract \(k(r_1)\) inside the integral. Equation~\eqref{eq:fixmom} bounds the remainder by \(C_N\rms T\). The constant term costs \(O_N(\rms T^2)\).
+\item For \(j=3\) and two changes, subtract the linear interpolant at the two cuts. Its coefficients are bounded, and the error is at most \(C|(t-r_1)(t-r_2)|\), by the divided difference estimate for a Lipschitz derivative. Thus the total is \(O_N(\rms)\). With fewer changes use the preceding bounds.
+\end{itemize}
+For \(j\ge4\) use~\eqref{eq:fixfreq} and \(|\Ph(\xi)|\le C_N/|\xi|\) by bounded variation. In Fourier space, take \(R=\rms^{-1/j}\). Beyond a fixed band but below \(R\), the integral is bounded by
+\(C_N\rms\int_1^R x^{j-4}\dd x\) using~\eqref{eq:kernel}. The bounded interval costs \(O_N(\rms)\) and the tail \(O_N(R^{-3})\). Altogether,
+\begin{equation}\label{eq:exponents}
+ |\Theta|\le C_N g^2\rms^{r_j},\qquad
+ r_j=\begin{cases}
+ 1+2/(N-1)&j=1,\\
+ 1+1/(N-2)&j=2,\\
+ 3/j&j\ge3.
+ \end{cases}
+\end{equation}
+Only feasible rows of the table are used. The special proof at \(j=3\) avoids the spurious logarithm that would result from integrating \(1/x\).
+\clearpage
+
+\subsection{The distinction between three and four}
+
+Suppose first that three visits can give a sequence of outputs approaching a maximally entangled state, allowing \(g\) to vary arbitrarily. Then \(g\rms\to0\) while \(|\Theta|\) stays away from zero. No sequence with \(g\to0\) can do this. Indeed each ordered pair of visits to different qubits contributes at most \(4g^2\) to \(|\Theta|\), by integrating the two exponentials on disjoint intervals. The factor \(w^2\) cancels both denominators.
+
+Therefore \(g\) is eventually bounded below, so \(\rms\to0\). With \(N=3\) the only relevant row is \(j=1\), and~\eqref{eq:exponents} gives \(|\Theta|\le C g^2\rms^2\to0\). This contradiction proves a positive infimum for three visits. Section~\ref{sec:three} already gave a negative partial transpose for three.
+
+For \(N\ge4\) and \(g\to\infty\), schedules with small infidelity must have \(\rms\) small. For \(\rms\le1\) the smallest possible exponent in~\eqref{eq:exponents} gives the weakest restriction, hence one valid for all schedules:
+\[
+ r_*=\min_j r_j=
+ \begin{cases}
+ 3/2&N=4,\\
+ 4/3&N=5,\\
+ 3/\lfloor N/2\rfloor&N\ge6 .
+ \end{cases}
+\]
+It follows that \(\rms\ge c_N g^{-2/r_*}\) and
+\[
+ \delta\ge c'_N g^{\,2-4/r_*}.
+\]
+This proves all the lower powers in~\eqref{eq:fixed}.
+
+\turn{Why the fifth visit merits its own construction}
+With five visits one probe can be addressed twice, the other three times. The latter can still cancel two moments while leaving room for a much shorter intervention on the first probe. The time occupied by the two probes need not have the same exponent in \(g\).
+\clearpage

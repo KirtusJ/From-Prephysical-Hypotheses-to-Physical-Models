@@ -1,0 +1,52 @@
+\section{Building the phase over a growing time}
+\label{sec:phase}
+
+Let \(Y(t)=\int_0^t y\) with \(Y(T)=0\). Two integrations by parts give
+\begin{equation}\label{eq:byParts}
+ \osc_w(y)=-w\int_0^T Y(t)^2\dd t+w^2\osc_w(Y).
+\end{equation}
+For example, the inner integral first becomes \(w\int_0^t Y(r)\cos(w(t-r))\dd r\). The derivative of the moving endpoint in the outer integration gives the first term. Omitting this term would remove the effect sought here.
+
+\turn{Control of the remainder}
+For \(y(t)=u_n(t/T)\), write \(Y_j\) for the \(j\)-th successive primitive from zero. For \(1\le j\le3\) and \(n\ge5\), every \(Y_j(T)=0\) by moment cancellation. We claim
+\begin{equation}\label{eq:primitivebound}
+ \norm{Y_j}_{L^2(0,T)}^2\le C_j\,T^{2j+1}n^{-2j}.
+\end{equation}
+It suffices to take \(T=1\). Extend by zero. Plancherel gives
+\[
+ \norm{Y_j}_2^2=(2\pi)^{-1}\int_{\RR}|\widehat u_n(\xi)|^2|\xi|^{-2j}\dd\xi .
+\]
+On \(|\xi|>c n\) use the denominator and \(\norm{u_n}_2=1\). On the remaining frequencies use the Taylor bound \(|\xi|^{n-1}/(n-1)!\). The integral there is bounded by
+\[
+ \frac{2(c n)^{2n-1-2j}}{(2n-1-2j)((n-1)!)^2}.
+\]
+For any sufficiently small fixed \(c>0\) this is exponentially small, since \((n-1)!\ge ((n-1)/e)^{n-1}\). Rescaling proves the claim. Moment cancellation at the endpoints is what permits the Fourier calculation for these primitives.
+
+The estimate \(|\osc_w(v)|\le T\norm{v}_2^2/2\) now suffices after iterating~\eqref{eq:byParts} three times.
+\clearpage
+
+\subsection{Tuning the duration}
+
+For \(0\le w\le W\), retain the first primitive in~\eqref{eq:byParts}. The next two diagonal integrals and the last triangle contribute at most
+\[
+ C_W(T^5/n^4+T^7/n^6+T^8/n^6).
+\]
+All three terms tend to zero uniformly for \(T=b n^{2/3}\) with \(b\) in a bounded interval. Therefore
+\[
+ \Phi(s)-\Phi(d)
+ =-g^2\mu_3 T^3(I_n-I_{2n})+o(1)
+ \ \longrightarrow\ -\frac{\pi^2}{96}g^2\mu_3 b^3 .
+\]
+Choose constants on the two sides of \(b_*=(48/(\pi g^2\mu_3))^{1/3}\). The exact phase difference is continuous in \(T\), by rescaling the integrals to the unit square. For all large \(n\) some intermediate duration gives \(-\pi/2\) exactly. The uniform estimate gives \(T/n^{2/3}\to b_*\) for roots in this bracket. Merely inserting \(b_*\) at finite \(n\) would leave a phase error much larger than the record error.
+
+Use \(n=\lfloor N/2\rfloor\). By~\eqref{eq:filter},
+\[
+ g^2\rms^2\le g^2 W^2 T^2
+       \frac{(WT)^{2n-2}}{((n-1)!)^2}
+ \le\exp[-\tfrac13 N\log N+O(N)] .
+\]
+Equation~\eqref{eq:rho} gives the same upper bound up to a constant for both infidelities and the stated gate distance.
+
+\turn{Fixed \(n\), growing \(g\)}
+In this case \(\sin(w(t-r))=w(t-r)+O_W(T^3)\). The difference is \(-g^2\mu_3 T^3(I_n-I_{2n})+O_W(g^2 T^5)\), including \(n=2\). The strict difference in~\eqref{eq:primitive} gives a root with \(T\eqq g^{-2/3}\) by the same bracket argument. The error is \(O_n(g^2 T^{2n})\). This proves the stated upper powers apart from the improvement at five visits.
+\clearpage

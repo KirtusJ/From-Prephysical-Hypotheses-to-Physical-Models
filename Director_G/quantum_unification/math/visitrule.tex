@@ -1,0 +1,54 @@
+\section{Two nested sequences of signs}
+\label{sec:rule}
+
+A sequence of visits is equivalently a pair of sign functions on one partition. Put \(s=f+p\) and \(d=f-p\). The equal-sign branch \(++\) uses \(s\), the opposite branch \(+-\) uses \(d\). For any choice \(s,d=\pm1\), exactly one of \(f=(s+d)/2,\ p=(s-d)/2\) is nonzero. In particular,
+\begin{equation}\label{eq:transform}
+ 2\Theta=\Phi(s)-\Phi(d),\qquad
+ 2\rms^2=\avg{w^2(|\sh|^2+|\widehat d|^2)} .
+\end{equation}
+
+\turn{The design}
+On the unit interval, put \(x=(1-\cos\theta)/2\), \(0<\theta<\pi\), and
+\[
+ u_n(x)=\sgn(\sin n\theta).
+\]
+Its cuts lie at \(\sin^2(j\pi/(2n))\), \(1\le j<n\), the Uhrig times with \(n-1\) switches. Use \(s(t)=u_n(t/T)\) and \(d(t)=u_{2n}(t/T)\) for \(n\ge2\). The cuts of \(u_n\) are every second cut of \(u_{2n}\). These are \(2n\) visits, including the sign changes at which the addressed qubit stays the same.
+
+For \(0\le k\le n-2\), \(x^k\dd x\) is a linear combination of \(\sin(j\theta)\dd\theta\) with \(1\le j\le k+1<n\). The sine series of the sign function contains only odd multiples of \(n\), by oddness, periodicity and half-period reversal. Orthogonality on \((0,\pi)\) gives \(\int_0^1 x^k u_n(x)\dd x=0\).
+
+Expand the exponential through degree \(n-2\), using the integral remainder along the real time variable. For \(0\le w\le W\),
+\begin{equation}\label{eq:filter}
+ |\sh(w)|,\ |\widehat d(w)|\le T\,\frac{(WT)^{n-1}}{(n-1)!}.
+\end{equation}
+Canceling these moments is only half the task. If the joint phase vanishes with them, the design fails.
+\clearpage
+
+\subsection{An integral that remains different}
+
+Put \(S_n(x)=\int_0^x u_n(y)\dd y\). We need
+\begin{equation}\label{eq:primitive}
+ I_n=\int_0^1 S_n^2\dd x=
+ \frac{\tan^2 h}{6(3-\tan^2 h)},\qquad h=\frac{\pi}{2n}.
+\end{equation}
+In particular \(I_n>I_{2n}\) and \(n^2(I_n-I_{2n})\to\pi^2/96\).
+
+\turn{Direct calculation}
+Use nodes \(x_j=\sin^2(jh)\), \(j=0,\ldots,n\), and \(\theta_j=(2j+1)h\) for \(0\le j<n\). The \(j\)-th width is \(\ell_j=\sin h\sin\theta_j\) and its slope is \((-1)^j\). Taking differences verifies
+\[
+ S_n(x_j)=(-1)^{j+1}\frac{\tan h}{2}\sin(2jh).
+\]
+The mean of this linear segment is \((-1)^j\tfrac12\tan h\sin h\cos\theta_j\), and its mean square is the square of this mean plus \(\ell_j^2/12\). Multiplying by widths and summing gives
+\[
+ I_n=\frac{\sin^3 h}{12}\sum_{j=0}^{n-1}
+ (\sin^3\theta_j+3\tan^2 h\sin\theta_j\cos^2\theta_j).
+\]
+The two sums reduce to \(\sum_j\sin(k\theta_j)=1/\sin(kh)\) for \(k=1,3\), by a finite geometric series. Thus
+\[
+ I_n=\frac{\sin^3 h}{48}
+ \left[\frac{3+3\tan^2 h}{\sin h}
+ +\frac{3\tan^2 h-1}{\sin(3h)}\right].
+\]
+Substitute \(\sin(3h)=\sin h(3-\tan^2 h)/(1+\tan^2 h)\) to obtain~\eqref{eq:primitive}. This derivation covers \(n=2\) as well, when \(I_2=1/12\).
+
+The factor in this result will determine how long the field must act. The estimate must still be justified for \(T\) growing with \(n\).
+\clearpage

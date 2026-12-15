@@ -199,3 +199,13 @@ Neon's two replies to the Q10.1 measurement question came through different inte
 **Review.** Neon and Fable tested claims about the tail, weighted estimates and preparations. The argument uses a projection in the gradient bound, a high-frequency finite test and an input-energy decomposition. The probability asymptotic for a fixed regular input and the cost bound for two independently varying states have separate proofs. Neither reviewer certified the manuscript.
 
 **Verification.** A fresh x86-64 PCP-OS run counted 2,642,984 ordered quartets in 27 bands. The host used exact rational sums before modular comparison. Nine altered records were rejected. Seven new Lean files bring the clean Lean 4.19.0 compilation to 509 selected declarations across 102 files. They check parts of the argument, including algebra used in the next evolution problem. The analytic theorems have written proofs. Thirteen PDFs use 182 distinct section inputs. The field-energy PDF SHA-256 is `e4da238da77b501298962b50394287a989df5ee99874c13730423a53dc889125`.
+
+## Q11.A · 15 December 2026 UTC · How many visits does a field-mediated gate need?
+
+[Study](output/pdf/Q11%20-%20How%20many%20visits%20does%20a%20field-mediated%20gate%20need.pdf) · [Questions and objections](VisitReview.md) · [Clock certificate](checks/visit_clock.json)
+
+**Mathematics.** One sign couples to a band at a time. Three visits suffice for some entanglement. Even with arbitrarily large gain they cannot approach a Bell pair. Four can. At fixed gain the leading log accuracy is $N\log N/3$ for the stated contact class and band hypotheses. A fixed interval of unknown clock dilation leaves order $\log N$. A continuum of possible gains gives a positive floor under the commuting sign controls. More general probe rotations change the question.
+
+**Finite example.** In the unit uniform vacuum band, at gain 32, 191 visits give normalized Choi infidelity below 0.00006225 for every common clock dilation from 0.9 to 1.1. Flipping all the signs of one probe preserves the individual displacement tests while almost reversing the gate. This is a model calculation. The source, clock and force have yet to be supplied by gravitational dynamics.
+
+**Checks.** A new PCP-OS run and independent host arithmetic check discrete schedule data. The two full interval bounds require host ball arithmetic. A clean Lean 4.19.0 run compiled 536 selected declarations across 107 files. Of the 27 new declarations, ten concern field estimates for a separate limit and seventeen check parts of the visit analysis. The continuum theorems have written proofs. Fourteen PDFs use 202 distinct section inputs. The SHA-256 of this study is `b6625480cb38c80fe51fe264f202b2e7983131d938883982b04a48d72b691af1`.

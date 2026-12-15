@@ -1,0 +1,106 @@
+\section{Which calibration errors can be corrected?}
+\label{sec:cost}
+
+The clock construction has a more general consequence. Suppose the unknown oscillator law and the squared gain are combined into one finite positive measure \(\nu\) on \([0,W_*]\). A clock dilation can be included by pushing the measure forward under \(w\mapsto\lambda w\), since the force itself is proportional to \(w\). We still have only the four permitted controls. A schedule has a single spectral phase profile in units of \(\pi\),
+\[
+ h(w)=\frac{w^2}{\pi}\iint f(t)p(u)\sin(w|t-u|)\dd t\dd u .
+\]
+Its phase at \(\nu\) is \(\pi\int h\dd\nu\), and the record size is the integral of \(w^2(|\Fh|^2+|\Ph|^2)\) against the same measure.
+
+\turn{Lemma 3. Simultaneous spectral approximation}
+For any continuous real function \(h_*\) on \([0,W_*]\) with \(h_*(0)=0\), there are legal schedules whose profiles converge uniformly to \(h_*\) and whose record integrands converge uniformly to zero.
+
+Indeed the off-resonant block argument of Section~\ref{sec:fixedclock}, applied at unit gain to each point mass, works uniformly for all \(0\le w\le W_*\). Any fixed real linear combination of
+\[
+ w\longmapsto \frac{w^3}{1-\tau w^2},\qquad 0<\tau W_*^2<1/2
+\]
+is obtained to arbitrary accuracy. Take a common long block length, then sufficiently many cells. Include the phase unit \(\pi\) in the coefficients. Taking limits and successive right differences at \(\tau=0\) places all \(w^{3+2j}\), \(j\ge0\), in the closure. The differences converge uniformly by the geometric series.
+
+To see density, cut off \(h_*\) in a small neighborhood of zero at arbitrarily small uniform cost. Divide the cutoff by \(w^3\) and approximate the resulting continuous function by polynomials in \(w^2\). A diagonal choice of finite schedules proves the lemma.
+\clearpage
+
+\subsection{One criterion for an entire family}
+
+Let \(K\) be a nonempty weak-star compact set of these measures. Its masses are uniformly bounded by evaluation on the constant one. Define \(\mathcal A\) to consist of the finite signed regular Borel measures \(\sigma\) on \(K\) with
+\[
+ \int_K\left(\int h\dd\nu\right)\dd\sigma(\nu)=0
+ \quad \text{for every continuous real \(h\) with \(h(0)=0\)}.
+\]
+Equivalently the signed average of the spectra has support in \(\{0\}\). Allow cancellation with negative weights. A convex average alone would miss obstructions.
+
+\turn{Theorem 5. Calibration criterion}
+There are schedules approaching the specified gate uniformly over \(K\) in diamond distance if and only if
+\begin{equation}\label{eq:dual}
+ \inf_{m\in C(K,\ZZ)}
+ \ \sup_{\sigma\in\mathcal A,\ \norm{\sigma}_{\TV}\le1}
+ \left|\int_K (m-1/4)\dd\sigma\right|=0 .
+\end{equation}
+For a maximally entangled output with the best target state allowed to vary, replace \(m-1/4\) by \(m/2-1/4\). Total variation here is the full mass of the variation measure.
+
+\turn{Proof}
+Work in \(C(K,\RR)\). The inner supremum is the uniform distance of the indicated lift to the closure of the real subspace of maps \(\nu\mapsto\int h\dd\nu\), by Hahn--Banach and the Riesz representation theorem. If the infimum is zero, approximate these maps by Lemma 3, using the uniform bound on mass to control both the phase error and the record. The gate phase may change by a multiple of \(\pi\) without affecting the channel.
+
+Conversely, small worst error requires small record at every setting, by the purity bound. The ideal phase in units of \(\pi\) must be uniformly close to the selected target modulo its period by Section~\ref{sec:clock}. Once closer than half that period, nearest rounding gives a continuous integer label \(m\), since the unrounded phase is continuous. This proves necessity.
+\clearpage
+
+\subsection{Connected and finite calibration sets}
+
+For connected \(K\) the lift is constant. Thus either task is possible precisely when
+\[
+ \sigma(K)=0\quad\text{for all }\sigma\in\mathcal A .
+\]
+If some signed mixture has nonzero mass and no spectral content away from zero, no choice of visits can work. For instance an unknown multiplier \(r\) on one nontrivial law, ranging over \([l,h]\) with \(0<l<h\), gives phase \(r x\) in units of \(\pi\). The best worst phase error for the specified gate is exactly
+\[
+ \frac{h-l}{4(h+l)} .
+\]
+For errors below \(1/4\) there is one common lift \(q\) with \(|q|\ge1/4\). The two errors \(lx-q,hx-q\) have maximum magnitude at least \((h-l)|q|/(h+l)\), by eliminating \(x\). Choose \(q=-1/4\) and \(x=2q/(h+l)\) for the matching infimum using Lemma 3. This is a phase error, not a formula for diamond distance.
+
+For a finite family \(\nu_1,\ldots,\nu_m\), the gate criterion instead becomes
+\begin{equation}\label{eq:finite}
+ \sum_i n_i\nu_i\big|_{(0,W_*]}=0,\quad n_i\in\ZZ
+ \quad\Longrightarrow\quad \sum_i n_i\in4\ZZ .
+\end{equation}
+For the state task replace \(4\ZZ\) by \(2\ZZ\). Indeed the closure of a real subspace modulo the integer lattice is a closed subgroup of the finite torus. Its annihilating characters are precisely these integer relations. A character equal to one on a real line must annihilate that line before exponentiation. The target belongs to the subgroup exactly when all these characters equal one at the target.
+
+For a direct justification of the last step, Haar probability on that subgroup and its translate by the target then have identical integrals of all characters. Trigonometric polynomials are dense in continuous functions on the torus. Thus the two probabilities agree and have equal supports. This is the character form of Kronecker approximation.
+\clearpage
+
+\subsection{Every finite list can pass and the family still fail}
+
+Here is an obstruction to using a growing collection of isolated tests to certify uniform control. Choose a transcendental number \(0<\xi<1/2\). Use a single oscillator of frequency one with the following possible weights:
+\[
+ K=\{\delta_1\}\cup\{r_n\delta_1:n\ge1\},
+ \qquad r_n=1+\frac1n+\frac{\xi^n}{n^2}.
+\]
+This compact set is countable. Every finite subset satisfies~\eqref{eq:finite}, since any nontrivial rational relation involving some \(r_n\) would produce a nonzero polynomial with rational coefficients vanishing at \(\xi\). Yet no schedule can put every phase within \(1/20\) of \(-1/4\) modulo one.
+
+Indeed, write \(x\) for the phase in units of \(\pi\) at weight one. If it passes that test, \(|x|\ge1/5\). Set \(n=\lceil4|x|\rceil\). Then
+\[
+ \frac19\ \le\ \frac{|x|}{4|x|+1}\
+ \le\ |(r_n-1)x|\ \le\ \frac38 .
+\]
+The phase at \(r_n\) and the phase at one therefore differ by more than \(1/10\) modulo one. They cannot both pass. The same argument works modulo \(1/2\) for the state task.
+
+Even a test by every signed measure integer-valued on clopen sets would fail to detect this obstruction. Each isolated point is clopen, so such a finite measure has integer weights at all isolated points, hence only finitely many nonzero ones. Its remaining atom is an integer by the total mass. There is no nonzero annihilator of that form. The order of optimization in~\eqref{eq:dual} is consequential.
+
+\turn{What distinguishes the clock}
+A clock dilates the spectrum. A gain alone just rescales its weight. These can have very different consequences for a prescribed interaction. The criterion presumes one setting stays fixed during a run. It does not cover changes chosen separately at every visit.
+\clearpage
+
+\subsection{A second family with an exact error floor}
+
+A separate review suggested geometrically spaced gain errors. This yields an exact answer with the same finite versus uniform distinction. Take a transcendental \(0<\xi<1\), for example \(\ee^{-1}\), and change the multipliers to \(r_n=1+\xi^n\). Every finite subfamily again passes~\eqref{eq:finite}.
+
+For either phase period \(p=1\) or \(p=1/2\), the infimum worst phase error in units of \(\pi\) is
+\[
+ \delta_*=\frac{\xi}{4(2+\xi)} .
+\]
+For the upper bound take \(x=-1/(2(2+\xi))\) at unit weight. The two endpoint phases at \(1\) and \(1+\xi\) are equidistant from \(-1/4\), and all other phases lie between. Use Lemma 3 to make the record small.
+
+For the lower bound suppose the worst phase error is \(\delta<1/4\). Then \(|x|\ge1/4-\delta\). Write \(\dm_p\) for the distance to \(p\ZZ\). The triangle inequality gives \(\dm_p(\xi^n x)\le2\delta\) for all \(n\ge1\).
+\begin{itemize}
+\item If \(|x|\le p/2\), take \(n=1\). Then \(2\delta\ge\xi(1/4-\delta)\), as required.
+\item If \(|x|>p/2\), take the first \(n\ge1\) with \(\xi^n|x|\le p/2\). Then \(2\delta>\xi p/2\), again sufficient.
+\end{itemize}
+The numerical scale of the error in this example has nothing to do with the number of trials used to check a calibration. It follows from asking one setting of the apparatus to work for all possible gains. If the actual gain can first be learned and the schedule then chosen, the task changes.
+\clearpage

@@ -112,3 +112,11 @@ Each row is a stipulated test system. None is designated a total ontology.
 **Narrow the kinetic distinction.** Specifying two different [volume factors](Volume.md) makes the relative quadratic coefficient cancel in this comparison. Neither the flat nor the weighted calculations privilege a unique physical measure. Both retain the same nonzero fourth-power phase on the chosen scale.
 
 **Retain the domain obstruction.** [Polynomial phases](FieldPhase.tex) are exact unitaries in the odd-field Hilbert space. No nonzero vector has finite mean free energy before and after one of the nonconstant operations studied here. With a specified error one can optimize the two endpoint costs. A different energy observable requires another test. Even the entire free energy law on the vacuum cannot identify the sign of the phase.
+
+## Q11 · A conditional mediator test
+
+**Retain the interaction with limited attribution.** One vacuum band and four allowed force settings suffice for [three contacts to entangle](math/visitthree.tex) and [four to approach a Bell pair](math/visitspeed.tex) at increasing gain. The latter does not follow just from finding a negative partial transpose. A common classical random drive independent of the controls cannot produce either effect here. A direct joint operation could.
+
+**Separate the costs.** At fixed gain the best negative log infidelity is $N\log N/3+O(N)$ on a continuum under accurate clocks. Under a common unknown dilation in a fixed positive interval of nonzero length, it is [of order $\log N$](math/visitfixed.tex). A continuous uncertainty solely in the squared gain leaves a nonzero error floor, even if every clock time is known. Testing every finite subset of a compact calibration family can still miss a [uniform obstruction](math/visitcost.tex).
+
+**Leave the physical source open.** A change of the initial field state, allowed operations, mode weights, timing rules or dispersion needs its own argument. A two-qubit output alone does not identify which field carried the interaction.

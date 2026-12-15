@@ -1,0 +1,50 @@
+\section{What the qubits keep}
+\label{sec:state}
+
+Extend the controls by zero. Use \(\widehat y(w)=\int_0^T y(t)e^{\im wt}\dd t\), with no factor of \(2\pi\). Define
+\[
+ \osc_w(y)=\int_{0<r<t<T}y(t)y(r)\sin(w(t-r))\dd r\dd t .
+\]
+The normalized coherent state with displacement \(v\) is denoted by \(|v\rangle\). In branch \(a,b\) the field ends in
+\[
+ e^{\im\Phi(y)}|aX+bY\rangle,\quad
+ X=-\im g w\Fh,\quad Y=-\im g w\Ph,\quad
+ \Phi(y)=g^2\avg{w^2\osc_w(y)} .
+\]
+Indeed the displacement increment is \(-\im g w y(t)e^{\im wt}\dd t\). Left multiplication by a displacement \(v\) on a state with parameter \(u\) adds phase \(\ii\br{u,v}\), with the first slot conjugate linear. Summing these phases gives the triangular integral. The Weyl products converge by ordinary integration in the one-particle space and continuity of displacements on coherent vectors. This also defines the evolution on their dense span.
+
+The part of \(\Phi\) that depends on the sign pair is \(ab\Theta\), where
+\begin{equation}\label{eq:cross}
+ \Theta=g^2\avg{w^2\int_0^T\!\!\int_0^T
+ f(t)p(r)\sin(w|t-r|)\dd t\dd r}.
+\end{equation}
+There is no factor two in this formula. The two orders in the triangular integral give the two halves of the square.
+
+\turn{The two error sources}
+Use the abbreviations
+\[
+ A=\norm X^2,\quad B=\norm Y^2,\quad C+\im D=\br{X,Y},
+ \quad \rms^2=\avg{w^2(|\Fh|^2+|\Ph|^2)} .
+\]
+The record size \(A+B=g^2\rms^2\) and the phase \(\Theta\) enter the fidelity differently. A small record by itself can be obtained simply by stopping early.
+\clearpage
+
+\subsection{Uniform bounds from four matrix elements}
+
+Write \(v_{ab}=aX+bY\). The final density matrix is
+\begin{equation}\label{eq:rho}
+ 4\rho_{ab,a'b'}=
+ e^{\im\Theta(ab-a'b')+\im D(a'b-b'a)}
+ e^{-\norm{v_{ab}-v_{a'b'}}^2/2}.
+\end{equation}
+The \(D\) term is the imaginary part of a coherent-state overlap. It cannot in general be dropped. If \(A+B\) is small, then \(|D|\le(A+B)/2\) and every multiplier differs from its ideal value for \(e^{\im\Theta Z\otimes Z}\) by at most a constant times \(A+B\). The channel difference has the same bound in diamond norm. Expand it as a sum of sixteen maps of the form \(M\mapsto P_i M P_j\) with scalar coefficients. Each map has completely bounded trace norm at most one, since the \(P_i\) are orthogonal projections.
+
+Conversely, if the output infidelity with some maximally entangled state is \(\delta\), then \(\tr\rho^2\ge(1-\delta)^2\). Counting the eight ordered single-sign flips among the sixteen terms gives
+\[
+ 2\delta\ \ge\ 1-\tr\rho^2\
+ \ge\tfrac14(1-e^{-4A})+\tfrac14(1-e^{-4B}).
+\]
+Thus \(\delta\ge c\min(1,g^2\rms^2)\). Moreover for sufficiently small \(\delta\), necessarily \(|\Theta|\ge c_1>0\). Otherwise the output could approach the starting product, whose squared overlap with any maximally entangled state is at most \(1/2\) by the Schmidt decomposition. Explicitly, the trace distance to that product is \(O(A+B+|\Theta|)\).
+
+Once \(\Theta=-\pi/4\), the ideal output is maximally entangled and the error in both tasks is \(O(g^2\rms^2)\). A flip of all visits to the second qubit reverses \(\Theta\). Conversely, testing a gate on our one input bounds its diamond distance from below by the infidelity. Constants are immaterial for either theorem.
+\clearpage

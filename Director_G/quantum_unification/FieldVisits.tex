@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.03in,bottom=1in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor,booktabs,fancyhdr,titlesec}
+\usepackage{fontspec}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.9,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{162B41}
+\definecolor{jade}{HTML}{07685C}
+\definecolor{quiet}{HTML}{475A71}
+\definecolor{hair}{HTML}{C1D1CD}
+\usepackage[colorlinks,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true,bookmarksopen=false,pdftitle={How many visits does a field-mediated gate need?},pdfauthor={OpenAI Codex, working research supplement}]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.24}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{quiet}From Prephysical Hypotheses to Physical Models}
+\fancyhead[R]{\footnotesize\sffamily\bfseries\color{jade}FIELD CONTROLS\enspace / \enspace Q11}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}How many visits does a field-mediated gate need?}
+\fancyfoot[R]{\footnotesize\sffamily\color{quiet}15 December 2026\quad\textperiodcentered\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\LARGE\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesection}}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{ink}\raggedright}{\textcolor{jade}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\parttitle}[1]{{\sffamily\bfseries\color{jade}\small #1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\im}{\mathrm i}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\da}{\partial}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gret}{\mathsf G_{\rm ret}}
+\newcommand{\Gadv}{\mathsf G_{\rm adv}}
+\newcommand{\Boxw}{\mathsf L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\op}{\rm op}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\operatorname{Im}}
+\newcommand{\turn}[1]{\par\medskip{\large\sffamily\bfseries\color{jade}#1\par}\nobreak}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ot}{\otimes}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\TC}{\mathbb T}
+\newcommand{\tv}{\boldsymbol{\theta}}
+\newcommand{\light}{\mathcal L}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dm}{\operatorname{dist}}
+\newcommand{\ad}{\mathsf{abs}}
+\newcommand{\rc}{\mathsf C}
+\newcommand{\vR}{\mathsf R}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sm}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\clos}{\operatorname{cl}}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\sk}{\mathfrak S_k}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\clm}[1]{\turn{#1}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\bz}{\boldsymbol z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\per}{\operatorname{per}}
+\begin{document}
+\setcounter{page}{2}
+\color{ink}
+\phantomsection\pdfbookmark[1]{At a glance}{guide}
+{\fontsize{23}{26}\selectfont\bfseries A gate with a continuum of frequencies\par}
+
+Two qubits can use a shared field to acquire a joint phase. The field can also retain information about the qubit values and spoil their coherence. We allow contact with just one qubit at a time. How nearly can we remove the information while keeping the phase?
+
+\medskip
+\parttitle{A SHARP LIMIT}
+The field consists of harmonic oscillators in their vacuum. Its frequencies have a finite upper bound and fill an interval. Each contact has a fixed magnitude and one of two signs. With \(N\) constant intervals, the best infidelity at fixed coupling satisfies
+\[
+ \log(1/\text{infidelity})=\tfrac13 N\log N+O(N).
+\]
+One construction uses two nested sets of Uhrig switching times. A converse counts sign changes on the less frequently addressed qubit. It permits arbitrary positive durations and no bound on the final time.
+
+\medskip
+\parttitle{A DIFFERENT RESOURCE}
+Three intervals already suffice to create entanglement. Even with adjustable coupling they cannot produce a state arbitrarily close to a maximally entangled pair. Four intervals can. With five, two very different time scales improve the rate at which the error falls.
+
+\medskip
+\parttitle{CLOCK ACCURACY}
+A common dilation of all times changes the law. A fixed uncertainty interval permits only power-law accuracy, even with unlimited time. A shrinking interval yields a sequence of thresholds. All results assume ideal switches. A reduced gravitational field needs a separate dynamical argument.
+
+\medskip
+\parttitle{WHERE TO START}
+For a concrete test, Section~\ref{sec:data} gives two schedules checked over an entire ten-percent interval on each side of the nominal clock. Section~\ref{sec:cost} asks when a family of calibrations can be covered at all. A countable family can defeat uniform control even though \emph{every finite subset} admits the desired gate.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{contents}
+{\linespread{1.10}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\renewcommand{\normalsize}{\fontsize{12.65}{15.55}\selectfont}
+\normalsize
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\SO}{\mathrm O}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\EM}{\mathsf E}
+\newcommand{\err}{\mathsf D}
+\newcommand{\rms}{\varepsilon}
+\newcommand{\Fh}{\widehat f}
+\newcommand{\Ph}{\widehat p}
+\newcommand{\sh}{\widehat s}
+\newcommand{\vh}{\widehat v}
+\newcommand{\fh}{\widehat h}
+\newcommand{\Pow}{\mathsf P}
+\newcommand{\Bv}{\mathcal B}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_{\mu}}
+\newcommand{\eqq}{\asymp}
+\newcommand{\osc}{\mathcal J}
+\newcommand{\pf}{\mathcal D}
+\newcommand{\uc}{\mathsf U}
+\newcommand{\TV}{\operatorname{TV}}
+\input{math/visitlaw}
+\input{math/visitstate}
+\input{math/visitthree}
+\input{math/visitrule}
+\input{math/visitphase}
+\input{math/visitfilter}
+\input{math/visitroots}
+\input{math/visitbound}
+\input{math/visitspeed}
+\input{math/visitfive}
+\input{math/visitclock}
+\input{math/visitkernel}
+\input{math/visitmoments}
+\input{math/visitwave}
+\input{math/visittune}
+\input{math/visitfixed}
+\input{math/visitcost}
+\input{math/visitdata}
+\input{math/visitlimits}
+\input{math/visitrefs}
+\end{document}

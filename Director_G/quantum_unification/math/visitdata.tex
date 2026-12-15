@@ -1,0 +1,85 @@
+\section{Two finite gates under clock error}
+\label{sec:data}
+
+Take the fixed uniform probability law \(\dd w\) on \([0,1]\) and one common unknown \(\lambda\in[0.9,1.1]\). The following bounds hold throughout the interval. Put \(E=A+B\), and \(r=\Theta+\pi/4\) in radians. The last column bounds infidelity to the \emph{specified} pure target for the equal input, equivalently normalized Choi infidelity.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrccc@{}}
+\toprule
+ \(g\)&Visits&\(T\)&\(|r|\) below&\(E\) below&Infidelity below\\
+\midrule
+ 4&119&48.9295318012&0.0635&0.00039&0.00442225\\
+ 32&191&62.5655528600&0.0075&0.000006&0.00006225\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the fidelity lower bound keep just the vacuum term in the environment trace. The corresponding overlap amplitude is
+\[
+ \frac{\ee^{-E/2}}{2}\left(\ee^{\im r-C}+\ee^{-\im r+C}\right).
+\]
+Its squared modulus is at least \(\ee^{-E}\cos^2 r\), so infidelity is at most \(E+r^2\). No trials are discarded. None of these figures is a diamond-distance upper bound of the same size.
+
+\turn{How to reproduce the controls}
+Use the sign \(u_n\) of Section~\ref{sec:rule} on each indicated block, restarting positive. For the first row take \(s=u_{48}\) over the whole duration and \(d=u_{24},u_{48}\) in succession, with block boundary \(28.8730865744\). For the second take \(s=u_{64},u_{24}\) with boundary \(39.2593914284\), and \(d=u_{48},u_{56}\) with boundary \(42.8790990132\).
+
+Round every absolute boundary to the nearest \(10^{-10}\) before applying the common dilation. Combine the branches by~\eqref{eq:transform}. The shortest intervals are \(0.0166099781\) and \(0.0064919944\), respectively. The candidates were found by matching the target phase at two or three Chebyshev nodes. Acceptance is independent of that search.
+\clearpage
+
+\subsection{An interval certificate and a wrong-sign control}
+
+For each branch let \(q_i\) be its left value minus its right value at boundary \(t_i\), including the zero extensions. For \(i<j\) write \(a=t_j-t_i\). A branch has squared displacement divided by \(g^2\) and phase divided by \(g^2\) given respectively by
+\begin{align*}
+ &\sum_i q_i^2+2\sum_{i<j} q_i q_j\,\frac{\sin(\lambda a)}{\lambda a},\\
+ &\lambda T/2+\sum_{i<j}q_i q_j\,\frac{1-\cos(\lambda a)}{\lambda a}.
+\end{align*}
+The displacement uses the finite Fourier sum at the boundaries. For the phase, distinct intervals give four endpoint terms and each self interval of length \(l\) contributes \(\lambda l/2-(1-\cos(\lambda l))/(\lambda l)\) after integrating over \(w\). Combining the endpoints gives the formula. Take the mean of the displacement squares and the half-difference of the phases, restoring \(g^2\).
+
+The checker forms polynomials for \(\lambda E,\lambda r\) about \(\lambda=1\) through degree 52. For either trigonometric numerator divided by \(a\), the error is at most \(a^{52}(1/10)^{53}/53!\). Sum with absolute weights. The resulting margins are below \(10^{-13}\). Evaluate with real balls on 4096 closed subintervals covering the clock range, then divide by the interval of positive \(\lambda\). Rounding, polynomial coefficients and evaluation use Arb, with 66 decimal digits requested. The JSON retains every visit in integer ticks.
+
+\turn{An adverse direction}
+Reverse \(f\) alone. The record size stays fixed and the phase changes sign. The ideal pure fidelity with the original target becomes \(\sin^2 r\). The full fidelity is at most \(r^2+5E\), hence below \(0.006\) in both rows. Indeed each overlap multiplier differs from one by at most \(4E+E\), from its real damping exponent and its imaginary part in~\eqref{eq:rho}. The checker also recomputes the reversed central phase directly by pairs of visits.
+\clearpage
+
+\subsection{Moving the individual cuts}
+
+Permit each time boundary other than the fixed start, including the last stop, to drift separately by at most \(\eta=10^{-10}\) in nominal units before dilation. Let \(R=N\eta\) for an \(N\)-visit schedule. The minimum lengths above ensure the ordering is preserved. Extend by zero on the enlarged interval of length \(T+\eta\). Either branch sign changes by at most \(2R\) in \(L^1\), by adding the changes at the individual cuts.
+
+Consequently, after dilation, the updated record and phase satisfy
+\[
+ \sqrt{E_{\rm new}}\le\sqrt E+2g\lambda\sqrt{\mu_2}R,\qquad
+ |r_{\rm new}|\le |r|+2g^2\lambda^2\mu_2(T+\eta)R .
+\]
+The first estimate is the triangle inequality on the direct sum of the two displacement spaces with weights \(1/2\). For the second, expand the difference of products in each symmetrized phase integral. One factor stays bounded by one and the other is integrated in absolute value. Taking the half-difference costs no extra factor.
+
+With \(\mu_2=1/3\) the two infidelity bounds remain below \(0.0045\) and \(0.000080\), respectively. These are deterministic allowances. A random error model, or an assumption that errors cancel in time, is unnecessary. The additional drift is small relative to the shortest interval. The proof provides no such guarantee for ten percent \emph{independent} errors in the visit lengths.
+
+\turn{The meaning of a part per million}
+This is a bound on a mathematical state overlap with a specified target. It is conditional on the oscillator law, the exactly known gain, the initial vacuum, the control alphabet and the stated clock tolerances. It is not a measured device error or a probability of independent gate failure. The two rows use different gains. Their difference cannot be attributed to the number of visits alone.
+\clearpage
+
+\subsection{Checks on the unperturbed law}
+
+For comparison, use the nested sequence of Section~\ref{sec:rule} on the same uniform band, \(g=4\), with exact timing. The table gives a duration at which the exact phase reaches \(-\pi/4\), the size of the record there and the phase error obtained by simply using the limiting duration \(b_* n^{2/3}\). Values are rounded for reading.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Visits&\(T\)&\(-\log_{10}E\)&\(\Theta'(1)\)&Untuned \(r\)\\
+\midrule
+4&1.91289&$-0.080$&$-1.9085$&$-0.61052$\\
+8&3.41334&1.059&$-2.7014$&$-0.50798$\\
+16&5.93492&3.978&$-2.5394$&$-0.14504$\\
+24&7.92497&7.611&$-2.4852$&$-0.08749$\\
+32&9.67748&11.650&$-2.4602$&$-0.06490$\\
+48&12.77544&20.544&$-2.4342$&$-0.04484$\\
+64&15.53254&30.215&$-2.4201$&$-0.03534$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the prime means a dilation derivative. The decline in the record is not accompanied by a decline to zero in the derivative. Section~\ref{sec:kernel} predicts its limit \(-3\pi/4\). The duration printed in the table has insufficient digits to exploit the small records.
+
+Using 133 requested decimal digits, the checker brackets a root by strict opposite signs at rational times \(10^{-75}\) to either side of the stored decimal center. It encloses the other quantities over that bracket. Newton iteration only proposes the center. No global root uniqueness is assumed.
+
+For the three-visit test, using \(g=1,\tau=1/4\) gives \(\Theta\) between \(0.0077314\) and \(0.0077316\). The determinant of the odd block of \(4\rho^\Gamma\) lies between \(-0.000730\) and \(-0.000729\). These numbers certify entanglement in that example. The general result uses the expansion in Section~\ref{sec:three}.
+\clearpage
