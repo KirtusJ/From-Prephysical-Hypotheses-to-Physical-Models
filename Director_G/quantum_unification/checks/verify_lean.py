@@ -159,7 +159,13 @@ modules={
 'FlatPrepare':'det_identity sufficient low added_cost annulus adjustment reserve',
 'FlatProfile':'unit divided first_image pressure_image higher zero_mass mismatch mass_operator',
 'FlatMotion':'diff_vector diff_massive difference scale triangle transverse circle_front edge',
-'FlatWindow':'mode_bound determinant sample strict'}
+'FlatWindow':'mode_bound determinant sample strict',
+'RadStress':'components constantShift crossCoefficient traceVacuum vacuumSign vacuumCurvature shape solution balance twoJets obstruction',
+'RadShell':'origin inner radial quarter mismatch defect epoch comparison',
+'RadCost':'critical excess resolved bound attained grid highCoefficient',
+'RadChord':'inverse power point quad chord slope',
+'RadDual':'tangent scale gap minimum equal lowEndpoint lowerZero sharpZero',
+'RadPositive':'det excess high low mixedPrice cancellation tune core'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

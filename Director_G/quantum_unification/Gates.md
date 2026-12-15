@@ -115,3 +115,7 @@ The [energy cost](Range.md) of eliminating all separated correlations links the 
 ### Q14.C
 
 In the [flat calculation](Flat.md) the mean equation at P3 is now imposed jointly with the separated measurements at P8 and P11. Short examples are possible with an effective negative cosmological term and positive energy. Time-dependent field covariance keeps the total pressure constant at the required negative value. This leaves open whether expanding solutions with other effective cosmological terms can give the same limited observations. The metric is classical throughout this calculation. The equation omits gravitational response to stress fluctuations.
+
+### Q15.A
+
+The [expanding geometry](Radiation.md) connects P3, P8, P10 and P11. With canonical free fields and a prescribed mean gravitational equation, a finite exclusion distance can prevent determination of even the field count. Duration, expansion rate and the cosmological term can restrict that ambiguity. The [count threshold](math/radfields.tex) does not specify a detector or an actual preparation. The metric remains classical. The next question is whether the metric response to fluctuations would distinguish states with the same mean geometry.

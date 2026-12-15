@@ -1,0 +1,67 @@
+\section{Computational checks}\label{sec:tests}
+
+The source directory includes the mathematical arguments, a separate set of Lean files, two interval calculations and a local wave calculation. The finite computations test selected identities and provide numerical values. None of the existence or impossibility claims relies on inferring a general result from finite tests.
+
+\subsection{Two evaluations of the limiting constants}
+
+The program \texttt{checks/rad\_thresholds.py} uses Arb interval arithmetic \cite{arb}. It brackets the derivatives of \eqref{eq:dual} and \eqref{eq:scalarZ} at rational endpoints by the closed formula \eqref{eq:I}. It then checks the contact conditions and values against radial moments evaluated by a series. With $y=r/R$ and $d=t R^2$, the unnormalized density is proportional to
+\[
+        \sum_{n=1}^\infty c_n(1-y^{2n}),\qquad
+        c_n=\frac{d^{n-1}}{(2n+1)!}.
+\]
+If $c_{n+1}/c_n\le1/4$ from the first omitted term onward, bounds for the omitted function and its first derivative on $[0,1]$ after order $m$ are $2c_{m+1}$ and $4(m+1)c_{m+1}$. The finite sums and their squared radial moments are integrated as polynomials, with these uniform bounds carried through the products. This checks both $\WW$ and $\JJ$, without numerical differentiation of a computed extremum.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrr@{\hspace{2.3em}}rrr}
+\toprule
+$x$&$y$&$\mathcal K(x,y)$&$\beta$&$1/h$&$Z_h(\beta)$\\
+\midrule
+0&1&6.54716222&0&0&13.67835979\\
+$1/4$&1&6.54942438&0&1&13.59659893\\
+$1/2$&1&6.55621719&0&256&0.91458088\\
+1&1&6.58348314&0&1024&$-20.73089411$\\
+1&$1/4$&2.63476794&1&0&13.68431204\\
+1&$1/64$&0.44747367&4&0&13.77356456\\
+1&$1/4096$&0.07567151&16&0&15.19294620\\
+1&0&0.05066059&16&256&1.93482524\\
+\bottomrule
+\end{tabular}
+\caption{Two independent lists of rounded values. The saved enclosures have width $10^{-10}$. The entry $y=0$ uses the analytic limit. The value $1/h=0$ denotes $h=\infty$.}\label{tab:costs}
+\end{table}
+
+The twenty-three interior scalar optimizations use 352 bits of working precision. The stored results include enclosures for $q,a_*$ and the two evaluations of each optimum combined. The zero-constant crossover satisfies $0.003563204061<K^{-3}<0.003563204062$. This illustrates why an asymptotic field-count bound at very large $h$ should not be applied at arbitrary duration.
+
+\subsection{Sampling and the normalization of the shell}
+
+In \texttt{checks/rad\_samples.py} take $n=12,16$ and let $p_n$ be the density of a sum of $n$ independent uniforms on $[-1/n,1/n]$. With $K_n(k)=\sinc^n(k/n)/(2\pi p_n(0))$, the even test
+\[
+          e_n(k)=\big((|\,\cdot\,|*K_n)(k)-|k|\big)/2
+\]
+has the required exterior transform. Its continuous moments are given by $-p_n''(0)/(8\pi^2 p_n(0))$ for $w$ and $p_n^{(4)}(0)/(48\pi^2 p_n(0))$ for $E$, from the Taylor series of $(1-p_n(\xi)/p_n(0))/\xi^2$. The code uses exact rational derivatives from the spline formula. It independently evaluates $e_n(k)=\int_k^\infty(u-k)K_n(u)\dd u$ at 160 positive odd nodes by a finite cosine expansion and repeated integration by parts. For the tail, replacing $|\sin(u/n)|$ by one gives
+\[
+       e_n(k)\le\frac{n^n k^{2-n}}{2\pi p_n(0)(n-1)(n-2)} .
+\]
+The resulting enclosures for both missing sums have radius below $10^{-12}$. Each comparison recovers the offsets $1/24$ and $-7\pi^2/240$ of \eqref{eq:poisson}. The two splines test the integration identity only.
+
+On each band $2\pi J\le k<4\pi J$ compare the sampled and continuous weights
+\[
+    \sum_{j=J}^{2J-1}\frac{2}{2j+1},
+            \qquad\int_{2\pi J}^{4\pi J}\frac{\sin^2(k/2)}k\dd k .
+\]
+These tend to $\log2$ and $(\log2)/2$ respectively. For $J=65536$ the calculated ratio is strictly between $1.9999999999$ and $2$. Even nodes would give zero for the sampled sine square. These comparisons isolate the factor of two in the shell contribution. They do not control arbitrary signed shell profiles, for which the estimates of Section~\ref{sec:boundary} are needed.
+
+\subsection{Integer checks of the local field equation}
+
+The C program \texttt{guest/Q15\_Radiation.c} propagates ordinary Taylor coefficients with the radial Laplacian in a PCP-OS guest. Put $x=\eta/s-1$, $y=r/(2s)$ and $q=f/(2s^2)$. Use test data
+\[
+     q=u(1+x)+\Delta(1+x)^2-a_1/(1+x)^2+\ell_1(1+x)^6,
+       \quad A/s^4=3a_1,\quad z=5\ell_1 .
+\]
+The integer variables include zero anomaly and negative cosmological term as algebraic controls. These cases need not represent physical preparations. With $q_j$ the time coefficients, the initial radial coefficients of $d$ and $b/s$ are $(2j+2)q_{2j+2}$ and $q_{2j+1}$. For $S$ evolved from $d$ with initial derivative $\nabla_y^2(b/s)$, the wave equation is $\dr_x^2 S=\nabla_y^2 S$. The code takes its central value through degree 14, integrates twice to recover $q$, and forms both stress residuals. The parent evaluates the differentiated expression \eqref{eq:S} directly, including the deformations of the density.
+
+The 24 parameter choices give 360 coefficient rows and 2,520 integer predictions. The density and pressure residuals vanish in the matched calculation. Suppressing the mixed data gives 203 nonzero density coefficients. Doubling the derivative cross term gives 247 and reversing the vacuum term gives 180. The verifier also rejects 363 record alterations and 12 altered columns. The archived serial output records a completed x86-64 UEFI run. The emulator, compiler, inputs and verifier share a parent environment. Agreement cannot exclude a common calibration error.
+
+\subsection{Scope of the formal checks}
+
+The six added Lean modules concern the local stress, the infrared constraints, the scalar minimum, the integral comparison, the variational gap and the covariance inequalities. The proof of the integral comparison includes the nonpositive cosmological term and integrates the bounding quadratic. The scripts record the axioms of 48 selected declarations. The passage to large volumes, renormalization, propagation of singularities, quadrature and construction of entire functions are mathematical arguments in this text. They have no end-to-end formal verification here.

@@ -1,0 +1,71 @@
+\section{Sharp construction at zero cosmological constant}\label{sec:construction}
+
+First take $s\to\infty$ with $L/s\to x$ and $L^3/\ell\to y$. Fix a smooth trial $U$ as at the end of Section~\ref{sec:optimum}, and take $p>0$ with the strict margin
+\begin{equation}\label{eq:margin}
+          a_*\big(p-x^2 V\WW(U)\big)>1/4 .
+\end{equation}
+All bounds below are uniform in a trial interval for $\Delta$. The states at its endpoints need not be positive. Only the final selected spectra must be covariances.
+
+\subsection{Profiles and majorants}
+
+Fix $C_1>\WW(U)+1$. For $-C_1L/s^2\le\Delta\le0$ use the formulas \eqref{eq:even} continued out to radius $R$, with $b_0=0$. Multiply the two profiles by $\xi_\eps$ and denote their transforms by $D_c,H_1$. To $D_c$ add a radial shell,
+\begin{equation}\label{eq:shell}
+        D=D_c+\frac{p}{L}\sinc(Rk)J_0(\eps k/2),
+\end{equation}
+where $J_0$ denotes the transform of a fixed smooth radial probability density supported in the open unit ball. The added inverse transform is the normalized area measure at $R$ convolved with a ball density of radius less than $\eps/2$, times $p/L$. Its mass is exactly $p/L$, and it does not affect the interior profiles. Both inverse transforms have support within radius $R+\eps$.
+
+The interior functions before truncation, with any fixed number of derivatives, have bounds $O(L/s^2)$ for $d$ and $O(s^{-5})$ for $b$. In the second bound the constant $2\Delta$ cancels from the odd part. Thus \eqref{eq:cut} holds with the corresponding scales. In \eqref{eq:base} take $U_{\rm low}=L U$. Fix $\sigma>0$ and put
+\begin{align}
+ P_{\rm high}={}&
+   \frac{(1+\sigma)p^2}{4R^2 L^2} Q_5(k)J_0(\eps k/2)^2\notag\\
+   &+\left\{ C_\sigma (L/s^2)^2 Q_7(k)
+             + C_2 s^{-10} Q_5(k)\right\}W_*(\eps k).
+                                                    \label{eq:ph}
+\end{align}
+The constants can be fixed independently of $s,\eps,\Delta$ for all sufficiently large $s$. This satisfies \eqref{eq:major} by
+$(v+u)^2\le(1+\sigma)v^2+(1+1/\sigma)u^2$, with $v$ the shell term, and $|\sin(Rk)|\le1$. The type is less than one by the indicated small types and $0<\eps<1/8$. In particular the high-frequency estimate uses an upper envelope for the oscillating square of the sine.
+
+\subsection{The scalar equality}
+
+From \eqref{eq:energy} and the bounded second moments of $Q_5,Q_7$,
+\[
+     w=L\WW(U)+O(1),\qquad
+     \int_0^\infty r d(r)\dd r=O(1/L).
+\]
+The latter integral is bounded for the shell by its mass divided by $4\pi$ times a bound on $1/r$. The right side of \eqref{eq:tune} is continuous in $\Delta$. Multiply it by $s/L$. At $\Delta=0$ the result tends to $\WW(U)/2>0$ and at $-C_1L/s^2$ it tends to $\WW(U)/2-C_1<0$. Choose a root to obtain exactly $b_0=0$. We then have
+\begin{equation}\label{eq:delta}
+       L\Delta=-\frac{L^2}{2s^2}\WW(U)+o(1),\qquad
+       L D(0)=p-x^2 V\WW(U)+o(1).
+\end{equation}
+Indeed the clipped core has integral $2\Delta(V+O(\eps))+O(s^{-4})$. The equations for the profiles and \eqref{eq:tune} give the full required $f$ by \eqref{eq:match}. Equivalently, $f''$ has its prescribed value and the first-order density equation holds at $s$. Its derivative then gives the same equation throughout $I$.
+
+On $[0,1]$, $F/L\to U$ uniformly by the removable quotient and the moment bounds on $D$. The family $LD$ has uniformly bounded first derivatives there, and $H_1=O(s^{-5})$. Equations \eqref{eq:margin}--\eqref{eq:delta} imply $FD-H_1^2>1/4$ throughout a sufficiently small fixed interval from zero. In the remainder of $[0,1]$, the term $k^2F^2$ in $FG$ tends uniformly to infinity because $U$ has a positive minimum there. The term $FD$ stays bounded. This proves \eqref{eq:quantum} everywhere. Finally choose $B=E-\Delta$ by the metric parameter $c$. This gives \eqref{eq:means} and \eqref{eq:stronger}.
+
+\subsection{Cost and the joint limit}
+
+Since $J_0(0)=1$ and $J_0$ decreases rapidly on the real axis,
+\[
+      \int_0^\infty k^4 Q_5(k)J_0(\eps k/2)^2\,\dd k=\ell+O(1).
+\]
+On $1\le k\le1/\eps$ use $J_0(\eps k/2)^2=1+O(\eps^2 k^2)$ and \eqref{eq:Q}. In the tail rescale by $\eps$. With $W_*(\eps k)$ in place of the square one obtains $O(1+\ell)$, and $Q_7$ requires no cutoff to bound its fourth moment. Thus
+\begin{equation}\label{eq:upper}
+  E=L\JJ(U)+\frac{(1+\sigma)p^2\ell}{8\pi^2 R^2L^2}
+             +O(1+s^{-10}\ell).
+\end{equation}
+After multiplication by $L^2/\ell$ the residual and $\Delta$ tend to zero. Take $\sigma$ to zero, decrease $p$ to the equality value in \eqref{eq:margin} and then optimize the smooth trial. Together with \eqref{eq:lower} this proves Theorem~\ref{thm:joint}.
+
+If $s$ is sufficiently large and fixed, set $L=s$, $x=1$ and use a fixed strict margin. The two endpoint signs above have errors $O(1/s)$ uniform in small $\eps$. At the root the error in replacing $sD(0)$ by $p-V\WW(U)$ is $O(1/s+\eps)$. The positivity estimates therefore still hold, and \eqref{eq:upper} gives $O_s(1+\ell)$. Section~\ref{sec:boundary} gives the opposite order.
+
+For the unrestricted infimum a bounded epoch subsequence costs more than order $\ell^{1/3}$. Along any other candidate sequence we can pass to $s\to\infty$ and convergent $x,y$. If $y=0$, the positive value $\mathcal K(1,0)$ implies $B/\ell^{1/3}\to\infty$. Otherwise use
+\[
+       \mathcal K(x,y)\ge\inf_{a_*>0}
+        \left(\frac{360 y a_*}{\pi}+\frac{1}{32\pi^2 a_*^2}\right)
+                      =y^{2/3}K.
+\]
+Division by $y^{2/3}$ gives the desired lower bound. Choosing $s/\ell^{1/3}\to\infty$ attains the asymptotic coefficient. This proves Theorem~\ref{thm:cost}.
+
+\subsection{Several counts on a common geometry}
+
+Here $T<R$ is fixed. By restriction it suffices to construct the states for $0<\eps<1/8$. To adjust the total density, use \eqref{eq:shell} with $p=L=1$, let $s$ be large and take $\Delta$ in a fixed small interval $[-d_1,0]$. Use $b_0=0$ as before. Then $D$ is bounded below by a strictly positive number on $[0,1]$ for small enough $d_1$ and large enough $s$, since the added shell has mass one and support radius less than one. For the fixed $\eps$, \eqref{eq:cut} with a constant scale, and the shell term, allow \eqref{eq:major} uniformly in these trials. One may use \eqref{eq:ph} with both small core coefficients replaced by sufficiently large constants. A fixed large multiple of $U$ in $U_{\rm low}$ gives the remaining low-frequency positivity. The trial energies are uniformly bounded in $\Delta,s$.
+
+Take $B_{\rm tot}=3c^2/\kappa$ large enough that $B_{\rm tot}/N+\Delta$ exceeds every trial energy for each listed $N$. Add the unique nonnegative multiple of $U$ to $F$ increasing $E$ to $B_{\rm tot}/N+\Delta$, always with $G=k^2 F+D$. This preserves positivity and the added coefficient is continuous in $\Delta$ and bounded for the chosen $B_{\rm tot}$. The change of $w$ is the energy increment times $\WW(U)/\JJ(U)>0$. By increasing $B_{\rm tot}$ once more, $w-\tfrac12\int r d(r)\dd r$ is uniformly positive at $\Delta=0$. Now take $s$ sufficiently large for the whole list. In \eqref{eq:tune} the right side is positive at zero and negative at $-d_1$ by the term $-s d_1$. At a root use $N$ independent copies. This proves Theorem~\ref{thm:counts}(1) with the same $c,s$ for all the counts.

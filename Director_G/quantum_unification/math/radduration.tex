@@ -1,0 +1,101 @@
+\section{The duration obstruction}\label{sec:duration}
+
+We prove Theorem~\ref{thm:duration}. Write $t=\eta-\eta_i$ and put
+\begin{equation}\label{eq:required}
+  L(\eta)=\eta^2(B-\lambda\eta^4)-A/\eta^2 .
+\end{equation}
+For this section $L(\eta)$ denotes the required subtracted density multiplied by $\eta^2 a^4/N$ before the volume limit. We will use the two derivatives
+\begin{equation}\label{eq:jets}
+  L'''=-120\lambda\eta^3+24 A/\eta^5,\qquad
+  \eta L''''-3L'''=-192 A/\eta^5 .
+\end{equation}
+In particular there is no choice of $\lambda$ for which both the third and fourth derivatives vanish at a positive time.
+
+\subsection{Beyond the outer sphere}
+
+For $T>1/2$ take the limit in Proposition~\ref{prop:limit}, with the observed Cauchy slice at $\eta_i$. The flat displacement variance after subtraction is, as a time distribution,
+\begin{equation}\label{eq:ftime}
+     f(\eta)=w-\tfrac12\int D(k)\frac{\cos(2kt)}{k^2}\dd\nu
+                     +\int H_1(k)\frac{\sin(2kt)}k\dd\nu,\qquad
+          w=\frac1{2\pi^2}\int_0^\infty e(k)\dd k .
+\end{equation}
+This follows from the two free Cauchy modes. In three dimensions the inverse transform of $\sin(ku)/k$ at $u>0$ is the sphere $\delta(|\rr|-u)/(4\pi|\rr|)$. The inverse transform of $\cos(ku)/k^2$ is $\one_{\{|\rr|>u\}}/(4\pi|\rr|)$, by integrating the first formula in $u$ from zero. Thus on $2t>1$, $f=w$ since the inverse input distributions have support in the unit ball. These pairings are regular there by separated supports, or by first testing on compact time subintervals. Equation \eqref{eq:rho} now makes $L(\eta)$ a quadratic polynomial on this interval, allowing the constant defect multiplying $\eta^2$. This contradicts \eqref{eq:jets}.
+
+\subsection{The boundary at $T=1/2$}
+
+The exact conclusion needs an additional argument. A smooth layer of correlations inside the unit sphere can converge to a surface distribution. Therefore the value at the boundary cannot be inferred by taking a weak spatial limit and then approaching the boundary from inside. We work at $T$ before passing to the limit. The argument below gives the radiation version of the spatial and frequency localization in \cite[Sections~10--11]{flat}.
+
+Let $P_t$ denote the sine propagator above, $C_t=\dr_tP_t$ and
+\[
+   J_t=\int_0^t uP_u\,\dd u=\frac{\one_{\{|\rr|<t\}}}{4\pi},
+   \qquad \dr_j J_t=-r_j P_t .
+\]
+The propagator $U$ from initial $Z$ to $\eta Z(\eta)$ has rows
+\begin{align}
+  \eta V_0(\eta)&=(\eta C_t-P_t)V_{0,i}
+           +(\eta P_t+J_t/\eta_i)\nabla\cdot\mathbf X_i,\notag\\
+  \eta\mathbf X(\eta)&=\eta P_t\nabla V_{0,i}
+                 +\eta(C_t+P_t/\eta_i)\mathbf X_i . \label{eq:U}
+\end{align}
+Here $i$ means the initial time, and spatial convolution is understood. To verify the first equation propagate $\psi$ with initial velocity $V_{0,i}+\psi_i/\eta_i$ and use $\Delta_{\xx}J_t=t C_t-P_t$. The second follows directly from \eqref{eq:ZX}. In particular all entries of $U$ have support on the sphere. Multiply the initial $Z$ on both legs by a cutoff $h_n$ supported in an interior cube and one through a neighborhood of $\supp\chi_n$ of width proportional to $n$. Use \eqref{eq:U} to define the continuation on the cutoff data. The cutoff may spoil the curl constraint in its transition region. No constraint on the truncated data is used. Finite propagation gives the correct vector on all inner regions for the bounded times under consideration.
+
+Write $L_n$ for the corresponding spatial mean of the subtracted squared norm of the propagated fields, with the factor $1/(2N)$ and weight $\chi_n$. The smooth vacuum difference extends by free propagation to a neighborhood of $T$. Thus $L_n^{(j)}(T)=L^{(j)}(\eta_i+T)$ by the exact mean equation on the open interval. We show
+\begin{equation}\label{eq:jetzero}
+                  L_n^{(j)}(T)\longrightarrow0,\qquad j=3,4.
+\end{equation}
+
+\subsection{Terms with opposite frequency signs}
+
+Choose a smooth radial high cutoff $\theta$ equal to zero for $k\le1$ and one for $k\ge2$. On this part \eqref{eq:U} is the sum of
+\[
+ U_\pm(t,\kk)=e^{\mp\im kt}\theta(k)
+                 (A_\pm(\kk)+\eta B_\pm(\kk)),
+\]
+since $\widehat J_t=(\sin(kt)/k-t\cos(kt))/k^2$. After cutoff the matrices are smooth symbols of order zero with derivatives losing one power per derivative. The two signs are conjugate on real data. The remaining low multiplier is smooth with compact momentum support.
+
+On each large inner region the two coefficient vectors
+$\theta A_+ h_n Z_i\Omega$ and $\theta B_+ h_n Z_i\Omega$, with the momentum factors acting as spatial multipliers, have spatial $L^2$ norm $O(n^{3/2})$. To see this integrate the propagation against $g(t)e^{\im k t}\theta$ using two real smooth windows inside $(0,T)$ whose zeroth and first moments form an invertible matrix. The undesired sign gives a smoothing term, since the Fourier transforms are evaluated at $2k$. The remaining terms give exactly the two combinations of coefficients with those moments, with the origin of the first moment shifted by $\eta_i$.
+
+Here are details of the localization and norm estimate. Outside an offset of order $n$, each fixed derivative of a high multiplier kernel with phase $\kk\cdot\rr\pm tk$ is rapidly decreasing in $|\rr|$, uniformly for bounded times. On a dyadic shell $k\asymp K$ integration by parts $l$ times after rescaling gives $C_l K^{3+m}(K|\rr|)^{-l}$ for derivative order $m$. Summing and using the uniform local distribution bounds on unit cubes shows that changing the propagated field to its actual value times a larger interior cutoff costs a rapidly small error on the inner region. The smoothing remainder above contributes $O(1)$ pointwise. For the actual value take the spatial Fourier transform $D_g(\alpha,\kk)$ of the cutoff, time-smeared $\eta Z$. By \eqref{eq:halfline} and Plancherel
+\[
+       \int \dd\nu\int_0^\infty
+       \big(\norm{D_g}^2+\norm{\dr_\alpha D_g}^2\big)\dd\alpha
+             =O(n^3).
+\]
+The derivative uses the same estimate with $tg$. Evaluation at $\alpha=k$ is bounded by this half-line $H^1$ norm at each momentum, by integrating the derivative of the squared norm towards infinity. This proves the coefficient estimates. They hold for the reference state as well.
+
+For a global representative of each coefficient vector insert an interior spatial cutoff equal to one well beyond the measurement region and supported within the norm estimate, then a smooth high multiplier equal to one on $\supp\theta$. The global $L^2$ bound now holds. Its evolution differs on the measurement region by a rapidly small smooth term by the same off-region estimate. In products a smooth error pairs with distributions of at most polynomial growth in $n$ in any fixed local distribution norm required here. For each fixed $n$ the controlled coefficient vectors on the inner region are smooth. Indeed the initial smooth subtracted kernel remains smooth under these multipliers, and in the reference state the uncut positive sign annihilates the implementing vector, leaving smooth off-region errors. The assertion follows by taking derivatives in the resulting norm kernels. Equivalently use spatial mollification before the replacements.
+
+For the opposite high signs put $U_+$ on the right. The resulting spatial mean is a sum of squared vector norms minus the reference expression. The reverse ordering agrees by symmetry of the subtracted kernel. For a common time derivative of order $j\ge3$ at most two derivatives can act on the affine coefficients of the two factors. The remaining derivatives cost powers $m\ge j-2$ of the difference of frequencies. Since $||\kk|-|\kk'||\le|\kk-\kk'|$, the corresponding Fourier kernels have integral in either variable bounded by
+\[
+       C\int |\pp|^m|\widehat\chi(n\pp)|\dd^3\pp=O(n^{-3-m}).
+\]
+The two coefficient norm bounds and the convolution inequality give $O(n^{2-j})$ for this part of $L_n^{(j)}(T)$. This controls the possible high-frequency concentration at zero initial separation.
+
+\subsection{The other terms and the outer boundary}
+
+Let $\XX$ be the initial midpoint and $\rr$ the difference. On two entries of the propagator the test on the initial kernel uses
+\begin{equation}\label{eq:product}
+    \int\chi_n(\XX+\mathbf z)\,
+       U_a(t,\mathbf z-\rr/2)U_b(t,\mathbf z+\rr/2)\dd^3\mathbf z .
+\end{equation}
+Freezing the weight means replacing it by $\chi_n(\XX)$. We describe the errors for $j=3,4$. Away from $|\rr|=2t$, the terms with equal high signs or a low leg are smooth in $\rr$ with freezing error $O(n^{-4})$ in all fixed smooth seminorms and with rapid decay at large $|\rr|$. Near this sphere the opposite high signs have the analogous smooth estimate.
+
+Indeed set $\kk_1=\kk+\pp/2,\ \kk_2=-\kk+\pp/2$. Freezing sets $\pp=0$ in the multiplier before integration against the Fourier weight. For $|\kk|\gg 1+|\pp|$, the gradient in $\kk$ of $|\kk_1|+|\kk_2|$ is $2\kk/|\kk|+O((1+|\pp|)/|\kk|)$, while that of the difference is $O((1+|\pp|)/|\kk|)$. Adding the spatial phase gives a nonstationary integral on the respective regions. The preceding dyadic argument bounds all fixed derivatives, including one $\pp$ derivative, by polynomials in $1+|\pp|$ with rapid relative decay at infinity. For a low factor or $|\kk|\le C(1+|\pp|)$ the polynomial bounds follow directly by smooth Fourier inversion. The freezing error is then bounded by a constant times $\int|\pp|(1+|\pp|)^m|\widehat\chi(n\pp)|\dd^3\pp$. The smooth errors vanish upon pairing with the data because there are $O(n^3)$ midpoint cells, with uniform distribution bounds on pairs of unit cubes and summable relative weights.
+
+For the full product use independent positive times $t_1,t_2$ in the two sine propagators before differentiating. Put $r=|\rr|$. In a neighborhood of $t_1=t_2=T$ away from $r=0$ and $r=|t_1-t_2|$, the product of undifferentiated propagators in \eqref{eq:product} gives
+\[
+        \frac{\one_{\{r<t_1+t_2\}}}{8\pi r}
+           \times\text{angular average of the weight}.
+\]
+The circle has axial coordinate $(t_2^2-t_1^2)/(2r)$ and squared transverse radius
+\[
+   \frac{((t_1+t_2)^2-r^2)(r^2-(t_1-t_2)^2)}{4r^2}.
+\]
+The volume element in the distances $u_1,u_2$ to the two centers and the angle is $u_1u_2\dd u_1\dd u_2\dd\vartheta/r$. Integrating first also in the times proves the formula through tangency as a distribution. A factor $\nabla J_t$ inserts a linear coordinate times $-P_t$. Other spatial and time derivatives can be applied on the input positions and the independent times, keeping the outside coefficients separate. The angular average is smooth in the squared radius up to zero by Taylor expansion and cancellation of odd transverse powers. Thus near the outer sphere all expressions consist of an interior smooth amplitude and finitely many derivatives of surface deltas. Their amplitudes and all needed derivatives incur $O(n^{-4})$ freezing errors. This follows by the mean value theorem on the bounded offsets before angular averaging. The formulas may then be restricted to equal times.
+
+For the frozen full product, the interior expression at $0<r<2t$ is a polynomial in $t$ of degree at most two. Without coordinate insertions the angular average is constant. With one insertion the first moment depends on $(t_2^2-t_1^2)/(2r)$, zero at equal times, and on the fixed offsets. A time derivative on the other leg can leave at most one power of $t$, multiplied by at most one affine factor. Spatial derivatives of the first moment at equal times do not add powers. With two insertions the second moment at equal times is determined by the offsets and $t^2-r^2/4$, with no other time factors. These exhaust \eqref{eq:U}. The frozen opposite signs also have degree at most two, since their phases cancel. After three or four derivatives the frozen remainder therefore vanishes away from the sphere, including at $r=0$ by its smoothness there.
+
+At $T=1/2$ the original initial kernels vanish on $r>1$ and are smooth at $r=1$ for each $n$, since the reference singularity is only at coincident points. Thus all the surface terms pair to zero against the original kernels. An interior error amplitude on this patch may be extended smoothly past the sphere, with its $O(n^{-4})$ bound in a fixed number of derivatives. For example, use finite reflection in the radial coordinate with coefficients matching all derivatives up to an order greater than the local distribution order. The extension does not change the pairing. For the subtracted reference near this sphere all pairings with the error terms tend to zero by smoothness. Its frozen contribution also vanishes. Indeed its exact homogeneous scaled density before subtraction is a formal vacuum expression, but the differentiated frozen product is a well-defined shell distribution there. In momentum space each vacuum mode of $\eta Z$ has a single frequency sign and affine coefficients. The contracted product at opposite momenta is quadratic in $\eta$ for every mode. First insert a rapidly decreasing momentum cutoff in the vacuum kernel and take the derivatives, which give zero. Removing the cutoff by smooth convergence near the sphere gives the assertion. The spatial cutoffs on the data equal one on this frozen patch for large $n$.
+
+This proves \eqref{eq:jetzero} without a bound on the individual normal derivatives of the original kernels at the sphere. Equation \eqref{eq:jets} gives the contradiction, proving Theorem~\ref{thm:duration}.

@@ -1,0 +1,61 @@
+\section{Energy and trace in the volume limit}\label{sec:defect}
+
+\begin{prop}\label{prop:limit}
+For the limiting spectra of Section~\ref{sec:limits}, $E<\infty$. Equations \eqref{eq:f} and \eqref{eq:S} hold in time distributions with
+\begin{equation}\label{eq:effective}
+       \Delta=E-B_*,\qquad B_*=B-\alpha,\qquad \alpha\ge0 .
+\end{equation}
+The cosmological and anomaly coefficients are unchanged. For $\lambda\ge0$ and $T$ approaching $1/2$ under the full observation one has $E\le C(1+B)$ with a constant independent of $s>T/2$.
+\end{prop}
+
+The nonnegative defect $\alpha$ is necessary in the inference. Weak convergence alone need not preserve even an exactly prescribed coincident-point stress. In the present variables a lost contribution has the time dependence of radiation.
+
+\begin{proof}
+\subsection*{Finite energy}
+
+Take a real smooth compact time window $g$ with $\int g^2=1$. For an initial-slice observation place it anywhere inside the interval. For the full observation near $T=1/2$ take a fixed window translated by $s$, with support in $|\eta-s|<1/16$. In this case all reference terms for the window are bounded uniformly for $T\ge 3/8$. Write $\sigma$ for the time of the compact Cauchy kernels, and
+\[
+        q(k)=\int g(\eta)^2 e^{2\im k(\eta-\sigma)}\dd\eta.
+\]
+For the gradient trace $\sum_j:\!X_j^2\!:$ the integrated spectral expression is
+\begin{equation}\label{eq:grad}
+     e-\tfrac12 D\,\Real q+kH_1\,\Imag q
+          \ \ge\ e(1-|q|)-k|q|/2 .
+\end{equation}
+Indeed the trace spectrum after subtraction is $e-D_t/2$ with $t=\eta-\sigma$, and $\sqrt{e(e+k)}\le e+k/2$.
+
+To justify integrating this inequality, first convolve each field in space with a nonnegative smooth radial mollifier of compact support and unit mass. At fixed $\alpha$ in \eqref{eq:halfline} the limiting squared vector norms of the smeared fields are bounded after averaging by the corresponding convolution of the original squared norms. This is convexity followed by translation averaging. Integrate on the positive half-line using Fatou's lemma and then subtract the known mollified reference value. Equivalently the limiting smeared gradient integral equals the integral of the left side of \eqref{eq:grad} with the squared Fourier cutoff. The mollifier makes all momentum integrals finite. The upper bound is finite by \eqref{eq:halfline} for all components and the mean density. Removing the mollifier, Fatou on the nonnegative first term on the right and integrability of $k|q|$ prove
+\[
+          \int (1-|q|)e\,\dd\nu <\infty.
+\]
+Since $q$ decays and $e$ is continuous on bounded sets, $E<\infty$. At $\lambda\ge0$ with the fixed translated window this estimate has right side at most $C(1+B)$ since $B-\lambda\eta^4\le B$.
+
+For the uniform conclusion note first that $e$ is now integrable on the scalar momentum line by continuity at zero and finite energy. Reproduce $2e+|k|$ by convolution with an even Schwartz kernel having transform one near $[-1,1]$. The error of reproducing $|k|$ separately is bounded by a first absolute moment. This gives
+\[
+      \sup e\le C(1+\norm e_1)\le C'(1+E).
+\]
+For the last estimate split the line at a small fixed distance from zero. On the inner interval absorb the small multiple of $\sup e$ and on the rest use the energy. Thus the three-dimensional energy integral for $k<k_0$ is bounded by $C k_0^3(1+E)$. Take $k_0$ sufficiently small to absorb its contribution. On $k\ge k_0$, $1-|q|$ has a strictly positive lower bound by rapid decay and the strict triangle inequality for a nonconstant phase on the support of the window. This gives the claimed uniform estimate.
+
+\subsection*{The stress trace}
+
+For fixed bounded modulation the squared norms in \eqref{eq:halfline} converge after spatial averaging, including on the diagonal. Approximate the diagonal spatially by mollifiers. The derivative bounds of Section~\ref{sec:limits} give a uniform error tending to zero on a bounded modulation interval. At high modulation use the trace of the stress in the scaled variables. Its state-dependent weights are $+1$ on $V_0$ and $-1$ on each gradient. Write $v,\mathbf u$ for the modulated vectors from $V_0,\mathbf X$. Write $v_1,\mathbf u_1$ for replacement of the envelope $g$ by $g'$ and $v_2,\mathbf u_2$ for replacement by $g/\eta$. By \eqref{eq:ZX}
+\[
+     \nabla\cdot\mathbf u=-\im\alpha v-v_1+v_2,\qquad
+     \nabla v=-\im\alpha\mathbf u-\mathbf u_1-\mathbf u_2 .
+\]
+Integrate $\inner{v}{\nabla\cdot\mathbf u}$ with weight $\chi_n$, taking the inner product linear in the second entry. Integration by parts shows that the modulus of
+\[
+       \alpha\int\chi_n(\norm v^2-\norm{\mathbf u}^2)\dd^3\xx
+\]
+is bounded by the integrals with weight $\chi_n$ of
+$\norm v(\norm{v_1}+\norm{v_2})+\norm{\mathbf u}(\norm{\mathbf u_1}+\norm{\mathbf u_2})$
+and with weight $|\nabla\chi_n|$ of $\norm v\norm{\mathbf u}$. Divide by $\alpha$ and integrate from $K>0$ to infinity. The bound is $O_g(K^{-1})$ uniformly in $n$ by \eqref{eq:halfline}, Cauchy--Schwarz and $\int|\nabla\chi_n|=O(n^{-1})$. The same holds for the reference. The trace therefore passes to the limit.
+
+In the limiting spectra, the half-line formulas yield exactly the time distributions from \eqref{eq:rho} and \eqref{eq:pressure}. One can verify this first with a smooth momentum cutoff. In the two free frequency signs, a subtracted normal term has coefficient $e/(2k^2)$ on the undifferentiated field. Each time or spatial derivative contributes at most $k$ and the extra factors $1/\eta$ are smooth on the time support. For $k\ge1$ the integrated normal terms are thus bounded in absolute value by a constant times $e$. The oscillating terms pair a factor at $\alpha+k$ with one at $\alpha-k$, from the transforms of $g$ or $g/\eta$. Their integrated weights decrease rapidly in $k$ and the spectral coefficients are polynomially bounded. The low frequencies are integrable by the Cauchy formulas and the integrable reference. This justifies cutoff removal for the subtracted expressions. Fatou on all positive uncut norms, with the finite reference restored, shows that the limiting density can only decrease. Tests $g^2$ suffice for positivity by approximation of nonnegative smooth functions, and for equality by polarization.
+
+\subsection*{Conservation}
+
+For a homogeneous time distribution let $M$ denote the scaled density per field and $\Theta$ the scaled trace per field, both multiplied by $a^4$ in the same convention as \eqref{eq:means}. Conservation reads $M'=-\Theta/\eta$. It holds for the prescribed mean and for the limiting spectra by direct differentiation of \eqref{eq:rho}--\eqref{eq:pressure} using $f''=2S$. As the traces agree, the difference of the scaled densities is a constant, nonnegative in the stated direction. Integrating \eqref{eq:rho} proves \eqref{eq:effective}.
+\end{proof}
+
+For an individual homogeneous isotropic state the same formulas hold without the defect. In the lower bounds no Hadamard regularity of the limiting spectra is needed. In particular a surface concentration of the initial covariance should not be ruled out by assuming uniform bounds on its derivatives.

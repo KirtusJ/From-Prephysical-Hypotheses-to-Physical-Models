@@ -1,0 +1,82 @@
+\section{The narrow radial interval}\label{sec:boundary}
+
+We prove the estimates needed to take $T\uparrow R=1/2$ at $\lambda=0$. Write
+\[
+      T=R-\eps,\qquad 1-T=R+\eps,\qquad \ell=\log(1/\eps).
+\]
+The observation confines the unknown parts of $d,b$ on the positive axis to $[T,R+\eps]$. No sign restriction on them is available. Assume $1+E$ bounded by some fixed polynomial in $\ell$, as will be the case for the lower bounds by Proposition~\ref{prop:limit}. In estimates below $\mathcal P(\ell)$ denotes a polynomial bound whose constants and powers may increase finitely many times.
+
+\subsection{Norms and the two pieces of the profiles}
+
+There are absolute bounds
+\begin{align}
+ \sup_{k\ge0}(1+k^2)e(k)&\le C(1+E),&
+ \sup_{k\ge0} F(k)&\le C(1+w),\label{eq:sup}\\
+ \norm{v_d}_{H^{-1/2}(\RR)}
+       +\norm{v_b}_{H^{1/2}(\RR)}&\le C(1+E). \label{eq:sob}
+\end{align}
+The convolution estimate in Proposition~\ref{prop:limit} also applies with $k^2$ on the left, using $k^2\le2(k-u)^2+2u^2$ in the convolution and rapid decay of the error in reproducing $|k|$ at infinity. For the second bound reproduce $F$ similarly. Its supremum is finite by continuity and $k^2 F\le 2e+k$ at infinity. Absorb the contribution from a sufficiently short interval around zero and use $F\le 2e/k^2+1/k$ on its positive complement. For \eqref{eq:sob}, the contribution at $k\ge1$ is bounded in squared norm by a constant times
+\[
+        \int_1^\infty k(D^2+4k^2H_1^2)\dd k\le C(1+E)^2
+\]
+by \eqref{eq:det} and \eqref{eq:sup}. Use \eqref{eq:det} directly at $k\le1$.
+
+The restrictions of $d,b$ from inside $[0,T)$ and each fixed order of their derivatives are bounded on $[0,T]$ by $\mathcal P(\ell)$. For a proof first test $v_d,v_b$ against smooth functions supported in $1/8<r<1/4$ with nonzero first moment. The nonconstant parts of \eqref{eq:even} contribute bounded amounts away from $s-r/2=0$. Thus $|\Delta|+|b_0|\le C(1+E)$. If $q=s-T/2$ is small, test $v_d$ against a fixed nonnegative smooth bump of positive integral rescaled to $(T-2q,T-q)$ with amplitude one. Its $H^{1/2}$ norm is bounded by interpolation of its $L^2$ and $H^1$ norms. The negative anomaly term in $v_d$ has magnitude at least $c_1 q^{-3}$ on this support by integration of $(s-u/2)^{-4}$. The constant part contributes $O(q(1+E))$ to the pairing. Hence $q^{-2}\le C(1+E)$ for small $q$. This proves the derivative assertions from \eqref{eq:even}, including at the origin by rescaling the integration variable. These are one-sided estimates. They do not control an ordinary derivative in the unknown region.
+
+Subtract from $v_d$ its interior function cut off by the indicator of $(-T,T)$. Denote the positive-side remaining distribution by $m$. It has $H^{-1/2}$ norm bounded by $\mathcal P(\ell)$ since the subtracted part is in $L^2$ and the positive and negative remaining supports are separated by a fixed distance. Define
+\begin{equation}\label{eq:mass}
+     M=4\pi\inner{m}{r},\qquad Y=w-\tfrac12\inner{m}{1},\qquad
+     b_T=b(T-).
+\end{equation}
+Use tests equal to the indicated functions on a neighborhood of the support. In particular $M$ is signed. For $b$ one can use the actual $L^2$ remainder of $v_b$ on $[T,R+\eps]$.
+
+\subsection{Approximations on a logarithmic range of frequencies}
+
+For $k\ge1$ we have
+\begin{align}
+ kD(k)&=\frac{M}{R}\sin(kR)
+      +O\big(\mathcal P(\ell)(k^{-1}+\eps(1+k))\big),\label{eq:D}\\
+ k^2 H_1(k)&=-4\pi T b_T\cos(kT)
+      +O\big(\mathcal P(\ell)(k^{-1}+k\sqrt\eps)\big),\label{eq:H}\\
+ Y&=w-\frac{M}{8\pi R}+O(\eps\mathcal P(\ell)).\label{eq:Y}
+\end{align}
+For \eqref{eq:D} the interior sine integral is $O(\mathcal P(\ell)/k)$ by integration by parts. For the remaining term test $m$ with
+\[
+     \left(\sin(kr)-\frac{r}{R}\sin(kR)\right)
+                        \xi\big((r-R)/\eps\big),
+\]
+where $\xi$ is smooth, compactly supported and one on a neighborhood of $[-1,1]$. Its $L^2$ norm is $O(\eps^{3/2}(1+k))$ and its $H^1$ norm is $O(\eps^{1/2}(1+k))$. Cauchy--Schwarz on the transform gives the intermediate norm $O(\eps(1+k))$. This proof works for arbitrarily signed oscillations. Testing $1-r/R$ with the same cutoff proves \eqref{eq:Y}. For \eqref{eq:H} integrate the interior sine integral twice by parts. Its first boundary term at zero vanishes. The shell integral is $O(\sqrt\eps\mathcal P(\ell))$ before multiplying by $k$, by Cauchy--Schwarz on its short support.
+
+It follows that
+\begin{equation}\label{eq:both}
+               |M|+|b_T|\le C\sqrt{(1+E)/\ell} .
+\end{equation}
+Indeed at $k\ge\ell^m$, for a sufficiently large fixed $m$, \eqref{eq:sup} gives $e/k=o(1)$ uniformly. Thus
+\begin{equation}\label{eq:point}
+       k^2 e(k)\ge(1-o(1))\frac{(kD(k))^2+4(k^2H_1(k))^2}{4k}.
+\end{equation}
+Integrate up to $\eps^{-1/3}$ using \eqref{eq:D}--\eqref{eq:H}. The squared errors integrated with $\dd k/k$ are $o(1)$ on increasing $m$ if necessary. Both squared trigonometric factors have integral $\ell/6+O(\log\ell)$ in that measure by integration by parts, since both radii stay away from zero. Use $(u+v)^2\ge u^2/2-v^2$. This proves \eqref{eq:both}. The continuous integral is used only to bound the two unknowns. It would give an incorrect leading cost if applied as the final estimate for $M$.
+
+\subsection{Constraint on the shell integral}
+
+Put $V_T=4\pi T^3/3$. We claim
+\begin{equation}\label{eq:chord}
+    0<D(0)\le M+V_T\,\frac{2s b_T-Y}{s^2-T^2/4} .
+\end{equation}
+The strict lower bound follows from \eqref{eq:quantum} at $k=0$. Let $\eta_\pm=s\pm T/2$. The radial identity from inside the interval gives
+\begin{align}
+   f(\eta_\pm)&=Y\pm T b_T,\notag\\
+   D(0)&=M+8\pi\left(TY-\int_{\eta_-}^{\eta_+}f(\eta)\dd\eta\right).
+                       \label{eq:interior}
+\end{align}
+Here $f(\eta_\pm)$ denotes its one-sided value from \eqref{eq:f}. For the second line integrate the even part of \eqref{eq:radial} and reverse the order of the two interior integrals. The residual distribution appears only through the two tests in \eqref{eq:mass}.
+
+By \eqref{eq:f}, $(f/\eta)''=-8A/\eta^5$ at $\lambda=0$. Thus $f$ is bounded below by $\eta$ times the chord joining the endpoint values of $f/\eta$. The resulting quadratic has leading coefficient
+\[
+          \frac1T\left(\frac{Y+T b_T}{\eta_+}
+                      -\frac{Y-T b_T}{\eta_-}\right)
+              =\frac{2s b_T-Y}{s^2-T^2/4}.
+\]
+The trapezoidal integral of this quadratic minus its actual integral equals its leading coefficient times $T^3/6$. Substitution proves \eqref{eq:chord}. The same inequality holds for $\lambda<0$ since the extra term in $(f/\eta)''$ is $8\lambda\eta^3$. It need not hold for positive $\lambda$.
+
+If $s$ stays bounded, $B=o(\ell)$ would give $M,b_T=o(1)$ by \eqref{eq:both} and Proposition~\ref{prop:limit}. But $Y\ge1/24-o(1)$ by \eqref{eq:Y} and \eqref{eq:poisson}. This contradicts \eqref{eq:chord} even if $\eta_-$ approaches zero. By the sequence criterion this proves the uniform order-$\ell$ lower bound on each bounded epoch range.

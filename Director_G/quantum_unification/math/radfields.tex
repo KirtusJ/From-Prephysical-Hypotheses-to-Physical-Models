@@ -1,0 +1,113 @@
+\section{A field-count bound for prescribed geometries}\label{sec:fields}
+
+The preceding constructions allow changes of geometry. We now give a threshold when the geometries are prescribed in advance. The comparison is across a sequence of geometries, with the number of species fixed in each hypothesis.
+
+\subsection{Joint scaling of the parameters}
+
+Write $z=\lambda s^4=\Lambda d_0^4/(N\kappa)$. Assume $B\to\infty$, $\Lambda\ge0$ and
+\begin{equation}\label{eq:scalez}
+       B/s\to\beta<\infty,\qquad B z\to\zeta<\infty,\qquad
+       \ell/B^3\to h\in(0,\infty].
+\end{equation}
+In particular $s\to\infty$. The fixed quantities for a given member of the sequence include $c,s,\Lambda,N,\kappa,T$. Only the matter state can be adjusted.
+Use $U$ as in Theorem~\ref{thm:joint}, and put
+\begin{align}
+  b_h&=\frac{\pi}{4V}\sqrt{\frac{2}{h}},\qquad b_\infty=0,\notag\\
+  Z_h(\beta)&=\inf_{\JJ(U)\le1}
+    \left\{\frac{1}{16V U(0)}+\frac{\beta^2\WW(U)}{4}
+                 -b_h\sqrt{1-\JJ(U)}\right\}. \label{eq:Z}
+\end{align}
+This real threshold can be negative for finite $h$.
+
+\begin{theorem}\label{thm:prescribed}
+Under \eqref{eq:scalez} the existence of solutions in arbitrarily large cubes with the full observation implies $\zeta\ge Z_h(\beta)$, also with the weak errors. If $\zeta>Z_h(\beta)$, all sufficiently late members of the sequence admit exact homogeneous isotropic solutions on all of space with \eqref{eq:stronger}. The case of equality is left open by this comparison.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Proposition~\ref{prop:limit} gives $E=O(B)$ and $w=O(B)$ by \eqref{eq:sup}. The bounds \eqref{eq:D}--\eqref{eq:both} continue to hold. In their proof $s$ now tends to infinity, $z=O(1/B)$, and every fixed derivative of the added term $6z(1+r/(2s))^4$ on $[0,R]$ is bounded. Hence
+\[
+    |M|+|b_T|=O(\sqrt{B/\ell})=O(1/B).
+\]
+Here $M$ is the three-dimensional shell mass, including $4\pi r^2$ in ordinary radial coordinates. If instead one uses the one-dimensional integral of $r d(r)$ across the shell, the conversion factor is $4\pi R+o(1)$ for a nonzero leading mass, by \eqref{eq:Y}. A change of normalization here would change the squared coefficient in the high-frequency cost.
+
+By \eqref{eq:even},
+\[
+   d(r)=2\Delta+6z+O(z/s^2+s^{-4}),\qquad
+   b(r)=b_0+O(z/s+s^{-5})\qquad(0\le r<T).
+\]
+Consequently $b_0=O(1/B)$ and
+$\int_0^\infty r d(r)\dd r=O(|\Delta|+1/B)$, using \eqref{eq:Y} for the shell. The matching equation \eqref{eq:tune} gives $|\Delta|=O(1/B)$ by absorption of $O(|\Delta|/s^2)$. It then yields
+\begin{align}
+   B\Delta&=-Bz-\tfrac12(B/s)^2w/B+o(1),\notag\\
+   BD(0)&=BM+V\big(4Bz-(B/s)^2w/B\big)+o(1).
+                                                   \label{eq:balanceZ}
+\end{align}
+In particular $E=B_*+\Delta\le B+O(1/B)$. These estimates use the scalar equality in addition to the curvature of the profile.
+
+Pass to a subsequence with $BM\to p$, $w/B\to w_*$ and $F/B\to U$ locally uniformly as in Section~\ref{sec:peaks}. Then $U(0)>0$, $\WW(U)\le w_*$ and $\JJ(U)<\infty$. From \eqref{eq:quantum}, \eqref{eq:balanceZ} and the disjoint low and high samples one obtains
+\begin{align}
+   \frac1{4U(0)}&\le p+V(4\zeta-\beta^2 w_*),\label{eq:needmass}\\
+   \JJ(U)+\frac{h p^2}{2\pi^2}&\le1 .\label{eq:budget}
+\end{align}
+For finite $h$ the sampling argument is precisely \eqref{eq:band} divided by $B$ in energy, with $M=(p+o(1))/B$. For infinite $h$, \eqref{eq:both} gives $p=0$ and only the low estimate $\JJ(U)\le1$ is used. Eliminating $p$ proves necessity.
+
+\emph{Strict sufficiency.} Choose a smooth trial with $\JJ(U)<1$ and $p\ge0$ such that
+\begin{equation}\label{eq:trialz}
+   \frac1{4U(0)}<p+V(4\zeta-\beta^2\WW(U)),\qquad
+       \JJ(U)+\frac{h p^2}{2\pi^2}<1 .
+\end{equation}
+For infinite $h$ take $p=0$ and omit the term with $h$. To justify the smooth choice, the scalar evaluation below gives optimizing densities of the form in Section~\ref{sec:optimum}. Slightly reduce the amplitude and approximate in $H^1$. The strict margin in $\zeta$ allows both changes.
+
+For $|B\Delta|\le C_3$ construct the clipped interior profiles with $b(R)=0$ as in Section~\ref{sec:positive}. Add the shell of \eqref{eq:shell} with $p/B$ in place of $p/L$. The continued core has size $O(1/B)$ and the mixed profile has size $O(1/(Bs)+s^{-5})$, in each fixed derivative norm. In \eqref{eq:base} take $U_{\rm low}=B U$ initially, and take
+\[
+  P_{\rm high}=
+     \frac{(1+\sigma)p^2}{4R^2 B^2}Q_5(k)J_0(\eps k/2)^2
+       +\frac{C_\sigma}{B^2}Q_7(k)W_*(\eps k).
+\]
+This gives \eqref{eq:major} and, uniformly over the trial interval,
+\[
+   E/B=\JJ(U)+(1+\sigma)p^2\ell/(2\pi^2 B^3)+o(1),\qquad
+   w/B=\WW(U)+o(1).
+\]
+For $p=0$ the first term of $P_{\rm high}$ is absent exactly. The improved decay of $H_1$ prevents any further logarithmic cost, even when $\ell/B^3$ has no upper bound. Choose $\sigma$ small enough to retain the strict energy margin.
+
+Increasing $E$ to $B+\Delta$ must not increase $w/B$ too far. Take a nonzero nonnegative even Schwartz function $W_0$ of small type and normalize
+\[
+      Y_K(k)=c_K\big(W_0(k-K)+W_0(k+K)\big)
+\]
+by $\JJ(Y_K)=1$. Then $\WW(Y_K)=O(K^{-2})$ by expanding moments on the full line. Add $(B+\Delta-E)Y_K$ to $F$ and keep $D$ fixed. This nonnegative addition changes $w/B$ by at most $2\WW(Y_K)$ for all large $B$. Choose $K$ large and fixed to preserve the first strict inequality of \eqref{eq:trialz} with the new $w/B$ in place of $\WW(U)$.
+
+For this choice of spectra the residual in \eqref{eq:tune}, multiplied by $B/s$, is
+\[
+      B\Delta+Bz+\tfrac12(B/s)^2 w/B+o(1).
+\]
+Choose the trial radius $C_3$ larger than $\zeta+(\beta+1)^2(\WW(U)+2)+2$, taking $\WW(Y_K)<1/2$. This choice precedes the bounds on the core. For fixed $C_3$ those bounds affect only the vanishing errors. The continuous residual has opposite signs at the endpoints, giving a root. The identity for $BD(0)$ in \eqref{eq:balanceZ} now holds with $BM$ replaced by $p$ up to $o(1)$, since the small part of the clipped core beyond $T$ has mass $O(\eps/B)$. It gives a strict determinant margin at zero. The functions $BD$ have bounded first derivatives on $[0,1]$, $H_1$ tends to zero there and $F/B\ge U+o(1)$ uniformly. The low-frequency argument of Section~\ref{sec:construction} therefore gives full positivity. The solution has the prescribed $B$ and exact mean.
+\end{proof}
+
+\subsection{Scalar evaluation and physical parameters}
+
+Equation \eqref{eq:Z} has the representation
+\begin{equation}\label{eq:scalarZ}
+ Z_h(\beta)=\max_{q>0}
+ \left\{\sqrt{\frac{q C(\beta^2/(4q))}{4V}}-q-\frac{b_h^2}{4q}\right\}.
+\end{equation}
+To prove it use $-b_h\sqrt{1-\JJ}\ge -q(1-\JJ)-b_h^2/(4q)$. For a fixed $q>0$ minimize the resulting expression without the upper bound on $\JJ$. By Lemma~\ref{lem:weighted} it is minimized at
+\[
+       t=\beta^2/(4q),\qquad
+       U=a_*\widehat v_t^{\,2},\qquad
+       a_*=(16V q C(t))^{-1/2}.
+\]
+This proves the lower bound in \eqref{eq:scalarZ}. The expression tends to $-\infty$ as $q\to\infty$. At zero it tends to $-\infty$ for finite $h$. For infinite $h$, $\beta=0$ gives an interior maximum directly. For $\beta>0$ and infinite $h$, \eqref{eq:I} gives
+\[
+       q C(\beta^2/(4q))=
+        \frac{\beta^2}{4V}\left(1+\frac{6\sqrt q}{R\beta}+O(q)\right)
+             \quad(q\downarrow0),
+\]
+so again the maximum is interior. Differentiation there gives $\JJ(U)=1-b_h^2/(4q^2)$, using $\JJ(\widehat v_t^{\,2})=C(t)-tC'(t)$. This enforces $\JJ(U)\le1$ and equality in the square-root inequality. This argument also proves the assertion about smooth approximation used above.
+
+For $\beta=0$ and $h=\infty$, \eqref{eq:scalarZ} gives $Z_\infty(0)=C(0)/(16V)=135/\pi^2$. With $\zeta=0$ and $\beta=0$ the energy and mass inequalities instead give $h\le K^{-3}$, consistent with \eqref{eq:main}. Finally
+\[
+     B=\frac{3H(s)^2 d_0^4}{N\kappa},\qquad
+     Bz=\frac{3H(s)^2\Lambda d_0^8}{N^2\kappa^2}.
+\]
+Thus \eqref{eq:countintro} follows. For a fixed finite list of counts each strict comparison can be realized on the same prescribed sequence of geometries for all sufficiently large indices. One takes the maximum of the finitely many starting indices. A strict deficit for any count excludes that hypothesis along the sequence. At common geometry the parameters $\beta,\zeta,h$ for count $N$ are respectively $1/N,1/N^2,N^3$ times their one-field values. Holding these three parameters fixed while varying the count would describe a different comparison. The asymptotic result supplies no finite-error confidence interval for a measurement at a single epoch.

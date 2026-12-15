@@ -1,0 +1,52 @@
+\section{Uniform control of the covariance}\label{sec:uniform}
+
+We give tools for constructing actual spectra. A bound on the determinant integrand without a support constraint would be insufficient. Both the high-frequency behavior of the spectra and their spatial support will be enforced at each positive $\eps$.
+
+\subsection{Smooth truncation}
+
+Let $\xi_\eps(r)$ be an even smooth cutoff with values in $[0,1]$, one for $0\le r\le R-\eps$, zero for $r\ge R-\eps/2$, obtained from a fixed transition by rescaling. It suffices to use $0<\eps<1/8$. Suppose $h$ is smooth even on $[-R,R]$ with $\sup |h^{(j)}|\le C_j d_*$ for each $j$, with a common scale $d_*$. For the three-dimensional radial transform $Q$ of $\xi_\eps h$ one has, for every $n\ge0$,
+\begin{equation}\label{eq:cut}
+     |Q(k)|\le C'_n d_*(1+k)^{-2}(1+\eps k)^{-n}
+                   \qquad(k\ge0).
+\end{equation}
+If $h(R)=0$, the power $-2$ can be replaced by $-3$. All constants are independent of $\eps$ and $d_*$. To prove this, extend $r\xi_\eps h$ as a smooth odd function by zero. Its derivative of order $j\ge1$ has $L^1$ norm at most $C'_j d_* \eps^{1-j}$ by the length of the transition. If $h(R)=0$, every undifferentiated $h$ there gains a factor $\eps$ and differentiating $h$ instead of the cutoff gives the same improvement. The bound is then $C'_j d_* \eps^{2-j}$ for $j\ge2$. Use the radial sine formula with factor $4\pi/k$, integrating by parts once or twice and then $n$ more times when $\eps k\ge1$. The direct integrable bound applies at $0\le k\le1$. Fixed derivatives there are bounded as well, using spatial moments.
+
+\subsection{Entire majorants}
+
+The following facts allow constants in \eqref{eq:cut} without requiring a common exponential rate. For a nonnegative even function $g$ bounded by $C_n(1+|k|)^{-n}$ for every $n$, there is a nonnegative even entire function of arbitrarily small positive type, Schwartz on the real line, majorizing $g$. Take a nonnegative even Schwartz function $W_0$ of that type at least one on $[-1,1]$, for example the scaled squared transform of a smooth even probability density of sufficiently narrow support. Sum
+\[
+       \sum_{j\in\mathbb Z}\left(\sup_{|v-j|\le1}g(v)\right) W_0(k-j).
+\]
+The sum converges in Schwartz seminorms and preserves Fourier support. Applied to the supremum over all profiles and $k$ at a fixed $|\eps k|$, this gives a common function $W_*(\eps k)$ covering the squared remainder factors in \eqref{eq:cut}. More explicitly take $g(u)$ to bound
+$|Q(k)|^2(1+k)^{2j}/d_*^2$ at $\eps k=|u|$, with $j=2$ or 3 as appropriate and $d_*>0$. The uniform constants guarantee the decay. One $W_*$ can cover a finite number of families.
+
+For $j=5,7$ take nonnegative even entire $Q_j$ of small type satisfying
+\begin{equation}\label{eq:Q}
+       Q_j(k)\ge k^{-j}\quad(k\ge1),\qquad
+       Q_j(k)-k^{-j}=O_n(k^{-n})\quad(k\to+\infty)
+\end{equation}
+with rapid decay also after any fixed differentiation. To see this, extend the power evenly and smoothly through the bounded region with nonnegative values. Convolve with a real even Schwartz function whose transform has small support and equals one around zero. All positive moments of the kernel vanish. Taylor expansion for shifts up to $|k|/2$, followed by the rapid tail estimate for larger shifts, gives a Schwartz error, including derivatives. Majorize the absolute error by the preceding sum. The same procedure works for $1/(2k)$ on $k\ge1$, and can accommodate a further rapidly decaying nonnegative term there.
+
+\subsection{Positivity and the zero mode}
+
+Choose a real even entire $H_0$ of small type, Schwartz on the line, with $H_0(0)=1$. Choose $C_0$ bounding $|D(0)|$ uniformly for the construction in question and $B_0$ by the preceding procedure with
+\[
+         B_0(k)\ge\frac1{2k}+\frac{C_0|H_0(k)|}{2k^2}\quad(k\ge1),
+   \qquad B_0(k)-1/(2k)\ \text{rapidly decreasing at infinity}.
+\]
+Use the form
+\begin{equation}\label{eq:base}
+     F= U_{\rm low}+B_0-\frac{D-D(0)H_0}{2k^2}+P_{\rm high},
+              \qquad G=k^2 F+D .
+\end{equation}
+Here $U_{\rm low},P_{\rm high}$ are nonnegative, even and rapidly decreasing entire terms of type at most one. Every small type can, for example, be chosen less than $1/8$. The quotient is entire by evenness, has a bounded value at the origin when $D''$ is bounded there, and does not increase the maximum type. All compact smooth spatial profiles have Schwartz transforms for fixed $\eps$. Hence $F-1/(2k),G-k/2,H_1$ decrease rapidly at infinity, with their derivatives. At the origin the reference singularity is locally integrable in three space dimensions. Cauchy evolution therefore gives a smooth spacetime difference from the rescaled reference two-point function. The constructed state is Hadamard once positivity is proved.
+
+For $k\ge1$ it suffices that
+\begin{equation}\label{eq:major}
+             P_{\rm high}\ge\frac{D^2}{4k^3}+\frac{H_1^2}{k}.
+\end{equation}
+Indeed $P=F+D/(2k^2)$ then exceeds or equals $1/(2k)$ plus the right side. Since $FG=k^2P^2-D^2/(4k^2)$, one has $FG-H_1^2\ge1/4$. Both $F,G$ are positive by $P>0$ and the positive product. On $[0,1]$ we verify positivity separately, including the independent requirement $F(0)D(0)\ge1/4+H_1(0)^2$. Finally
+\begin{equation}\label{eq:energy}
+     e=k^2(U_{\rm low}+B_0+P_{\rm high})+\tfrac12D(0)H_0-k/2 .
+\end{equation}
+The cancellation of the full nonzero-momentum $D$ term in this identity allows simultaneous control of $E$ and $w$.

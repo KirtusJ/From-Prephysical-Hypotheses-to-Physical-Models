@@ -1,0 +1,101 @@
+\section{Evaluation of the limiting variational problem}\label{sec:optimum}
+
+We show that the two moments in \eqref{eq:functional} can be optimized through a Dirichlet problem on the ball of radius $R=1/2$. The reduction applies to the whole admissible class, without assuming that every $U$ is the square of a radial transform.
+
+\subsection{Weighted inequality and equality examples}
+
+For $t\ge0$ let $u_t$ solve $(-\nabla^2+t)u_t=1$ on that ball with zero boundary values. Extend by zero, and put
+\[
+ I(t)=\int_{\RR^3}u_t\,\dd^3\xx,\qquad C(t)=I(t)^{-1},\qquad
+ v_t=C(t)u_t .
+\]
+Here $C(t)$ is a scalar function used only in the optimization. With $m=\sqrt t$, direct radial solution gives
+\begin{align}
+ u_t(r)&=\frac1t\left(1-\frac{R\sinh(mr)}{r\sinh(mR)}\right),
+   & I(t)&=\frac{4\pi}t
+        \left(\frac{R^3}3-\frac{R(mR\coth(mR)-1)}{m^2}\right)
+              \quad(t>0),\label{eq:I}\\
+ u_0(r)&=(R^2-r^2)/6, &I(0)&=4\pi R^5/45 .
+\end{align}
+The origin uses the continuous limit. All $v_t$ are nonnegative radial probability densities, with finite Dirichlet energy.
+
+\begin{lemma}\label{lem:weighted}
+For all admissible $U$,
+\begin{equation}\label{eq:weighted}
+              \JJ(U)+t\WW(U)\ge C(t)U(0) .
+\end{equation}
+Equality holds for $U=\widehat v_t^{\,2}$. Moreover
+$\WW(\widehat v_t^{\,2})=C'(t)$ and
+$\JJ(\widehat v_t^{\,2})=C(t)-tC'(t)$.
+\end{lemma}
+
+\begin{proof}
+We recall the quadrature argument \cite[Section on the energy weight]{range}. On the real line the weight is $P(k)=k^2(k^2+t)$. For entire functions $h$ of type at most $2R$, real on the real axis and decaying there at least as $(1+|k|)^{-6}$,
+\[
+      \int_{\RR} P(k)h(k)\,\dd k=\pi\sum_{\xi} w_\xi h(\xi).
+\]
+The nodes are real, with positive weights. At zero, for $t>0$,
+\[
+    w_0=\frac{\alpha t}{R(R^2\alpha/3-1)},\qquad
+    \alpha=\frac{t}{mR\coth(mR)-1}.
+\]
+At $t=0$ the weight is $45/R^5$. Thus $w_0/(4\pi)=C(t)$ in both cases.
+
+For clarity, the nodes are the zeros of $H/P$ after removal of singularities, where
+\begin{align*}
+ H(k)&=(k^2-\alpha)\sin(Rk)+R\alpha k\cos(Rk),\\
+ J(k)&=(k^2-\alpha)\cos(Rk)-R\alpha k\sin(Rk).
+\end{align*}
+Take $\alpha=3/R^2$ at zero mass parameter. The partial fractions of $\cot$ \cite{dlmf} give
+\[
+    H(k)/(k^2\sin(Rk))=
+        1-2\alpha\sum_{n\ge1}((n\pi/R)^2-k^2)^{-1}.
+\]
+The sum has imaginary part of fixed strict sign off the real $k^2$ axis and increases strictly between poles. The first root in $k^2$ is $-t$, removed in division by $P$ with the simple node at zero retained. The other roots are positive and simple. At these nodes
+\[
+ \frac{H'}{J}=\frac{R k^2[k^2+\alpha(R^2\alpha-3)]}
+                      {(k^2-\alpha)^2+(R\alpha k)^2}>0 .
+\]
+Here $\alpha\ge3/R^2$ follows by comparison of the partial fractions at $-t$ and zero. Integrating $Ph(J/H+\im)$ over upper half squares of half-width $(n+1/2)\pi/R$, indented above the real poles, gives the quadrature by imaginary parts. Indeed $J/H+\im=O(e^{-2R|\Imag k|})$ on the three outer sides by the exponential formulas, and $k^2 Ph$ grows at most as a constant times $e^{2R|\Imag k|}$. The outer integrals vanish. The weights are residues of $PJ/H$, including the stated Taylor coefficient at zero. This also explains why the type endpoint is admitted.
+
+By convolution as in Section~\ref{sec:spectra}, an admissible $U$ is bounded on the real line. Apply the identity to the nonnegative function
+\[
+       h(k)=U((1-\delta)k)\sinc^8(\delta k/8),\qquad
+       \sinc z=\sin(z)/z,\qquad 0<\delta<1/2.
+\]
+Keep only the origin, change variables in the integral and let $\delta\downarrow0$ by domination. This proves \eqref{eq:weighted}. For the claimed equality example Plancherel on $\RR^3$ and integration by parts on the ball give
+\[
+      \int_{\RR^3} (|\nabla v_t|^2+t v_t^2)\dd^3\xx
+           = C(t)\int_{\RR^3}v_t\,\dd^3\xx=C(t).
+\]
+The boundary term is zero and the extended function belongs to $H^1$. Its squared transform has type at most one and value one at zero. Applying \eqref{eq:weighted} to this example at another parameter $t'$ gives $C(t')\le C(t)+(t'-t)\WW(\widehat v_t^{\,2})$. Differentiate at contact, using continuity at zero for the endpoint. Formula \eqref{eq:I} or the radial solution gives this continuity for both the derivative and the integral.
+\end{proof}
+
+In particular $C(0)=360/\pi$ and $C(t)/t\to1/V$ as $t\to\infty$. Hence $\WW(U)\ge U(0)/V$. This last inequality extends to finite second moment alone by applying it to the same $h$ and then taking the limit. Equality in this relaxed problem is attained by the squared transform of the uniform ball density for $U(0)=1$.
+
+\subsection{Scalar maximum}
+
+When $x=0$ one has $y=1$. The minimum reduces to that of
+\[
+      \frac{360 a_*}{\pi}+\frac{1}{32\pi^2 a_*^2}.
+\]
+The minimizer has $5760\pi a_*^3=1$, giving $K$ in \eqref{eq:main}. When $y=0$ one has $x=1$, and $1/(4a_*)+a_*\ge1$ with equality at $a_*=1/2$. The uniform density can be approximated in $L^2$ by smooth radial probability densities supported strictly inside the ball. This gives the infimum $1/(2\pi^2)$ even under the finite fourth moment restriction.
+
+For $x,y>0$ the answer is
+\begin{equation}\label{eq:dual}
+   \mathcal K(x,y)=\max_{q\ge0}
+       \left\{\sqrt{q y C(qx^2 V/y)}-\frac{\pi^2 q^2}{2}\right\}.
+\end{equation}
+Indeed, bound the quadratic term in \eqref{eq:functional} by
+$q(1/(4a_*)+x^2 V\WW(U))-\pi^2 q^2/2$. At fixed $q>0$ equality in the infimum of this new objective is achieved by
+\begin{equation}\label{eq:optimizer}
+   t=qx^2 V/y,\qquad a_*=\sqrt{\frac{q}{4y C(t)}},\qquad
+       U=a_*\widehat v_t^{\,2}
+\end{equation}
+by Lemma~\ref{lem:weighted} and ordinary scalar minimization. The expression maximized in \eqref{eq:dual} is strictly concave, being an infimum of affine functions of $q$ minus a strictly convex quadratic. It is positive for sufficiently small positive $q$ and tends to $-\infty$ by \eqref{eq:I}. Its unique maximum therefore satisfies
+\[
+      \pi^2 q=\frac1{4a_*}+x^2 V a_* C'(t).
+\]
+This is precisely equality in the bound on the quadratic for \eqref{eq:optimizer}. No interchange theorem for infinite-dimensional optimization is needed.
+
+For later use all these infima can be approached with $U=a_*\widehat v^{\,2}$ for smooth radial probability densities $v$ compactly supported in the open ball. For finite $t$, contract $v_t$ slightly toward the origin and convolve with a still narrower radial probability kernel, obtaining convergence in $H^1$ by continuity of dilations and translations. For the uniform ball case use $L^2$ instead. The transforms stay bounded below by $\cos R$ on $[0,1]$ since $|\kk\cdot\xx|\le R$ there. In particular $U$ is strictly positive on this compact interval.

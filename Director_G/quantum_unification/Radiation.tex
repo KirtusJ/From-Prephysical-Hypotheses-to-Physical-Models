@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Energy-density correlations and semiclassical radiation geometry},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.082}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Energy-density correlations in radiation geometry}
+\fancyhead[R]{\small\color{note}Q15.A}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tl}{\widetilde}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dk}{\frac{\dd^3\mathbf k}{(2\pi)^3}}
+\newcommand{\vac}{\mathsf v}
+\newcommand{\cothop}{\operatorname{coth}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\epss}{\mathsf e}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\rr}{\mathbf r}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\XX}{\mathbf X}
+\newcommand{\Rr}{\mathfrak R}
+\newcommand{\pr}{\mathsf p}
+\newcommand{\dr}{\partial}
+\newcommand{\im}{\mathrm i}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Aq}{A}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Reop}{\operatorname{Re}}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q15.A\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{22.6}{27.2}\selectfont\bfseries\raggedright
+Energy-density correlations and\\
+semiclassical radiation geometry\par}
+\vspace{9pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 15 December 2026\par}
+\vspace{18pt}
+\noindent{\large\bfseries\color{ink}Abstract\par}
+\medskip
+\noindent Consider a spatially flat radiation metric whose only matter source is a collection of massless, minimally coupled quantum scalar fields. We prescribe the semiclassical Einstein equation and ask when the energy densities can have zero connected covariance beyond a fixed comoving separation. The state can depend on the number of fields, and the vacuum polarization is included.
+
+Time is measured in conformal coordinates with the separation set to one. Different field counts admit the same expanding geometry and the same separated observations on intervals of any length below one half. An interval reaching one half is impossible in arbitrarily large laboratories under the exact conditions, even with the covariance constraint imposed only on the initial slice.
+
+When the cosmological constant is zero, the least radiation density coefficient required by the full interval condition diverges as the cube root of a logarithm, with an explicit leading constant. The proof uses the quantum covariance inequality, a radial wave equation and an exact sampling identity. The energy cost depends on the observation epoch. For sufficiently small positive cosmological constant, one can instead keep the geometry fixed as the durations approach one half. We give the construction and specify the loss of regularity at the limit.
+
+\vfill
+\noindent{\small\color{note}This study prescribes a classical metric and a mean equation. The calculations concern identifiability within a restricted class of quantum matter theories. Section~\ref{sec:tests} describes the checks and their limits.\par}
+\clearpage
+\phantomsection\pdfbookmark[1]{Contents}{toc}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\medskip
+\input{math/radproblem}
+\input{math/radvacuum}
+\input{math/radlimit}
+\input{math/radstress}
+\input{math/radduration}
+\input{math/radspectra}
+\input{math/radboundary}
+\input{math/radpeaks}
+\input{math/radoptimum}
+\input{math/raduniform}
+\input{math/radconstruction}
+\input{math/radpositive}
+\input{math/radfields}
+\input{math/radcomputation}
+\input{math/radimplications}
+\input{math/radreferences}
+\end{document}

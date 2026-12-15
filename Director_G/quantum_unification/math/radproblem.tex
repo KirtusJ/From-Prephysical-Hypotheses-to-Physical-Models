@@ -1,0 +1,103 @@
+\section{Problem and main results}\label{sec:problem}
+
+The metric in a semiclassical Einstein equation constrains the mean stress of quantum matter. An independent observation of correlations might then determine the number of fields that supplied the stress. This inference depends on which pairs of events are accessible. Here we impose an exclusion distance for pairs of energy-density measurements, retain the mean equation at every event, and construct different field counts consistent with the same data.
+
+We prescribe a radiation metric in the sense of a particular scale factor. There is no classical radiation fluid. The quantum states must supply the complete required stress, including the pressure. Our first question concerns the duration for which the construction can work. Our second concerns the density scale required to approach the limiting duration. A positive cosmological term changes the answer to the second question.
+
+\subsection{Equation, units and observations}
+
+Use dimensionless conformal coordinates with the comoving exclusion distance set to one. In units with $\hbar$ and the speed of light equal to one write
+\begin{align}
+ g&=a(\eta)^2(-\dd\eta^2+\dd\xx^2),\qquad a=c\eta,\quad
+       \eta>0,\quad \xx\in\RR^3,\quad c>0,\label{eq:metric}\\
+ G_{ab}+\Lambda g_{ab}&=\kappa\langle T_{ab}\rangle,\qquad
+       \kappa=8\pi G_{\rm N}>0. \label{eq:gravity}
+\end{align}
+The constant $c$ has units of length. The scale factor is linear in conformal time, hence proportional to the square root of proper time from $\eta=0$. Write $I=(s-T/2,s+T/2)$ with $s>T/2$. The physical exclusion distance at the midpoint is $d_0=cs$. The proper duration along a comoving line is exactly $Td_0$.
+
+The matter consists of $N\ge1$ real free massless scalar fields with canonical commutators and minimal coupling. Use centered quasifree Hadamard states \cite{km}. Products between species are allowed, as are correlations. Use a conserved, locally covariant renormalization specified in Section~\ref{sec:vacuum}. Denote the total energy density in the comoving orthonormal frame by $\rho$ and the average of the three principal pressures by $P$. With
+\begin{equation}\label{eq:parameters}
+       B=\frac{3c^2}{N\kappa},\qquad
+       \lambda=\frac{\Lambda c^4}{N\kappa},\qquad
+       A=\frac{1}{960\pi^2},
+\end{equation}
+the mean equation requires
+\begin{equation}\label{eq:means}
+       a^4\langle\rho\rangle/N=B-\lambda\eta^4,\qquad
+       a^4\langle P\rangle/N=B/3+\lambda\eta^4.
+\end{equation}
+It also requires zero flux and isotropic spatial stress. The constructions have both properties. In particular $B$ is a dimensionless coefficient per field, with $NB=3H(s)^2d_0^4/\kappa$ for the proper Hubble rate $H=a'/a^2$. It is not a total energy in an infinite volume.
+
+At spacelike separation let $C(X,Y)=\cov(\rho(X),\rho(Y))$. The full observation in the lower bounds is
+\begin{equation}\label{eq:full}
+ C((\eta,\xx),(\eta,\yy))=0 \qquad
+       (|\xx-\yy|>1,\quad\eta\in I).
+\end{equation}
+The constructions also give
+\begin{equation}\label{eq:stronger}
+ C((\eta,\xx),(\zeta,\yy))=0\quad
+       (|\xx-\yy|>1+|\eta-\zeta|,\quad\eta,\zeta\in I)
+\end{equation}
+and vanishing of all connected orders at two or more pairwise separated events in this sense. Our initial-slice test uses \eqref{eq:full} only at $\eta_i=s-T/2$ and requires Cauchy data there.
+
+\subsection{Duration and the sign of the cosmological term}
+
+We consider arbitrarily large comoving cubes with the parameters of the metric, the species count and the couplings fixed as the cube size increases. One may use states defined on the whole background and test the equation and observations only inside each cube. It suffices to have the local free theory with its usual Cauchy commutator and a smooth difference from the reference two-point function on the required interiors, with free Cauchy continuation. No continuation of the mean equation outside the slab is imposed.
+
+\begin{theorem}[Duration]\label{thm:duration}
+For any $\Lambda$, the exact equation and the initial-slice test are incompatible in arbitrarily large cubes if $T\ge1/2$. For $T>1/2$ this also holds with the weak errors of Section~\ref{sec:limits}.
+\end{theorem}
+
+\begin{theorem}[Different field counts]\label{thm:counts}
+Fix $\kappa$ and a finite set of positive integer counts.
+\begin{enumerate}
+\item For $\Lambda=0$ and each $0<T<1/2$, there is a common choice of $c,s$ and a state on all of space for each count satisfying \eqref{eq:gravity} and \eqref{eq:stronger}.
+\item There exists $\Lambda_0>0$ such that for every $0<\Lambda<\Lambda_0$ a single choice of $c,s$ works for every $T<1/2$ with $T>0$ and every listed count. The states may depend on $T$. The correlations in \eqref{eq:stronger} can even be made zero for the whole interval of length $1/2$, while the equation holds on centered subintervals exhausting it.
+\end{enumerate}
+\end{theorem}
+
+For prescribed geometries Section~\ref{sec:fields} gives a further threshold, with a necessary inequality and a converse at strict inequality. For example, consider $B\to\infty$, $B/s\to0$ and $\ell/B^3\to\infty$, where $\ell=\log(1/(1/2-T))$. If the following dimensionless expression converges to a finite value at nonnegative $\Lambda$, that limit must satisfy
+\begin{equation}\label{eq:countintro}
+     \lim\frac{3H(s)^2\Lambda d_0^8}{N^2\kappa^2}
+                 \ \ge\ \frac{135}{\pi^2}.
+\end{equation}
+Every strict excess suffices in this regime. This comparison uses the full observation, the mean equation and the specified field class.
+
+A count need not be accompanied by any interaction between species. For either construction the full mean and all accessible connected orders agree. The states need not agree in the statistics of overlapping measurements. In the second assertion the mean equation at length $1/2$ is attained only as a limit on compact subintervals. Theorem~\ref{thm:duration} precludes an exact solution there.
+
+\subsection{Quantitative results for zero cosmological constant}
+
+Set $\Lambda=0$. Let $\BB(T,s)$ be the infimum of $B$ for which the mean equation and \eqref{eq:full} hold in arbitrarily large cubes. The value is $+\infty$ if the class is empty. We keep $N,\kappa$ fixed and vary $c$. Let $\BB(T)$ denote the infimum also over $s>T/2$. The same asymptotic statements below hold if we allow the weak errors in the lower bounds, or require the stronger observation and homogeneous isotropic states on all of space in the upper bounds.
+
+\begin{theorem}[Minimum coefficient]\label{thm:cost}
+Let $R=1/2$, $\eps=R-T$ and $\ell=\log(1/\eps)$. As $\eps\downarrow0$,
+\begin{equation}\label{eq:main}
+       \BB(T)\sim K\,\ell^{1/3},\qquad
+       K=\frac{540}{\pi(5760\pi)^{1/3}} .
+\end{equation}
+On each bounded range of epochs the lower bound is instead of order at least $\ell$. For every sufficiently large fixed $s$ that order is attained. In particular a fixed radiation metric with fixed exclusion distance cannot realize the approach to one half in Theorem~\ref{thm:counts}(2) at $\Lambda=0$.
+\end{theorem}
+
+A joint limit interpolates between these regimes. Write $V=4\pi R^3/3$. For an even entire $U$ of exponential type at most one, nonnegative on the real axis, define
+\[
+   \JJ(U)=\frac1{2\pi^2}\int_0^\infty k^4 U(k)\dd k,\qquad
+   \WW(U)=\frac1{2\pi^2}\int_0^\infty k^2 U(k)\dd k.
+\]
+In the following infimum require $a_*=U(0)>0$ and $\JJ(U)<\infty$.
+\begin{theorem}[Dependence on epoch]\label{thm:joint}
+Let $s\to\infty$ as $\eps\downarrow0$, $L=\min(s,\ell^{1/3})$, and suppose $L/s\to x$, $L^3/\ell\to y$. Then
+\begin{align}
+  \frac{L^2}{\ell}\BB(T,s)&\longrightarrow \mathcal K(x,y),\label{eq:joint}\\
+  \mathcal K(x,y)&=\inf_U\left[
+        y\JJ(U)+\frac{1}{2\pi^2}
+            \left(\frac{1}{4a_*}+x^2 V\WW(U)\right)^2
+                        \right].\label{eq:functional}
+\end{align}
+Here $0\le x,y\le1$ and $\max(x,y)=1$. In particular $\mathcal K(0,1)=K$ and $\mathcal K(1,0)=1/(2\pi^2)$. Section~\ref{sec:optimum} gives a scalar evaluation of the remaining values.
+\end{theorem}
+
+For example, $s\to\infty$ with $s=o(\ell^{1/3})$ gives $\BB(T,s)\sim\ell/(2\pi^2s^2)$. All these costs concern a specified exact correlation condition. They are not infima for mere separability.
+
+\subsection{Relation to earlier work}
+
+The split property and state preparation at a distance give related existence questions \cite{split,sanders,prep}. Studies of the cosmological semiclassical equation include \cite{mps,grs}. We prescribe the geometry and seek the matter covariance under a spatial observation constraint. On a prescribed flat background the duration dependence of the free Hamiltonian cost was studied in \cite{range}. Imposing a flat mean equation leads to a different pressure condition \cite{flat}. The present radiation calculation needs the mixed displacement and velocity covariance and the local quantum stress of the reference state. Time reversal of the rescaled field generally changes the mean equation.

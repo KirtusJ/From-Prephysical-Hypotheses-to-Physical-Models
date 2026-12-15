@@ -1,0 +1,71 @@
+\section{Spatial averaging and limiting Cauchy data}\label{sec:limits}
+
+Let $Q_n=(-n/2,n/2)^3$ with $n\to\infty$, allowing subsequences. For a fixed nonnegative smooth unit-integral weight $\chi$ compactly supported in $Q_1$ put $\chi_n(\xx)=n^{-3}\chi(\xx/n)$. At fixed geometry the weak requirements are \eqref{eq:means} up to $o(1)$ uniformly over the cube on compact time subintervals, and
+\begin{equation}\label{eq:weak}
+ \int\chi_n(\xx)\int_K
+  C((\eta,\xx+\rr/2),(\eta,\xx-\rr/2))\dd^3\rr\,\dd^3\xx\longrightarrow0
+\end{equation}
+for every compact $K\subset\{|\rr|>1\}$ at every specified time. We use just the initial time for an initial-slice test and every fixed interior time for a full observation. No uniform rate in $s$, $c$, $T$ or $K$ is assumed. We take the volume limit first.
+
+\subsection{Positivity and local estimates}
+
+Write $W_{ij}(X,Y)=\langle Z_i(X)Z_j(Y)\rangle$ with the indices now including the species. At spacelike separation these kernels are real and
+\begin{equation}\label{eq:wick}
+ C(X,Y)=\frac{1}{2a(\eta)^4a(\zeta)^4}\sum_{i,j}W_{ij}(X,Y)^2 .
+\end{equation}
+This follows by Wick contraction of \eqref{eq:relative}. Local additions to the mean cancel. The exact observation implies exact zeros of all the individual kernels. By Cauchy--Schwarz, \eqref{eq:weak} implies the same zeros for any distributional limit of their spatial averages. This uses both centering and the quasifree hypothesis. We average two-point functions, without assuming that a mixture of quasifree states is quasifree.
+
+Here are the details required to take the limit with no assumed bounds on derivatives of the smooth vacuum differences. For real $g$ smooth and compactly supported in the interval put $g_\alpha(\eta)=g(\eta)e^{\im\alpha\eta}$. For an implementing vector $\Omega$ write
+\[
+  u_{j,g}(\alpha,\xx)=Z_j(g_\alpha,\xx)\Omega,\qquad
+  P_{j,g}(\xx)=\frac1\pi\int_0^\infty\norm{u_{j,g}(\alpha,\xx)}^2\dd\alpha.
+\]
+Time smearing permits spatial evaluation for each $\alpha$, including any fixed spatial derivatives. In the reference state this follows from rapid Fourier decay of $g$ and $g/\eta$ on the mass shell. The subtracted two-point kernel is smooth. By symmetry its time transform in the squared norm is even in $\alpha$. Fourier inversion gives the positive-form identity used in worldline quantum inequalities \cite{fe,lectures}
+\begin{equation}\label{eq:halfline}
+       P_{j,g}(\xx)=P_{j,g}^{\rm ref}
+        +\int g^2\langle:\!Z_j^2\!:\rangle(\eta,\xx)\dd\eta .
+\end{equation}
+In particular all the $P_{j,g}$ are bounded by the sum over $j$, bounded uniformly by \eqref{eq:means} and \eqref{eq:relative}. This argument also applies with any fixed derivatives of $g$ and with smooth time coefficients multiplying $g$.
+
+For clarity, the bounds on tests and Cauchy data used below follow as in \cite[Sections~2--3]{flat}, with the following changes. The commutator expresses the difference of the squared norms at $-\alpha$ and $\alpha$ as the corresponding reference difference. At $\alpha\ge0$ its modulus is $O_g((1+\alpha)^3)$ by the radial integral for the flat modes with weights $g,g/\eta$. To bound $u_{j,g}$ at one modulation, use a larger smooth window equal to one on the support of $g$ and convolve its modulated vector with the Fourier transform of $g$. Cauchy--Schwarz with the half-line bound and the polynomial commutator estimate gives a bound by a fixed test seminorm times a polynomial in $|\alpha|$. This applies in the interior with constants independent of the spatial translate and the size of the cube.
+
+The equations of motion are
+\begin{align}
+ V_0'&=\nabla\cdot\mathbf X-V_0/\eta,&
+ \mathbf X'&=\nabla V_0+\mathbf X/\eta,\notag\\
+ V_0''&=\Delta_{\xx}V_0+2V_0/\eta^2,&
+ \mathbf X''&=\Delta_{\xx}\mathbf X .
+             \label{eq:ZX}
+\end{align}
+Acting by a spatial Laplacian on a time-smeared component therefore replaces its test by $g_\alpha''$ or $g_\alpha''-2g_\alpha/\eta^2$. Interior elliptic estimates on nested balls and Sobolev embedding give bounds on any fixed number of spatial derivatives, polynomial in $|\alpha|$. One may apply the estimates in scalar components of an orthonormal basis of the Hilbert space and sum squared bounds before embedding. Cauchy tests at the beginning or end can be represented inside the time window. Propagate the compact test data by the corresponding adjoint wave equation, multiply by a smooth time switch and apply the wave operator. Green's identity gives the Cauchy pairing \cite{bar}. On each compact positive time range the test seminorms are controlled and support enlarges by a fixed amount. Consequently there are uniform finite-order distribution bounds on unit interior cubes for the Cauchy data, with bounds on each pair of cubes for the kernels by Cauchy--Schwarz. These estimates concern the unsubtracted fields.
+
+\subsection{Translation and rotation}
+
+Average simultaneous spatial translates of the two-point functions with $\chi_n$. On each fixed compact set the preceding bounds give a subsequence converging in distributions. Use a diagonal subsequence for spacetime and Cauchy data. Products of tests suffice for the bounds on arbitrary tests by a cutoff Fourier series on larger boxes. The propagated Cauchy limits and the spacetime limits agree by the compact test representation above. The limit is translation invariant. Indeed a fixed translation changes the weight by $O(n^{-4})$ over volume $O(n^3)$. For the same reason one can place the weight directly at the midpoint when testing in the relative variable. To verify this last statement first average the common offset by any compact smooth probability density, then replace the resulting convolution of $\chi_n$ by $\chi_n$. The differences of all required derivatives obey the same estimates.
+
+Take rotational averages, rotating the components as well. Finally take the normalized sum of the $N$ diagonal species blocks. This produces one positive two-point form with the one-field commutator. The stress formulas are linear in those blocks. No assumption on off-diagonal species correlations was needed. This averaging preserves the compact support following from \eqref{eq:wick}.
+
+\subsection{Recovery of spectra and the zero mode}
+
+Use $\widehat u(\kk)=\int e^{-\im\kk\cdot\rr}u(\rr)\dd^3\rr$ and $\dd\nu=\dd^3\kk/(2\pi)^3$, with $k=|\kk|$. At a slice with the observed zeros, the limiting $Z$ kernels have support in $|\rr|\le1$. Their Fourier transforms are entire of type at most one by the distributional Paley--Wiener theorem \cite{pw}. Type $r$ here and below includes growth bounded by $C(1+|z|)^m\exp(r|\Imag z|)$ on the complex line. Conversely an even entire function of that type gives a radial three-dimensional transform of support radius at most $r$. Extend by the square root of the sum of coordinate squares, whose imaginary part is bounded by the length of the imaginary part of the complex momentum.
+
+The curl constraint gives spatial block $k_i k_j F(k)$ at $k\ne0$. At zero, continuity in different directions forces this entire block to vanish. Its trace is even on an axis so division by $k^2$ is removable. The mixed block with $V_0$ is recovered by the odd division by $\im k_i$ on an axis, with the sign set by the order of the legs. This gives the displacement and its mixed spectrum with the physical velocity. Adding $\psi/\eta$ to $V_0$ now gives the spectra of $\psi,\psi'$. Denote the displacement spectrum by $F$, the flat velocity spectrum by $G$ and the real symmetrized mixed spectrum by $H_1$. All three are real even entire of type at most one. The symbol $H_1$ is distinct from the Hubble rate. The canonical commutator and positivity away from zero imply
+\begin{equation}\label{eq:quantum}
+      F,G>0,\qquad FG-H_1^2\ge1/4 .
+\end{equation}
+Continuity gives the same result at zero. No convergence of the undifferentiated field has been assumed. A positive spectral atom removed by passing to $Z$ can only supply a physical constant shift, since its physical velocity also vanishes. The reconstructed form simply omits that freedom. In particular the auxiliary energy below is computed for this representative.
+
+Put
+\begin{equation}\label{eq:spectral}
+  e(k)=\tfrac12(G+k^2F-k),\qquad D=G-k^2F,\qquad
+  E=\int e\,\dd\nu .
+\end{equation}
+On the full line use the even extension, replacing $k$ by $|k|$ in $e$. By \eqref{eq:quantum}
+\begin{equation}\label{eq:det}
+     e\ge0,\qquad D^2+4k^2H_1^2\le4e(e+k)\qquad(k\ge0).
+\end{equation}
+The conserved expression is $G+k^2F$. After elapsed time $t$ the difference $D$ becomes
+\begin{equation}\label{eq:flow}
+       D_t=D\cos(2kt)-2kH_1\sin(2kt).
+\end{equation}
+This is ordinary flat propagation of $\psi$. The factors depending on the scale factor enter the observed velocity and the mean equation.

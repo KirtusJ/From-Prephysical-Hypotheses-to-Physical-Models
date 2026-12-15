@@ -1,0 +1,70 @@
+\section{Spectral consequences of the full observation}\label{sec:spectra}
+
+For the rest of the paper take the midpoint $s$ as the Cauchy time. In \eqref{eq:ftime} put $t=\eta-s$, and in \eqref{eq:f} use $\Delta=E-B_*$ as in Proposition~\ref{prop:limit}. For constructions we set $B_*=B$.
+
+\subsection{Two support radii}
+
+The full observation puts $F,G,H_1$ at every interior slice at type at most one. Taking the sum of \eqref{eq:flow} at $t$ and $-t$ gives a type-one product $D(k)\cos(2kt)$. The difference gives the same bound for $kH_1(k)\sin(2kt)$. Outside a horizontal strip the moduli of both trigonometric factors are bounded below by a positive multiple of $\exp(2|t||\Imag k|)$. Inside the strip the original polynomial bound suffices. Division and then intersection of the closed support balls as $2|t|\uparrow T$ show that
+\begin{equation}\label{eq:support}
+         \supp d,\ \supp b\subseteq \{|\rr|\le1-T\},
+         \qquad d=\check D,\quad b=\check H_1 .
+\end{equation}
+We use $0<T\le1/2$ here. Both the even and the odd parts of the time evolution are essential.
+
+Conversely, suppose $F$ has type at most one, \eqref{eq:support} holds and \eqref{eq:quantum} and the Hadamard requirement are satisfied. The two-point spectrum of $\psi$ for two elapsed times $t,u$ is
+\begin{equation}\label{eq:twotime}
+   F\cos(k(t-u))+\frac{\sin(kt)\sin(ku)}{k^2}D
+       +\frac{\sin(k(t+u))}{k}H_1-\frac{\im\sin(k(t-u))}{2k}.
+\end{equation}
+Its inverse has support radius at most $1+|t-u|$. Indeed the middle terms have support radius at most $1-T+|t|+|u|$. Differentiating and multiplying by the scale factors preserves these zeros on the open exterior. Hence \eqref{eq:stronger} and the corresponding connected higher orders hold for independent copies. In a Wick expansion a connected term must have at least one cross contraction.
+
+\subsection{Radial identities}
+
+For a radial spatial distribution $d$ define the odd one-dimensional reduction $v_d$ by
+\[
+         \inner{v_d}{\zeta}
+           =\frac1{2\pi}\inner{d(\rr)}{\frac{\zeta_o(|\rr|)}{|\rr|}},
+\]
+where $\zeta_o$ is the odd part. For functions $v_d(r)=r d(|r|)$ and in general $\widehat v_d(k)=kD(k)/(2\pi\im)$ by radial inversion. Similarly use $v_b$. In terms of the signed variable $r=2(\eta-s)$, equation \eqref{eq:ftime} reads
+\begin{equation}\label{eq:radial}
+ f(s+r/2)=w-\tfrac12\int_{|r|}^\infty u d(u)\dd u+v_b(r).
+\end{equation}
+The integral denotes the even distribution with derivative $-v_d$ and value zero outside the support ball. This convention agrees with the ordinary positive-side integral for smooth data. To check it in distributions, differentiate the cosine term in \eqref{eq:ftime} in $r$ and apply odd inversion. The integration constant is fixed by the support formula used in Section~\ref{sec:duration}.
+
+In the open interval $|r|<T$, the right side is smooth by the required form of $f$. Its even and odd parts determine the ordinary functions
+\begin{align}
+    d(r)&=\frac{f'(s+r/2)-f'(s-r/2)}{2r},\notag\\
+    b(r)&=\frac{f(s+r/2)-f(s-r/2)}{2r} .\label{eq:inner}
+\end{align}
+These expressions extend smoothly through zero, by the power series. They also have smooth one-sided values at $T$ since $s>T/2$. When $\lambda=0$ it is useful to write them using $S_s(r)=2\Delta-2A/(s+r/2)^4$. With the subscripts denoting even and odd parts in $r$,
+\begin{align}
+   d(r)&=\frac1r\int_0^r S_{s,\rm e}(u)\dd u,\notag\\
+   b(r)&= b_0+\frac1{2r}\int_0^r(r-u) S_{s,\rm o}(u)\dd u,
+                   \qquad b_0=f'(s)/2 .\label{eq:even}
+\end{align}
+The analogous expression holds with the extra $6\lambda(s+r/2)^4$ in $S_s$.
+
+Conversely, if on this interval $d,b$ are prescribed by \eqref{eq:inner} for a desired function $f$, then \eqref{eq:radial} gives that function exactly provided
+\begin{equation}\label{eq:match}
+             f(s)=w-\tfrac12\int_0^\infty r d(r)\dd r.
+\end{equation}
+In terms of the value $b_0$ this condition is
+\begin{equation}\label{eq:tune}
+ b_0=\frac{w}{2s}-\frac1{4s}\int_0^\infty r d(r)\dd r
+            +s\Delta+\frac{A}{s^3}+\lambda s^5 .
+\end{equation}
+Thus prescribing the second time derivative of the square does not suffice.
+
+\subsection{Two exact sampling formulas}
+
+Put $k_j=(2j+1)\pi$ for $j\ge0$. We will use
+\begin{equation}\label{eq:poisson}
+    w=\frac{1}{24}+\frac1\pi\sum_{j\ge0} e(k_j),\qquad
+    E=-\frac{7\pi^2}{240}+\frac1\pi\sum_{j\ge0} k_j^2 e(k_j).
+\end{equation}
+Indeed the scalar Fourier transform of $e$ is $1/\xi^2$ for $|\xi|>1$. This follows by subtracting $|k|/2$ from an entire function of type one and using $\dr_k^2|k|=2\delta_0$. The transforms of $e$ and $k^2e$ are continuous since both are integrable. They therefore have the exterior values $1/\xi^2,-6/\xi^4$ at $|\xi|=1$ as well.
+
+For the pointwise periodization, subtract a fixed reference formed from $(|\,\cdot\,|*K-|\,\cdot\,|)/2$ with $K$ a real even Schwartz function of integral one whose transform has support strictly inside $[-1,1]$. This reference has rapid decay at infinity by cancellation of the linear part. The residual and its product by $k^2$ are integrable functions of type at most one. Each is reproduced by convolution with a Schwartz kernel having transform one near $[-1,1]$. The translates by $2\pi j$ therefore have absolutely and locally uniformly convergent sums, by summing the kernel bound first and controlling the integrable tail. The Fourier coefficients of the periodizations are the transforms at integers divided by $2\pi$. Evaluate at $\pi$ using
+$\sum_{n\ge1}(-1)^n/n^2=-\pi^2/12$ and
+$\sum_{n\ge1}(-1)^n/n^4=-7\pi^4/720$ \cite{dlmf}.
+This yields \eqref{eq:poisson}, in particular the uniform bound $w\ge1/24$. For any integrable even function of type at most one, the same argument gives the integral on the positive half-line as $2\pi$ times its sum on the $k_j$. The endpoint Fourier coefficients vanish by continuity.
