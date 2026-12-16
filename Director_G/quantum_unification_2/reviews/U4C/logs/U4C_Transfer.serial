@@ -1,0 +1,433 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (14936 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x296a000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 266 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 34 timer periods; the timer took the processor back 34 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 53 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 19 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (14936 bytes, SHA-256 59949c8d506cff93d4063a5dd289af85ad3071f529a64a27652261f759b8a61d)
+U4C root 139 0 5 48 1 71 47
+U4C root 139 0 29 91 1 106 80
+U4C root 139 0 110 91 1 33 59
+U4C root 139 0 134 48 1 68 92
+U4C family 139 0 0 0 0 0 61 0 0 17 61 17 115 2 0 0 2
+U4C family 139 0 0 1 0 0 61 0 0 122 61 17 0 2 0 0 0
+U4C family 139 0 0 2 0 0 61 0 0 39 61 17 124 2 0 0 2
+U4C family 139 0 0 3 0 0 61 0 0 100 61 17 130 2 0 0 2
+U4C family 139 0 1 0 0 0 61 0 0 17 61 122 0 2 0 0 0
+U4C family 139 0 1 1 0 0 61 0 0 122 61 122 24 2 0 0 2
+U4C family 139 0 1 2 0 0 61 0 0 39 61 122 9 2 0 0 2
+U4C family 139 0 1 3 0 0 61 0 0 100 61 122 15 2 0 0 2
+U4C family 139 0 2 0 0 0 61 0 0 17 61 39 124 2 0 0 2
+U4C family 139 0 2 1 0 0 61 0 0 122 61 39 9 2 0 0 2
+U4C family 139 0 2 2 0 0 61 0 0 39 61 39 133 2 0 0 2
+U4C family 139 0 2 3 0 0 61 0 0 100 61 39 0 2 0 0 0
+U4C family 139 0 3 0 0 0 61 0 0 17 61 100 130 2 0 0 2
+U4C family 139 0 3 1 0 0 61 0 0 122 61 100 15 2 0 0 2
+U4C family 139 0 3 2 0 0 61 0 0 39 61 100 0 2 0 0 0
+U4C family 139 0 3 3 0 0 61 0 0 100 61 100 6 2 0 0 2
+U4C outer 139 0 0 0 0 0 1 33793 18 0 0 0
+U4C outer 139 0 1 0 0 0 1 18432 12 0 0 0
+U4C outer 139 0 2 0 0 0 1 260 101 0 0 0
+U4C outer 139 0 3 0 0 0 1 4104 74 0 0 0
+U4C root 139 1 5 48 6 29 24
+U4C root 139 1 29 91 30 69 137
+U4C root 139 1 110 91 111 130 108
+U4C root 139 1 134 48 135 39 82
+U4C family 139 1 0 0 99 40 120 40 99 80 120 80 56 3 110 2 3
+U4C family 139 1 0 1 99 40 99 40 99 101 120 80 82 3 110 53 0
+U4C family 139 1 0 2 99 40 60 40 99 1 120 80 31 3 110 108 3
+U4C family 139 1 0 3 99 40 20 40 99 41 120 80 107 3 110 86 3
+U4C family 139 1 1 0 99 40 120 40 99 80 99 101 82 3 110 53 0
+U4C family 139 1 1 1 99 40 99 40 99 101 99 101 27 3 110 91 3
+U4C family 139 1 1 2 99 40 60 40 99 1 99 101 44 3 110 102 3
+U4C family 139 1 1 3 99 40 20 40 99 41 99 101 65 3 110 42 3
+U4C family 139 1 2 0 99 40 120 40 99 80 60 1 31 3 110 108 3
+U4C family 139 1 2 1 99 40 99 40 99 101 60 1 44 3 110 102 3
+U4C family 139 1 2 2 99 40 60 40 99 1 60 1 88 3 110 71 3
+U4C family 139 1 2 3 99 40 20 40 99 41 60 1 126 3 110 0 0
+U4C family 139 1 3 0 99 40 120 40 99 80 20 41 107 3 110 86 3
+U4C family 139 1 3 1 99 40 99 40 99 101 20 41 65 3 110 42 3
+U4C family 139 1 3 2 99 40 60 40 99 1 20 41 126 3 110 0 0
+U4C family 139 1 3 3 99 40 20 40 99 41 20 41 46 3 110 128 3
+U4C outer 139 1 0 3 33793 54 136 33793 85 4 33793 72
+U4C outer 139 1 1 3 18432 36 136 18432 103 4 18432 48
+U4C outer 139 1 2 3 260 25 136 260 114 4 260 126
+U4C outer 139 1 3 3 4104 83 136 4104 56 4 4104 18
+U4C root 139 2 5 48 6 87 8
+U4C root 139 2 29 91 30 68 92
+U4C root 139 2 110 91 111 112 36
+U4C root 139 2 134 48 135 117 120
+U4C family 139 2 0 0 99 40 82 40 99 101 82 101 87 3 17 18 3
+U4C family 139 2 0 1 99 40 19 40 99 25 82 101 43 3 17 60 0
+U4C family 139 2 0 2 99 40 41 40 99 3 82 101 1 3 17 138 3
+U4C family 139 2 0 3 99 40 60 40 99 123 82 101 129 3 17 79 3
+U4C family 139 2 1 0 99 40 82 40 99 101 19 25 43 3 17 60 0
+U4C family 139 2 1 1 99 40 19 40 99 25 19 25 104 3 17 124 3
+U4C family 139 2 1 2 99 40 41 40 99 3 19 25 118 3 17 84 3
+U4C family 139 2 1 3 99 40 60 40 99 123 19 25 29 3 17 100 3
+U4C family 139 2 2 0 99 40 82 40 99 101 41 3 1 3 17 138 3
+U4C family 139 2 2 1 99 40 19 40 99 25 41 3 118 3 17 84 3
+U4C family 139 2 2 2 99 40 41 40 99 3 41 3 97 3 17 83 3
+U4C family 139 2 2 3 99 40 60 40 99 123 41 3 22 3 17 0 0
+U4C family 139 2 3 0 99 40 82 40 99 101 60 123 129 3 17 79 3
+U4C family 139 2 3 1 99 40 19 40 99 25 60 123 29 3 17 100 3
+U4C family 139 2 3 2 99 40 41 40 99 3 60 123 22 3 17 0 0
+U4C family 139 2 3 3 99 40 60 40 99 123 60 123 136 3 17 40 3
+U4C outer 139 2 0 9 33793 23 130 33793 116 12 33793 77
+U4C outer 139 2 1 9 18432 108 130 18432 31 12 18432 5
+U4C outer 139 2 2 9 260 75 130 260 64 12 260 100
+U4C outer 139 2 3 9 4104 110 130 4104 29 12 4104 54
+U4C root 139 3 5 48 29 30 51
+U4C root 139 3 29 91 84 1 1
+U4C root 139 3 110 91 57 14 10
+U4C root 139 3 134 48 112 2 70
+U4C family 139 3 0 0 109 98 80 98 106 135 80 135 55 3 33 90 3
+U4C family 139 3 0 1 109 98 87 98 106 52 80 135 53 3 84 74 0
+U4C family 139 3 0 2 109 98 100 98 106 17 80 135 89 2 0 84 2
+U4C family 139 3 0 3 109 98 67 98 106 31 80 135 19 3 117 80 3
+U4C family 139 3 1 0 109 98 80 98 106 135 87 52 53 3 84 74 0
+U4C family 139 3 1 1 109 98 87 98 106 52 87 52 18 3 33 18 3
+U4C family 139 3 1 2 109 98 100 98 106 17 87 52 92 3 117 53 3
+U4C family 139 3 1 3 109 98 67 98 106 31 87 52 118 2 0 39 2
+U4C family 139 3 2 0 109 98 80 98 106 135 100 17 89 2 0 84 2
+U4C family 139 3 2 1 109 98 87 98 106 52 100 17 92 3 117 53 3
+U4C family 139 3 2 2 109 98 100 98 106 17 100 17 38 3 96 55 3
+U4C family 139 3 2 3 109 98 67 98 106 31 100 17 4 3 21 82 0
+U4C family 139 3 3 0 109 98 80 98 106 135 67 31 19 3 117 80 3
+U4C family 139 3 3 1 109 98 87 98 106 52 67 31 118 2 0 39 2
+U4C family 139 3 3 2 109 98 100 98 106 17 67 31 4 3 21 82 0
+U4C family 139 3 3 3 109 98 67 98 106 31 67 31 133 3 96 37 3
+U4C outer 139 3 0 21 33793 100 52 33793 102 25 33793 33
+U4C outer 139 3 1 21 18432 113 52 18432 68 25 18432 22
+U4C outer 139 3 2 21 260 36 52 260 109 25 260 23
+U4C outer 139 3 3 21 4104 25 52 4104 95 25 4104 43
+U4C root 139 4 5 48 119 4 35
+U4C root 139 4 29 91 42 4 35
+U4C root 139 4 110 91 99 22 19
+U4C root 139 4 134 48 22 84 48
+U4C family 139 4 0 0 33 47 22 47 128 128 22 128 96 3 80 16 3
+U4C family 139 4 0 1 33 47 117 47 128 128 22 128 88 3 91 56 0
+U4C family 139 4 0 2 33 47 75 47 128 128 22 128 93 3 32 31 3
+U4C family 139 4 0 3 33 47 64 47 128 128 22 128 91 2 0 41 2
+U4C family 139 4 1 0 33 47 22 47 128 128 117 128 88 3 91 56 0
+U4C family 139 4 1 1 33 47 117 47 128 128 117 128 43 3 80 5 3
+U4C family 139 4 1 2 33 47 75 47 128 128 117 128 19 2 0 89 2
+U4C family 139 4 1 3 33 47 64 47 128 128 117 128 112 3 32 111 3
+U4C family 139 4 2 0 33 47 22 47 128 128 75 128 93 3 32 31 3
+U4C family 139 4 2 1 33 47 117 47 128 128 75 128 19 2 0 89 2
+U4C family 139 4 2 2 33 47 75 47 128 128 75 128 100 3 20 18 3
+U4C family 139 4 2 3 33 47 64 47 128 128 75 128 12 3 12 102 0
+U4C family 139 4 3 0 33 47 22 47 128 128 64 128 91 2 0 41 2
+U4C family 139 4 3 1 33 47 117 47 128 128 64 128 112 3 32 111 3
+U4C family 139 4 3 2 33 47 75 47 128 128 64 128 12 3 12 102 0
+U4C family 139 4 3 3 33 47 64 47 128 128 64 128 52 3 20 50 3
+U4C outer 139 4 0 137 33793 103 113 33793 88 46 33793 133
+U4C outer 139 4 1 137 18432 115 113 18432 105 46 18432 135
+U4C outer 139 4 2 137 260 76 113 260 15 46 260 59
+U4C outer 139 4 3 137 4104 130 113 4104 22 46 4104 68
+U4C root 139 5 5 48 109 79 44
+U4C root 139 5 29 91 131 6 116
+U4C root 139 5 110 91 10 74 62
+U4C root 139 5 134 48 32 94 105
+U4C family 139 5 0 0 65 50 120 50 112 0 120 0 28 2 0 117 2
+U4C family 139 5 0 1 65 50 12 50 112 125 120 0 81 3 120 55 0
+U4C family 139 5 0 2 65 50 10 50 112 99 120 0 100 3 45 59 3
+U4C family 139 5 0 3 65 50 122 50 112 26 120 0 9 3 75 113 3
+U4C family 139 5 1 0 65 50 120 50 112 0 12 125 81 3 120 55 0
+U4C family 139 5 1 1 65 50 12 50 112 125 12 125 22 2 0 6 2
+U4C family 139 5 1 2 65 50 10 50 112 99 12 125 111 3 75 54 3
+U4C family 139 5 1 3 65 50 122 50 112 26 12 125 131 3 45 7 3
+U4C family 139 5 2 0 65 50 120 50 112 0 10 99 100 3 45 59 3
+U4C family 139 5 2 1 65 50 12 50 112 125 10 99 111 3 75 54 3
+U4C family 139 5 2 2 65 50 10 50 112 99 10 99 52 3 91 5 3
+U4C family 139 5 2 3 65 50 122 50 112 26 10 99 20 3 29 108 0
+U4C family 139 5 3 0 65 50 120 50 112 0 122 26 9 3 75 113 3
+U4C family 139 5 3 1 65 50 12 50 112 125 122 26 131 3 45 7 3
+U4C family 139 5 3 2 65 50 10 50 112 99 122 26 20 3 29 108 0
+U4C family 139 5 3 3 65 50 122 50 112 26 122 26 120 3 91 12 3
+U4C outer 139 5 0 101 33793 11 70 33793 9 89 33793 73
+U4C outer 139 5 1 101 18432 100 70 18432 6 89 18432 95
+U4C outer 139 5 2 101 260 54 70 260 120 89 260 93
+U4C outer 139 5 3 101 4104 107 70 4104 37 89 4104 53
+U4C root 181 0 13 10 1 132 48
+U4C root 181 0 58 171 1 32 17
+U4C root 181 0 123 171 1 149 164
+U4C root 181 0 168 10 1 49 133
+U4C family 181 0 0 0 0 0 157 0 0 48 157 48 155 2 0 0 2
+U4C family 181 0 0 1 0 0 157 0 0 133 157 48 0 2 0 0 0
+U4C family 181 0 0 2 0 0 157 0 0 12 157 48 29 2 0 0 2
+U4C family 181 0 0 3 0 0 157 0 0 169 157 48 126 2 0 0 2
+U4C family 181 0 1 0 0 0 157 0 0 48 157 133 0 2 0 0 0
+U4C family 181 0 1 1 0 0 157 0 0 133 157 133 26 2 0 0 2
+U4C family 181 0 1 2 0 0 157 0 0 12 157 133 55 2 0 0 2
+U4C family 181 0 1 3 0 0 157 0 0 169 157 133 152 2 0 0 2
+U4C family 181 0 2 0 0 0 157 0 0 48 157 12 29 2 0 0 2
+U4C family 181 0 2 1 0 0 157 0 0 133 157 12 55 2 0 0 2
+U4C family 181 0 2 2 0 0 157 0 0 12 157 12 84 2 0 0 2
+U4C family 181 0 2 3 0 0 157 0 0 169 157 12 0 2 0 0 0
+U4C family 181 0 3 0 0 0 157 0 0 48 157 169 126 2 0 0 2
+U4C family 181 0 3 1 0 0 157 0 0 133 157 169 152 2 0 0 2
+U4C family 181 0 3 2 0 0 157 0 0 12 157 169 0 2 0 0 0
+U4C family 181 0 3 3 0 0 157 0 0 169 157 169 97 2 0 0 2
+U4C outer 181 0 0 0 0 0 1 33793 73 0 0 0
+U4C outer 181 0 1 0 0 0 1 18432 138 0 0 0
+U4C outer 181 0 2 0 0 0 1 260 59 0 0 0
+U4C outer 181 0 3 0 0 0 1 4104 158 0 0 0
+U4C root 181 1 13 10 14 45 177
+U4C root 181 1 58 171 59 18 171
+U4C root 181 1 123 171 124 84 153
+U4C root 181 1 168 10 169 165 147
+U4C family 181 1 0 0 33 148 82 148 33 75 82 75 178 3 178 35 3
+U4C family 181 1 0 1 33 148 33 148 33 124 82 75 70 3 178 24 0
+U4C family 181 1 0 2 33 148 41 148 33 116 82 75 47 3 178 144 3
+U4C family 181 1 0 3 33 148 74 148 33 83 82 75 20 3 178 96 3
+U4C family 181 1 1 0 33 148 82 148 33 75 33 124 70 3 178 24 0
+U4C family 181 1 1 1 33 148 33 148 33 124 33 124 106 3 178 58 3
+U4C family 181 1 1 2 33 148 41 148 33 116 33 124 174 3 178 82 3
+U4C family 181 1 1 3 33 148 74 148 33 83 33 124 2 3 178 0 3
+U4C family 181 1 2 0 33 148 82 148 33 75 41 116 47 3 178 144 3
+U4C family 181 1 2 1 33 148 33 148 33 124 41 116 174 3 178 82 3
+U4C family 181 1 2 2 33 148 41 148 33 116 41 116 72 3 178 166 3
+U4C family 181 1 2 3 33 148 74 148 33 83 41 116 149 3 178 60 0
+U4C family 181 1 3 0 33 148 82 148 33 75 74 83 20 3 178 96 3
+U4C family 181 1 3 1 33 148 33 148 33 124 74 83 2 3 178 0 3
+U4C family 181 1 3 2 33 148 41 148 33 116 74 83 149 3 178 60 0
+U4C family 181 1 3 3 33 148 74 148 33 83 74 83 54 3 178 36 3
+U4C outer 181 1 0 18 33793 47 163 33793 134 19 33793 120
+U4C outer 181 1 1 18 18432 131 163 18432 50 19 18432 88
+U4C outer 181 1 2 18 260 157 163 260 24 19 260 35
+U4C outer 181 1 3 18 4104 129 163 4104 52 19 4104 106
+U4C root 181 2 13 10 14 135 59
+U4C root 181 2 58 171 59 54 57
+U4C root 181 2 123 171 124 71 51
+U4C root 181 2 168 10 169 133 49
+U4C family 181 2 0 0 33 148 65 148 33 44 65 44 154 3 154 134 3
+U4C family 181 2 0 1 33 148 99 148 33 10 65 44 87 3 154 35 0
+U4C family 181 2 0 2 33 148 123 148 33 167 65 44 61 3 154 29 3
+U4C family 181 2 0 3 33 148 41 148 33 68 65 44 180 3 154 140 3
+U4C family 181 2 1 0 33 148 65 148 33 44 99 10 87 3 154 35 0
+U4C family 181 2 1 1 33 148 99 148 33 10 99 10 49 3 154 160 3
+U4C family 181 2 1 2 33 148 123 148 33 167 99 10 118 3 154 14 3
+U4C family 181 2 1 3 33 148 41 148 33 68 99 10 18 3 154 0 3
+U4C family 181 2 2 0 33 148 65 148 33 44 123 167 61 3 154 29 3
+U4C family 181 2 2 1 33 148 99 148 33 10 123 167 118 3 154 14 3
+U4C family 181 2 2 2 33 148 123 148 33 167 123 167 105 3 154 46 3
+U4C family 181 2 2 3 33 148 41 148 33 68 123 167 74 3 154 178 0
+U4C family 181 2 3 0 33 148 65 148 33 44 41 68 180 3 154 140 3
+U4C family 181 2 3 1 33 148 99 148 33 10 41 68 18 3 154 0 3
+U4C family 181 2 3 2 33 148 123 148 33 167 41 68 74 3 154 178 0
+U4C family 181 2 3 3 33 148 41 148 33 68 41 68 124 3 154 143 3
+U4C outer 181 2 0 54 33793 141 127 33793 40 57 33793 179
+U4C outer 181 2 1 54 18432 31 127 18432 150 57 18432 83
+U4C outer 181 2 2 54 260 109 127 260 72 57 260 105
+U4C outer 181 2 3 54 4104 25 127 4104 156 57 4104 137
+U4C root 181 3 13 10 26 133 49
+U4C root 181 3 58 171 103 134 77
+U4C root 181 3 123 171 80 19 162
+U4C root 181 3 168 10 157 177 45
+U4C family 181 3 0 0 106 163 75 163 98 150 75 150 74 3 112 22 3
+U4C family 181 3 0 1 106 163 105 163 98 148 75 150 144 3 115 111 0
+U4C family 181 3 0 2 106 163 41 163 98 104 75 150 55 2 0 78 2
+U4C family 181 3 0 3 106 163 139 163 98 13 75 150 163 3 46 55 3
+U4C family 181 3 1 0 106 163 75 163 98 150 105 148 144 3 115 111 0
+U4C family 181 3 1 1 106 163 105 163 98 148 105 148 64 3 112 102 3
+U4C family 181 3 1 2 106 163 41 163 98 104 105 148 114 3 46 85 3
+U4C family 181 3 1 3 106 163 139 163 98 13 105 148 94 2 0 128 2
+U4C family 181 3 2 0 106 163 75 163 98 150 41 104 55 2 0 78 2
+U4C family 181 3 2 1 106 163 105 163 98 148 41 104 114 3 46 85 3
+U4C family 181 3 2 2 106 163 41 163 98 104 41 104 145 3 153 58 3
+U4C family 181 3 2 3 106 163 139 163 98 13 41 104 24 3 74 105 0
+U4C family 181 3 3 0 106 163 75 163 98 150 139 13 163 3 46 55 3
+U4C family 181 3 3 1 106 163 105 163 98 148 139 13 94 2 0 128 2
+U4C family 181 3 3 2 106 163 41 163 98 104 139 13 24 3 74 105 0
+U4C family 181 3 3 3 106 163 139 163 98 13 139 13 52 3 153 78 3
+U4C outer 181 3 0 113 33793 104 142 33793 49 148 33793 125
+U4C outer 181 3 1 113 18432 28 142 18432 48 148 18432 152
+U4C outer 181 3 2 113 260 151 142 260 52 148 260 44
+U4C outer 181 3 3 113 4104 116 142 4104 173 148 4104 35
+U4C root 181 4 13 10 171 52 94
+U4C root 181 4 58 171 45 150 35
+U4C root 181 4 123 171 138 92 61
+U4C root 181 4 168 10 12 165 147
+U4C family 181 4 0 0 24 61 122 61 77 109 122 109 168 3 103 5 3
+U4C family 181 4 0 1 24 61 68 61 77 127 122 109 145 3 83 108 0
+U4C family 181 4 0 2 24 61 147 61 77 161 122 109 1 3 5 21 3
+U4C family 181 4 0 3 24 61 43 61 77 75 122 109 131 2 0 92 2
+U4C family 181 4 1 0 24 61 122 61 77 109 68 127 145 3 83 108 0
+U4C family 181 4 1 1 24 61 68 61 77 127 68 127 19 3 103 172 3
+U4C family 181 4 1 2 24 61 147 61 77 161 68 127 143 2 0 132 2
+U4C family 181 4 1 3 24 61 43 61 77 75 68 127 21 3 5 148 3
+U4C family 181 4 2 0 24 61 122 61 77 109 147 161 1 3 5 21 3
+U4C family 181 4 2 1 24 61 68 61 77 127 147 161 143 2 0 132 2
+U4C family 181 4 2 2 24 61 147 61 77 161 147 161 9 3 71 40 3
+U4C family 181 4 2 3 24 61 43 61 77 75 147 161 135 3 115 113 0
+U4C family 181 4 3 0 24 61 122 61 77 109 43 75 131 2 0 92 2
+U4C family 181 4 3 1 24 61 68 61 77 127 43 75 21 3 5 148 3
+U4C family 181 4 3 2 24 61 147 61 77 161 43 75 135 3 115 113 0
+U4C family 181 4 3 3 24 61 43 61 77 75 43 75 17 3 71 127 3
+U4C outer 181 4 0 172 33793 67 25 33793 15 78 33793 83
+U4C outer 181 4 1 172 18432 25 25 18432 11 78 18432 85
+U4C outer 181 4 2 172 260 12 25 260 27 78 260 77
+U4C outer 181 4 3 172 4104 26 25 4104 149 78 4104 16
+U4C root 181 5 13 10 47 165 147
+U4C root 181 5 58 171 141 105 50
+U4C root 181 5 123 171 42 103 58
+U4C root 181 5 168 10 136 60 178
+U4C family 181 5 0 0 67 142 29 142 76 58 29 58 147 2 0 157 2
+U4C family 181 5 0 1 67 142 152 142 76 58 29 58 170 3 157 147 0
+U4C family 181 5 0 2 67 142 143 142 76 58 29 58 133 3 172 108 3
+U4C family 181 5 0 3 67 142 38 142 76 58 29 58 3 3 166 15 3
+U4C family 181 5 1 0 67 142 29 142 76 58 152 58 170 3 157 147 0
+U4C family 181 5 1 1 67 142 152 142 76 58 152 58 35 2 0 149 2
+U4C family 181 5 1 2 67 142 143 142 76 58 152 58 142 3 166 12 3
+U4C family 181 5 1 3 67 142 38 142 76 58 152 58 63 3 172 103 3
+U4C family 181 5 2 0 67 142 29 142 76 58 143 58 133 3 172 108 3
+U4C family 181 5 2 1 67 142 152 142 76 58 143 58 142 3 166 12 3
+U4C family 181 5 2 2 67 142 143 142 76 58 143 58 159 3 34 72 3
+U4C family 181 5 2 3 67 142 38 142 76 58 143 58 116 3 123 48 0
+U4C family 181 5 3 0 67 142 29 142 76 58 38 58 3 3 166 15 3
+U4C family 181 5 3 1 67 142 152 142 76 58 38 58 63 3 172 103 3
+U4C family 181 5 3 2 67 142 143 142 76 58 38 58 116 3 123 48 0
+U4C family 181 5 3 3 67 142 38 142 76 58 38 58 131 3 34 70 3
+U4C outer 181 5 0 30 33793 18 82 33793 13 71 33793 115
+U4C outer 181 5 1 30 18432 158 82 18432 94 71 18432 24
+U4C outer 181 5 2 30 260 141 82 260 132 71 260 26
+U4C outer 181 5 3 30 4104 34 82 4104 105 71 4104 177
+U4C spin 1 0 3 24 18450 0
+U4C spin 1 1 3 24 33793 4
+U4C spin 1 2 2 16 4680 -3
+U4C spin 1 3 2 16 8580 5
+U4C spin 2 0 3 24 8580 5
+U4C spin 2 1 2 16 4680 -3
+U4C spin 2 2 3 24 32801 4
+U4C spin 2 3 2 16 18450 0
+U4C spin 3 0 3 24 4680 -3
+U4C spin 3 1 2 16 8580 5
+U4C spin 3 2 2 16 18450 0
+U4C spin 3 3 3 24 1057 4
+U4C fail 0
+Research ended DONE: exit 0 after 0 s; 302 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 259 pages at the end, 0 of them the display's, 0 both writable and executable; 265 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

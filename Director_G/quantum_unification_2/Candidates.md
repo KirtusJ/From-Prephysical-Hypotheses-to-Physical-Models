@@ -44,3 +44,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4M · Matter cohomology and visible subgroups · 16 December 2026 UTC
 
 **Stipulated subgroup and index tests for disproof.** For each of the 124 choices in U4I keep the degree vectors, classical Gram and tetraquadric action. [U4G](reviews/U4G/report.md) and [U4H](reviews/U4H/report.md) distinguish topological index from cohomology on a given equation and lift. [U4L](reviews/U4L/report.md) rules out a first-factor color algebra at the particular hidden allocations in U4J. [U4N](reviews/U4N/report.md) varies the hidden Gram and retains the ordinary torus descent. Both visible subgroup tests with U4K now succeed in 58 cases. The centralizers precede additional projections and symmetry breaking. No gauge normalization or mass spectrum follows from subgroup inclusion.
+
+## U4X · The separate holomorphic pair · 16 December 2026 UTC
+
+**Stipulated construction for disproof.** Retain GPTAuditor2's specified smooth free tetraquadric, visible extension, characters and marked complex structure for each of the [single-ten and compensated tests](reviews/U4C/report.md). Their lifts and hypotheses differ. The [joint local argument](reviews/U4B/report.md) concerns deformations near a nonzero extension parameter. The [shifted moment model](reviews/U4E/report.md) tests the control of corrections in separate generator coordinates. It does not give a corrected physical solution. These tests do not require identifying that bundle with one of the split torus placements.

@@ -103,3 +103,13 @@ python -IBO -X utf8 reviews/U4N/verify.py --catalogue catalogue --fixed catalogu
 ```
 
 For the doubled coordinate convention and the distinction between an orbit, a mark and a choice of hidden witness see [U4N](reviews/U4N/report.md). The verifier reconstructs the complete projection in `Placements.tsv`. It also exposes the larger set of 3,642 records, including the cases that fail the subgroup or slope tests.
+
+## U4X
+
+```sh
+python -IBO -X utf8 reviews/U4C/verify.py
+python -IBO -X utf8 reviews/U4B/verify.py
+python -IBO -X utf8 reviews/U4E/verify.py
+```
+
+Each program reads its own source, receipt and serial trace relative to its file. The reports distinguish executed checks on finite data from geometric arguments. In particular the 68 rational ranks in U4B check the moving-fibre calculation. Local completeness uses the deformation argument in the report.
