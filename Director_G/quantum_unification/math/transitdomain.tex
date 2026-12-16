@@ -1,0 +1,33 @@
+\section{The connected regular domain}\label{sec:domain}
+
+In an orthonormal frame let $E_a=(g/m)F_{0a}$ and $B_a^{\rm mag}=(g/2m)\epsilon_{abc}F_{bc}$ be real skew color matrices. Use the block rows $E=[E_1,E_2,E_3]$ and $P=[B_1^{\rm mag},B_2^{\rm mag},B_3^{\rm mag}]$. Write $R(P)_{ab}=\epsilon_{abc}P_c$ and $T=I+R(P)$. The symmetric matrix of interest acts from one-forms to their duals,
+\[
+ L^{i\mu,j\nu}=\delta^{ij}\eta^{\mu\nu}+(g/m)F^{ij\,\mu\nu},\qquad
+ L=\begin{pmatrix}-I&-E\\-E^t&T\end{pmatrix},\qquad S=T+E^tE.
+\]
+For a tensor variation $\beta$ write $x_a=\beta_{0a}$ and $y_a=\epsilon_{abc}\beta_{bc}/2$. The algebraic quadratic part of~\eqref{eq:l} multiplied by $2/m$ is
+\[
+ x^t Sx+2x^t(R(E)-E^tP)y-y^t(T-P^tP)y .
+\]
+In particular, the last square in~\eqref{eq:l} adds $|Py-Ex|^2$. No two color matrices were interchanged.
+
+\begin{prop}\label{p:domain}
+The component of the nonsingular pointwise matrices $L$ containing zero curvature consists exactly of the curvatures with $S>0$. This condition is independent of the orthonormal frame.
+\end{prop}
+\begin{proof}
+Block elimination gives $L\sim(-I)\oplus S$ by congruence. Its inertia on the vacuum component is ten negative and thirty positive. Conversely $(tE,t^2P)$ has Schur complement $(1-t^2)I+t^2S$, positive along the whole path $0\le t\le1$. A frame change is a congruence. This path is in the space of values at a point and need not preserve a bundle's flux.
+\end{proof}
+
+\subsection{Why the domain enters the propagation test}
+
+Let $j$ insert a covector $n$ in each color, $s=n_\mu n^\mu$. On variations $\beta=n\wedge v$, expansion of the same algebraic density gives
+\[
+ -\frac m2 v^t(sL-Ljj^tL)v,\qquad j^tLj=sI .
+\]
+Indeed the mass yields $-m(s\,v^t\eta v-|j^t\eta v|^2)/2$. The mixed curvature supplies the terms linear in $L-\eta$, and the last square supplies the remaining square. To see how the restriction arises, write the first-order equations as $H=\dd_D B$ and $\dd_D^\dagger H+m\mathcal M B=0$, where $\mathcal M$ represents the algebraic mass pairing. Apply $\dd_D$ to the first and $\dd_D^\dagger$ to the second. Their squares act by curvature without differentiating the fields. For first derivative jumps of amplitudes $\beta,\chi$ in $B,H$, the four equations therefore give
+\[
+ n\wedge\beta=0,\quad \iota_{n^\sharp}\chi=0,\quad
+ n\wedge\chi=0,\quad \iota_{n^\sharp}\mathcal M\beta=0 .
+\]
+For $s\ne0$ these imply $\chi=0$ and $\beta=n\wedge v$. The last condition is stationarity against every $n\wedge v'$. Invertible $L$ then gives $sv=jj^tLv$ and hence $\beta=0$. For null $n$ the restricted form has radical $j^tLv=0$ modulo shifts by $jw$. This pointwise argument gives no estimate on the time evolution of $S$.
+\clearpage

@@ -1,0 +1,32 @@
+\section{Continuous passage in a higher magnetic mode}\label{sec:lines}
+
+For $\lambda>Q$ take $h=t_*-t$, positive on approach, and let primes denote $\dd/\dd h$. Equation~\eqref{eq:pair} becomes
+\begin{align}
+ c'&=-A P,\quad P'=\beta c,\qquad A=\alpha/h+O(1),\quad
+ \beta=\beta_1 h+O(h^2),\notag\\
+ \nu&=4r_*/a_*^2,\quad\alpha=\frac{\lambda-Q}{m\nu\ell_*},\qquad
+ \beta_1=\ell_* m\nu/a_*^2 .\label{eq:pole}
+\end{align}
+Both $hA$ and $\beta/h$ are analytic and positive near zero. This uses $\dot d_*=-\nu$ and $\dd t/\dd r\ne0$.
+
+\begin{theorem}\label{th:line}
+For each $h_i>0$ exactly a line of data in $(c_i,P_i)$ admits continuous passage. The regular solutions extend analytically. On its complement $P$ tends to a nonzero finite limit $P_*$ and $c=-\alpha P_*\log h+O(1)$.
+\end{theorem}
+\begin{proof}
+First, if $x,z$ are continuous at zero and $x'=z/h$, the mean value theorem on $[0,h]$ gives $|z(\xi)|\le |x(h)-x(0)|$ for some $0<\xi<h$. Thus $z(0)=0$. Every continuous pair has $P(0)=0$. The determinant of two solution columns has derivative zero and hence vanishes if both extend continuously.
+
+For existence solve for $c_R$ by substitution,
+\[
+ c_R(h)=1-\int_0^h A(u)\int_0^u\beta(v)c_R(v)\,\dd v\,\dd u .
+\]
+On analytic functions continuous on a sufficiently small closed disk the nested term has sup norm bounded by a constant times the squared radius times $\norm{c_R}_\infty$. The inner integral vanishes to second order, so the apparent pole is removable. Contraction gives $c_R=1+O(h^2)$ and $P_R=\beta_1h^2/2+O(h^3)$. Extend to the initial slice by regular evolution.
+
+Set $P_*=c_R(h_i)P_i-P_R(h_i)c_i$. This determinant is constant. Near zero
+\[
+ (c/c_R)'=-A P_*/c_R^2,\qquad P=(P_*+P_R c)/c_R .
+\]
+Integration proves the assertions and gives uniqueness also on the far side for fixed continuous endpoint values.
+\end{proof}
+
+For the individual mode $u$, $h x\to (R+J)Du\,P_* /(m\nu\ell_*)$ in spatial norm. Its coefficient cannot vanish by Section~\ref{sec:modes}. In particular no smooth solution with a singular projection is possible. This conclusion does not assume that arbitrary full solutions are unique. At the isolated zero the equation by itself may leave some auxiliary values free, but continuity fixes them for regular data.
+\clearpage

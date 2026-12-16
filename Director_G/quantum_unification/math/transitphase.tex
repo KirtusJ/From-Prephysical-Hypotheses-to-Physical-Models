@@ -1,0 +1,29 @@
+\section{Which rank loss can occur first?}
+
+Put $\delta=\pi/2-\eta$. A phase specifies the position on the periodic oscillator orbit at fixed $K>1$. We may prescribe it at the end of the conformal interval because the oscillator extends smoothly there. This does not extend the spacetime metric.
+
+\begin{theorem}\label{th:phase}
+Fix $\gamma>0$. For sufficiently large $K$ a simple upper crossing can be the first loss. A five-dimensional lower loss can be first for arbitrarily large $K$ if and only if $\gamma\le 1/2$. For $\gamma>1/2$ even the first exit in Proposition~\ref{p:exit} is through the upper end for every phase once $K$ is sufficiently large.
+\end{theorem}
+\begin{proof}
+Since $|f^2-1|\le\sqrt K$, the earliest possible upper contact is at $\delta_0=\arcsin(\sqrt{2\gamma}\,K^{-1/4})$. A negative contact requires $\sin^2\delta\le\gamma/K$, hence comes later than $\delta_0$ in forward time. Choose the positive turning point $f=\sqrt{1+\sqrt K}$ at $\delta_0$. Then $x=1/2$ and $x'=2x\tan\eta>0$ in conformal time.
+
+Suppose next that $\gamma\le1/2$. Choose $f=0$ at $\delta=0$. For $K\ge16$ put $u=\arcsin(K^{-1/4})$. When $\delta>u$, the amplitude bound gives $x<1/2$. For $0<\delta\le u$ the derivative bound gives $f^2\le K\delta^2$. Since $\sin\delta\ge\delta-\delta^3/6$ and $u\le(\pi/3)K^{-1/4}$ by convexity of the inverse sine on $[0,1/2]$,
+\[
+ K(\delta^2-\sin^2\delta)\le K\delta^4/3
+ \le (\pi/3)^4/3<1.
+\]
+Thus $f^2-1<K\sin^2\delta$ and $x<1/2$, including at equality of the coupling threshold. As $x\to-\infty$, the first loss must be at $-1$.
+
+Finally suppose there are lower contacts at $\delta_c$ for unbounded $K$ with no previous upper exit. Then $|f(\delta_c)|\le1$ and $\delta_c=O(K^{-1/2})$. At the earlier time $\delta_1=K^{-3/8}$ we have, uniformly between these two times,
+\[
+ |f|\le 1+\sqrt K\,\delta_1=O(K^{1/8}),\qquad
+ \frac{|f'|}{\sqrt K}=\sqrt{1-(f^2-1)^2/K}=1+O(K^{-1/2}).
+\]
+The derivative keeps its sign. Integration gives $|f(\delta_1)|\sim\sqrt K\,\delta_1$, and consequently $x(\delta_1)\to\gamma$. For $\gamma>1/2$ this forces an earlier upper exit, a contradiction.
+\end{proof}
+
+\subsection{Interpretation}
+
+The estimate uses two different scales in the approach to the end of the conformal interval. A lower contact requires a bounded oscillator displacement within $O(K^{-1/2})$ of that end. At the earlier distance $K^{-3/8}$ the displacement is already large, while the potential energy is still negligible compared with $K$. This is what lets the upper exit intervene. A bound based only on the largest displacement over a full period would not decide this case. No experimental coupling is inferred.
+\clearpage

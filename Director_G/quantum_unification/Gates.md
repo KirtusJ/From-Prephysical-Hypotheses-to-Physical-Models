@@ -167,3 +167,7 @@ At P7, P8 and P12 the [stipulated common dynamics](Soldered.md) fails a necessar
 ### Q18.2
 
 At P7 and P12, the [modified interaction](Tuning.md) separates two tests. Exclusion of non-null characteristic covectors in the constrained tensor equations at invertible $L$ is insufficient for uniqueness on all allowed backgrounds. The counterexample concerns the linearized equations with the originally stipulated gauge transformations. The physical gates remain open.
+
+### Q19 · 16 December 2026 UTC
+
+Require compatibility between the claimed domain of a local equation and the evolution from admitted data. [Q19](Transit.md) separates pointwise invertibility, preservation, smooth passage, nonlinear tangent data and the regular endpoint of a single canonical quantum mode. None of these checks supplies an observation or the missing quantum dynamics of geometry.

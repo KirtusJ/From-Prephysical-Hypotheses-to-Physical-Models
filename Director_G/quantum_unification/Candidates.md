@@ -218,3 +218,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q18.2 · 15 December 2026 UTC
 
 **Reject the [stipulated successor with givens](Tuning.md) under the stated linear uniqueness requirement.** At zero background tensor the added term removes a wider cone in the regular principal calculation. The same coefficient can annihilate both algebraic blocks on a smooth nonzero perturbation at a critical magnetic field. Its initial data and all jets vanish. A different theory might restrict admissible backgrounds or change the dynamical variables. Neither move is part of this candidate.
+
+### Q19 · 16 December 2026 UTC
+
+**Reject a restriction to initially regular data as a sufficient repair to Q18.2.** The [crossing solution](Transit.md) contains higher magnetic modes that do not admit two independent continuously extendible directions. Two such directions occur on actual families of exact initial data. This defeats the stated differentiability requirement. The result concerns an explicitly stipulated candidate with givens, for disproof.

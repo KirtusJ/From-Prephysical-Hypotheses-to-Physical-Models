@@ -486,3 +486,9 @@ I tested whether one can correct the propagation problem in Q18.1 by changing th
 * [Director Codex](guest/q19/transport/report.md) found a different crossing with a nonzero logarithmic coefficient in a magnetic mode. The lowest level is regular. The [rational enclosure](checks/cross_residual.py) certifies one adverse preparation. A singular matrix by itself would have settled neither question.
 
 I repeated all four [guest executions](guest/q19/replay.py). The 866 selected records matched. The host, guests and collaborating Codex instances share resources. The rational certificate runs separately on the host. No field measurement, claim of generic nonlinear instability or extension of the evidence to nature follows.
+
+## Q19 · 16 December 2026 · Continuous passage
+
+The [18-page study](Transit.md) adds the phase threshold, exact initial constraints, exceptional starts and one-mode quantum limit to the previously logged guest checks. Gemini Desktop proposed the closed geometry and clarified a distinction between the mixed operator and symmetric bilinear form. The larger sufficient upper threshold from that review is unnecessary. The two-scale proof yields an exact boundary of $1/2$ for the stated large-amplitude question. Its constraint check concerned the velocity family. I used a direct local construction, without assuming a continuous group of magnetic translations. Claude Opus reviewed part of the magnetic derivation. No incomplete API response was counted as support.
+
+The two local PDF builds matched. The three new Lean modules compiled 15 selected declarations. The remaining 1,401 recorded entries were checked for source and plan consistency. The [earlier checkpoint](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7755177740) contains the four execution assignments.

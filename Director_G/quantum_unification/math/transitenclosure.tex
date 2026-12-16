@@ -1,0 +1,33 @@
+\section{A certified adverse preparation}\label{sec:bound}
+
+Fix units and parameters $4\pi G=g=m=p=L=1$, $C=2$ in~\eqref{eq:cosm}, and use $\lambda=3$. Set $s=r-1$, so $a=1+s+s^2/2$, $\ell=r/a$, $h=s+s^2/2+s^3/6$. At $s_i=4$ the initial ratio is $b_i=1/169$. We certify the nonzero coefficient for $(c_i,P_i)=(1,0)$.
+
+Use $v=rd/a^2$, $U=P_R/v$ and $W=a^2+3-2/a^2$. With primes now denoting $\dd/\dd s$, the regular initial-value problem is
+\begin{align*}
+ c_R'&=-WU,\qquad U'=c_R-(N/D)U,\qquad(c_R,U)(0)=(1,0),\\
+ D&=ra(a^4-1),\qquad
+ N=a(a^4-1)+r^2(6-2a^4),\qquad N/D=v'/v .
+\end{align*}
+The quotient $U$ is continuous at zero by~\eqref{eq:pole}.
+
+\subsection{Error estimate}
+
+Let a continuous piecewise polynomial pair have the same initial values, additive defects $f_1,f_2$ and errors $e_c,e_U$. Put $E=(e_c^2/W+e_U^2)^{1/2}$. Cancellation of the two off-diagonal terms gives
+\[
+ \tfrac12(E^2)'=\frac{e_c f_1}{W}+e_U f_2
+       -\frac{W'e_c^2}{2W^2}-\frac ND e_U^2 .
+\]
+Here $W\ge2$, $W'\ge0$ and $N/D+2a'/a=1/r+d'/d\ge0$. Thus $(E/a^2)'\le |f_1|+|f_2|$ in the integrated sense. One may replace $E$ by $\sqrt{E^2+\epsilon^2}$ and let $\epsilon\downarrow0$ after integration. The singular endpoint is approached using continuity. For an integrated defect bound $\delta$ on $[0,4]$ we obtain
+\[
+ |e_c|\le2366\delta,\qquad |e_P|\le5\delta ,
+\]
+since $a^2\le169$, $\sqrt W<14$ and $v a^2\le5$.
+
+\subsection{Exact arithmetic}
+
+Use 64 intervals $s=(j+t)/16$, $0\le t\le1$. The verifier checks polynomial defects after multiplying the first by $a^2$ and the second by $D$. The sum of absolute coefficients bounds a polynomial on the unit interval. Use $a^2\ge1$ and $D\ge4s$. In the first interval the weighted second defect must have zero constant term, so its factor $t$ cancels before division. All joins and inequalities are rational. With degree 48 and coefficients rounded to multiples of $10^{-74}$, the sum gives $\delta<10^{-55}$. Even the looser radius $845\delta$ for $P$ used by the checker gives
+\[
+ 0.027510466812026<-P_R(4)<0.027510466812027 .
+\]
+This test does not rely on the Taylor generator giving the correct coefficients.
+\clearpage

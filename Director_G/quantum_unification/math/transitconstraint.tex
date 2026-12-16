@@ -1,0 +1,34 @@
+\section{Solving the scalar constraint and testing continuation}
+
+For velocity data the energy density is a smooth local function of the conformal factor and the prescribed fields. With $X_a=B_{na}$ the expression is
+\[
+ \rho=\frac{f_i^2}{2}\psi^{-8}
+ +\frac14\sum_j H^j_{nab} H^j_n{}^{ab}
+ +\frac m2 |X|^2-\frac g2 F^{ab} C_{ab}
+ -\frac{3g^2}{4}C^{ab} C_{ab}.
+\]
+Here the last two contractions refer to the single independent gauge pair, and $a,b$ are spatial indices raised with $h_\Sigma$. For a lapse $N$, holding the coordinate tensor fixed, $X$ scales as $N^{-1}$ and $C_{ab}$ as $N^{-2}$. The terms in the density before lapse variation with $C$ scale as $N^{-2}$ and $N^{-4}$ respectively. Applying $-\partial_N(N\mathcal L_{\rm matter+gauge})$ at one gives the displayed signs and the factor three. Replacing $C$ by its zero-background value before varying would lose this term.
+
+\begin{prop}
+Both prescribed directions are tangent to smooth families of exact initial data near the given magnetic solution.
+\end{prop}
+\begin{proof}
+In each case $\rho=\tfrac12 f_i^2\psi^{-8}+O(\eps^2)$. The remaining equation is
+\[
+ -8\Delta_0\psi-|A_0|_0^2\psi^{-7}+\tfrac23\tau^2\psi^5
+                  -16\pi G\psi^5\rho=0.
+\]
+At $(1,0)$ its derivative in $\psi$ is
+\[
+ -8\Delta_0+7|A_0|_0^2+\tfrac{10}3\tau^2+24\pi G f_i^2.
+\]
+This is an isomorphism from periodic $C^{2,\alpha}$ to $C^{0,\alpha}$ for $0<\alpha<1$. The strictly positive constant removes the zero mode, and elliptic regularity gives the inverse. The implicit function theorem and bootstrapping yield smooth positive $\psi=1+O(\eps^2)$. Translation in $z$ preserves the equation, so the nearby solution is independent of $z$. The two tangents in~\eqref{eq:red} are $(a_i^2,0)$ and $(0,\ell_i)$ for a unit $u$. Gravitational perturbations vanish to first order.
+\end{proof}
+
+\begin{corollary}
+There is no differentiable smooth evolution across this crossing for both families that agrees with the background at $\eps=0$ and differentiates to the stipulated field equations.
+\end{corollary}
+\begin{proof}
+The two derivatives would give continuous solutions of~\eqref{eq:pair} with nonzero initial determinant. Theorem~\ref{th:line} excludes this. Linearized gauge changes and diffeomorphisms act trivially on the background value $B=0$.
+\end{proof}
+\clearpage

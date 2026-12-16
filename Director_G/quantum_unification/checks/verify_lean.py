@@ -252,7 +252,10 @@ modules={
 'SolderCone':'auxiliary gap cone parallel neutral radiusRatio reducedScalar magneticFloor',
 'SolderSymbol':'invert characteristic fast transverse ordinary',
 'SolderCCR':'product squares nested obstruction',
-'SolderTuning':'radical nullRadical cost common critical squareTerm'}
+'SolderTuning':'radical nullRadical cost common critical squareTerm',
+'CrossGeometry':'eins crossing tangency upper lower',
+'CrossWronskian':'derivative residue line conjugate constant gram noZero light',
+'CrossContinuity':'pole oneLine'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

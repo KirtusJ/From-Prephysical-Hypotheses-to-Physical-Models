@@ -2,7 +2,7 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
-[Q19. Dynamical access to the singular field](guest/q19/locked/report.md) · [Pointwise domain](guest/q19/pointwise/report.md) · [Gauge test](guest/q19/symmetry/report.md) · [Transport and certificate](guest/q19/transport/report.md) · [Guest replay](guest/q19/replay.py)
+[Q19. Magnetic evolution and singular tensor equations in Einstein-Yang-Mills theory (PDF)](output/pdf/Q19%20-%20Magnetic%20evolution%20and%20singular%20tensor%20equations%20in%20Einstein-Yang-Mills%20theory.pdf) · [Results and reproduction](Transit.md) · [Lean continuity theorem](lean/CrossContinuity.lean) · [Guest records](guest/q19/replay.py)
 
 [Q18.2. Characteristic covectors and loss of uniqueness in a modified tensor theory](Tuning.md) · [Exact checks](checks/solder_tuning.py) · [Lean](lean/SolderTuning.lean)
 

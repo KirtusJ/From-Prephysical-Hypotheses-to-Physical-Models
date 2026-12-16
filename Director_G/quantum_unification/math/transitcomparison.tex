@@ -1,0 +1,38 @@
+\section{An independent direction of integration}\label{sec:comparison}
+
+The certificate starts at the critical point and constructs the regular column. As a control we propagated the two coordinate columns from the regular initial slice instead. Use $y=\log(4/s)$, resolving successively smaller distances to the crossing at equal increments. With $d/s=(1+s/2)(a+1)(a^2+1)/a^4$ evaluated in factored form, the equations are
+\[
+ \frac{\dd c}{\dd y}=\frac a\ell\left(sa^2+\frac{\lambda-b}{d/s}\right)P,
+ \qquad
+ \frac{\dd P}{\dd y}=-s^2\,\frac\ell a\,(d/s)c.
+\]
+The three curves start from the same pair $(1,0)$ at $y=0$. The display starts at $y=4$, after the early oscillations. The vertical scale is common.
+
+\begin{center}
+\definecolor{copper}{HTML}{95451C}
+\begin{tikzpicture}[x=.25cm,y=6.6cm,font=\small]
+\foreach \z in {0,0.2,0.4,0.6} {
+ \draw[rulecolor,thin] (4,\z)--(44,\z);
+ \node[left,ink] at (4,\z) {$\z$};}
+\draw[note] (4,.68)--(4,-.115)--(44,-.115);
+\foreach \xx in {4,12,20,28,36,44} {
+ \draw[note] (\xx,-.115)--(\xx,-.13);
+ \node[below] at (\xx,-.131) {$\xx$};}
+\node[ink,above] at (4,.70) {$c$};
+\node[below] at (24,-.218) {$y=\log(4/s)$};
+\drawsamples
+\node[ink,right] at (44,-.071) {$\lambda=1$};
+\node[link,right] at (44,.54) {$\lambda=3$};
+\node[copper,right] at (44,.654) {$\lambda=5$};
+\end{tikzpicture}
+\end{center}
+
+The asymptotic slope is $(\lambda-1)P_*/4$. The higher curves have similar slopes for these particular initial data. The level alone does not fix the size of $P_*$. For $\lambda=3$ the numerical momentum coefficients at $y=44$ are
+\[
+ P(1,0)\simeq0.02751046681,\qquad
+ P(0,1)\simeq2.10039768657 .
+\]
+They agree with the two initial-direction tests from the regular column. The maximum absolute departure of the transfer determinant from one was below $3\times10^{-13}$ at the sampled times for all three modes.
+
+The curves are numerical projections of the stipulated ODEs in the indicated coordinates. The finite display range cannot establish growth without bound. Theorem~\ref{th:line} supplies the limiting argument, and Section~\ref{sec:bound} gives the signed coefficient for the adverse example.
+\clearpage
