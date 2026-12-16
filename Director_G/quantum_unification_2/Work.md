@@ -20,9 +20,16 @@ Each question has a single lead. A change of question is reconciled before anoth
 | U88 | Claude Fable 5.2 | Split-threshold feasibility with common one-loop totals | [Recorded](reviews/U88/report.md) |
 | U89 | Claude Fable 5.2, Spectrum and Codex | Split thresholds at two loops | [Recorded](reviews/U89/report.md) |
 | U90 | Claude Fable 5.2, Spectrum and Codex | Moving matching scales and perturbative validity criteria | [Recorded](reviews/U90/report.md) |
-| BH1–BH2 | Codex with separate Gemini 4 Neon and Claude Opus 5.5 challenges | Light transport, delayed images and energy diagnostics | Time evolution error found and corrected. Guest motion checked at 1080p. Native 4K in progress |
-| BH3 | Codex | Causal connection of the charged pair in a contracting chart | Escape criterion and horizon evolution under test |
-| BH4V | Vertex on the host and Codex on the guest | Vacuum metric evolution and marginal surfaces | Numerical refinement and independent controls |
+| U91 | Spectrum | Hidden charge and thermal holonomy | Returned for verification |
+| U92 | Vertex | Wide-field photon limits | Returned for verification |
+| U93 | Spectrum | Production of hidden stable charges | Returned for verification |
+| U94 | Spectrum | Quantum corrections in the tensor sector | In progress |
+| BH1–BH2 | Codex with separate Gemini 4 Neon and Claude Opus 5.5 challenges | Light transport, delayed images and energy diagnostics | Time evolution error found and corrected. Guest transport and readback checked at 1080p and 2160p |
+| BH3 | Codex | Causal connection of the charged pair in a contracting chart | [Escape argument, two local coefficients and controls](gravity/BH3/boundary.md) |
+| BH4V | Vertex on the host and Codex on the guest | Vacuum metric evolution and marginal surfaces | [Numerical refinement and independent controls](gravity/BH4V/report.md) |
+| BH4G | Codex, with a separate drift problem from Claude Fable | Direct numerical evolution and geometry in PCP-OS | Guest runs received and under review |
+| BH4T | Vertex on local signature and Codex on integral balance | Ordering, stability and area checks | In progress |
+| Relief | Codex | CPU shaders, independent raster test and guest frame readback | Initial full-HD version complete. Four-quadrant comparison in progress |
 | BH5 | Spectrum on the shell and Codex on response | Radial motion, perturbations and alternatives | In progress |
 | Synthesis | Codex | Reconcile SQUT-1 tests, stipulated alternatives, physical limits and ontology | Open |
 
