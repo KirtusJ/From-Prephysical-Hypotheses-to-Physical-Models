@@ -16,6 +16,8 @@ modules={
 'RootTriples':'swap_det last_four block_diff ternary_square residual_det ternary_obstruction nonzero_minor dual_completion no_radical_pair norm_eq ternary_sum independent integral_obstruction small_block block_value rad_pair cross_pair no_triple forced orthogonal_product',
 'FluxShare':'hidden_even saturated_turn threetoone projected_cap zero_norm lower_norms contraction weighted_floor fraction_value pair_share share_order root_example hidden_class shifted_constraints',
 'SplitTest':'squares descent impossible_int impossible_rat dot_pos isometry align_one axes_dot align perpendicular no_axes first_half diagonalize no_visible positive no_room small_columns no_shift square_minimum full_rank_case fixed_ray',
+'ChargeBound':'first_atoms merge covers solutions hidden_bound line_min second_min third_min quark_bound weak_line joint_choices joint_bound quarks_attained joint_attained second_joint negative_atom',
+'GaugeLattice':'bridge_pair membership simple square levels gap canonical surviving',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

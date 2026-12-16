@@ -113,3 +113,13 @@ python -IBO -X utf8 reviews/U4E/verify.py
 ```
 
 Each program reads its own source, receipt and serial trace relative to its file. The reports distinguish executed checks on finite data from geometric arguments. In particular the 68 rational ranks in U4B check the moving-fibre calculation. Local completeness uses the deformation argument in the report.
+
+## U4Y, U4Z, U4P and U4R
+
+```sh
+python -IBO -X utf8 checks/u4y.py
+python -IBO -X utf8 reviews/U4P/verify.py
+python -IBO -X utf8 reviews/U4R/verify.py
+```
+
+Apply the same Lean instructions to `ChargeBound` and `GaugeLattice`. The two receipts `U4Y.json` and `U4Z.json` cover 16 and 8 declarations respectively. In `U4Y_Charge` the 178 rows of type 1 give the one-based placement and the first three unnormalized sums of signed-index powers. Type 2 gives the nonempty six-bit subsets with index of the sum. Type 3 gives ordered differences. Type 4 lists the control number, denominator, first and third projections, visible norm squared, three times the hidden cost and the cubic weak moment. The control vectors are integer numerators, in order the optimum for quarks, the two isolated solutions, the weak-compatible point of the continuous family and the spectator. The [U4R instructions](reviews/U4R/report.md) include regenerating the complementary input from U4N.

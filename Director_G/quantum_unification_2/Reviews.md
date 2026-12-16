@@ -37,3 +37,9 @@ I replayed the supplied calculations on local copies. The 21 Python outputs agre
 * **Corrected moment equations.** [U4E](reviews/U4E/report.md) finds a sharp radius of two for a specified continuous error problem and a separate curvature obstruction to an uncontrolled limit. Analytic errors can escape this radius. The exhibited scaling solves a finite test under additional restrictions. A uniform reduction of the physical equations to it remains open.
 
 A nonzero threshold selected by the running equations and persistence of massless classes in the local holomorphic model are separate pieces of information. A calculation connecting them must identify the same states and supply the interaction that lifts them with the required physical normalization. We have no such identification.
+
+## Charge tests
+
+* [U4Y and U4Z](Hypercharge.md) separate net counts, extra charges and the full gauge lattice. Only eight of the 178 placements meeting U4K and the subgroup tests have three net quark doublets. The quark level is at least $95/48$ and including the weak matter raises the bound to two. An unbroken Abelian charge distinguishes a negative contribution even when it cancels after projection.
+* [U4P](reviews/U4P/report.md) gives a rank-one cup on all 16 compatible pairs of twists. A charged extension can remove the extra pair in holomorphic cohomology. A single nonsplit extension does not give polystability at the original equal slopes.
+* [U4R](reviews/U4R/report.md) finds 42 canonical assignments on 18 of the 536 placements that fail U4K. They lie in larger unbroken algebras. The classical comparison is a control on the scope of the bound.

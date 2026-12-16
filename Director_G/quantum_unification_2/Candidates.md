@@ -48,3 +48,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4X · The separate holomorphic pair · 16 December 2026 UTC
 
 **Stipulated construction for disproof.** Retain GPTAuditor2's specified smooth free tetraquadric, visible extension, characters and marked complex structure for each of the [single-ten and compensated tests](reviews/U4C/report.md). Their lifts and hypotheses differ. The [joint local argument](reviews/U4B/report.md) concerns deformations near a nonzero extension parameter. The [shifted moment model](reviews/U4E/report.md) tests the control of corrections in separate generator coordinates. It does not give a corrected physical solution. These tests do not require identifying that bundle with one of the split torus placements.
+
+## U4Y and U4Z · Hypercharge and the gauge lattice · 16 December 2026 UTC
+
+**Stipulated tests for disproof.** Keep the 178 U4N entries passing the two subgroup tests and U4K. Permit real charges, hidden mixing and cancellation in the projected index. [U4Y](Hypercharge.md) rules out canonical normalization in the split background. [U4R](reviews/U4R/report.md) drops U4K and keeps the other 536 entries. It obtains 18 placements with canonical projected indices inside an enhanced group. U4Z adds an ordinary charge congruence on all gauge-lattice weights and derives an enhanced root at the canonical level from lattice assumptions alone. [U4P](reviews/U4P/report.md) admits one charged deformation and tests the removal of an extra pair. None of these is a claim of physical identification.
