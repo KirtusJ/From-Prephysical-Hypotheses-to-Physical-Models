@@ -296,3 +296,9 @@ Run `python -IBO checks/u56.py`, Lean module `SmallSpectrum` for [the small-eige
 Run `python -IBO checks/u59.py` and use the Lean module `MarkedResponse`. The command checks the embedded evidence, the full root characters, the two singlet-product weights, the 16-coordinate equations and the reduced charges. [U59 §7](Response.md) lists the stress inputs.
 
 The fresh guest application `U59_Response` reports seven integers per row. The first indexes $h=1/2,1/3,2/3$ from zero. The second is $2r$. The third is the shift choice from zero through three in the order of §7. The fourth is the Cartan rank. The final three are $aa,ab,bb$ response entries modulo 65521. The C source also builds with `-DHOST` on the host. The guest log contains 60 data records and a final status line.
+
+### U55, U63 and U64
+
+Run `python -IBO reviews/U55/verify.py`, `python -IBO checks/u63.py` and the Lean module `SpectralSampling`. [U64](reviews/U64/report.md) is an analytic argument. [U63](Spectroscopy.md) specifies the observation window and [the spectral calculation](Unmarked.md) gives the compression, moment determinant, sign tests and error envelopes.
+
+`U63_Moments` has 116 guest rows. Fields are the law (B, K, KU and U from zero), the evaluation index, the first four traces with four unit terms included and the core discriminant. For indices $0,\ldots,q(q-1)$ evaluate at $h$ equal to the index and $r=0$, with $q$ respectively 5, 6, 5, 6. For indices $-1,-2,-3$ use $(h,r)=(1/2,1),(1/3,1),(2/3,-1/2)$ respectively and put zero in the last field. Mathematical entries are reduced modulo 65521. The guest checks a Sylvester determinant and the host compares with a rational Hankel determinant. Only the host certifies the polynomial signs on intervals. The C program accepts `-DHOST`.

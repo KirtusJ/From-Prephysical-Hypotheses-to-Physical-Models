@@ -40,6 +40,7 @@ modules={
 'HiddenHolonomy':'projector_rigid gap_forces_parallel deficit common_pair independent_partner hidden_balance fixed_beta_bound scaling no_mixing separate_terms orthogonal_profiles coincident_profiles',
 'SmallSpectrum':'low_column_bound endpoints factor_positive factor_switch relative_factor static_factor torus_control sharp_remainder crossing_control project_two relative_hilbert mode_polynomial static_square first_mode_guard',
 'MarkedResponse':'marked_gram det_bound mode_square stationary_response two_columns contact_matrix persistent_columns contact_inverse disjoint_ratios separate_relative singular_lift lift_attained relative_complement curvature_control yukawa_resolvent mode_tail finite_tail',
+'SpectralSampling':'angular_mass spin_polynomials threshold_bounds vector_estimate small_contaminants one_sample spare_slot estimate_min angular_differences angular_estimates bounded_product two_energies three_energies filter_error shape_ratio scaled_overlap count_large',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
