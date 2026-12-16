@@ -122,3 +122,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U33 and U38 · Visible deformations and charged classes
 
 On [the rank-eight locus of B](reviews/U33/report.md) a positive doublet restricts the stable visible family to a product of two projective lines. Both quark ranks remain deficient. A separate obstruction to removing the unwanted cubics depends on the chosen kernels. The [full local visible slice](reviews/U38/report.md) allows color and electromagnetic symmetry alone. The classical charged complexes lose at most two up pairs and one down pair. A visible Kähler HYM branch attains both bounds as the defining polynomial moves. The differential condition on the three-form is a further simultaneous requirement.
+
+### U42 · Simultaneous gauge and differential conditions
+
+[Relative periods](Periods.md) tests changing integrable fields near the split B bundle with both signs of the visible neutral Higgs root active. The sharp branch of U38 violates the period constraint for every smooth hidden response through the stated point. A different locus of projective dimension 13 permits cancellation through degree two by a hidden pair. This is an infinitesimal result. It supplies no nonzero vacuum or observation.

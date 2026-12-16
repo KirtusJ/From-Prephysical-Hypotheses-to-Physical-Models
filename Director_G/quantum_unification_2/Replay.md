@@ -257,3 +257,7 @@ Run `python -IBO checks/u37.py`. The Lean selector is `--only GaugeSource`, the 
 ### U33 and U38
 
 Run `python -IBO reviews/U33/verify.py` and `python -IBO reviews/U38/verify.py` separately. See [U33 §7](reviews/U33/report.md) and [U38 §6](reviews/U38/report.md) for the coefficients, exceptional cases, host controls and guest entry points. Both checks use the standard library. The order of the three compact factors after projection in U38 is x, z, w. The rank witnesses in the arithmetic checks test matrices. Smoothness and freeness require separate arguments.
+
+### U42
+
+Run `python -IBO checks/u42.py` with [the proof record](lean/U42.json). Regenerate the formal record by the standard Lean command with `--only PeriodPair` and the serial evidence with `guest/run.py U42_Period`. Types 0 and 1 give doubled roots with both ambient second cohomologies and the four normal contractions. Type 2 gives the fourteen coefficient words in order d,p,n. Types 3 and 4 give the deletion histogram and the two signed minors. Host elimination and guest permutation expansion are independent computations on shared inputs.

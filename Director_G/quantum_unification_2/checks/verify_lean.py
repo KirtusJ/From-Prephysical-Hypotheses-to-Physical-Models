@@ -33,6 +33,7 @@ modules={
 'CoupledWindow':'ontoBlock localWindow uniformWindow noUniformity tangentDefect defectNonzero',
 'ConeEnergy':'connectedGap cubicBounds inverseMoment primitive modelInt evalInt modelDual slopeConvex middle six chord pieces annularLower fraction cutsExist factor signs modelValid sharp ds de dg dg1 radialConvex energyInequality finiteGap liftedEnergy isotropy separate rankFour fluxSlope integratedSlope',
 'GaugeSource':'addThird addFourth twice flip simpleDetermines twoSums samePair twoWind totalSource traceTensor sixTerms adaptiveLower indistinguishable robust midpoint strictGap pairAverage projectedMean orderedFlux uniformSign singletonSide cycleError totientLower denominatorBound',
+'PeriodPair':'smallIntegralLift derivativeExclusion factorExclusion symmetricVariation pairedTerm pairedNonzero firstVariationKillsImage factorTests notTwoZeros exceptionalAxes cancelTwo weightBalance pairedMonomial',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
