@@ -184,3 +184,15 @@ python -IBO -X utf8 reviews/U21Y/verify.py
 ```
 
 [U20](reviews/U20/report.md) checks 64 component rows including the $q=0$ controls. [U21Y](reviews/U21Y/report.md) checks 46 rows, including exact exterior-algebra comparisons with deliberately different support. Each uses its own archived application and the common [guest runner](guest/run.py). To recompile and boot, follow the prerequisites above and put a copy of `guest/run.py` next to the corresponding C source in a separate replay directory. The reports give row conventions and verification boundaries.
+
+## U23A
+
+```sh
+python -IBO -X utf8 checks/u23a.py
+```
+
+See [FilteredFields](FilteredFields.md), §8. Recheck `FilteredFields` with the Lean driver above. The archived check reads `lean/U23A.json` with 13 selected declarations. Guest `U23A_Fields` returns 136 rows before the exit check.
+
+* Keys 0 through 6 give root counts at the indicated grade in increasing $6Y=-6,\ldots,6$, then counts with nonzero color weight and weak weight respectively.
+* Key 7 counts ordered root sums, sums from grades at least three, sums from a first grade at least four and a second at least three, sums with grades four and two, and preimages of the five top roots.
+* Key 8 lists seven-bit mask, sum of squared moment entries, trace of the orbit Gram matrix and of its square, rank and determinant modulo 1009. Increasing bits select lower $H_u$, upper $\mathcal L_1$, lower $\mathcal L_2$, $E^c$, $U_1$, $D_2$, $D_3$. The last three subscripts denote orthogonal anti-color coordinates with two distinct down flavors. The bit positions are fixed across tests. In each simple factor the Hermitian basis uses adjacent diagonal differences and unit real and imaginary off-diagonals. Use the conjugate fundamental itself for the anti-color basis and integer charges for the Abelian generator. Zero moment is basis independent.

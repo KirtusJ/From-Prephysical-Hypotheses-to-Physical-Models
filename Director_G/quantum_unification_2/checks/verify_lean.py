@@ -25,6 +25,7 @@ modules={
 'UnsignedMass':'domain mul_X weight xs_unique phase_elimination necessary_order circle_interval_test R_decreases circle_between cubic signs divided_secant superlevel fit_gap no_three slope both_circles tangent descending_crossing single_contact boundary_envelope must_exceed contact_location encode_positive encode_data choose_sides XWcont inside_fit strict_sides open_at_data open_at_shift robust_split split_open tilt split_exists sharp_test calibrated_boundary',
 'ComplexShift':'nonzero_scale invert_gram exact_moduli actual_to_relaxed cone_facts below above rank_one reduce_rank exact_relaxation blend_le le_blend cone_convex relaxed_blend projected_convex interval bridge',
 'SoftMatching':'reduction coordinates equivalence coupled_shift exact_coexistence interval_sharp centered max_width projection_formula no_three_edges radial_gap radial_sides radial_zero',
+'FilteredFields':'vanish completion highCommutes highTranslate jointCompletion raises oldBoundary noDifferential cluster momentInverse unbrokenNeutral completeBreak chargeBalance',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

@@ -78,3 +78,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U20 and U21Y
 
 **Stipulated holomorphic gauge sector for disproof.** Retain the free tetraquadric, ordinary polarization and cyclic block of U4Q. Take the three other relative deck characters $q=\chi_5+\chi_6$ in [U20](reviews/U20/report.md). The first of these ($q=(0,1)$) admits three chiral generations, no excess color triplet pair and one weak pair, with the visible charge convention of [U21Y](reviews/U21Y/report.md). The classical holomorphic quark and charged-lepton tensors vanish there. The visible charge convention alone does not cancel the gauge boson mass. The hidden admixture and normalization obstruction of [U4Y](Hypercharge.md) still apply. The formal tensor comparison in U21Y changes the support subspaces and is separate from the geometric family.
+
+### U23A
+
+**Stipulated classical gauge problem for disproof.** Enlarge the variations in U21Y to the entire visible $E_8$ connection on the indicated 128 markings. Test the hypothesis that massive gauge modes restore the quark couplings when a pair of weak fields breaks the symmetry. [FilteredFields](FilteredFields.md) excludes that mechanism locally in classical holomorphic Chern–Simons theory, realizes the indicated ordinary Hermitian Yang–Mills branch and gives a second solution that breaks color. The stabilizer is defined before axion couplings. The full quantum action remains undetermined.
