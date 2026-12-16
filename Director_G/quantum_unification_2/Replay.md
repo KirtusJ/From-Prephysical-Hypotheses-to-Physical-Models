@@ -327,3 +327,19 @@ The last two commands enclose the six fixed-switch and four moving-switch system
 Run `python -IBO -X utf8 checks/u70.py` for the [U70 comparison](Positive.md). The standard library suffices. Keep `reviews/U22` in place. The expected output includes 203 integer-product bins, 27 archived declarations, 12 closed parameter rectangles and a final success line. Couplings in the first two columns of the interval table use units of $10^{-6}$. The next two columns are step masses in GeV. The next three give the count after the first Higgsino bound, count after the adjoint bound and maximum necessary upper limit on the adjoint coupling. For surviving cells the remaining columns give lower $\Phi$, the two ends for $X/10^{16}$ and $g_5$, lower $r$, both ends for $\tau$ and upper $\ell$. Use `python -IBO -X utf8 -c "import runpy; runpy.run_path('checks/u70.py').get('proof')(42)"` for the finer cover.
 
 Use the formal checker above with `--only PositiveBranch` for a fresh Lean build. The guest loader takes `U70_Shift` as the application. Each [serial row](guest/logs/U70_Shift.serial) contains the lower endpoint of the $f$ interval in thousandths, two generation factors, the ratio for the lepton and down squares, and the product lower bound. Positive factors are floored in units of $10^{-8}$. [Guest receipt](guest/logs/U70_Shift.json) · [Proof receipt](lean/U70.json)
+
+## Local breaking and gauge response
+
+Run these commands from this directory with Python 3.10 or newer. Standard library only.
+
+```text
+python -IBO -X utf8 reviews/U67/verify.py
+python -IBO -X utf8 reviews/U71/verify.py --centers checks/fit66.py
+python -IBO -X utf8 reviews/U74/verify.py
+python -IBO -X utf8 reviews/U75/verify.py
+python -IBO -X utf8 reviews/U77/verify.py
+python -IBO -X utf8 reviews/U78/verify.py
+python -IBO -X utf8 checks/host74.py
+```
+
+The four applications `U67_Hidden`, `U71_Anomaly`, `U74_Vertex` and `U77_Curvature` have separate PCP-OS serial records and receipts inside their review folders. The commands verify the archived traces. They do not boot a guest. [Host controls](checks/host74.py) run the clean U75 and U78 programs and seven additional mutations each in temporary directories. A crash, unrelated exception or normal exit on a mutated test is insufficient. Each must raise the particular arithmetic rejection specified in the table in the script. The host-only reviews also describe their own earlier development checks.
