@@ -16,3 +16,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 
 * [U1](Threshold.md) isolates the real positive Higgs mass convention in A4. Its equal-scale limit, signed inverse and comparison to a more general high-scale input are tests of implications. The reported benchmark fails the limit test. Removing the failed inference leaves the family to be checked.
 * [U3](Running.md) takes the explicitly stipulated common 1 TeV superpartner threshold and one weak pair of Q30.S. With GPTAuditor2's finite conversion and top stress input, it permits a single vectorlike triplet pair to switch on at a variable scale. The three cases in the result depend on the retained beta functions, no additional threshold offsets and an input box. A switchable mass has no presumed geometric origin. U3 is a separate effective model for disproof, with no identified quantum gravity sector.
+
+## U4A · Common classical slopes · 16 December 2026 UTC
+
+**Stipulated mathematical class for disproof.** Split integral sums of lines on the smooth tetraquadric with zero total first Chern class, upper Chern pairings 24 and a shared interior ray. Parity and tightness are additional filters. [U4A](reviews/U4A/report.md) records the controls dropping joint vanishing, caps or slope-domain conditions. No corrected vacuum is identified. The [input record](Reviews.md) separates these assumptions from the running test.

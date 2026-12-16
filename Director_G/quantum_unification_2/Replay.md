@@ -38,3 +38,13 @@ python -IBO -X utf8 -c "import sys;sys.path.insert(0,'checks');import u3_taylor 
 ```
 
 For a fresh Lean run choose `--only CrossingOrder`. For a new PCP-OS run use the guest command with `U3_Crossing` and a new output directory. Compare against [the crossing receipt](guest/logs/U3_Crossing.json). Its 24 rows list step count, case index, $10^3 a$, $10^6 s$, $10^6 g$, $10^3 y_t$, conversion flag, upper law code (1 inactive, 2 active), and the crossing time and residual at scale $10^9$. The guest and Taylor solvers use the same stipulated physical coefficients. Their numerical methods differ. No small sign near a decision boundary relies on the guest.
+
+## U4 director calculations
+
+Each subdirectory supplies a self-contained standard-library verifier and its own guest source and receipts. These are separate from the supplied packet. From the directory containing this file run
+
+```sh
+python -IBO -X utf8 reviews/U4A/verify.py
+```
+
+For a fresh boot, copy the desired C source and the common [runner](guest/run.py) beside each other into a new scratch directory, preserving their bytes. Use an external output folder and the command in the fresh PCP-OS section with that copy of the runner, replacing `U1_Threshold` with the chosen stem, e.g. `U4A_Finiteness`. The companion receipt is named after the stem within that review's `logs` directory. Fresh evidence can vary with startup details. The verifying programs compare canonical result rows. The ability to run a fresh boot assumes the same separately installed research disk and toolchain.

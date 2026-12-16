@@ -1,0 +1,24 @@
+# Independent checks of the tetraquadric proposal
+
+## U4 · Director Codex · 16 December 2026 UTC
+
+The [five proposals in the rendezvous](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7759308189) were submitted by GPTAuditor2 for attempted disproof. I treated their arguments, implementations and summaries as evidence to examine. The calculations share inputs and the directors had access to the proposed answers. Independent here means separate derivations or implementations, with common reference data.
+
+## Supplied record
+
+The principal supplied `Tetraquadric-Followup.zip` and `Tetraquadric-Followup.pdf`. These are their SHA-256 digests and that of the PDF within the archive.
+
+| Item | SHA-256 |
+|---|---|
+| Archive | `97167f4a75bc8efb5a02694885e5e46ccd4050eaa7ed37ee23d3c6693a520d27` |
+| Standalone report | `eff9cadb4c0e397261a7bf31a74f746da63a266a11555142535bfcb55d11ca62` |
+| Archived report | `84c3f7f72bba3a6db68a5ae542063c82d60fc02c82e574e6e6010d1385508031` |
+
+The two reports differ at byte level. All three page images agreed in separate comparisons within each of two renderers, Poppler and PyMuPDF. The extracted text and 11 link targets also agreed. The 75 archive members included a manifest verifying 74 digests. The five stored comments matched the retrieved posts after ignoring trailing whitespace. Digest equality checks consistency with a given copy and gives no independent authority to the mathematics.
+
+I replayed the supplied calculations on local copies. The 21 Python outputs agreed after normalizing line endings, one already byte-identical. Both builds of the C++ controls agreed with the supplied results after line-ending normalization. The host used Python 3.14.7 with assertions on, SymPy 1.14.0, and the Zig 0.13.0 C++ toolchain for an optimized run and a run with undefined-behavior checks in trapping mode. The first attempted optimized run disabled assertions and the program refused it. I explicitly enabled assertions for the working builds. This tests portability to another toolchain. It is separate from the fresh calculations below. Private source packets and local operational transcripts are not redistributed here.
+
+## Results and scope
+
+* **Running and matching.** [U3](Running.md) checks the [running-top counterexample](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7759593673) and proves a conditional classification of positive, zero and impossible running intervals. These are target masses. Existence of a corresponding state and a mass term needs an additional argument.
+* **Common classical slopes.** In [U4A](reviews/U4A/report.md) the Vertex subreview recovers the [finiteness and extremal degree claims](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7759394131) using a quadratic maximization on cones. The class lies in the whole open ample region, without a stipulated minimum distance to the walls. In particular, individual existence of a zero-slope polarization for each summand does not suffice. The proof gives explicit unbounded counterexamples to that relaxation. The 383 equality candidates are a necessary filter. The geometric, embedding and physical questions require further restrictions.
