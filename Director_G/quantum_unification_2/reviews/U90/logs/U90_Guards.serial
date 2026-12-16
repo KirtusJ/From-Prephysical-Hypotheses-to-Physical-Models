@@ -1,0 +1,230 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (16680 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x296b000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 267 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 32 timer periods; the timer took the processor back 32 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 52 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (16680 bytes, SHA-256 b81b1a9f69c87aa184cd0f8ad6054ffa263d9bb3a11f918df5370b921d906ca6)
+U90 seg 0 11 123 -95 -210 315 385 90 323 505 290 723 505 390 0
+U90 nod 0 446517209 406824513 330062082 446197962 406434323 329970869 399859750 333986035 288366902 135475480 149319290 145752980 84750000 1
+U90 len 0 27232981 -19 18818721
+U90 sen 0 1408 2078 2694
+U90 res 0 33 -65221 7 50406 -11 111397
+U90 rho 0 910828 2145118 2999492 1 0 910828 2145118 2999492 1 0 910828 2145118 2999492 1 0 910828 2145118 2999492 1 0
+U90 xi 0 0 0 4158883200 4158883200 4158883200
+U90 xi 0 1 0 0 0 0
+U90 xi 0 2 0 -4158883200 -4158883200 -4158883200
+U90 seg 1 11 123 -95 -210 315 385 90 323 505 290 723 505 390 0
+U90 nod 1 446550636 406798696 330005011 446306269 406500025 329935192 399932240 333995738 288299067 135259788 149127704 145529694 84750000 1
+U90 len 1 27209075 -15 18842627
+U90 sen 1 1408 2078 2695
+U90 res 1 37 -65217 10 50409 -7 111401
+U90 rho 1 911567 2146859 3001927 1 0 911567 2146859 3001927 1 0 911567 2146859 3001927 1 0 911567 2146859 3001927 1 0
+U90 xi 1 0 0 4158883200 4158883200 4158883200
+U90 xi 1 1 0 0 0 0
+U90 xi 1 2 0 -4158883200 -4158883200 -4158883200
+U90 seg 2 11 123 -95 -210 315 385 90 323 505 290 723 505 390 0
+U90 nod 2 446637405 406731679 329856869 446587773 406671017 329842688 400120570 334021056 288122909 134699682 148630256 144949816 84750000 1
+U90 len 2 27146920 -20 18904782
+U90 sen 2 1408 2079 2695
+U90 res 2 36 -65218 10 50409 -8 111400
+U90 rho 2 913489 2151387 3008258 0 1 913489 2151387 3008258 0 1 913489 2151387 3008258 0 1 913489 2151387 3008258 0 1
+U90 xi 2 0 0 4158883200 4158883200 4158883200
+U90 xi 2 1 0 0 0 0
+U90 xi 2 2 0 -4158883200 -4158883200 -4158883200
+U90 seg 3 12 123 -95 -210 139 -95 -110 331 385 190 723 505 390 0
+U90 nod 3 455120118 400179990 315374190 451108631 402921654 318548747 381159849 321561289 278396879 135405449 149907109 145832264 84750000 1
+U90 len 3 45273855 -15 777847
+U90 sen 3 1453 2233 2857
+U90 res 3 33 -65221 7 50406 -11 111397
+U90 rho 3 894748 2183486 2999492 1 0 894748 2183486 2999492 1 0 894748 2183486 2999492 1 0 894748 2183486 2999492 1 0
+U90 xi 3 0 0 4158883200 4158883200 4158883200
+U90 xi 3 1 0 0 0 0
+U90 xi 3 2 0 -4158883200 -4158883200 -4158883200
+U90 seg 4 12 123 -95 -210 139 -95 -110 331 385 190 723 505 390 0
+U90 nod 4 455189555 400126360 315255639 451141802 402892810 318458896 381217820 321561291 278321264 135189732 149715946 145609017 84750000 1
+U90 len 4 45308912 -18 742790
+U90 sen 4 1453 2234 2859
+U90 res 4 37 -65217 11 50410 -6 111402
+U90 rho 4 895475 2185258 3001927 1 0 895475 2185258 3001927 1 0 895475 2185258 3001927 1 0 895475 2185258 3001927 1 0
+U90 xi 4 0 0 4158883200 4158883200 4158883200
+U90 xi 4 1 0 0 0 0
+U90 xi 4 2 0 -4158883200 -4158883200 -4158883200
+U90 seg 5 12 123 -95 -210 139 -95 -110 331 385 190 723 505 390 0
+U90 nod 5 455369973 399987012 314947607 451227908 402817920 318225500 381368378 321561367 278124863 134629562 149219593 145029236 84750000 1
+U90 len 5 45400104 -16 651598
+U90 sen 5 1455 2234 2860
+U90 res 5 39 -65215 11 50410 -7 111401
+U90 rho 5 897363 2189866 3008258 0 1 897363 2189866 3008258 0 1 897363 2189866 3008258 0 1 897363 2189866 3008258 0 1
+U90 xi 5 0 0 4158883200 4158883200 4158883200
+U90 xi 5 1 0 0 0 0
+U90 xi 5 2 0 -4158883200 -4158883200 -4158883200
+U90 seg 6 10 123 -95 -210 131 25 -10 227 265 50 483 265 150 1
+U90 nod 6 497985096 367072893 242190080 494441555 366396645 242460579 446347299 310251367 231867130 113236031 127488456 128416426 84750000 1
+U90 len 6 45035156 -14 1016546
+U90 sen 6 829 1190 1958
+U90 xi 6 0 0 2495329920 2495329920 2495329920
+U90 xi 6 1 0 0 0 0
+U90 xi 6 2 0 -2495329920 -2495329920 -2495329920
+U90 seg 7 10 123 -95 -210 131 25 -10 227 265 50 483 265 150 1
+U90 nod 7 498004039 367058262 242157738 494419136 366374121 242431394 446361592 310271700 231846032 113250324 127508790 128395328 84750000 1
+U90 len 7 45064187 -13 987515
+U90 sen 7 829 1190 1958
+U90 xi 7 0 0 2495329920 2495329920 2495329920
+U90 xi 7 1 0 0 0 0
+U90 xi 7 2 0 -2495329920 -2495329920 -2495329920
+U90 seg 8 10 123 -95 -210 131 25 -10 227 265 50 483 265 150 1
+U90 nod 8 498053218 367020279 242073774 494360842 366315627 242355634 446398768 310324660 231791301 113287501 127561749 128340597 84750000 1
+U90 len 8 45139553 -17 912149
+U90 sen 8 829 1190 1959
+U90 xi 8 0 0 2495329920 2495329920 2495329920
+U90 xi 8 1 0 0 0 0
+U90 xi 8 2 0 -2495329920 -2495329920 -2495329920
+U90 seg 9 11 123 -95 -210 131 25 -10 323 505 290 723 505 390 1
+U90 nod 9 408856981 435911681 394360033 402096146 434621446 394876127 352883215 357678627 350691142 352883215 357678627 350691142 84750000 1
+U90 len 9 38447714 -16 7603988
+U90 sen 9 1260 1862 2301
+U90 xi 9 0 0 4158883200 4158883200 4158883200
+U90 xi 9 1 0 0 0 0
+U90 xi 9 2 1 -1386294400 -4158883200 -3465736000
+U90 seg 10 11 123 -95 -210 131 25 -10 323 505 290 723 505 390 1
+U90 nod 10 408880286 435893682 394320244 402079076 434595741 394839421 352904496 357712884 350688869 352904496 357712884 350688869 84750000 1
+U90 len 10 38483429 -11 7568273
+U90 sen 10 1260 1862 2301
+U90 xi 10 0 0 4158883200 4158883200 4158883200
+U90 xi 10 1 0 0 0 0
+U90 xi 10 2 1 -1386294400 -4158883200 -3465736000
+U90 seg 11 11 123 -95 -210 131 25 -10 323 505 290 723 505 390 1
+U90 nod 11 408940879 435846882 394216791 402034687 434528906 394743982 352959837 357801973 350682970 352959837 357801973 350682970 84750000 1
+U90 len 11 38576288 -12 7475414
+U90 sen 11 1260 1862 2301
+U90 xi 11 0 0 4158883200 4158883200 4158883200
+U90 xi 11 1 0 0 0 0
+U90 xi 11 2 1 -1386294400 -4158883200 -3465736000
+U90 chk 0 6 0 0
+U90 fail 0
+Research ended DONE: exit 0 after 0 s; 293 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 259 pages at the end, 0 of them the display's, 0 both writable and executable; 265 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

@@ -18,8 +18,12 @@ Each question has a single lead. A change of question is reconciled before anoth
 | U86 | Spectrum | Hidden charged-particle stability | Returned for verification |
 | U87 | Form | Hidden defects and the global form of the gauge group | Returned for verification |
 | U88 | Claude Fable 5.2 | Split-threshold feasibility with common one-loop totals | [Recorded](reviews/U88/report.md) |
-| U89 | Claude Fable 5.2, with Spectrum on the host | Transport through split thresholds at two loops | Guest coefficients checked. Numerical and interval review in progress |
-| BH1 | Codex with Gemini 4 Neon and Claude Opus 5.5 | Separate Relief simulation. Frequency and travel-time challenges have different owners | Initial guest integration and numerical control performed. Imaging and convergence in progress |
+| U89 | Claude Fable 5.2, Spectrum and Codex | Split thresholds at two loops | [Recorded](reviews/U89/report.md) |
+| U90 | Claude Fable 5.2, Spectrum and Codex | Moving matching scales and perturbative validity criteria | [Recorded](reviews/U90/report.md) |
+| BH1–BH2 | Codex with separate Gemini 4 Neon and Claude Opus 5.5 challenges | Light transport, delayed images and energy diagnostics | Time evolution error found and corrected. Guest motion checked at 1080p. Native 4K in progress |
+| BH3 | Codex | Causal connection of the charged pair in a contracting chart | Escape criterion and horizon evolution under test |
+| BH4V | Vertex on the host and Codex on the guest | Vacuum metric evolution and marginal surfaces | Numerical refinement and independent controls |
+| BH5 | Spectrum on the shell and Codex on response | Radial motion, perturbations and alternatives | In progress |
 | Synthesis | Codex | Reconcile SQUT-1 tests, stipulated alternatives, physical limits and ontology | Open |
 
 Spectrum, Form and Vertex are instances from the same OpenAI family as the coordinator. The two Gemini traces share a provider and a model. The controller experiments are short sessions with explicit handoffs. No inference is attributed to a guest CPU. One coordinator curates files and signs the combined checkpoints to avoid concurrent edits to shared manifests. No successful run is inferred from an assignment or a request alone.
