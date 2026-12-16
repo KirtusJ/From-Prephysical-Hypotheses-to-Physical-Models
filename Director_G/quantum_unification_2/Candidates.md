@@ -114,3 +114,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U36 · Pointwise energy test
 
 [Local curvature cancellation](Conifold.md) tests the actual Chern instanton condition of U24 in the A and B families. At a node we use the polarized unwarped Ricci-flat cone, abelian source-free gauge curvature and zero link periods. The sharp one-annulus discrepancy, its gauge dimension restriction, a finite-energy estimate on the punctured limit and the ordinary-topology generic failure on smooth free fibres are separate conclusions. A nonzero-period field can match the trace perfectly. The transfer to nonsplit connections is by continuity for each fixed smooth input. The estimates on the limiting space give no lower limit to a physical cutoff.
+
+### U37 · Quadratic response and gauge access
+
+[Common source and distinct holonomies](Loops.md) fixes one smooth rank-eight B member in the locus of U29 and the common balanced class. It compares split A, B and C and two A lifts. For finite probes the label and marking remain fixed and only the real sum of adjoint characters is read. The available words, calibration, deterministic error and cost in scalar readings are part of the test. This result gives neither physical access to internal loops nor a shared solution to all string corrections.
