@@ -343,3 +343,15 @@ python -IBO -X utf8 checks/host74.py
 ```
 
 The four applications `U67_Hidden`, `U71_Anomaly`, `U74_Vertex` and `U77_Curvature` have separate PCP-OS serial records and receipts inside their review folders. The commands verify the archived traces. They do not boot a guest. [Host controls](checks/host74.py) run the clean U75 and U78 programs and seven additional mutations each in temporary directories. A crash, unrelated exception or normal exit on a mutated test is insufficient. Each must raise the particular arithmetic rejection specified in the table in the script. The host-only reviews also describe their own earlier development checks.
+
+## U76R · Four reviewer calculations and a formal check
+
+From the supplement directory run
+
+```text
+python -IBO reviews/U76R/verify.py
+python -IBO reviews/U76R/verify.py --cc clang
+python -IBO checks/verify_lean.py PATH_TO_MATHLIB --only GaugeVacuum
+```
+
+The first command checks the four [arithmetic programs](reviews/U76R/readings.json), all 57 returned values, 57 substitutions, and the archived Lean record. The second additionally tests the C arithmetic core and twelve invalid batches on the host. The third recompiles [26 selected declarations](lean/GaugeVacuum.lean). See [U76R](reviews/U76R/report.md) for which parts of the actual guest and provider runs are local only.

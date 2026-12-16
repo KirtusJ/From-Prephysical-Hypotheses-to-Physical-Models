@@ -110,3 +110,9 @@ The original visible list and the enlarged list must be kept distinct. A canonic
 The U70 inference from a bounded formal input bilinear remains conditional. The U77 mass examples do not solve the gauge system. The energy tests also depend on scale. U78 exchanges both the adjoint singlet and weak triplet. At fixed input coefficients it finds lower points. Transport of the same controls can remove that conclusion in the intermediate field range. The flat-space bounce estimate has additional restrictions.
 
 Director Codex checked the assumptions in the lower bound, the common sign and scale assignments and the distinction between tree and radiative auxiliaries. The replay includes a separate set of fourteen targeted edits of the two host-only calculations. The component checks and guest payloads leave the continuum arguments and omitted corrections for separate review.
+
+## U76R · A separate instrument for each review
+
+[Local algebra](reviews/U76R/report.md) records contributions from Gemini 4 Neon, Claude Fable 5.2 and Claude Opus 5.5. Two routes to Neon share a model. Each role had one exclusive control, with all calculations re-evaluated by the coordinator and the relevant algebra checked in Lean. A static kinetic combination can lose a direction recovered by the pole or by joint measurements under different calibration assumptions. The scalar bound $|b|\le11/20$ requires a cap on the **larger eigenmass** with the stated diagonal and supersymmetric bounds. A positive determinant does not supply that cap.
+
+The [research assignments](Work.md) identify pending handoffs, including which native applications the coordinator ran. Private session records and raw provider replies remain outside Git.
