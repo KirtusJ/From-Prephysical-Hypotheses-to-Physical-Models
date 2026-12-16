@@ -277,7 +277,9 @@ modules={
 'RigidRunning':'gamma gauge_margin ratio_bound inverse_relation active_ray slope_split tree_match late_exclusion',
 'RigidLevels':'vacuum_contraction vacuum_gap exclude_four_one left_max right_max admissible',
 'BundleCharge':'line_index component integrated finite_charge equal_columns row_intersection normal_slot',
-'BundleMoment':'obstruction projection residual_nonneg lower attains nonzero offdiag'}
+'BundleMoment':'obstruction projection residual_nonneg lower attains nonzero offdiag',
+'DeformMoments':'inverse jump_pair generic_cone tree_weights divisor_bound',
+'DeformKernel':'minor radical primitive pole rank_sum special'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -195,3 +195,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q25 · 16 December 2026 UTC
 
 [Integral and abelian tests](Bundle.md). Derive a charge budget from the sum of column norms. Keep repeated and trivial degrees. Compute products before testing the ten. Demand a simultaneous solution in both gauge sectors.
+
+### Q26 · 16 December 2026 UTC
+
+[Deformations](Deform.md). Separate charge balance, integrability, ordinary slope and continuation of actual products. Include hidden jumps and distinguish rank of the linear map from rank of each matrix.

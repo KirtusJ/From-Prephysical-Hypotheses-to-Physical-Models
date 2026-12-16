@@ -518,3 +518,7 @@ Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 pres
 ## Q25 · 16 December 2026 · Split bundles and their coupling
 
 [Study and evidence](Bundle.md). Independent integer generation orders agree on 328 charge records and 15 orbits, three passing the numerical simultaneous test. Four fresh PCP-OS boots matched 638 rows and host comparators rejected 6,763 alterations. Lean checked 14 added declarations, 1,567 total.
+
+## Q26 · 16 December 2026 · Stability and vanishing
+
+[Paper and evidence](Deform.md). Three hidden arrows at a smooth specialization solve the stipulated leading moments. The visible cubic remains zero on the local deformation family. Four fresh boots matched 504 rows. Comparators rejected 4,334 changes and Lean checked eleven additions, 1,578 total.

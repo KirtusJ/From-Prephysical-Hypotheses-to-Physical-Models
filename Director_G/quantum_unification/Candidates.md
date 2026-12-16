@@ -246,3 +246,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q25 · A split compactification at the common wall · 16 December 2026 UTC
 
 [Alternative with givens](Bundle.md). Reject a nonzero classical cubic under the full stated split hypotheses. Consider nonsplit bundles and different degree choices separately. A numerical orbit with zero residual does not establish a physical vacuum.
+
+### Q26 · Deformations of the first presentation · 16 December 2026 UTC
+
+[Conditional result](Deform.md). Retain the special member as an example of hidden balance. Reject a nonzero classical coupling in the small visible family and its constant-rank continuation. Test a second topological class.
