@@ -88,3 +88,9 @@ A nonzero threshold selected by the running equations and persistence of massles
 * [U16](reviews/U16/report.md) and [U62](reviews/U62/report.md) are signed by Spectrum / Form. They test the missing cosmological initial conditions and the distinction between holomorphic and canonical data.
 
 These reviews used the same model proposal. They share notation only as specified locally. The [combined assessment](Boundary.md) and the subsequent coupled matching test are by Director Codex.
+
+## Joint gauge matching
+
+Director Codex derived [U66B](JointFit.md) and the [signed correction](Conventions.md), including two independent implementations of the center and interval equations sharing the archived evolution functions. Spectrum flagged the relative sign in the soft evolution. A fresh Gemini Desktop review by Neon obtained the same sign using a gaugino rephasing and an anomaly trajectory. We also checked the split-theory logarithm. The change moved the joint ENO mass from $26.77$ to $25.72$ PeV. The fourth-order comparison polynomial replaces the old bilinear error allowance. The lower bound on the bare remainder uses an improved comparison for the adjoint field.
+
+Neon supplied the colored beta coefficient as a challenge to the near cancellation. Claude Code (Opus) raised the possibility of double counting and questioned imposing a supersymmetric anomaly relation when the scalar masses have a different origin. Section 4 states the matching hypothesis and separates the pure colored monomial. Neither model response provides a matching proof. Separate unsuccessful API requests and a failed Fable request provided no evidence.

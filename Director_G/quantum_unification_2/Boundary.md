@@ -20,6 +20,8 @@ The [SQUT-1 proposal](Candidates.md) combines a visible field list, restricted i
 
 ### A joint intermediate result
 
+**Update U66B.** Use the [converted fits](Conventions.md) for the subleading signed terms of U22. The [joint calculation](JointFit.md) now tests the three gauge conditions as well.
+
 [U22](reviews/U22/report.md) encloses six solutions of a reduced light-sector and bilinear problem at a prescribed switch $X=10^{16}$ GeV. It fits a signed running wino mass of $+2.8$ TeV. The input scalar squares and the doublet tuning remainder select different branches. The six existence checks use a continuous differential equation and interval derivatives. At each of the three choices of boundary conditions the soft threshold prescription changes the solution.
 
 Setting $g_5=\hat g_2(X)$ for these six fits leaves two other gauge data and the heavy matching terms to be tested. A joint test must release that equality and solve the three coupling relations with the heavy masses from the same solution. The species prescription and the treatment of the soft source then determine which parameters are still free. None of these fits measures the wino pole, determines a relic density or identifies a fundamental theory.

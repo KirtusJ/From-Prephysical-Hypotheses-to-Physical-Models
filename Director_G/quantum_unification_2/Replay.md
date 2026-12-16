@@ -306,3 +306,18 @@ Run `python -IBO reviews/U55/verify.py`, `python -IBO checks/u63.py` and the Lea
 ### U66A
 
 For each of the twelve studies in [Boundary.md](Boundary.md), run `python -IBO -X utf8 reviews/U9/verify.py` with the study identifier in place of `U9`. The scripts expect the supplied relative paths. U62 is host-only. The other eleven have separate guest transcripts with the shared [runner](guest/run.py). U13 checks its differential bounds by default. For the six U22 contraction proofs and sensitivity cases run `python -IBO -X utf8 reviews/U22/verify.py --full`. The programs use the standard library. For safety, keep a copy of the archived logs separate before using the optional guest runner to generate new ones.
+
+### U66B
+
+From this directory, standard-library Python suffices.
+
+```sh
+python -IBO -X utf8 checks/u66.py
+python -IBO -X utf8 checks/gap22.py
+python -IBO -X utf8 checks/refit22.py
+python -IBO -X utf8 checks/fit66.py
+```
+
+The last two commands enclose the six fixed-switch and four moving-switch systems. They can take several minutes. The first two only check a local replay and the rational comparison respectively. U22's original files are required by both interval calculations. Both install [the same conversion](checks/soft66.py) in separate copies. Use the Lean instructions above with `--only JointMatching` for [the analytic part](lean/JointMatching.lean). Its [record](lean/U66B.json) covers thirteen declarations.
+
+[The C application](guest/U66_Match.c) supports `-DHOST` and the shared offline runner with tag `U66_Match`. The four cases in order are A, E, C, D. Rows 0–2 contain the residuals of the unprojected gauge equations and their heavy logarithmic terms. Row 3 contains the Higgs and beta coefficients, the running wino in PeV, and the triplet and charged adjoint masses in units of $10^{16}$ GeV. Row 4 reverses the sign of the Higgs term and of the first two heavy logarithms as adverse controls. Quantities after the two indices are in units of $10^{-8}$. [Serial](guest/logs/U66_Match.serial) · [Execution record](guest/logs/U66_Match.json)
