@@ -2,6 +2,8 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
+[Q19. Dynamical access to the singular field](guest/q19/locked/report.md) · [Pointwise domain](guest/q19/pointwise/report.md) · [Gauge test](guest/q19/symmetry/report.md) · [Transport and certificate](guest/q19/transport/report.md) · [Guest replay](guest/q19/replay.py)
+
 [Q18.2. Characteristic covectors and loss of uniqueness in a modified tensor theory](Tuning.md) · [Exact checks](checks/solder_tuning.py) · [Lean](lean/SolderTuning.lean)
 
 [Q18. Metric causality in a stipulated model of quantum unification (PDF)](output/pdf/Q18%20-%20Metric%20causality%20in%20a%20stipulated%20model%20of%20quantum%20unification.pdf) · [Givens, stipulations and reasons for rejection](Soldered.md) · [Linear quantum test](math/qcouplealgebra.tex) · [Reproduction](Soldered.md#evidence-by-assignment)

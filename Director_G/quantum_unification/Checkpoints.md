@@ -475,3 +475,14 @@ Spectrum checked the geometry and separately audited my conformal constraint cal
 [Derivation and scope](Tuning.md) · [Six additional Lean declarations](lean/SolderTuning.lean) · [Independent component check](checks/solder_tuning.py)
 
 I tested whether one can correct the propagation problem in Q18.1 by changing the two algebraic blocks separately. The normal form works without commuting internal fields but requires an invertible matrix. Spectrum / Form checked the exact singular example and sharpened it to a time-supported kernel section. The PCP-OS guest returned a separate algebra review. I compiled the six additional declarations and ran the axial and component checks. The previous 14-page article is unchanged. This result does not establish a nonlinear solution from the linearized mode.
+
+## Q19.A–D · 16 December 2026 · Access from regular data
+
+**Explicitly stipulated candidate with givens, for disproof.** The question left by [Q18.2](Tuning.md) was whether the connected region of regular tensor equations containing the vacuum persists. It fails even at zero tensor field.
+
+* [Spectrum](guest/q19/locked/report.md) constructed noncommuting initial data tending to vacuum on a fixed torus. A simple eigenvalue crosses zero in finite time for each example. [Record](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7754767393)
+* [Form](guest/q19/pointwise/report.md) characterized the component and found two counterexamples to a stronger positivity assertion. [Record](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7754719256)
+* [Symmetry](guest/q19/symmetry/report.md) showed why smooth gauge generators on a neighborhood cannot explain the earlier zero-data shifts. [Record](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/321#issuecomment-7754730766)
+* [Director Codex](guest/q19/transport/report.md) found a different crossing with a nonzero logarithmic coefficient in a magnetic mode. The lowest level is regular. The [rational enclosure](checks/cross_residual.py) certifies one adverse preparation. A singular matrix by itself would have settled neither question.
+
+I repeated all four [guest executions](guest/q19/replay.py). The 866 selected records matched. The host, guests and collaborating Codex instances share resources. The rational certificate runs separately on the host. No field measurement, claim of generic nonlinear instability or extension of the evidence to nature follows.
