@@ -234,3 +234,10 @@ Run `python -IBO verify.py` in each of [reviews/U23B](reviews/U23B) and [reviews
 ### U29
 
 Run `python -IBO verify.py` in [reviews/U29](reviews/U29). The check covers the denominator and six-row enumeration, projection Gram, split FI arithmetic, root and character controls, and example contractions. The last comparison in §6 includes a lift with a failed differential condition. Use [U30](Descent.md) separately to filter those spectra.
+
+### U32 and U34
+
+Run `python -IBO verify.py` in [reviews/U32](reviews/U32) and `python -IBO checks/u34.py` here. For a fresh formal check use the Lean instructions above with `--only RootExtension`. The guest in the second check is `U34_Roots`. Both checks use the standard library.
+
+* U32 compares 18 component rows, including all 32 supports at four slope choices. It tests characters, closed subsets and allowed charges.
+* U34 compares 16 component rows. The case numbers 0, 1, 2 denote A with T, A with R, B with R in order. Type 1 gives case, zero-based generator, its four line entries, swap bit, invariant dimension and the two weights. Type 2 gives case, Gram determinant, number of generator pairs summing to a root, size and maximum height of the closure, ambient second-cohomology failures there, root count and zero-degree root count in the selected real span, and the full split hidden root count after the Wilson projection.

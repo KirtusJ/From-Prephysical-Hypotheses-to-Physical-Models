@@ -102,3 +102,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U29
 
 **Stipulated examples for disproof.** Impose cancellation of every mixed Chern coefficient, regular color and weak roots in a single visible factor, a level at most $5/3$ and the signed quark indices in [U29](reviews/U29/report.md). The residual spectrum tests lead to A and B and a separate nonminimal C. The classical holomorphic tests use split bundles. The numerical FI test omits charged expectation values and rejects A and B in that limit. A lifted action can meet an ordinary cohomology test and still fail the differential test. The alternative hidden action in §6 is allowed for A only under that prescription.
+
+### U32 and U34
+
+**Stipulated simultaneous extensions.** Use the three visible and hidden choices of [U34](Extensions.md), with the regular reductive subgroups specified there. Require a common Kähler class and ordinary Hermitian–Yang–Mills equations for both factors. A second, distinct test adds root sources to the numerical shifts from U29. Either test permits positive displacements and the stipulated differential class still vanishes. [U32](reviews/U32/report.md) shows why the A branch still fails a tree-level quark mass requirement, even including small visible gauge deformations. B requires a separate flavor test. A premise demanding exact supersymmetry of a quantum vacuum would require substantially more.

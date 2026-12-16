@@ -29,6 +29,7 @@ modules={
 'HiddenArrows':'targetE targetP targetQ equations sameIdealTest branches level hyperplane noTorsion',
 'PhaseClass':'integrated killedByDegree doubleOrder exactFour independent gram pairSums index atLift noCorrection',
 'DeckLift':'flagCoeff polarTest hitEq shiftSum oppositeSum corrSum offRadical onRadical row expandRow census gaussProjection nonzeroChoice',
+'RootExtension':'bianchi raises liftStep approximate integrate positiveEnergy orbitIsomorphism separateShifts hiddenCompensation visibleCompensation positiveWeights',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
