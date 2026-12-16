@@ -80,3 +80,13 @@ python -IBO -X utf8 checks/u4j.py --angles
 ```
 
 The default check (without `--angles`) uses the [U4I table](catalogue/Obstructions.tsv), compares all coordinates and both lower-bound minors against the guest and regenerates the [visible and hidden witnesses](catalogue/HiddenFlux.tsv). The two tables join on `case`. Every row has three undoubled visible roots followed by four doubled visible columns after the hidden coefficients. The hidden root is any fixed root in the second factor. The guest prints case number, squared coefficient norm, four hidden Chern projections and two pairs of minors, zero when unused. The extra switch checks 4,861 fixed-product cases by rational and local tests. Use `FluxShare` and `U4J_Hidden` for fresh Lean and guest runs. [Scope and proof](HiddenFlux.md).
+
+## U4K residuals and descent
+
+```sh
+python -IBO -X utf8 checks/u4k.py
+```
+
+Requires the U4J dependencies. Recomputes the 4,861 fixed-product tests, the 32 remaining inputs and the [split catalogue](catalogue/SplitSlopes.tsv). Here `case` runs from 1 to 32 within U4K, independently of U4J numbering. Each line gives the total data, a hidden Gram, feasibility flags and the rational residual numerator and denominator. The last pivot is the last nonzero bordered minor. `bad2` marks a visible obstruction at two and `odd_checks` counts placements checked for a singleton degree when required.
+
+Use `SplitTest` and `U4K_Slopes` with the shared Lean and guest runners. Guest rows give index, Gram number, nonzero real-feasible hidden count, count satisfying the lattice half-sum test, zero residual counts with and without that test (disjoint), minimum scaled residual and scale, and sum of scaled residuals within the half-sum test. These figures precede the visible arithmetic test after excluding the original zero matrix. See [scope](SplitSlopes.md).

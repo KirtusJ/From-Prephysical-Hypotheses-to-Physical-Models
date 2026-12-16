@@ -36,3 +36,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4J · Hidden flux on one root · 16 December 2026 UTC
 
 **Stipulated extension for disproof.** Admit a second $E_8$ with the same total Gram and all three marked roots still in the first one. [U4J](HiddenFlux.md) removes every one-factor arithmetic obstruction to the triple. A second optimization lets the hidden columns have arbitrary rank. The largest of the 124 minimum hidden shares of the stipulated classical Chern pairing is $(2\sqrt7-3)/12$. Physical identification remains open.
+
+## U4K · Corrected slope constraints · 16 December 2026 UTC
+
+**Stipulated numerical test for disproof.** For each fixed choice of three visible root products retain the total Gram and try $V(x-aC)=H(x+bC)=0$ with $a+b\ne0$ and $C=c(H)-12$. Allow a common change of polarization, unrestricted hidden rank, no charged expectation values and no extra sources. [U4K](SplitSlopes.md) derives a sharp residual, checks a concrete obstruction in Lean, and distinguishes a solution on the cover from one admitting descent. The 19 failures require the fixed products. The 124 free-product tests all still have solutions.
