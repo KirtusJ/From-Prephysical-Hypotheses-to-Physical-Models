@@ -123,3 +123,12 @@ python -IBO -X utf8 reviews/U4R/verify.py
 ```
 
 Apply the same Lean instructions to `ChargeBound` and `GaugeLattice`. The two receipts `U4Y.json` and `U4Z.json` cover 16 and 8 declarations respectively. In `U4Y_Charge` the 178 rows of type 1 give the one-based placement and the first three unnormalized sums of signed-index powers. Type 2 gives the nonempty six-bit subsets with index of the sum. Type 3 gives ordered differences. Type 4 lists the control number, denominator, first and third projections, visible norm squared, three times the hidden cost and the cubic weak moment. The control vectors are integer numerators, in order the optimum for quarks, the two isolated solutions, the weak-compatible point of the continuous family and the spectator. The [U4R instructions](reviews/U4R/report.md) include regenerating the complementary input from U4N.
+
+## U4S and U4W
+
+```sh
+python -IBO -X utf8 checks/u4s.py
+python -IBO -X utf8 reviews/U4W/verify.py
+```
+
+Formal module `CyclicExtension` has log `lean/U4S.json`. Guest names are `U4S_Cycle` and `U4W_Wilson`. U4S record 0 gives line ordinal in order $A,B,C,L_1L_6,L_4L_6,L_5L_6$, Koszul shift, character and the two ambient involution multiplicities. Record 1 gives arrow characters $A,B$, ambient and boundary support counts and the signed minor of `5 of [Cycle](Cycle.md). Record 2 gives each row of that matrix. Record 3 gives a free column and the six leading entries of the solution with that free entry set to the determinant and the other free entries zero. Record 4 checks the corner minor for the tensor with line six. Indices start at zero. [U4W](reviews/U4W/report.md) uses the U4R tables.

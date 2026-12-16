@@ -52,3 +52,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4Y and U4Z · Hypercharge and the gauge lattice · 16 December 2026 UTC
 
 **Stipulated tests for disproof.** Keep the 178 U4N entries passing the two subgroup tests and U4K. Permit real charges, hidden mixing and cancellation in the projected index. [U4Y](Hypercharge.md) rules out canonical normalization in the split background. [U4R](reviews/U4R/report.md) drops U4K and keeps the other 536 entries. It obtains 18 placements with canonical projected indices inside an enhanced group. U4Z adds an ordinary charge congruence on all gauge-lattice weights and derives an enhanced root at the canonical level from lattice assumptions alone. [U4P](reviews/U4P/report.md) admits one charged deformation and tests the removal of an extra pair. None of these is a claim of physical identification.
+
+### U4S and U4W
+
+**Stipulated deformations and comparisons.** At the common classical slopes, retain the other three lines, fix the quotient action, impose the first-coordinate involution and allow all cyclic extensions in the three-line block. [U4S](Cycle.md) constructs stable acyclic bundles but retains color pairs. Fixed-geometry local completeness concerns only the indicated block and neighborhood. [U4W](reviews/U4W/report.md) instead tests ordinary Wilson breaking on the six pure $A_4$ entries of the classical comparison. It finds no minimal charged spectrum. No corrected vacuum is inferred.

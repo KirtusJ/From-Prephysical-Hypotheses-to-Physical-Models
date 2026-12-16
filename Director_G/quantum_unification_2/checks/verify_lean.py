@@ -18,6 +18,7 @@ modules={
 'SplitTest':'squares descent impossible_int impossible_rat dot_pos isometry align_one axes_dot align perpendicular no_axes first_half diagonalize no_visible positive no_room small_columns no_shift square_minimum full_rank_case fixed_ray',
 'ChargeBound':'first_atoms merge covers solutions hidden_bound line_min second_min third_min quark_bound weak_line joint_choices joint_bound quarks_attained joint_attained second_joint negative_atom',
 'GaugeLattice':'bridge_pair membership simple square levels gap canonical surviving',
+'CyclicExtension':'parity kernel_size critical obstruction_degree even_index minimal_index',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

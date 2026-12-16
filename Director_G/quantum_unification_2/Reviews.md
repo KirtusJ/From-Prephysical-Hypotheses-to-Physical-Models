@@ -43,3 +43,8 @@ A nonzero threshold selected by the running equations and persistence of massles
 * [U4Y and U4Z](Hypercharge.md) separate net counts, extra charges and the full gauge lattice. Only eight of the 178 placements meeting U4K and the subgroup tests have three net quark doublets. The quark level is at least $95/48$ and including the weak matter raises the bound to two. An unbroken Abelian charge distinguishes a negative contribution even when it cancels after projection.
 * [U4P](reviews/U4P/report.md) gives a rank-one cup on all 16 compatible pairs of twists. A charged extension can remove the extra pair in holomorphic cohomology. A single nonsplit extension does not give polystability at the original equal slopes.
 * [U4R](reviews/U4R/report.md) finds 42 canonical assignments on 18 of the 536 placements that fail U4K. They lie in larger unbroken algebras. The classical comparison is a control on the scope of the bound.
+
+## Deformations and ordinary Wilson breaking
+
+* [U4S](Cycle.md) resolves the ordinary stability issue of U4P in a three-line deformation. The cubic admits nonzero critical triples. Analytic integrability and stability require further arguments. The zero-index color sector has a residual multiplicity of at least three pairs, sharp on a specified open set. Extending that obstruction beyond the fixed geometry requires another test.
+* [U4W](reviews/U4W/report.md) applies ordinary Wilson breaking to the six pure $A_4$ entries of U4R. None of the 4,608 marked choices attains the minimal target. The excess is at least four colored pairs, counting a doublet as one representation, with at least three pairs in the sector of down-type triplets.
