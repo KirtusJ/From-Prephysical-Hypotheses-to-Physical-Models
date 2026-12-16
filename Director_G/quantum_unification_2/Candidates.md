@@ -24,3 +24,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4D · Torus fluxes and possible lifts · 16 December 2026 UTC
 
 **Stipulated extension with givens for disproof.** Replace the split columns by fluxes in an even integral lattice. Keep the common ray and classical caps. For the gauge interpretation use $E_8\times E_8$ and the marked simultaneous sign and swap quotient. Compare no descent condition, ordinary holomorphic full-group descent and descent of the specified torus bundle. [Results](RootDegrees.md) include four explicit saturating configurations and an odd-lattice adverse case. These conditional degrees do not identify a corrected compactification or any measured particle.
+
+## U4F · Marked fluxes at equality · 16 December 2026 UTC
+
+**Stipulated subclass for disproof.** Impose equality of all four bounds in U4D and allow free isometric placement of the fluxes and marked roots into one $E_8$. Record [one-root indices and one- and two-root feasibility](RootIndex.md). Primitivity, simultaneous realization of an entire matter spectrum and corrections to the field equations would be additional conditions.

@@ -56,3 +56,11 @@ python -IBO -X utf8 checks/u4d.py
 ```
 
 Requires the U4A review directory and the Python standard library. Checks the U4A Gram inequalities afresh, 210 signed linear bounds, four witnesses, 15 guest rows and nine formal records. Choose `RootLift` as the Lean module and `U4D_Charges` as the common runner argument for fresh executions. The two squared Gram identities and integer exceptions are checked in Lean. The face selection, projection enumeration and geometric arguments require the separate proofs and programs.
+
+## U4F equality classes and indices
+
+```sh
+python -IBO -X utf8 checks/u4f.py
+```
+
+The standard library, U4D host source and U4A review directory are required. The host regenerates the list of Gram matrices, checks all 383 guest inputs and summary rows and compares the full tab-separated catalogue, including witnesses. The eleven Lean records belong to `RootIndex`. Use `U4F_Indices` with the common guest runner. The proof of the lattice embedding and the geometry are in [the text](RootIndex.md).
