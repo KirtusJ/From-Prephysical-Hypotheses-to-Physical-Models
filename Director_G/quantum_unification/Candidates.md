@@ -250,3 +250,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q26 · Deformations of the first presentation · 16 December 2026 UTC
 
 [Conditional result](Deform.md). Retain the special member as an example of hidden balance. Reject a nonzero classical coupling in the small visible family and its constant-rank continuation. Test a second topological class.
+
+### Q27 · A nonzero classical family determinant · 16 December 2026 UTC
+
+[Stipulated test](Family.md). Retain the rank calculation on the special member. Reject simultaneous classical stability on the proposed ray. A visible subline, an independent visible summand and the hidden terminal subline test different claims.

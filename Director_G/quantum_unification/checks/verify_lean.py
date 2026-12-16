@@ -279,7 +279,9 @@ modules={
 'BundleCharge':'line_index component integrated finite_charge equal_columns row_intersection normal_slot',
 'BundleMoment':'obstruction projection residual_nonneg lower attains nonzero offdiag',
 'DeformMoments':'inverse jump_pair generic_cone tree_weights divisor_bound',
-'DeformKernel':'minor radical primitive pole rank_sum special'}
+'DeformKernel':'minor radical primitive pole rank_sum special',
+'FamilySlope':'dual visible hidden disjoint point sign_control',
+'FamilyRank':'split_radical determinant nonsplit residue twisted_count width'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

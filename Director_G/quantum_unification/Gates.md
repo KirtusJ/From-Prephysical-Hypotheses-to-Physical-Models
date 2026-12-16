@@ -199,3 +199,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q26 · 16 December 2026 UTC
 
 [Deformations](Deform.md). Separate charge balance, integrability, ordinary slope and continuation of actual products. Include hidden jumps and distinguish rank of the linear map from rank of each matrix.
+
+### Q27 · 16 December 2026 UTC
+
+[Product on a new topological class](Family.md). Fix the ambient lift signs. Check the generic rank by persistence of both inclusions, then use the obstruction at the radical and an independent ordered triple product. Distinguish stability of a subbundle from stability of the entire visible sum.
