@@ -2,6 +2,8 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
+[Q24. Vacuum and scale constraints on a supersymmetric product gauge theory (PDF)](output/pdf/Q24%20-%20Vacuum%20and%20scale%20constraints%20on%20a%20supersymmetric%20product%20gauge%20theory.pdf) · [Results and reproduction](Rigid.md) · [Guest records](guest/q24/replay.py)
+
 [Q23. Chirality and duality in a broken orthogonal gauge theory (PDF)](output/pdf/Q23%20-%20Chirality%20and%20duality%20in%20a%20broken%20orthogonal%20gauge%20theory.pdf) · [Results and reproduction](Link.md) · [Guest records](guest/q23/replay.py)
 
 [Q22. Energy conditions, clock delays and scattering in a two-form theory (PDF)](output/pdf/Q22%20-%20Energy%20conditions,%20clock%20delays%20and%20scattering%20in%20a%20two-form%20theory.pdf) · [Results and reproduction](Transmission.md) · [Guest records](guest/q22/replay.py)

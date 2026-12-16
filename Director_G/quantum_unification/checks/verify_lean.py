@@ -272,7 +272,10 @@ modules={
 'StressSpin':'stress_trace crossed moment same opposite crossover perturbative polarization spin_one_residue contact_subtract',
 'LinkSpectrum':'minimum missing_direction neutral_rotation splitting strict_order coupling symmetric_count index',
 'LinkMagnetic':'chiral_norm split split_origin jacobian_ray zero_family critical gaussian_real gaussian_imag longitudinal',
-'LinkRunning':'projection D_margin G_margin bound completion rate angle uniform small_remainder'}
+'LinkRunning':'projection D_margin G_margin bound completion rate angle uniform small_remainder',
+'RigidVacuum':'mass_identity no_flat_point rank_trace constant_rank one_constant tracefree ten_block signed_pair',
+'RigidRunning':'gamma gauge_margin ratio_bound inverse_relation active_ray slope_split tree_match late_exclusion',
+'RigidLevels':'vacuum_contraction vacuum_gap exclude_four_one left_max right_max admissible'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

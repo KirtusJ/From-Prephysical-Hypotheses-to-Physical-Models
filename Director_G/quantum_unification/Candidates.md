@@ -238,3 +238,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q23 · A product gauge parent · 16 December 2026 UTC
 
 [Alternative with givens](Link.md). Even the minimal chiral gauge realization of a broken ten costs 100 generators in this class. Retain the representation bound. Reject complete asymptotic freedom for the real link under uniform higher-order control. Test a changed supersymmetric action separately.
+
+### Q24 · Supersymmetric matter and gravity tests · 16 December 2026 UTC
+
+[Alternative with givens](Rigid.md). Retain a perturbatively free basin. Withhold a vacuum claim under strong dynamics. The smooth adjoint construction fails. Direct compactification without the product link changes the candidate.

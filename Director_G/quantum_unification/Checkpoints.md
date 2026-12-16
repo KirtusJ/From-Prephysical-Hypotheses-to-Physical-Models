@@ -510,3 +510,7 @@ Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 pres
 ## Q23 · 16 December 2026 · Chiral gauge embedding, duality and coupling evolution
 
 [Study and evidence](Link.md). Four fresh PCP-OS guests matched 522 records and host checks rejected 7,450 named alterations. Host Lean compiled 26 added declarations, now totaling 1,531. A critical Abelian vortex embeds in the link sector. At a vector Landau threshold the local tensor description loses a nonzero solution. No quantum equivalence follows.
+
+## Q24 · 16 December 2026 · Vacuum and scale constraints
+
+[Study and evidence](Rigid.md). Four fresh PCP-OS guests matched 283 records and comparators rejected 4,234 named alterations. Host Lean checked 22 new declarations, now totaling 1,553. The current test excludes one apparently allowed pair by the sign of a level-six norm. The holomorphic scale convention and assumptions are explicit.

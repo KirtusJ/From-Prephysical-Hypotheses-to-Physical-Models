@@ -187,3 +187,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q23 · 16 December 2026 UTC
 
 [Product gauge tests](Link.md). Changing the cubic requires a new action. Test a singular change of variables on solutions, include right spin signs in the stabilizer and retain arbitrary coupling ratios. Vortex existence and full stability are distinct.
+
+### Q24 · 16 December 2026 UTC
+
+[Supersymmetric checks](Rigid.md). Separate ultraviolet running, classical flat directions and strong dynamics. Test the singular locus before interpreting a pole. Check a descendant norm even when the central charge passes. A finite string matching scale is distinct from unbounded matching.
