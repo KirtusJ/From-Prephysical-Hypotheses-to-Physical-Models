@@ -1,0 +1,929 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (116184 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x2983000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 291 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 35 timer periods; the timer took the processor back 35 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 54 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (116184 bytes, SHA-256 8303c8493edad8bc85a5c923002fb9b0d072dba269567f0cba05ff7340ec9b9e)
+U4V basis 1 24 9 7 0 40 8 12800 0 .
+U4V structure 1 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 1 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 1 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 1 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 1 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 1 16 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 1 3 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 1 5 -2 1 5 -2 0 0 0 0 3 3 3 3 .
+U4V line 1 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 1 17 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 1 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 1 10 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 1 18 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 1 12 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 1 20 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 1 24 2 -1 -5 2 3 3 3 3 0 0 0 0 .
+U4V gauge 1 64 192 192 192 384 384 .
+U4V pairs 1 14409 96 .
+U4V pairs 1 17993 96 .
+U4V pairs 1 18433 96 .
+U4V pairs 1 18504 96 .
+U4V witness 1 133 224 1 0 0 4 4 .
+U4V basis 2 24 9 7 0 40 8 12800 0 .
+U4V structure 2 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 2 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 2 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 2 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 2 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 2 16 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 2 3 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 2 5 -2 1 5 -2 0 0 0 0 3 3 3 3 .
+U4V line 2 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 2 17 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 2 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 2 10 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 2 18 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 2 12 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 2 20 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 2 24 2 -1 -5 2 3 3 3 3 0 0 0 0 .
+U4V gauge 2 64 192 192 192 384 384 .
+U4V pairs 2 14409 96 .
+U4V pairs 2 17993 96 .
+U4V pairs 2 18433 96 .
+U4V pairs 2 18504 96 .
+U4V witness 2 133 212 1 0 0 4 4 .
+U4V basis 3 25 9 7 0 40 8 12800 0 .
+U4V structure 3 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 3 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 3 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 3 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 3 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 3 16 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 3 3 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 3 5 -2 1 5 -2 0 0 0 0 3 3 3 3 .
+U4V line 3 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 3 17 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 3 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 3 10 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 3 18 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 3 12 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 3 20 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 3 24 2 -1 -5 2 3 3 3 3 0 0 0 0 .
+U4V gauge 3 64 192 192 192 384 384 .
+U4V pairs 3 14409 96 .
+U4V pairs 3 17993 96 .
+U4V pairs 3 18433 96 .
+U4V pairs 3 18504 96 .
+U4V witness 3 140 20 1 0 0 4 4 .
+U4V basis 4 25 9 7 0 40 8 12800 0 .
+U4V structure 4 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 4 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 4 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 4 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 4 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 4 16 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 4 3 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 4 5 -2 1 5 -2 0 0 0 0 3 3 3 3 .
+U4V line 4 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 4 17 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 4 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 4 10 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 4 18 1 0 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 4 12 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 4 20 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 4 24 2 -1 -5 2 3 3 3 3 0 0 0 0 .
+U4V gauge 4 64 192 192 192 384 384 .
+U4V pairs 4 14409 96 .
+U4V pairs 4 17993 96 .
+U4V pairs 4 18433 96 .
+U4V pairs 4 18504 96 .
+U4V witness 4 140 24 1 0 0 4 4 .
+U4V basis 5 28 11 8 0 40 8 12800 0 .
+U4V structure 5 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 5 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 5 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 5 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 5 8 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 5 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 5 3 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 5 5 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 5 9 -1 2 2 -5 3 3 3 3 0 0 0 0 .
+U4V line 5 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 5 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 5 10 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 5 18 1 -2 -2 5 0 0 0 0 3 3 3 3 .
+U4V line 5 12 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 5 20 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 5 24 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V gauge 5 64 192 192 192 384 384 .
+U4V pairs 5 14409 96 .
+U4V pairs 5 17993 96 .
+U4V pairs 5 18433 96 .
+U4V pairs 5 18504 96 .
+U4V witness 5 163 6 1 0 0 4 4 .
+U4V basis 6 28 11 8 0 40 8 12800 0 .
+U4V structure 6 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 6 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 6 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 6 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 6 8 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 6 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 6 3 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 6 5 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 6 9 -1 2 2 -5 3 3 3 3 0 0 0 0 .
+U4V line 6 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 6 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 6 10 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 6 18 1 -2 -2 5 0 0 0 0 3 3 3 3 .
+U4V line 6 12 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 6 20 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 6 24 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V gauge 6 64 192 192 192 384 384 .
+U4V pairs 6 14409 96 .
+U4V pairs 6 17993 96 .
+U4V pairs 6 18433 96 .
+U4V pairs 6 18504 96 .
+U4V witness 6 163 21 1 0 0 4 4 .
+U4V basis 7 29 11 8 0 40 8 12800 0 .
+U4V structure 7 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 7 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 7 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 7 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 7 8 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 7 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 7 3 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 7 5 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 7 9 -1 2 2 -5 3 3 3 3 0 0 0 0 .
+U4V line 7 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 7 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 7 10 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 7 18 1 -2 -2 5 0 0 0 0 3 3 3 3 .
+U4V line 7 12 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 7 20 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 7 24 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V gauge 7 64 192 192 192 384 384 .
+U4V pairs 7 14409 96 .
+U4V pairs 7 17993 96 .
+U4V pairs 7 18433 96 .
+U4V pairs 7 18504 96 .
+U4V witness 7 170 232 1 0 0 4 4 .
+U4V basis 8 29 11 8 0 40 8 12800 0 .
+U4V structure 8 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 8 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 8 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 8 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 8 8 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 8 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 8 3 -1 1 0 0 0 0 0 0 0 0 0 0 .
+U4V line 8 5 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 8 9 -1 2 2 -5 3 3 3 3 0 0 0 0 .
+U4V line 8 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 8 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 8 10 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 8 18 1 -2 -2 5 0 0 0 0 3 3 3 3 .
+U4V line 8 12 0 1 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 8 20 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 8 24 1 -1 0 0 0 0 0 0 0 0 0 0 .
+U4V gauge 8 64 192 192 192 384 384 .
+U4V pairs 8 14409 96 .
+U4V pairs 8 17993 96 .
+U4V pairs 8 18433 96 .
+U4V pairs 8 18504 96 .
+U4V witness 8 170 225 1 0 0 4 4 .
+U4V basis 9 77 43 24 0 40 8 12800 0 .
+U4V structure 9 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 9 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 9 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 9 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 9 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 9 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 9 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 9 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 9 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 9 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 9 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 9 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 9 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 9 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 9 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 9 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 9 64 192 192 192 384 384 .
+U4V pairs 9 14409 96 .
+U4V pairs 9 17993 96 .
+U4V pairs 9 18433 96 .
+U4V pairs 9 18504 96 .
+U4V witness 9 163 6 1 0 0 4 4 .
+U4V basis 10 77 43 24 0 40 8 12800 0 .
+U4V structure 10 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 10 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 10 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 10 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 10 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 10 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 10 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 10 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 10 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 10 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 10 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 10 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 10 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 10 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 10 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 10 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 10 64 192 192 192 384 384 .
+U4V pairs 10 14409 96 .
+U4V pairs 10 17993 96 .
+U4V pairs 10 18433 96 .
+U4V pairs 10 18504 96 .
+U4V witness 10 163 21 1 0 0 4 4 .
+U4V basis 11 78 43 24 0 40 8 12800 0 .
+U4V structure 11 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 11 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 11 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 11 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 11 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 11 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 11 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 11 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 11 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 11 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 11 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 11 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 11 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 11 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 11 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 11 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 11 64 192 192 192 384 384 .
+U4V pairs 11 14409 96 .
+U4V pairs 11 17993 96 .
+U4V pairs 11 18433 96 .
+U4V pairs 11 18504 96 .
+U4V witness 11 170 232 1 0 0 4 4 .
+U4V basis 12 78 43 24 0 40 8 12800 0 .
+U4V structure 12 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 12 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 12 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 12 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 12 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 12 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 12 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 12 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 12 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 12 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 12 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 12 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 12 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 12 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 12 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 12 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 12 64 192 192 192 384 384 .
+U4V pairs 12 14409 96 .
+U4V pairs 12 17993 96 .
+U4V pairs 12 18433 96 .
+U4V pairs 12 18504 96 .
+U4V witness 12 170 225 1 0 0 4 4 .
+U4V basis 14 82 45 24 2 22 10 8000 384 .
+U4V structure 14 1 0 11520 2 0 21120 3 0 5760 3 3 11520 4 3 9600 5 3 1920 6 12 2880 7 12 960 10 30 192 11 30 64 .
+U4V line 14 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 14 2 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 14 4 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 14 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 14 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 14 3 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 14 5 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 14 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 14 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 14 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 14 10 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 14 18 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 14 12 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 14 20 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 14 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 14 64 192 192 576 0 552 .
+U4V pairs 14 14336 192 .
+U4V pairs 14 18432 384 .
+U4V witness 14 162 128 0 0 0 4 4 .
+U4V basis 15 84 46 24 1 40 8 12800 0 .
+U4V structure 15 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 15 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 15 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 15 4 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 15 8 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 15 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 15 3 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 15 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 15 9 -1 2 -1 -2 0 0 0 0 3 3 3 3 .
+U4V line 15 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 15 6 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 15 10 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 15 18 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 15 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 15 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 15 24 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V gauge 15 64 192 192 192 384 384 .
+U4V pairs 15 13824 384 .
+U4V witness 15 163 6 0 0 0 3 3 .
+U4V basis 16 84 46 24 1 40 8 12800 0 .
+U4V structure 16 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 16 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 16 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 16 4 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 16 8 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 16 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 16 3 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 16 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 16 9 -1 2 -1 -2 0 0 0 0 3 3 3 3 .
+U4V line 16 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 16 6 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 16 10 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 16 18 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 16 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 16 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 16 24 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V gauge 16 64 192 192 192 384 384 .
+U4V pairs 16 13824 384 .
+U4V witness 16 163 21 0 0 0 3 3 .
+U4V basis 17 85 46 24 1 40 8 12800 0 .
+U4V structure 17 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 17 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 17 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 17 4 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 17 8 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 17 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 17 3 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 17 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 17 9 -1 2 -1 -2 0 0 0 0 3 3 3 3 .
+U4V line 17 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 17 6 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 17 10 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 17 18 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 17 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 17 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 17 24 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V gauge 17 64 192 192 192 384 384 .
+U4V pairs 17 13824 384 .
+U4V witness 17 170 232 0 0 0 3 3 .
+U4V basis 18 85 46 24 1 40 8 12800 0 .
+U4V structure 18 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 18 1 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 18 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 18 4 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 18 8 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 18 16 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 18 3 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 18 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 18 9 -1 2 -1 -2 0 0 0 0 3 3 3 3 .
+U4V line 18 17 0 -1 2 1 0 0 0 0 0 0 0 0 .
+U4V line 18 6 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 18 10 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 18 18 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 18 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 18 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 18 24 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V gauge 18 64 192 192 192 384 384 .
+U4V pairs 18 13824 384 .
+U4V witness 18 170 225 0 0 0 3 3 .
+U4V basis 19 98 58 24 0 40 8 12800 0 .
+U4V structure 19 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 19 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 19 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 19 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 19 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 19 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 19 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 19 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 19 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 19 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 19 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 19 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 19 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 19 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 19 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 19 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 19 64 192 192 192 384 384 .
+U4V pairs 19 14409 96 .
+U4V pairs 19 17993 96 .
+U4V pairs 19 18433 96 .
+U4V pairs 19 18504 96 .
+U4V witness 19 163 6 1 0 0 4 4 .
+U4V basis 20 98 58 24 0 40 8 12800 0 .
+U4V structure 20 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 20 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 20 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 20 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 20 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 20 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 20 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 20 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 20 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 20 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 20 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 20 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 20 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 20 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 20 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 20 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 20 64 192 192 192 384 384 .
+U4V pairs 20 14409 96 .
+U4V pairs 20 17993 96 .
+U4V pairs 20 18433 96 .
+U4V pairs 20 18504 96 .
+U4V witness 20 163 21 1 0 0 4 4 .
+U4V basis 21 99 58 24 0 40 8 12800 0 .
+U4V structure 21 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 21 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 21 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 21 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 21 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 21 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 21 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 21 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 21 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 21 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 21 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 21 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 21 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 21 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 21 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 21 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 21 64 192 192 192 384 384 .
+U4V pairs 21 14409 96 .
+U4V pairs 21 17993 96 .
+U4V pairs 21 18433 96 .
+U4V pairs 21 18504 96 .
+U4V witness 21 170 232 1 0 0 4 4 .
+U4V basis 22 99 58 24 0 40 8 12800 0 .
+U4V structure 22 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 22 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 22 2 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 22 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 22 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 22 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 22 3 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 22 5 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 22 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 22 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 22 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 22 10 0 1 -4 1 3 3 3 3 0 0 0 0 .
+U4V line 22 18 1 -2 -1 4 0 0 0 0 0 0 0 0 .
+U4V line 22 12 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 22 20 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 22 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 22 64 192 192 192 384 384 .
+U4V pairs 22 14409 96 .
+U4V pairs 22 17993 96 .
+U4V pairs 22 18433 96 .
+U4V pairs 22 18504 96 .
+U4V witness 22 170 225 1 0 0 4 4 .
+U4V basis 24 103 60 24 2 22 10 8000 384 .
+U4V structure 24 1 0 11520 2 0 21120 3 0 5760 3 3 11520 4 3 9600 5 3 1920 6 12 2880 7 12 960 10 30 192 11 30 64 .
+U4V line 24 1 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 24 2 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 24 4 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 24 8 0 1 -2 -1 0 0 0 0 0 0 0 0 .
+U4V line 24 16 1 -2 1 2 3 3 3 3 0 0 0 0 .
+U4V line 24 3 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 24 5 -1 1 2 -2 0 0 0 0 0 0 0 0 .
+U4V line 24 9 -1 2 1 -4 0 0 0 0 0 0 0 0 .
+U4V line 24 17 0 -1 4 -1 0 0 0 0 3 3 3 3 .
+U4V line 24 6 0 0 -2 2 0 1 1 1 0 1 1 1 .
+U4V line 24 10 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 24 18 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 24 12 0 1 -3 0 1 1 1 1 0 0 0 0 .
+U4V line 24 20 1 -2 0 3 2 2 2 2 0 0 0 0 .
+U4V line 24 24 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V gauge 24 64 192 192 576 0 552 .
+U4V pairs 24 14336 192 .
+U4V pairs 24 18432 384 .
+U4V witness 24 162 128 0 0 0 4 4 .
+U4V basis 26 136 92 27 0 40 8 12800 0 .
+U4V structure 26 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 26 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 26 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 26 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 26 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 26 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 26 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 26 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 26 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 26 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 26 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 26 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 26 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 26 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 26 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 26 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 26 64 192 192 192 384 384 .
+U4V pairs 26 14409 96 .
+U4V pairs 26 17993 96 .
+U4V pairs 26 18433 96 .
+U4V pairs 26 18504 96 .
+U4V witness 26 133 224 1 0 0 4 4 .
+U4V basis 27 136 92 27 0 40 8 12800 0 .
+U4V structure 27 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 27 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 27 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 27 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 27 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 27 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 27 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 27 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 27 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 27 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 27 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 27 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 27 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 27 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 27 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 27 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 27 64 192 192 192 384 384 .
+U4V pairs 27 14409 96 .
+U4V pairs 27 17993 96 .
+U4V pairs 27 18433 96 .
+U4V pairs 27 18504 96 .
+U4V witness 27 133 212 1 0 0 4 4 .
+U4V basis 28 137 92 27 0 40 8 12800 0 .
+U4V structure 28 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 28 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 28 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 28 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 28 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 28 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 28 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 28 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 28 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 28 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 28 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 28 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 28 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 28 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 28 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 28 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 28 64 192 192 192 384 384 .
+U4V pairs 28 14409 96 .
+U4V pairs 28 17993 96 .
+U4V pairs 28 18433 96 .
+U4V pairs 28 18504 96 .
+U4V witness 28 140 20 1 0 0 4 4 .
+U4V basis 29 137 92 27 0 40 8 12800 0 .
+U4V structure 29 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 29 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 29 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 29 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 29 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 29 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 29 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 29 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 29 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 29 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 29 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 29 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 29 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 29 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 29 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 29 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 29 64 192 192 192 384 384 .
+U4V pairs 29 14409 96 .
+U4V pairs 29 17993 96 .
+U4V pairs 29 18433 96 .
+U4V pairs 29 18504 96 .
+U4V witness 29 140 24 1 0 0 4 4 .
+U4V basis 31 141 94 27 2 22 10 8000 384 .
+U4V structure 31 1 0 11520 2 0 21120 3 0 5760 3 3 11520 4 3 9600 5 3 1920 6 12 2880 7 12 960 10 30 192 11 30 64 .
+U4V line 31 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 31 2 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 31 4 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 31 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 31 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 31 3 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 31 5 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 31 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 31 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 31 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 31 10 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 31 18 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 31 12 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 31 20 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 31 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 31 64 192 192 576 0 552 .
+U4V pairs 31 14336 192 .
+U4V pairs 31 18432 384 .
+U4V witness 31 237 121 0 0 0 4 4 .
+U4V basis 32 143 95 27 1 40 8 12800 0 .
+U4V structure 32 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 32 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 32 2 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 32 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 32 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 32 16 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 32 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 32 5 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 32 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 32 17 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 32 6 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 32 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 32 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 32 12 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 32 20 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 32 24 2 -1 -2 -1 0 0 0 0 3 3 3 3 .
+U4V gauge 32 64 192 192 192 384 384 .
+U4V pairs 32 13824 384 .
+U4V witness 32 163 5 0 0 0 3 3 .
+U4V basis 33 143 95 27 1 40 8 12800 0 .
+U4V structure 33 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 33 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 33 2 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 33 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 33 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 33 16 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 33 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 33 5 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 33 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 33 17 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 33 6 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 33 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 33 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 33 12 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 33 20 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 33 24 2 -1 -2 -1 0 0 0 0 3 3 3 3 .
+U4V gauge 33 64 192 192 192 384 384 .
+U4V pairs 33 13824 384 .
+U4V witness 33 163 20 0 0 0 3 3 .
+U4V basis 34 144 95 27 1 40 8 12800 0 .
+U4V structure 34 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 34 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 34 2 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 34 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 34 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 34 16 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 34 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 34 5 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 34 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 34 17 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 34 6 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 34 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 34 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 34 12 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 34 20 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 34 24 2 -1 -2 -1 0 0 0 0 3 3 3 3 .
+U4V gauge 34 64 192 192 192 384 384 .
+U4V pairs 34 13824 384 .
+U4V witness 34 170 231 0 0 0 3 3 .
+U4V basis 35 144 95 27 1 40 8 12800 0 .
+U4V structure 35 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 35 1 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 35 2 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 35 4 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 35 8 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 35 16 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 35 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 35 5 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 35 9 -1 0 1 2 0 0 0 0 0 0 0 0 .
+U4V line 35 17 -1 1 3 -3 0 0 0 0 0 0 0 0 .
+U4V line 35 6 0 0 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 35 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 35 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 35 12 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 35 20 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 35 24 2 -1 -2 -1 0 0 0 0 3 3 3 3 .
+U4V gauge 35 64 192 192 192 384 384 .
+U4V pairs 35 13824 384 .
+U4V witness 35 170 224 0 0 0 3 3 .
+U4V basis 36 157 107 27 0 40 8 12800 0 .
+U4V structure 36 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 36 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 36 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 36 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 36 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 36 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 36 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 36 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 36 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 36 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 36 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 36 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 36 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 36 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 36 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 36 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 36 64 192 192 192 384 384 .
+U4V pairs 36 14409 96 .
+U4V pairs 36 17993 96 .
+U4V pairs 36 18433 96 .
+U4V pairs 36 18504 96 .
+U4V witness 36 133 224 1 0 0 4 4 .
+U4V basis 37 157 107 27 0 40 8 12800 0 .
+U4V structure 37 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 37 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 37 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 37 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 37 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 37 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 37 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 37 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 37 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 37 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 37 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 37 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 37 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 37 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 37 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 37 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 37 64 192 192 192 384 384 .
+U4V pairs 37 14409 96 .
+U4V pairs 37 17993 96 .
+U4V pairs 37 18433 96 .
+U4V pairs 37 18504 96 .
+U4V witness 37 133 212 1 0 0 4 4 .
+U4V basis 38 158 107 27 0 40 8 12800 0 .
+U4V structure 38 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 38 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 38 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 38 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 38 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 38 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 38 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 38 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 38 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 38 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 38 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 38 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 38 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 38 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 38 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 38 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 38 64 192 192 192 384 384 .
+U4V pairs 38 14409 96 .
+U4V pairs 38 17993 96 .
+U4V pairs 38 18433 96 .
+U4V pairs 38 18504 96 .
+U4V witness 38 140 20 1 0 0 4 4 .
+U4V basis 39 158 107 27 0 40 8 12800 0 .
+U4V structure 39 2 0 3840 4 0 5760 4 3 30720 6 12 19200 8 12 1920 10 30 3072 12 48 960 20 120 64 .
+U4V line 39 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 39 2 0 0 0 0 0 0 0 0 0 0 0 0 .
+U4V line 39 4 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 39 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 39 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 39 3 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 39 5 -2 1 4 -1 0 0 0 0 0 0 0 0 .
+U4V line 39 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 39 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 39 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 39 10 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 39 18 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 39 12 1 -1 -1 1 0 0 0 0 0 0 0 0 .
+U4V line 39 20 1 0 1 -4 3 3 3 3 0 0 0 0 .
+U4V line 39 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 39 64 192 192 192 384 384 .
+U4V pairs 39 14409 96 .
+U4V pairs 39 17993 96 .
+U4V pairs 39 18433 96 .
+U4V pairs 39 18504 96 .
+U4V witness 39 140 24 1 0 0 4 4 .
+U4V basis 41 162 109 27 2 22 10 8000 384 .
+U4V structure 41 1 0 11520 2 0 21120 3 0 5760 3 3 11520 4 3 9600 5 3 1920 6 12 2880 7 12 960 10 30 192 11 30 64 .
+U4V line 41 1 -2 1 2 1 3 3 3 3 0 0 0 0 .
+U4V line 41 2 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 41 4 0 0 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 41 8 1 -1 -3 3 0 0 0 0 0 0 0 0 .
+U4V line 41 16 1 0 -1 -2 0 0 0 0 0 0 0 0 .
+U4V line 41 3 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 41 5 -2 1 3 0 2 2 2 2 0 0 0 0 .
+U4V line 41 9 -1 0 -1 4 0 0 0 0 3 3 3 3 .
+U4V line 41 17 -1 1 1 -1 0 0 0 0 0 0 0 0 .
+U4V line 41 6 0 0 2 -2 0 1 1 1 0 1 1 1 .
+U4V line 41 10 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 41 18 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 41 12 1 -1 -2 2 0 0 0 0 0 0 0 0 .
+U4V line 41 20 1 0 0 -3 1 1 1 1 0 0 0 0 .
+U4V line 41 24 2 -1 -4 1 0 0 0 0 0 0 0 0 .
+U4V gauge 41 64 192 192 576 0 552 .
+U4V pairs 41 14336 192 .
+U4V pairs 41 18432 384 .
+U4V witness 41 237 121 0 0 0 4 4 .
+U4V fail 0
+Research ended DONE: exit 0 after 0 s; 798 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 284 pages at the end, 0 of them the display's, 0 both writable and executable; 290 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

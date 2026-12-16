@@ -56,3 +56,9 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U4S and U4W
 
 **Stipulated deformations and comparisons.** At the common classical slopes, retain the other three lines, fix the quotient action, impose the first-coordinate involution and allow all cyclic extensions in the three-line block. [U4S](Cycle.md) constructs stable acyclic bundles but retains color pairs. Fixed-geometry local completeness concerns only the indicated block and neighborhood. [U4W](reviews/U4W/report.md) instead tests ordinary Wilson breaking on the six pure $A_4$ entries of the classical comparison. It finds no minimal charged spectrum. No corrected vacuum is inferred.
+
+### U4T and U4V
+
+**Stipulated joint deformations for disproof.** Keep the marked quotient, vary all its complex-structure parameters, and allow all nearby holomorphic structures on the indicated bundle. [U4T](JointCycle.md) finds stable three-line points that retain thirteen of twenty base directions. [The full six-line test](ColorBlock.md) shows that at least one excess color pair survives in their neighborhoods for 256 marked twists. The neighborhood is taken about a nonsplit point. No assertion covers all deformations of the original split point.
+
+**Stipulated split comparison.** In [U4V](reviews/U4V/report.md) retain the other twelve enhanced placements of U4R, allowing compensating changes to the internal lifts while keeping the canonical generator fixed. All twelve allow the target semisimple factors. All have an unwanted Abelian direction under the specified axion couplings and extra charged matter. These placements already fail U4K.

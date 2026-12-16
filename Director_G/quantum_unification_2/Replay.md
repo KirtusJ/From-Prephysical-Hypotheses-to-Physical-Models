@@ -131,4 +131,13 @@ python -IBO -X utf8 checks/u4s.py
 python -IBO -X utf8 reviews/U4W/verify.py
 ```
 
-Formal module `CyclicExtension` has log `lean/U4S.json`. Guest names are `U4S_Cycle` and `U4W_Wilson`. U4S record 0 gives line ordinal in order $A,B,C,L_1L_6,L_4L_6,L_5L_6$, Koszul shift, character and the two ambient involution multiplicities. Record 1 gives arrow characters $A,B$, ambient and boundary support counts and the signed minor of `5 of [Cycle](Cycle.md). Record 2 gives each row of that matrix. Record 3 gives a free column and the six leading entries of the solution with that free entry set to the determinant and the other free entries zero. Record 4 checks the corner minor for the tensor with line six. Indices start at zero. [U4W](reviews/U4W/report.md) uses the U4R tables.
+Formal module `CyclicExtension` has log `lean/U4S.json`. Guest names are `U4S_Cycle` and `U4W_Wilson`. U4S record 0 gives line ordinal in order $A,B,C,L_1L_6,L_4L_6,L_5L_6$, Koszul shift, character and the two ambient involution multiplicities. Record 1 gives arrow characters $A,B$, ambient and boundary support counts and the signed minor in §5 of [Cycle](Cycle.md). Record 2 gives each row of that matrix. Record 3 gives a free column and the six leading entries of the solution with that free entry set to the determinant and the other free entries zero. Record 4 checks the corner minor for the tensor with line six. Indices start at zero. [U4W](reviews/U4W/report.md) uses the U4R tables.
+
+## U4T and U4V
+
+```sh
+python -IBO -X utf8 checks/u4t.py
+python -IBO -X utf8 reviews/U4V/verify.py
+```
+
+Formal module `JointCycle` has receipt `lean/U4T.json`. Guest names are `U4T_Joint` and `U4V_Enhanced`. For U4T, record 1 gives the deck character, source dimension, target dimension and rank of multiplication for $4-6$. Record 0 gives the two arrow characters, $d,\delta$ and six solved coefficients in [Joint deformations](JointCycle.md). Records 2, 3 and 6 give those two characters, the character of the source before mixing, the matrix in row order, its rank and the determinant on the first pivot columns when of full row rank, or zero. For line 2 the third character is $\chi_4+\chi_2$, for line 3 it is $\chi_1+\chi_3$, and for line 6 it is $\chi_5+\chi_6$. Scalars are residues modulo 1009. See [the six-line argument](ColorBlock.md) for the rational calculation. [U4V](reviews/U4V/report.md) uses the U4R tables.

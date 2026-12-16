@@ -19,6 +19,7 @@ modules={
 'ChargeBound':'first_atoms merge covers solutions hidden_bound line_min second_min third_min quark_bound weak_line joint_choices joint_bound quarks_attained joint_attained second_joint negative_atom',
 'GaugeLattice':'bridge_pair membership simple square levels gap canonical surviving',
 'CyclicExtension':'parity kernel_size critical obstruction_degree even_index minimal_index',
+'JointCycle':'wtA wtB wtC transverse absorb onto exact_sum residual_pair sharp_arithmetic',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
