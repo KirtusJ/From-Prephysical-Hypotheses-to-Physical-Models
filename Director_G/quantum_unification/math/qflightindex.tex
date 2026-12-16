@@ -1,0 +1,22 @@
+\section{An upper bound independent of pulse duration}\label{sec:index}
+
+A central null ray need not be a first arrival in the presence of focusing~\cite{caustics}. The requirement that it be first even locally bounds the fluence of the pulse.
+
+\begin{theorem}\label{thm:clock}
+Write $\gamma=\sqrt{8\pi G_{\rm N}}$, $A=\sup |t|$. Suppose the central metric reference admits no earlier causal arrival at the receiver by a path in a tube about the ray. For $\lambda>0$ the central delay satisfies
+\[
+ \int t^2\,\dd u\le\frac{\pi A}{\gamma},\qquad
+ \Delta\tau\le \frac{4\sqrt2\,\pi\lambda A}{\gamma}.
+\]
+The same upper bound holds for the difference of first arrivals when the reference is first and both paths are compared in the same tube.
+\end{theorem}
+
+\begin{proof}
+A path with transverse coordinate $X(u)$ has $2v'\le-|X'|^2-K(u,X)$ for the reference, with equality on null paths. Near the axis $K=-\gamma^2 t^2|X|^2+O(|X|^4)$. Any test $X=\eps f e_1$ with zero endpoints that makes the quadratic integral negative yields a larger final $v$ than the central ray. The receiver event is then within chronological reach. Equivalently one can take $f$ with compact interior support and intersect the receiver in the flat final interval. Thus on the interval of length $L=u_0-u_e$,
+\begin{equation}
+ \int\gamma^2 t^2 f^2\,\dd u\le\int(f')^2\,\dd u,\qquad f\in H^1_0 .
+ \label{eq:index}
+\end{equation}
+Density justifies the Sobolev class. Suppose $q=\gamma A>0$. For $qL\le\pi$ the fluence bound is immediate. Otherwise use $f=\sin(qd)$ up to distance $d=\pi/(2q)$ from either endpoint and $f=1$ between. Each of $\int(f')^2$ and $q^2\int(1-f^2)$ equals $\pi q/2$. Add the two estimates to obtain $\int\gamma^2 t^2\le\pi q$. Equation~\eqref{eq:delay} concludes the proof. A competing earlier gauge signal can only decrease the delay.
+\end{proof}
+\clearpage

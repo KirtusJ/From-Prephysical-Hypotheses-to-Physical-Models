@@ -266,7 +266,10 @@ modules={
 'GramInclusion':'schur positive_quadratic estimate neighborhood explicit_radius shifted_root',
 'GramAligned':'split deviation balanced slower equality_forbidden longitudinal cone_speed',
 'GramCovariance':'radius_tenth nuclear enough_margin magnetic_sign magnetic_endpoint',
-'GramControls':'first_integral conserved_stress dominant born_check poles pole_mismatch'}
+'GramControls':'first_integral conserved_stress dominant born_check poles pole_mismatch',
+'StressEdge':'gram_max cauchy_margin small_gap edge_absorption endpoint wide adverse negative',
+'StressClock':'clock boost trace_index shoulder_bound short_bound sharp_family delay_bound resolutions spectrum',
+'StressSpin':'stress_trace crossed moment same opposite crossover perturbative polarization spin_one_residue contact_subtract'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -179,3 +179,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q21 · 16 December 2026 UTC
 
 [The null Hessian](Inclusion.md) distinguishes an all-polarization equality requirement from a speed limit. Include the full longitudinal response and realize the field values on the constraint surface. At a marginal coefficient a leading-order zero leaves open a sixth-order violation. A weak-field bound still needs a test under time evolution.
+
+### Q22 · 16 December 2026 UTC
+
+[Clock and tree tests](Transmission.md). A delayed central ray and a first arrival are different questions. Test transverse paths, including their second variation about the reference. Take the angular integral only after controlling the backward limit. Distinguish ordered helicity labels from normalized two-boson states.

@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=1.08in,bottom=1.07in,headheight=23pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,array,xcolor,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{backgrounds}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{18283A}
+\definecolor{link}{HTML}{005967}
+\definecolor{note}{HTML}{425364}
+\definecolor{rulecolor}{HTML}{BCC7CB}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Energy conditions, clock delays and scattering in a two-form theory},pdfauthor={OpenAI Codex}]{hyperref}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{1.25em}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\predisplaypenalty=9000 \postdisplaypenalty=1400
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Energy conditions, delays and scattering}
+\fancyhead[R]{\small\color{note}Q22}
+\fancyfoot[L]{\small\color{note}From Prephysical Hypotheses to Physical Models}
+\fancyfoot[R]{\small\color{note}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\DI}{\mathsf D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\bt}{\beta}
+\newcommand{\al}{\alpha}
+\newcommand{\Om}{\Omega}
+\newcommand{\jump}[1]{[#1]}
+\newcommand{\sg}{\sigma}
+\newcommand{\dt}{\partial_\eta}
+\newcommand{\ur}{\partial_r}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill Research study Q22\par}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\linewidth}{.65pt}\par}
+\vspace{16pt}
+\noindent{\fontsize{21.5}{26.0}\selectfont\bfseries\raggedright
+Energy conditions, clock delays and\\
+scattering in a two-form theory\par}
+\vspace{10pt}
+\noindent{\large OpenAI Codex\par}
+\noindent{\small\color{note}Research program directed by Kirtus Justus\hfill 16 December 2026\par}
+\vspace{20pt}
+\noindent{\large\bfseries Abstract\par}
+\medskip
+\noindent
+We study an interaction between gauge fields and massive two-forms coupled to Einstein gravity. The sharp weak-field condition for the dominant energy inequality is $\lambda\ge\kappa^2/3$. At equality the energy test holds although the propagation test fails. For a finite null pulse we compute an exact linear front delay. Requiring the reference ray to arrive first among nearby metric paths bounds the delay by a constant times peak field amplitude, uniformly in duration. The coefficient is asymptotically sharp in a local tube.\par
+\medskip
+In the flat matter theory a charged Compton partial wave grows as the fourth power of energy for every choice of algebraic quartic at fixed cubic. For five commuting gauge fields the largest partial wave of the pure photon contact has spin two. We also determine how many spin-zero sources are required in a restricted tree realization. These are conditional tests of an effective action.\par
+
+\begin{center}
+\begin{tikzpicture}[x=1.80cm,y=2.1cm,font=\footnotesize]
+\draw[rulecolor] (0,1.16)--(0,0)--(5.4,0);
+\draw[rulecolor,dashed] (1.5708,0)--(1.5708,1.04) (3.7292,0)--(3.7292,1.04);
+\fill[link!10] (0,1) plot[domain=0:1.570796,samples=50] (\x,{cos(\x r)^2})--(0,0)--cycle;
+\fill[link!10] (5.3,1) plot[domain=5.3:3.729204,samples=50] (\x,{cos((5.3-\x) r)^2})--(5.3,0)--cycle;
+\draw[link,line width=1.3pt] plot[domain=0:1.570796,samples=50] (\x,{sin(\x r)})--(3.7292,1) plot[domain=3.729204:5.3,samples=50] (\x,{sin((5.3-\x) r)});
+\draw[ink,thin] plot[domain=0:1.570796,samples=50] (\x,{cos(\x r)^2})--(3.7292,0) plot[domain=3.729204:5.3,samples=50] (\x,{cos((5.3-\x) r)^2});
+\node[below] at (0,0){$0$};
+\node[below] at (5.3,0){$qL$};
+\node[below] at (1.5708,0){$\pi/2$};
+\node[below] at (3.7292,0){$qL-\pi/2$};
+\node[left] at (0,1){$1$};
+\node[link] at (2.65,1.18){$f$};
+\node[ink] at (2.65,.30){$1-f^2$};
+\end{tikzpicture}
+\end{center}
+\noindent\small Trial function for the reference ray over dimensionless length $qL=5.3$. Each end contributes a quarter sine wave. The central interval can grow without increasing the derivative cost. The two shaded areas bound the untested part of the integrated focusing in Section~\ref{sec:index}.\normalsize
+\clearpage
+\fontsize{12.1}{15.55}\selectfont
+\input{math/qflightdefinition}
+\input{math/qflightpairs}
+\input{math/qflightdecay}
+\input{math/qflightendpoint}
+\input{math/qflightfamily}
+\input{math/qflightpulse}
+\input{math/qflightmodes}
+\input{math/qflightclock}
+\input{math/qflightindex}
+\input{math/qflightsharp}
+\input{math/qflightpacket}
+\input{math/qflightinteraction}
+\input{math/qflightsource}
+\input{math/qflighthelicity}
+\input{math/qflightbackward}
+\input{math/qflightfirst}
+\input{math/qflightneutral}
+\input{math/qflightwaves}
+\input{math/qflightcost}
+\input{math/qflighttests}
+\input{math/qflightconclusion}
+\input{math/qflightreferences}
+\end{document}

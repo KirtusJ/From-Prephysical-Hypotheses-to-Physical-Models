@@ -230,3 +230,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q21 · Ordered quartic · 16 December 2026 UTC
 
 [Keep the field content and change the full quartic](Inclusion.md). Exact metric propagation of every polarization is excluded throughout the stated analytic class. A strict coefficient range gives local causal inclusion for the ordered polynomial, which fails after sufficient magnetic contraction. A compact broken gauge model requires changing the cubic. The weak-field statement survives the failure of global extrapolation.
+
+### Q22 · Energy, arrival and finite-energy scope · 16 December 2026 UTC
+
+[Ordered quartic](Transmission.md). Keep the dominant energy threshold with equality. Weak causal inclusion excludes equality. The charged tree failure persists for all algebraic quartics at fixed cubic. Examine a different cubic under explicit new stipulations. No inferred quantum gravity scale.

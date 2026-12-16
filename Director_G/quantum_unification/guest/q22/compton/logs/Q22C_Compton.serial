@@ -1,0 +1,373 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (22440 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x296c000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 268 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 39 timer periods; the timer took the processor back 39 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 53 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (22440 bytes, SHA-256 2209b56417ec63bae247347f76f864737ed06ce27b0e2fd3aef2f0825288519f)
+Q22C 2 0 0 250007 0 203126 0 749998 0 625021 0 583333 0 604169 0
+Q22C 2 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 2 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 2 0 3 250007 0 203126 0 749998 0 625021 0 583333 0 604169 0
+Q22C 2 0 4 750004 0 62501 0 749998 0 625021 0 83334 0 729170 0
+Q22C 2 1 0 5 0 393956 0 944999 0 696271 0 666667 0 660291 0
+Q22C 2 1 1 812503 0 895003 0 292500 0 0 0 62500 0 719041 0
+Q22C 2 1 2 812503 0 895003 0 292500 0 0 0 62500 0 719041 0
+Q22C 2 1 3 812508 0 288956 0 237496 0 696271 0 729167 0 379329 0
+Q22C 2 1 4 200002 0 484329 0 944999 0 696271 0 666669 0 245867 0
+Q22C 2 2 0 750006 0 840003 0 479998 0 760021 0 750001 0 495002 0
+Q22C 2 2 1 750003 0 870003 0 380000 0 0 0 750002 0 520002 0
+Q22C 2 2 2 750003 0 870003 0 380000 0 0 0 750002 0 520002 0
+Q22C 2 2 3 500006 0 710003 0 859998 0 760021 0 500000 0 15001 0
+Q22C 2 2 4 650003 0 845003 0 479998 0 760021 0 250001 0 445002 0
+Q22C 2 3 0 0 0 163282 0 124998 0 906271 0 0 0 243751 0
+Q22C 2 3 1 687503 0 875003 0 437500 0 0 0 437501 0 212501 0
+Q22C 2 3 2 687503 0 875003 0 437500 0 0 0 437501 0 212501 0
+Q22C 2 3 3 687503 0 38282 0 562498 0 906271 0 437501 0 456252 0
+Q22C 2 3 4 0 0 956253 0 124998 0 906271 0 0 0 256251 0
+Q22C 2 4 0 249997 0 921069 0 830001 0 985021 0 250002 0 625149 0
+Q22C 2 4 1 750003 0 930003 0 320000 0 0 0 750002 0 962356 0
+Q22C 2 4 2 750003 0 930003 0 320000 0 0 0 750002 0 962356 0
+Q22C 2 4 3 1000000 0 851069 0 149998 0 985021 0 1 0 587502 0
+Q22C 2 4 4 350000 0 650149 0 830001 0 985021 0 750002 0 697208 0
+Q22C 2 5 0 999998 0 170748 0 745001 0 996271 0 333336 0 255958 0
+Q22C 2 5 1 812503 0 955003 0 232500 0 0 0 62500 0 803989 0
+Q22C 2 5 2 812503 0 955003 0 232500 0 0 0 62500 0 803989 0
+Q22C 2 5 3 812498 0 125748 0 977501 0 996271 0 395836 0 59944 0
+Q22C 2 5 4 800001 0 581522 0 745001 0 996271 0 333334 0 2241 0
+Q22C 2 6 0 749996 0 0 0 1000002 0 18 0 416670 0 0 0
+Q22C 2 6 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 2 6 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 2 6 3 749996 0 0 0 1000002 0 18 0 416670 0 0 0
+Q22C 2 6 4 249999 0 0 0 1000002 0 18 0 916669 0 0 0
+Q22C 2 7 0 750006 0 840003 0 479998 0 760021 0 750001 0 495002 0
+Q22C 2 7 1 750003 0 870003 0 380000 0 0 0 750002 0 520002 0
+Q22C 2 7 2 750003 0 870003 0 380000 0 0 0 750002 0 520002 0
+Q22C 2 7 3 500006 0 710003 0 859998 0 760021 0 500000 0 15001 0
+Q22C 2 7 4 650003 0 845003 0 479998 0 760021 0 250001 0 445002 0
+Q22C 3 0 0 25 0 839509 0 777771 0 938404 0 374998 0 69445 0
+Q22C 3 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 3 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 3 0 3 25 0 839509 0 777771 0 938404 0 374998 0 69445 0
+Q22C 3 0 4 3 0 555558 0 777771 0 938404 0 375003 0 180557 0
+Q22C 3 1 0 20 0 510003 0 69992 0 240130 0 499999 0 823754 0
+Q22C 3 1 1 2 0 480003 0 519998 0 0 0 750002 0 805004 0
+Q22C 3 1 2 2 0 480003 0 519998 0 0 0 750002 0 805004 0
+Q22C 3 1 3 22 0 990006 0 589990 0 240130 0 249998 0 628755 0
+Q22C 3 1 4 200003 0 530003 0 69992 0 240130 0 500003 0 173752 0
+Q22C 3 2 0 15 0 612843 0 702217 0 720625 0 625000 0 598636 0
+Q22C 3 2 1 333337 0 213336 0 453330 0 0 0 333334 0 377439 0
+Q22C 3 2 2 333337 0 213336 0 453330 0 0 0 333334 0 377439 0
+Q22C 3 2 3 333352 0 826179 0 155544 0 720625 0 958334 0 976075 0
+Q22C 3 2 4 400003 0 318293 0 702217 0 720625 0 625003 0 456755 0
+Q22C 3 3 0 0 0 915436 0 638886 0 234697 0 0 0 515975 0
+Q22C 3 3 1 666672 0 666671 0 666663 0 0 0 916669 0 508337 0
+Q22C 3 3 2 666672 0 666671 0 666663 0 0 0 916669 0 508337 0
+Q22C 3 3 3 666672 0 582104 0 305546 0 234697 0 916669 0 24309 0
+Q22C 3 3 4 0 0 427780 0 638886 0 234697 0 0 0 421530 0
+Q22C 3 4 0 999988 0 768598 0 635555 0 357660 0 375003 0 617675 0
+Q22C 3 4 1 333337 0 653337 0 13329 0 0 0 333334 0 100182 0
+Q22C 3 4 2 333337 0 653337 0 13329 0 0 0 333334 0 100182 0
+Q22C 3 4 3 333322 0 421932 0 648884 0 357660 0 708337 0 717857 0
+Q22C 3 4 4 600000 0 344626 0 635555 0 357660 0 375000 0 99355 0
+Q22C 3 5 0 999983 0 316445 0 647778 0 89511 0 500004 0 538928 0
+Q22C 3 5 1 2 0 920004 0 79997 0 0 0 750002 0 488905 0
+Q22C 3 5 2 2 0 920004 0 79997 0 0 0 750002 0 488905 0
+Q22C 3 5 3 999985 0 236446 0 727775 0 89511 0 250003 0 27830 0
+Q22C 3 5 4 800000 0 548972 0 647778 0 89511 0 500000 0 43940 0
+Q22C 3 6 0 999978 0 0 0 1000002 0 128 0 625005 0 0 0
+Q22C 3 6 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 3 6 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 3 6 3 999978 0 0 0 1000002 0 128 0 625005 0 0 0
+Q22C 3 6 4 1000000 0 0 0 1000002 0 128 0 625000 0 0 0
+Q22C 3 7 0 20 0 510003 0 69992 0 240130 0 499999 0 823754 0
+Q22C 3 7 1 2 0 480003 0 519998 0 0 0 750002 0 805004 0
+Q22C 3 7 2 2 0 480003 0 519998 0 0 0 750002 0 805004 0
+Q22C 3 7 3 22 0 990006 0 589990 0 240130 0 249998 0 628755 0
+Q22C 3 7 4 200003 0 530003 0 69992 0 240130 0 500003 0 173752 0
+Q22C 9 0 0 1681 0 305290 0 86339 0 146471 0 337480 0 934108 0
+Q22C 9 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 9 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 9 0 3 1681 0 305290 0 86339 0 146471 0 337480 0 934108 0
+Q22C 9 0 4 21 0 728398 0 86339 0 146471 0 337521 0 390897 0
+Q22C 9 1 0 401346 0 829540 0 47705 0 951076 0 269984 0 337352 0
+Q22C 9 1 1 333389 0 600055 0 66559 0 0 0 783335 0 328387 0
+Q22C 9 1 2 333389 0 600055 0 66559 0 0 0 783335 0 328387 0
+Q22C 9 1 3 734735 0 429592 0 114264 0 951076 0 53316 0 665739 0
+Q22C 9 1 4 400018 0 545588 0 47705 0 951076 0 670018 0 878464 0
+Q22C 9 2 0 801011 0 346294 0 349072 0 618351 0 202488 0 894728 0
+Q22C 9 2 1 777853 0 711184 0 510969 0 0 0 377778 0 458372 0
+Q22C 9 2 2 777853 0 711184 0 510969 0 0 0 377778 0 458372 0
+Q22C 9 2 3 578861 0 57475 0 860041 0 618351 0 580266 0 353097 0
+Q22C 9 2 4 800015 0 159216 0 349072 0 618351 0 2512 0 100157 0
+Q22C 9 3 0 0 0 609616 0 293170 0 796220 0 0 0 160136 0
+Q22C 9 3 1 222314 0 555645 0 222044 0 0 0 972224 0 963843 0
+Q22C 9 3 2 222314 0 555645 0 222044 0 0 0 972224 0 963843 0
+Q22C 9 3 3 222314 0 165258 0 515214 0 796220 0 972224 0 123976 0
+Q22C 9 3 4 0 0 4460 0 293170 0 796220 0 0 0 175116 0
+Q22C 9 4 0 198992 0 613163 0 297268 0 738149 0 797515 0 258614 0
+Q22C 9 4 1 777853 0 177848 0 44302 0 0 0 377778 0 385164 0
+Q22C 9 4 2 777853 0 177848 0 44302 0 0 0 377778 0 385164 0
+Q22C 9 4 3 976845 0 791011 0 341570 0 738149 0 175290 0 643778 0
+Q22C 9 4 4 199988 0 621996 0 297268 0 738149 0 997491 0 391203 0
+Q22C 9 5 0 598657 0 138156 0 978636 0 444138 0 730019 0 520671 0
+Q22C 9 5 1 333389 0 66719 0 599895 0 0 0 783335 0 824643 0
+Q22C 9 5 2 333389 0 66719 0 599895 0 0 0 783335 0 824643 0
+Q22C 9 5 3 932046 0 204875 0 578528 0 444138 0 513351 0 345311 0
+Q22C 9 5 4 599985 0 685585 0 978636 0 444138 0 329985 0 886488 0
+Q22C 9 6 0 998322 0 0 0 1000002 0 12800 0 662523 0 0 0
+Q22C 9 6 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 9 6 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 9 6 3 998322 0 0 0 1000002 0 12800 0 662523 0 0 0
+Q22C 9 6 4 999982 0 0 0 1000002 0 12800 0 662482 0 0 0
+Q22C 9 7 0 1640 0 659004 0 27136 0 356051 0 499981 0 192240 0
+Q22C 9 7 1 20 0 820367 0 179616 0 0 0 750002 0 762440 0
+Q22C 9 7 2 20 0 820367 0 179616 0 0 0 750002 0 762440 0
+Q22C 9 7 3 1660 0 479368 0 206752 0 356051 0 249980 0 954680 0
+Q22C 9 7 4 731730 0 424024 0 27136 0 356051 0 500021 0 478826 0
+Q22C 17 0 0 21025 0 908074 0 269608 0 589629 0 149233 0 418170 0
+Q22C 17 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 17 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 17 0 3 21025 0 908074 0 269608 0 589629 0 149233 0 418170 0
+Q22C 17 0 4 73 0 432528 0 269608 0 589629 0 149378 0 283222 0
+Q22C 17 1 0 16820 0 960636 0 512648 0 439118 0 319387 0 684551 0
+Q22C 17 1 1 294487 0 167425 0 538091 0 0 0 544118 0 552650 0
+Q22C 17 1 2 294487 0 167425 0 538091 0 0 0 544118 0 552650 0
+Q22C 17 1 3 311307 0 128058 0 50736 0 439118 0 863505 0 237198 0
+Q22C 17 1 4 200059 0 919400 0 512648 0 439118 0 319503 0 74840 0
+Q22C 17 2 0 12615 0 586970 0 95686 0 357082 0 489541 0 218063 0
+Q22C 17 2 1 59315 0 238135 0 702553 0 0 0 58822 0 908563 0
+Q22C 17 2 2 59315 0 238135 0 702553 0 0 0 58822 0 908563 0
+Q22C 17 2 3 71930 0 825105 0 798239 0 357082 0 548363 0 126623 0
+Q22C 17 2 4 400045 0 711186 0 95686 0 357082 0 489628 0 847307 0
+Q22C 17 3 0 0 0 87201 0 884806 0 521824 0 0 0 10622 0
+Q22C 17 3 1 824146 0 353550 0 822310 0 0 0 573529 0 119318 0
+Q22C 17 3 2 824146 0 353550 0 822310 0 0 0 573529 0 119318 0
+Q22C 17 3 3 824146 0 440751 0 707113 0 521824 0 573529 0 129940 0
+Q22C 17 3 4 0 0 238748 0 884806 0 521824 0 0 0 144872 0
+Q22C 17 4 0 987388 0 587880 0 733923 0 302838 0 510462 0 323871 0
+Q22C 17 4 1 59315 0 327545 0 613143 0 0 0 58822 0 858970 0
+Q22C 17 4 2 59315 0 327545 0 613143 0 0 0 58822 0 858970 0
+Q22C 17 4 3 46700 0 915425 0 347063 0 302838 0 569284 0 182838 0
+Q22C 17 4 4 599958 0 866173 0 733923 0 302838 0 510375 0 321946 0
+Q22C 17 5 0 983183 0 162714 0 696962 0 700127 0 680616 0 823127 0
+Q22C 17 5 1 294487 0 256835 0 448681 0 0 0 544118 0 389672 0
+Q22C 17 5 2 294487 0 256835 0 448681 0 0 0 544118 0 389672 0
+Q22C 17 5 3 277667 0 419549 0 145640 0 700127 0 224731 0 212796 0
+Q22C 17 5 4 799944 0 462584 0 696962 0 700127 0 680500 0 228731 0
+Q22C 17 6 0 978978 0 0 0 1000002 0 165888 0 850770 0 0 0
+Q22C 17 6 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 17 6 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 17 6 3 978978 0 0 0 1000002 0 165888 0 850770 0 0 0
+Q22C 17 6 4 999930 0 0 0 1000002 0 165888 0 850625 0 0 0
+Q22C 17 7 0 20880 0 484389 0 406693 0 489363 0 499929 0 892322 0
+Q22C 17 7 1 72 0 129299 0 870632 0 0 0 750002 0 623266 0
+Q22C 17 7 2 72 0 129299 0 870632 0 0 0 750002 0 623266 0
+Q22C 17 7 3 20952 0 613688 0 277322 0 489363 0 249928 0 515585 0
+Q22C 17 7 4 524212 0 699990 0 406693 0 489363 0 500073 0 594045 0
+Q22C 64 0 0 446341 0 297874 0 647029 0 129919 0 899039 0 12720 0
+Q22C 64 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 64 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 64 0 3 446341 0 297874 0 647029 0 129919 0 899039 0 12720 0
+Q22C 64 0 4 751027 0 337221 0 647029 0 129919 0 401086 0 687161 0
+Q22C 64 1 0 757074 0 772372 0 552326 0 847447 0 319230 0 140957 0
+Q22C 64 1 1 545053 0 189182 0 265768 0 0 0 725388 0 902341 0
+Q22C 64 1 2 545053 0 189182 0 265768 0 0 0 725388 0 902341 0
+Q22C 64 1 3 302124 0 961554 0 818094 0 847447 0 44615 0 43295 0
+Q22C 64 1 4 400821 0 738083 0 552326 0 847447 0 720870 0 669012 0
+Q22C 64 2 0 67804 0 847804 0 797624 0 436811 0 739424 0 333100 0
+Q22C 64 2 1 393403 0 512138 0 94462 0 0 0 967184 0 619417 0
+Q22C 64 2 2 393403 0 512138 0 94462 0 0 0 967184 0 619417 0
+Q22C 64 2 3 461207 0 359939 0 892086 0 436811 0 706605 0 952517 0
+Q22C 64 2 4 50615 0 127947 0 797624 0 436811 0 40651 0 737139 0
+Q22C 64 3 0 0 0 883606 0 573515 0 435943 0 0 0 330315 0
+Q22C 64 3 1 241753 0 614777 0 143473 0 0 0 208977 0 358046 0
+Q22C 64 3 2 241753 0 614777 0 143473 0 0 0 208977 0 358046 0
+Q22C 64 3 3 241753 0 498380 0 716988 0 435943 0 208977 0 688361 0
+Q22C 64 3 4 0 0 190898 0 573515 0 435943 0 0 0 898131 0
+Q22C 64 4 0 932199 0 543715 0 409406 0 281629 0 260579 0 94957 0
+Q22C 64 4 1 393403 0 71504 0 535096 0 0 0 967184 0 630179 0
+Q22C 64 4 2 393403 0 71504 0 535096 0 0 0 967184 0 630179 0
+Q22C 64 4 3 325599 0 615219 0 944502 0 281629 0 227760 0 725136 0
+Q22C 64 4 4 949388 0 691474 0 409406 0 281629 0 959352 0 235057 0
+Q22C 64 5 0 242929 0 779988 0 34702 0 973872 0 680773 0 404757 0
+Q22C 64 5 1 545053 0 748551 0 706402 0 0 0 725388 0 472558 0
+Q22C 64 5 2 545053 0 748551 0 706402 0 0 0 725388 0 472558 0
+Q22C 64 5 3 787982 0 528536 0 741104 0 973872 0 406158 0 877315 0
+Q22C 64 5 4 599182 0 235615 0 34702 0 973872 0 279133 0 795868 0
+Q22C 64 6 0 553662 0 0 0 1000002 0 537951 0 100964 0 0 0
+Q22C 64 6 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 64 6 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 64 6 3 553662 0 0 0 1000002 0 537951 0 100964 0 0 0
+Q22C 64 6 4 248976 0 0 0 1000002 0 537951 0 598917 0 0 0
+Q22C 64 7 0 944294 0 373365 0 69437 0 182551 0 748978 0 704501 0
+Q22C 64 7 1 751026 0 67045 0 181932 0 0 0 750002 0 252120 0
+Q22C 64 7 2 751026 0 67045 0 181932 0 0 0 750002 0 252120 0
+Q22C 64 7 3 695317 0 440410 0 251369 0 182551 0 498977 0 956621 0
+Q22C 64 7 4 510728 0 857717 0 69437 0 182551 0 251024 0 935097 0
+Q22C 257 0 0 647355 0 582009 0 11530 0 927125 0 992862 0 10023 0
+Q22C 257 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 257 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 257 0 3 647355 0 582009 0 11530 0 927125 0 992862 0 10023 0
+Q22C 257 0 4 16513 0 980609 0 11530 0 927125 0 25884 0 971237 0
+Q22C 257 1 0 517884 0 128761 0 680379 0 844554 0 594289 0 948188 0
+Q22C 257 1 1 868424 0 878654 0 252928 0 0 0 845314 0 7905 0
+Q22C 257 1 2 868424 0 878654 0 252928 0 0 0 845314 0 7905 0
+Q22C 257 1 3 386305 0 7412 0 933307 0 844554 0 439600 0 956093 0
+Q22C 257 1 4 213211 0 915856 0 680379 0 844554 0 620709 0 434785 0
+Q22C 257 2 0 388413 0 380955 0 689226 0 507516 0 195716 0 656382 0
+Q22C 257 2 1 491230 0 506110 0 2663 0 0 0 793751 0 870450 0
+Q22C 257 2 2 491230 0 506110 0 2663 0 0 0 793751 0 870450 0
+Q22C 257 2 3 879643 0 887065 0 691889 0 507516 0 989467 0 526829 0
+Q22C 257 2 4 409909 0 276926 0 689226 0 507516 0 215531 0 116269 0
+Q22C 257 3 0 0 0 582612 0 755767 0 969609 0 0 0 489177 0
+Q22C 257 3 1 114036 0 137286 0 748681 0 0 0 742188 0 336486 0
+Q22C 257 3 2 114036 0 137286 0 748681 0 0 0 742188 0 336486 0
+Q22C 257 3 3 114036 0 719898 0 504445 0 969609 0 742188 0 825663 0
+Q22C 257 3 4 0 0 650971 0 755767 0 969609 0 0 0 346443 0
+Q22C 257 4 0 611590 0 992202 0 882308 0 141502 0 804287 0 153350 0
+Q22C 257 4 1 491230 0 513550 0 995226 0 0 0 793751 0 402098 0
+Q22C 257 4 2 491230 0 513550 0 995226 0 0 0 793751 0 402098 0
+Q22C 257 4 3 102817 0 505749 0 877531 0 141502 0 598035 0 555448 0
+Q22C 257 4 4 590094 0 807659 0 882308 0 141502 0 784472 0 887570 0
+Q22C 257 5 0 482119 0 126206 0 271153 0 23201 0 405714 0 962806 0
+Q22C 257 5 1 868424 0 886094 0 245488 0 0 0 845314 0 511783 0
+Q22C 257 5 2 868424 0 886094 0 245488 0 0 0 845314 0 511783 0
+Q22C 257 5 3 350540 0 12297 0 516641 0 23201 0 251025 0 474586 0
+Q22C 257 5 4 786792 0 905240 0 271153 0 23201 0 379294 0 442959 0
+Q22C 257 6 0 352648 0 0 0 1000002 0 650436 0 7141 0 0 0
+Q22C 257 6 1 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 257 6 2 0 0 0 0 0 0 0 0 0 0 0 0
+Q22C 257 6 3 352648 0 0 0 1000002 0 650436 0 7141 0 0 0
+Q22C 257 6 4 983490 0 0 0 1000002 0 650436 0 974119 0 0 0
+Q22C 257 7 0 614330 0 230 0 3762 0 572020 0 483489 0 219677 0
+Q22C 257 7 1 16512 0 851708 0 131783 0 0 0 750002 0 617540 0
+Q22C 257 7 2 16512 0 851708 0 131783 0 0 0 750002 0 617540 0
+Q22C 257 7 3 630842 0 851938 0 135545 0 572020 0 233488 0 837217 0
+Q22C 257 7 4 453183 0 869202 0 3762 0 572020 0 516513 0 96338 0
+Q22C fail 0
+Research ended DONE: exit 0 after 0 s; 482 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 261 pages at the end, 0 of them the display's, 0 both writable and executable; 267 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

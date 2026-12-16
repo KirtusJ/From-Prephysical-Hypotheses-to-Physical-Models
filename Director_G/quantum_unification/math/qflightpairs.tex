@@ -1,0 +1,32 @@
+\section{Stress on two different null directions}
+
+A symmetric stress satisfies the dominant energy condition if $T(k,l)\ge0$ on every pair of future causal vectors. This follows from duality of the Lorentz cone~\cite{rainich}. It suffices to test future null vectors by convexity. First normalize two different directions by $k\cdot l=-1$. Complete them to a null frame $(k,l,e_1,e_2)$ and denote the first two slots by $u,v$. Write the species arrays as
+\[
+ (x,a,c,b,d,y)=(V_{uv},V_{u1},V_{u2},V_{v1},V_{v2},V_{12}).
+\]
+With a consistent orientation and bilinear transpose,
+\[
+ q=x-\ii y,\quad z=a-\ii c,\quad w=b+\ii d,\qquad
+ S=-qq^t-zw^t-wz^t .
+\]
+Use Hermitian lengths $X=|x|$, $Y=|y|$ and $Q^2=X^2+Y^2$. Write $\tau$ for the alternating species form with $\tau(F^{ij},U_i,U_j)=1$ on unit basis slots and no further nonzero unordered triples. Extend it complex linearly.
+
+\begin{lemma}
+The two-form contribution to the Hilbert stress is
+\begin{equation}
+ T^V_{uv}=\tfrac12 Q^2+\kappa\Real\tau(x,z,w)
+       +\lambda\big(R^2-2x^tGx-2y^tGy\big) .
+ \label{eq:stress}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Vary the inverse metric by $g^{uv}=g^{vu}=-r$, keeping the covariant forms fixed. The volume factor is $1/r$, so the stress here is $(\partial_r-1)\mathcal L$ at one. Then $G'=G-xx^t-yy^t$, $J'=J$. The cubic divided by $\kappa$ equals
+\[
+ r^2\big(\tau(x,a,b)+\tau(x,c,d)\big)
+   +r\big(\tau(y,a,d)-\tau(y,c,b)\big).
+\]
+Only the first bracket survives. Substitution proves~\eqref{eq:stress}.
+\end{proof}
+
+For $h_i=*H^i$, contracting the volume forms gives $T^H=\sum_i(h_i\otimes h_i-g_{\rm met}\,h_i^2/2)$, using $g_{\rm met}$ for the metric. This adds half the sum of squared screen lengths to $T_{uv}$. In particular the three-forms cannot lower this test.
+\clearpage

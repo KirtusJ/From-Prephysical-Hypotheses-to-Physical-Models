@@ -2,6 +2,8 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
+[Q22. Energy conditions, clock delays and scattering in a two-form theory (PDF)](output/pdf/Q22%20-%20Energy%20conditions,%20clock%20delays%20and%20scattering%20in%20a%20two-form%20theory.pdf) · [Results and reproduction](Transmission.md) · [Guest records](guest/q22/replay.py)
+
 [Q21. Weak-field causality for interacting gauge fields and massive two-forms (PDF)](output/pdf/Q21%20-%20Weak-field%20causality%20for%20interacting%20gauge%20fields%20and%20massive%20two-forms.pdf) · [Results and reproduction](Inclusion.md) · [Guest records](guest/q21/replay.py)
 
 [Q20. Nonlinear constraints and wave fronts of a charged massive two-form (PDF)](output/pdf/Q20%20-%20Nonlinear%20constraints%20and%20wave%20fronts%20of%20a%20charged%20massive%20two-form.pdf) · [Results and reproduction](Folds.md) · [Guest records](guest/q20/replay.py)

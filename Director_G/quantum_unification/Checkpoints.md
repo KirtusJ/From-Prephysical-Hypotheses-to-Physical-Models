@@ -502,3 +502,7 @@ Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 pres
 ## Q21 · 16 December 2026 · Causal cones and a scattering residue
 
 [Study and evidence](Inclusion.md). Four PCP-OS boots matched 1,062 records, with 10,252 altered cases rejected. Five new Lean files add 32 selected declarations to the earlier 1,446. The exact wave and point data tests address different quantifiers. A magnetic evolution and an on-shell tree comparison limit the physical interpretation. No identification with observed matter or quantization of gravity.
+
+## Q22 · 16 December 2026 · A focusing bound and two spin channels
+
+[Study and evidence](Transmission.md). Four fresh PCP-OS guests matched 644 records, rejecting 7,786 named alterations. Host Lean compiled 27 added declarations over three files and verified the earlier receipt, now totaling 1,505. Neon independently recovered the species dependence of the spin-two wave. The local delay bound is sharp in shrinking tubes. No experimental sensitivity or quantized geometry is assumed.
