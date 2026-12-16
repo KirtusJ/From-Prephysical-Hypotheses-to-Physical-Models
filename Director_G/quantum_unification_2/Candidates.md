@@ -66,3 +66,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U4Q
 
 **Stipulated sharpness test.** Keep the 256 marked twists of U4T, use a different regular direction at the same defining polynomial and turn on the two adjacent extensions through the second line. Vary the polarization along the specified one-dimensional path. [U4Q](Sharp.md) attains one remaining color pair with an ordinarily stable rank-five block. The common charge of the five lines uses $u(0)$, whose minimum mixed level in U4Y is three.
+
+### U18
+
+**Stipulated weak sector.** In [U18](WeakPairs.md) vary the last extension while preserving the leading color calculation and the level-three visible charge assignment of U4Q. Each marking admits an ordinary polystable bundle with one excess weak and one excess color pair. The weak multiplicity can vary even at the same color multiplicity. The tests do not fix masses or normalized gauge couplings.

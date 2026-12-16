@@ -149,3 +149,11 @@ python -IBO -X utf8 checks/u4q.py
 ```
 
 Apply the same formal replay to `SecondaryCup`, receipt `lean/U4Q.json`, and the guest procedure to `U4Q_Secondary`. Records 0, 1, 2, 3 and 6 retain the U4T meanings using the new direction. Records 4 and 7 contain $f,g$, the matrix entries in row order and the determinant for the exterior and secondary tests respectively. Record 5 contains $f,g,h$, the three solved coordinates of the extension through line 2, the three-by-sixteen product matrix and the minor on the first pivot columns. See [Sharp](Sharp.md) for conventions.
+
+## U18
+
+```sh
+python -IBO -X utf8 checks/u18.py
+```
+
+Formal module `WeakPairs` has log `lean/U18.json`. The guest name is `U18_Weak`. Rows start with $f,g,h,o,r$ in [WeakPairs](WeakPairs.md). They continue with six solved coordinates of $a$, three of $p$, the determinants for $c$ and $p$ on the $25R$ source, the stacked determinant, the augmented rank and the minor on the first independent augmented columns. Scalars are residues modulo 1009. For the U4Q color argument run `checks/u4q.py` as well.

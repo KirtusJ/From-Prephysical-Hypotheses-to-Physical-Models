@@ -1,0 +1,389 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (33312 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x296f000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 271 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 56 timer periods; the timer took the processor back 56 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 53 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 23 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 15 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 10 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (33312 bytes, SHA-256 5401a5cdbdac987e189988f0d189c90407db767d683e0d4f6d2d363cd75169c4)
+U18 0 0 0 0 0 727 274 946 540 972 18 979 422 865 193 750 436 21 932
+U18 0 0 0 1 1 727 274 946 540 972 18 979 422 865 816 259 192 21 408
+U18 0 0 0 2 2 727 274 946 540 972 18 979 422 865 193 750 430 21 115
+U18 0 0 0 3 3 727 274 946 540 972 18 979 422 865 816 750 458 21 475
+U18 0 0 1 0 1 727 274 946 540 972 18 979 422 865 193 259 192 21 601
+U18 0 0 1 1 0 727 274 946 540 972 18 979 422 865 816 750 436 21 77
+U18 0 0 1 2 3 727 274 946 540 972 18 979 422 865 193 750 458 21 534
+U18 0 0 1 3 2 727 274 946 540 972 18 979 422 865 816 750 430 21 894
+U18 0 0 2 0 2 727 274 946 540 972 18 814 284 81 193 640 430 21 855
+U18 0 0 2 1 3 727 274 946 540 972 18 814 284 81 816 369 458 21 994
+U18 0 0 2 2 0 727 274 946 540 972 18 814 284 81 193 640 436 21 565
+U18 0 0 2 3 1 727 274 946 540 972 18 814 284 81 816 640 192 21 903
+U18 0 0 3 0 3 727 274 946 540 972 18 814 284 81 193 369 458 21 15
+U18 0 0 3 1 2 727 274 946 540 972 18 814 284 81 816 640 430 21 154
+U18 0 0 3 2 1 727 274 946 540 972 18 814 284 81 193 640 192 21 106
+U18 0 0 3 3 0 727 274 946 540 972 18 814 284 81 816 640 436 21 444
+U18 0 1 0 0 1 63 901 927 925 913 605 459 756 10 193 480 192 21 733
+U18 0 1 0 1 0 63 901 927 925 913 605 459 756 10 816 529 433 21 151
+U18 0 1 0 2 3 63 901 927 925 913 605 459 756 10 816 529 118 21 389
+U18 0 1 0 3 2 63 901 927 925 913 605 459 756 10 193 529 666 21 731
+U18 0 1 1 0 0 63 901 927 925 913 605 459 756 10 193 529 433 21 858
+U18 0 1 1 1 1 63 901 927 925 913 605 459 756 10 816 480 192 21 276
+U18 0 1 1 2 2 63 901 927 925 913 605 459 756 10 816 529 666 21 278
+U18 0 1 1 3 3 63 901 927 925 913 605 459 756 10 193 529 118 21 620
+U18 0 1 2 0 3 63 901 927 925 913 605 348 916 484 193 549 118 21 225
+U18 0 1 2 1 2 63 901 927 925 913 605 348 916 484 816 460 666 21 457
+U18 0 1 2 2 1 63 901 927 925 913 605 348 916 484 816 460 192 21 476
+U18 0 1 2 3 0 63 901 927 925 913 605 348 916 484 193 460 433 21 131
+U18 0 1 3 0 2 63 901 927 925 913 605 348 916 484 193 460 666 21 552
+U18 0 1 3 1 3 63 901 927 925 913 605 348 916 484 816 549 118 21 784
+U18 0 1 3 2 0 63 901 927 925 913 605 348 916 484 816 460 433 21 878
+U18 0 1 3 3 1 63 901 927 925 913 605 348 916 484 193 460 192 21 533
+U18 0 2 0 0 2 129 880 1 702 630 880 145 263 137 193 313 312 21 592
+U18 0 2 0 1 3 129 880 1 702 630 880 145 263 137 816 313 983 21 186
+U18 0 2 0 2 0 129 880 1 702 630 880 145 263 137 193 313 899 21 766
+U18 0 2 0 3 1 129 880 1 702 630 880 145 263 137 816 696 192 21 962
+U18 0 2 1 0 3 129 880 1 702 630 880 145 263 137 193 313 983 21 823
+U18 0 2 1 1 2 129 880 1 702 630 880 145 263 137 816 313 312 21 417
+U18 0 2 1 2 1 129 880 1 702 630 880 145 263 137 193 696 192 21 47
+U18 0 2 1 3 0 129 880 1 702 630 880 145 263 137 816 313 899 21 243
+U18 0 2 2 0 0 129 880 1 702 630 880 671 732 536 193 543 899 21 36
+U18 0 2 2 1 1 129 880 1 702 630 880 671 732 536 816 543 192 21 567
+U18 0 2 2 2 2 129 880 1 702 630 880 671 732 536 193 543 312 21 699
+U18 0 2 2 3 3 129 880 1 702 630 880 671 732 536 816 466 983 21 20
+U18 0 2 3 0 1 129 880 1 702 630 880 671 732 536 193 543 192 21 442
+U18 0 2 3 1 0 129 880 1 702 630 880 671 732 536 816 543 899 21 973
+U18 0 2 3 2 3 129 880 1 702 630 880 671 732 536 193 466 983 21 989
+U18 0 2 3 3 2 129 880 1 702 630 880 671 732 536 816 543 312 21 310
+U18 0 3 0 0 3 150 34 80 53 396 295 409 984 702 816 932 601 21 388
+U18 0 3 0 1 2 150 34 80 53 396 295 409 984 702 193 932 133 21 315
+U18 0 3 0 2 1 150 34 80 53 396 295 409 984 702 193 77 192 21 287
+U18 0 3 0 3 0 150 34 80 53 396 295 409 984 702 816 932 525 21 358
+U18 0 3 1 0 2 150 34 80 53 396 295 409 984 702 816 932 133 21 694
+U18 0 3 1 1 3 150 34 80 53 396 295 409 984 702 193 932 601 21 621
+U18 0 3 1 2 0 150 34 80 53 396 295 409 984 702 193 932 525 21 651
+U18 0 3 1 3 1 150 34 80 53 396 295 409 984 702 816 77 192 21 722
+U18 0 3 2 0 1 150 34 80 53 396 295 645 387 700 816 895 192 21 947
+U18 0 3 2 1 0 150 34 80 53 396 295 645 387 700 193 895 525 21 356
+U18 0 3 2 2 3 150 34 80 53 396 295 645 387 700 193 114 601 21 133
+U18 0 3 2 3 2 150 34 80 53 396 295 645 387 700 816 895 133 21 868
+U18 0 3 3 0 0 150 34 80 53 396 295 645 387 700 816 895 525 21 653
+U18 0 3 3 1 1 150 34 80 53 396 295 645 387 700 193 895 192 21 62
+U18 0 3 3 2 2 150 34 80 53 396 295 645 387 700 193 895 133 21 141
+U18 0 3 3 3 3 150 34 80 53 396 295 645 387 700 816 114 601 21 876
+U18 1 0 0 0 0 727 274 946 540 972 18 979 422 865 193 259 573 21 77
+U18 1 0 0 1 1 727 274 946 540 972 18 979 422 865 816 750 192 21 601
+U18 1 0 0 2 2 727 274 946 540 972 18 979 422 865 816 750 579 21 115
+U18 1 0 0 3 3 727 274 946 540 972 18 979 422 865 193 750 551 21 475
+U18 1 0 1 0 1 727 274 946 540 972 18 979 422 865 193 750 192 21 408
+U18 1 0 1 1 0 727 274 946 540 972 18 979 422 865 816 259 573 21 932
+U18 1 0 1 2 3 727 274 946 540 972 18 979 422 865 816 750 551 21 534
+U18 1 0 1 3 2 727 274 946 540 972 18 979 422 865 193 750 579 21 894
+U18 1 0 2 0 2 727 274 946 540 972 18 814 284 81 193 369 579 21 855
+U18 1 0 2 1 3 727 274 946 540 972 18 814 284 81 816 640 551 21 994
+U18 1 0 2 2 0 727 274 946 540 972 18 814 284 81 816 640 573 21 565
+U18 1 0 2 3 1 727 274 946 540 972 18 814 284 81 193 640 192 21 106
+U18 1 0 3 0 3 727 274 946 540 972 18 814 284 81 193 640 551 21 15
+U18 1 0 3 1 2 727 274 946 540 972 18 814 284 81 816 369 579 21 154
+U18 1 0 3 2 1 727 274 946 540 972 18 814 284 81 816 640 192 21 903
+U18 1 0 3 3 0 727 274 946 540 972 18 814 284 81 193 640 573 21 444
+U18 1 1 0 0 1 63 901 927 925 913 605 459 756 10 193 529 192 21 276
+U18 1 1 0 1 0 63 901 927 925 913 605 459 756 10 816 480 576 21 858
+U18 1 1 0 2 3 63 901 927 925 913 605 459 756 10 193 529 891 21 389
+U18 1 1 0 3 2 63 901 927 925 913 605 459 756 10 816 529 343 21 731
+U18 1 1 1 0 0 63 901 927 925 913 605 459 756 10 193 480 576 21 151
+U18 1 1 1 1 1 63 901 927 925 913 605 459 756 10 816 529 192 21 733
+U18 1 1 1 2 2 63 901 927 925 913 605 459 756 10 193 529 343 21 278
+U18 1 1 1 3 3 63 901 927 925 913 605 459 756 10 816 529 891 21 620
+U18 1 1 2 0 3 63 901 927 925 913 605 348 916 484 193 460 891 21 225
+U18 1 1 2 1 2 63 901 927 925 913 605 348 916 484 816 549 343 21 457
+U18 1 1 2 2 1 63 901 927 925 913 605 348 916 484 193 460 192 21 533
+U18 1 1 2 3 0 63 901 927 925 913 605 348 916 484 816 460 576 21 131
+U18 1 1 3 0 2 63 901 927 925 913 605 348 916 484 193 549 343 21 552
+U18 1 1 3 1 3 63 901 927 925 913 605 348 916 484 816 460 891 21 784
+U18 1 1 3 2 0 63 901 927 925 913 605 348 916 484 193 460 576 21 878
+U18 1 1 3 3 1 63 901 927 925 913 605 348 916 484 816 460 192 21 476
+U18 1 2 0 0 2 129 880 1 702 630 880 145 263 137 816 313 697 21 592
+U18 1 2 0 1 3 129 880 1 702 630 880 145 263 137 193 313 26 21 186
+U18 1 2 0 2 0 129 880 1 702 630 880 145 263 137 193 696 110 21 766
+U18 1 2 0 3 1 129 880 1 702 630 880 145 263 137 816 313 192 21 47
+U18 1 2 1 0 3 129 880 1 702 630 880 145 263 137 816 313 26 21 823
+U18 1 2 1 1 2 129 880 1 702 630 880 145 263 137 193 313 697 21 417
+U18 1 2 1 2 1 129 880 1 702 630 880 145 263 137 193 313 192 21 962
+U18 1 2 1 3 0 129 880 1 702 630 880 145 263 137 816 696 110 21 243
+U18 1 2 2 0 0 129 880 1 702 630 880 671 732 536 816 543 110 21 973
+U18 1 2 2 1 1 129 880 1 702 630 880 671 732 536 193 543 192 21 442
+U18 1 2 2 2 2 129 880 1 702 630 880 671 732 536 193 466 697 21 699
+U18 1 2 2 3 3 129 880 1 702 630 880 671 732 536 816 543 26 21 20
+U18 1 2 3 0 1 129 880 1 702 630 880 671 732 536 816 543 192 21 567
+U18 1 2 3 1 0 129 880 1 702 630 880 671 732 536 193 543 110 21 36
+U18 1 2 3 2 3 129 880 1 702 630 880 671 732 536 193 543 26 21 989
+U18 1 2 3 3 2 129 880 1 702 630 880 671 732 536 816 466 697 21 310
+U18 1 3 0 0 3 150 34 80 53 396 295 409 984 702 193 932 408 21 388
+U18 1 3 0 1 2 150 34 80 53 396 295 409 984 702 816 932 876 21 315
+U18 1 3 0 2 1 150 34 80 53 396 295 409 984 702 193 932 192 21 722
+U18 1 3 0 3 0 150 34 80 53 396 295 409 984 702 816 77 484 21 358
+U18 1 3 1 0 2 150 34 80 53 396 295 409 984 702 193 932 876 21 694
+U18 1 3 1 1 3 150 34 80 53 396 295 409 984 702 816 932 408 21 621
+U18 1 3 1 2 0 150 34 80 53 396 295 409 984 702 193 77 484 21 651
+U18 1 3 1 3 1 150 34 80 53 396 295 409 984 702 816 932 192 21 287
+U18 1 3 2 0 1 150 34 80 53 396 295 645 387 700 193 895 192 21 62
+U18 1 3 2 1 0 150 34 80 53 396 295 645 387 700 816 895 484 21 653
+U18 1 3 2 2 3 150 34 80 53 396 295 645 387 700 193 895 408 21 133
+U18 1 3 2 3 2 150 34 80 53 396 295 645 387 700 816 114 876 21 868
+U18 1 3 3 0 0 150 34 80 53 396 295 645 387 700 193 895 484 21 356
+U18 1 3 3 1 1 150 34 80 53 396 295 645 387 700 816 895 192 21 947
+U18 1 3 3 2 2 150 34 80 53 396 295 645 387 700 193 114 876 21 141
+U18 1 3 3 3 3 150 34 80 53 396 295 645 387 700 816 895 408 21 876
+U18 2 0 0 0 0 491 25 409 358 811 314 765 672 955 193 987 714 21 76
+U18 2 0 0 1 1 491 25 409 358 811 314 765 672 955 816 987 290 21 829
+U18 2 0 0 2 2 491 25 409 358 811 314 765 672 955 193 987 933 21 123
+U18 2 0 0 3 3 491 25 409 358 811 314 765 672 955 816 22 295 21 93
+U18 2 0 1 0 1 491 25 409 358 811 314 765 672 955 193 987 290 21 180
+U18 2 0 1 1 0 491 25 409 358 811 314 765 672 955 816 987 714 21 933
+U18 2 0 1 2 3 491 25 409 358 811 314 765 672 955 193 22 295 21 916
+U18 2 0 1 3 2 491 25 409 358 811 314 765 672 955 816 987 933 21 886
+U18 2 0 2 0 2 491 25 409 358 811 314 871 949 139 193 936 933 21 484
+U18 2 0 2 1 3 491 25 409 358 811 314 871 949 139 816 936 295 21 162
+U18 2 0 2 2 0 491 25 409 358 811 314 871 949 139 193 936 714 21 450
+U18 2 0 2 3 1 491 25 409 358 811 314 871 949 139 816 73 290 21 916
+U18 2 0 3 0 3 491 25 409 358 811 314 871 949 139 193 936 295 21 847
+U18 2 0 3 1 2 491 25 409 358 811 314 871 949 139 816 936 933 21 525
+U18 2 0 3 2 1 491 25 409 358 811 314 871 949 139 193 73 290 21 93
+U18 2 0 3 3 0 491 25 409 358 811 314 871 949 139 816 936 714 21 559
+U18 2 1 0 0 1 970 51 428 937 132 422 58 7 631 816 435 901 21 939
+U18 2 1 0 1 0 970 51 428 937 132 422 58 7 631 193 435 491 21 687
+U18 2 1 0 2 3 970 51 428 937 132 422 58 7 631 193 574 326 21 742
+U18 2 1 0 3 2 970 51 428 937 132 422 58 7 631 816 435 249 21 994
+U18 2 1 1 0 0 970 51 428 937 132 422 58 7 631 816 435 491 21 322
+U18 2 1 1 1 1 970 51 428 937 132 422 58 7 631 193 435 901 21 70
+U18 2 1 1 2 2 970 51 428 937 132 422 58 7 631 193 435 249 21 15
+U18 2 1 1 3 3 970 51 428 937 132 422 58 7 631 816 574 326 21 267
+U18 2 1 2 0 3 970 51 428 937 132 422 990 424 681 816 102 326 21 769
+U18 2 1 2 1 2 970 51 428 937 132 422 990 424 681 193 102 249 21 194
+U18 2 1 2 2 1 970 51 428 937 132 422 990 424 681 193 907 901 21 264
+U18 2 1 2 3 0 970 51 428 937 132 422 990 424 681 816 102 491 21 840
+U18 2 1 3 0 2 970 51 428 937 132 422 990 424 681 816 102 249 21 815
+U18 2 1 3 1 3 970 51 428 937 132 422 990 424 681 193 102 326 21 240
+U18 2 1 3 2 0 970 51 428 937 132 422 990 424 681 193 102 491 21 169
+U18 2 1 3 3 1 970 51 428 937 132 422 990 424 681 816 907 901 21 745
+U18 2 2 0 0 2 368 874 582 296 923 53 588 461 89 193 9 75 21 438
+U18 2 2 0 1 3 368 874 582 296 923 53 588 461 89 816 1000 600 21 119
+U18 2 2 0 2 0 368 874 582 296 923 53 588 461 89 193 9 829 21 89
+U18 2 2 0 3 1 368 874 582 296 923 53 588 461 89 816 9 411 21 992
+U18 2 2 1 0 3 368 874 582 296 923 53 588 461 89 193 1000 600 21 890
+U18 2 2 1 1 2 368 874 582 296 923 53 588 461 89 816 9 75 21 571
+U18 2 2 1 2 1 368 874 582 296 923 53 588 461 89 193 9 411 21 17
+U18 2 2 1 3 0 368 874 582 296 923 53 588 461 89 816 9 829 21 920
+U18 2 2 2 0 0 368 874 582 296 923 53 252 190 339 193 47 829 21 257
+U18 2 2 2 1 1 368 874 582 296 923 53 252 190 339 816 962 411 21 587
+U18 2 2 2 2 2 368 874 582 296 923 53 252 190 339 193 47 75 21 972
+U18 2 2 2 3 3 368 874 582 296 923 53 252 190 339 816 47 600 21 473
+U18 2 2 3 0 1 368 874 582 296 923 53 252 190 339 193 962 411 21 422
+U18 2 2 3 1 0 368 874 582 296 923 53 252 190 339 816 47 829 21 752
+U18 2 2 3 2 3 368 874 582 296 923 53 252 190 339 193 47 600 21 536
+U18 2 2 3 3 2 368 874 582 296 923 53 252 190 339 816 47 75 21 37
+U18 2 3 0 0 3 764 319 410 845 581 468 152 7 47 193 497 643 21 97
+U18 2 3 0 1 2 764 319 410 845 581 468 152 7 47 816 512 886 21 564
+U18 2 3 0 2 1 764 319 410 845 581 468 152 7 47 816 512 582 21 576
+U18 2 3 0 3 0 764 319 410 845 581 468 152 7 47 193 512 33 21 930
+U18 2 3 1 0 2 764 319 410 845 581 468 152 7 47 193 512 886 21 445
+U18 2 3 1 1 3 764 319 410 845 581 468 152 7 47 816 497 643 21 912
+U18 2 3 1 2 0 764 319 410 845 581 468 152 7 47 816 512 33 21 79
+U18 2 3 1 3 1 764 319 410 845 581 468 152 7 47 193 512 582 21 433
+U18 2 3 2 0 1 764 319 410 845 581 468 654 706 110 193 452 582 21 188
+U18 2 3 2 1 0 764 319 410 845 581 468 654 706 110 816 557 33 21 246
+U18 2 3 2 2 3 764 319 410 845 581 468 654 706 110 816 557 643 21 85
+U18 2 3 2 3 2 764 319 410 845 581 468 654 706 110 193 557 886 21 83
+U18 2 3 3 0 0 764 319 410 845 581 468 654 706 110 193 557 33 21 763
+U18 2 3 3 1 1 764 319 410 845 581 468 654 706 110 816 452 582 21 821
+U18 2 3 3 2 2 764 319 410 845 581 468 654 706 110 816 557 886 21 926
+U18 2 3 3 3 3 764 319 410 845 581 468 654 706 110 193 557 643 21 924
+U18 3 0 0 0 0 491 25 409 358 811 314 765 672 955 816 987 295 21 933
+U18 3 0 0 1 1 491 25 409 358 811 314 765 672 955 193 987 290 21 180
+U18 3 0 0 2 2 491 25 409 358 811 314 765 672 955 193 22 76 21 123
+U18 3 0 0 3 3 491 25 409 358 811 314 765 672 955 816 987 714 21 93
+U18 3 0 1 0 1 491 25 409 358 811 314 765 672 955 816 987 290 21 829
+U18 3 0 1 1 0 491 25 409 358 811 314 765 672 955 193 987 295 21 76
+U18 3 0 1 2 3 491 25 409 358 811 314 765 672 955 193 987 714 21 916
+U18 3 0 1 3 2 491 25 409 358 811 314 765 672 955 816 22 76 21 886
+U18 3 0 2 0 2 491 25 409 358 811 314 871 949 139 816 936 76 21 484
+U18 3 0 2 1 3 491 25 409 358 811 314 871 949 139 193 936 714 21 162
+U18 3 0 2 2 0 491 25 409 358 811 314 871 949 139 193 73 295 21 450
+U18 3 0 2 3 1 491 25 409 358 811 314 871 949 139 816 936 290 21 93
+U18 3 0 3 0 3 491 25 409 358 811 314 871 949 139 816 936 714 21 847
+U18 3 0 3 1 2 491 25 409 358 811 314 871 949 139 193 936 76 21 525
+U18 3 0 3 2 1 491 25 409 358 811 314 871 949 139 193 936 290 21 916
+U18 3 0 3 3 0 491 25 409 358 811 314 871 949 139 816 73 295 21 559
+U18 3 1 0 0 1 970 51 428 937 132 422 58 7 631 193 435 901 21 70
+U18 3 1 0 1 0 970 51 428 937 132 422 58 7 631 816 435 518 21 322
+U18 3 1 0 2 3 970 51 428 937 132 422 58 7 631 193 435 683 21 742
+U18 3 1 0 3 2 970 51 428 937 132 422 58 7 631 816 574 760 21 994
+U18 3 1 1 0 0 970 51 428 937 132 422 58 7 631 193 435 518 21 687
+U18 3 1 1 1 1 970 51 428 937 132 422 58 7 631 816 435 901 21 939
+U18 3 1 1 2 2 970 51 428 937 132 422 58 7 631 193 574 760 21 15
+U18 3 1 1 3 3 970 51 428 937 132 422 58 7 631 816 435 683 21 267
+U18 3 1 2 0 3 970 51 428 937 132 422 990 424 681 193 102 683 21 769
+U18 3 1 2 1 2 970 51 428 937 132 422 990 424 681 816 102 760 21 194
+U18 3 1 2 2 1 970 51 428 937 132 422 990 424 681 193 102 901 21 745
+U18 3 1 2 3 0 970 51 428 937 132 422 990 424 681 816 907 518 21 840
+U18 3 1 3 0 2 970 51 428 937 132 422 990 424 681 193 102 760 21 815
+U18 3 1 3 1 3 970 51 428 937 132 422 990 424 681 816 102 683 21 240
+U18 3 1 3 2 0 970 51 428 937 132 422 990 424 681 193 907 518 21 169
+U18 3 1 3 3 1 970 51 428 937 132 422 990 424 681 816 102 901 21 264
+U18 3 2 0 0 2 368 874 582 296 923 53 588 461 89 193 1000 934 21 438
+U18 3 2 0 1 3 368 874 582 296 923 53 588 461 89 816 9 409 21 119
+U18 3 2 0 2 0 368 874 582 296 923 53 588 461 89 816 9 180 21 89
+U18 3 2 0 3 1 368 874 582 296 923 53 588 461 89 193 9 411 21 17
+U18 3 2 1 0 3 368 874 582 296 923 53 588 461 89 193 9 409 21 890
+U18 3 2 1 1 2 368 874 582 296 923 53 588 461 89 816 1000 934 21 571
+U18 3 2 1 2 1 368 874 582 296 923 53 588 461 89 816 9 411 21 992
+U18 3 2 1 3 0 368 874 582 296 923 53 588 461 89 193 9 180 21 920
+U18 3 2 2 0 0 368 874 582 296 923 53 252 190 339 193 962 180 21 752
+U18 3 2 2 1 1 368 874 582 296 923 53 252 190 339 816 47 411 21 422
+U18 3 2 2 2 2 368 874 582 296 923 53 252 190 339 816 47 934 21 972
+U18 3 2 2 3 3 368 874 582 296 923 53 252 190 339 193 47 409 21 473
+U18 3 2 3 0 1 368 874 582 296 923 53 252 190 339 193 47 411 21 587
+U18 3 2 3 1 0 368 874 582 296 923 53 252 190 339 816 962 180 21 257
+U18 3 2 3 2 3 368 874 582 296 923 53 252 190 339 816 47 409 21 536
+U18 3 2 3 3 2 368 874 582 296 923 53 252 190 339 193 47 934 21 37
+U18 3 3 0 0 3 764 319 410 845 581 468 152 7 47 193 512 366 21 97
+U18 3 3 0 1 2 764 319 410 845 581 468 152 7 47 816 497 123 21 564
+U18 3 3 0 2 1 764 319 410 845 581 468 152 7 47 193 512 582 21 433
+U18 3 3 0 3 0 764 319 410 845 581 468 152 7 47 816 512 976 21 930
+U18 3 3 1 0 2 764 319 410 845 581 468 152 7 47 193 497 123 21 445
+U18 3 3 1 1 3 764 319 410 845 581 468 152 7 47 816 512 366 21 912
+U18 3 3 1 2 0 764 319 410 845 581 468 152 7 47 193 512 976 21 79
+U18 3 3 1 3 1 764 319 410 845 581 468 152 7 47 816 512 582 21 576
+U18 3 3 2 0 1 764 319 410 845 581 468 654 706 110 193 557 582 21 821
+U18 3 3 2 1 0 764 319 410 845 581 468 654 706 110 816 452 976 21 763
+U18 3 3 2 2 3 764 319 410 845 581 468 654 706 110 193 557 366 21 85
+U18 3 3 2 3 2 764 319 410 845 581 468 654 706 110 816 557 123 21 83
+U18 3 3 3 0 0 764 319 410 845 581 468 654 706 110 193 452 976 21 246
+U18 3 3 3 1 1 764 319 410 845 581 468 654 706 110 816 557 582 21 188
+U18 3 3 3 2 2 764 319 410 845 581 468 654 706 110 193 557 123 21 926
+U18 3 3 3 3 3 764 319 410 845 581 468 654 706 110 816 557 366 21 924
+U18 fail 0
+Research ended DONE: exit 0 after 0 s; 514 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 263 pages at the end, 0 of them the display's, 0 both writable and executable; 269 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale
