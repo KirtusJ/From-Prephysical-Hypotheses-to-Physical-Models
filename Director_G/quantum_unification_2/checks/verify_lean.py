@@ -28,6 +28,7 @@ modules={
 'FilteredFields':'vanish completion highCommutes highTranslate jointCompletion raises oldBoundary noDifferential cluster momentInverse unbrokenNeutral completeBreak chargeBalance',
 'HiddenArrows':'targetE targetP targetQ equations sameIdealTest branches level hyperplane noTorsion',
 'PhaseClass':'integrated killedByDegree doubleOrder exactFour independent gram pairSums index atLift noCorrection',
+'DeckLift':'flagCoeff polarTest hitEq shiftSum oppositeSum corrSum offRadical onRadical row expandRow census gaussProjection nonzeroChoice',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

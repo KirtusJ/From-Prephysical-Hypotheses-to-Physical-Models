@@ -90,3 +90,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U28
 
 **Stipulated quantization condition for disproof.** Require the two basic gauge classes and the tangent class to cancel differentially against the supersymmetric three-form in period units, without sources. [Phase](Phase.md) excludes the U25 branch near its specified split limit under that condition. Even allowing arbitrary global real $(1,1)$ primitives leaves a nonzero residual. The whole split Cartan class at the same polarization must have zero net chirality if it passes. Changing polarization, changing the background by a finite amount, or dropping the torsion relation leads to distinct tests. The conclusion does not extend to all string theories.
+
+### U30
+
+**Stipulated quotient conditions for disproof.** Restrict to torus lifts and the same degree-four differential prescription. [Descent](Descent.md) tests the fixed visible action both with and without a compensating hidden action. On the equal-parameter three-generation index example the visible action by itself fails. There are hidden actions that restore the prescribed period condition. The nonchiral original-ray control gives the opposite result for the same type of paired roots. The test is separate from the full instanton equations and phenomenology.
