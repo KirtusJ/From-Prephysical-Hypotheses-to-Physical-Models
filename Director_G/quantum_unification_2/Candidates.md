@@ -20,3 +20,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4A · Common classical slopes · 16 December 2026 UTC
 
 **Stipulated mathematical class for disproof.** Split integral sums of lines on the smooth tetraquadric with zero total first Chern class, upper Chern pairings 24 and a shared interior ray. Parity and tightness are additional filters. [U4A](reviews/U4A/report.md) records the controls dropping joint vanishing, caps or slope-domain conditions. No corrected vacuum is identified. The [input record](Reviews.md) separates these assumptions from the running test.
+
+## U4D · Torus fluxes and possible lifts · 16 December 2026 UTC
+
+**Stipulated extension with givens for disproof.** Replace the split columns by fluxes in an even integral lattice. Keep the common ray and classical caps. For the gauge interpretation use $E_8\times E_8$ and the marked simultaneous sign and swap quotient. Compare no descent condition, ordinary holomorphic full-group descent and descent of the specified torus bundle. [Results](RootDegrees.md) include four explicit saturating configurations and an odd-lattice adverse case. These conditional degrees do not identify a corrected compactification or any measured particle.
