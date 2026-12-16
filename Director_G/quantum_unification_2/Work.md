@@ -23,14 +23,25 @@ Each question has a single lead. A change of question is reconciled before anoth
 | U91 | Spectrum | Hidden charge and thermal holonomy | Returned for verification |
 | U92 | Vertex | Wide-field photon limits | Returned for verification |
 | U93 | Spectrum | Production of hidden stable charges | Returned for verification |
-| U94 | Spectrum | Quantum corrections in the tensor sector | In progress |
+| U94 | Spectrum | Quantum corrections in the tensor sector | Report received for assessment |
 | BH1–BH2 | Codex with separate Gemini 4 Neon and Claude Opus 5.5 challenges | Light transport, delayed images and energy diagnostics | Time evolution error found and corrected. Guest transport and readback checked at 1080p and 2160p |
 | BH3 | Codex | Causal connection of the charged pair in a contracting chart | [Escape argument, two local coefficients and controls](gravity/BH3/boundary.md) |
 | BH4V | Vertex on the host and Codex on the guest | Vacuum metric evolution and marginal surfaces | [Numerical refinement and independent controls](gravity/BH4V/report.md) |
 | BH4G | Codex, with a separate drift problem from Claude Fable | Direct numerical evolution and geometry in PCP-OS | Guest runs received and under review |
-| BH4T | Vertex on local signature and Codex on integral balance | Ordering, stability and area checks | In progress |
-| Relief | Codex | CPU shaders, independent raster test and guest frame readback | Initial full-HD version complete. Four-quadrant comparison in progress |
-| BH5 | Spectrum on the shell and Codex on response | Radial motion, perturbations and alternatives | In progress |
-| Synthesis | Codex | Reconcile SQUT-1 tests, stipulated alternatives, physical limits and ontology | Open |
+| BH4T | Vertex on local signature and Codex on integral balance | Ordering, stability and area checks | Local signature returned. The equatorial shortcut failed |
+| Relief | Codex | CPU shaders, independent raster test and guest frame readback | Paused and preserved. All 179 quadrant assemblies matched full 4K RGB digests |
+| BH5 | Spectrum on the shell and Codex on response | Radial motion, perturbations and alternatives | Reference models preserved separately |
+| Synthesis | Codex | One manuscript, one forward experiment and an accounting of earlier results | [Question](synthesis/Question.md) and [detector test](synthesis/Test.md) fixed |
+
+### Manuscript and simulation responsibilities
+
+The consolidation follows the new direction of 16 December. Existing mathematical and physical conditions remain attached to their models. The strong-field orientation test uses a nonsupersymmetric control, not a joint parameter point of earlier proposals.
+
+- OpenAI Codex is responsible for the smaller character construction, the joint pulse, inverse argument, simulation, formalization and integration. The attempted scope is a conditional inference about massive vectorlike matter.
+- Gemini 4 Neon challenged the link between the simulation and manuscript, threshold interpretation and momentum selection. The common canonical zero has been replaced with a common outgoing kinetic bin. The original proposal of an inferred decay rate would require additional flavor and threshold assumptions.
+- Claude Fable 5.2 examined the danger of combining separate existence claims and the positivity of a character lift. Claude Opus 5.5 distinguished existence and uniqueness under perturbations of the matching residuals. A positive shift test with constant targets does not by itself control the physical inputs.
+- OpenAI GPT-6.3 Astra supplied projection, scaling and analytic continuation checks. OpenAI GPT-6.2 Sol independently reduced the prescribed Hamiltonian to a two-level transition. Software transport and these reviews do not establish that an actual detector exists.
+
+The preceding reviews remain scoped to their supplied premises. No answer is counted for an interrupted attempt. Operational receipts stay private.
 
 Spectrum, Form and Vertex are instances from the same OpenAI family as the coordinator. The two Gemini traces share a provider and a model. The controller experiments are short sessions with explicit handoffs. No inference is attributed to a guest CPU. One coordinator curates files and signs the combined checkpoints to avoid concurrent edits to shared manifests. No successful run is inferred from an assignment or a request alone.

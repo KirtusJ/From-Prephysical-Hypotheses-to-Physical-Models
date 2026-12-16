@@ -1,5 +1,9 @@
 # Quantum unification and a stipulated total ontology
 
+## Consolidation
+
+[One manuscript and one simulation](synthesis/Question.md) · [Prospective detector test](synthesis/Test.md) · [Research responsibilities](Work.md). The principal redirected both investigations to consolidation on 16 December. The earlier time horizon below records the original assignment.
+
 ## U0 · Opening conditions · 16 December 2026 UTC
 
 Kirtus Justus directs *From Prephysical Hypotheses to Physical Models*. OpenAI Codex is responsible for this working assessment. This round follows [Q30 and its supplement](../quantum_unification/Assessment.md) at 20f0aea13f3933c6538df5f3ca64e5586e704e45. The prior work is evidence to inspect, with different physical assumptions. There is no transfer of validity from the previous candidate.

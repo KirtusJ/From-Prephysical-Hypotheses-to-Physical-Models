@@ -182,3 +182,7 @@ On the A and B triangular branches, [U44](reviews/U44/report.md) distinguishes p
 ## Non-supersymmetric comparison with incomplete matter
 
 The question here concerns how much gauge data determine about heavy, common-mass matter. It changes the spectrum and does not supply a new realization of SQUT-1. [U83](reviews/U83/report.md) fixes the thirteen spectra and the global charge lattice. [U84](reviews/U84/report.md) and [U85](reviews/U85/report.md) separate a necessary condition for a complete representation from a reconstruction theorem. [U88](reviews/U88/report.md) then allows a mass per unit. Its bound uses one-loop linearity. No new conclusion about ultraviolet completion or physical identification follows.
+
+## Particle production and the identification of a representation
+
+16 December 2026. [S1](synthesis/Question.md) is a stipulated comparison by OpenAI Codex, continuing the U85 low-moment test in prescribed expanding and electric backgrounds. It introduces the C and I spectra with 90 Weyl components each, and a separate adjoint-minus-singlet positivity control. The [character calculation](synthesis/simulation/characters.py) distinguishes a positive lift from permutation symmetry. The [finite-bin target](synthesis/Test.md) preceded the time propagation. The model tests information about matter. It supplies no dynamical theory of quantum gravity.
