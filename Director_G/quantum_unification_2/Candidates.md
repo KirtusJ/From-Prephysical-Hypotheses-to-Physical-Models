@@ -82,3 +82,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U23A
 
 **Stipulated classical gauge problem for disproof.** Enlarge the variations in U21Y to the entire visible $E_8$ connection on the indicated 128 markings. Test the hypothesis that massive gauge modes restore the quark couplings when a pair of weak fields breaks the symmetry. [FilteredFields](FilteredFields.md) excludes that mechanism locally in classical holomorphic Chern–Simons theory, realizes the indicated ordinary Hermitian Yang–Mills branch and gives a second solution that breaks color. The stabilizer is defined before axion couplings. The full quantum action remains undetermined.
+
+### U25
+
+**Stipulated hidden $SU(3)$ reduction within the second $E_8$.** [HiddenBundle](HiddenBundle.md) fixes the three lines, determinant lift and charge direction. Vary all nearby hidden holomorphic data and test ordinary polystability in the same Kähler class as U20. The exceptional hyperplane leaves a charged pair. Its complement removes the pair and preserves level three. The topology test requires integral descent in addition to the four cover numbers. It leaves the differential equations and the physical selection of a point separate.

@@ -26,6 +26,7 @@ modules={
 'ComplexShift':'nonzero_scale invert_gram exact_moduli actual_to_relaxed cone_facts below above rank_one reduce_rank exact_relaxation blend_le le_blend cone_convex relaxed_blend projected_convex interval bridge',
 'SoftMatching':'reduction coordinates equivalence coupled_shift exact_coexistence interval_sharp centered max_width projection_formula no_three_edges radial_gap radial_sides radial_zero',
 'FilteredFields':'vanish completion highCommutes highTranslate jointCompletion raises oldBoundary noDifferential cluster momentInverse unbrokenNeutral completeBreak chargeBalance',
+'HiddenArrows':'targetE targetP targetQ equations sameIdealTest branches level hyperplane noTorsion',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

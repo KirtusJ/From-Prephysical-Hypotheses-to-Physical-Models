@@ -196,3 +196,18 @@ See [FilteredFields](FilteredFields.md), §8. Recheck `FilteredFields` with the 
 * Keys 0 through 6 give root counts at the indicated grade in increasing $6Y=-6,\ldots,6$, then counts with nonzero color weight and weak weight respectively.
 * Key 7 counts ordered root sums, sums from grades at least three, sums from a first grade at least four and a second at least three, sums with grades four and two, and preimages of the five top roots.
 * Key 8 lists seven-bit mask, sum of squared moment entries, trace of the orbit Gram matrix and of its square, rank and determinant modulo 1009. Increasing bits select lower $H_u$, upper $\mathcal L_1$, lower $\mathcal L_2$, $E^c$, $U_1$, $D_2$, $D_3$. The last three subscripts denote orthogonal anti-color coordinates with two distinct down flavors. The bit positions are fixed across tests. In each simple factor the Hermitian basis uses adjacent diagonal differences and unit real and imaginary off-diagonals. Use the conjugate fundamental itself for the anti-color basis and integer charges for the Abelian generator. Zero moment is basis independent.
+
+## U25
+
+```sh
+python -IBO -X utf8 checks/u25.py
+```
+
+See [HiddenBundle](HiddenBundle.md). Lean module `HiddenArrows` uses log `lean/U25.json`. The 24 rows of `U25_Hidden` have these keys.
+
+* 0 selects the visible (0) or hidden (1) bundle and gives the squared norm of $6Y$, the integral of the cover $c_3$ divided by four, then weighted degree and cover $c_2$ pairing for each ambient index.
+* 1 gives the two quadratic traces on coroots and the cross term for orthogonal directions.
+* 2 gives the numbers of normalized binary two-cocycles on the deck group and of symmetric ones, then the bit mask of even-total parity patterns. This finite sign check is distinct from computing integral homology.
+* 3 gives $\chi_A,\chi_B$ in the usual sign/swap encoding. The last three integers evaluate the functional on shifted monomial orbit representatives, in lexicographic order for the exponents of $x,z,w$, choosing the earlier tuple. The linear forms use first exponent zero with coefficient one. An overall trace sign has no effect on the results.
+* 4 gives target number $0,1,2$ for $e,p,q$, count of allowed exponent triples through degree 32, count after reducing modulo $pq$ and least degree.
+* 5 uses $\mathbb F_5$ for a finite control on the normal form, with $\ell=e_1+2e_2$. The entries count affine solutions, then those with both arrows $p,q$ zero, only $p$ nonzero and only $q$ nonzero, followed by projective extension points off and on the hyperplane. These last two counts concern a different quotient. None of these finite sets is an estimate of a vacuum probability.
