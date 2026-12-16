@@ -269,3 +269,8 @@ Run `python -IBO checks/u43.py` against [the Lean record](lean/U43.json). The mo
 ### U46 and U47
 
 [U46](reviews/U46/report.md) gives a mathematical review. Use `python -IBO checks/u47.py`, module `TripleClass`, application `U47_Cube` to check [the displacement calculation](Motion.md). Type 0 gives three zero-indexed word positions from U42, the primitive convention, the number of nonzero monomial coefficients and the two ordered triple traces. Type 1 gives the word and contributing triple counts. The host checks the intermediate differential identities, two dense examples and the normal pairing. The guest implements a separate sparse contraction with bounded integer arrays.
+
+### U40 and U49
+
+* Run `python -IBO reviews/U40/verify.py` for the [spectrum and gravitational response](reviews/U40/report.md), with disposable guest application `U40_Cuts`. The report specifies the finite checks including the motion of hidden weights. The common loader for archived reviews is described above.
+* Run `python -IBO checks/u49.py`, Lean module `SpinCounts`, guest application `U49_Spin` for [the inverse problem](Spin.md). For each field of residues, $J$ and twice-spin $k$, the last four entries give the projection weight, cumulative sum weighted by $2J+1$, accumulation $h\mapsto53h+r_J$ starting at zero for this species, and the squared projection of its degree-zero contact term. The rows at $4,5,6,7,11,25,64,128$ on both primes total 48. The host also projects degree one through three contacts through $J=16$.

@@ -134,3 +134,7 @@ On [the rank-eight locus of B](reviews/U33/report.md) a positive doublet restric
 ### U46 and U47 · Local checks and displacement
 
 [Independent geometric review](reviews/U46/report.md) gives a short charge calculation on the U43 branch. [The cubic obstruction](Motion.md) forces the base away from the split jumping locus at order two. This result uses both directions in each of two isolated root algebras. The first-order product is nonzero in each. A vanishing net period coexists with two nonvanishing separate obstructions.
+
+### U40 and U49 · Graviton response and matter multiplicities
+
+[U40](reviews/U40/report.md) treats the common-source solutions and the three prescribed motions under the low-energy particle prescription, with a common gravitational sector removed. [U49](Spin.md) relaxes the pairing of massless spins. For known normalization and only complex scalars, Weyl fermions and vectors in the variable sector, any three distinct allowed waves containing an even one recover the three counts at leading absorptive order. Uniform absolute errors below half the stated lattice distance leave at most one whole inventory. Extra light channels, masses and uncalibrated common scale are outside this inference. Neither a measured cutoff nor an asymptotic vacuum follows.

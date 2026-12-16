@@ -36,6 +36,7 @@ modules={
 'PeriodPair':'smallIntegralLift derivativeExclusion factorExclusion symmetricVariation pairedTerm pairedNonzero firstVariationKillsImage factorTests notTwoZeros exceptionalAxes cancelTwo weightBalance pairedMonomial',
 'SymmetryArc':'splitDerivative coupledBranch oddSupport fixedWord isolateNormal oneTestSuffices twoProjections criticalProjection schurShift transverseTest sumSymmetry',
 'TripleClass':'cycle primitives shiftLeft shiftCenter shiftRight pairing traceFormula transverse oppositeMotion leaveDivisor',
+'SpinCounts':'odd_ratios ratio_step ratio_strict odd_reduce two_odd_one_even odd_blind low_waves ff_step vv_step ev_reduce two_even_plus gap_bounds three_even near_crossing integer_cases mixed_separation two_even_one_odd scalar_tail fermion_tail vector_tail full_weight lattice_complex lattice_real',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
