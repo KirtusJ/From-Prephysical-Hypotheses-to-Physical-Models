@@ -98,3 +98,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U23B and U26
 
 **Tests of two proposed escapes from the classical quark obstruction.** [U23B](reviews/U23B/report.md) completes the marking test for small colorless displacements at fixed complex structure. In the last case the quark statement requires less than simultaneous integrability of all 85 coordinates. [U26](reviews/U26/report.md) finds a nontrivial space of possible genus-zero contributions after moving the hypersurface. The test uses the visible bundle. Neither the physical weights nor the required quantum background have been established. The [differential flux obstruction](Phase.md) remains in force at the original example.
+
+### U29
+
+**Stipulated examples for disproof.** Impose cancellation of every mixed Chern coefficient, regular color and weak roots in a single visible factor, a level at most $5/3$ and the signed quark indices in [U29](reviews/U29/report.md). The residual spectrum tests lead to A and B and a separate nonminimal C. The classical holomorphic tests use split bundles. The numerical FI test omits charged expectation values and rejects A and B in that limit. A lifted action can meet an ordinary cohomology test and still fail the differential test. The alternative hidden action in §6 is allowed for A only under that prescription.

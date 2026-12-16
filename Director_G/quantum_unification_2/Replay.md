@@ -230,3 +230,7 @@ Run `python -IBO checks/u30.py`, `python -IBO checks/verify_lean.py --only DeckL
 ### U23B and U26
 
 Run `python -IBO verify.py` in each of [reviews/U23B](reviews/U23B) and [reviews/U26](reviews/U26) with Python 3.14. U23B tests height, polarizations, rank loss and monomial filters. U26 tests modular rank witnesses, deck action and independent arithmetic controls. The receipts and serial records refer to distinct offline PCP-OS boots on a common host. The geometric arguments and the relation to a physical compactification are outside the verifiers.
+
+### U29
+
+Run `python -IBO verify.py` in [reviews/U29](reviews/U29). The check covers the denominator and six-row enumeration, projection Gram, split FI arithmetic, root and character controls, and example contractions. The last comparison in §6 includes a lift with a failed differential condition. Use [U30](Descent.md) separately to filter those spectra.
