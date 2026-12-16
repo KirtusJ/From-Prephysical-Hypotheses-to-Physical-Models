@@ -40,3 +40,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4K · Corrected slope constraints · 16 December 2026 UTC
 
 **Stipulated numerical test for disproof.** For each fixed choice of three visible root products retain the total Gram and try $V(x-aC)=H(x+bC)=0$ with $a+b\ne0$ and $C=c(H)-12$. Allow a common change of polarization, unrestricted hidden rank, no charged expectation values and no extra sources. [U4K](SplitSlopes.md) derives a sharp residual, checks a concrete obstruction in Lean, and distinguishes a solution on the cover from one admitting descent. The 19 failures require the fixed products. The 124 free-product tests all still have solutions.
+
+## U4M · Matter cohomology and visible subgroups · 16 December 2026 UTC
+
+**Stipulated subgroup and index tests for disproof.** For each of the 124 choices in U4I keep the degree vectors, classical Gram and tetraquadric action. [U4G](reviews/U4G/report.md) and [U4H](reviews/U4H/report.md) distinguish topological index from cohomology on a given equation and lift. [U4L](reviews/U4L/report.md) rules out a first-factor color algebra at the particular hidden allocations in U4J. [U4N](reviews/U4N/report.md) varies the hidden Gram and retains the ordinary torus descent. Both visible subgroup tests with U4K now succeed in 58 cases. The centralizers precede additional projections and symmetry breaking. No gauge normalization or mass spectrum follows from subgroup inclusion.

@@ -1,0 +1,259 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+BdsDxe: starting Boot0002 "EFI Internal Shell" from Fv(7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[2J[01;01H[01;01HUEFI Interactive Shell v2.2
+EDK II
+UEFI v2.70 (EDK II, 0x00010000)
+[1m[33m[40mMapping table[0m[37m[40m
+[1m[33m[40m      FS0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40mHD0a65535a1:;BLK1:
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,MBR,0x00000000,0x800,0x20000)
+[1m[33m[40m     BLK0:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[1m[33m[40m     BLK2:[0m[37m[40m [1m[37m[40mAlias(s):[0m[37m[40m
+          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[12;01HPress [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[12;01HPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[1m[33m[40mShell> [0m[37m[40mfs0:\EFI\BOOT\BOOTX64.EFI
+WARNING: no console will be available to OS
+PCP OS kernel 0.3.1 | x86_64 | new kernel, written in Rust | early
+memory reported by the loader: 640 KiB below 1 MiB, 7168 KiB above
+processors: not known (no root pointer where a BIOS puts it, and the loader named none); this kernel runs on one
+kernel image: code 0x101000..0x17d000, read-only data 0x17d000..0x1b8000, end 0x12a5000
+protections: paging true, supervisor write protection true, no-execute true, long mode true
+display memory: writes will be combined (page-attribute table 0x0007040600070106, was 0x0007040600070406)
+floating point: a program that has used nothing starts with MXCSR 0x1f80, read back after its first state is loaded (every exception masked)
+memory for programs: 50176 frames of 4 KiB, 0x2a00000..0xee00000
+file from the loader: Tailorbird (221392 bytes at 0x286c000)
+file from the loader: Surfbird (65304 bytes at 0x28a3000)
+file from the loader: clip.ppm (111008 bytes at 0x28b3000)
+file from the loader: clip.wav (614444 bytes at 0x28cf000)
+file from the loader: Research (70256 bytes at 0x2966000)
+file from the loader: G5Check (46152 bytes at 0x2978000)
+command line: image=52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 propose_image=dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28 edition=enterprise auto=Research then=menu
+further protections: supervisor execution prevention on, supervisor access prevention on, user-mode instruction prevention on
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+memory map replaced, read back from the page tables: 4511 pages of the kernel image, 280 pages of the loader's files, 200704 KiB of frame memory, 0 KiB of device memory; writable and executable at once: 0
+self-test:
+  pass the kernel opens its own register and records the native method by measurement
+  pass the running image measures as the value the loader named
+  pass a register written by the Python implementation verifies to the same head
+  pass the register of the research-baseline exercise verifies to the same head
+  pass one changed byte in an earlier event is refused
+  pass an incomplete final line is refused
+  pass the kernel appends events and its own register verifies
+  pass an event with a malformed time or an undefined authority is refused and nothing is written
+  pass a derived capability has the same rights or fewer, and revocation reaches everything derived
+  pass the draft compact record form round-trips every event
+  note the same 13 events: 6027 bytes as JSON, 2962 bytes in the draft compact form
+  pass every state machine is a complete, well-formed table, equal to the published tables
+  pass from every running state an integrity fault leads to SAFE, and SAFE is left only by stopping
+  pass a task becomes DONE only from EXITED by a verified result
+  pass the native ACR guards replay the scenario register (82 events, every kind) without a problem
+  pass no combination of roles hands a model or a program the means to start ACR use, administer or change the system
+  pass revoking a grant takes back what was handed on from it, in every holder
+  pass no memory is both writable and executable
+  pass code is executable and not writable
+  pass read-only data is neither writable nor executable
+  pass data is writable and not executable
+  pass address zero is not mapped, nor anything below the image
+  pass what is mapped is the kernel image, the loader's files read-only, and frame memory that is never executable; nothing else, each at its own address, none of it for user mode
+  pass every further protection the processor offers is on
+  pass a frame is handed out to one holder, comes back zeroed, cannot be given back twice, and memory outside the pool is not a frame
+  pass the kernel's heap gives each holder its own block and uses freed blocks again instead of new memory
+  pass a write to kernel code is refused by the processor
+  pass a write to read-only data is refused by the processor
+  pass executing an instruction that lies in writable data is refused by the processor
+  pass a read near address zero is refused by the processor
+  pass control: a write to ordinary data is allowed, so the probe can tell the difference
+  pass a write to the interrupt table is refused by the processor
+  pass a write to the segment table and task state segment is refused by the processor
+  pass a read of the page below each of the six stacks is refused by the processor
+  pass memory the kernel does not use is not mapped: the text display, the low mebibyte, what lies above the frame memory, and where devices are
+  pass frame memory is writable by the kernel and an instruction in it is refused by the processor
+  pass the timer interrupts and the tick count advances
+  pass a task not heard from within its quiet limit is LOST at the next sweep; one that reports is not; a claimed result that differs is FAILED
+  pass the system is OPERATIONAL after a verification that passed, and only then
+  pass an event the guards refuse leaves the register unchanged
+  note 13 processes ran for 44 timer periods; the timer took the processor back 44 times
+  pass a program runs in user mode in its own address space, writes through a system call and exits; the kernel kept what it wrote
+  pass a program that yields is resumed where it left off, three times
+  pass two programs that never yield are each preempted by the timer, at least three times, and each finishes
+  pass each of the two wrote its own number at the same address and found it unchanged: their memory is separate
+  pass a program's read of kernel memory is refused by the processor and ends that program only
+  pass a program's write to kernel memory is refused by the processor
+  pass an instruction reserved to the kernel is refused in user mode
+  pass a program reaches no device port
+  pass a program cannot execute its own writable data
+  pass a program that exhausts its stack meets the absent page below it and is ended
+  pass a system call that names kernel memory, unmapped memory or an impossible length is refused, and so is an undefined call
+  pass a program without a capability for the console cannot write to it
+  pass a program that never yields and never ends is stopped by the kernel when its budget is spent
+  pass in every address space a program reaches three pages, none both writable and executable, no kernel page, and the page below its stack is absent
+  pass no page of memory belongs to two processes
+  pass after all of it the kernel is in its own address space and its code and read-only data measure as before
+  pass every process is a task in the kernel's register: six DONE by the kernel's own reading of the output, six FAILED, one STOPPED
+  pass a task is not DONE on a claim: completion that names no result in the record is refused
+device on the bus: 00:00.0 maker 8086 device 29c0 class 06.00 line 255
+device on the bus: 00:01.0 maker 1234 device 1111 class 03.00 line 255
+device on the bus: 00:1f.0 maker 8086 device 2918 class 06.01 line 255
+device on the bus: 00:1f.2 maker 8086 device 2922 class 01.06 line 10
+device on the bus: 00:1f.3 maker 8086 device 2930 class 0c.05 line 10
+display: Bochs, 1920x1080, 2 page(s), 16384 KiB of its memory mapped at 0x80000000
+display memory: 4050 of the 4050 pages a picture is written to are mapped write-combining, read back from the kernel's tables
+display: a program that asks draws on the page that is not shown, and the kernel shows it when it is finished
+elapsed clock: delivered PIT interrupts (elapsed time can be lost under load)
+keyboard: a PS/2 controller answered
+sound: no device this kernel drives
+music: no FM synthesiser
+  pass the kernel's device mappings account for exactly the display and elapsed clock in use
+  note refused group single-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group valid-then-unknown: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note refused group capacity-plus-one: refused true, free frames 50176 before and 50176 after
+  pass rejected batch returns the frames of every member
+  note stop key while running: end Some(Stopped), task Some(Stopped), after 7 timer periods
+  pass the stop key ends a program that never yields, long before its budget
+  pass a program the person stopped is STOPPED in the kernel's task table, as it is in what the kernel observed of it
+  note sleep of 50 ms: None, end Some(Exited(0)), idle 51 of 52 timer periods
+  pass a program that sleeps 50 ms observes its full deadline and a successful return
+  note key while waiting: None, end Some(Exited(0)), idle 20 of 22 timer periods, 8 calls
+  pass a program waiting in a read of the keyboard is woken by each key's interrupt and reads the keys in order: it idled until the first and exited 0 on the third
+  note stop key while asleep: None, end Some(Stopped), idle 13 of 14 timer periods, syscall count 1, free frames 50176 before and 50176 after, task Some(Stopped)
+  pass the stop key ends a program that is asleep (for the longest sleep accepted: its deadline does not overflow) at once, and all its memory comes back
+  note stop key while waiting for a key: None, end Some(Stopped), idle 11 of 12 timer periods, 6 calls
+  pass the stop key ends a program that waits in a read of the keyboard; it had read Ctrl and Alt and was never handed Delete; all its memory comes back
+  pass a stop key pressed before a program is started does not stop it
+  note a 32-byte name: Ok(Some(Exited(0))); frames free 50176 before, 50176 after
+  pass a program under a name of 32 bytes is admitted and runs to its end
+  note a 33-byte name: Err("the program could not be admitted as a task"); frames free 50176 before, 50176 after
+  pass a program under a name of 33 bytes is refused admission as a task
+  pass a program that cannot be admitted as a task leaves no memory behind: as many frames are free after as before
+starting Research (70256 bytes, SHA-256 6f288497fc8c752d8c62e6b2e56429ac460b7737258d8a7b14217615710df431)
+U4L hidden 1 56 126 56 1
+U4L case 1 1 2 127 180 0 60 32 32 12 0 0 0 0 60 20 12 0 140 3 1 240 0 1 13 0 1 988048478
+U4L case 2 1 2 156 157 0 60 32 32 12 0 0 0 0 60 20 12 0 240 3 1 150 0 1 132 0 1 680491804
+U4L case 3 1 2 156 199 0 60 32 32 12 0 0 0 0 60 20 12 0 240 3 1 13 2 1 140 0 1 386400626
+U4L case 4 1 2 127 164 0 60 32 32 12 0 0 0 0 60 20 12 0 140 3 1 240 0 1 239 0 1 68571654
+U4L case 5 1 2 176 236 0 60 32 32 12 0 0 0 0 60 20 12 0 13 3 1 240 2 1 161 0 1 203722110
+U4L case 6 1 2 156 157 0 60 32 32 12 0 0 0 0 60 20 12 0 240 3 1 140 0 1 13 0 1 115087078
+U4L case 7 1 2 174 175 0 60 32 32 12 0 0 0 0 60 20 12 0 13 3 1 161 0 1 240 0 1 341609161
+U4L case 8 8 2 138 171 0 60 32 32 12 0 0 0 0 60 20 12 0 240 0 1 239 0 1 89 3 1 858492733
+U4L case 9 8 2 139 158 0 60 32 32 12 0 0 0 0 60 20 12 0 239 0 1 240 2 1 89 3 1 209121333
+U4L case 10 8 2 144 167 0 60 32 32 12 0 0 0 0 60 20 12 0 140 0 1 240 0 1 13 3 1 231079060
+U4L case 11 8 2 131 137 0 60 32 32 12 0 0 0 0 60 20 12 0 240 0 1 140 3 1 239 0 1 665748557
+U4L case 12 8 2 200 222 0 60 32 32 12 0 0 0 0 60 20 12 0 140 0 1 240 3 1 13 1 1 634731110
+U4L case 13 8 2 131 136 0 60 32 32 12 0 0 0 0 60 20 12 0 240 0 1 140 3 1 13 0 1 660766962
+U4L case 14 8 2 145 146 0 60 32 32 12 0 0 0 0 60 20 12 0 240 0 1 150 3 1 132 0 1 70520072
+U4L case 15 15 1 158 0 0 126 56 0 0 0 0 0 0 74 24 12 6 240 1 1 239 0 1 12 0 1 880742545
+U4L case 16 15 1 189 0 0 126 56 0 0 0 0 0 0 74 24 12 6 13 0 1 89 1 1 240 0 1 989969431
+U4L case 17 15 1 165 0 0 126 56 0 0 0 0 0 0 74 24 12 6 240 0 1 13 1 1 89 0 1 869342598
+U4L case 18 15 1 184 0 0 126 56 0 0 0 0 0 0 74 24 12 6 240 0 1 239 1 1 89 0 1 915923946
+U4L case 19 15 1 176 0 0 126 56 0 0 0 0 0 0 74 24 12 6 240 0 1 13 1 1 12 0 1 824794864
+U4L case 20 15 1 138 0 0 126 56 0 0 0 0 0 0 74 24 12 6 240 0 1 140 1 1 13 0 1 716735802
+U4L case 21 15 1 193 0 0 126 56 0 0 0 0 0 0 74 24 12 6 240 0 1 140 1 1 13 0 1 97859134
+U4L case 22 15 1 135 0 0 126 56 0 0 0 0 0 0 74 24 12 6 13 0 1 161 1 1 240 0 1 47824094
+U4L case 23 23 1 147 0 0 126 56 0 0 0 0 0 0 86 36 8 0 239 1 1 240 0 1 161 0 2 738232187
+U4L case 24 24 2 206 207 0 60 32 32 12 0 0 0 0 104 16 0 0 239 0 1 240 3 1 89 0 2 772952545
+U4L case 25 23 1 179 0 0 126 56 0 0 0 0 0 0 86 36 8 0 240 0 1 239 1 2 161 1 1 405866434
+U4L case 26 24 2 148 184 0 60 32 32 12 0 0 0 0 104 16 0 0 240 0 1 239 3 1 140 0 1 272569105
+U4L case 27 27 1 235 0 0 126 56 0 0 0 0 0 0 86 36 8 0 13 1 1 240 1 2 161 0 1 10551693
+U4L case 28 28 2 159 200 0 60 32 32 12 0 0 0 0 104 16 0 0 140 0 1 240 3 1 239 0 1 658552381
+U4L case 29 27 1 144 0 0 126 56 0 0 0 0 0 0 86 36 8 0 239 1 1 161 0 2 240 0 1 591935184
+U4L case 30 28 2 181 192 0 60 32 32 12 0 0 0 0 104 16 0 0 239 3 1 161 1 1 240 0 1 243027250
+U4L case 31 31 3 128 143 218 26 16 16 8 16 8 8 2 48 20 4 0 140 1 1 240 4 1 13 2 1 685265312
+U4L case 32 31 3 137 148 158 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 140 1 1 13 2 1 119632031
+U4L case 33 31 3 146 189 224 26 16 16 8 16 8 8 2 48 20 4 0 13 1 1 89 2 1 240 4 1 86447655
+U4L case 34 31 3 144 175 226 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 13 3 1 89 2 1 237797789
+U4L case 35 31 3 135 143 222 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 13 2 1 12 1 1 758566400
+U4L case 36 31 3 138 143 214 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 13 2 1 12 5 1 891290217
+U4L case 37 31 3 138 177 218 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 13 2 1 140 3 1 273155739
+U4L case 38 31 3 167 193 218 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 13 1 1 140 2 1 710092445
+U4L case 39 31 3 167 194 217 26 16 16 8 16 8 8 2 48 20 4 0 240 4 1 13 1 1 140 2 1 53304248
+U4L case 40 31 3 186 199 206 26 16 16 8 16 8 8 2 48 20 4 0 240 6 1 150 2 1 132 1 1 574814416
+U4L case 41 31 3 159 178 185 26 16 16 8 16 8 8 2 48 20 4 0 240 1 1 239 4 1 140 2 1 669703609
+U4L case 42 31 3 141 159 190 26 16 16 8 16 8 8 2 48 20 4 0 240 2 1 239 5 1 140 1 1 102651573
+U4L case 43 31 3 196 201 227 26 16 16 8 16 8 8 2 48 20 4 0 140 1 1 240 3 1 239 4 1 433073569
+U4L case 44 31 3 132 206 227 26 16 16 8 16 8 8 2 48 20 4 0 140 1 1 240 2 1 239 4 1 214359176
+U4L case 45 45 1 176 0 0 126 56 0 0 0 0 0 0 86 34 4 4 240 0 1 239 0 1 140 1 1 812404977
+U4L case 46 46 1 136 0 0 126 56 0 0 0 0 0 0 86 34 4 4 240 0 1 239 0 1 12 1 1 613892933
+U4L case 47 47 1 138 0 0 126 56 0 0 0 0 0 0 86 34 4 4 240 0 1 239 0 1 12 1 1 395086625
+U4L case 48 48 1 138 0 0 126 56 0 0 0 0 0 0 86 34 4 4 240 0 1 239 0 1 140 1 1 499291039
+U4L case 49 49 2 127 187 0 60 32 32 12 0 0 0 0 76 24 4 0 240 0 1 140 1 1 239 2 1 53127404
+U4L case 50 49 2 157 187 0 60 32 32 12 0 0 0 0 76 24 4 0 140 0 1 240 1 1 239 2 1 604585950
+U4L case 51 49 2 175 180 0 60 32 32 12 0 0 0 0 76 24 4 0 240 0 1 239 2 1 238 1 1 344892323
+U4L case 52 49 2 129 189 0 60 32 32 12 0 0 0 0 76 24 4 0 240 0 1 140 1 1 239 2 1 822131472
+U4L case 53 49 2 155 163 0 60 32 32 12 0 0 0 0 76 24 4 0 240 1 1 140 2 1 239 0 1 956310532
+U4L case 54 49 2 155 179 0 60 32 32 12 0 0 0 0 76 24 4 0 240 1 1 239 2 1 238 0 1 306946934
+U4L case 55 49 2 185 199 0 60 32 32 12 0 0 0 0 76 24 4 0 240 2 1 239 1 1 140 0 1 524821570
+U4L case 56 49 2 131 199 0 60 32 32 12 0 0 0 0 76 24 4 0 240 2 1 140 1 1 239 0 1 617513452
+U4L case 57 57 1 138 0 0 126 56 0 0 0 0 0 0 84 34 10 0 240 0 1 239 0 1 238 1 1 155946612
+U4L case 58 58 3 149 154 179 26 16 16 8 16 8 8 2 76 12 0 0 240 2 1 239 5 1 238 0 1 622412133
+U4L case 59 59 1 138 0 0 126 56 0 0 0 0 0 0 84 34 10 0 240 0 1 239 0 1 238 1 1 508460735
+U4L case 60 60 3 149 154 180 26 16 16 8 16 8 8 2 76 12 0 0 240 2 1 239 5 1 238 0 1 265984933
+U4L case 61 57 1 147 0 0 126 56 0 0 0 0 0 0 84 34 10 0 240 0 1 239 1 1 140 0 1 661989597
+U4L case 62 62 1 147 0 0 126 56 0 0 0 0 0 0 84 34 10 0 140 0 1 240 0 1 239 1 1 483075348
+U4L case 63 59 1 147 0 0 126 56 0 0 0 0 0 0 84 34 10 0 240 0 1 239 1 1 140 0 1 10291758
+U4L case 64 59 1 147 0 0 126 56 0 0 0 0 0 0 84 34 10 0 140 0 1 240 0 1 239 1 1 78507363
+U4L case 65 65 3 159 185 199 26 16 16 8 16 8 8 2 76 12 0 0 140 0 1 240 5 1 239 2 1 33578778
+U4L case 66 59 1 146 0 0 126 56 0 0 0 0 0 0 84 34 10 0 240 0 1 239 1 1 238 0 1 481860752
+U4L case 67 67 3 159 185 199 26 16 16 8 16 8 8 2 76 12 0 0 140 0 1 240 5 1 239 2 1 922640772
+U4L case 68 68 1 146 0 0 126 56 0 0 0 0 0 0 80 30 14 0 240 0 1 239 1 1 238 0 1 674193390
+U4L case 69 69 3 190 202 205 26 16 16 8 16 8 8 2 76 12 0 0 140 0 1 240 6 1 239 1 1 467768507
+U4L case 70 57 1 205 0 0 126 56 0 0 0 0 0 0 84 34 10 0 140 0 1 240 1 1 239 0 1 244095132
+U4L case 71 57 1 199 0 0 126 56 0 0 0 0 0 0 84 34 10 0 240 1 1 239 0 1 238 0 1 19022152
+U4L case 72 69 3 184 198 199 26 16 16 8 16 8 8 2 76 12 0 0 240 6 1 239 1 1 238 0 1 557123187
+U4L case 73 73 1 138 0 0 126 56 0 0 0 0 0 0 116 24 6 0 240 0 1 239 0 1 238 1 1 190128376
+U4L case 74 74 2 149 180 0 60 32 32 12 0 0 0 0 94 18 2 0 240 0 1 239 3 1 238 0 1 154699889
+U4L case 75 75 0 0 0 0 240 0 0 0 0 0 0 0 104 50 4 6 240 0 1 239 0 1 140 0 1 766150900
+U4L case 76 76 0 0 0 0 240 0 0 0 0 0 0 0 104 50 4 6 240 0 1 239 0 1 140 0 1 699187680
+U4L case 77 76 0 0 0 0 240 0 0 0 0 0 0 0 104 50 4 6 140 0 1 240 0 1 239 0 1 878911078
+U4L case 78 78 1 146 0 0 126 56 0 0 0 0 0 0 116 24 6 0 240 0 1 239 1 1 238 0 1 516042516
+U4L case 79 75 0 0 0 0 240 0 0 0 0 0 0 0 104 50 4 6 240 0 1 239 0 1 140 0 1 51733878
+U4L case 80 80 1 184 0 0 126 56 0 0 0 0 0 0 96 28 10 0 240 0 1 239 1 1 238 0 1 753319459
+U4L case 81 81 1 204 0 0 126 56 0 0 0 0 0 0 112 32 2 0 239 0 1 240 1 1 89 0 1 496995215
+U4L case 82 81 1 135 0 0 126 56 0 0 0 0 0 0 112 32 2 0 239 0 1 89 1 1 240 0 1 147171618
+U4L case 83 83 1 157 0 0 126 56 0 0 0 0 0 0 112 32 2 0 140 0 1 240 1 1 239 0 1 874380917
+U4L case 84 81 1 137 0 0 126 56 0 0 0 0 0 0 112 32 2 0 239 0 1 89 1 1 240 0 1 585146049
+U4L case 85 85 1 175 0 0 126 56 0 0 0 0 0 0 110 30 4 0 239 0 1 240 0 1 89 1 1 826137729
+U4L case 86 86 0 0 0 0 240 0 0 0 0 0 0 0 106 38 14 4 140 0 1 240 0 1 239 0 1 437505532
+U4L case 87 87 1 157 0 0 126 56 0 0 0 0 0 0 112 32 2 0 140 0 1 240 1 1 239 0 1 636962623
+U4L case 88 87 1 134 0 0 126 56 0 0 0 0 0 0 112 32 2 0 239 0 1 89 1 1 240 0 1 20606168
+U4L case 89 87 1 137 0 0 126 56 0 0 0 0 0 0 112 32 2 0 239 0 1 89 1 1 240 0 1 635538143
+U4L case 90 90 1 205 0 0 126 56 0 0 0 0 0 0 114 28 4 0 239 0 1 240 1 1 89 0 1 91473141
+U4L case 91 91 0 0 0 0 240 0 0 0 0 0 0 0 106 38 14 4 140 0 1 240 0 1 239 0 1 194925209
+U4L case 92 92 0 0 0 0 240 0 0 0 0 0 0 0 106 38 14 4 239 0 1 89 0 1 240 0 1 923460111
+U4L case 93 93 1 147 0 0 126 56 0 0 0 0 0 0 114 28 4 0 240 0 1 239 1 1 140 0 1 918789533
+U4L case 94 94 1 175 0 0 126 56 0 0 0 0 0 0 112 32 2 0 240 0 1 239 0 1 89 1 1 824847590
+U4L case 95 95 0 0 0 0 240 0 0 0 0 0 0 0 94 40 14 6 240 0 1 239 0 1 140 0 1 628552936
+U4L case 96 96 1 177 0 0 126 56 0 0 0 0 0 0 110 30 4 0 240 0 1 239 0 1 89 1 1 70769396
+U4L case 97 97 1 204 0 0 126 56 0 0 0 0 0 0 112 32 2 0 240 1 1 239 0 1 89 0 1 685623004
+U4L case 98 98 1 142 0 0 126 56 0 0 0 0 0 0 112 32 2 0 13 1 1 240 0 1 161 0 1 999388973
+U4L case 99 93 1 173 0 0 126 56 0 0 0 0 0 0 114 28 4 0 13 1 1 240 0 1 161 0 1 531627876
+U4L case 100 94 1 176 0 0 126 56 0 0 0 0 0 0 112 32 2 0 240 0 1 239 0 1 89 1 1 607287358
+U4L case 101 93 1 217 0 0 126 56 0 0 0 0 0 0 114 28 4 0 13 0 1 240 1 1 161 0 1 687131429
+U4L case 102 102 0 0 0 0 240 0 0 0 0 0 0 0 106 38 14 4 13 0 1 240 0 1 161 0 1 437918574
+U4L case 103 95 0 0 0 0 240 0 0 0 0 0 0 0 94 40 14 6 140 0 1 240 0 1 239 0 1 6474278
+U4L case 104 104 1 206 0 0 126 56 0 0 0 0 0 0 100 26 10 0 140 0 1 240 1 1 239 0 1 17429811
+U4L case 105 105 2 167 186 0 60 32 32 12 0 0 0 0 66 26 6 0 240 0 1 150 1 1 132 2 1 238211744
+U4L case 106 106 1 139 0 0 126 56 0 0 0 0 0 0 112 26 6 0 13 0 1 89 1 1 240 0 1 109485257
+U4L case 107 107 1 190 0 0 126 56 0 0 0 0 0 0 118 20 8 0 13 0 1 240 0 1 89 1 1 947332225
+U4L case 108 108 2 170 192 0 60 32 32 12 0 0 0 0 100 18 0 0 240 0 1 13 1 1 89 2 1 997202980
+U4L case 109 109 1 187 0 0 126 56 0 0 0 0 0 0 134 24 0 0 140 0 1 240 0 1 239 1 1 778524270
+U4L case 110 110 2 148 157 0 60 32 32 12 0 0 0 0 128 4 0 0 140 0 1 240 2 1 239 1 1 741125021
+U4L case 111 111 1 170 0 0 126 56 0 0 0 0 0 0 134 24 0 0 240 0 1 13 1 1 89 0 1 822847312
+U4L case 112 112 2 161 192 0 60 32 32 12 0 0 0 0 128 4 0 0 13 0 1 240 1 1 89 2 1 706109113
+U4L case 113 113 1 140 0 0 126 56 0 0 0 0 0 0 118 20 8 0 13 0 1 89 1 1 240 0 1 343018757
+U4L case 114 114 0 0 0 0 240 0 0 0 0 0 0 0 100 52 4 6 240 0 1 150 0 1 132 0 1 756341669
+U4L case 115 115 1 147 0 0 126 56 0 0 0 0 0 0 134 24 0 0 240 0 1 239 1 1 140 0 1 457441649
+U4L case 116 116 2 138 156 0 60 32 32 12 0 0 0 0 78 20 6 0 240 2 1 150 1 1 132 0 1 399660231
+U4L case 117 117 1 166 0 0 126 56 0 0 0 0 0 0 134 24 0 0 13 1 1 89 0 1 240 0 1 812639652
+U4L case 118 118 1 223 0 0 126 56 0 0 0 0 0 0 134 24 0 0 13 0 1 240 1 1 89 0 1 378375357
+U4L case 119 119 2 146 222 0 60 32 32 12 0 0 0 0 128 4 0 0 240 2 1 13 1 1 89 0 1 699674134
+U4L case 120 120 2 165 221 0 60 32 32 12 0 0 0 0 128 4 0 0 13 1 1 240 2 1 89 0 1 71714087
+U4L case 121 121 1 223 0 0 126 56 0 0 0 0 0 0 130 26 0 0 240 1 1 13 0 1 89 0 1 361753283
+U4L case 122 118 1 190 0 0 126 56 0 0 0 0 0 0 134 24 0 0 13 0 1 89 1 1 240 0 1 456398183
+U4L case 123 123 2 147 213 0 60 32 32 12 0 0 0 0 78 20 6 0 240 2 1 150 1 1 132 0 1 488353906
+U4L case 124 124 1 206 0 0 126 56 0 0 0 0 0 0 106 32 4 0 140 0 1 240 1 1 239 0 1 306136984
+U4L alternate 23 0 2 135 185 0 60 32 32 12 0 0 0 0 104 16 0 0 239 2 1 240 0 1 161 3 1 551238911
+U4L fail 0
+Research ended DONE: exit 0 after 0 s; 128 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 272 pages at the end, 0 of them the display's, 0 both writable and executable; 278 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes
+desktop: 1920x1080 at 1x UI scale

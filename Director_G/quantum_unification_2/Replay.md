@@ -90,3 +90,16 @@ python -IBO -X utf8 checks/u4k.py
 Requires the U4J dependencies. Recomputes the 4,861 fixed-product tests, the 32 remaining inputs and the [split catalogue](catalogue/SplitSlopes.tsv). Here `case` runs from 1 to 32 within U4K, independently of U4J numbering. Each line gives the total data, a hidden Gram, feasibility flags and the rational residual numerator and denominator. The last pivot is the last nonzero bordered minor. `bad2` marks a visible obstruction at two and `odd_checks` counts placements checked for a singleton degree when required.
 
 Use `SplitTest` and `U4K_Slopes` with the shared Lean and guest runners. Guest rows give index, Gram number, nonzero real-feasible hidden count, count satisfying the lattice half-sum test, zero residual counts with and without that test (disjoint), minimum scaled residual and scale, and sum of scaled residuals within the half-sum test. These figures precede the visible arithmetic test after excluding the original zero matrix. See [scope](SplitSlopes.md).
+
+## U4M
+
+The four component directories each contain a report, freestanding guest program, serial record, receipt and host verifier. The host commands below include the source tables, an alternative basis audit and a comparison to the restricted allocation. Use the repository layout.
+
+```sh
+python -IBO -X utf8 reviews/U4G/verify.py
+python -IBO -X utf8 reviews/U4H/verify.py --catalogue catalogue
+python -IBO -X utf8 reviews/U4L/verify.py --catalogue catalogue
+python -IBO -X utf8 reviews/U4N/verify.py --catalogue catalogue --fixed catalogue --audit-bases
+```
+
+For the doubled coordinate convention and the distinction between an orbit, a mark and a choice of hidden witness see [U4N](reviews/U4N/report.md). The verifier reconstructs the complete projection in `Placements.tsv`. It also exposes the larger set of 3,642 records, including the cases that fail the subgroup or slope tests.
