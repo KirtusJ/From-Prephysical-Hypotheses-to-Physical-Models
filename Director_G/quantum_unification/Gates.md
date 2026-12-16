@@ -171,3 +171,7 @@ At P7 and P12, the [modified interaction](Tuning.md) separates two tests. Exclus
 ### Q19 · 16 December 2026 UTC
 
 Require compatibility between the claimed domain of a local equation and the evolution from admitted data. [Q19](Transit.md) separates pointwise invertibility, preservation, smooth passage, nonlinear tangent data and the regular endpoint of a single canonical quantum mode. None of these checks supplies an observation or the missing quantum dynamics of geometry.
+
+### Q20 · 16 December 2026 UTC
+
+A regular temporal block at zero tensor passes only one background test. For [nonzero tensor](Folds.md) check the full polarization equations before eliminating auxiliaries, excite a local component from admissible data and compare readings at the same labeled proper time. A common adjustment to the initial metric must be separated from a response to the changed relative sign.

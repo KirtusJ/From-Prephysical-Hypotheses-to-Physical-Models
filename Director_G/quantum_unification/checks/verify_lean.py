@@ -255,7 +255,13 @@ modules={
 'SolderTuning':'radical nullRadical cost common critical squareTerm',
 'CrossGeometry':'eins crossing tangency upper lower',
 'CrossWronskian':'derivative residue line conjugate constant gram noZero light',
-'CrossContinuity':'pole oneLine'}
+'CrossContinuity':'pole oneLine',
+'FoldWaves':'reciprocal_bracket tuned_transverse speed_product unavoidable optimum',
+'FoldTriad':'expansion energy_at_root flow_D flow_J endpoint forcing other_root regular_bound',
+'FoldPulse':'derivative_r derivative_V gauss second_derivative reconstruct initial_pulse',
+'FoldMass':'sum_positive sum_bound determinant',
+'FoldResidue':'nilpotent parametrix add_logs',
+'FoldDetector':'pulse_positive equal_density gram pulse_cross separation'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

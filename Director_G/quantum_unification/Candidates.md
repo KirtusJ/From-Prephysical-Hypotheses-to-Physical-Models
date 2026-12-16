@@ -222,3 +222,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q19 · 16 December 2026 UTC
 
 **Reject a restriction to initially regular data as a sufficient repair to Q18.2.** The [crossing solution](Transit.md) contains higher magnetic modes that do not admit two independent continuously extendible directions. Two such directions occur on actual families of exact initial data. This defeats the stated differentiability requirement. The result concerns an explicitly stipulated candidate with givens, for disproof.
+
+### Q20 · 16 December 2026 UTC
+
+**Reject the [determinant prescription with only the stated pure tensor quartic](Folds.md) as a sufficient repair.** This explicitly stipulated candidate with givens repairs the zero-tensor characteristic problem at every finite gauge curvature. Paired solutions at nonzero tensor violate the stipulated metric domain of dependence. Changing the coefficient of the squared commutator cannot remove both faster branches simultaneously. Other algebraic interactions remain available for disproof.

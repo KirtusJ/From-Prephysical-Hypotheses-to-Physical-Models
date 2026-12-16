@@ -1,0 +1,32 @@
+\section{A reached double root}\label{sec:fold}
+
+\begin{theorem}\label{thm:fold}
+For every $G,g,m>0$, the action~\eqref{eq:action} at $q=1$ has a smooth incoming solution with a finite proper-time endpoint. The metric curvature and $F,C,H$ have finite limits. A scalar made from $B$ has unbounded proper derivative. The incoming solution therefore has no smooth continuation through that endpoint.
+\end{theorem}
+
+\begin{proof}
+Fix $a_*,E_*>0$. At $t=0$ prescribe, for small $\eps>0$,
+\[
+ a=a_*,\quad e=E_*,\quad x=\eps,\quad y=0,\qquad
+ W=\sqrt{m/(2g^2)-3\eps^2},\quad p=2g\eps^3/W .
+\]
+Then $D_0=6g^2\eps^2$, $J=4g^2\eps^3$, $R=Q=0$ and $h>0$. Evaluate the first two derivatives in~\eqref{eq:forcing} by their right sides. The resulting value
+\[
+ \mathcal A_* = 4g(e-\HH W)(p+gxW)>0
+\]
+uses contraction. Failure of the finite derivative condition alone would leave open whether any regular solution ever arrives.
+
+To address reachability write $U=(a,W,y,e,p)$ and $\dot U=V(U,x)$ from~\eqref{eq:velocity}. Solve the smooth ordinary differential equation
+\begin{equation}
+ t_s=Q,\qquad x_s=\mathcal A,\qquad U_s=QV,\qquad t(0)=0
+\end{equation}
+at the prescribed point. It gives $R_s=0$ and $t_{ss}(0)=-12g^2\eps \mathcal A_*<0$. For $s<0$ sufficiently close to zero, $t<0$ and $Q>0$. Division by $Q$ gives the actual field equations there. Taylor expansion yields
+\[
+ \dot x\sim\sqrt{\frac{\mathcal A_*}{24g^2\eps}}\,(-t)^{-1/2}.
+\]
+Along each comoving timelike geodesic the proper derivative of
+$B^I_{\mu\nu}B_I^{\mu\nu}=6(y^2-x^2)$ diverges. The invariant squared norm of its gradient tends to $-\infty$. Neither curvature in this metric nor any field strength involves $\dot x$ once the pressure equation is used.
+\end{proof}
+
+Even a continuous homogeneous continuation with the same canonical equations would have $(J-J_f)^{\cdot}\to \mathcal A_*$, since $\dd J_f/\dd D_0=x_f$. No nearby root then exists to the future. Substituting the other root $-2\eps$ changes $h$ by $-27g^2\eps^4/2$, violating the Friedmann constraint if the metric velocity and canonical data are continuous.
+\clearpage

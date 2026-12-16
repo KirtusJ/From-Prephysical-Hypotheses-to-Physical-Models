@@ -1,0 +1,32 @@
+\section{A local signal outside the metric domain}\label{sec:support}
+
+Take $q$ fixed and choose a sufficiently weak nonzero initial amplitude in~\eqref{eq:bg}. At least one tested speed $v$ is strictly greater than one at the turning slice and remains so for a short time. Let
+\[
+ d_g(T)=\int_0^T\frac{\dd t}{a(t)},\qquad
+ d_v(T)=\int_0^T\frac{v(t)}{a(t)}\,\dd t .
+\]
+Use a time short enough that the spatial circle does not wrap. Initial supports in $d_g(T)<|x|<d_v(T)$ cannot influence $(T,0)$ along the metric cone. This holds also for causal curves with transverse motion.
+
+\begin{lemma}
+For either faster branch there are smooth compact incoming data in each of the two indicated intervals giving a nonzero value of a local field component at $(T,0)$.
+\end{lemma}
+
+\begin{proof}
+For the first branch take the unknown $p$ and for the second take $r$. Both start with zero value and arbitrary compact velocity. Use $\sigma=d_v(t)$ and rescale the unknown by a nonvanishing time function to remove the first time derivative. The resulting equations have the form
+\[
+ w_{\sigma\sigma}-w_{xx}=f(\sigma)w+j(\sigma)P,\qquad P_\sigma=k(\sigma)w,
+ \qquad P(0)=0 ,
+\]
+with locally bounded coefficients, taking $j=k=0$ for the first branch. The initial velocity $w_\sigma(0,x)=h(x)$ is freely specifiable.
+
+Choose $h\ge0$ smooth of integral one inside either interval. The free solution is
+$w_0=\tfrac12\int_{x-\sigma}^{x+\sigma}h(u)\,\dd u$. It has supremum at most $1/2$ and equals $1/2$ at the event. Duhamel's formula on $[0,L]$, $L=d_v(T)$, gives
+\[
+ \norm{w-w_0}_\infty\le \tfrac12 L^2
+   \big(\norm f_\infty+L\norm j_\infty\norm k_\infty\big)\norm w_\infty .
+\]
+For small $L$ the multiplier is below $1/3$, so the value at the event stays positive. This estimate is independent of derivatives of $h$. One may scale the data down afterwards. Reconstruction gives $H^2_{0xz}=\ell p$ or $B^2_{0y}=r/(\ell D)$, respectively.
+\end{proof}
+
+This use of the one-dimensional equation also supplies an interior lower bound, beyond the usual support inclusion for hyperbolic systems~\cite{bar}. A narrower wave requires finer spatial preparation. No fixed instrumental resolution is assumed.
+\clearpage

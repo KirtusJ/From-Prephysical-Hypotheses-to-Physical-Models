@@ -2,6 +2,8 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
+[Q20. Nonlinear constraints and wave fronts of a charged massive two-form (PDF)](output/pdf/Q20%20-%20Nonlinear%20constraints%20and%20wave%20fronts%20of%20a%20charged%20massive%20two-form.pdf) · [Results and reproduction](Folds.md) · [Guest records](guest/q20/replay.py)
+
 [Q19. Magnetic evolution and singular tensor equations in Einstein-Yang-Mills theory (PDF)](output/pdf/Q19%20-%20Magnetic%20evolution%20and%20singular%20tensor%20equations%20in%20Einstein-Yang-Mills%20theory.pdf) · [Results and reproduction](Transit.md) · [Lean continuity theorem](lean/CrossContinuity.lean) · [Guest records](guest/q19/replay.py)
 
 [Q18.2. Characteristic covectors and loss of uniqueness in a modified tensor theory](Tuning.md) · [Exact checks](checks/solder_tuning.py) · [Lean](lean/SolderTuning.lean)
