@@ -278,3 +278,11 @@ Run `python -IBO checks/u43.py` against [the Lean record](lean/U43.json). The mo
 ### U44, U45 and U48
 
 Run `python -IBO reviews/U44/verify.py` and `python -IBO reviews/U45/verify.py`. The guest programs `U44_Moments` and `U45_Extend` have their column conventions in [U44 §7](reviews/U44/report.md) and [U45 §7](reviews/U45/report.md). The two guest archives include the exit rows. The tests do not integrate the metric equations. [U48](reviews/U48/report.md) is a second derivation of the U47 coefficient, using the existing U47 conventions and no additional numerical fit.
+
+### U52 and U53
+
+Run `python -IBO checks/u52.py`, Lean module `HiddenHolonomy`, guest application `U52_Holonomy` for [U52](Holonomy.md). The index order is that of §2. [U53](reviews/U53/report.md) gives a separate calculation on the same inputs.
+
+* Type 0 gives index, four degrees, swap bit, first dimension (−1 delegates index 0 to the U43 jump), height, two root pairings and full root multiplicity at that degree and bit.
+* Type 1 gives closure size, counts at heights 0 through 3, number of positive-height obstructed targets and sum of their obstruction dimensions. Type 2 gives target (zero for the common target, otherwise the input followed by subtraction of $J$), dimension, remaining coefficient of $J$ and the word.
+* Type 3 gives beta index, doubled determinant and counts at successive rounds of signed generation. Type 4 gives beta index and generation counts after deleting each row in (2) in turn. Type 5 counts balance trials, failures on deleting the $J$ correction, endpoints and ties of the beta weights. The grid has $2\le p,e\le6$, positive integral $q<\min(p,e)$ and $8\rho_0=0,\ldots,8$.
