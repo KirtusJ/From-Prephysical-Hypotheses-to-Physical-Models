@@ -14,6 +14,7 @@ modules={
 'RootLift':'even_saturation lift68 lift67 third_column pairing_thresholds primal_square dual_square dual_bound exception_parity',
 'RootIndex':'block_schur kernel_unchanged integer_half even_square lifting_step expand_index opposite factor_zero even_triple index_divisible extremal_values',
 'RootTriples':'swap_det last_four block_diff ternary_square residual_det ternary_obstruction nonzero_minor dual_completion no_radical_pair norm_eq ternary_sum independent integral_obstruction small_block block_value rad_pair cross_pair no_triple forced orthogonal_product',
+'FluxShare':'hidden_even saturated_turn threetoone projected_cap zero_norm lower_norms contraction weighted_floor fraction_value pair_share share_order root_example hidden_class shifted_constraints',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

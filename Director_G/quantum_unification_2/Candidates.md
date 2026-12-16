@@ -32,3 +32,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4I · Three marked lines · 16 December 2026 UTC
 
 **Stipulated test for disproof.** Keep all fluxes and all marked roots in a single $E_8$. Choose three distinct ordered degrees of index three, fixing the total Gram marking but leaving mutual products free. [U4I](RootTriples.md) gives explicit pair realizations with no joint embedding and an exact arithmetic test. The negative statement concerns this one-factor restriction.
+
+## U4J · Hidden flux on one root · 16 December 2026 UTC
+
+**Stipulated extension for disproof.** Admit a second $E_8$ with the same total Gram and all three marked roots still in the first one. [U4J](HiddenFlux.md) removes every one-factor arithmetic obstruction to the triple. A second optimization lets the hidden columns have arbitrary rank. The largest of the 124 minimum hidden shares of the stipulated classical Chern pairing is $(2\sqrt7-3)/12$. Physical identification remains open.

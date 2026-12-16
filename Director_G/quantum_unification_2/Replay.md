@@ -72,3 +72,11 @@ python -IBO -X utf8 checks/u4i.py
 ```
 
 Uses the U4F dependencies. Compares 383 guest summaries and the [full arithmetic obstruction table](catalogue/Obstructions.tsv). The `case` column starts at 1 and is repeated when two integral choices of inner products survive the real test. The `gram` column starts at 0 and indexes the sorted list of Gram representatives. The Lean module is `RootTriples`, the guest stem `U4I_Three`. [Scope of the checked claims](RootTriples.md).
+
+## U4J hidden flux
+
+```sh
+python -IBO -X utf8 checks/u4j.py --angles
+```
+
+The default check (without `--angles`) uses the [U4I table](catalogue/Obstructions.tsv), compares all coordinates and both lower-bound minors against the guest and regenerates the [visible and hidden witnesses](catalogue/HiddenFlux.tsv). The two tables join on `case`. Every row has three undoubled visible roots followed by four doubled visible columns after the hidden coefficients. The hidden root is any fixed root in the second factor. The guest prints case number, squared coefficient norm, four hidden Chern projections and two pairs of minors, zero when unused. The extra switch checks 4,861 fixed-product cases by rational and local tests. Use `FluxShare` and `U4J_Hidden` for fresh Lean and guest runs. [Scope and proof](HiddenFlux.md).
