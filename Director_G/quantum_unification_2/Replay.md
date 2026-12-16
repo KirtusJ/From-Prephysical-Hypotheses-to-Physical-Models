@@ -1,6 +1,6 @@
 # Reproduction of conditional calculations
 
-Run from this directory using Python 3.11 or later. The archive checks have no third-party dependencies. A failed comparison raises an exception under `-O` as well. Archive checks read stored evidence. They do not build a theorem, observe a particle or boot a machine.
+Run from this directory using Python 3.11 or later. U1 archive checks use the standard library. U3 also requires `python-flint` 0.9.0. A failed comparison raises an exception under `-O` as well. Archive checks read stored evidence. They do not build a theorem, observe a particle or boot a machine.
 
 ```sh
 python -IBO -X utf8 checks/u1.py
@@ -27,3 +27,14 @@ python -IBO -X utf8 guest/run.py U1_Threshold --work /path/to/work --out /path/t
 Compare the ordered `payload` list with [the stored JSON](guest/logs/U1_Threshold.json). The [transcript](guest/logs/U1_Threshold.serial) includes incidental boot details that can vary. For an ordinary local process with the same C arithmetic, compile `guest/U1_Threshold.c` with `-DHOST` and compare stdout to that list. This is a fallback for checking arithmetic only. Record fresh compiler and boot evidence separately.
 
 The receipts link measurements to archived source files in this record under ordinary trust in the parent environment. No cryptographic attestation, isolation against a dishonest host, independent physical measurement, or fully verified compiler is claimed.
+
+## U3 crossing and triplet threshold
+
+Use an environment with `python-flint==0.9.0` installed. The verification run used Python 3.14.7. The comparison proof uses exact fractions. The Taylor calculation uses 128-bit Arb enclosures. Either part may be run on its own via `checks/u3_bounds.py` or `checks/u3_taylor.py`. The combined command compares the independently entered laws, checks the five archived theorem records and matches the stored guest results against 12 cases at two mesh sizes. The second command repeats the event and mass brackets with more steps and a higher Taylor order.
+
+```sh
+python -IBO -X utf8 checks/u3.py
+python -IBO -X utf8 -c "import sys;sys.path.insert(0,'checks');import u3_taylor as t;t.checks(160,16)"
+```
+
+For a fresh Lean run choose `--only CrossingOrder`. For a new PCP-OS run use the guest command with `U3_Crossing` and a new output directory. Compare against [the crossing receipt](guest/logs/U3_Crossing.json). Its 24 rows list step count, case index, $10^3 a$, $10^6 s$, $10^6 g$, $10^3 y_t$, conversion flag, upper law code (1 inactive, 2 active), and the crossing time and residual at scale $10^9$. The guest and Taylor solvers use the same stipulated physical coefficients. Their numerical methods differ. No small sign near a decision boundary relies on the guest.

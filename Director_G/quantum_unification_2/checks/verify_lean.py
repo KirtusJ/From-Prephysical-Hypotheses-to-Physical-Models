@@ -10,6 +10,7 @@ src=root/'lean'
 pin='c44e0c8ee63ca166450922a373c7409c5d26b00b'
 modules={
 'HiggsThreshold':'window_limit on_diagonal off_diagonal convex_sinh window_even window_bound box lower_attained supplied upper_attained threshold_box lower_branch unit_possible scaled_ratio continuous_window attainable residual inverse_test matching_projection leading_alignment',
+'CrossingOrder':'terminal source_signs switch_sign trichotomy critical',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

@@ -29,3 +29,4 @@ Use exact identities and rational certificates where available. Near a sign, sin
 ## Working results
 
 * [U1 · A signed mass test and the Higgs threshold](Threshold.md). Scope of the benchmark failure and the exact range that remains. [Reproduction](Replay.md).
+* [U3 · The running top coupling and the triplet threshold](Running.md). Classification of admissible thresholds on the specified input box. [Reproduction](Replay.md).

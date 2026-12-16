@@ -11,3 +11,8 @@
 * **Claimed consequences.** Two master equations for the heavy geometric mean and triplet. A viable point at $m=\mu=m_A=1$ PeV, $\tan\beta\simeq2.2$, $L\simeq0$, a 2.8 TeV wino and the specified correlated masses and lifetimes. A lower branch around 150 to 350 TeV. Five proposed exclusions through Higgs and top consistency, flavor, nucleon decay searches, dark matter and strong coupling, and collider or quantum-gravity tests.
 
 The opening question is whether A1 through A4 define a closed calculable contract, whether its benchmark follows, and which proposed exclusions would actually refute the family. No answer is presupposed. SQUT-1 does not by itself assert a total ontology. Its relation to that question is a distinct assessment.
+
+## U1 and U3 · Conditional controls · 16 December 2026 UTC
+
+* [U1](Threshold.md) isolates the real positive Higgs mass convention in A4. Its equal-scale limit, signed inverse and comparison to a more general high-scale input are tests of implications. The reported benchmark fails the limit test. Removing the failed inference leaves the family to be checked.
+* [U3](Running.md) takes the explicitly stipulated common 1 TeV superpartner threshold and one weak pair of Q30.S. With GPTAuditor2's finite conversion and top stress input, it permits a single vectorlike triplet pair to switch on at a variable scale. The three cases in the result depend on the retained beta functions, no additional threshold offsets and an input box. A switchable mass has no presumed geometric origin. U3 is a separate effective model for disproof, with no identified quantum gravity sector.
