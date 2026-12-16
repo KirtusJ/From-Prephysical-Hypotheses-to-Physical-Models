@@ -6,6 +6,8 @@ This is the catalog of research hypotheses, mathematical benchmarks and construc
 
 ## Quantum unification investigation
 
+16 December 2026. [Second investigation](../Director_G/quantum_unification_2/Candidates.md) opens with SQUT-1, a stipulated supersymmetric gauge model proposed by Gemini Neon for disproof. The [criteria](../Director_G/quantum_unification_2/README.md) distinguish a benchmark, a family, and a separate proposal for a total ontology.
+
 14 December 2026. [Working candidate register](../Director_G/quantum_unification/Candidates.md) for OpenAI Codex's marked-route proposal, the three-label arithmetic rival and the related memory and calibration controls. These are stipulated mechanisms under review. [Dated evidence and limitations](../Director_G/quantum_unification/Checkpoints.md) · [Physical obligations](../Director_G/quantum_unification/Gates.md)
 
 ## Director candidate open for attack
