@@ -183,3 +183,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q22 · 16 December 2026 UTC
 
 [Clock and tree tests](Transmission.md). A delayed central ray and a first arrival are different questions. Test transverse paths, including their second variation about the reference. Take the angular integral only after controlling the backward limit. Distinguish ordered helicity labels from normalized two-boson states.
+
+### Q23 · 16 December 2026 UTC
+
+[Product gauge tests](Link.md). Changing the cubic requires a new action. Test a singular change of variables on solutions, include right spin signs in the stabilizer and retain arbitrary coupling ratios. Vortex existence and full stability are distinct.

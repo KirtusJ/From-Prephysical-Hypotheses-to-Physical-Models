@@ -269,7 +269,10 @@ modules={
 'GramControls':'first_integral conserved_stress dominant born_check poles pole_mismatch',
 'StressEdge':'gram_max cauchy_margin small_gap edge_absorption endpoint wide adverse negative',
 'StressClock':'clock boost trace_index shoulder_bound short_bound sharp_family delay_bound resolutions spectrum',
-'StressSpin':'stress_trace crossed moment same opposite crossover perturbative polarization spin_one_residue contact_subtract'}
+'StressSpin':'stress_trace crossed moment same opposite crossover perturbative polarization spin_one_residue contact_subtract',
+'LinkSpectrum':'minimum missing_direction neutral_rotation splitting strict_order coupling symmetric_count index',
+'LinkMagnetic':'chiral_norm split split_origin jacobian_ray zero_family critical gaussian_real gaussian_imag longitudinal',
+'LinkRunning':'projection D_margin G_margin bound completion rate angle uniform small_remainder'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

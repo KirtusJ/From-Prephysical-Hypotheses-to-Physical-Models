@@ -1,0 +1,22 @@
+\section{Checks and reproducibility}
+
+Four isolated PCP-OS boots ran freestanding integer programs. Host comparators used separate representations. The same hardware, problem statements and some conventions enter both computations.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Calculation & Matched records & Rejected mutations\\\midrule
+Chiral representations & 62 & 499\\
+Link and gauge spectra & 32 & 333\\
+Gauge and scalar running & 228 & 3,618\\
+Magnetic Hessian & 200 & 3,000\\\midrule
+Total & 522 & 7,450\\\bottomrule
+\end{tabular}
+\end{center}
+
+The representation check constructs spin matrices from five occupation bits, tests central subgroups and compares shifted weight products with dimensions from simple roots. The link check differentiates the 110-variable polynomial by symmetric differences. For possible eigenvalues $0,a,b$ the host computes $\tr[(H(H-aI)(H-bI))^2]$ from six moments. Vanishing for a real symmetric matrix excludes every other eigenvalue. Separate signed entries detect reversed mixing.
+
+The running test contracts one-loop tensors on all $15^2$ equality patterns of four row and column indices. An unused axis corrects any determinant sign. The host expands invariant monomials. The magnetic test reconstructs Hessians from finite differences and compares with the four algebraic eigenvalues, including the singular threshold. Deliberate changes test the named comparators only.
+
+\subsection{Formal scope}
+
+Three Lean sources check selected identities for the vacuum and spectrum, magnetic derivatives and the running inequalities. The archive identifies 26 declarations by name. The group classification, existence of vortices, linearized field equations, general beta functions and integrated flow argument still require mathematical reasoning beyond those declarations. The guest records are computational evidence, with no laboratory measurements.
+\clearpage
