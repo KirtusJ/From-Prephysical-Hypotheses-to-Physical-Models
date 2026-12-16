@@ -36,3 +36,7 @@ python -IBO -X utf8 checks/compose_assessment.py --out Assessment-local.pdf
 ```
 
 Append `--boot all --work PATH` to the first command for a fresh serial comparison with the PCP-OS research environment. The 117 guest rows matched on reboot. The comparator rejected 1,872 individual changes. The parent and guests share the computer. The checked PDF has SHA-256 `700a0e76394781938a188231a0acc100059412c1eacb2d20a607e7073b300624`.
+
+## Supplementary sensitivity test
+
+[Q30.S · One-pair crossing with gauge terms at two loops](GaugeResidual.md). The sign of the mismatch reverses in the gauge-only diagnostic. Neither endpoint is an exact three-coupling fit. This separate test leaves the theorem and the paper's one-loop assumptions unchanged.
