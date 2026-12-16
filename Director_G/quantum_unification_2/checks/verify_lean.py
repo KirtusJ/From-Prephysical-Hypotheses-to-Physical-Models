@@ -38,6 +38,7 @@ modules={
 'TripleClass':'cycle primitives shiftLeft shiftCenter shiftRight pairing traceFormula transverse oppositeMotion leaveDivisor',
 'SpinCounts':'odd_ratios ratio_step ratio_strict odd_reduce two_odd_one_even odd_blind low_waves ff_step vv_step ev_reduce two_even_plus gap_bounds three_even near_crossing integer_cases mixed_separation two_even_one_odd scalar_tail fermion_tail vector_tail full_weight lattice_complex lattice_real',
 'HiddenHolonomy':'projector_rigid gap_forces_parallel deficit common_pair independent_partner hidden_balance fixed_beta_bound scaling no_mixing separate_terms orthogonal_profiles coincident_profiles',
+'SmallSpectrum':'low_column_bound endpoints factor_positive factor_switch relative_factor static_factor torus_control sharp_remainder crossing_control project_two relative_hilbert mode_polynomial static_square first_mode_guard',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

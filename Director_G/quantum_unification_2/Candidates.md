@@ -146,3 +146,7 @@ On the A and B triangular branches, [U44](reviews/U44/report.md) distinguishes p
 ### U52 and U53 · Hidden holonomy
 
 [U52](Holonomy.md) fills both members of two doublets in the hidden factor while retaining the U43 products, moving base and zero total period. Orthogonal profiles allow a proof of full restricted hidden $E_8$ holonomy at every sufficiently small nonzero parameter, in the stated classical problems. This excludes a fixed $\operatorname{Spin}(16)/\mathbb Z_2$ connection reduction. It leaves the visible quark failure in place. [U53](reviews/U53/report.md) checks the elliptic projection and the role of the two separate scales. Smooth choice of the input kernels across rank jumps remains unproved.
+
+### U56 · Accuracy of the small-mode comparison
+
+[U56](SmallSpectrum.md) assumes a fixed gapped covariant derivative and a perturbation in its Coulomb gauge, with norm of the bracket map at most $\delta$ times the gap of the derivative. The comparison on split parallel sections controls relative errors independently of ratios of approximate eigenvalues. The optimal constant for eliminating higher modes at zero momentum differs from the ordered spectral constant above the stated threshold. These results apply to the indicated geometric operator. Its identification with a complete physical mass or contact measurement requires an action and a prescription for currents.

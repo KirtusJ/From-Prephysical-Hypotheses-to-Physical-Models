@@ -286,3 +286,7 @@ Run `python -IBO checks/u52.py`, Lean module `HiddenHolonomy`, guest application
 * Type 0 gives index, four degrees, swap bit, first dimension (−1 delegates index 0 to the U43 jump), height, two root pairings and full root multiplicity at that degree and bit.
 * Type 1 gives closure size, counts at heights 0 through 3, number of positive-height obstructed targets and sum of their obstruction dimensions. Type 2 gives target (zero for the common target, otherwise the input followed by subtraction of $J$), dimension, remaining coefficient of $J$ and the word.
 * Type 3 gives beta index, doubled determinant and counts at successive rounds of signed generation. Type 4 gives beta index and generation counts after deleting each row in (2) in turn. Type 5 counts balance trials, failures on deleting the $J$ correction, endpoints and ties of the beta weights. The grid has $2\le p,e\le6$, positive integral $q<\min(p,e)$ and $8\rho_0=0,\ldots,8$.
+
+### U56
+
+Run `python -IBO checks/u56.py`, Lean module `SmallSpectrum` for [the small-eigenvalue theorem](SmallSpectrum.md). The rational cases use the half-angle map at $i/40$ for $i=1,\ldots,39$ and the second angles defined in the script. The verifier checks the rotating-frame spectral polynomial, a sign bracket around its smaller root, the complementary square, an upper trial vector and the flat crossing. No separate guest is needed for these algebraic examples.
