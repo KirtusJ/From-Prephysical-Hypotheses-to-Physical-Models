@@ -261,3 +261,11 @@ Run `python -IBO reviews/U33/verify.py` and `python -IBO reviews/U38/verify.py` 
 ### U42
 
 Run `python -IBO checks/u42.py` with [the proof record](lean/U42.json). Regenerate the formal record by the standard Lean command with `--only PeriodPair` and the serial evidence with `guest/run.py U42_Period`. Types 0 and 1 give doubled roots with both ambient second cohomologies and the four normal contractions. Type 2 gives the fourteen coefficient words in order d,p,n. Types 3 and 4 give the deletion histogram and the two signed minors. Host elimination and guest permutation expansion are independent computations on shared inputs.
+
+### U43
+
+Run `python -IBO checks/u43.py` against [the Lean record](lean/U43.json). The module is `SymmetryArc`, and the guest application is `U43_Arc`. Type 0 uses base-three words in a,b,c order with x most significant and gives the orbit and three coefficients. Type 1 gives character counts. Type 2 uses lambda, s, e and both full determinants with coefficients 2,3,5,7,11,13 in the order of [§2](Symmetric.md). Type 3 indexes the four zero types a,b,c-positive,c-negative with x least significant in base four, their geometric multiplicities and the number of simple product tests among the first three. Type 4 gives the total number of base points. The finite tests do not certify the connection deformation.
+
+### U46 and U47
+
+[U46](reviews/U46/report.md) gives a mathematical review. Use `python -IBO checks/u47.py`, module `TripleClass`, application `U47_Cube` to check [the displacement calculation](Motion.md). Type 0 gives three zero-indexed word positions from U42, the primitive convention, the number of nonzero monomial coefficients and the two ordered triple traces. Type 1 gives the word and contributing triple counts. The host checks the intermediate differential identities, two dense examples and the normal pairing. The guest implements a separate sparse contraction with bounded integer arrays.

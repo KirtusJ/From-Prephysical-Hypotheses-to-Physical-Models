@@ -126,3 +126,11 @@ On [the rank-eight locus of B](reviews/U33/report.md) a positive doublet restric
 ### U42 · Simultaneous gauge and differential conditions
 
 [Relative periods](Periods.md) tests changing integrable fields near the split B bundle with both signs of the visible neutral Higgs root active. The sharp branch of U38 violates the period constraint for every smooth hidden response through the stated point. A different locus of projective dimension 13 permits cancellation through degree two by a hidden pair. This is an infinitesimal result. It supplies no nonzero vacuum or observation.
+
+### U43 · Exact local branch on a symmetric family
+
+[The simultaneous deformation](Symmetric.md) uses the two independent root sectors at the exceptional point of U42. Two symmetries of the cover reduce the real relative periods to one complex test in addition to integrability. Both are solved on a moving family. The branch realizes charged losses of two up and one down pair under C or I. The unresolved masses and additional gauge generators remain material physical defects.
+
+### U46 and U47 · Local checks and displacement
+
+[Independent geometric review](reviews/U46/report.md) gives a short charge calculation on the U43 branch. [The cubic obstruction](Motion.md) forces the base away from the split jumping locus at order two. This result uses both directions in each of two isolated root algebras. The first-order product is nonzero in each. A vanishing net period coexists with two nonvanishing separate obstructions.
