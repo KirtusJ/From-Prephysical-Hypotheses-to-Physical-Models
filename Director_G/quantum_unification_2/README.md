@@ -25,3 +25,7 @@ A failed benchmark is a local result. A family-wide negative requires a contradi
 ## Evidence discipline
 
 Use exact identities and rational certificates where available. Near a sign, singularity or boundary, check the limit and use error control small enough to decide that comparison. Report the unresolved interval if it reaches both outcomes. Recompute consequential values by a method with different failure modes. Preserve adverse cases and check the actual files used. Host and guest share hardware. Model outputs are challenges, never a vote or an observation of nature. Operational records stay local. This is a working research supplement.
+
+## Working results
+
+* [U1 · A signed mass test and the Higgs threshold](Threshold.md). Scope of the benchmark failure and the exact range that remains. [Reproduction](Replay.md).
