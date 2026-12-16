@@ -106,3 +106,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U32 and U34
 
 **Stipulated simultaneous extensions.** Use the three visible and hidden choices of [U34](Extensions.md), with the regular reductive subgroups specified there. Require a common Kähler class and ordinary Hermitian–Yang–Mills equations for both factors. A second, distinct test adds root sources to the numerical shifts from U29. Either test permits positive displacements and the stipulated differential class still vanishes. [U32](reviews/U32/report.md) shows why the A branch still fails a tree-level quark mass requirement, even including small visible gauge deformations. B requires a separate flavor test. A premise demanding exact supersymmetry of a quantum vacuum would require substantially more.
+
+### U24
+
+**Three explicitly distinct curvature prescriptions.** [Coupled equations](Coupled.md) fixes the balanced class, basic differential class, tangent connection and scope of the perturbation in each case. The actual Chern equation without the extra tangent instanton condition and the independent tangent instanton equation admit local solutions for independent small parameters. Combining both requirements on the actual metric instead forces pointwise cancellation near the smooth Kähler point. The result uses a fixed smooth geometry. There is no identification with an all-orders vacuum or a uniform statement over degenerating metrics.

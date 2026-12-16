@@ -241,3 +241,7 @@ Run `python -IBO verify.py` in [reviews/U32](reviews/U32) and `python -IBO check
 
 * U32 compares 18 component rows, including all 32 supports at four slope choices. It tests characters, closed subsets and allowed charges.
 * U34 compares 16 component rows. The case numbers 0, 1, 2 denote A with T, A with R, B with R in order. Type 1 gives case, zero-based generator, its four line entries, swap bit, invariant dimension and the two weights. Type 2 gives case, Gram determinant, number of generator pairs summing to a root, size and maximum height of the closure, ambient second-cohomology failures there, root count and zero-degree root count in the selected real span, and the full split hidden root count after the Wilson projection.
+
+### U24
+
+Run `python -IBO checks/u24.py`. Use the Lean instructions with `--only CoupledWindow`. The host test uses a rational exterior algebra in a unitary frame. It checks 126 covectors on nine input basis elements, with 1,020 sign detections, 1,020 factor-of-two detections and 1,089 failures without closure in the specified controls. Those numbers count algebraic substitutions. They have no statistical interpretation.

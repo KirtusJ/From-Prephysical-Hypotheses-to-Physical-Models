@@ -30,6 +30,7 @@ modules={
 'PhaseClass':'integrated killedByDegree doubleOrder exactFour independent gram pairSums index atLift noCorrection',
 'DeckLift':'flagCoeff polarTest hitEq shiftSum oppositeSum corrSum offRadical onRadical row expandRow census gaussProjection nonzeroChoice',
 'RootExtension':'bianchi raises liftStep approximate integrate positiveEnergy orbitIsomorphism separateShifts hiddenCompensation visibleCompensation positiveWeights',
+'CoupledWindow':'ontoBlock localWindow uniformWindow noUniformity tangentDefect defectNonzero',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
