@@ -64,3 +64,11 @@ python -IBO -X utf8 checks/u4f.py
 ```
 
 The standard library, U4D host source and U4A review directory are required. The host regenerates the list of Gram matrices, checks all 383 guest inputs and summary rows and compares the full tab-separated catalogue, including witnesses. The eleven Lean records belong to `RootIndex`. Use `U4F_Indices` with the common guest runner. The proof of the lattice embedding and the geometry are in [the text](RootIndex.md).
+
+## U4I simultaneous roots
+
+```sh
+python -IBO -X utf8 checks/u4i.py
+```
+
+Uses the U4F dependencies. Compares 383 guest summaries and the [full arithmetic obstruction table](catalogue/Obstructions.tsv). The `case` column starts at 1 and is repeated when two integral choices of inner products survive the real test. The `gram` column starts at 0 and indexes the sorted list of Gram representatives. The Lean module is `RootTriples`, the guest stem `U4I_Three`. [Scope of the checked claims](RootTriples.md).

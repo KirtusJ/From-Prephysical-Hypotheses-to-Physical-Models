@@ -28,3 +28,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ## U4F · Marked fluxes at equality · 16 December 2026 UTC
 
 **Stipulated subclass for disproof.** Impose equality of all four bounds in U4D and allow free isometric placement of the fluxes and marked roots into one $E_8$. Record [one-root indices and one- and two-root feasibility](RootIndex.md). Primitivity, simultaneous realization of an entire matter spectrum and corrections to the field equations would be additional conditions.
+
+## U4I · Three marked lines · 16 December 2026 UTC
+
+**Stipulated test for disproof.** Keep all fluxes and all marked roots in a single $E_8$. Choose three distinct ordered degrees of index three, fixing the total Gram marking but leaving mutual products free. [U4I](RootTriples.md) gives explicit pair realizations with no joint embedding and an exact arithmetic test. The negative statement concerns this one-factor restriction.
