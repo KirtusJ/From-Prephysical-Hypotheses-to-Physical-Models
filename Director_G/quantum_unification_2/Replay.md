@@ -226,3 +226,7 @@ Run `python -IBO checks/u30.py`, `python -IBO checks/verify_lean.py --only DeckL
 * Row 1 gives the control (0 for the equal-parameter example, 1 for the nonchiral example), the size of the linear complement and the count over both factors.
 * Row 2 fixes the visible interchange root for example 0. After the zero-flux root count and number of admissible hidden pairs, thirteen counts give the distribution by surviving hidden root count from 0 to 12.
 * Rows 3 give the example number, visible and hidden interchange choices, failures among the sixteen fixed points of each of $d,j,dj$, then the number of surviving zero-flux hidden roots for example 0. The sentinel $-1$ omits this last calculation for example 1. Choice 0 is zero, 1 is the last-coordinate root $e_6-e_7$ and 2 is the vector $t$ in [Descent](Descent.md). Sign twists are zero in these rows.
+
+### U23B and U26
+
+Run `python -IBO verify.py` in each of [reviews/U23B](reviews/U23B) and [reviews/U26](reviews/U26) with Python 3.14. U23B tests height, polarizations, rank loss and monomial filters. U26 tests modular rank witnesses, deck action and independent arithmetic controls. The receipts and serial records refer to distinct offline PCP-OS boots on a common host. The geometric arguments and the relation to a physical compactification are outside the verifiers.

@@ -94,3 +94,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U30
 
 **Stipulated quotient conditions for disproof.** Restrict to torus lifts and the same degree-four differential prescription. [Descent](Descent.md) tests the fixed visible action both with and without a compensating hidden action. On the equal-parameter three-generation index example the visible action by itself fails. There are hidden actions that restore the prescribed period condition. The nonchiral original-ray control gives the opposite result for the same type of paired roots. The test is separate from the full instanton equations and phenomenology.
+
+### U23B and U26
+
+**Tests of two proposed escapes from the classical quark obstruction.** [U23B](reviews/U23B/report.md) completes the marking test for small colorless displacements at fixed complex structure. In the last case the quark statement requires less than simultaneous integrability of all 85 coordinates. [U26](reviews/U26/report.md) finds a nontrivial space of possible genus-zero contributions after moving the hypersurface. The test uses the visible bundle. Neither the physical weights nor the required quantum background have been established. The [differential flux obstruction](Phase.md) remains in force at the original example.
