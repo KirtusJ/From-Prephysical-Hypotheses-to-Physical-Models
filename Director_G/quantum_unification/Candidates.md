@@ -254,3 +254,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q27 · A nonzero classical family determinant · 16 December 2026 UTC
 
 [Stipulated test](Family.md). Retain the rank calculation on the special member. Reject simultaneous classical stability on the proposed ray. A visible subline, an independent visible summand and the hidden terminal subline test different claims.
+
+### Q28 · A common heterotic bundle pair · 16 December 2026 UTC
+
+[Explicitly stipulated construction](Common.md). Retain the solution of the specified geometric system and the separate finite moment test. No implication of an exact string vacuum. Test gauge breaking and matter after descent.

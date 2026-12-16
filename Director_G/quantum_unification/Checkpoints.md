@@ -526,3 +526,7 @@ Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 pres
 ## Q27 · 16 December 2026 · Rank of a three-family matrix
 
 [Study and evidence](Family.md). Independent cochain orders agree on the missing coefficient. Four fresh PCP-OS boots matched 398 numerical rows and comparators rejected 4,108 changes. Lean checked twelve additional declarations, 1,590 total. The five surviving tens do not determine a physical Higgs sector.
+
+## Q28 · 16 December 2026 · Common stability and the coupled equations
+
+[Study and evidence](Common.md). Both bundles are stable at the same class. The classical rank survives with three tens. The polystable direct sum qualifies for a large-radius theorem with a tangent instanton. Four UEFI boots matched 565 rows. Comparators rejected 5,351 changes. Host Lean checked twelve additions, 1,602 total.

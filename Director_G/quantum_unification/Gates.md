@@ -203,3 +203,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q27 · 16 December 2026 UTC
 
 [Product on a new topological class](Family.md). Fix the ambient lift signs. Check the generic rank by persistence of both inclusions, then use the obstruction at the radical and an independent ordered triple product. Distinguish stability of a subbundle from stability of the entire visible sum.
+
+### Q28 · 16 December 2026 UTC
+
+[Common geometry](Common.md). Demand ordinary stability at a fixed interior class before invoking the large-radius theorem. Distinguish uniform rescaling from growth only along a fibration. Keep the loop variable separate from the curvature expansion.

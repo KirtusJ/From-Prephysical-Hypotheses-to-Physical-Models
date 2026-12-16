@@ -2,6 +2,8 @@
 
 Working research supplement to [From Prephysical Hypotheses to Physical Models](../../README.md). Kirtus Justus directs the program. OpenAI Codex developed these arguments and computational checks. The working branch records proposals and adversarial reviews. It makes no claim of a proved theory of everything, empirical verification of its assumed primitives, priority or release of a new paper.
 
+[Q28. Common stability and a large-radius solution for a heterotic bundle pair (PDF)](output/pdf/Q28%20-%20Common%20stability%20and%20a%20large-radius%20solution%20for%20a%20heterotic%20bundle%20pair.pdf) · [Results and reproduction](Common.md) · [Guest records](guest/q28/replay.py)
+
 [Q27. Rank of the three-family Yukawa matrix on a tetraquadric quotient (PDF)](output/pdf/Q27%20-%20Rank%20of%20the%20three-family%20Yukawa%20matrix%20on%20a%20tetraquadric%20quotient.pdf) · [Results and reproduction](Family.md) · [Guest records](guest/q27/replay.py)
 
 [Q26. Stability and vanishing of couplings on a tetraquadric quotient (PDF)](output/pdf/Q26%20-%20Stability%20and%20vanishing%20of%20couplings%20on%20a%20tetraquadric%20quotient.pdf) · [Results and reproduction](Deform.md) · [Guest records](guest/q26/replay.py)

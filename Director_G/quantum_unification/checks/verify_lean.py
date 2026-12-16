@@ -281,7 +281,9 @@ modules={
 'DeformMoments':'inverse jump_pair generic_cone tree_weights divisor_bound',
 'DeformKernel':'minor radical primitive pole rank_sum special',
 'FamilySlope':'dual visible hidden disjoint point sign_control',
-'FamilyRank':'split_radical determinant nonsplit residue twisted_count width'}
+'FamilyRank':'split_radical determinant nonsplit residue twisted_count width',
+'CommonWeights':'visible hidden balance slack guard fibre_wall',
+'CommonScale':'roots lower average correction contraction trace_norm'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):
