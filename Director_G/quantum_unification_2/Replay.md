@@ -157,3 +157,19 @@ python -IBO -X utf8 checks/u18.py
 ```
 
 Formal module `WeakPairs` has log `lean/U18.json`. The guest name is `U18_Weak`. Rows start with $f,g,h,o,r$ in [WeakPairs](WeakPairs.md). They continue with six solved coordinates of $a$, three of $p$, the determinants for $c$ and $p$ on the $25R$ source, the stacked determinant, the augmented rank and the minor on the first independent augmented columns. Scalars are residues modulo 1009. For the U4Q color argument run `checks/u4q.py` as well.
+
+## U2
+
+```sh
+python -IBO -X utf8 checks/u2.py
+```
+
+The formal modules and their single-module logs are `SoftMatching` (`lean/U2m.json`), `UnsignedMass` (`lean/U2p.json`), `ComplexShift` (`lean/U2c.json`). Guest `U2_Phase` writes rows keyed as follows.
+
+1. Count of the $3^7$ signed input grid, positive projected mass count, vanishing residual count, vanishing residual with nonzero adjoint and positive projected mass count, sum of squared residuals.
+2. $10^6D$ and $-73^2 10^{12}N(u,D,-u)/2$ at $u=110/73$.
+3. Upper radius numerator and denominator, triangle count, first, last and number of displacements excluded by that radius, in steps of $1/1000$.
+4. $20x,9h,cR,cS,3600c^2\det M$ with $c=719100$.
+5. $341172$ times the squared moduli of $1,z,w,11-5z/3+w,1-3z+w,3-2z$ in order.
+
+The grid in row 1 is an algebraic control. Positivity and the other physical requirements are not imposed on its inputs. See [Matching](Matching.md) and [Phases](Phases.md).

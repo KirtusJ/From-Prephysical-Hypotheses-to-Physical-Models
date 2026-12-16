@@ -70,3 +70,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U18
 
 **Stipulated weak sector.** In [U18](WeakPairs.md) vary the last extension while preserving the leading color calculation and the level-three visible charge assignment of U4Q. Each marking admits an ordinary polystable bundle with one excess weak and one excess color pair. The weak multiplicity can vary even at the same color multiplicity. The tests do not fix masses or normalized gauge couplings.
+
+### U2
+
+**Stipulated gauge and soft matching comparisons for disproof.** [Matching](Matching.md) specializes the signed adjoint insertion to a leading real transfer with $A-B=m$. Compare it to a model with an additional bounded universal term, explicitly outside strict A4. [Phases](Phases.md) instead keeps that universal term zero and permits an arbitrary Higgs threshold phase at unknown mass scale. Test the adjoint as (i) real, (ii) complex in a disk, or (iii) complex in a closed annulus. The last two assume an aligned complex completion if the real part is to be interpreted as a gauge shift. No such phase freedom follows from the original real benchmark.
