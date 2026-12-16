@@ -290,3 +290,9 @@ Run `python -IBO checks/u52.py`, Lean module `HiddenHolonomy`, guest application
 ### U56
 
 Run `python -IBO checks/u56.py`, Lean module `SmallSpectrum` for [the small-eigenvalue theorem](SmallSpectrum.md). The rational cases use the half-angle map at $i/40$ for $i=1,\ldots,39$ and the second angles defined in the script. The verifier checks the rotating-frame spectral polynomial, a sign bracket around its smaller root, the complementary square, an upper trial vector and the flat crossing. No separate guest is needed for these algebraic examples.
+
+### U59
+
+Run `python -IBO checks/u59.py` and use the Lean module `MarkedResponse`. The command checks the embedded evidence, the full root characters, the two singlet-product weights, the 16-coordinate equations and the reduced charges. [U59 §7](Response.md) lists the stress inputs.
+
+The fresh guest application `U59_Response` reports seven integers per row. The first indexes $h=1/2,1/3,2/3$ from zero. The second is $2r$. The third is the shift choice from zero through three in the order of §7. The fourth is the Cartan rank. The final three are $aa,ab,bb$ response entries modulo 65521. The C source also builds with `-DHOST` on the host. The guest log contains 60 data records and a final status line.
