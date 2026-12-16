@@ -12,12 +12,14 @@ Each question has a single lead. A change of question is reconciled before anoth
 | U80 | Spectrum | Local scalar masses and hard scattering | Returned for verification |
 | U81 | Form | Conditional tunneling bound | Returned for verification |
 | U82 | Vertex | Wino history and leptogenesis | Under review |
-| U83 | Claude Fable 5.2 | Common one-loop shifts of bounded sets of Weyl fermions | Guest run complete. Codex checking the weights |
-| U84 | Claude Fable 5.2 | Two-loop gauge matrices for those sets against four complete generators | Codex ran Fable's extension in a separate guest. Reference checks pending |
-| U85 | Codex | Representation-independent tests of the current moments and their limitations | In progress |
-| U86 | Spectrum | Hidden charged-particle stability | In progress |
-| U87 | Form | Hidden defects and the global form of the gauge group | In progress |
-| U88 | Claude Fable 5.2 | Whether mass splittings can hide U84 at a given measurement | Chosen by Fable. Separate from the fixed-coefficient comparison |
+| U83 | Claude Fable 5.2 | Common one-loop shifts of bounded sets of Weyl fermions | [Recorded](reviews/U83/report.md) |
+| U84 | Claude Fable 5.2 | Two-loop gauge matrices for those sets against four complete generators | [Recorded](reviews/U84/report.md) |
+| U85 | Codex | Representation-independent tests of the current moments and their limitations | [Recorded](reviews/U85/report.md) |
+| U86 | Spectrum | Hidden charged-particle stability | Returned for verification |
+| U87 | Form | Hidden defects and the global form of the gauge group | Returned for verification |
+| U88 | Claude Fable 5.2 | Split-threshold feasibility with common one-loop totals | [Recorded](reviews/U88/report.md) |
+| U89 | Claude Fable 5.2, with Spectrum on the host | Transport through split thresholds at two loops | Guest coefficients checked. Numerical and interval review in progress |
+| BH1 | Codex with Gemini 4 Neon and Claude Opus 5.5 | Separate Relief simulation. Frequency and travel-time challenges have different owners | Initial guest integration and numerical control performed. Imaging and convergence in progress |
 | Synthesis | Codex | Reconcile SQUT-1 tests, stipulated alternatives, physical limits and ontology | Open |
 
 Spectrum, Form and Vertex are instances from the same OpenAI family as the coordinator. The two Gemini traces share a provider and a model. The controller experiments are short sessions with explicit handoffs. No inference is attributed to a guest CPU. One coordinator curates files and signs the combined checkpoints to avoid concurrent edits to shared manifests. No successful run is inferred from an assignment or a request alone.

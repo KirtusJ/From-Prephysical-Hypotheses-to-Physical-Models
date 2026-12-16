@@ -44,6 +44,7 @@ modules={
 'JointMatching':'lower_slope unique_target range_ball bijective_left solution_in_box zero_in_box from_rows row_estimate gauge_projections reconstruct_couplings eliminate_scale mssm_one_loop_independence correction_exceeds_residual',
 'PositiveBranch':'determinant_bound shift shift_defect phase_failure alpha_bound bound_top lower_minimum scalar_drop interpolate z_chord fade_chord j_cost end_margin begin_margin both comparison faces scalar_box mean_identity thresholds unified below above telescoping no_joint_point exponential_caps exclusion',
 'GaugeVacuum':'hidden_bilinear even_square odd_square both_heavy orbit_pair higgs_identity higgs_positive radicand sqrt_floor regular_stationarity shift_control regular_unique stationary_rescale unit_at_input mass_reduction soft_reduction soft_defect kinetic_inversion bilinear_bound bilinear_equality sharp_upper sharp_lower psd_does_not_imply_cap joint_inversion pole_fibre analytic_root_positive',
+'MatterMoments':'universal generators projection_eliminates product zero_const below_order at_order as_iterate expansion nine_defects first_unmatched sixth_moment single_measurement sm_determinant projection_capacity threshold_translation case_nine endpoint_bound',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

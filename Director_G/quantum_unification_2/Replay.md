@@ -355,3 +355,18 @@ python -IBO checks/verify_lean.py PATH_TO_MATHLIB --only GaugeVacuum
 ```
 
 The first command checks the four [arithmetic programs](reviews/U76R/readings.json), all 57 returned values, 57 substitutions, and the archived Lean record. The second additionally tests the C arithmetic core and twelve invalid batches on the host. The third recompiles [26 selected declarations](lean/GaugeVacuum.lean). See [U76R](reviews/U76R/report.md) for which parts of the actual guest and provider runs are local only.
+
+## U83, U84, U85 and U88 · Matter and split thresholds
+
+Run from the supplement root. Only the independent linear program needs NumPy and SciPy among the first five commands.
+
+```text
+python -IBO reviews/U83/verify.py
+python -IBO reviews/U84/verify.py
+python -IBO reviews/U85/verify.py
+python -IBO reviews/U88/verify.py
+python -IBO reviews/U88/parallel.py
+python -IBO checks/verify_lean.py PATH_TO_MATHLIB --only MatterMoments
+```
+
+The first four scripts reconstruct weights, matrices, character differences or feasible intervals. The three [U83](reviews/U83/report.md), [U84](reviews/U84/report.md) and [U88](reviews/U88/report.md) guest programs each support a hosted C build using `-DHOST`. Compare standard output line for line with the corresponding guest receipt's `payload` array. The signed-off U85 record comprises 18 selected Lean calculations. [Its proof discussion](reviews/U85/report.md) explains which steps use representation theory outside Lean. The last command checks the formal declarations in a fresh compilation.
