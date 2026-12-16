@@ -245,3 +245,7 @@ Run `python -IBO verify.py` in [reviews/U32](reviews/U32) and `python -IBO check
 ### U24
 
 Run `python -IBO checks/u24.py`. Use the Lean instructions with `--only CoupledWindow`. The host test uses a rational exterior algebra in a unitary frame. It checks 126 covectors on nine input basis elements, with 1,020 sign detections, 1,020 factor-of-two detections and 1,089 failures without closure in the specified controls. Those numbers count algebraic substitutions. They have no statistical interpretation.
+
+### U36
+
+Run `python -IBO checks/u36.py`. The Lean selector is `--only ConeEnergy`. The offline guest name is `U36_Cone`. The six type-1 rows list the horizontal curvature operator in lexicographic order. Type 2 gives squared Ricci norm, curvature operator squared norm, full tensor squared norm and trace of the operator cube. Type 3 indexes Reeb and then six rotation modes for each radial power. Entries after the index are the pairing of 18 times the mode with 6 times the Kähler form, the squared difference of the rescaled mode from its complex transform and pairings against the first eight rescaled modes. Type 4 gives a denominator, consecutive numerators for the cut separation, lower and upper numerators for the relative gap and their common denominator. The host differentiates the metric in coordinates at two equators. The guest uses the submersion curvature formula.

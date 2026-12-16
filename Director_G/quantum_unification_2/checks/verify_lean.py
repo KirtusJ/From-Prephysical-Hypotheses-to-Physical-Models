@@ -31,6 +31,7 @@ modules={
 'DeckLift':'flagCoeff polarTest hitEq shiftSum oppositeSum corrSum offRadical onRadical row expandRow census gaussProjection nonzeroChoice',
 'RootExtension':'bianchi raises liftStep approximate integrate positiveEnergy orbitIsomorphism separateShifts hiddenCompensation visibleCompensation positiveWeights',
 'CoupledWindow':'ontoBlock localWindow uniformWindow noUniformity tangentDefect defectNonzero',
+'ConeEnergy':'connectedGap cubicBounds inverseMoment primitive modelInt evalInt modelDual slopeConvex middle six chord pieces annularLower fraction cutsExist factor signs modelValid sharp ds de dg dg1 radialConvex energyInequality finiteGap liftedEnergy isotropy separate rankFour fluxSlope integratedSlope',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

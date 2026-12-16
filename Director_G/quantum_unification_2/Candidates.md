@@ -110,3 +110,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U24
 
 **Three explicitly distinct curvature prescriptions.** [Coupled equations](Coupled.md) fixes the balanced class, basic differential class, tangent connection and scope of the perturbation in each case. The actual Chern equation without the extra tangent instanton condition and the independent tangent instanton equation admit local solutions for independent small parameters. Combining both requirements on the actual metric instead forces pointwise cancellation near the smooth Kähler point. The result uses a fixed smooth geometry. There is no identification with an all-orders vacuum or a uniform statement over degenerating metrics.
+
+### U36 · Pointwise energy test
+
+[Local curvature cancellation](Conifold.md) tests the actual Chern instanton condition of U24 in the A and B families. At a node we use the polarized unwarped Ricci-flat cone, abelian source-free gauge curvature and zero link periods. The sharp one-annulus discrepancy, its gauge dimension restriction, a finite-energy estimate on the punctured limit and the ordinary-topology generic failure on smooth free fibres are separate conclusions. A nonzero-period field can match the trace perfectly. The transfer to nonsplit connections is by continuity for each fixed smooth input. The estimates on the limiting space give no lower limit to a physical cutoff.
