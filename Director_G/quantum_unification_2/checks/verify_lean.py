@@ -20,6 +20,7 @@ modules={
 'GaugeLattice':'bridge_pair membership simple square levels gap canonical surviving',
 'CyclicExtension':'parity kernel_size critical obstruction_degree even_index minimal_index',
 'JointCycle':'wtA wtB wtC transverse absorb onto exact_sum residual_pair sharp_arithmetic',
+'SecondaryCup':'closed change_middle change_left change_right indeterminacy charts ambiguity rescaling representative correction residual constituents interpolation',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

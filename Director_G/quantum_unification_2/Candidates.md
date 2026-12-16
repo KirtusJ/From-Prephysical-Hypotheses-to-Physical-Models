@@ -62,3 +62,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 **Stipulated joint deformations for disproof.** Keep the marked quotient, vary all its complex-structure parameters, and allow all nearby holomorphic structures on the indicated bundle. [U4T](JointCycle.md) finds stable three-line points that retain thirteen of twenty base directions. [The full six-line test](ColorBlock.md) shows that at least one excess color pair survives in their neighborhoods for 256 marked twists. The neighborhood is taken about a nonsplit point. No assertion covers all deformations of the original split point.
 
 **Stipulated split comparison.** In [U4V](reviews/U4V/report.md) retain the other twelve enhanced placements of U4R, allowing compensating changes to the internal lifts while keeping the canonical generator fixed. All twelve allow the target semisimple factors. All have an unwanted Abelian direction under the specified axion couplings and extra charged matter. These placements already fail U4K.
+
+### U4Q
+
+**Stipulated sharpness test.** Keep the 256 marked twists of U4T, use a different regular direction at the same defining polynomial and turn on the two adjacent extensions through the second line. Vary the polarization along the specified one-dimensional path. [U4Q](Sharp.md) attains one remaining color pair with an ordinarily stable rank-five block. The common charge of the five lines uses $u(0)$, whose minimum mixed level in U4Y is three.

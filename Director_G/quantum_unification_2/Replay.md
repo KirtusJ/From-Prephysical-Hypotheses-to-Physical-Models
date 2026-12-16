@@ -141,3 +141,11 @@ python -IBO -X utf8 reviews/U4V/verify.py
 ```
 
 Formal module `JointCycle` has receipt `lean/U4T.json`. Guest names are `U4T_Joint` and `U4V_Enhanced`. For U4T, record 1 gives the deck character, source dimension, target dimension and rank of multiplication for $4-6$. Record 0 gives the two arrow characters, $d,\delta$ and six solved coefficients in [Joint deformations](JointCycle.md). Records 2, 3 and 6 give those two characters, the character of the source before mixing, the matrix in row order, its rank and the determinant on the first pivot columns when of full row rank, or zero. For line 2 the third character is $\chi_4+\chi_2$, for line 3 it is $\chi_1+\chi_3$, and for line 6 it is $\chi_5+\chi_6$. Scalars are residues modulo 1009. See [the six-line argument](ColorBlock.md) for the rational calculation. [U4V](reviews/U4V/report.md) uses the U4R tables.
+
+## U4Q
+
+```sh
+python -IBO -X utf8 checks/u4q.py
+```
+
+Apply the same formal replay to `SecondaryCup`, receipt `lean/U4Q.json`, and the guest procedure to `U4Q_Secondary`. Records 0, 1, 2, 3 and 6 retain the U4T meanings using the new direction. Records 4 and 7 contain $f,g$, the matrix entries in row order and the determinant for the exterior and secondary tests respectively. Record 5 contains $f,g,h$, the three solved coordinates of the extension through line 2, the three-by-sixteen product matrix and the minor on the first pivot columns. See [Sharp](Sharp.md) for conventions.
