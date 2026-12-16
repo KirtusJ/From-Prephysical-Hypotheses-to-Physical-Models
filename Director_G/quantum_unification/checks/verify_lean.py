@@ -261,7 +261,12 @@ modules={
 'FoldPulse':'derivative_r derivative_V gauss second_derivative reconstruct initial_pulse',
 'FoldMass':'sum_positive sum_bound determinant',
 'FoldResidue':'nilpotent parametrix add_logs',
-'FoldDetector':'pulse_positive equal_density gram pulse_cross separation'}
+'FoldDetector':'pulse_positive equal_density gram pulse_cross separation',
+'GramThreshold':'comass_identity comass saturation complex_entry gram_cross threshold_value marginal_failure below',
+'GramInclusion':'schur positive_quadratic estimate neighborhood explicit_radius shifted_root',
+'GramAligned':'split deviation balanced slower equality_forbidden longitudinal cone_speed',
+'GramCovariance':'radius_tenth nuclear enough_margin magnetic_sign magnetic_endpoint',
+'GramControls':'first_integral conserved_stress dominant born_check poles pole_mismatch'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

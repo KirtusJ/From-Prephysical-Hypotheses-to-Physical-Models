@@ -175,3 +175,7 @@ Require compatibility between the claimed domain of a local equation and the evo
 ### Q20 · 16 December 2026 UTC
 
 A regular temporal block at zero tensor passes only one background test. For [nonzero tensor](Folds.md) check the full polarization equations before eliminating auxiliaries, excite a local component from admissible data and compare readings at the same labeled proper time. A common adjustment to the initial metric must be separated from a response to the changed relative sign.
+
+### Q21 · 16 December 2026 UTC
+
+[The null Hessian](Inclusion.md) distinguishes an all-polarization equality requirement from a speed limit. Include the full longitudinal response and realize the field values on the constraint surface. At a marginal coefficient a leading-order zero leaves open a sixth-order violation. A weak-field bound still needs a test under time evolution.

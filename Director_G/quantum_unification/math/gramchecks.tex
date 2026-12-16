@@ -1,0 +1,27 @@
+\section{Scope of the verification}
+
+The accompanying source separates calculations at the level of coordinate tensors from checks of the reduced formulas. Each of four small C programs was run inside a separate PCP-OS guest under UEFI emulation. The host verifiers use exact arithmetic on the recorded comparisons. The last column counts intentionally altered records or fields rejected by these verifiers.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Calculation & Records & Rejections\\
+\midrule
+Quartic polarization and Schur reduction & 72 & 795\\
+Constitutive reduction & 390 & 1,173\\
+Charged tree vertex & 480 & 7,684\\
+Ordered interaction and endpoint & 120 & 600\\
+\midrule
+Total & 1,062 & 10,252\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first calculation differences a polynomial through degree six and includes a higher invariant as a control. Eight additional host checks substitute the wave profiles in the reduced equations. The last calculation differences the full polynomial at five nodes, uses the six vector colors in the maximizing triple and includes nonaligned configurations with dual contractions. These checks can detect normalization and sign errors in those reductions. An unrestricted analytic interaction is covered by the boost and invariant arguments, independent of any finite truncation check.
+
+\subsection{Formal and external checks}
+
+Five Lean files supply 32 selected declarations. They treat the real sum-of-squares identity, the two-coefficient obstruction, scalar inequalities in the null estimate, the adverse endpoint, sufficient radii, magnetic consistency checks and the final bilinear spin sums. Hypotheses of these declarations include reductions proved in the text. The gravitational initial-value construction, Lorentz representation argument and physical interpretation are outside this formal coverage.
+
+All guests use the same host. A successful boot and agreement of independent implementations under common conventions cannot rule out an error in those conventions. Negative tests exercise named comparisons. They do not certify manuscripts against arbitrary corruption. The research record accompanying this study contains the exact inputs, outputs, conventions, audit assignments and commands.
+\clearpage

@@ -498,3 +498,7 @@ The two local PDF builds matched. The three new Lean modules compiled 15 selecte
 [Study, records and responsibility](Folds.md). The scalar derivative at a reached fold diverges. A separate analytic construction passes the zero-tensor test, then fails an invariant local comparison at arbitrarily weak nonzero tensor. Two disjoint supports are used on each slice so that the initial constraint correction is common to both signs. Hold the background and the support width fixed before decreasing the perturbation.
 
 Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 prescribed mutations. The host build added 30 selected Lean declarations in six files and carried forward the checks on the unchanged 1,416 entries. This is a conditional classical result. It gives no laboratory bound or universal quantum exclusion.
+
+## Q21 · 16 December 2026 · Causal cones and a scattering residue
+
+[Study and evidence](Inclusion.md). Four PCP-OS boots matched 1,062 records, with 10,252 altered cases rejected. Five new Lean files add 32 selected declarations to the earlier 1,446. The exact wave and point data tests address different quantifiers. A magnetic evolution and an on-shell tree comparison limit the physical interpretation. No identification with observed matter or quantization of gravity.

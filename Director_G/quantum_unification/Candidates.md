@@ -226,3 +226,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q20 · 16 December 2026 UTC
 
 **Reject the [determinant prescription with only the stated pure tensor quartic](Folds.md) as a sufficient repair.** This explicitly stipulated candidate with givens repairs the zero-tensor characteristic problem at every finite gauge curvature. Paired solutions at nonzero tensor violate the stipulated metric domain of dependence. Changing the coefficient of the squared commutator cannot remove both faster branches simultaneously. Other algebraic interactions remain available for disproof.
+
+### Q21 · Ordered quartic · 16 December 2026 UTC
+
+[Keep the field content and change the full quartic](Inclusion.md). Exact metric propagation of every polarization is excluded throughout the stated analytic class. A strict coefficient range gives local causal inclusion for the ordered polynomial, which fails after sufficient magnetic contraction. A compact broken gauge model requires changing the cubic. The weak-field statement survives the failure of global extrapolation.
