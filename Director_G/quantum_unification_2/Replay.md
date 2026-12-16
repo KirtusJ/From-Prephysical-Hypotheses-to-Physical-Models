@@ -253,3 +253,7 @@ Run `python -IBO checks/u36.py`. The Lean selector is `--only ConeEnergy`. The o
 ### U37
 
 Run `python -IBO checks/u37.py`. The Lean selector is `--only GaugeSource`, the guest application `U37_Loops`. The 116 data rows are typed. Types 1–3 test root tensors, flux moments and pair frequencies. Types 4–5 give the frequency collisions through denominator seven and the three gaps at eight in the basis $1,\sqrt2$. Type 6 records the phase count, number of settings modulo common shifts, binary table or higher-resolution aliases, adaptive first settings admitting exact separation at the next setting and the best fixed two-reading gap. Type 7 lists the four ternary lower-bound certificates. Type 8 counts constant terms, swap traces on them and undetected nonzero weights at the ternary projection. Type 9 records denominator, totient, maximum exponent, prime and finite-field root. Type 10 gives degree bound inputs and certificate count. The host checks the supplied prime witnesses and also performs monic division over the integers.
+
+### U33 and U38
+
+Run `python -IBO reviews/U33/verify.py` and `python -IBO reviews/U38/verify.py` separately. See [U33 §7](reviews/U33/report.md) and [U38 §6](reviews/U38/report.md) for the coefficients, exceptional cases, host controls and guest entry points. Both checks use the standard library. The order of the three compact factors after projection in U38 is x, z, w. The rank witnesses in the arithmetic checks test matrices. Smoothness and freeness require separate arguments.

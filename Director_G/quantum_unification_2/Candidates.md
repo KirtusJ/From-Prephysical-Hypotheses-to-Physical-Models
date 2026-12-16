@@ -118,3 +118,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U37 · Quadratic response and gauge access
 
 [Common source and distinct holonomies](Loops.md) fixes one smooth rank-eight B member in the locus of U29 and the common balanced class. It compares split A, B and C and two A lifts. For finite probes the label and marking remain fixed and only the real sum of adjoint characters is read. The available words, calibration, deterministic error and cost in scalar readings are part of the test. This result gives neither physical access to internal loops nor a shared solution to all string corrections.
+
+### U33 and U38 · Visible deformations and charged classes
+
+On [the rank-eight locus of B](reviews/U33/report.md) a positive doublet restricts the stable visible family to a product of two projective lines. Both quark ranks remain deficient. A separate obstruction to removing the unwanted cubics depends on the chosen kernels. The [full local visible slice](reviews/U38/report.md) allows color and electromagnetic symmetry alone. The classical charged complexes lose at most two up pairs and one down pair. A visible Kähler HYM branch attains both bounds as the defining polynomial moves. The differential condition on the three-form is a further simultaneous requirement.
