@@ -86,3 +86,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U25
 
 **Stipulated hidden $SU(3)$ reduction within the second $E_8$.** [HiddenBundle](HiddenBundle.md) fixes the three lines, determinant lift and charge direction. Vary all nearby hidden holomorphic data and test ordinary polystability in the same Kähler class as U20. The exceptional hyperplane leaves a charged pair. Its complement removes the pair and preserves level three. The topology test requires integral descent in addition to the four cover numbers. It leaves the differential equations and the physical selection of a point separate.
+
+### U28
+
+**Stipulated quantization condition for disproof.** Require the two basic gauge classes and the tangent class to cancel differentially against the supersymmetric three-form in period units, without sources. [Phase](Phase.md) excludes the U25 branch near its specified split limit under that condition. Even allowing arbitrary global real $(1,1)$ primitives leaves a nonzero residual. The whole split Cartan class at the same polarization must have zero net chirality if it passes. Changing polarization, changing the background by a finite amount, or dropping the torsion relation leads to distinct tests. The conclusion does not extend to all string theories.

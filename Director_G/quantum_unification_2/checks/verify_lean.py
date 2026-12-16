@@ -27,6 +27,7 @@ modules={
 'SoftMatching':'reduction coordinates equivalence coupled_shift exact_coexistence interval_sharp centered max_width projection_formula no_three_edges radial_gap radial_sides radial_zero',
 'FilteredFields':'vanish completion highCommutes highTranslate jointCompletion raises oldBoundary noDifferential cluster momentInverse unbrokenNeutral completeBreak chargeBalance',
 'HiddenArrows':'targetE targetP targetQ equations sameIdealTest branches level hyperplane noTorsion',
+'PhaseClass':'integrated killedByDegree doubleOrder exactFour independent gram pairSums index atLift noCorrection',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
