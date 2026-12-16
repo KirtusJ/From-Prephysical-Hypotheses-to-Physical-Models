@@ -74,3 +74,7 @@ The opening question is whether A1 through A4 define a closed calculable contrac
 ### U2
 
 **Stipulated gauge and soft matching comparisons for disproof.** [Matching](Matching.md) specializes the signed adjoint insertion to a leading real transfer with $A-B=m$. Compare it to a model with an additional bounded universal term, explicitly outside strict A4. [Phases](Phases.md) instead keeps that universal term zero and permits an arbitrary Higgs threshold phase at unknown mass scale. Test the adjoint as (i) real, (ii) complex in a disk, or (iii) complex in a closed annulus. The last two assume an aligned complex completion if the real part is to be interpreted as a gauge shift. No such phase freedom follows from the original real benchmark.
+
+### U20 and U21Y
+
+**Stipulated holomorphic gauge sector for disproof.** Retain the free tetraquadric, ordinary polarization and cyclic block of U4Q. Take the three other relative deck characters $q=\chi_5+\chi_6$ in [U20](reviews/U20/report.md). The first of these ($q=(0,1)$) admits three chiral generations, no excess color triplet pair and one weak pair, with the visible charge convention of [U21Y](reviews/U21Y/report.md). The classical holomorphic quark and charged-lepton tensors vanish there. The visible charge convention alone does not cancel the gauge boson mass. The hidden admixture and normalization obstruction of [U4Y](Hypercharge.md) still apply. The formal tensor comparison in U21Y changes the support subspaces and is separate from the geometric family.

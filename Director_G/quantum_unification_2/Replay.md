@@ -173,3 +173,14 @@ The formal modules and their single-module logs are `SoftMatching` (`lean/U2m.js
 5. $341172$ times the squared moduli of $1,z,w,11-5z/3+w,1-3z+w,3-2z$ in order.
 
 The grid in row 1 is an algebraic control. Positivity and the other physical requirements are not imposed on its inputs. See [Matching](Matching.md) and [Phases](Phases.md).
+
+## U18C, U20 and U21Y
+
+[U18C](reviews/U18C/report.md) is an analytic check of U18. Run the following from this directory.
+
+```sh
+python -IBO -X utf8 reviews/U20/verify.py
+python -IBO -X utf8 reviews/U21Y/verify.py
+```
+
+[U20](reviews/U20/report.md) checks 64 component rows including the $q=0$ controls. [U21Y](reviews/U21Y/report.md) checks 46 rows, including exact exterior-algebra comparisons with deliberately different support. Each uses its own archived application and the common [guest runner](guest/run.py). To recompile and boot, follow the prerequisites above and put a copy of `guest/run.py` next to the corresponding C source in a separate replay directory. The reports give row conventions and verification boundaries.
