@@ -530,3 +530,7 @@ Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 pres
 ## Q28 · 16 December 2026 · Common stability and the coupled equations
 
 [Study and evidence](Common.md). Both bundles are stable at the same class. The classical rank survives with three tens. The polystable direct sum qualifies for a large-radius theorem with a tangent instanton. Four UEFI boots matched 565 rows. Comparators rejected 5,351 changes. Host Lean checked twelve additions, 1,602 total.
+
+## Q29 · 16 December 2026 · Gauge breaking and family interactions
+
+[Paper and evidence](Central.md). The 96 changed assignments agree on the extra gauge generator and the vector-sector counts. The original matter assumptions fail the ordinary Higgs test. Four fresh guest boots matched 290 numerical rows. Comparators rejected 4,419 changes. Twelve more Lean declarations passed, 1,614 total.

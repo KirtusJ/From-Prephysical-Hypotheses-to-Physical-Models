@@ -207,3 +207,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q28 · 16 December 2026 UTC
 
 [Common geometry](Common.md). Demand ordinary stability at a fixed interior class before invoking the large-radius theorem. Distinguish uniform rescaling from growth only along a fibration. Keep the loop variable separate from the curvature expansion.
+
+### Q29 · 16 December 2026 UTC
+
+[Group and spectrum tests](Central.md). Check the global subgroup before counting invariant generators. Check spinors as well as vectors. Test the proposed projective repair on actual equivariant data and recompute which ten sectors can couple. Keep the two descents distinct.

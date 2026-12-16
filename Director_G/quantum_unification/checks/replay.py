@@ -162,6 +162,7 @@ def main():
     run(['guest/q26/replay.py'])
     run(['guest/q27/replay.py'])
     run(['guest/q28/replay.py'])
+    run(['guest/q29/replay.py'])
     run(['checks/cross_residual.py'],'cross_residual')
     run(['checks/solder_tuning.py'])
     run(['checks/gap_tables.py'])

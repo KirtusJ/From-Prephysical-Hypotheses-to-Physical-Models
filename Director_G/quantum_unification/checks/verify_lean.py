@@ -283,7 +283,9 @@ modules={
 'FamilySlope':'dual visible hidden disjoint point sign_control',
 'FamilyRank':'split_radical determinant nonsplit residue twisted_count width',
 'CommonWeights':'visible hidden balance slack guard fibre_wall',
-'CommonScale':'roots lower average correction contraction trace_norm'}
+'CommonScale':'roots lower average correction contraction trace_norm',
+'CentralWilson':'even_blocks oriented no_anticommutation fixed_algebra sign_selection dimension',
+'CentralMatter':'character_pair multiplicity singlet running order hidden_degree'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

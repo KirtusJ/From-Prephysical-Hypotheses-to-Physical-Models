@@ -258,3 +258,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q28 · A common heterotic bundle pair · 16 December 2026 UTC
 
 [Explicitly stipulated construction](Common.md). Retain the solution of the specified geometric system and the separate finite moment test. No implication of an exact string vacuum. Test gauge breaking and matter after descent.
+
+### Q29 · Gauge reduction after descent · 16 December 2026 UTC
+
+[Stipulated alternatives](Central.md). Fixed determinant-preserving data fail the ordinary color test. A different equivariant bundle restores the two nonabelian factors at the cost of an extra continuous generator, surviving triplets and a missing weak interaction. No identification with observed particle physics.
