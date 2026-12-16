@@ -275,7 +275,9 @@ modules={
 'LinkRunning':'projection D_margin G_margin bound completion rate angle uniform small_remainder',
 'RigidVacuum':'mass_identity no_flat_point rank_trace constant_rank one_constant tracefree ten_block signed_pair',
 'RigidRunning':'gamma gauge_margin ratio_bound inverse_relation active_ray slope_split tree_match late_exclusion',
-'RigidLevels':'vacuum_contraction vacuum_gap exclude_four_one left_max right_max admissible'}
+'RigidLevels':'vacuum_contraction vacuum_gap exclude_four_one left_max right_max admissible',
+'BundleCharge':'line_index component integrated finite_charge equal_columns row_intersection normal_slot',
+'BundleMoment':'obstruction projection residual_nonneg lower attains nonzero offdiag'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -191,3 +191,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q24 · 16 December 2026 UTC
 
 [Supersymmetric checks](Rigid.md). Separate ultraviolet running, classical flat directions and strong dynamics. Test the singular locus before interpreting a pole. Check a descendant norm even when the central charge passes. A finite string matching scale is distinct from unbounded matching.
+
+### Q25 · 16 December 2026 UTC
+
+[Integral and abelian tests](Bundle.md). Derive a charge budget from the sum of column norms. Keep repeated and trivial degrees. Compute products before testing the ten. Demand a simultaneous solution in both gauge sectors.

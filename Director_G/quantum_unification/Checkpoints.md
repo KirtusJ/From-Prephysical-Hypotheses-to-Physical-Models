@@ -514,3 +514,7 @@ Four fresh PCP-OS boots reproduced 311 records. The checkers rejected 7,397 pres
 ## Q24 · 16 December 2026 · Vacuum and scale constraints
 
 [Study and evidence](Rigid.md). Four fresh PCP-OS guests matched 283 records and comparators rejected 4,234 named alterations. Host Lean checked 22 new declarations, now totaling 1,553. The current test excludes one apparently allowed pair by the sign of a level-six norm. The holomorphic scale convention and assumptions are explicit.
+
+## Q25 · 16 December 2026 · Split bundles and their coupling
+
+[Study and evidence](Bundle.md). Independent integer generation orders agree on 328 charge records and 15 orbits, three passing the numerical simultaneous test. Four fresh PCP-OS boots matched 638 rows and host comparators rejected 6,763 alterations. Lean checked 14 added declarations, 1,567 total.

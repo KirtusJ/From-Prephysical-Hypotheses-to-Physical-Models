@@ -1,0 +1,21 @@
+\section{Exhaustion and reproducibility}
+
+The small enumeration in Section 11 used two generation orders. The guest pools the 175 possible visible rows. The host instead pools length-four columns of sum zero and squared norm at most twelve. For every ordered triple of columns it fixes the last column by the row sums. It then takes the four rows in sorted order, applies the index test and removes repeats of whole matrices.
+
+These procedures remove different permutation redundancies. They yield identical records when indexed by the first three row labels and ordered lexicographically. Each record also gives the fourth family index, signed minor and four column norms squared. Permuting axes and minimizing over the sorted rows gives the 15 representatives. The comparison includes rejected changes of signs and counts within the indicated fields.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Test & Records & Rejected changes\\\midrule
+Geometry and integral descent & 89 & 403\\
+Cohomology and products & 41 & 979\\
+Moments and trace conventions & 180 & 2,429\\
+Charge classification & 328 & 2,952\\\midrule
+Total & 638 & 6,763\\\bottomrule
+\end{tabular}
+\end{center}
+
+Four fresh PCP-OS boots from the collected sources reproduced the archived records. The guest and host implementations share hardware and mathematical inputs. The classification is an executable exhaustion. Its reduction and finite checks should be read together.
+
+Two Lean sources check fourteen selected declarations, including the charge bound, projected obstruction, exact residual decomposition and an attaining shift. The group action, geometric descent, enumeration of the 15 orbits and cohomological conclusions are not formalized by these statements.
+\clearpage

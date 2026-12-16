@@ -242,3 +242,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q24 · Supersymmetric matter and gravity tests · 16 December 2026 UTC
 
 [Alternative with givens](Rigid.md). Retain a perturbatively free basin. Withhold a vacuum claim under strong dynamics. The smooth adjoint construction fails. Direct compactification without the product link changes the candidate.
+
+### Q25 · A split compactification at the common wall · 16 December 2026 UTC
+
+[Alternative with givens](Bundle.md). Reject a nonzero classical cubic under the full stated split hypotheses. Consider nonsplit bundles and different degree choices separately. A numerical orbit with zero residual does not establish a physical vacuum.
