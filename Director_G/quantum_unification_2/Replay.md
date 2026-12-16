@@ -274,3 +274,7 @@ Run `python -IBO checks/u43.py` against [the Lean record](lean/U43.json). The mo
 
 * Run `python -IBO reviews/U40/verify.py` for the [spectrum and gravitational response](reviews/U40/report.md), with disposable guest application `U40_Cuts`. The report specifies the finite checks including the motion of hidden weights. The common loader for archived reviews is described above.
 * Run `python -IBO checks/u49.py`, Lean module `SpinCounts`, guest application `U49_Spin` for [the inverse problem](Spin.md). For each field of residues, $J$ and twice-spin $k$, the last four entries give the projection weight, cumulative sum weighted by $2J+1$, accumulation $h\mapsto53h+r_J$ starting at zero for this species, and the squared projection of its degree-zero contact term. The rows at $4,5,6,7,11,25,64,128$ on both primes total 48. The host also projects degree one through three contacts through $J=16$.
+
+### U44, U45 and U48
+
+Run `python -IBO reviews/U44/verify.py` and `python -IBO reviews/U45/verify.py`. The guest programs `U44_Moments` and `U45_Extend` have their column conventions in [U44 §7](reviews/U44/report.md) and [U45 §7](reviews/U45/report.md). The two guest archives include the exit rows. The tests do not integrate the metric equations. [U48](reviews/U48/report.md) is a second derivation of the U47 coefficient, using the existing U47 conventions and no additional numerical fit.
