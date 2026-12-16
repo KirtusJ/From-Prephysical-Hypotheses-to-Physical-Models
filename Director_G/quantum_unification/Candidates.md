@@ -262,3 +262,7 @@ Each row is a stipulated test system. None is designated a total ontology.
 ### Q29 · Gauge reduction after descent · 16 December 2026 UTC
 
 [Stipulated alternatives](Central.md). Fixed determinant-preserving data fail the ordinary color test. A different equivariant bundle restores the two nonabelian factors at the cost of an extra continuous generator, surviving triplets and a missing weak interaction. No identification with observed particle physics.
+
+### Q30 · Conditional assessment · 16 December 2026 UTC
+
+[Stipulated gauge comparison](Assessment.md). A common mass for all five extra pairs fails the zero-correction test even with independent low and high intervals. A split spectrum can fit. The heaviest triplet divided by a weak mass fixed at 1 TeV is at least 1.402 billion at the nominal inputs. The correction-dependent optimum and the second-pair test show exactly where the conclusion weakens. No derived thresholds, selected vacuum, complete quantum gravitational theory or empirical identification.

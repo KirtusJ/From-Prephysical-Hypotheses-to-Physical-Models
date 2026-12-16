@@ -285,7 +285,10 @@ modules={
 'CommonWeights':'visible hidden balance slack guard fibre_wall',
 'CommonScale':'roots lower average correction contraction trace_norm',
 'CentralWilson':'even_blocks oriented no_anticommutation fixed_algebra sign_selection dimension',
-'CentralMatter':'character_pair multiplicity singlet running order hidden_degree'}
+'CentralMatter':'character_pair multiplicity singlet running order hidden_degree',
+'AssessmentScales':'pair_difference inverse common_scale minimum_cost cost_attained absent_pair',
+'AssessmentBounds':'light_limit extremal_spread sharp_spread fixed_doublet sharp_fixed positive_common product_gap',
+'AssessmentHierarchy':'common_pair hierarchy_lower optimal_direction optimal_spectrum absent_cost zero_gap equality_case'}
 def need(p,s):
     if not p:raise RuntimeError(s)
 def run(cmd,cwd,env):

@@ -211,3 +211,7 @@ A regular temporal block at zero tensor passes only one background test. For [no
 ### Q29 · 16 December 2026 UTC
 
 [Group and spectrum tests](Central.md). Check the global subgroup before counting invariant generators. Check spinors as well as vectors. Test the proposed projective repair on actual equivariant data and recompute which ten sectors can couple. Keep the two descents distinct.
+
+### Q30 · 16 December 2026 UTC
+
+[Threshold and sensitivity test](Assessment.md). Separate measured inputs, one-loop coefficients, allowed spectra and matching corrections. Compare all three absolute couplings after eliminating their common value. Reject an inference from successful adjustment to physical mass generation. Keep the antecedents of the geometric and operational results separate.
