@@ -52,6 +52,7 @@ modules={
 'LinearContrast':'vertex dual_identity optimal unique compact_gap charge matched_total sound loss_threshold uniform_population gain_cutoff round_comoving round_physical',
 'TailCriterion':'chart_speed radial uniform swept altered stable_comoving stable_physical tail_error residue_sign after_kick over_test',
 'ModeCounts':'comp cyclic positive hs_count nonneg traced upper occupation diagonal expand quadratic determinant cross chordal random_counts budget clock_budget delay_bound error_read complete observed_cap guarded_comoving guarded_physical',
+'WeightStrings':'half_pos wt_pos weight_sum weight_moment tilt split_row count_identity two_ends pattern_sum charged_strings strip_constant directional sum_forward sum_backward square_forward square_backward product_mid completions_three truncated_completions full_block full_completions five_rows per_top median_bound neutral_shape whole_error total_error restore joint_budget alt_error control_cap prepared_comoving prepared_physical',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
