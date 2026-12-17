@@ -50,6 +50,7 @@ modules={
 'ReadoutWitness':'contribution sum_bound universal rejection small_ratio bounded alternative affine_padding overlap_edges coincidence cutoff equality_case additive buffered arbitrary_gain',
 'PhysicalDetector':'bin_transport kinetic defect trilinear pair_factor charged_identity neutral_identity exp_interval spin_prefactor contribution sum_bound universal rejection additive buffered monotone_corners gauss_fourth',
 'LinearContrast':'vertex dual_identity optimal unique compact_gap charge matched_total sound loss_threshold uniform_population gain_cutoff round_comoving round_physical',
+'TailCriterion':'chart_speed radial uniform swept altered stable_comoving stable_physical tail_error residue_sign after_kick over_test',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
