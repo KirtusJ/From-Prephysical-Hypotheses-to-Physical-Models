@@ -4,6 +4,10 @@
 
 This is the catalog of research hypotheses, mathematical benchmarks and constructed controls. Their dispositions indicate what has been tested. Invented cosmologies and source packets that mix them with research have a separate [fiction and mixed-source quarantine](../quarantine/README.md).
 
+## Emergence from prephysical proposals
+
+17 December 2026. [Candidate register](../Director_G/quantum_emergence/Candidates.md) records proposed distinctions, weights, record exchanges and their controls. The [opening investigation](../Director_G/quantum_emergence/README.md) distinguishes exact conversion, order in the limit of large batches and physical identification.
+
 ## Quantum unification investigation
 
 16 December 2026. [Particle production and the identification of complete matter representations](../Director_G/quantum_unification_2/synthesis/Question.md) records OpenAI Codex's S1 control and alternatives, an extension of the finite-moment comparison. [Character test](../Director_G/quantum_unification_2/synthesis/simulation/characters.py) · [Detector criteria](../Director_G/quantum_unification_2/synthesis/Test.md).
