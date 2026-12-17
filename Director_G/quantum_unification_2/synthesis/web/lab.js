@@ -312,12 +312,14 @@ function start(p){
         if(same(p,home)){
           const snapshot=sources.reference;
           let err=0;
+          for(let j=0;j<snapshot.off.length;j++)err=Math.max(err,Math.abs(d.off[j]-snapshot.off[j]));
           const end=d.field.length-snapshot.field.length;
           for(let j=0;j<snapshot.bins.length;j++)err=Math.max(err,Math.abs(d.bins[j]-snapshot.bins[j]));
           for(let j=0;j<snapshot.field.length;j++)err=Math.max(err,Math.abs(d.field[j+end]-snapshot.field[j]));
           if(!(err<1.e-8)){fail("Browser and native reference disagree.");return;}
         }
         finish();view.data=d;view.frame=OUT;stop();update();render();
+        if($("pair").open)updatePair();
         return;
       }
       view.message=data.step+" "+data.percent+"%";
@@ -347,6 +349,8 @@ $("download").onclick=()=>{
   }
   for(let angle=0;angle<=1;angle++)
     for(let t=0;t<=OUT;t++)add("bin",t,"","",angle,d.bins[t*2],d.bins[t*2+1]);
+  for(let t=0;t<=OUT;t++)
+    table.push([d.p[0],0,d.p[2],d.p[3],"bin","off",at(t),"","",d.off[t],d.off[t],0].join(","));
   for(let i=0;i<d.G.ny;i++)for(let j=1-d.G.nx;j<d.G.nx;j++){
     add("grid",view.frame,(j*d.G.dz).toFixed(1),(i*d.G.ds).toFixed(2),view.angle,
         ...pairAt(Math.abs(j),i));
@@ -365,8 +369,36 @@ sources.weights.forEach((v,i)=>{
   }
   $("table").appendChild(tr);
 });
-function showPair(){
-  stop();
+function mark(box,v){
+  for(const el of $(box).children)
+    el.setAttribute("aria-pressed",String(Number(el.dataset.v)===v));
+}
+function choose(n){
+  mark("testChoice",n);
+  $("two").hidden=n!==1;
+  $("three").hidden=n!==0;
+}
+function calibrated(p){
+  return p.every((v,j)=>Math.abs(v-home[j])<=[.005,.01,.005,.005][j]+1e-14);
+}
+function showMargin(change){
+  view.change=change;
+  mark("errors",change);
+  const f=change*.02, t=view.data, c=t.bins[2*OUT], i=t.bins[2*OUT+1];
+  const c1=c*(1+f),i1=i*(1+f),s=c*(1-f),z=t.off[OUT]*(1-f);
+  const ceiling=(51/49)*(1.073*s+.111*z);
+  for(const [id,value] of Object.entries({c1,i1,c2:s,i2:s,c0:z,i0:z,mc:c1-ceiling,mi:i1-ceiling}))
+    $(id).textContent=num(value,5,id[0]==="m");
+  $("err1").textContent=num(100*f,0,true)+"%";
+  $("err2").textContent=$("err0").textContent=num(-100*f,0,true)+"%";
+  $("decision").textContent=calibrated(t.p)?
+    "Within calibration. I violates the bound and C satisfies it. The margin for I stays above 0.023 even with independent changes between shots in the stated ranges.":
+    "Outside calibration. These figures illustrate the formula only. No exclusion follows.";
+}
+for(const el of $("testChoice").children)el.onclick=()=>choose(Number(el.dataset.v));
+for(const el of $("errors").children)el.onclick=()=>showMargin(Number(el.dataset.v));
+function updatePair(){
+  showMargin(view.change);
   const data=view.data,p=data.p;
   const c=data.bins[OUT*2],i=data.bins[OUT*2+1];
   const ok=c>1e-9;
@@ -380,12 +412,15 @@ function showPair(){
   }
   const [m,A,tau,d]=pstrings(p);
   $("pairParams").textContent="Displayed m/m₀ = "+m+", A/m₀ = "+A+", τm₀ = "+tau+" and d = "+d+".";
-  const certified=p.every((v,j)=>Math.abs(v-home[j])<=[.005,.01,.005,.005][j]+1e-14);
+  const certified=calibrated(p);
   $("scope").textContent=!ok?"The denominator is numerically negligible. A ratio is not reported.":
-    certified?"These settings are inside the checked region. Even with this error, only I can exceed 10/9.":
+    certified?"These settings are inside the checked region. Only I exceeds 10/9 in this two-list test.":
     "Outside the checked region. "+(i/c*49/51>10/9?
         "The rule still separates the displayed predictions at this single calibration.":
         "The rule fails to separate the displayed predictions at this error allowance.");
+}
+function showPair(){
+  stop();choose(0);view.change=0;updatePair();
   $("pair").showModal(); $("pair").scrollTop=0;
 }
 $("closePair").onclick=()=>$("pair").close();

@@ -53,7 +53,23 @@ async function verify(){
     await click("#pairTest");
     assert.equal(await outputOf("ir"),(9.0414013471165/7.2835888211324).toFixed(5));
     assert((await outputOf("scope")).includes("inside"));
+    assert.equal(await outputOf("i0"),"0.14411");
+    assert.equal(await outputOf("mi"),"+0.89047");
+    assert.match(await outputOf("decision"),/Within calibration/);
     await shot("pair",1366,768);
+    for(let m of [-1,1]){
+      await click("#errors button[data-v='"+m+"']");
+      const test=(x,m)=>x*(1+m*.02)-51/49*(1-.02*m)*(1.073*7.2835888211324+.111*.14411301);
+      for(const [id,x] of [["mi",9.0414013471165],["mc",7.2835888211324]]){
+        const actual=Number((await outputOf(id)).replace("−","-"));
+        assert(Math.abs(actual-test(x,m))<5.1e-6,[actual,test(x,m)]);
+      }
+      if(m<0)await shot("smallPair",320,700);
+    }
+    await click("#testChoice button[data-v='1']");
+    assert(await page.locator("#two").isVisible());
+    await shot("ratio",1366,768);
+
     await click("#closePair");
     await shot("desktop",1536,940);
     await shot("portrait",390,844);
@@ -80,20 +96,22 @@ async function verify(){
       await click("#download");
       const doc=await downloaded;
       const raw=fs.readFileSync(await doc.path(),"utf8").trim().split(/\r?\n/);
-      assert.equal(raw.length,4658);
+      assert.equal(raw.length,4916);
       assert.equal(raw[0],"m,A,tau,d,row,generator,eta_over_tau,z,s,C,I,I_minus_C");
       const rows=raw.slice(1).map(z=>z.split(","));
-      assert.equal(rows.filter(a=>a[4]==="bin").length,516);
+      assert.equal(rows.filter(a=>a[4]==="bin").length,774);
       assert.equal(rows.filter(a=>a[4]==="grid").length,4141);
       let Y=rows.filter(a=>a[4]==="bin" && a[6]==="out");
-      assert.equal(Y.length,2);
+      assert.equal(Y.length,3);
+      assert.equal(Y[2][5],"off");
+      assert(Math.abs(+Y[2][9]-.14411301)<1e-8 && Y[2][9]===Y[2][10]);
       assert.equal(Y[0][5],"X");
       assert.equal(Y[1][5],"Xprime");
       assert(Math.abs(+Y[0][9]-7.28358882)<1e-8 && Math.abs(+Y[0][10]-9.04140135)<1e-8);
       assert.equal(Y[0][9],Y[1][10]);
       for(const row of rows){
         assert.equal(row.length,12);
-        assert.deepEqual(row.slice(0,4),["1","1","0.5","0.2"]);
+        assert.deepEqual(row.slice(0,4),["1",row[5]==="off"?"0":"1","0.5","0.2"]);
         const [c,i,g]=row.slice(9).map(Number);
         assert(i>=0 && i<=90 && c>=0 && c<=90 && i-c===g);
         if(row[5]==="Xprime")assert.equal(i,c);
@@ -103,7 +121,7 @@ async function verify(){
           assert(Math.abs(+row[7])<=5 && +row[8]>=0 && +row[8]<=2);
         }
       }
-      assert.equal(new Set(rows.map(r=>r.slice(4,9).join(","))).size,4657);
+      assert.equal(new Set(rows.map(r=>r.slice(4,9).join(","))).size,4915);
       console.log("download rows",raw.length-1);
       const input=(id,v)=>page.locator("#"+id).fill(v);
       await input("amp","0");
@@ -115,6 +133,8 @@ async function verify(){
       assert.equal(await outputOf("outI"),"0.0000");
       await click("#pairTest");
       assert.equal(await outputOf("ir"),"—");
+      assert.equal(await outputOf("mi"),"0.00000");
+      assert.match(await outputOf("decision"),/Outside calibration/);
       await click("#closePair");
       await click("#direction button[data-v='0']");
       assert.equal(await outputOf("outC"),"0.0000");
@@ -127,6 +147,7 @@ async function verify(){
       await shot("stress",1280,800);
       await click("#pairTest");
       assert.match(await outputOf("scope"),/Outside/);
+      assert.match(await outputOf("decision"),/Outside calibration/);
       await click("#closePair");
       await click("#restore");
       await settled();

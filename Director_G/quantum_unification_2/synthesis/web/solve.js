@@ -23,6 +23,7 @@ async function calculate(experiment, status){
   const obs=new Float64Array(core.memory.buffer,core.result(),6+G.trace+1);
   const field=new Float64Array(cells*2*frames);
   const bins=new Float64Array(2*frames);
+  const off=new Float64Array(frames);
   const charges=new Float64Array(9);
   const limits=[0,0,0];
   check(weights.length===4 && weights.every(v=>v.length===9 &&
@@ -58,6 +59,8 @@ async function calculate(experiment, status){
           const contribution=u*v*obs[t===G.end ? 0 : 6+t];
           bins[2*t]   += a*contribution;
           bins[2*t+1] += b*contribution;
+          // Every component is neutral under the zero generator.
+          if(j===4) off[t]+=90*contribution;
         }
       }
     }
@@ -100,19 +103,22 @@ async function calculate(experiment, status){
     const test=charges.reduce((y,v,i)=>y+v*weights[j][i],0);
     check(Math.abs(test-bins[2*G.end+j])<1e-10,"Component sum");
   }
+  check(off.every(x=>x>=0 && x<=90+1e-8) && Math.abs(off[G.end]-90*charges[4])<1e-10,
+        "Field-off control");
   if(p.every((x,i)=>x===[1,1,.5,.2][i])){
-    check(Math.abs(bins[2*G.end]-7.28358882)<1e-7 &&
+    check(Math.abs(off[G.end]-.14411301)<1e-7 &&
+          Math.abs(bins[2*G.end]-7.28358882)<1e-7 &&
           Math.abs(bins[2*G.end+1]-9.04140135)<1e-7,
           "Reference bin disagreement");
   }
-  return {field,bins,charges,limits,G,p,gram,spin,count};
+  return {field,bins,off,charges,limits,G,p,gram,spin,count};
 }
 
 if(typeof WorkerGlobalScope!="undefined" && self instanceof WorkerGlobalScope){
   self.onmessage=async ev=>{
     try{
       const result=await calculate(ev.data,(step,percent)=>self.postMessage({step,percent}));
-      self.postMessage({result},[result.field.buffer,result.bins.buffer,result.charges.buffer]);
+      self.postMessage({result},[result.field.buffer,result.bins.buffer,result.off.buffer,result.charges.buffer]);
     }catch(error){ self.postMessage({error:String(error)}); }
   };
 }else if(typeof module!=="undefined" && module.exports){

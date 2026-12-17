@@ -67,8 +67,8 @@
       <div><div class="ikey">I · Incomplete</div><output id="outI">—</output></div>
     </div>
     <div class="gap"><span>Difference <span class="dim">I − C</span></span><output id="diff">—</output></div>
-    <div class="meta">Spin sum, averaged over particles and antiparticles. Both lists have 90 components.</div>
-    <button id="pairTest" class="simple">Compare both field settings <span aria-hidden="true">↗</span></button>
+    <div class="meta">Spin sum, averaged over particles and antiparticles. Each list has 45 Dirac components, or 90 entries with conjugates.</div>
+    <button id="pairTest" class="simple">Test complete multiplets <span aria-hidden="true">↗</span></button>
   </section>
   <section id="params">
     <div class="asideTitle"><h2>Pulse settings</h2><button class="simple" id="restore">Reset</button></div>
@@ -100,17 +100,42 @@
   <button id="inspect" class="text">Numerical checks <span>↗</span></button>
 </footer>
 <dialog id="pair" aria-labelledby="pairTitle">
-  <div class="modalHead"><h2 id="pairTitle">Two field settings</h2><button id="closePair" class="light">Close</button></div>
+  <div class="modalHead"><h2 id="pairTitle">Testing complete SU(5) multiplets</h2><button id="closePair" class="light">Close</button></div>
   <div class="copy">
-    <p>Compare <strong>outgoing</strong> bin means. The third and fifth entries of the field generator exchange places. A multiplicative gain common to both readings divides out of their ratio.</p>
+    <p>X′ swaps the third and fifth entries of X. For a complete list the permutation preserves the multiset of charges. Turning off the gauge field isolates pair production from the expansion.</p>
+    <div class="switch" role="group" id="testChoice" aria-label="Choose the test">
+      <button data-v="0" aria-pressed="true">Three readings</button>
+      <button data-v="1" aria-pressed="false">Two readings</button>
+    </div>
+    <section id="three">
+      <p><strong>Outgoing means</strong> with unit gain. Select the errors that most reduce or increase the margin against complete lists.</p>
+      <div class="switch" role="group" id="errors" aria-label="Multiplicative errors on X, X prime and field off">
+        <button data-v="-1" aria-pressed="false">Minimize</button>
+        <button data-v="0" aria-pressed="true">No error</button>
+        <button data-v="1" aria-pressed="false">Maximize</button>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Reading</th><th>Error</th><th class="ckey">C</th><th class="ikey">I</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">X</th><td id="err1"></td><td id="c1"></td><td id="i1"></td></tr>
+          <tr><th scope="row">X′</th><td id="err2"></td><td id="c2"></td><td id="i2"></td></tr>
+          <tr><th scope="row">Field off</th><td id="err0"></td><td id="c0"></td><td id="i0"></td></tr>
+          <tr class="verdict"><th scope="row" colspan="2">Margin</th><td id="mc"></td><td id="mi"></td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Margin = X − (51/49) × (1.073 × X′ + 0.111 × field off). The coefficients already allow 2% error on each reading.</p>
+      <p class="assessment" id="decision" role="status"></p>
+      <p>A positive margin excludes all finite lists of complete multiplets under the assumptions below. A nonpositive value gives no conclusion. A common positive gain preserves the sign. A different gain in each exposure beyond the error allowance can invalidate the test.</p>
+    </section>
+    <section id="two" hidden>
+      <p>The ratio cancels a common positive gain. Here only C and I are candidates. The readings below use the same parameters in both shots.</p>
     <table>
       <thead><tr><th scope="col">List</th><th>X</th><th>X′</th><th>X / X′</th></tr></thead>
       <tbody><tr><th class="ckey" scope="row">C</th><td id="cx"></td><td id="cs"></td><td id="cr"></td></tr>
       <tr><th class="ikey" scope="row">I</th><td id="ix"></td><td id="is"></td><td id="ir"></td></tr></tbody>
     </table>
-    <p id="pairParams"></p>
-    <h3>Effect of measurement error</h3>
-    <p>Allow up to 2% multiplicative error independently on each reading. A ratio below 10/9 favors C and one above 10/9 favors I within the bounds below.</p>
+      <h3>Effect of measurement error</h3>
+      <p>Each mean can have up to 2% multiplicative error. Within the ranges below, C always falls below 10/9 and I always exceeds it, even if the pulse varies between shots.</p>
     <div id="bandTable">
       <table><thead><tr><th scope="col">Ratio</th><th>Low</th><th>High</th></tr></thead>
         <tbody><tr><th scope="row">C</th><td id="cl"></td><td id="ch"></td></tr>
@@ -118,9 +143,12 @@
       <p class="caption">These endpoints use the same displayed pulse parameters in both shots. They are rounded predictions.</p>
     </div>
     <p id="scope"></p>
-    <h3>Range of the bound</h3>
-    <p>The 10/9 rule also tolerates changes between shots inside these ranges. In reference units, m is 0.995–1.005, A is 0.99–1.01, τ is 0.495–0.505 and d is 0.195–0.205. Each input is common to the species within a shot. The critical error with free recalibration within those bounds is about 2.364%.</p>
-    <p>Those bounds assume this particular pair of hypotheses, a positive common gain and a uniform fixed bin. They describe no physical instrument. A different matter list can have the same charges in these two settings.</p>
+      <p>The critical error for this pair under the specified variations is about 2.364%. Other lists can have identical readings, even at zero error.</p>
+    </section>
+    <h3>Calibration</h3>
+    <p id="pairParams" class="caption"></p>
+    <p>The proof uses the same uniform bin, a fixed matter list and a common positive gain. Allow m in 0.995–1.005, τ in 0.495–0.505 and d in 0.195–0.205. In the two pulses A lies in 0.99–1.01. The control has A = 0. Parameters can drift within these ranges.</p>
+    <p>For the comparison above, the three settings use the same mass, duration and expansion. In the three-reading test, a competing complete list can even use different masses for different complete multiplets in this window. Splitting the mass inside a multiplet or changing the detector can alter the conclusion. Neither test identifies a unified force.</p>
   </div>
 </dialog>
 <dialog id="about" aria-labelledby="aboutTitle">
@@ -131,16 +159,16 @@
     <p>Switch from X to X′. The third and fifth entries exchange places. The two predictions now agree at every mode because the charge counts match. Switch back and set A to zero to see what the changing geometry does on its own. Set d to zero as well to check stationarity.</p>
     <h3>What is computed</h3>
     <p>The prescribed geometry has scale factor 1 + d tanh(η/τ). The gauge potential is A X tanh(η/τ) along the longitudinal axis and includes the coupling. The reference mass m₀ stays fixed. Momenta are outgoing kinetic comoving coordinates. Divide them by 1 + d for late physical momenta. We set ℏ = c = 1.</p>
-    <p>The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The white rectangle marks the mean over s from 0.05 to 0.15 and z from −0.10 to 0.10 with uniform weight in ds dz. The mean sums spin and internal components. It can exceed one. For the late comoving number density in the bin multiply it by m₀³ / (400π²).</p>
+    <p>Each list counts 45 internal components before including the antiparticles. The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The white rectangle marks the mean over s from 0.05 to 0.15 and z from −0.10 to 0.10 with uniform weight in ds dz. The mean sums spin and internal components. It can exceed one. For the late comoving number density in the bin multiply it by m₀³ / (400π²).</p>
     <p>During playback the instantaneous projections describe a basis-dependent decomposition of the evolving state. The horizontal labels still refer to the same final modes. Only <strong>Out state</strong> uses the final asymptotic projector. Intermediate values are not detector clicks.</p>
     <h3>Matter components by absolute charge</h3>
     <table><thead><tr><th scope="col">List and setting</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
     <tbody id="table"></tbody></table>
-    <p>At nominal settings the ratio of the first and swapped outgoing means for I exceeds 10/9. C gives 1. This criterion applies to the two hypotheses under the calibration assumptions in “Compare both field settings”. Controls outside those ranges are exploratory.</p>
+    <p>At nominal settings the ratio of the first and swapped outgoing means for I exceeds 10/9. C gives 1. This ratio test applies to the specified pair. Use “Test complete multiplets” to include a field-off control and test a larger class of alternatives. Controls outside those ranges are exploratory.</p>
     <h3 id="checks" tabindex="-1">Numerical checks</h3>
     <p>The direct solver in this file runs locally on the CPU. It uses a fourth-order commutator-free propagator from −16τ to 16τ. The bin uses 4,096 steps and a 16 × 16 Gauss–Legendre rule. The display uses 1,024 steps and bilinear interpolation over 101 × 41 grid points. In five checks, the largest discrepancy between the interpolated out map at cell centers and the analytic result was about 0.0423. The solver integrates the bin on a separate mesh. Both summed maps use reflection symmetry in z. Playback displays the central −4τ to 4τ interval at time increments τ/8.</p>
     <p id="numbers">The reference state is available while the browser run completes.</p>
-    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, both outgoing predictions, the time series and the selected momentum grid as CSV.</p>
+    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, the bin histories for X, X′ and the field-off control and the selected momentum grid as CSV.</p>
     <p>This is a calculation in an external field. It omits interactions, backreaction and detector efficiency. Successful discrimination here does not identify an actual unified gauge force.</p>
   </div>
 </dialog>

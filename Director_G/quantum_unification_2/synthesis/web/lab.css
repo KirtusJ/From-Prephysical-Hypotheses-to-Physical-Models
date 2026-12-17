@@ -90,7 +90,20 @@ footer{color:var(--sub);font-size:13px;padding:16px 1px;border-top:1px solid var
 footer span{margin:0 4px}
 dialog{color:var(--ink);background:var(--paper);width:min(660px,96%);max-height:86vh;padding:0 25px 26px;border:0;border-radius:12px;box-shadow:0 30px 90px #0003}
 dialog::backdrop{background:#03151cc7}
-.modalHead{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 0 14px}
+.verdict{background:#e4ece7;font-weight:650}
+#pair .assessment{border-left:3px solid var(--sea);background:#e6eeea;padding:8px 12px}
+#pair table{font-variant-numeric:tabular-nums}
+#pair .switch{margin:16px 0 12px}
+#pair .caption{font-size:14px}
+@media(max-width:440px){
+  dialog{padding:0 13px 15px}
+  #pair table{font-size:12px}
+  #pair th,#pair td{padding:6px 3px}
+  #pair .switch button{padding:7px 2px}
+  #pairTitle{font-size:18px}
+  .modalHead{gap:10px}
+}
+.modalHead{position:sticky;z-index:2;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 0 14px}
 .copy p{margin-top:10px;line-height:1.55}
 #checks{scroll-margin:86px}
 table{border-collapse:collapse;width:100%;margin:12px 0;text-align:right;font-size:14px}

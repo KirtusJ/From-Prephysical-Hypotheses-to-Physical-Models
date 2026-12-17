@@ -59,11 +59,19 @@ async function study(p,main){
     }
   }
   const independently=[0,0];
+  let off=0;
   for(const [x,u] of data.quad) for(const [z,v] of data.quad){
+    off+=90*u*v*occupation(.1*z,.1+.05*x,0,p);
     const t=totals(.1*z,.1+.05*x,p);
     for(let j=0;j<2;j++)independently[j]+=u*v*t[j];
   }
   for(let j=0;j<2;j++)gridInf=Math.max(gridInf,Math.abs(independently[j]-bins[2*G.end+j]));
+  gridInf=Math.max(gridInf,Math.abs(off-r.off[G.end]));
+  assert.equal(r.off.length,G.end+1);
+  if(p[1]===0)for(let j=0;j<r.off.length;j++)
+    assert(Math.abs(r.off[j]-bins[2*j])<1e-10);
+  if(main)for(let j=0;j<r.off.length;j++)
+    control=Math.max(control,Math.abs(r.off[j]-data.reference.off[j]));
   if(main)for(let j=0;j<bins.length;j++)
     control=Math.max(control,Math.abs(bins[j]-data.reference.bins[j]));
   console.log("settings",p,"map",err,"bin",gridInf,"midpoints",midpoint,"native",main?control:"n/a");

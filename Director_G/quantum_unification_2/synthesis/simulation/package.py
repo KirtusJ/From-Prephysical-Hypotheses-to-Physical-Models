@@ -20,14 +20,18 @@ def reference(engine):
     """Before the first WebAssembly result the viewer displays the native out map."""
     bins=[0.]*(2*N)
     field=[]
+    off=[0.]*N
     engine.setup(GRID['binSteps'])
     for s,z,w in bin_grid(16):
         for i in range(9):
             f,trajectory=engine.mode(i-4,s,z,nt=GRID['trace'])
             for j,val in enumerate(trajectory+[f]):
+                if i==4:
+                    off[j]+=90*w*val
                 for k in range(2):
                     bins[j*2+k]+=w*val*WEIGHTS[k][i]
     require(abs(bins[-2]-7.28358882)<1e-8 and abs(bins[-1]-9.04140135)<1e-8,"bin")
+    require(abs(off[-1]-.14411301)<1e-8,"neutral")
     gram,spin=engine.errors()
     engine.setup(GRID['mapSteps'])
     for j in range(GRID['ny']):
@@ -39,7 +43,7 @@ def reference(engine):
     limits=[2.75,15.,17.5]
     for c,i in zip(field[::2],field[1::2],strict=True):
         require(abs(c-i)<limits[0] and c<limits[1] and i<limits[2],"preview scale")
-    return dict(bins=bins,field=field,p=[1.,1.,.5,.2],G=GRID,limits=limits,preview=True)
+    return dict(bins=bins,off=off,field=field,p=[1.,1.,.5,.2],G=GRID,limits=limits,preview=True)
 
 
 def materialize(target,payload):

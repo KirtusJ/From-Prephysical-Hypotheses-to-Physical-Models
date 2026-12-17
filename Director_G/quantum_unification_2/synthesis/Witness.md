@@ -97,3 +97,11 @@ python -IBO ../checks/verify_lean.py /path/to/built/mathlib4 --only PairCalibrat
 ```
 
 The second command also runs the unbounded charge comparison. Use [the S2 environment](Calculation.md). [Additional calibration and conditioning arguments](Precision.md) treat exact data, large charges and stability.
+
+## Independent calculation for the three readings
+
+**S5 · 17 December 2026 UTC.** Running `python -IBO simulation/dyadic.py` repeats the three-reading separation using only standard Python. The [second implementation](simulation/dyadic.py) shares the hypotheses and field formula. It neither imports the first implementation nor reads its numbers as data.
+
+The interval endpoints are integers in units of $2^{-112}$. The lower and upper bounds on $\exp x$ are $(1+x/N)^N$ and $(1-x/N)^{-N}$ for $N=2^{52}$ and $|x|<N$. Repeated squaring with outward rounding, integer square roots and an alternating series for each arctangent in Machin's formula suffice. The charged comparison differentiates the rationalized expression for $c$ by the quotient rule. For $q=1$ it uses $9\times16$ momentum cells and three intervals per calibration coordinate. For $q\ge2$ it uses $5\times10$ cells, a single parameter box and 24 intervals in reciprocal charge. After including a bound for the omitted quotient the two ratio bounds are 1.07273819 and 1.07246471. This check directly establishes the ratio needed here. It need not reproduce the intermediate 0.07 derivative bound.
+
+For the corners it determines the signs by summing derivative enclosures on $10\times20$ cells. On a second partition into $7\times7$ panels it uses the two-node Gauss rule. It is exact on cubics. For panel half-width $H$ in one coordinate the two fourth moments are $H^4/5$ and $H^4/9$. Their sum times the supremum of the absolute fourth Taylor coefficient over the panel bounds the error. Applying this twice gives the tensor-rule bound. These operations give a lower bound of 0.02362228 for I's excess at unit gain. They cover deterministic changes in the ideal means. They do not bound random fluctuations of measured counts.
