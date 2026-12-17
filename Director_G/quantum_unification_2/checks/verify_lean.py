@@ -49,6 +49,7 @@ modules={
 'PairCalibration':'axis_values axis_sum axis_neg axis_dot axis_square root_dot twist_apply twist_dot factor_ne twist_norm mixed_indices gram difference_square forced arithmetic obstruction row_sum toReal_mul eigen_commute two_partitions',
 'ReadoutWitness':'contribution sum_bound universal rejection small_ratio bounded alternative affine_padding overlap_edges coincidence cutoff equality_case additive buffered arbitrary_gain',
 'PhysicalDetector':'bin_transport kinetic defect trilinear pair_factor charged_identity neutral_identity exp_interval spin_prefactor contribution sum_bound universal rejection additive buffered monotone_corners gauss_fourth',
+'LinearContrast':'vertex dual_identity optimal unique compact_gap charge matched_total sound loss_threshold uniform_population gain_cutoff round_comoving round_physical',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
