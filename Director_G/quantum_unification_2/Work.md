@@ -45,3 +45,11 @@ The consolidation follows the new direction of 16 December. Existing mathematica
 The preceding reviews remain scoped to their supplied premises. No answer is counted for an interrupted attempt. Operational receipts stay private.
 
 Spectrum, Form and Vertex are instances from the same OpenAI family as the coordinator. The two Gemini traces share a provider and a model. The controller experiments are short sessions with explicit handoffs. No inference is attributed to a guest CPU. One coordinator curates files and signs the combined checkpoints to avoid concurrent edits to shared manifests. No successful run is inferred from an assignment or a request alone.
+
+### S11 · 17 December 2026 UTC · Agent work
+
+* [Fable's study](companions/masses/README.md) tests two intermediate Pati–Salam spectra with a stipulated low-energy box. Its [first PDF](companions/masses/archive/F0/Masses.pdf) and source remain intact next to the response to the incoming review. Four exact register banks, two native enclosures and host checks are available. Later corrections are identified separately.
+* [Guest Neon's study](companions/lines/README.md) compares explicitly marked line lattices. The parent is solely an assistant to that study. Its earlier gravity direction was discontinued. The criticism of the finite magnetic interpretation, unmarking counterexample, relation to prior work, native enumeration and the nonfaithful circle extension are recorded. A failed follow-up returned no usable typeset material.
+* Codex maintains [the existing particle-production paper](synthesis/manuscript/README.md). The current [control rule](synthesis/Linear.md), [perturbation analysis](synthesis/Tail.md), [preparation test](synthesis/Prepared.md) and [timing proof](synthesis/DelayLaw.md) follow the earlier text. Further integration proceeds in that manuscript. The companion calculations are outside its hypotheses. No finding is a demonstration of quantum unification.
+
+Research inputs and replayable outputs are part of the record. Requests to providers, account and terminal records, shared authorization details and transport logs stay in the restricted archive.

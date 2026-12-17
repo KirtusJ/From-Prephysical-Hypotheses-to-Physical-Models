@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=26mm,bottom=27mm,headheight=23pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,xcolor,fancyhdr,titlesec,graphicx}
+\usepackage{tikz}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{111B22}
+\definecolor{link}{HTML}{005664}
+\definecolor{note}{HTML}{3D5661}
+\definecolor{sea}{HTML}{00676B}
+\definecolor{clay}{HTML}{AD3E1E}
+\definecolor{grid}{HTML}{CBD7D7}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Mass tests in two scenarios for intermediate Pati-Salam symmetry},pdfauthor={Research working manuscript},pdfsubject={Conditional gauge and Yukawa calculations}]{hyperref}
+\setlength{\parskip}{1.7pt plus .8pt minus .4pt}
+\setlength{\parindent}{1.35em}
+\linespread{1.055}
+\setlength{\emergencystretch}{1.55em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \brokenpenalty=5000
+\predisplaypenalty=8400 \postdisplaypenalty=1500
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Intermediate Pati--Salam symmetry}
+\fancyhead[R]{\small\color{note}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\UU}{\mathrm{U}}
+\newcommand{\co}{\mathsf C}
+\newcommand{\inco}{\mathsf I}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\diagentry}[1]{\operatorname{diag}(#1)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cfour}{\mathfrak c}
+\newcommand{\beqn}{\begin{equation}}
+\newcommand{\eeqn}{\end{equation}}
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\thref}[1]{Theorem~\ref{#1}}
+\newcommand{\prref}[1]{Proposition~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\course}{\textit{From Prephysical Hypotheses to Physical Models}}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.12}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill 17 December 2026\par}
+\vspace{3pt}\noindent{\color{grid}\rule{\linewidth}{.65pt}\par}
+\vspace{13pt}
+\noindent{\fontsize{21}{24.8}\selectfont\bfseries\raggedright
+One-loop matching scales and fermion mass tests in two $\mathrm{Spin}(10)$ scenarios with intermediate Pati--Salam symmetry\par}
+\vspace{7pt}\noindent{\small\color{note}Fable research track \enspace$\cdot$\enspace Working manuscript\par}
+\vspace{8pt}
+
+\begin{abstract}
+We examine two scenarios in which $\mathrm{Spin}(10)$ breaks to the Standard Model through an intermediate Pati--Salam symmetry, with and without the internal exchange symmetry $D$ below the upper scale. With exact benchmark couplings, one-loop running and tree-level matching, each scenario has a unique solution for the two meeting scales and the unified coupling. The three equations leave no independent coupling prediction. We then study the neutral fermion mass matrix with vanishing left-handed block, Dirac singular values $d_1\le\dots\le d_n$ and a singlet block of operator norm at most $M$. We give the exact minimum of each of its $2n$ singular values in closed form, with no hierarchy assumption. These separate minima do not decide compatibility with neutrino data. Finally, the stipulation that Dirac masses arise from a single complex bidoublet implies equal bottom and tau Yukawa couplings at the intermediate scale. In the stated range of inputs the one-loop upper bounds for the ratio are $0.89220$ and $0.83231$. Even a stipulated ten per cent increase cannot bring either value to unity. A matched scaling of the vector-mediated lifetime between the scenarios is recorded as a parameter comparison only. No unification is established.
+\end{abstract}
+
+\section{Givens and stipulations}
+
+\subsection{Scope}
+We address the strong, weak and electromagnetic interactions. Gravity lies outside the scope. We make no claim about the origin of flavour and we propose no ontology. The construction is a quantum theory in a limited sense. The measured gauge couplings are unequal, and the hypothesis relates them through one-loop renormalization-group running. Anomaly cancellation enters separately as a consistency condition on the chiral fermion content. All results are conditional on the numbered givens and stipulations below, and we reserve any claim of wider physical generality.
+
+\subsection{Givens}
+\begin{enumerate}
+\item[G1.] The inverse couplings at $M_Z$ in the unified normalization are fixed as exact benchmark values for this exercise.
+\[
+\alpha_1^{-1}=\tfrac{5901}{100},\qquad
+\alpha_2^{-1}=\tfrac{2959}{100},\qquad
+\alpha_3^{-1}=\tfrac{847}{100}.
+\]
+These benchmarks are stipulated numbers. They are distinct from the central values of \cite{HZ}, which are treated in a separate sensitivity run.
+\item[G2.] There are three generations. Each consists of left-handed Weyl fields in $(4,2,1)\oplus(\overline{4},1,2)$ of $SU(4)\times SU(2)_L\times SU(2)_R$, which includes one singlet neutrino per generation.
+\item[G3.] The running masses at $M_Z$ are $m_b=2.839\pm0.026$ GeV and $m_\tau=1.72856\pm0.00028$ GeV. They are $\overline{\mathrm{MS}}$ Yukawa couplings of the full Standard Model multiplied by $246/\sqrt{2}$ GeV \cite{HZ}.
+\end{enumerate}
+
+\subsection{Stipulations}
+\begin{enumerate}
+\item[S1.] The gauge group is $\mathrm{Spin}(10)$. The identity component after breaking at $M_U$ is
+\[
+G_{422}=\bigl(SU(4)\times SU(2)_L\times SU(2)_R\bigr)/\mathbb{Z}_2 ,
+\]
+and $G_{422}$ breaks at $M_I$ to the Standard Model group.
+\item[S2.] In scenario F1 the internal discrete symmetry $D$ that exchanges $SU(2)_L$ and $SU(2)_R$ is broken at $M_U$. In scenario F2 it remains unbroken down to $M_I$, which imposes $\alpha_{2L}=\alpha_{2R}$ on that interval. $D$ lies in $\mathrm{Spin}(10)$ outside $G_{422}$ and is distinct from spacetime parity.
+\item[S3.] Between $M_I$ and $M_U$ the scalar content is one complex $(1,2,2)$ and one complex $(10,1,3)$ in F1. Scenario F2 adds one complex $(\overline{10},3,1)$. No other scalar is lighter than $M_U$.
+\item[S4.] Dirac masses arise only from the complex bidoublet $\Phi$. Couplings to both $\Phi$ and its conjugate $\tilde\Phi=\tau_2\Phi^{*}\tau_2$ are allowed. At tree level at $M_I$ this gives
+\[
+M_e=M_d,\qquad M_{\nu}^{\mathrm{Dirac}}=M_u ,
+\]
+where we allow independent effective up and down matrices. We assume the light doublet mixtures permit this freedom.
+\item[S5.] The singlet-neutrino mass matrix $R$ is complex symmetric with operator norm at most $M$. The left-handed Majorana block is set to zero in both scenarios. In F2 this is an additional stipulation, since the $(\overline{10},3,1)$ is present.
+\item[S6.] Running is taken at one loop with tree-level matching. Below $M_I$ the scalar content is a single Higgs doublet.
+\end{enumerate}
+
+\subsection{What the stipulations can and cannot test}
+S1, S2, S3 and S6 give three linear matching equations in three unknowns for each scenario. The unknowns are $\ln(M_I/M_Z)$, $\ln(M_U/M_I)$ and $\alpha_U^{-1}$. The system has a unique solution when its determinant is nonzero, and Section 2 shows that this holds in both scenarios. The ordering of the scales and perturbativity of the couplings remain conditions to check. The mass tests of this paper bear on S4 and S5, which convert the solved scale $M_I$ into statements about fermion masses. A disagreement with the mass prediction would reject the combined assumptions of that test.
+
+\section{Matching conditions and the solved scales}
+
+\subsection{Group between the two scales}
+In F1 the unbroken group between $M_I$ and $M_U$ is the connected group $G_{422}$ of S1. In F2 the unbroken group is the extension of $G_{422}$ by the exchange element $D$, and $G_{422}$ is its identity component. $D$ belongs to $\mathrm{Spin}(10)$ and lies outside the connected product. No spacetime parity symmetry is assumed in either scenario. We follow the standard block embedding \cite{Baez}. For related breaking chains with different field content see \cite{Djouadi}.
+
+\subsection{One-loop coefficients}
+For a simple factor with adjoint Casimir $C_2(G)$, left-handed Weyl fermions in representations $R_f$ and complex scalars in $R_s$, we use
+\[
+b=-\tfrac{11}{3}\,C_2(G)+\tfrac{2}{3}\sum_f T(R_f)+\tfrac{1}{3}\sum_s T(R_s),
+\qquad
+\frac{d\alpha^{-1}}{d\ln\mu}=-\frac{b}{2\pi}.
+\]
+With G2 and S6 the coefficients below $M_I$ are
+\[
+(b_1,b_2,b_3)=\bigl(\tfrac{41}{10},\,-\tfrac{19}{6},\,-7\bigr).
+\]
+One-loop gauge coefficients receive no contribution from gauge singlets or from Yukawa couplings, so the treatment of the singlet neutrinos does not enter this section. With S3 the coefficients between $M_I$ and $M_U$ are
+\[
+\text{F1}\quad (c_{2L},c_{2R},c_4)=\bigl(-3,\,\tfrac{11}{3},\,-\tfrac{23}{3}\bigr),
+\qquad
+\text{F2}\quad (c_{2L},c_{2R},c_4)=\bigl(\tfrac{11}{3},\,\tfrac{11}{3},\,-\tfrac{14}{3}\bigr).
+\]
+
+\subsection{Matching}
+We use $g_1^2=5g'^2/3$ for the conventional hypercharge gauge coupling $g'$. Since $\tr[((B-L)/2)^2]=1/3$ on a fundamental four, the normalized generator is $\sqrt{3/2}\,(B-L)/2$. Tree-level matching at $M_I$ follows from $Y=T_{3R}+\tfrac12(B-L)$ and reads
+\[
+\alpha_3^{-1}=\alpha_4^{-1},\qquad
+\alpha_2^{-1}=\alpha_{2L}^{-1},\qquad
+\alpha_1^{-1}=\tfrac35\,\alpha_{2R}^{-1}+\tfrac25\,\alpha_4^{-1}.
+\]
+At $M_U$ the three couplings of $G_{422}$ equal $\alpha_U$. The hypercharge combination therefore runs above $M_I$ with $c_1=\tfrac35 c_{2R}+\tfrac25 c_4$, which equals $-\tfrac{13}{15}$ in F1 and $\tfrac13$ in F2. As a check on the weights, the sum of $Y^2$ over the thirty states of $(10,1,3)$ is $26$. Multiplication by $(3/5)(1/3)$ agrees with the weighted index sum and gives a contribution $\tfrac{26}{5}$ to $c_1$.
+
+\subsection{Linear system}
+Let $t=\ln(M_I/M_Z)/2\pi$ and $u=\ln(M_U/M_I)/2\pi$, and let $a_i$ denote the benchmarks G1. With $c_2=c_{2L}$ and $c_3=c_4$ the matching conditions are
+\[
+b_i\,t+c_i\,u+\alpha_U^{-1}=a_i,\qquad i=1,2,3 .
+\]
+The determinant of this system is
+\[
+\Delta=(b_1-b_2)(c_2-c_3)-(b_2-b_3)(c_1-c_2).
+\]
+Exact evaluation gives $\Delta=\tfrac{386}{15}$ in F1 and $\Delta=\tfrac{220}{3}$ in F2, by both the reduced form above and the full cofactor expansion. When $c_i=b_i$, only the sum $t+u$ enters and the benchmarks G1 give no solution. Indeed, the numerator
+$\Delta u=(b_1-b_2)(a_2-a_3)-(b_2-b_3)(a_1-a_2)$
+is nonzero. It also explains the repeated numerator below.
+
+\subsection{Solutions}
+\[
+\text{F1}\quad t=\tfrac{34589}{9650},\quad u=\tfrac{61043}{38600},\quad \alpha_U^{-1}=\tfrac{5290291}{115800},
+\]
+\[
+\text{F2}\quad t=\tfrac{9467}{2200},\quad u=\tfrac{61043}{110000},\quad \alpha_U^{-1}=\tfrac{3397513}{82500}.
+\]
+In each case the third matching equation is satisfied with zero residual. Certified enclosures of $\exp(2\pi t)$ and $\exp(2\pi(t+u))$ give, to the digits shown,
+\[
+\text{F1}\quad \frac{M_I}{M_Z}=6.03686\times10^{9},\qquad \frac{M_U}{M_Z}=1.24775\times10^{14},
+\]
+\[
+\text{F2}\quad \frac{M_I}{M_Z}=5.52483\times10^{11},\qquad \frac{M_U}{M_Z}=1.80552\times10^{13}.
+\]
+
+\subsection{Status of these numbers}
+$M_I$ and $M_U$ are scales at which one-loop couplings meet under tree-level matching. They are distinct from physical vector-boson masses, which differ from them by threshold factors left unspecified here. Three equations determine three unknowns, so the existence of a solution with $t>0$, $u>0$ and $\alpha_U^{-1}>0$ is a weak consistency condition and carries no independent test using the same three inputs. The solution is sensitive to S3. Replacing the complex bidoublet by a real one in F1 changes $t$ to $\tfrac{128889}{36400}$, which lowers $M_I$ by about $24\%$.
+
+\section{Exact floors for the neutral mass spectrum}
+
+\subsection{Setting}
+Let $n\ge1$, let $D=\mathrm{diag}(d_1,\dots,d_n)$ with $0<d_1\le\dots\le d_n$, and let $R$ be a complex symmetric $n\times n$ matrix with operator norm $\|R\|\le M$, where $M>0$. Define
+\[
+A=\begin{pmatrix}0 & D\\ D & R\end{pmatrix}.
+\]
+A neutral mass matrix with vanishing left-handed block takes this form after independent unitary rotations of the doublet and singlet fields, which preserve the singular values of $A$ and the norm of $R$. We write $\sigma^{\uparrow}_1\le\dots\le\sigma^{\uparrow}_{2n}$ for the singular values of $A$ and $s^{\downarrow}_1\ge s^{\downarrow}_2\ge\dots$ for singular values in decreasing order. For exact spectral gap bounds under a hierarchy assumption see \cite{Besnard}. Here the optimization concerns the entire closed operator norm ball, including singular $R$. The results of this section hold for arbitrary $D$ and use no expansion in $D/M$.
+
+\subsection{Pair roots}
+For $a,b>0$ let $S=a^2+b^2+M^2$ and
+\[
+\rho_{\pm}(a,b)^2=\tfrac12\Bigl(S\pm\sqrt{S^2-4a^2b^2}\Bigr).
+\]
+These are the roots in $y=x^2$ of $q(y)=y^2-Sy+a^2b^2$. Since $q(a^2)=-M^2a^2$ and $q(b^2)=-M^2b^2$ are negative, $\rho_-\le\min(a,b)$ and $\rho_+\ge\max(a,b)$. We write $\rho=\rho_-$.
+
+\subsection{Result}
+\textbf{Proposition 1.} Let $d_0=0$. For each $k=1,\dots,2n$,
+\[
+\min_{\|R\|\le M}\sigma^{\uparrow}_k(A)
+=\max\Bigl\{\,d_{\max(0,k-n)},\ \max_{\substack{i+j=k+1\\ 1\le i,j\le n}}\rho(d_i,d_j)\Bigr\},
+\]
+where an empty maximum is zero. The minimum is attained by $R=MJ$, with $J$ the reversal matrix on the indices from $\max(1,k+1-n)$ to $\min(k,n)$, extended by zero on all other indices. The same value holds when $R$ ranges over all complex matrices with $\|R\|\le M$. For $k\le n$ the first entry vanishes and the formula reduces to $\max_{1\le i\le k}\rho(d_i,d_{k+1-i})$.
+
+\subsection{Proof of the lower bound}
+We use the max--min characterization. If $\|Aw\|\ge c\|w\|$ on a subspace of codimension $k-1$, then $\sigma^{\uparrow}_k(A)\ge c$. Write $w=(x,y)$ and $Aw=(u,v)$ with
+\[
+u=Dy,\qquad v=Dx+Ry .
+\]
+Fix $i,j$ in $\{1,\dots,n\}$ with $i+j=k+1$. Restrict $y$ to the coordinates $i,\dots,n$ and $x$ to the coordinates $j,\dots,n$. This subspace has codimension $k-1$. On it
+\[
+d_i\|y\|\le\|u\|,\qquad d_j\|x\|\le\|v\|+M\|y\| ,
+\]
+so that
+\[
+\begin{pmatrix}\|x\|\\ \|y\|\end{pmatrix}\le
+G\begin{pmatrix}\|u\|\\ \|v\|\end{pmatrix},
+\qquad
+G=\begin{pmatrix}\dfrac{M}{d_id_j} & \dfrac1{d_j}\\[2mm] \dfrac1{d_i} & 0\end{pmatrix},
+\]
+coordinatewise. The entries of $G$ are nonnegative, hence $\|w\|\le\|G\|\,\|Aw\|$. The eigenvalues $\lambda$ of $G^{\mathsf T}G$ have product $(d_id_j)^{-2}$ and sum $(M^2+d_i^2+d_j^2)(d_id_j)^{-2}$, so $y=1/\lambda$ solves $q(y)=0$ and $\|G\|=1/\rho(d_i,d_j)$. Therefore $\sigma^{\uparrow}_k(A)\ge\rho(d_i,d_j)$. For $k>n$, restrict to $y=0$ and to $x$ supported on the coordinates $k-n,\dots,n$. The codimension is again $k-1$, and $\|Aw\|=\|Dx\|\ge d_{k-n}\|w\|$. Symmetry of $R$ is not used.
+
+\subsection{Proof of attainment}
+With the stated $R$ the matrix $A$ is real symmetric and splits into blocks. For a reversal pair $i\ne j$ the block is tridiagonal on the ordered basis $(\nu_i,N_i,N_j,\nu_j)$ with zero diagonal and off-diagonal entries $d_i,M,d_j$. Its square has characteristic polynomial $q(y)^2$ in $y=\lambda^2$, so its singular values are $\rho_-$ and $\rho_+$, each twice. A fixed index of the reversal gives $\rho_-$ and $\rho_+$ once each. Every index outside the reversal range contributes its $d_m$ twice. Let $F$ denote the right side of Proposition 1. For $k\le n$ there are $k$ small roots. For $k>n$ there are $2n-k$ small roots and $2(k-n)$ values $d_m$ with $m\le k-n$. In both cases this group has $k$ members and its largest member is $F$. Each small root is at most $d_m$ for some $m\le(k+1)/2$. Each remaining singular value is at least $d_m$ for some $m\ge(k+1)/2$ with $m>k-n$. Hence every remaining value is at least $F$, and $\sigma^{\uparrow}_k(A)=F$. Ties are possible and do not affect the conclusion.
+
+\subsection{Simultaneous attainment}
+The minima for different $k$ can be incompatible. Take $n=2$ with $d_1<d_2$. Equality with gain $1/\rho(d_1,d_1)$ for $k=1$ requires equality in both norm estimates. Indeed the positive off-diagonal entries of $G^{\mathsf T}G$ imply its largest eigenvector has two nonzero entries. Thus $x,y$ are both nonzero and both supported on the first coordinate. Equality in the triangle inequality and in $\|Ry\|\le M\|y\|$ gives $|R_{11}|=M$. The norm cap forces $R_{12}=R_{21}=0$. The second smallest singular value is then at least $\min\{\rho_+(d_1,d_1),\rho_-(d_2,d_2)\}$. This strictly exceeds $\rho_-(d_1,d_2)$, since $\rho_-(d_1,d_2)<d_1<\rho_+(d_1,d_1)$ and $\rho_-$ increases strictly in each argument for $M>0$ by implicit differentiation.
+
+\subsection{Illustration}
+For $d_i\ll M$ one has $\rho(a,b)=ab/M$ to leading order, and for $n=3$ the leading floors are $d_1^2/M$, $d_1d_2/M$ and $\max(d_1d_3,d_2^2)/M$. As an illustration only, take as given the central values $d=(0.56\ \mathrm{MeV},\,0.283\ \mathrm{GeV},\,85.07\ \mathrm{GeV})$ from the full Standard Model row at $10^{12}$ GeV of \cite{HZ}, and $M=10^{12}$ GeV. The leading floors are then $3.14\times10^{-10}$ eV, $1.58\times10^{-7}$ eV and $8.01\times10^{-5}$ eV. This choice makes no claim about the value of $M_I$, about the effect of new particles on the running, or about interpolation between scales. An earlier working claim of this project placed the floor of the heaviest light mass at $d_3^2/M$. Proposition 1 shows that claim to be false.
+
+\subsection{Limitations}
+\begin{enumerate}
+\item The floors are lower bounds under a norm cap alone. They establish no exclusion and no agreement with neutrino data.
+\item Proposition 1 imposes neither measured mass-squared differences nor measured lepton mixing. Whether some $R$ with $\|R\|\le M$ reproduces those data for a given $D$ is left undecided here.
+\item The identity $\prod_{j=1}^{2n}\sigma^{\uparrow}_j=\prod_{i=1}^{n}d_i^2$ holds for every $R$. It constrains the product of the $n$ smallest singular values only through the product of the $n$ largest, which can exceed $M^n$.
+\item The form of $A$ requires the vanishing left-handed block of S5. The identification of $D$ with up-type quark masses requires S4 and enters only the illustration.
+\end{enumerate}
+
+\section{A one-sided test of the bottom--tau relation}
+
+\subsection{Relation tested}
+S4 gives $M_e=M_d$ at $M_I$ at tree level. The singular values then agree, and in particular $r(M_I)=1$ for $r=y_b/y_\tau$, whatever the flavour mixing. The test compares this with an upper bound on $r(M_I)$ obtained from $r(M_Z)$ by running.
+
+\subsection{Evolution}
+In the Standard Model with no active singlet neutrinos \cite{Antusch},
+\[
+16\pi^2\,\frac{d\ln r}{d\ln\mu}
+=-8g_3^2+2g_1^2+\tfrac32\Bigl(y_b^2-y_\tau^2-\sum_i|V_{ib}|^2y_{u_i}^2\Bigr).
+\]
+The last two terms in the bracket are nonpositive for every unitary $V$. With one-loop gauge running and $a_i(\mu)=\alpha_i^{-1}(\mu)$, integration from $M_Z$ to $M_I$ gives
+\[
+r(M_I)\;\le\; r(M_Z)\,
+\Bigl(\frac{a_3}{a_3+7t}\Bigr)^{4/7}
+\Bigl(\frac{a_1}{a_1-\tfrac{41}{10}t}\Bigr)^{10/41}
+\exp\Bigl(\frac{3t}{16\pi}\max_\mu y_b^2\Bigr),
+\]
+where $a_i=a_i(M_Z)$ and $t=\ln(M_I/M_Z)/2\pi$.
+
+\subsection{Assumptions}
+\begin{enumerate}
+\item[Y1.] $y_b\le\tfrac1{50}$ between $M_Z$ and $M_I$. For $t<5$ the exponential factor is then below $\tfrac{1001}{1000}$.
+\item[Y2.] Compatibility with S4 requires $C\,r_{\mathrm{SM}}(M_I)=1$, where $r_{\mathrm{SM}}$ denotes the Standard Model evolution used above and $C$ includes both running and matching corrections. We stipulate a positive combined factor at most $\tfrac{11}{10}$. This budget covers two-loop running, matching corrections at $M_I$, singlet neutrinos lighter than $M_I$, further scalar thresholds and the second doublet of S3. Because S4 sets the neutrino Dirac matrix equal to $M_u$, singlets below $M_I$ contribute a nonnegative direct term to the logarithmic evolution of $r$ at one loop. Y2 is a stipulation on the total and is not derived.
+\item[Y3.] $r(M_Z)\le\tfrac74$. The central value from G3 is $2.839/1.72856\approx1.6424$.
+\item[Y4.] $0<a_3\le\tfrac{857}{100}$ and $a_1\ge\tfrac{5899}{100}$.
+\item[Y5.] $t_0-\tfrac{11}{30}\le t<5$, where $t_0$ is the solution of Section 2. This one-sided allowance corresponds to a factor $\exp(11\pi/15)\approx10.01$ in $M_I$, slightly more than one decade. It is a stipulated total envelope and is not an enclosure of independently varying inputs.
+\end{enumerate}
+Y1, Y3, Y4 and Y5 are stipulated envelopes. None is a confidence set.
+
+\subsection{Worst case}
+Define
+\[
+U(t,a_3,a_1)=\tfrac74\cdot\tfrac{1001}{1000}\,
+\Bigl(\frac{a_3}{a_3+7t}\Bigr)^{4/7}
+\Bigl(\frac{a_1}{a_1-\tfrac{41}{10}t}\Bigr)^{10/41}.
+\]
+Then
+\[
+\frac{\partial\ln U}{\partial t}=-\frac{4}{a_3+7t}+\frac{1}{a_1-\tfrac{41}{10}t},
+\]
+which is negative when $4a_1-a_3>\tfrac{117}{5}t$. This holds for $0\le t<5$ under Y4. Further, $U$ increases with $a_3$ and decreases with $a_1$. Under Y1 and Y3 to Y5 an upper enclosure for the one-loop ratio is $U^{*}=U\bigl(t_0-\tfrac{11}{30},\tfrac{857}{100},\tfrac{5899}{100}\bigr)$.
+
+\subsection{Criterion}
+The criterion was set during the calculation, with the refinements recorded in Section 6. The conjunction is excluded if $U^{*}<\tfrac{10}{11}$. Otherwise the test is inconclusive. Because $U^{*}$ is an upper bound, this test alone cannot verify S4.
+
+\subsection{Result}
+Certified enclosures of the rational powers give
+\[
+\text{F1}\quad U^{*}\in[0.8921983309,\;0.8921983310],
+\qquad
+\text{F2}\quad U^{*}\in[0.8323071292,\;0.8323071293].
+\]
+Both lie below $\tfrac{10}{11}\approx0.90909$, by $1.9\%$ and $8.4\%$ respectively. The combined assumptions fail in both scenarios. The margin in F1 is small, and the conclusion depends on Y2.
+
+\subsection{Controls and robustness}
+\begin{enumerate}
+\item At $t=0$ both power factors equal one.
+\item F2 has the larger $t$ and the smaller bound, as monotonicity requires.
+\item Replacing $\tfrac74$ by $\tfrac{11}{5}$ gives $1.1216$ and $1.0463$, which the criterion classes as inconclusive.
+\item Enlarging the allowance in Y5 to $\tfrac5{12}$ gives bounds below $0.897011$ and $0.835977$.
+\item With the central ratio of Y3, the benchmarks G1 and $t=t_0$, the gauge factors alone give $0.80193$ and $0.75293$. This run omits the Yukawa factor and is not used in the criterion.
+\item An independent run replaces G1 by the couplings in Table 5 of \cite{HZ}. In the full Standard Model use
+\[
+ g_s=1.2104\pm0.0051,\quad g=0.65100\pm0.00028,\quad
+ g'=0.357254\pm0.000069
+\]
+at $M_Z$. Replace Y4 by the resulting box, re-solve linearly for $t_0$, take its lower endpoint less $11/30$ for $t$, and bound each gauge factor in the adverse direction. The two $t_0$ intervals are contained in $[3.57200,3.60578]$ and $[4.29388,4.30914]$. The derivative sign persists. This calculation uses all quoted intervals simultaneously. It gives bounds below $0.896763$ and $0.836294$. This run adds no claim of confidence.
+\end{enumerate}
+
+\section{A matched scaling of the vector-mediated lifetime}
+
+\subsection{Purpose and limits}
+This section records how one decay-rate parameter combination scales between F1 and F2 when all other factors are held equal by stipulation. It gives no lifetime, no bound on any branching fraction and no evidence for or against either scenario.
+
+\subsection{Assumptions}
+\begin{enumerate}
+\item[L1.] For the partial channel $p\to e^+\pi^0$ the vector-mediated width has the single-mass form $\Gamma\propto\alpha_U^2M_V^{-4}$, as in the form used in \cite{Thresholds}. The general expression of \cite{SOProton} contains two vector masses and two short-distance factors. L1 holds for that expression under L3 when the ratio of the two vector masses is the same in both scenarios.
+\item[L2.] The vector mass is $M_V=\kappa M_U$ with the same $\kappa$ in both scenarios, where $M_U$ is the meeting scale of Section 2.
+\item[L3.] Short-distance factors, flavour factors, hadronic matrix elements and phase space are the same in both scenarios.
+\end{enumerate}
+L3 removes a real difference. The short-distance factors depend on the gauge couplings between $M_Z$ and $M_U$, and these differ between F1 and F2.
+
+\subsection{Scaling}
+Under L1 to L3,
+\[
+\frac{\tau_{\mathrm{F2}}}{\tau_{\mathrm{F1}}}
+=\exp\Bigl(8\pi\bigl[(t+u)_{\mathrm{F2}}-(t+u)_{\mathrm{F1}}\bigr]\Bigr)
+\left(\frac{\alpha_{U,\mathrm{F2}}^{-1}}{\alpha_{U,\mathrm{F1}}^{-1}}\right)^{2},
+\]
+with the exact rational values of Section 2. Certified evaluation gives
+\[
+\frac{\tau_{\mathrm{F2}}}{\tau_{\mathrm{F1}}}\in\bigl[3.56263076889093,\;3.56263076889196\bigr]\times10^{-4},
+\]
+and the reciprocal lies in $[2806.9145102876,\;2806.9145102885]$.
+
+\subsection{Sensitivity to L2}
+If the ratio $M_V/M_U$ in F2 exceeds that in F1 by a factor of about $7.27876$, the scaling above becomes one. Threshold factors of this size between a meeting scale and a vector mass are not excluded by anything in this paper. The scaling is therefore a statement about parameters in matched theories and carries no weight as an exclusion.
+
+\section{Concluding evaluation}
+
+\subsection{What was obtained}
+\begin{enumerate}
+\item The one-loop matching system has a unique solution in each scenario with positive $t$, $u$ and $\alpha_U^{-1}$. Three equations fix three unknowns, so these values give no further test of the couplings.
+\item Proposition 1 gives exact floors for each of the $2n$ neutral masses under a norm cap on the singlet mass matrix. For the illustrated hierarchy the lower limit on the third mass is much smaller than a previous estimate based on a single generation. They establish neither an exclusion nor an agreement with data.
+\item The conjunction of S4, S6 and Y1 to Y5 with the givens fails the bottom--tau criterion in both scenarios. The margin in F1 is $1.9\%$. The test does not identify which member of the conjunction fails.
+\item The matched ratio $\tau_{\mathrm{F1}}/\tau_{\mathrm{F2}}$ is close to $2807$ under L1 to L3 and is removed by a relative threshold factor near $7.3$.
+\end{enumerate}
+
+\subsection{What was not tested}
+\begin{enumerate}
+\item The relations for the first two generations implied by $M_e=M_d$.
+\item The scalar fields that break $\mathrm{Spin}(10)$ at $M_U$ and their thresholds.
+\item The tuning that leaves one light doublet and one light $(10,1,3)$.
+\item Two-loop running and one-loop matching in the gauge sector.
+\item The existence of a singlet mass matrix that reproduces measured neutrino data under S4 and S5.
+\item The embedding of S4 above $M_U$.
+\item Topological defects produced at either breaking scale.
+\end{enumerate}
+
+\subsection{Record of corrections}
+\begin{enumerate}
+\item A claimed floor $d_3^2/M$ for the heaviest light neutrino mass was false and was replaced by Proposition 1.
+\item A remark that a single bidoublet forbids quark mixing was wrong for a complex bidoublet with both couplings.
+\item The adverse direction for $\alpha_1^{-1}$ in the bottom--tau bound was first chosen with the wrong sign.
+\item The first form of the bottom--tau bound dropped a positive Yukawa term without justification. Y1 was added to bound it.
+\item A sentence on simultaneous attainment of the floors was false and was corrected.
+\end{enumerate}
+The allowances in Y2, Y4 and Y5 were refined during this process. They were not fixed independently in advance of all analysis.
+
+\subsection{Evaluation}
+No unification of the three gauge interactions is established here. The calculation supplies no independent exclusion of the gauge structure in S1 to S3. The one stipulation set that produced a definite prediction, S4 with its auxiliary assumptions, fails as a conjunction. The mathematical result of Section 3 holds independently of the scenarios.
+
+\appendix
+\section{Coefficient derivations and provenance}
+
+\subsection{Indices}
+We use $C_2(SU(N))=N$, $T=\tfrac12$ for the fundamental and $T=\tfrac{N+2}{2}$ for the symmetric square. Thus $T(10)=3$ for $SU(4)$ and $T(3)=2$ for $SU(2)$. The index of a product representation with respect to one factor is the index in that factor times the dimension in the others.
+
+\subsection{Coefficients}
+Three generations of $(4,2,1)\oplus(\overline4,1,2)$ contribute $\tfrac23\cdot3\cdot2=4$ to each of $c_4$, $c_{2L}$ and $c_{2R}$. The complex $(1,2,2)$ contributes $\tfrac13$ to $c_{2L}$ and to $c_{2R}$. The complex $(10,1,3)$ contributes $\tfrac13\cdot9=3$ to $c_4$ and $\tfrac13\cdot20=\tfrac{20}{3}$ to $c_{2R}$. With gauge terms $-\tfrac{44}{3}$ and $-\tfrac{22}{3}$ this gives the F1 values $(-3,\tfrac{11}{3},-\tfrac{23}{3})$. The $(\overline{10},3,1)$ of F2 adds $3$ to $c_4$ and $\tfrac{20}{3}$ to $c_{2L}$. Below $M_I$ the hypercharge coefficient is $b_1=\tfrac35\bigl(\tfrac23\cdot3\cdot\tfrac{10}{3}+\tfrac13\cdot\tfrac12\bigr)=\tfrac{41}{10}$, where $\tfrac{10}{3}$ is the sum of $Y^2$ over one generation.
+
+\subsection{Checks performed in exact rational arithmetic}
+\begin{enumerate}
+\item Per-generation sums for the $U(1)$, $U(1)^3$, $SU(3)^2U(1)$, $SU(2)^2U(1)$ and $SU(3)^3$ anomalies vanish.
+\item Adding a complete $5\oplus\overline5$ leaves the ratio $(b_3-b_2)/(b_2-b_1)$ unchanged.
+\item One fifth of the direct sum of $Y^2$ over $(10,1,3)$ equals the weighted index sum, and equal weights fail this check.
+\item The determinant of Section 2 agrees between the reduced form and the cofactor expansion, and vanishes for $c_i=b_i$.
+\item The unused matching equation has zero residual in both scenarios.
+\end{enumerate}
+
+\subsection{Further anomaly and index arithmetic}
+The following limited checks were run in exact arithmetic.
+\begin{enumerate}
+\item \emph{Cubic $SU(4)$ anomaly.} With the fundamental normalized to $+1$ and its conjugate to $-1$, one generation contributes $2\cdot(+1)$ from $(4,2,1)$ and $2\cdot(-1)$ from $(\overline4,1,2)$. The sum is zero. As a control, the $(4,2,1)$ alone gives $2$.
+\item \emph{Number of fermion doublets.} Between $M_I$ and $M_U$ there are $3\cdot4=12$ Weyl doublets of $SU(2)_L$ and $12$ of $SU(2)_R$. Below $M_I$ there are $3\cdot(3+1)=12$ Weyl doublets of $SU(2)_L$. Each number is even.
+\item \emph{Index of the $10$ of $SU(4)$.} The relation $T(R)\dim G=C_2(R)\dim R$ with $C_2(10)=\tfrac92$ gives $T(10)=3$, in agreement with $\tfrac{N+2}{2}$ at $N=4$.
+\end{enumerate}
+These checks cover the perturbative cubic anomaly of $SU(4)$ and the parity of the doublet count for each $SU(2)$ factor, for the fermion content G2. The multiplicities and the Casimir value were entered by hand. No fermion in the model carries isospin above one half. The checks do not address other global properties of the gauge group or of its quotient by $\mathbb{Z}_2$, and we do not claim that all such questions are settled.
+
+\subsection{An alternative proof for the lower half of the spectrum}
+For $k\le n$ the lower bound was first obtained from the inertia of the Schur complement of $D^2-x^2$ in $A^{*}A-x^2$, followed by compression to the indices with $d_i>x$ and a multiplicative singular-value inequality. That argument is retained in the working record as a cross-check. Both proofs draw on the same construction.
+
+\section*{Origin of the calculations}
+This working paper was generated in the research program \course. Claude Fable 5.2 chose the two scenarios, designed the primary tests and controls, wrote the register calculations and drafted the text. OpenAI Codex developed the exact mass bound in Proposition~1, both general proofs and the simultaneous-attainment argument. Fable contributed the initial counterexample, pair formula and proof checks. Codex corrected the adverse hypercharge direction and a singular-value ordering error, checked the external sources, implemented the interval and gauge sensitivity calculations and edited the integrated text. This document makes no claim of human authorship or endorsement.
+
+The register calculations ran in an x86-64 PCP-OS virtual machine. Further guest applications enclosed the exponentials and rational powers. Host arithmetic checked the returned values. These runs shared the host, the physical assumptions and some inputs. The numerical enclosures apply to particular expressions and do not validate the field content, threshold budget or physical predictions by experiment.
+
+\begin{thebibliography}{9}
+\bibitem{HZ}
+G.-y. Huang and S. Zhou,
+Precise values of running quark and lepton masses in the Standard Model,
+\href{https://doi.org/10.1103/PhysRevD.103.016010}{Phys.\ Rev.\ D \textbf{103}, 016010 (2021)}.
+
+\bibitem{Baez}
+J. C. Baez and J. Huerta, The algebra of grand unified theories,
+\href{https://arxiv.org/abs/0904.1556}{Bull.\ Amer.\ Math.\ Soc.\ \textbf{47}, 483--552 (2010)}.
+\bibitem{Djouadi}
+A. Djouadi, R. Fonseca, R. Ouyang and M. Raidal,
+Non-supersymmetric $\mathrm{SO}(10)$ models with gauge and Yukawa coupling unification,
+\href{https://doi.org/10.1140/epjc/s10052-023-11696-4}{Eur.\ Phys.\ J.\ C (2023)}.
+\bibitem{Besnard}
+F. Besnard, A remark on the mathematics of the seesaw mechanism,
+\href{https://doi.org/10.1088/2399-6528/aa7adb}{J.\ Phys.\ Commun.\ \textbf{1}, 015005 (2017)}.
+\bibitem{Antusch}
+S. Antusch, J. Kersten, M. Lindner, M. Ratz and M. A. Schmidt,
+Running neutrino mass parameters in see-saw scenarios,
+\href{https://doi.org/10.1088/1126-6708/2005/03/024}{JHEP \textbf{03}, 024 (2005)}, Eqs.\ (D.33d,e).
+\bibitem{Thresholds}
+D. Meloni, T. Ohlsson and M. Pernow,
+Threshold effects in $\mathrm{SO}(10)$ models with one intermediate breaking scale,
+\href{https://doi.org/10.1140/epjc/s10052-020-8308-9}{Eur.\ Phys.\ J.\ C \textbf{80}, 840 (2020)}, Eq.\ (7).
+\bibitem{SOProton}
+K. S. Babu and S. Khan, Minimal nonsupersymmetric $\mathrm{SO}(10)$ model. Gauge coupling unification, proton decay, and fermion masses,
+\href{https://doi.org/10.1103/PhysRevD.92.075018}{Phys.\ Rev.\ D \textbf{92}, 075018 (2015)}, Eq.\ (21).
+\end{thebibliography}
+
+\end{document}
