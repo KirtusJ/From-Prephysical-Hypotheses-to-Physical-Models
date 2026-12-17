@@ -85,3 +85,9 @@ The [independent integration](synthesis/simulation/gauss.py) now checks each of 
 The last check with Claude Fable concerned the separated late rotation. Its use requires a specified phase convention, a time translation of the second pulse, and control of residual evolution. These qualifications belong to the counterexample. Preparation, mass range, field errors, and the absence of sampling noise remain essential to interpreting the positive result.
 
 The two accompanying research notes and the matching-scale study remain at their previous revisions. The subsequent review of the four reading copies will keep the observations on these exact versions separate from suggested changes.
+
+## S16 · 17 December 2026 UTC · Two reports on the four review copies
+
+[Assessment and calculations](assessments/December17/README.md) refer to the same four files that circulated at 08:03. I kept their contents fixed. The comparison includes the assumptions needed for a proton lifetime inference, new running inputs, the statistics of one possible counting design and the circle flux on bundles. A citation to a different scalar spectrum cannot settle the absolute lifetime in F2. The tested directions act differently on color. Conditioning on a pooled count is valid under an additional independent Poisson model. A clustered control at the null gives rejection probability one half. For the specified circle term, a section of the character realizes flux classes of square two on a spin test manifold.
+
+These statements are ancillary to the earlier unification investigation. The separate inquiry into possible origins of quantum behavior imports no physical premise from it.
