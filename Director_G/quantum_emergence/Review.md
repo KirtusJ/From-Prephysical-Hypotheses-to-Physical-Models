@@ -28,6 +28,8 @@ The [program register](../../candidates/sources/Stipulation_State_Register.csv) 
 
 ## Replay
 
+The linked verifier now also checks the E2 additions. To reproduce the original four-module report only, append `--only Recombine Residual TriadCost BothCosts` to the verifier command. [E2 scope](ReviewE2.md).
+
 From this directory run the following checks using Python 3.10 or newer. Arithmetic uses integers and rational fractions. Lean 4.19.0 is paired with a previously built Mathlib checkout at commit c44e0c8ee63ca166450922a373c7409c5d26b00b. Supply the executable explicitly outside the Windows toolchain used here. Run the commands separately.
 
 ```text
@@ -37,5 +39,5 @@ python -IBO -X utf8 checks/verify_lean.py /path/to/mathlib4 --lean /path/to/lean
 ```
 
 * The E1 [record checks](checks/records.py) require agreement for 2,197 raw arrays and neutral additions, the stated local updates on an integer box, 5,626 finite-depth context and scale cases, and 45 weighted collision identities. Wrong direction, broken common orientation, missing scale, negative unrestricted extension and changed budget examples are checked. Counts concern defined finite sets, not independent trials.
-* The [controls](checks/controls.py) verify 27 Boolean atom triples, 30 finite binomial sums, signed modes and a shared classical table. For the finite guest comparison, $S$ is the sum of $N$ centered increments with moments 2, 2, 6 and 10 of orders 2 to 5. Thus $mathbb E S^4=6N+12N(N-1)$ and $mathbb E S^5=10N+40N(N-1)$. Expanding $N^{-3}mathbb E[S^3(1+S)^2]$ gives $64/N-40/N^2$.
+* The [controls](checks/controls.py) verify 27 Boolean atom triples, 30 finite binomial sums, signed modes and a shared classical table. For the finite guest comparison, $S$ is the sum of $N$ centered increments with moments 2, 2, 6 and 10 of orders 2 to 5. Thus $\mathbb E S^4=6N+12N(N-1)$ and $\mathbb E S^5=10N+40N(N-1)$. Expanding $N^{-3}\mathbb E[S^3(1+S)^2]$ gives $64/N-40/N^2$.
 * A clean [rebuild](checks/verify_lean.py) covered 18 selected declarations for Recombine, 10 for Residual, 12 for TriadCost and 11 for BothCosts. The [axiom report](checks/E1-lean.json) records source digests, compiler, dependencies and results. The pin checks the Mathlib revision, not the full build chain. The permitted reported dependencies are propext, Classical.choice and Quot.sound. The comparison theorem, counting lemma, empirical rate, physical claims and expressiveness of multi-system operations were **not** formalized at this checkpoint.

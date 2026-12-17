@@ -13,6 +13,8 @@ modules={
 'Residual':'start suffix rightCongruence scan verdict lower commute_all initialPair contextualPair delayed',
 'TriadCost':'admissible_one admissible_sum Q_add H_add charge pooled rotation zero permute loss lower batched',
 'BothCosts':'identity sum_cone joint pooled3 rotation3 zero3 permute3 R_add loss3 lower3 batched3',
+'FiniteDepth':'row_two bound_two row_three bound_three row_five bound_five trial_model trial_value trial_curvature excess restrict integral table2_valid maximum_2 table4_valid maximum_3 maximum_4 table6_valid maximum_5 maximum_6',
+'Shifted':'ma mc ml mm mpos op_drift expr_step expr_nonneg leading shifted_bound cen_mean cen_op diff_offset cen_twice cen_variance compensated_hessian',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

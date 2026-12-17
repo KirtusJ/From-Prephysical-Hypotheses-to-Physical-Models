@@ -1,6 +1,14 @@
 # Prephysical proposals and the emergence of quantitative quantum laws
 
-Working research supplement to *From Prephysical Hypotheses to Physical Models*, Kirtus Justus. OpenAI Codex coordinates this investigation. Assessment of 17 December 2026, E1. The inquiry remains open.
+Working research supplement to *From Prephysical Hypotheses to Physical Models*, Kirtus Justus. OpenAI Codex coordinates this investigation. Assessment of 17 December 2026, through E2. The inquiry remains open.
+
+## The one-increment question
+
+What can be learned from one rule without requiring cancellation of a whole packet? For nonnegative scores on a count lattice, one constant mean increment at every point forces a positive discrete Hessian. It still permits exponential terms. Even the resulting bound at just two counts can fail when the rule and nonnegativity are imposed only up to some finite depth.
+
+* [Representation and proof](OneDrift.md) and [relations, compensation and examples](Relations.md)
+* [Finite tests and reproduction](Finite.md), including exact extrema for 39 depths and native PCP-OS evidence
+* [E2 review decisions](ReviewE2.md) and [assignment register](checks/E2-review.json)
 
 ## What the first construction establishes
 
