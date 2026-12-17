@@ -15,6 +15,10 @@ modules={
 'BothCosts':'identity sum_cone joint pooled3 rotation3 zero3 permute3 R_add loss3 lower3 batched3',
 'FiniteDepth':'row_two bound_two row_three bound_three row_five bound_five trial_model trial_value trial_curvature excess restrict integral table2_valid maximum_2 table4_valid maximum_3 maximum_4 table6_valid maximum_5 maximum_6',
 'Shifted':'ma mc ml mm mpos op_drift expr_step expr_nonneg leading shifted_bound cen_mean cen_op diff_offset cen_twice cen_variance compensated_hessian',
+'Terminal':'affine monotone backward selected marked scale normalized prefix_identity accessible terminal normalization mixed_likelihood budget tilted_budget',
+'OpenBand':'counted bracket interval_mass trim inverse_width budget_at_edge jump_example',
+'Modes':'linear_step mode_step tilt_step even_step paid_step paid_zero paid_goal paid_four family_step family_initial family_goal small_penalty',
+'Primitive':'free_product subrealized subavailable subsound minimal_denial two_pieces obstruction valid grows persists prefix_agreement finite_report inside realizes countable_presentation fits_mask list_correct free_lists',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

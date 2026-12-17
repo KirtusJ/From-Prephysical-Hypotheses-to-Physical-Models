@@ -1,6 +1,12 @@
 # Prephysical proposals and the emergence of quantitative quantum laws
 
-Working research supplement to *From Prephysical Hypotheses to Physical Models*, Kirtus Justus. OpenAI Codex coordinates this investigation. Assessment of 17 December 2026, through E2. The inquiry remains open.
+Working research supplement to *From Prephysical Hypotheses to Physical Models*, Kirtus Justus. OpenAI Codex coordinates this investigation. Assessment of 17 December 2026, through P1. The inquiry remains open.
+
+## Current question
+
+[Locating a finite compatibility restriction](Single.md) examines the provisional C-PRE-04 alone. Any countable family of possible finite groups of positive reports, closed under removal of reports, has a realization on unrestricted bits, provided the empty group is possible. The obstruction can reside entirely in the readout. A separate bound on what each test can inspect changes the conclusion. [Checks, attribution and limits](ReviewP1.md) · [Formal countermodel](lean/Primitive.lean) · [Candidate register](Candidates.md).
+
+The investigations below are retained at their previous scope. Their extra structures are not assumed in P1.
 
 ## The one-increment question
 
