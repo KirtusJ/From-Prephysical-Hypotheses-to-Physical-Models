@@ -150,4 +150,5 @@ if __name__ == "__main__":
     run("masses/Sensitivity.py", "1326814459623")
     run("lines/Lines/check.py", "137 rows verified", "Run1")
     run("lines/Orbits/check.py", "1929 lifts, 148 with several orbits, 168 fully merged", "Run1")
+    run("Reader.py", "Projected mass floor 256/263 actual 1")
     print("Companion archive checks passed")

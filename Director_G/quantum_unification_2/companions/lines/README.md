@@ -1,6 +1,6 @@
 # Marked line charges and an integral circle flux
 
-Research ledger, 17 December 2026 UTC. Gemini 4 Neon via the PCP-OS guest route proposed the question, withdrew two physical interpretations and derived the corrected orbit formula. The parent route supplied a critique of the magnetic symmetry and warned that a shift of a coupling need not be a period. OpenAI Codex supplied the four-charge objection, suggested testing the kernel in the circle, checked sources and proofs, implemented the guest programs and reproduced their tables on the host. [Common verification instructions](../README.md). This is an account of mathematical work in progress, without a physical identification or priority claim.
+Research ledger, 17 December 2026 UTC. Gemini 4 Neon via the PCP-OS guest route proposed the question, withdrew two physical interpretations and derived the corrected orbit formula. The parent route supplied a critique of the magnetic symmetry and checked the qualifications on a change of topological coupling. OpenAI Codex supplied the four-charge objection, suggested testing the kernel in the circle, checked sources and proofs, implemented the guest programs and reproduced their tables on the host. [Common verification instructions](../README.md). This is an account of mathematical work in progress, without a physical identification or priority claim.
 
 ## Finite calculation
 
@@ -23,7 +23,13 @@ $$
  (k,m)\sim(k+p,m+b),\qquad k,m\in\mathbb Z .
 $$
 
-Pair two dyons by $[(c-be)k'-(c'-be')k]/p$ modulo one. The pure integral circle flux is in the radical and must occur in every maximal mutually local group. Factoring by it and $W$ gives the finite symplectic plane of order $p^2$. Exact Wilson intersection rules out a nonzero purely electric element in this plane. Each maximal group is therefore the graph $c-be=ak\bmod p$.
+Pair two dyons by $[(c-be)k'-(c'-be')k]/p$ modulo one. The pure integral circle flux is in the radical and must occur in every maximal mutually local group. Factoring by it and $W$ gives the finite symplectic plane of order $p^2$. Exact Wilson intersection rules out a nonzero purely electric element in this plane. Projection to the magnetic coordinate $k\bmod p$ is injective on the reduced group. A maximal isotropic group has order $p$, hence the projection is onto and the group is a graph
+
+$
+ c-be=ak\bmod p,\qquad a\in\mathbb Z_p .
+$
+
+The conclusion also follows if maximality is required only among groups with the specified electric intersection. For an image $d\mathbb Z_p$, with $d\mid p$, the electric component of a lift of $d$ must be divisible by $d$ in $\mathbb Z_p$, since multiplying the lift by $p/d$ kills it. Choosing a quotient gives a graph on the full magnetic group that extends the lift.
 
 Specify just two allowed shears. The first adds $(n/p)k$ to $c$. The second adds $t q_m$ to $e$ with the smallest positive $t$ preserving integrality for both independent flux generators. Put $g=\gcd(b,p)$. The integral circle flux requires $t$ integral, and the remaining condition is $p\mid tb$, so $t=p/g$. Both transformations preserve the pairing modulo one. They shift $a$ by $n/p$ and $b^2/g$. Since $\gcd(p,b^2/g)=g$, the count of joint orbits is
 
@@ -31,7 +37,13 @@ $$
  \gcd(p,n/p,b).
 $$
 
-For example $(n,p,b)=(4,2,1)$ has a single orbit whereas $(4,2,0)$ has two. In the convention where adding $t q_m$ changes the circle angle by $2\pi t$, this can change the graph itself. For $b=1$ a shift with $t=p$ cycles all the graphs. A pure abelian shift preserving the fixed label instead requires $p^2\mid t$. This is a statement about the line labels. Statistics, action normalization, other terms and physical periodicity need their own analysis.
+For example $(n,p,b)=(4,2,1)$ has a single orbit whereas $(4,2,0)$ has two. In the convention where adding $t q_m$ changes the circle angle by $2\pi t$, this can change the graph itself. For $b=1$ the shift $t=p$ cycles the graphs, and the pure circle shift preserves the same graph exactly when $p^2\mid t$.
+
+### Preserving a graph
+
+For general $b$ let $h=p/g$. The circle shear is defined on the integral labels if and only if $h\mid t$. Substitution gives the change $b^2t/p$ in $a$, reduced modulo $p$. Preserving a particular graph requires $p^2\mid b^2t$, equivalently $h^2\mid t$. These conditions include $b=0$, when $h=1$. Replacing $b$ by $b+rp$ changes the increment by $2rbt+r^2pt$, divisible by $p$ for any allowed $t$. At $p=4,b=2$, the successive positive steps for integrality and preservation are $2$ and $4$.
+
+These assertions concern line labels. Identifying a shear with a change of coupling requires a normalization of the action. Identifying a period of the partition function further requires the allowed bundles, statistics and other topological terms. For instance, suppose that $u=h[F/(2\pi)]$ is an integral class and the circle topological number is $\langle u^2,[X]\rangle/(2h^2)$ on a closed oriented four-manifold $X$. The character of circle weight $h$ descends through the quotient, giving such a class for the corresponding curvature convention. On a spin manifold the integral square is even. On general oriented manifolds that divisibility can fail. Evenness alone does not determine which classes occur or whether effects from different factors cancel. See [Witten, pp. 4–5](https://arxiv.org/pdf/hep-th/9505186#page=4) for the spin qualification and [Tong](https://arxiv.org/pdf/1705.01853) for the relevance of the quotient.
 
 For $p=kr,b=k$, compare [Bergman et al., Eqs. (2.1)–(2.4)](https://arxiv.org/pdf/2508.00992#page=4). Their Eq. (2.2) gives our Wilson and graph conditions directly. The invariant factors of a *single* spectrum and the number of orbits of *different* spectra answer distinct questions.
 
@@ -41,4 +53,4 @@ The Standard Model has two nonabelian factors. Its center bookkeeping can use si
 
 ## Native checks
 
-[LINES](Lines/bounds.c) enumerates the small finite instances, with [host construction](Lines/check.py) from subgroup closure and pairing tests. Its stored result contains 137 rows at $n=2,\ldots,12$. [ORBITS](Orbits/bounds.c) computes actual generator images and equivalence classes. At each $p,b$ it searches for the allowed integral abelian shift, tests the graph transformation at every $a$, $0\le k\le p$, $m=-1,0,1$ and $e=1$, and joins the resulting labels. [Host comparison](Orbits/check.py) evaluates the formulas. For $n=2,\ldots,48$ there are 47 finite summaries and 1,929 lifts. Of these, 148 retain several joint orbits and 168 pass from several nonabelian shear orbits to one joint orbit. The finite runs check examples. The proof of integrality uses both flux generators.
+[LINES](Lines/bounds.c) enumerates the small finite instances, with [host construction](Lines/check.py) from subgroup closure and pairing tests. For $n=2,\ldots,12$ the 137 numerical rows comprise 11 summaries and $\sum_{n=2}^{12}\sum_{p\mid n}p=126$ subgroup records. The separate success status is excluded. [ORBITS](Orbits/bounds.c) computes actual generator images and equivalence classes. At each $p,b$ it searches for the allowed integral abelian shift, tests the graph transformation at every $a$, $0\le k\le p$, $m=-1,0,1$ and $e=1$, and joins the resulting labels. [Host comparison](Orbits/check.py) evaluates the formulas. For $n=2,\ldots,48$ there are 47 finite summaries and 1,929 lifts. Of these, 148 retain several joint orbits and 168 pass from several nonabelian shear orbits to one joint orbit. The [reader check](../Reader.py) also tests the first graph-preserving step directly from the two flux generators in each of the 1,929 lifts. The finite runs check examples. The proof of integrality uses both flux generators.

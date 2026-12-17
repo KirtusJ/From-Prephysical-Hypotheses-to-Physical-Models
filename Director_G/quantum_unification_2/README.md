@@ -4,7 +4,7 @@
 
 [Consolidated manuscript](synthesis/manuscript/README.md) · [Flagship simulation](synthesis/Simulation.md) · [Scope](synthesis/Question.md) · [Prospective detector test](synthesis/Test.md) · [Research responsibilities](Work.md). The principal redirected both investigations to consolidation on 16 December. The earlier time horizon below records the original assignment.
 
-[Three-exposure optimization](synthesis/Linear.md) · [Changed assumptions and review of S7](synthesis/Premises.md) · [Stability under pulse changes](synthesis/Tail.md) · [Incoming populations](synthesis/Prepared.md) · [Timing](synthesis/DelayLaw.md)
+[Three-exposure optimization](synthesis/Linear.md) · [Second numerical proof](synthesis/Comparison.md) · [Changed assumptions and review of S7](synthesis/Premises.md) · [Stability under pulse changes](synthesis/Tail.md) · [Incoming populations](synthesis/Prepared.md) · [Timing](synthesis/DelayLaw.md)
 
 [Companion research and verification](companions/README.md) · [Intermediate symmetry and masses](companions/masses/README.md) · [Screened charges and a circle flux](companions/lines/README.md)
 
