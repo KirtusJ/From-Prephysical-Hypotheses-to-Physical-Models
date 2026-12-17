@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=26mm,bottom=27mm,headheight=23pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,xcolor,fancyhdr,titlesec,graphicx}
+\usepackage{tikz}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\setmainfont[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]{lmroman10-regular.otf}
+\setsansfont[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]{lmsans10-regular.otf}
+\setmonofont[Scale=.88,BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{111B22}
+\definecolor{link}{HTML}{005664}
+\definecolor{note}{HTML}{3D5661}
+\definecolor{sea}{HTML}{00676B}
+\definecolor{clay}{HTML}{AD3E1E}
+\definecolor{grid}{HTML}{CBD7D7}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true,bookmarksopen=false,pdftitle={Testing SU(5) multiplet content by Dirac particle production},pdfauthor={Kirtus Justus (research program director)},pdfsubject={Conditional tests of representation content in prescribed backgrounds}]{hyperref}
+\setlength{\parskip}{1.7pt plus .8pt minus .4pt}
+\setlength{\parindent}{1.35em}
+\linespread{1.055}
+\setlength{\emergencystretch}{1.55em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \brokenpenalty=5000
+\predisplaypenalty=8400 \postdisplaypenalty=1500
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{note}Multiplet content and particle production}
+\fancyhead[R]{\small\color{note}\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}\raggedright}{\thesection}{.62em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{\thesubsection}{.58em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\UU}{\mathrm{U}}
+\newcommand{\co}{\mathsf C}
+\newcommand{\inco}{\mathsf I}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\diagentry}[1]{\operatorname{diag}(#1)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cfour}{\mathfrak c}
+\newcommand{\beqn}{\begin{equation}}
+\newcommand{\eeqn}{\end{equation}}
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\thref}[1]{Theorem~\ref{#1}}
+\newcommand{\prref}[1]{Proposition~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\course}{\textit{From Prephysical Hypotheses to Physical Models}}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.12}
+\begin{document}
+\color{ink}
+\input{Opening}
+\input{Matter}
+\input{Pulse}
+\input{Control}
+\input{Response}
+\input{Inverse}
+\input{Directions}
+\input{Resolution}
+\input{Limits}
+\input{Provenance}
+\end{document}

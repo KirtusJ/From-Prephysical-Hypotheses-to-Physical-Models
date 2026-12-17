@@ -1,0 +1,74 @@
+\section{Matter content and the comparison spectra}\label{sec:matter}
+
+\subsection{The hypothesis tested}
+Write $H=S(\UU(3)\times\UU(2))$ for the block subgroup of $\SU(5)$. Thus a pair of unitary blocks belongs to $H$ when the product of their determinants is one. The two groups have the same diagonal maximal torus. The defining color and weak blocks have hypercharges $-1/3$ and $1/2$, respectively. We use Hermitian generators, with the factor of $\ii$ included in exponentiation.
+
+At each mass $m>0$, let $V_m$ be the internal representation of a finite list of Dirac fields. Write $W_m=V_m\oplus V_m^*$ and use the same letters for representations and their characters when no confusion can result. For a generator $X$ in the real traceless diagonal subspace, the charge of a weight $\mu$ is $\mu(X)$. We take the sum over spin and the average over particles and antiparticles. The weights of $W_m$, counted with multiplicity, encode precisely this choice, as shown in~\secref{sec:field}. The observable is invariant under conjugating any of the Dirac multiplets separately.
+
+\begin{definition}\label{def:lift}
+A roster is \emph{compatible with complete multiplets}, or \emph{lifts}, if at each mass there exists a finite-dimensional representation $U_m$ of $\SU(5)$ with
+\begin{equation}\label{eq:lift}
+ W_m=\res_H^{\SU(5)}(U_m\oplus U_m^*).
+\end{equation}
+Multiplicities in $U_m$ are nonnegative integers. We allow finitely many nonzero $V_m$ and no upper bound on their dimensions.
+\end{definition}
+
+This definition preserves only the information in a charge-symmetric measurement. It need not determine the original orientations of complex representations. We distinguish this mass-resolved hypothesis from the weaker requirement that the \emph{total} $\sum_m W_m$ admit the same type of decomposition after forgetting the masses. The three-reading inequality tests even the latter requirement within the narrow window~\eqref{eq:box}. Its proof matches charges and compares possibly different masses. The exact inverse problem will retain the mass labels.
+
+\subsection{Two lists with identical traces through degree five}
+At one common mass take the Dirac representations
+\begin{align}
+ V_{\co}&=\res_H^{\SU(5)}\left(\mathbf{24}\oplus\mathbf{10}
+                  \oplus\overline{\mathbf{10}}\oplus\mathbf 1\right),\label{eq:complete}\\
+ V_{\inco}&=(1,3)_0\oplus 2(3,2)_{-5/6}\oplus 2(3,2)_{1/6}
+ \oplus 3(3,1)_{-1/3}\notag\\[-1pt]
+ &\hspace{1.2em}{}\oplus 3(1,1)_1\oplus(6,1)_{1/3}.\label{eq:incomplete}
+\end{align}
+Here $\mathbf{10}$ is the second exterior power of the defining five, and $6$ is the symmetric square of the color triplet as an $\SU(3)$ representation. The subscripts are hypercharges. Each $V$ has dimension 45 and each $W$ has dimension 90.
+
+\begin{prop}\label{pr:low}
+The two lists have identical ordered generator traces in $W$ through length five for arbitrary Lie algebra inputs from $H$. Only $\co$ lifts.
+\end{prop}
+
+\begin{proof}
+Let $z_1,\ldots,z_5$ be torus entries with product one. Write
+\[
+ a=z_1+z_2+z_3,\quad u=z_4+z_5,\quad
+ \delta=z_1z_2z_3,\quad z_4z_5=\delta^{-1},
+\]
+and use bars for dual characters. Direct expansion of the two lists gives
+\begin{align*}
+ V_{\co}&=|a+u|^2+
+  (\delta\bar a+au+\delta^{-1})+
+  (\delta^{-1}a+\bar a\bar u+\delta),\\
+ V_{\inco}&=u\bar u-1+2a(u+\bar u)+3a+3\delta^{-1}
+                       +\delta^{-1}(a^2-\delta\bar a).
+\end{align*}
+All terms are built from the two defining blocks, their duals and determinants, so the expressions respect the global quotient. Subtracting after adjoining duals cancels the terms in $u$ and gives
+\begin{equation}\label{eq:product}
+ W_{\co}-W_{\inco}
+  =|1-a+\delta\bar a-\delta|^2
+  =\prod_{j=1}^3(2-z_j-z_j^{-1}).
+\end{equation}
+Each factor vanishes to order two at the identity. Conjugation into the torus and polarization therefore give equality of the symmetrized traces through degree five. Interchanging adjacent generators changes an ordered trace by a trace with their Lie bracket in place of the two generators, up to the convention for $\ii$. Induction on the length gives equality of the ordered traces.
+
+Every complete character is invariant under all five coordinate permutations. The right side of~\eqref{eq:product} vanishes along $\exp(\ii tX_2)$ for all $t$, but equals $(2-2\cos t)^3$ along $\exp(\ii tX_1)$. Thus $W_{\inco}$ cannot lift. The leading term $t^6$ also shows that the sixth moment of $\inco$ exceeds that of $\co$ by $6!=720$ at $X_1$.
+\end{proof}
+
+Table~\ref{tab:charge} gives the charges needed for the numerical comparison. Since $W$ includes opposite weights with equal multiplicities, each nonzero column divides equally between the two signs. The two columns of Table~\ref{tab:settings} agree for the second pulse even before binning, for the same calibration of both models. At zero applied gauge field, the internal identity acts on 45 identical copies of one massive Dirac field in either model. All observables constructed solely from the common free gravitational coupling in the same state and prescription therefore coincide. The argument uses neither an interaction between the copies nor an equation for the metric.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}} lrrrrr rr@{}}
+\toprule
+& \multicolumn{5}{c}{Multiplicity at $|q|$ in $W$} & \multicolumn{2}{c}{Trace in $W$}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-8}
+List and direction & 0 & 1 & 2 & 3 & 4 & $q^2$ & $q^4$\\
+\midrule
+$\co$ at $X_1$ or $X_2$ &22&24&24&8&12&384&4128\\
+$\inco$ at $X_1$ &2&54&12&10&12&384&4128\\
+$\inco$ at $X_2$ &22&24&24&8&12&384&4128\\
+\bottomrule
+\end{tabular*}
+\caption{Charge data for the two lists. At $X_1$ the excess of singly charged components in $\inco$ more than compensates for its smaller number of neutral and doubly charged components in the production experiment.}\label{tab:charge}
+\end{table}

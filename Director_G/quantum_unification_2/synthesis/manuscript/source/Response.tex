@@ -1,0 +1,51 @@
+\section{Particle counts and the control exposure}\label{sec:evolution}
+
+\subsection{Direct Dirac evolution}
+The contrast has a simple origin. At the central inputs the per-spin means for $|q|=0,1,2,3,4$ are approximately
+\[
+ (0.00160,\,0.09585,\,0.10953,\,0.11443,\,0.11699).
+\]
+The first step in charge makes the largest change. From Table~\ref{tab:charge}, the effect of replacing $\co$ by $\inco$ at $X_1$ is
+\begin{equation}\label{eq:gap}
+ -20 B_0+30 B_1-12 B_2+2 B_3=1.75781\ldots
+\end{equation}
+This combination annihilates every polynomial in $q^2$ of degree at most two. The occupation at the chosen field strength cannot be replaced by such a polynomial for this comparison.
+
+To check the size and sign of~\eqref{eq:gap} we integrated the four-component equation using two orthonormal negative-energy columns. On a step of length $\delta$ set
+\[
+ H_\pm=\calH\!\left(\eta+\delta(1/2\pm1/\sqrt{12})\right),
+ \qquad w_\pm=1/2\pm1/\sqrt3.
+\]
+Use the fourth-order commutator-free method \cite{Blanes}. Act first with $\exp[-\ii\delta(w_+ H_-+w_- H_+)/2]$ and then with the factor obtained by interchanging the two weights. Each exponential reduces to a sine and a cosine by the Dirac anticommutators. Project the final columns onto the positive eigenspace of the asymptotic Hamiltonian and divide the sum of the two squared norms by two. This solver uses neither the hypergeometric solution nor an instantaneous assignment of particle number during the pulse.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Time steps & Nodes per axis & Largest mode error & Gram error & $Y_1(\inco)-Y_1(\co)$\\
+\midrule
+256  &  8 & $2.15\times10^{-7}$  & $1.07\times10^{-14}$ & 1.757811134\\
+512  &  8 & $1.35\times10^{-8}$  & $1.80\times10^{-14}$ & 1.757812439\\
+1024 &  8 & $8.42\times10^{-10}$ & $2.86\times10^{-14}$ & 1.757812521\\
+2048 &  8 & $5.27\times10^{-11}$ & $7.42\times10^{-14}$ & 1.757812526\\
+4096 &  8 & $3.30\times10^{-12}$ & $1.45\times10^{-13}$ & 1.757812526\\
+4096 & 16 & $3.31\times10^{-12}$ & $1.66\times10^{-13}$ & 1.757812526\\
+\bottomrule
+\end{tabular}
+\caption{Evolution on $[-16\tau,16\tau]$ at the inputs in Table~\ref{tab:settings}. The mode error is the largest absolute discrepancy from~\eqref{eq:transition} over the Gauss nodes and all nine signed charges. The Gram error is the largest sampled entrywise deviation of the two-column Gram matrix from the identity. Sampling takes place every 64 steps and at the end.}\label{tab:evolution}
+\end{table}
+
+The discrepancy falls by a factor close to 16 on halving the step (Table~\ref{tab:evolution}). Norm preservation alone would miss the discrepancy on the coarsest grid. Two further checks address errors that can survive refinement. An adaptive calculation of the density matrix with a rotated transverse momentum agrees with the direct evolution to within $4.3\times10^{-12}$ over 60 cases. For $q=1$ at $s=z=0$, a gauge offset of $3/8$ together with the corresponding momentum shift retains the occupation $0.10540314$. Applying the offset alone gives $0.18042395$. These numerical comparisons test implementations of the same physical model. Only the enclosures in~\secref{sec:bounds} enter the proof of~\thref{th:primary}.
+
+\subsection{Why two readings do not suffice for the same exclusion}\label{sec:two}
+In the comoving convention suppose first that the choice is only between $\co$ and $\inco$. Take a common mass within each exposure and allow independent choices in~\eqref{eq:box} across exposures. Let $L$ and $U$ be the minimum and maximum of the ideal $\co$ mean, identical for the two directions, and let $P$ be the minimum of $Y_1(\inco)$. The same derivative and quadrature method gives
+\[
+ L\simeq7.06421,\qquad U\simeq7.50708,\qquad P\simeq8.76902.
+\]
+With relative error at most $b<1$ and $K_b=(1+b)/(1-b)$, the largest ratio $R_1/R_2$ for $\co$ is $K_bU/L$. The smallest for $\inco$ is $P/(K_b U)$ because its second mean equals that of $\co$ for equal inputs. The critical tolerance for these two lists is therefore
+\begin{equation}\label{eq:bcrit}
+ b_*=\frac{\sqrt{PL}-U}{\sqrt{PL}+U}\simeq 0.023639.
+\end{equation}
+For $b<b_*$ the ratio separates them. At equality the two extrema are attained. Use the two ideal pairs $(U,L)$ and $(P,U)$ with relative errors $(b_*,-b_*)$ and $(-b_*,b_*)$, respectively. By fitting a gain to each explanation one can make both readings identical. This ambiguity persists for larger tolerances.
+
+At $b=0.02$ the threshold $10/9$ separates these two lists. Yet a single Dirac singlet, a complete multiplet, can attain the adverse ratio of $\inco$, about $1.1223$, even with both singlet readings error-free. Its highest possible ratio is greater than $1.18$ by Table~\ref{tab:corners}. Continuity and positivity give every ratio between one and this value. A common gain then matches both readings. The control in~\eqref{eq:contrast} bounds the contribution that such an explanation can attribute to expansion. This is why the same two per cent error bound permits an exclusion without a restriction on the number of singlets.

@@ -2,7 +2,7 @@
 
 ## Consolidation
 
-[One manuscript and one simulation](synthesis/Question.md) · [Prospective detector test](synthesis/Test.md) · [Research responsibilities](Work.md). The principal redirected both investigations to consolidation on 16 December. The earlier time horizon below records the original assignment.
+[Consolidated manuscript](synthesis/manuscript/README.md) · [Flagship simulation](synthesis/Simulation.md) · [Scope](synthesis/Question.md) · [Prospective detector test](synthesis/Test.md) · [Research responsibilities](Work.md). The principal redirected both investigations to consolidation on 16 December. The earlier time horizon below records the original assignment.
 
 ## U0 · Opening conditions · 16 December 2026 UTC
 

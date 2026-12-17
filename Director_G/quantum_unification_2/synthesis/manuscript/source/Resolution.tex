@@ -1,0 +1,65 @@
+\section{Limits of finite precision}\label{sec:precision}
+
+\subsection{An absolute error obstruction}
+The finite accuracy of~\thref{th:primary} concerns a particular alternative. Under the larger hypotheses of~\secref{sec:directions} a uniform positive error tolerance fails even with unit gain. We give the obstruction directly at the level of unnormalized spectra.
+
+\begin{theorem}\label{th:small}
+Fix $m>0$, a finite trace order $L$ and a compact window of $(s,z,d,\tau)$ with $s\ge0$, $0<d<1$, $\tau>0$. For every $\epsilon>0$ there are two genuine lists of equal dimension at mass $m$, of opposite lift status, whose symmetric ordered traces agree through degree $L$ and whose responses differ by less than $\epsilon$ uniformly on this window \emph{for all} real Cartan directions and amplitudes.
+\end{theorem}
+
+\begin{proof}
+With $N>r$ positive integers and $2r>L$, set
+\begin{equation}\label{eq:diff}
+ D_N=(\delta^N+\delta^{-N})(2-\delta-\delta^{-1})^r,\qquad\delta=\det_3 .
+\end{equation}
+This virtual character is real, is supported at nonzero multiples of one weight, and fails full permutation symmetry. Its derivatives through order $L$ vanish at the identity. As in~\thref{th:finite}, cover the negative part by restrictions $V_N$ of complete representations. More explicitly, a positive exponent $j$ can be covered by the highest line in the irreducible of highest weight $j\omega_3$, where $\omega_3$ is the highest weight of the third exterior power. Use its dual for negative exponents. Thus $V_N$ and $V_N+D_N$ are genuine. Symmetrization leaves difference $2D_N$. For fixed $r$ this choice of cover has dimension of order $N^6$ by the six growing factors of the Weyl dimension formula.
+
+Let $f(u)$ denote~\eqref{eq:transition} at signed strength $u$ and fixed remaining parameters. Uniformly over the compact window, for every $j\ge1$,
+\[
+ C_j=\sup |u|^j |f^{(j)}(u)|<\infty ,
+\]
+where the supremum also ranges over $u\in\RR$. On compact strength ranges this follows by smoothness. At positive infinity put $t=1/u$ and use~\eqref{eq:c} with $A=1$. The quantity $x-2r_{\rm drive}$, where $r_{\rm drive}=\sqrt{u^2+m^2d^2}$, extends smoothly to zero in $t$. The vanishing exponentials in~\eqref{eq:factor} are $\exp(-4k/t)$ times smooth factors. They extend by zero with all derivatives. Iterating $-t^2\partial_t$ gives $f^{(j)}(u)=O(u^{-j-1})$. Reflection handles the other end.
+
+Write $h$ for the effective strength on $\delta$. Each of the two terms centered at $\pm Nh$ in~\eqref{eq:diff} acts up to sign as a centered difference of order $2r$ with step $h$. Express that difference as a $2r$-fold integral of the derivative over intervals of length $|h|$. If $h\ne0$ all arguments have absolute value at least $(N-r)|h|$. The difference in the two symmetric spectra is bounded by
+\[
+ 4 C_{2r}(N-r)^{-2r}.
+\]
+At $h=0$ it vanishes. Take $N$ large to conclude.
+\end{proof}
+
+The bound survives any positive normalized bin average within the window. It is already absolute before division by the dimension. It does not cover measurements on momentum windows growing with $N$.
+
+\subsection{Integrated energy at large charge}
+A bounded response on a fixed bin can conceal a large energy cost outside it. For one signed component per spin, as $h\to+\infty$ with other parameters fixed,
+\[
+ f\longrightarrow\frac{\ee^{-kz}-\ee^{-ky}}{2\sinh(ky)} .
+\]
+This is the fixed-momentum limit of~\eqref{eq:factor}. Over $s\ge0$, $z\in\RR$ the number and outgoing energy have different scaling.
+
+\begin{prop}\label{pr:energy}
+For fixed $m>0$, $0<d<1$ and $\tau>0$ one has
+\begin{equation}\label{eq:integrated}
+ \lim_{h\to+\infty}\frac{1}{h^2}\int f\,\dd s\,\dd z
+ =
+ \lim_{h\to+\infty}\frac{1}{h^3}\int y f\,\dd s\,\dd z
+ =\frac{4}{3k}.
+\end{equation}
+These integrals omit the common phase-space factor. The energy is comoving and refers to produced particles above the out vacuum.
+\end{prop}
+
+\begin{proof}
+Put $z=-h u$, $s=h t$, with $t\ge0$. For $0<u<2$, expansion at fixed $(u,t)$ gives
+\[
+ x+y-2r\longrightarrow \frac{t}{u(2-u)} .
+\]
+The two exponential quotients in~\eqref{eq:factor} tend to one, so $f$ tends to $\exp[-kt/(u(2-u))]$. Outside $[0,2]$ it tends to zero. Moreover $y/h\to |u|$.
+
+For $h\ge1$, strict positive lower bounds on both energies give $f\le C\exp[-k(x+y-2r)]$. Up to subtraction of a uniform constant, $x+y-2r$ is bounded below by each of
+\[
+ 2h\,\dist(u,[0,2]),\qquad
+ 2\big(\sqrt{h^2+ht}-h\big)\ge2\big(\sqrt{1+t}-1\big).
+\]
+Drop transverse and mass terms for the first bound. For the second drop only the masses and minimize the resulting convex function at $u=1$. The half-sum gives an integrable exponential majorant even after multiplication by $y/h\le |u|+\sqrt t+m(1+d)$. Dominated convergence now gives $\int_0^2 u(2-u)\,\dd u/k=4/(3k)$ for the first expression. The extra factor $u$ for the second leaves the integral unchanged by reflection about one.
+\end{proof}
+
+The prescribed sources can supply arbitrarily large energy in this model. The estimates put no bound on the induced current, vacuum polarization or the energy required to maintain the background. In particular~\thref{th:small} does not show that interacting theories with these rosters remain close at finite available energy.

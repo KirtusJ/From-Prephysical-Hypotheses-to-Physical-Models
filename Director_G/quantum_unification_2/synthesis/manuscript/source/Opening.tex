@@ -1,0 +1,81 @@
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{Title and abstract}{abstract}
+\noindent{\small\sffamily\color{note}From Prephysical Hypotheses to Physical Models\hfill 17 December 2026\par}
+\vspace{3pt}\noindent{\color{grid}\rule{\linewidth}{.65pt}\par}
+\vspace{13pt}
+\noindent{\fontsize{22}{26.3}\selectfont\bfseries\raggedright
+Testing SU(5) multiplet content\\
+by Dirac particle production\par}
+\vspace{9pt}
+\noindent{\large Kirtus Justus\par}
+\noindent{\small\color{note}Research program director, Port Coquitlam, British Columbia, Canada\par}
+\vspace{16pt}
+\noindent{\large\bfseries Abstract\par}
+\smallskip
+\noindent
+Can an inclusive particle count exclude a spectrum of complete $\SU(5)$ multiplets? We consider free massive Dirac fields in representations of $S(\UU(3)\times\UU(2))$, in a prescribed expanding spacetime with a homogeneous gauge pulse.
+For a fixed momentum bin we bound one count by a linear combination of two others, obtained by interchanging two entries of the gauge potential and by turning the potential off. The bound holds for any finite number of complete multiplets in a specified mass interval. It allows an unknown common gain, bounded pulse variations and a two per cent relative error in each mean.
+A list of 45 Dirac components violates the bound although its free gravitational response and charge-symmetric generator traces through order five agree with those of a complete list.
+We derive the transition probability, prove the separation with interval bounds and compare it with direct spinor evolution.
+For ideal data we also determine when a momentum spectrum identifies the underlying charge-symmetric representation. This inverse result has no uniform absolute error tolerance over unbounded representations.
+The conclusions concern the matter content of an external-field model. They leave open the dynamics and physical existence of a unified interaction.
+\par
+
+\section{Introduction}\label{sec:intro}
+A complete multiplet has a simple experimental implication in a theory of free particles. Interchanging a color entry and a weak entry of the applied Cartan potential leaves the list of charges unchanged. If every member of a multiplet has the same mass and only the permutation changes, the two settings produce the same inclusive momentum distribution. This statement holds separately in every complete multiplet. It requires neither access to individual species nor knowledge of how many copies are present.
+
+An exact permutation argument alone gives little guidance when pulses vary between exposures. Neutral components are a particular problem. Expansion can create them, and their number has no a priori bound. A third exposure, with the gauge potential set to zero, measures the response to expansion of \emph{all} components. Positivity then gives an upper bound on the contribution of the neutral ones. This observation lets us compare a specific incomplete list with the entire class of complete lists in the mass interval.
+
+\subsection{Main result}
+Take the three backgrounds in Table~\ref{tab:settings}. The potential includes the coupling. The scale factor and the connection along one fixed spatial axis are
+\begin{equation}\label{eq:pulse}
+ a(\eta)=1+d\tanh(\eta/\tau),\qquad
+ \calA_\parallel(\eta)= A X_j\tanh(\eta/\tau).
+\end{equation}
+We count particles from the in vacuum at late times, using outgoing kinetic momenta. Let $R_j$ be the spin-summed mean in a common bin with one unknown overall gain and up to $2\%$ relative error per reading. Here \emph{mean} refers to an expectation. A bound on the error in a mean is distinct from a model of count fluctuations.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Exposure & Diagonal entries of $X_j$ & Complete $\co$ & Incomplete $\inco$\\
+\midrule
+$1$ & $(1,1,1,-3,0)$ & $7.28359$ & $9.04140$\\
+$2$ & $(1,1,0,-3,1)$ & $7.28359$ & $7.28359$\\
+$0$ & $(0,0,0,0,0)$  & $0.14411$ & $0.14411$\\
+\bottomrule
+\end{tabular}
+\caption{Ideal outgoing means at $m=A=1$, $\tau=1/2$, $d=1/5$ with unit gain. The potential vanishes in exposure 0. Equality in the last two rows follows from the charge multiplicities. All three rows use the same momentum window.}\label{tab:settings}
+\end{table}
+
+\begin{theorem}[Three exposures]\label{th:primary}
+In the external-field model of Sections~\ref{sec:matter} and~\ref{sec:field}, suppose the finite matter roster, with mass labels suppressed, is compatible with complete $\SU(5)$ multiplets. Keep the roster fixed in all exposures.
+In units fixed by one reference mass, allow
+\begin{equation}\label{eq:box}
+ 0.995\le m\le 1.005,\quad 0.99\le A\le 1.01,\quad
+ 0.495\le\tau\le0.505,\quad 0.195\le d\le0.205.
+\end{equation}
+These inputs may vary independently across exposures. The mass may also vary from one $H$ multiplet to another within the interval.
+For the bin in~\eqref{eq:bin}, the readings satisfy
+\begin{equation}\label{eq:contrast}
+ \Delta_\beta=R_1-\frac{51}{49}(1.073R_2+\beta R_0)\le0,\qquad
+ \beta=\begin{cases}
+  0.111 &\text{fixed comoving bin},\\
+  0.125 &\text{fixed physical bin}.
+ \end{cases}
+\end{equation}
+Use the corresponding volume convention and a positive gain $G$ common to the three readings.
+For the matter list $\inco$ in~\eqref{eq:incomplete}, with the same allowances for mass variation, the respective lower bounds on $\Delta_\beta/G$ are $0.023$ and $0.009$. Both inequalities are strict.
+\end{theorem}
+
+The proof in~\secref{sec:witness} is computer-assisted. It includes a uniform estimate over unbounded integral charges. To indicate the size of the effect, the first two readings in Table~\ref{tab:settings} differ by about $24\%$ for $\inco$. Most of this difference is needed to allow for calibration and for the unknown composition of the comparison list. The lower bounds refer to the least favorable combination of input and reading errors allowed by the theorem.
+
+The test is one-sided. A violation can also signal a failure of the mass or measurement assumptions. A nonpositive margin does not imply completeness. Indeed, no finite family of integral directions decides completeness for all finite representations, even from exact momentum spectra. In contrast, a suitable pair of real Cartan directions with independently unknown strengths suffices in the ideal problem. This distinction motivates the second part of the paper.
+
+\subsection{Relation to earlier work}
+The global form of the subgroup matters. We use the block embedding of the Standard Model group modulo its common central kernel in $\SU(5)$ \cite{Georgi,Baez}. Earlier work already showed that incomplete multiplets can preserve a gauge coupling prediction. For example, Calibbi et al.\ construct field sets preserving the one-loop supersymmetric prediction for the strong coupling over a range of masses \cite{Calibbi}. Here we match the free dimensions and all charge-symmetric generator traces through degree five. These are algebraic data. Matching them says nothing by itself about equality of all threshold corrections or interacting theories.
+
+Our forward calculation uses established methods. A gauge background along one Cartan direction decomposes into Abelian problems, as in the color-field calculation of Tanji \cite{Tanji}. The electric pulse at constant scale factor is the Sauter problem. We use the kinetic momentum convention of Gelis and Tanji \cite{GT}. With the gauge potential absent, conformal rescaling gives a Dirac field with a smooth change of mass \cite{Alves}. With the common time dependence in~\eqref{eq:pulse}, a constant change of spinor basis brings both drives to a two-state system with constant transverse coupling and a hyperbolic tangent detuning \cite{DK}. We give the derivation to fix the normalization used in the inequality.
+
+The inverse question is different from designing a field to produce a target momentum spectrum, a problem studied by Hebenstreit \cite{Heben}. We prescribe a family of fields and vary the masses and representations in it. One part of the argument recovers a finite mixture of elementary responses. Another decides when the projected weights determine compatibility with a complete representation. The passage to generic finite sets of detector bins uses the dimension argument for analytic identification developed by Sontag \cite{Sontag}. Its conclusion concerns exact equality. We give a family for which a uniform separation in absolute error is impossible.

@@ -1,0 +1,78 @@
+\section{Identification from a momentum spectrum}\label{sec:inverse}
+We now change the question. The contrast tests one necessary condition at finite accuracy. Suppose instead that we know the entire function~\eqref{eq:data} exactly on a momentum window. We allow arbitrary finite lists and unknown pulse parameters. We first determine the information about the species that survives projection onto a single direction.
+
+\begin{theorem}[Recovery on an open window]\label{th:window}
+Let a nonempty finite list have positive masses, $\tau>0$, $A>0$ and $0<d<1$, common pulse parameters within a shot and one unknown positive count gain. Knowledge of $G F_j$ on any nonempty open rectangle in $(0,\infty)\times\RR$ determines $\tau,d$ and the measure
+\begin{equation}\label{eq:atoms}
+ G\sum_m\sum_{\mu\in W_m}\delta_{(m,A\mu(X_j))}.
+\end{equation}
+It need not separate the gain from the multiplicities or the amplitude from the charges. The same assertion holds for physical late momenta in fixed units.
+\end{theorem}
+
+We will use a linear independence statement. At fixed $z$ the endpoint energies are square roots of translates of $s$. Their square-root singularities carry information even when several terms share one endpoint.
+
+\begin{lemma}\label{lem:independence}
+Fix $k>0$. For $u,v>0$ and $C>1$ put $x=\sqrt{s+u}$, $y=\sqrt{s+v}$ and
+\[
+ T_{uv,C}(s)=1+\frac{C-\cosh(kx)\cosh(ky)}{\sinh(kx)\sinh(ky)} .
+\]
+Take a finite family indexed by unordered endpoint pairs. For $u\ne v$ allow at most two functions per pair, with distinct $C$ if there are two. For $u=v$ allow just one function. The family is linearly independent on $s>0$.
+\end{lemma}
+
+\begin{proof}
+For distinct shifts $a$ the products $\prod_{a\in I}\sqrt{s+a}$ indexed by subsets $I$ are independent over coefficients real analytic on the whole real axis. Indeed, isolate the smallest shift $a$. Collect a relation into $B(s)+\sqrt{s+a}\,D(s)=0$. Both $B,D$ are real analytic up to and across $-a$, because all remaining shifts are larger. The identity extends to $s>-a$. The squared relation $B^2=(s+a)D^2$ continues across $-a$. On the left of $-a$ its two sides have opposite weak signs. Both functions vanish there, hence also on $s>0$. Induction removes the remaining radicals.
+
+Apply this fact to a relation between the $T$'s. Write $C_a=\cosh(k\sqrt{s+a})$ and $S_a=\sinh(k\sqrt{s+a})/\sqrt{s+a}$. Their power series are entire in $s$. Clear denominators by multiplying by $\prod_a(s+a)S_a^2$. An unequal pair contributes to the radical $\sqrt{s+u}\sqrt{s+v}$ and to the radical-free part. The radical coefficient must vanish separately. On $s>0$ we can divide out all common nonzero factors to obtain
+\[
+ \sum_C b_{uv,C}(C-C_u C_v)=0 .
+\]
+Since $C_u C_v$ varies with $s$, both $\sum b_{uv,C}$ and $\sum C b_{uv,C}$ vanish. This determines the one or two coefficients individually.
+
+The remaining diagonal terms equal $(C-1)/\sinh^2(k\sqrt{s+u})$. Continue their relation down to the smallest shift's endpoint from the right. Multiplication by $s+u$ and passage to the limit shows the associated coefficient vanishes, since $(C-1)/k^2>0$. Iteration proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of \thref{th:window}]
+Compare two lists. The responses agree everywhere in the connected domain by real analyticity. At a fixed $z$, as $s\to\infty$,
+\[
+ f(s,z;m,h,\tau,d)\sim
+ 2\big(\cosh(2kr)-1\big)\exp(-2k\sqrt{s}).
+\]
+The coefficients are positive because $m d>0$. A sum with positive gain fixes this decay rate and hence $\tau$.
+
+For each list form the endpoint polynomials
+\[
+ u(z)=(z+2h)^2+m^2(1-d)^2,\qquad v(z)=z^2+m^2(1+d)^2.
+\]
+Choose a $z$ outside the finite set of coincidences of \emph{distinct} polynomials in the union of the two lists. Equality of endpoint values there implies equality as polynomials within that union. In particular, a pair never has $u(z)=v(z)$. In a charged pair the member with a linear term is the incoming one. In a neutral pair the smaller constant term is incoming. The linear coefficient gives $4h$. After removing $4h^2$ from the incoming constant term, the two positive square roots give $m(1-d)$ and $m(1+d)$. They fix both $m$ and $d$, and consequently $r$.
+
+By~\eqref{eq:transition}, $2f=T_{uv,C}$ with $C=\cosh(2kr)>1$. Each unordered pair now has one possible $C$. The lemma applied to the difference determines every combined coefficient in~\eqref{eq:atoms}. The choice of $z$ is a uniqueness argument involving both proposed lists. It need not be known in advance.
+
+In physical momentum coordinates the expressions take the same form with $k$ multiplied by $a_+$, $h$ divided by $a_+$ and endpoint mass scales $m(1-d)/(1+d)$ and $m$. The ratio of these scales determines $d$. This conversion is invertible.
+\end{proof}
+
+At $z=0$ alone, if $d,\tau$ are known, the two possible orders of distinct positive endpoints can still be separated. For $u=4h^2+m^2(1-d)^2$ and $v=m^2(1+d)^2$ one has
+\[
+ 4r^2=u+\frac{3d-1}{1+d}\,v.
+\]
+The coefficient of $v$ is strictly less than one. Interchanging $u$ and $v$ therefore changes $C$ whenever they differ. Each order gives at most one pair $(m,|h|)$ and the lemma applies also at $u=v$. This argument fails if $d$ is free. For example, at $A=\sqrt{15}/8$, the triples $(m,d,|q|)=(3/4,1/3,2)$ and $(9/8,7/9,1)$ have the same unordered endpoints $\{1,4\}$ and the same $r=1$. Their per-component responses on the slice agree for every $s$ and common $\tau$. The linear terms away from that slice distinguish them.
+
+\subsection{Finitely many translated bins}
+Consider a rectangle of fixed positive widths $a,b$ in $s,z$, translated with its center. Only centers for which the rectangle lies in the domain are admissible. If two responses have the same bin mean on an open set of centers, analyticity gives equality for every admissible center. Let $D$ denote their unaveraged difference. Differentiating the integral once in each coordinate gives
+\[
+ D(s+a,z+b)-D(s+a,z)=D(s,z+b)-D(s,z).
+\]
+The right side is periodic in $s$ and tends to zero as $s\to\infty$. Hence $D$ is periodic in $z$. It too vanishes by decay as $|z|\to\infty$, since $|x-y|\le 2r$ while both energies grow.
+
+\begin{prop}[Generic exact measurements]\label{pr:translates}
+For any fixed direction and a bound of $n$ distinct masses per list, almost every tuple of $2n+8$ admissible bin centers distinguishes every pair of responses that differ as functions. The centers can be chosen within any open admissible window. For finitely many prescribed directions the same centers can be used in each. With fixed known pulse parameters and gain, $2n+1$ centers per direction suffice.
+\end{prop}
+
+\begin{proof}
+There are countably many pairs of lists with their mass groupings specified but their numerical masses free. Fix one pair. There are at most $p=2n+7$ continuous comparison parameters, counting two sets of $A,\tau,d$ and a ratio of gains. With known calibrations and gain take $p=2n$.
+
+Use the analytic incidence argument of Sontag \cite{Sontag}. With $B>p$ centers consider incidences where the responses differ as functions and all $B$ bin differences vanish. At each center some derivative in the center coordinates is nonzero by the preceding argument. Choose one of minimal total order and remove one differentiation in a coordinate used. The resulting derivative vanishes there and its derivative in that coordinate is nonzero. For fixed choices of multi-indices and removed coordinates, the incidence subset lies in the common zero set of these $B$ lower derivatives where the selected derivatives are nonzero. Their Jacobian in the $B$ selected center coordinates is diagonal and nonsingular.
+
+The implicit function theorem gives local graphs of dimension at most $p+B<2B$. A countable atlas suffices. Their projections to the $2B$ center coordinates have Lebesgue measure zero, by local Lipschitz continuity. Take a countable union over derivative choices and lists and then a finite union over directions.
+\end{proof}
+
+This result allows arbitrarily many weights at a given mass. It provides neither a particular well-conditioned choice of centers nor a precision guarantee for finite observations.

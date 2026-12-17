@@ -1,0 +1,107 @@
+\section{Testing the representation from projected weights}\label{sec:directions}
+
+\subsection{Recovery on the common torus}
+Let $E=\{x\in\RR^5:\sum_i x_i=0\}$, $Q=E\cap\ZZ^5$ and $P=Q^*$, the dual lattice in $E$. The vectors in $P$ have integral pairwise entry differences. Equivalently $P$ is the orthogonal projection of $\ZZ^5$ onto $E$. It is the weight lattice of the common maximal torus. Write $\mathfrak S_5$ for its full permutation group and $K=\mathfrak S_3\times\mathfrak S_2$ for the block permutations. In this section we test Definition~\ref{def:lift} mass by mass.
+
+\begin{prop}[Character test]\label{pr:weyl}
+A symmetric list $W=V+V^*$ of genuine $H$ matter lifts if and only if $W$ is $\mathfrak S_5$-invariant and, for every dominant $\lambda\in P$,
+\begin{equation}\label{eq:weyl}
+ [\ee^\lambda]\,W\prod_{\alpha>0}(1-\ee^{-\alpha})\ge 0,
+\end{equation}
+where the positive roots are $e_i-e_j$ for $i<j$. The outcome is unchanged between proportional genuine symmetric lists with positive proportionality constant.
+\end{prop}
+
+\begin{proof}
+For an invariant character, the Weyl character formula gives the coefficients in~\eqref{eq:weyl} as the integral multiplicities in its virtual $\SU(5)$ expansion \cite{Etingof}. Indeed, after multiplication by the denominator with the Weyl shift removed, only the identity Weyl element contributes at a dominant weight. The characters span the invariant integral ring by triangularity in orbit sums.
+
+Conjugate irreducibles have equal multiplicities by symmetry. To express a nonnegative expansion as $U+U^*$ it remains to check evenness for each self-dual irreducible. A self-dual dominant weight has form $(a,b,0,-b,-a)$. Permute it to $\nu=(a,0,-a,b,-b)$. A block permutation carries $\nu$ to $-\nu$. The coefficient of $\nu$ in $V+V^*$ is consequently even. The same reasoning applies to every conjugate pair of full-group characters. Remove these pairs and take the remaining highest weights in descending dominance order. At each step the extremal weight $\nu$ occurs once in its own irreducible, and only higher or equal highest weights can contain it. Its even coefficient therefore forces even multiplicity of that irreducible. Subtracting this contribution preserves the parity test for the remaining weights, including zero.
+
+Both invariance and coefficient signs are unaffected by a positive rescaling. The parity step applies separately to each genuine input.
+\end{proof}
+
+The positivity condition cannot be omitted. The restriction of the adjoint contains an $H$ singlet from the central block generator. Remove it and double the remaining representation. The resulting genuine symmetric $H$ list is permutation invariant but the $\SU(5)$ singlet coefficient is $-2$. Omitting neutral particles from the data would give the same readings as the complete doubled adjoint in every direction.
+
+Call $X\in E$ \emph{separating} if $\mu\cdot X\ne0$ for every nonzero $\mu\in P$. Equivalently its first four entries are linearly independent over $\QQ$. With $A$ known, \thref{th:window} along any separating $X$ determines all weights up to a common gain because projection is injective on $P$. Thus \prref{pr:weyl} determines lift status. This assertion presupposes exact knowledge of the direction, including the relative strengths of its components in the three Lie algebra factors.
+
+\subsection{An obstruction for nonseparating directions}
+
+\begin{theorem}\label{th:finite}
+Fix any finite collection of nonseparating directions, used in separate exposures, and any finite order $L$. There exist two genuine lists at the same mass, exactly one of which lifts, with identical projected measures in all these directions and identical ordered generator traces through order $L$ in the symmetric lists.
+\end{theorem}
+
+\begin{proof}
+For each direction $X_j$ choose $0\ne\lambda_j\in P$ annihilating it. If the collection is empty, include the zero direction. In the torus character ring let $\delta=\det_3$ be the determinant of the color block. Form
+\[
+ F=\prod_j\prod_{\sigma\in\mathfrak S_5}
+ (2-\ee^{\sigma\lambda_j}-\ee^{-\sigma\lambda_j}),\qquad
+ D=F^r(\delta+\delta^{-1}),\qquad 2r>L,\quad r\in\NN .
+\]
+Each factor is nonzero in the Laurent polynomial ring, an integral domain. The product $F$ is permutation invariant. The last factor of $D$ is invariant under $K$ but fails full permutation invariance, so by cancellation $D$ fails it too. Triangularity in orbit sums for $H$ gives an integral virtual $H$ character. It is self-conjugate. Along each selected one-parameter group a factor vanishes identically, so the projected signed measure is zero by independence of distinct exponentials. All derivatives through order $L$ vanish at the identity. The polarization and commutator argument of~\secref{sec:matter} gives the ordered trace conclusion.
+
+Every irreducible $H$ summand in the negative part of $D$ occurs in some restricted $\SU(5)$ representation. Sort its block-dominant highest weight into decreasing order, preserving the order within each block. In the representation of this sorted highest weight take the extremal vector obtained by undoing the permutation. Each block raising operator kills it because the sorted image of its root is positive. This proves the required occurrence. Take a finite sum $V_0$ of such restrictions covering all negative coefficients. Both $V_0$ and $V_0+D$ are genuine, and their symmetric lists differ by $2D$. Only the first can lift.
+\end{proof}
+
+Every integral direction is nonseparating. Thus the two directions in Table~\ref{tab:settings} can exclude the complete class for the specified alternative while remaining inconclusive for some other alternatives. This is a statement about unrestricted size and separate exposures. A joint measurement coupling several generators in a single time history could carry different information.
+
+\subsection{Uncalibrated overall strengths}\label{sec:amplitude}
+Let
+\[
+ v=(2,2,2,-3,-3)^t,\qquad
+ J_c=I+(c-1)\frac{vv^t}{30}.
+\]
+The map $J_c$ scales the central direction by $c$ and fixes both simple factors on the torus.
+
+\begin{theorem}[Unknown amplitude]\label{th:amplitude}
+Suppose $X$ is separating. With a positive, unknown common amplitude and gain within the exposure, there exist indistinguishable lists of opposite lift status if and only if
+\begin{equation}\label{eq:exception}
+ R J_c X\ \text{is parallel to }X,\qquad
+ R\in\mathfrak S_5,\qquad c=1+6k/5,\qquad k\in\ZZ,\ k\ne0 .
+\end{equation}
+A second direction obtained by permuting $X$ to change the block partition removes this ambiguity, even if each exposure has an independently unknown positive amplitude and gain. The lists and their masses must be fixed between exposures.
+\end{theorem}
+
+\begin{proof}
+By~\thref{th:window} it suffices to work with the projected atomic measures. Consider two lists of opposite status with identical data. A list of singlets can match only another such list, since $X$ separates. Take a mass at which the lifting list has nontrivial support $S$ in $P$, with multiplicities temporarily suppressed. The Lie algebra of $\SU(5)$ is simple, so every root operator acts nontrivially in this representation. Thus the lattice $D_S$ generated by differences of weights satisfies $Q\subseteq D_S\subseteq P$. Since $[P:Q]=5$, it equals one of the two. In particular $S$ spans the rational form $E_{\QQ}$ of $E$.
+
+Pairing with $X$ identifies $E_{\QQ}$ with a four-dimensional rational subspace of $\RR$. Multiplication by the ratio of the two amplitudes takes a basis from $S$ into this subspace. It therefore maps the subspace bijectively onto itself. Transport it back to obtain a rational isomorphism $T$ carrying the original support at every mass to its rival with multiplicities proportional. In particular $T^tX$ is a positive multiple of $X$.
+
+\paragraph{Symmetries of the original support.}
+Every linear symmetry $B$ of $S$ is orthogonal. Indeed $\sum_{\mu\in S}\mu\mu^t$ is positive definite on $E$, is scalar there by permutation invariance, and is unchanged by congruence with $B$. Such a symmetry preserves $D_S$ and hence $Q$, directly or by duality. It permutes the shortest nonzero elements of $Q$, the roots. The four images of $e_i-e_5$, $1\le i\le4$, are distinct roots with pairwise inner product one. They must all share a positive index or all share a negative index. To see this, once two roots share the positive index any other one must share that index too, since it cannot have both of their different negative indices. The reverse case is identical. Thus $B$ is a coordinate permutation up to an overall sign.
+
+Conjugate the block transpositions by $T^{-1}$ to obtain symmetries of $S$. Each has trace two on $E$. For a signed permutation this trace is the overall sign times the number of fixed coordinates less one, with the subtraction inside the signed factor. Only positive transpositions qualify. The two adjacent color transpositions still have product of order three, so intersect. The weak transposition commutes with both and is disjoint. Relabeling the domain by a permutation brings these three images to the original generators of $K$.
+
+\paragraph{Restrictions on the scale.}
+After this relabeling, $T$ commutes with $K$. It acts by a scalar on each block difference space and on the central line, as is seen from the negative eigenspaces of the transpositions and the common fixed line. Both block scalars are $\pm1$. Indeed $TQ\subseteq P$, and a root is primitive in $P$. Conversely the rival acts nontrivially on both simple factors since its weights span $E$. Its differences thus contain the roots of both factors, so $T^{-1}$ takes each of these roots to $P$. This proves integrality of each scalar and its reciprocal.
+
+Absorb one common sign and, if needed, exchange the two weak entries. We obtain $T=\pm J_c R^t$ for a permutation $R$. Acting on $e_1-e_4$ adds $(c-1)v/6$ under $J_c$, an element of $P$ precisely when $5(c-1)/6$ is integral. For $c=1$ the rival is proportional to the original symmetric list at every mass, contradicting~\prref{pr:weyl}. The relation $T^tX\parallel X$ now gives~\eqref{eq:exception}.
+
+Conversely, take the adjoint and restrict to $H$. Twist the sector of roots $e_i-e_j$ with $i\le3<j$ by $\delta^k$, and its conjugate by $\delta^{-k}$. These are genuine block representations. Since $\delta$ has weight $v/5$, all weights have undergone $J_c$. The original data tolerate permutations and overall charge reversal. Equation~\eqref{eq:exception} therefore gives equal projections after adjusting the positive amplitude. The twisted second moment tensor is proportional to $J_c^2$ on $E$, which is nonscalar because $c^2\ne1$. This prevents a lift.
+
+\paragraph{Two exposures.}
+Suppose both directions permit the same rival. Construct the two maps $T_1,T_2$ using the same mass. Then $T_1^{-1}T_2$ preserves $S$ and is orthogonal. Hence $T_1T_1^t=T_2T_2^t$, or $c_1^2=c_2^2$. The progression $1+6k/5$ contains no opposite pair, so the same $k$ works twice.
+
+Write the second direction as $P_0 X$ and set $w=P_0^tv$. The negative pairs of $v,w$ differ. Conjugating the second eigenvector relation by $P_0$ and multiplying both matrices by 25, we find that $X$ is a common eigenvector of
+\[
+ M=R(25I+k vv^t),\qquad N=L(25I+k ww^t)
+\]
+for permutations $R,L$. The integral commutator kills $X$. Its rows sum to zero, so each belongs to $P$. Separation forces $MN=NM$.
+
+But $\|Mx\|^2=625\|x\|^2+(50k+30k^2)(v^tx)^2$, with a nonzero second coefficient. Comparing $\|MNx\|^2$ and $\|NMx\|^2$ gives
+\[
+ 625(w^tx)^2+(v^tNx)^2=625(v^tx)^2+(w^tMx)^2 .
+\]
+Let $a,b$ be the two negative positions of $v$. For each $i\in\{a,b\}$ choose $j$ with $v_j=2$ and $w_i=w_j$. This is possible since the negative pairs differ, and any three positions include a positive position of $v$. Set $x=e_i-e_j$. Now $w^tx=0$, $|v^tx|=5$ and $|v^tNx|\le 125$. It follows that $w^tMx=0$.
+ With $p=R^tw$ this becomes
+\[
+ p_i-p_j+k(p_a+p_b)=0.
+\]
+If $p_a\ne p_b$ the two differences must both equal $k$, yet one is nonnegative and the other nonpositive. If $p_a=p_b$ then $p_a+p_b$ is $4$ or $-6$. Neither divides $5$, and a zero difference is impossible. Both cases contradict $k\ne0$.
+\end{proof}
+
+\paragraph{Examples.}
+One can realize the exceptional case with $k=5$ and $R(x)=(x_2,x_3,x_4,x_1,x_5)$. The characteristic polynomial of $R J_7$ on $E$ is $t^4-t^3-t^2-t-7$. It is irreducible modulo two and has a real root in $(2,3)$. A corresponding eigenvector is separating. A nonzero rational covector vanishing on it would generate by transposed iteration a nonzero invariant rational subspace in its annihilator, contrary to irreducibility.
+
+For a direction avoiding all exceptions, take first four coordinates $1,t,t^2,t^3$ with $t=2^{1/5}$ and use the traceless fifth entry. Irreducibility of $t^5-2$ gives separation. A scalar preserving the rational span of the four numbers lies in $\QQ(t)$ and has degree at most four by its action on that span. Since the field degree is prime and equal to five, the scalar is rational. A rational matrix on $E$ with this direction as eigenvector and rational eigenvalue is scalar by separation. The nonscalar singular values of $R J_c$ exclude~\eqref{eq:exception}.
+
+\paragraph{Relative couplings.}
+Both theorems concern directions of the connection \emph{including} couplings. If only the bare sources are known, a relative change of the central coupling can make all directions inconclusive. For instance, twist the defining color block by $\delta^2$ and the weak block by $\delta^{-3}$. This gives $J_7$ on the weights of the defining five. The new second moment excludes a lift. Dividing the rival's central coupling by seven acts by $J_{1/7}$ on the source. The two transformations cancel for every pairing, so every background in the family gives identical data with that one change of coupling. Calibrating the overall amplitude cannot resolve this ambiguity.

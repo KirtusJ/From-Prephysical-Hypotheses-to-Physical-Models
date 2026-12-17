@@ -1,0 +1,107 @@
+\section{Dirac production in the prescribed fields}\label{sec:field}
+
+\subsection{Frame, state and momenta}
+Work in four dimensions with $\hbar=c=1$ and metric
+\[
+ \dd s_{\rm spacetime}^2=a(\eta)^2(\dd\eta^2-\dd\symbf{x}^2).
+\]
+A fixed mass $m_0$ sets the units. All masses, potentials and momenta below are divided by $m_0$. Time variables are multiplied by $m_0$. In particular, varying the dimensionless mass $m$ in~\eqref{eq:box} leaves the units unchanged. We take $0<d<1$, $\tau>0$ and $A>0$. Write $a_\pm=1\pm d$. Both ends are static limits. The in state fills the asymptotic negative-energy subspace. In each conserved canonical mode we ask for its projection onto the asymptotic positive-energy subspace in the future.
+
+The gauge field in~\eqref{eq:pulse} is a prescribed connection in temporal gauge. All matrices at different times commute. For a weight of charge $q=\mu(X_j)$, set $h=qA$. The conserved canonical longitudinal momentum is $p$. Define the squared transverse momentum $s$ and the outgoing longitudinal momentum $z$ by
+\begin{equation}\label{eq:mode}
+ s=|\symbf p_\perp|^2,\qquad z=p-h.
+\end{equation}
+Both are comoving kinetic variables at the out end. The incoming longitudinal momentum is $z+2h$. Thus the change is $-2h$. If the potential acquires a constant offset, the canonical momentum of the same mode shifts by the corresponding charge times the offset. Equation~\eqref{eq:mode} uses the original gauge, and subtracting the full final potential gives the same $z$ after this shift. Keeping $p$ fixed under the shift would change the observable \cite{GT}.
+
+The diagonal tetrad gives a time derivative $\partial_\eta+3a'/(2a)$ in the conformal Dirac equation. Writing the new spinor as $a^{3/2}$ times the original cancels this term and gives the flat inner product. Rotate the transverse axes so that only $p_x=\sqrt s$ is nonzero. The Hamiltonian on this mode becomes
+\begin{equation}\label{eq:hamiltonian}
+ \calH(\eta)=\alpha_x\sqrt s+\alpha_\parallel\{z+h[1-\tanh(\eta/\tau)]\}
+                +\beta_{\rm D}m[1+d\tanh(\eta/\tau)] ,
+\end{equation}
+where the three Hermitian Dirac matrices square to the identity and anticommute. We assume no interactions between the modes, no fluctuations of the prescribed fields and no backreaction.
+
+Define the incoming energy $x$, outgoing energy $y$ and drive length $r$ by
+\begin{equation}\label{eq:energies}
+ x^2=s+(z+2h)^2+m^2a_-^2,\qquad
+ y^2=s+z^2+m^2a_+^2,\qquad r^2=h^2+m^2d^2 .
+\end{equation}
+Use positive roots and set $k=\pi\tau$. The variables $x,y$ denote energies throughout the particle calculation.
+
+\begin{prop}[Occupation per outgoing spin]\label{pr:transition}
+The propagated negative-energy projector compressed to the out positive-energy subspace is $f$ times its identity, with
+\begin{equation}\label{eq:transition}
+ f(s,z;m,h,\tau,d)
+ =\frac{\cosh(2kr)-\cosh(k(x-y))}{2\sinh(kx)\sinh(ky)}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+View the coefficients in~\eqref{eq:hamiltonian} as the vector
+$(\sqrt s,z+h,m)+(0,-h,md)\tanh(\eta/\tau)$.
+Resolve the first vector along the second and orthogonally to it. The scalar projection $c$ and the length $b$ of the orthogonal part satisfy
+\[
+ c=\frac{m^2d-h(z+h)}r,\qquad
+ b^2=s+\frac{m^2[h+d(z+h)]^2}{r^2}.
+\]
+For $b>0$ the corresponding normalized matrices are anticommuting involutions. Choose an orthonormal basis of the positive eigenspace of the drive involution and apply the other involution to construct its negative basis. This gives two identical copies of
+\[
+ \begin{pmatrix}u&b\\b&-u\end{pmatrix},\qquad
+ u=c+r\tanh(\eta/\tau),\qquad u_\pm=c\pm r .
+\]
+The basis change is independent of time. The two copies need not coincide with helicity sectors.
+
+The upper component $\phi$ obeys
+$\phi''+(u^2+b^2+\ii u')\phi=0$. Put $v=(1+\tanh(\eta/\tau))/2$,
+$\alpha=\ii\tau x/2$ and $\gamma=\ii\tau y/2$.
+Substitution of $\phi=v^\alpha(1-v)^\gamma w(v)$, with
+$v'=2v(1-v)/\tau$, gives the Gauss equation
+\[
+ v(1-v)w''+[C-(A_1+A_2+1)v]w'-A_1A_2w=0,
+\]
+where $A_1=\alpha+\gamma-\ii\tau r$, $A_2=1+\alpha+\gamma+\ii\tau r$ and $C=1+2\alpha$. The solution regular at $v=0$ with $w(0)=1$ has incoming factor $\exp(\ii x\eta)$, the negative-energy wave. At $v=1$ the outgoing positive-energy factor is $(1-v)^\gamma\sim\exp(-\ii y\eta)$. The hypergeometric connection formula \cite{DLMF} gives its upper-component amplitude relative to the incoming upper component as
+\[
+ L=\frac{\Gamma(1+\ii\tau x)\Gamma(-\ii\tau y)}
+          {\Gamma(1+\ii\tau P)\Gamma(-\ii\tau Q)},\qquad
+ P=\frac{2r+x-y}2,\qquad Q=\frac{2r-x+y}2.
+\]
+Here $P,Q>0$ by the strict triangle inequality when $b>0$.
+
+The gamma-function identities for imaginary arguments give
+\[
+ |L|^2=\frac{x Q}{y P}
+ \frac{\sinh(kP)\sinh(kQ)}{\sinh(kx)\sinh(ky)}.
+\]
+The upper-component probabilities in the normalized incoming negative and outgoing positive eigenvectors are $(x-u_-)/(2x)$ and $(y+u_+)/(2y)$. Multiplying $|L|^2$ by their ratio cancels the first fraction because $Q(x-u_-)=P(y+u_+)$, using $x^2-u_-^2=y^2-u_+^2=b^2$. Expanding the two hyperbolic sines in the numerator gives~\eqref{eq:transition}. Both copies have the same amplitude, proving the projector assertion.
+
+When $b=0$ the evolution is diagonal. In this model the endpoint mass coefficients are strictly positive, so collinear endpoint vectors point in the same direction. Then $|x-y|=2r$, and both the direct projection and~\eqref{eq:transition} vanish.
+\end{proof}
+
+The result has the continuous flat limit $d=0$ for $m>0$. With both drives absent the Hamiltonian is constant and $f=0$. When only the gauge potential vanishes, a nonzero momentum gives $f>0$ for $d>0$. These limiting cases distinguish the control in exposure 0 from a stationary run.
+
+\subsection{Counting and detector conventions}\label{sec:count}
+In a translation-invariant background the produced antiparticle carries the opposite kinetic momentum to its partner. Thus the antiparticle occupation at $z$ for the same Dirac component equals the particle occupation at $-z$, which is the occupation at $z$ with $h$ replaced by $-h$. The spin factor two cancels the factor one half in the average. In weight notation the reported integrand is
+\begin{equation}\label{eq:data}
+ F_j(s,z)=\sum_{m}\sum_{\mu\in W_m}f(s,z;m,A\mu(X_j),\tau,d).
+\end{equation}
+Every weight is repeated according to its multiplicity. The probability per spin is at most one, whereas the sum may be much larger. A bin symmetric in $z$ gives the same integral if we count particles alone.
+
+Reference coordinates $(S,Z)$ specify a single rectangle of area $|\calB|=1/50$,
+\begin{equation}\label{eq:bin}
+ \calB=[1/20,3/20]\times[-1/10,1/10],
+ \qquad
+ Y_j=\frac{1}{|\calB|}\int_{\calB} F_j(\ell^2 S,\ell Z)\,\dd S\,\dd Z .
+\end{equation}
+For a fixed comoving bin take $\ell=1$. For a detector fixed in late physical momentum take $\ell=5a_+/6$. In the second convention the squared physical transverse momentum is $S/(6/5)^2$ and the longitudinal momentum is $Z/(6/5)$, independent of the exposure. The two windows agree in comoving coordinates at the central expansion $d=1/5$.
+
+The angular integral gives $\dd^3p/(2\pi)^3=\dd s\,\dd z/(8\pi^2)$. In ordinary units the particle densities in the two protocols are respectively
+\begin{equation}\label{eq:density}
+ n_{\rm com}=\frac{m_0^3}{400\pi^2}Y_j,\qquad
+ n_{\rm phys}=\frac{m_0^3}{400\pi^2(6/5)^3}Y_j .
+\end{equation}
+Indeed, for the physical bin its comoving momentum Jacobian $\ell^3$ cancels the factor $a_+^{-3}$ up to the constant $(5/6)^3$. A detector counting a fixed comoving bin per unit \emph{physical} volume would instead retain the shot-dependent $a_+^{-3}$ factor. One must either correct it or justify a new error budget.
+
+Within one protocol write
+\begin{equation}\label{eq:gain}
+ R_j=G(1+e_j)Y_j,\qquad G>0,\qquad |e_j|\le1/50 .
+\end{equation}
+The gain absorbs the common conversion factor. Each $e_j$ may be chosen adversely. No independence in a probabilistic sense is required. A separate, unbounded gain for each reading makes every strictly positive vector of means compatible with every strictly positive observation.
