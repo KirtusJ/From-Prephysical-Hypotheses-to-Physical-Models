@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f7f6f0">
+<title>Dirac particle production in an expanding spacetime</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+<div class="title">
+  <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+    <circle cx="24" cy="24" r="21" stroke="#153e44" stroke-width="1.7"/>
+    <path d="M3 24h42M24 3v42" stroke="#153e44" stroke-width="1" opacity=".38"/>
+    <path d="M4 31C12 31 18 32 22 25S30 16 43 16" stroke="#096b74" stroke-width="3"/>
+    <path d="M4 17C15 17 19 18 24 25S34 32 43 32" stroke="#b64a25" stroke-width="2.5"/>
+  </svg>
+  <h1>Dirac particle production <span>in an expanding spacetime</span></h1>
+</div>
+<div class="toolbar">
+  <button id="download" class="light">Save data <span class="not-small">CSV</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 7l4 4 4-4M2 11v3h12v-3"/></svg></button>
+  <button id="help" class="light">Method</button>
+</div>
+</header>
+<main>
+<section aria-label="Momentum and time evolution" class="work">
+  <div id="fieldCard">
+    <div class="fieldHead">
+      <div><h2>Momentum distribution</h2><div class="caption" id="kind">Outgoing occupation</div></div>
+      <div id="layer" role="group" aria-label="Quantity shown in the momentum distribution" class="switch">
+        <button data-v="0" aria-pressed="true">I − C</button>
+        <button data-v="1" aria-pressed="false">C</button>
+        <button data-v="2" aria-pressed="false">I</button>
+      </div>
+    </div>
+    <div class="map"><canvas id="plane" aria-label="Occupation by squared transverse and longitudinal momentum, with the integration bin outlined" role="img"></canvas>
+      <div id="tip" hidden></div>
+    </div>
+    <div class="under">
+      <div class="sublegend"><i></i>Detector bin</div>
+      <div class="ramp"><span id="lowLabel"></span><div id="scale"></div><span id="highLabel"></span></div>
+    </div>
+
+  </div>
+  <div id="timeCard">
+    <div class="fieldHead">
+      <div><h2>Occupation in the bin</h2>
+        <p class="caption" id="seriesLabel">Instantaneous basis, matched to the out frame</p></div>
+      <div class="key"><span class="lc">C</span><span class="li">I</span></div>
+    </div>
+    <div class="chart"><canvas id="profile" role="img" aria-label="Bin occupations in the instantaneous energy basis for both matter lists"></canvas></div>
+    <div class="playback">
+      <button class="play" id="play" aria-label="Play the pulse"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
+      <input type="range" min="96" max="160" step="1" value="160" aria-label="Conformal time divided by pulse width, from minus four to four" id="time">
+      <output for="time" id="clock" aria-live="off">Out</output>
+      <button id="final">Out state</button>
+    </div>
+  </div>
+</section>
+<aside aria-label="Pulse parameters and readout">
+  <section id="results">
+    <div class="asideTitle"><h2 id="resultTitle">Outgoing bin mean</h2></div>
+    <div class="tworeads">
+      <div><div class="ckey">C · Complete</div><output id="outC">—</output></div>
+      <div><div class="ikey">I · Incomplete</div><output id="outI">—</output></div>
+    </div>
+    <div class="gap"><span>Difference <span class="dim">I − C</span></span><output id="diff">—</output></div>
+    <div class="meta">Spin sum, averaged over particles and antiparticles. Both lists have 90 components.</div>
+    <button id="pairTest" class="simple">Compare both field settings <span aria-hidden="true">↗</span></button>
+  </section>
+  <section id="params">
+    <div class="asideTitle"><h2>Pulse settings</h2><button class="simple" id="restore">Reset</button></div>
+    <div class="switch" role="group" id="direction" aria-label="Field generator">
+      <button data-v="0" aria-pressed="true">X</button>
+      <button data-v="1" aria-pressed="false">X′ · Swap</button>
+    </div>
+    <div id="generator" aria-live="polite">X = diag(1, 1, 1, −3, 0)</div>
+    <form id="sliders">
+      <label for="mass">Mass <em>m / m₀</em><output for="mass"></output></label>
+      <input type="range" min="0.75" max="1.25" step="0.005" value="1" id="mass">
+      <label for="amp">Gauge potential <em>A / m₀</em><output for="amp"></output></label>
+      <input type="range" min="0" max="1.35" step="0.005" value="1" id="amp">
+      <label for="duration">Duration <em>τ m₀</em><output for="duration"></output></label>
+      <input type="range" min="0.25" max="0.85" step="0.005" value="0.5" id="duration">
+      <label for="depth">Expansion <em>d</em><output for="depth"></output></label>
+      <input type="range" min="0" max="0.4" step="0.005" value="0.2" id="depth">
+      <button type="submit" id="run">Run simulation</button>
+    </form>
+    <div class="progress" aria-hidden="true"><div></div></div>
+    <div id="status" role="status">Initializing solver…</div>
+    <p id="error" role="alert" hidden></p>
+    <noscript>Enable local JavaScript and WebAssembly to run this file.</noscript>
+  </section>
+</aside>
+</main>
+<footer>
+  <div>Prescribed classical backgrounds <span>·</span> Free massive Dirac fields</div>
+  <button id="inspect" class="text">Numerical checks <span>↗</span></button>
+</footer>
+<dialog id="pair" aria-labelledby="pairTitle">
+  <div class="modalHead"><h2 id="pairTitle">Two field settings</h2><button id="closePair" class="light">Close</button></div>
+  <div class="copy">
+    <p>Compare <strong>outgoing</strong> bin means. The third and fifth entries of the field generator exchange places. A multiplicative gain common to both readings divides out of their ratio.</p>
+    <table>
+      <thead><tr><th scope="col">List</th><th>X</th><th>X′</th><th>X / X′</th></tr></thead>
+      <tbody><tr><th class="ckey" scope="row">C</th><td id="cx"></td><td id="cs"></td><td id="cr"></td></tr>
+      <tr><th class="ikey" scope="row">I</th><td id="ix"></td><td id="is"></td><td id="ir"></td></tr></tbody>
+    </table>
+    <p id="pairParams"></p>
+    <h3>Effect of measurement error</h3>
+    <p>Allow up to 2% multiplicative error independently on each reading. A ratio below 10/9 favors C and one above 10/9 favors I within the bounds below.</p>
+    <div id="bandTable">
+      <table><thead><tr><th scope="col">Ratio</th><th>Low</th><th>High</th></tr></thead>
+        <tbody><tr><th scope="row">C</th><td id="cl"></td><td id="ch"></td></tr>
+        <tr><th scope="row">I</th><td id="il"></td><td id="ih"></td></tr></tbody></table>
+      <p class="caption">These endpoints use the same displayed pulse parameters in both shots. They are rounded predictions.</p>
+    </div>
+    <p id="scope"></p>
+    <h3>Range of the bound</h3>
+    <p>The 10/9 rule also tolerates changes between shots inside these ranges. In reference units, m is 0.995–1.005, A is 0.99–1.01, τ is 0.495–0.505 and d is 0.195–0.205. Each input is common to the species within a shot. The critical error with free recalibration within those bounds is about 2.364%.</p>
+    <p>Those bounds assume this particular pair of hypotheses, a positive common gain and a uniform fixed bin. They describe no physical instrument. A different matter list can have the same charges in these two settings.</p>
+  </div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="modalHead"><h2 id="aboutTitle">Reading the experiment</h2><button id="close" class="light">Close</button></div>
+  <div class="copy">
+    <p>Two matter lists have the same number of components and agree on traces of up to five gauge generators. Only C is a restriction of complete SU(5) multiplets. This calculation asks whether particle production distinguishes these two lists.</p>
+    <h3>What to try</h3>
+    <p>Switch from X to X′. The third and fifth entries exchange places. The two predictions now agree at every mode because the charge counts match. Switch back and set A to zero to see what the changing geometry does on its own. Set d to zero as well to check stationarity.</p>
+    <h3>What is computed</h3>
+    <p>The prescribed geometry has scale factor 1 + d tanh(η/τ). The gauge potential is A X tanh(η/τ) along the longitudinal axis and includes the coupling. The reference mass m₀ stays fixed. Momenta are outgoing kinetic comoving coordinates. Divide them by 1 + d for late physical momenta. We set ℏ = c = 1.</p>
+    <p>The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The white rectangle marks the mean over s from 0.05 to 0.15 and z from −0.10 to 0.10 with uniform weight in ds dz. The mean sums spin and internal components. It can exceed one. For the late comoving number density in the bin multiply it by m₀³ / (400π²).</p>
+    <p>During playback the instantaneous projections describe a basis-dependent decomposition of the evolving state. The horizontal labels still refer to the same final modes. Only <strong>Out state</strong> uses the final asymptotic projector. Intermediate values are not detector clicks.</p>
+    <h3>Matter components by absolute charge</h3>
+    <table><thead><tr><th scope="col">List and setting</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody id="table"></tbody></table>
+    <p>At nominal settings the ratio of the first and swapped outgoing means for I exceeds 10/9. C gives 1. This criterion applies to the two hypotheses under the calibration assumptions in “Compare both field settings”. Controls outside those ranges are exploratory.</p>
+    <h3 id="checks" tabindex="-1">Numerical checks</h3>
+    <p>The direct solver in this file runs locally on the CPU. It uses a fourth-order commutator-free propagator from −16τ to 16τ. The bin uses 4,096 steps and a 16 × 16 Gauss–Legendre rule. The display uses 1,024 steps and bilinear interpolation over 101 × 41 grid points. In five checks, the largest discrepancy between the interpolated out map at cell centers and the analytic result was about 0.0423. The solver integrates the bin on a separate mesh. Both summed maps use reflection symmetry in z. Playback displays the central −4τ to 4τ interval at time increments τ/8.</p>
+    <p id="numbers">The reference state is available while the browser run completes.</p>
+    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, both outgoing predictions, the time series and the selected momentum grid as CSV.</p>
+    <p>This is a calculation in an external field. It omits interactions, backreaction and detector efficiency. Successful discrimination here does not identify an actual unified gauge force.</p>
+  </div>
+</dialog>
+<script type="application/json" id="payload">__PAYLOAD__</script>
+<script type="text/plain" id="worker">__WORKER__</script>
+<script>__UI__</script>
+</body>
+</html>
