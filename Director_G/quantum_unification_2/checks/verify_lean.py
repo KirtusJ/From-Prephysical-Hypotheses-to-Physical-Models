@@ -51,6 +51,7 @@ modules={
 'PhysicalDetector':'bin_transport kinetic defect trilinear pair_factor charged_identity neutral_identity exp_interval spin_prefactor contribution sum_bound universal rejection additive buffered monotone_corners gauss_fourth',
 'LinearContrast':'vertex dual_identity optimal unique compact_gap charge matched_total sound loss_threshold uniform_population gain_cutoff round_comoving round_physical',
 'TailCriterion':'chart_speed radial uniform swept altered stable_comoving stable_physical tail_error residue_sign after_kick over_test',
+'ModeCounts':'comp cyclic positive hs_count nonneg traced upper occupation diagonal expand quadratic determinant cross chordal random_counts budget clock_budget delay_bound error_read complete observed_cap guarded_comoving guarded_physical',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)
