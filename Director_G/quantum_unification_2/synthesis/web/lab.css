@@ -39,6 +39,9 @@ canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
 #profile{cursor:col-resize;touch-action:pan-y}
 .under{font-size:13px;color:#ccdedf;gap:10px;margin:6px 0 0}
 .ramp{gap:10px;font-family:Consolas,monospace}
+.sublegend{display:flex;align-items:center;gap:12px}
+#windowMode{font-size:12.5px;padding:2px}
+#windowMode button{padding:4px 11px}
 .sublegend i{display:inline-block;width:13px;height:10px;border:1.5px solid #fff;border-radius:1px;margin-right:7px}
 #scale{position:relative;width:clamp(128px,15vw,270px);height:10px;border-radius:2px;box-shadow:0 0 0 1px #ffffff40}
 #scale.mid:after{content:"";position:absolute;width:1px;left:50%;height:14px;top:-2px;background:#e8f5f7}
@@ -141,6 +144,15 @@ th:first-child{text-align:left}
   .meta{margin-top:4px}
   .map{height:clamp(206px,40vw,302px);min-height:206px}
   #scale{width:140px}
+}
+@media(max-width:710px){
+  .under{flex-wrap:wrap;row-gap:7px}
+  .sublegend{gap:9px}
+}
+@media(max-width:510px){
+  .sublegend,.ramp{width:100%;justify-content:space-between}
+  #windowMode{width:62%;font-size:12px}
+  #windowMode button{padding:5px 2px}
 }
 @media(max-width:600px){
   :root{--edge:13px;--unit:13px}

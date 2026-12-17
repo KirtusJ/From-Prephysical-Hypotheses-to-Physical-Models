@@ -74,9 +74,28 @@ async function study(p,main){
     control=Math.max(control,Math.abs(r.off[j]-data.reference.off[j]));
   if(main)for(let j=0;j<bins.length;j++)
     control=Math.max(control,Math.abs(bins[j]-data.reference.bins[j]));
+  const scale=(1+p[3])/1.2;
+  const lab=r.physical||r;
+  assert.equal(r.physical===null,p[3]===.2);
+  const check=[0,0,0];
+  for(const [x,u] of data.quad) for(const [z,v] of data.quad){
+    const sx=(.1+.05*x)*scale*scale, zx=.1*z*scale;
+    const t=totals(zx,sx,p);
+    check[0]+=u*v*t[0];check[1]+=u*v*t[1];
+    check[2]+=90*u*v*occupation(zx,sx,2,[p[0],0,p[2],p[3]]);
+  }
+  const photo=[lab.bins[G.end*2],lab.bins[G.end*2+1],lab.off[G.end]];
+  const fixedErr=Math.max(...photo.map((v,i)=>Math.abs(v-check[i])));
+  assert(fixedErr<1e-7 && lab.off.length===G.end+1);
+  if(p[1]===0)for(let t=0;t<=G.end;t++)assert(Math.abs(lab.off[t]-lab.bins[2*t])<1e-10);
+  if(p[3]===.205){
+    assert(Math.abs(photo[1]-8.76295325)<5e-8 && Math.abs(bins[2*G.end+1]-8.76901543)<5e-8);
+  }
+  if(p[3]===.195)assert(Math.abs(photo[0]-7.51160897)<5e-8 && Math.abs(bins[2*G.end]-7.50707964)<5e-8);
+  console.log("physical bin",fixedErr);
   console.log("settings",p,"map",err,"bin",gridInf,"midpoints",midpoint,"native",main?control:"n/a");
   assert(err<.00002 && gridInf<1.e-7 && control<1.e-8);
-  assert(r.count===21123 && r.gram<1e-9 && r.spin<1e-9 && limits.every(u=>u>=0));
+  assert(r.count===(p[3]===.2?21123:23427) && r.gram<1e-9 && r.spin<1e-9 && limits.every(u=>u>=0));
   if(p[1]===0)assert(limits[0]<1e-10);
   if(p[1]===0 && p[3]===0)assert(Math.max(...bins)<1e-19);
 }
@@ -84,6 +103,8 @@ async function study(p,main){
   for(const p of [nominal,[.75,1.35,.85,.4],[1.25,1.35,.25,0],[1,0,.5,.2],[1,0,.5,0]]){
     await study(p,p===nominal);
   }
+  await study([1.005,.99,.505,.205],false);
+  await study([.995,1.01,.495,.195],false);
   await assert.rejects(calculate({...data,p:[1,4,.5,.2]},()=>{}),/Parameter outside/);
-  console.log("checked five scientific cases and invalid input");
+  console.log("checked five scientific cases, two drifts and invalid input");
 })().catch(e=>{console.error(e);process.exitCode=1;});

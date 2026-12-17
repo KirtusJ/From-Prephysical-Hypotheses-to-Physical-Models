@@ -22,9 +22,6 @@ async function calculate(experiment, status){
   const args=new Float64Array(core.memory.buffer,core.parameters(),8);
   const obs=new Float64Array(core.memory.buffer,core.result(),6+G.trace+1);
   const field=new Float64Array(cells*2*frames);
-  const bins=new Float64Array(2*frames);
-  const off=new Float64Array(frames);
-  const charges=new Float64Array(9);
   const limits=[0,0,0];
   check(weights.length===4 && weights.every(v=>v.length===9 &&
           v.reduce((a,b)=>a+b,0)===90 && v.every((n,i)=>n===v[8-i])) &&
@@ -48,24 +45,41 @@ async function calculate(experiment, status){
   }
 
   setup(G.binSteps);
-  for (let i=0; i<quad.length; i++){
-    const [r,u]=quad[i];
-    for(const [l,v] of quad){
-      for(let j=0; j<9; j++){
-        mode(.1+.05*r,.1*l,j);
-        const a=weights[0][j], b=weights[1][j];
-        charges[j]+=u*v*obs[0];
-        for(let t=0; t<frames; t++){
-          const contribution=u*v*obs[t===G.end ? 0 : 6+t];
-          bins[2*t]   += a*contribution;
-          bins[2*t+1] += b*contribution;
-          // Every component is neutral under the zero generator.
-          if(j===4) off[t]+=90*contribution;
+  function bin(scale){
+    const bins=new Float64Array(2*frames), charges=new Float64Array(9);
+    const off=new Float64Array(frames);
+    for (let i=0; i<quad.length; i++){
+      const [r,u]=quad[i];
+      for(const [l,v] of quad){
+        for(let j=0; j<9; j++){
+          mode((.1+.05*r)*scale*scale,.1*l*scale,j);
+          const a=weights[0][j], b=weights[1][j];
+          charges[j]+=u*v*obs[0];
+          for(let t=0; t<frames; t++){
+            const contribution=u*v*obs[t===G.end ? 0 : 6+t];
+            bins[2*t]   += a*contribution;
+            bins[2*t+1] += b*contribution;
+            // Every component is neutral under the zero generator.
+            if(j===4) off[t]+=90*contribution;
+          }
         }
       }
+      status(scale===1?"Integrating comoving bin":"Integrating physical bin",
+            Math.round((scale===1?0:22)+(i+1)*22/quad.length));
     }
-    status("Integrating detector bin",Math.round((i+1)*31/quad.length));
+    check(bins.every(x=>x>=0 && x<=90+1e-8),"Nonphysical detector mean");
+    for(let j=0; j<2; j++){
+      const test=charges.reduce((y,v,i)=>y+v*weights[j][i],0);
+      check(Math.abs(test-bins[2*G.end+j])<1e-10,"Component sum");
+    }
+    check(off.every(x=>x>=0 && x<=90+1e-8) && Math.abs(off[G.end]-90*charges[4])<1e-10,
+          "Field-off control");
+    return {bins,charges,off};
   }
+  const fixed=bin(1);
+  const localScale=(1+d)/1.2;
+  const physical=localScale===1?null:bin(localScale);
+  const {bins,charges,off}=fixed;
 
   // Both distributions are even in z by paired charges. Do not fold the
   // q loop itself. The map is a separate mesh, never used to obtain the bin.
@@ -93,32 +107,27 @@ async function calculate(experiment, status){
         limits[2]=Math.max(limits[2],i);
       }
     }
-    status("Evolving momentum grid",31+Math.round((iy+1)*69/G.ny));
+    status("Evolving momentum grid",44+Math.round((iy+1)*56/G.ny));
   }
-  check(count===9*(cells+16*16) && gram<1e-9 && spin<1e-9,
+  check(count===9*(cells+(physical?2:1)*16*16) && gram<1e-9 && spin<1e-9,
         "Count or normalization");
   check(limits.every(Number.isFinite) && bins.every(x=>x>=0 && x<=90+1e-8),
         "Nonphysical result");
-  for(let j=0; j<2; j++){
-    const test=charges.reduce((y,v,i)=>y+v*weights[j][i],0);
-    check(Math.abs(test-bins[2*G.end+j])<1e-10,"Component sum");
-  }
-  check(off.every(x=>x>=0 && x<=90+1e-8) && Math.abs(off[G.end]-90*charges[4])<1e-10,
-        "Field-off control");
   if(p.every((x,i)=>x===[1,1,.5,.2][i])){
     check(Math.abs(off[G.end]-.14411301)<1e-7 &&
           Math.abs(bins[2*G.end]-7.28358882)<1e-7 &&
           Math.abs(bins[2*G.end+1]-9.04140135)<1e-7,
           "Reference bin disagreement");
   }
-  return {field,bins,off,charges,limits,G,p,gram,spin,count};
+  return {field,bins,off,charges,physical,limits,G,p,gram,spin,count};
 }
 
 if(typeof WorkerGlobalScope!="undefined" && self instanceof WorkerGlobalScope){
   self.onmessage=async ev=>{
     try{
       const result=await calculate(ev.data,(step,percent)=>self.postMessage({step,percent}));
-      self.postMessage({result},[result.field.buffer,result.bins.buffer,result.off.buffer,result.charges.buffer]);
+      self.postMessage({result},[result.field.buffer,result.bins.buffer,result.off.buffer,result.charges.buffer,
+            ...(result.physical?Object.values(result.physical).map(a=>a.buffer):[])]);
     }catch(error){ self.postMessage({error:String(error)}); }
   };
 }else if(typeof module!=="undefined" && module.exports){

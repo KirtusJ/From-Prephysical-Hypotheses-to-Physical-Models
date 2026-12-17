@@ -42,7 +42,7 @@ async function verify(){
           null,{timeout:60000});
       const s=await outputOf("status");
       console.log(s, await outputOf("outC"),await outputOf("outI"));
-      assert.match(s,/21,123 modes/);
+      assert.match(s,/(21,123|23,427) modes/);
       assert.equal(await outputOf("error"),"");
     }
     await page.goto(pathToFileURL(path.resolve(input)).href);
@@ -96,13 +96,17 @@ async function verify(){
       await click("#download");
       const doc=await downloaded;
       const raw=fs.readFileSync(await doc.path(),"utf8").trim().split(/\r?\n/);
-      assert.equal(raw.length,4916);
-      assert.equal(raw[0],"m,A,tau,d,row,generator,eta_over_tau,z,s,C,I,I_minus_C");
+      assert.equal(raw.length,5690);
+      assert.equal(raw[0],"m,A,tau,d,row,generator,eta_over_tau,z,s,C,I,I_minus_C,coordinates");
       const rows=raw.slice(1).map(z=>z.split(","));
-      assert.equal(rows.filter(a=>a[4]==="bin").length,774);
+      assert.equal(rows.filter(a=>a[4]==="bin").length,1548);
       assert.equal(rows.filter(a=>a[4]==="grid").length,4141);
       let Y=rows.filter(a=>a[4]==="bin" && a[6]==="out");
-      assert.equal(Y.length,3);
+      assert.equal(Y.length,6);
+      for(let j=0;j<3;j++){
+        assert.equal(Y[j][12],"comoving");assert.equal(Y[j+3][12],"physical");
+        assert.deepEqual(Y[j].slice(0,12),Y[j+3].slice(0,12));
+      }
       assert.equal(Y[2][5],"off");
       assert(Math.abs(+Y[2][9]-.14411301)<1e-8 && Y[2][9]===Y[2][10]);
       assert.equal(Y[0][5],"X");
@@ -110,9 +114,9 @@ async function verify(){
       assert(Math.abs(+Y[0][9]-7.28358882)<1e-8 && Math.abs(+Y[0][10]-9.04140135)<1e-8);
       assert.equal(Y[0][9],Y[1][10]);
       for(const row of rows){
-        assert.equal(row.length,12);
+        assert.equal(row.length,13);
         assert.deepEqual(row.slice(0,4),["1",row[5]==="off"?"0":"1","0.5","0.2"]);
-        const [c,i,g]=row.slice(9).map(Number);
+        const [c,i,g]=row.slice(9,12).map(Number);
         assert(i>=0 && i<=90 && c>=0 && c<=90 && i-c===g);
         if(row[5]==="Xprime")assert.equal(i,c);
         if(row[4]==="grid"){
@@ -121,9 +125,26 @@ async function verify(){
           assert(Math.abs(+row[7])<=5 && +row[8]>=0 && +row[8]<=2);
         }
       }
-      assert.equal(new Set(rows.map(r=>r.slice(4,9).join(","))).size,4915);
+      assert.equal(new Set(rows.map(r=>r.slice(4,9).join(",")+r[12])).size,5689);
       console.log("download rows",raw.length-1);
       const input=(id,v)=>page.locator("#"+id).fill(v);
+      await click("#direction button[data-v='0']");
+      await input("mass","1.005");await input("amp",".99");
+      await input("duration",".505");await input("depth",".205");
+      await click("#run");await settled();
+      assert.equal(await outputOf("outI"),"8.7690");
+      await click("#windowMode button[data-v='1']");
+      assert.equal(await outputOf("outI"),"8.7630");
+      await click("#pairTest");
+      assert.match(await outputOf("decision"),/0\.009/);
+      assert.equal(await outputOf("coef"),"0.125");
+      await shot("physical",1280,800);
+      await click("#closePair");
+      await click("#windowMode button[data-v='0']");
+      assert.equal(await outputOf("outI"),"8.7690");
+      await click("#restore");
+      await settled();
+      await click("#direction button[data-v='1']");
       await input("amp","0");
       assert.match(await outputOf("status"),/Changes pending/);
       assert.equal(await outputOf("outI"),"7.2836");

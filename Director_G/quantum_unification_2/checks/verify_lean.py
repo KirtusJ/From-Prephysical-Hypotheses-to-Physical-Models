@@ -48,6 +48,7 @@ modules={
 'SpectrumRecovery':'shifted_sqrt bundle_analytic bundle_insert continue_zero separate_min radical_independence part_analytic part_cosh part_sinh evenC_analytic oddH_analytic den_analytic evenC_eq oddH_eq den_eq den_pos oddH_pos polynomial_analytic clear_diagonal diagonal_independence evenProd_mono shape_independence envelope_analytic clear_edge response_independence transition_one transition_equal transition_pair c_nontrivial orientation orientation_ne expand_spectrum finite_spectrum_independence',
 'PairCalibration':'axis_values axis_sum axis_neg axis_dot axis_square root_dot twist_apply twist_dot factor_ne twist_norm mixed_indices gram difference_square forced arithmetic obstruction row_sum toReal_mul eigen_commute two_partitions',
 'ReadoutWitness':'contribution sum_bound universal rejection small_ratio bounded alternative affine_padding overlap_edges coincidence cutoff equality_case additive buffered arbitrary_gain',
+'PhysicalDetector':'bin_transport kinetic defect trilinear pair_factor charged_identity neutral_identity exp_interval spin_prefactor contribution sum_bound universal rejection additive buffered monotone_corners gauss_fourth',
 }
 def need(p,s):
     if not p:raise RuntimeError(s)

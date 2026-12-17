@@ -188,8 +188,11 @@ def squared(x):
     return x*x
 
 
-def response_log(s,z,setting,t,full):
+def response_log(s,z,setting,t,full,*,physical=False):
     m,A,k,d = setting
+    if physical:
+        factor = (1+d)*5/6
+        s,z = s*factor*factor,z*factor
     # k is pi*tau, with its gradient. t is an interval for 1/q.
     Z = s+z*z
     M = m*(1+d)
@@ -197,7 +200,10 @@ def response_log(s,z,setting,t,full):
     qx = 2*A+t*z
     X = (squared(qx) + t*t*(s+squared(m*(1-d)))).sqroot()
     R = (A*A+squared(t*m*d)).sqroot()
-    C = (4*z*A + t*(Z+m*m*((1+d)*(1-3*d))))/(X+2*R)
+    if physical:
+        C = z+t*((s+squared(m*(1-d)))/(X+qx)-2*squared(m*d)/(R+A))
+    else:
+        C = (4*z*A + t*(Z+m*m*((1+d)*(1-3*d))))/(X+2*R)
 
     def parts(b):
         # logarithmic derivative of 1-exp(-b)
@@ -228,7 +234,7 @@ def charge_check():
     # quotient is omitted in response_log and restored here.
     unit = largest((9,16,3,3,3,3),[ONE],True)
     rest = largest((5,10,1,1,1,1),cells(0,500,24),False)
-    check(unit < 8*D and rest < 8*D,"log bound")
+    check(max(unit,rest)*1000 < 7022*D,"log bound")
     top = (I(unit,unit)/100).exp()
     lowk = PI*frac(495,1000)
     # 2x >= 7.7, 2r+x-y >= 6.5 for q>=2 throughout the box.
@@ -242,7 +248,10 @@ def charge_check():
           tail.decimals(8)[1],flush=True)
 
 
-def sample(s,z,q,m,A,tau,d):
+def sample(s,z,q,m,A,tau,d,*,physical=False):
+    if physical:
+        factor = (1+d)*5/6
+        s,z = s*factor*factor,z*factor
     k = tau*PI
     V = s + squared(m*(1-d))
     Y = s + z*z
@@ -273,11 +282,15 @@ def summed(means,w):
     return sum(y*n for y,n in zip(means,w,strict=True))
 
 
-def signs(region):
+def signs(region,*,physical=False):
     grid, settings = configurations(region)
     for box in settings:
         pars = variables(box)
-        c = [sum(sample(s,z,q,*pars) for s,z in grid) for q in range(5)]
+        c = [sum(sample(s,z,q,*pars,physical=physical) for s,z in grid) for q in range(5)]
+        # Independent mass shifts of individual components are allowed.
+        # For a minimum move every term to m_max first. For a maximum
+        # move every term to m_min. Only then need the weighted signs.
+        check(all(item.g[0].h<0 for item in c),"individual mass")
         out = [c[0],summed(c,W_C),summed(c,W_I)]
         for item,sign in zip(out,[(-1,0,-1,1),(-1,1,-1,-1),(-1,1,-1,-1)],strict=True):
             for g,sn in zip(item.g,sign,strict=True):
@@ -367,7 +380,7 @@ def panels(a,b,n):
         yield v,(center-Q,center+Q),squared(squared(h))
 
 
-def integrate(p,ns,nz,howmany=5):
+def integrate(p,ns,nz,howmany=5,*,physical=False):
     # Both the continuous mean and the Gauss rule are positive normalized
     # functionals. The degree-4 Taylor errors for each coordinate are
     # at most (1/5 + 1/9) * half_width^4 * sup |fourth coefficient|.
@@ -375,9 +388,9 @@ def integrate(p,ns,nz,howmany=5):
     total=[ZERO]*howmany
     for (s,X,H),(z,Y,K) in product(panels(50,150,ns),panels(-100,100,nz)):
         for q in range(howmany):
-            mean = sum(sample(a,b,q,*params) for a,b in product(X,Y))/4
+            mean = sum(sample(a,b,q,*params,physical=physical) for a,b in product(X,Y))/4
             def fourth(x,y):
-                e = sample(x,y,q,*params).c[4].size()
+                e = sample(x,y,q,*params,physical=physical).c[4].size()
                 return I(-e,e)
             bound = H*fourth(Series.axis(s),z)+K*fourth(s,Series.axis(z))
             total[q] += mean + frac(14,45)*bound

@@ -47,6 +47,9 @@ canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
 #profile{cursor:col-resize;touch-action:pan-y}
 .under{font-size:13px;color:#ccdedf;gap:10px;margin:6px 0 0}
 .ramp{gap:10px;font-family:Consolas,monospace}
+.sublegend{display:flex;align-items:center;gap:12px}
+#windowMode{font-size:12.5px;padding:2px}
+#windowMode button{padding:4px 11px}
 .sublegend i{display:inline-block;width:13px;height:10px;border:1.5px solid #fff;border-radius:1px;margin-right:7px}
 #scale{position:relative;width:clamp(128px,15vw,270px);height:10px;border-radius:2px;box-shadow:0 0 0 1px #ffffff40}
 #scale.mid:after{content:"";position:absolute;width:1px;left:50%;height:14px;top:-2px;background:#e8f5f7}
@@ -150,6 +153,15 @@ th:first-child{text-align:left}
   .map{height:clamp(206px,40vw,302px);min-height:206px}
   #scale{width:140px}
 }
+@media(max-width:710px){
+  .under{flex-wrap:wrap;row-gap:7px}
+  .sublegend{gap:9px}
+}
+@media(max-width:510px){
+  .sublegend,.ramp{width:100%;justify-content:space-between}
+  #windowMode{width:62%;font-size:12px}
+  #windowMode button{padding:5px 2px}
+}
 @media(max-width:600px){
   :root{--edge:13px;--unit:13px}
   body{padding:0 11px}
@@ -225,7 +237,11 @@ th:first-child{text-align:left}
       <div id="tip" hidden></div>
     </div>
     <div class="under">
-      <div class="sublegend"><i></i>Detector bin</div>
+      <div class="sublegend"><div><i></i>Fixed bin</div>
+        <div class="switch" role="group" id="windowMode" aria-label="Detector momentum coordinates held fixed">
+          <button data-v="0" aria-pressed="true">Comoving</button>
+          <button data-v="1" aria-pressed="false">Physical</button>
+        </div></div>
       <div class="ramp"><span id="lowLabel"></span><div id="scale"></div><span id="highLabel"></span></div>
     </div>
 
@@ -294,7 +310,7 @@ th:first-child{text-align:left}
       <button data-v="1" aria-pressed="false">Two readings</button>
     </div>
     <section id="three">
-      <p><strong>Outgoing means</strong> with unit gain. Select the errors that most reduce or increase the margin against complete lists.</p>
+      <p><strong id="frameUsed">Fixed comoving bin</strong> · Outgoing means at unit gain. Select the errors that most reduce or increase the margin against complete lists.</p>
       <div class="switch" role="group" id="errors" aria-label="Multiplicative errors on X, X prime and field off">
         <button data-v="-1" aria-pressed="false">Minimize</button>
         <button data-v="0" aria-pressed="true">No error</button>
@@ -309,7 +325,7 @@ th:first-child{text-align:left}
           <tr class="verdict"><th scope="row" colspan="2">Margin</th><td id="mc"></td><td id="mi"></td></tr>
         </tbody>
       </table>
-      <p class="caption">Margin = X − (51/49) × (1.073 × X′ + 0.111 × field off). The coefficients already allow 2% error on each reading.</p>
+      <p class="caption">Margin = X − (51/49) × (1.073 × X′ + <span id="coef">0.111</span> × field off). The coefficients already allow 2% error on each reading.</p>
       <p class="assessment" id="decision" role="status"></p>
       <p>A positive margin excludes all finite lists of complete multiplets under the assumptions below. A nonpositive value gives no conclusion. A common positive gain preserves the sign. A different gain in each exposure beyond the error allowance can invalidate the test.</p>
     </section>
@@ -329,12 +345,12 @@ th:first-child{text-align:left}
       <p class="caption">These endpoints use the same displayed pulse parameters in both shots. They are rounded predictions.</p>
     </div>
     <p id="scope"></p>
-      <p>The critical error for this pair under the specified variations is about 2.364%. Other lists can have identical readings, even at zero error.</p>
+      <p>For a fixed comoving bin the critical error for this pair is about 2.364%. Other lists can have identical readings, even at zero error.</p>
     </section>
     <h3>Calibration</h3>
     <p id="pairParams" class="caption"></p>
     <p>The proof uses the same uniform bin, a fixed matter list and a common positive gain. Allow m in 0.995–1.005, τ in 0.495–0.505 and d in 0.195–0.205. In the two pulses A lies in 0.99–1.01. The control has A = 0. Parameters can drift within these ranges.</p>
-    <p>For the comparison above, the three settings use the same mass, duration and expansion. In the three-reading test, a competing complete list can even use different masses for different complete multiplets in this window. Splitting the mass inside a multiplet or changing the detector can alter the conclusion. Neither test identifies a unified force.</p>
+    <p>For the comparison above, the three settings use the same mass, duration and expansion. The bound tolerates different masses for each subgroup multiplet within the window. Larger mass splittings or a different detector response can alter the conclusion. Neither test identifies a unified force.</p>
   </div>
 </dialog>
 <dialog id="about" aria-labelledby="aboutTitle">
@@ -345,7 +361,7 @@ th:first-child{text-align:left}
     <p>Switch from X to X′. The third and fifth entries exchange places. The two predictions now agree at every mode because the charge counts match. Switch back and set A to zero to see what the changing geometry does on its own. Set d to zero as well to check stationarity.</p>
     <h3>What is computed</h3>
     <p>The prescribed geometry has scale factor 1 + d tanh(η/τ). The gauge potential is A X tanh(η/τ) along the longitudinal axis and includes the coupling. The reference mass m₀ stays fixed. Momenta are outgoing kinetic comoving coordinates. Divide them by 1 + d for late physical momenta. We set ℏ = c = 1.</p>
-    <p>Each list counts 45 internal components before including the antiparticles. The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The white rectangle marks the mean over s from 0.05 to 0.15 and z from −0.10 to 0.10 with uniform weight in ds dz. The mean sums spin and internal components. It can exceed one. For the late comoving number density in the bin multiply it by m₀³ / (400π²).</p>
+    <p>Each list counts 45 internal components before including the antiparticles. The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The axes are always comoving. In <strong>Comoving</strong> mode the white rectangle spans s from 0.05 to 0.15 and z from −0.10 to 0.10. Weight is uniform in ds dz. In <strong>Physical</strong> mode the detector keeps its late physical momenta fixed as d varies. The displayed s and z edges scale by ℓ² and ℓ, with ℓ = (1 + d) / 1.2. The bins coincide at d = 0.2. The mean sums spin and internal components. It can exceed one. Multiply by m₀³ / (400π²) for density per comoving volume in the first convention or by m₀³ / (400π² × 1.2³) for density per physical volume in the second.</p>
     <p>During playback the instantaneous projections describe a basis-dependent decomposition of the evolving state. The horizontal labels still refer to the same final modes. Only <strong>Out state</strong> uses the final asymptotic projector. Intermediate values are not detector clicks.</p>
     <h3>Matter components by absolute charge</h3>
     <table><thead><tr><th scope="col">List and setting</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
@@ -354,7 +370,7 @@ th:first-child{text-align:left}
     <h3 id="checks" tabindex="-1">Numerical checks</h3>
     <p>The direct solver in this file runs locally on the CPU. It uses a fourth-order commutator-free propagator from −16τ to 16τ. The bin uses 4,096 steps and a 16 × 16 Gauss–Legendre rule. The display uses 1,024 steps and bilinear interpolation over 101 × 41 grid points. In five checks, the largest discrepancy between the interpolated out map at cell centers and the analytic result was about 0.0423. The solver integrates the bin on a separate mesh. Both summed maps use reflection symmetry in z. Playback displays the central −4τ to 4τ interval at time increments τ/8.</p>
     <p id="numbers">The reference state is available while the browser run completes.</p>
-    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, the bin histories for X, X′ and the field-off control and the selected momentum grid as CSV.</p>
+    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, the histories for X, X′ and field off in both bins and the selected momentum grid as CSV.</p>
     <p>This is a calculation in an external field. It omits interactions, backreaction and detector efficiency. Successful discrimination here does not identify an actual unified gauge force.</p>
   </div>
 </dialog>
@@ -383,9 +399,6 @@ async function calculate(experiment, status){
   const args=new Float64Array(core.memory.buffer,core.parameters(),8);
   const obs=new Float64Array(core.memory.buffer,core.result(),6+G.trace+1);
   const field=new Float64Array(cells*2*frames);
-  const bins=new Float64Array(2*frames);
-  const off=new Float64Array(frames);
-  const charges=new Float64Array(9);
   const limits=[0,0,0];
   check(weights.length===4 && weights.every(v=>v.length===9 &&
           v.reduce((a,b)=>a+b,0)===90 && v.every((n,i)=>n===v[8-i])) &&
@@ -409,24 +422,41 @@ async function calculate(experiment, status){
   }
 
   setup(G.binSteps);
-  for (let i=0; i<quad.length; i++){
-    const [r,u]=quad[i];
-    for(const [l,v] of quad){
-      for(let j=0; j<9; j++){
-        mode(.1+.05*r,.1*l,j);
-        const a=weights[0][j], b=weights[1][j];
-        charges[j]+=u*v*obs[0];
-        for(let t=0; t<frames; t++){
-          const contribution=u*v*obs[t===G.end ? 0 : 6+t];
-          bins[2*t]   += a*contribution;
-          bins[2*t+1] += b*contribution;
-          // Every component is neutral under the zero generator.
-          if(j===4) off[t]+=90*contribution;
+  function bin(scale){
+    const bins=new Float64Array(2*frames), charges=new Float64Array(9);
+    const off=new Float64Array(frames);
+    for (let i=0; i<quad.length; i++){
+      const [r,u]=quad[i];
+      for(const [l,v] of quad){
+        for(let j=0; j<9; j++){
+          mode((.1+.05*r)*scale*scale,.1*l*scale,j);
+          const a=weights[0][j], b=weights[1][j];
+          charges[j]+=u*v*obs[0];
+          for(let t=0; t<frames; t++){
+            const contribution=u*v*obs[t===G.end ? 0 : 6+t];
+            bins[2*t]   += a*contribution;
+            bins[2*t+1] += b*contribution;
+            // Every component is neutral under the zero generator.
+            if(j===4) off[t]+=90*contribution;
+          }
         }
       }
+      status(scale===1?"Integrating comoving bin":"Integrating physical bin",
+            Math.round((scale===1?0:22)+(i+1)*22/quad.length));
     }
-    status("Integrating detector bin",Math.round((i+1)*31/quad.length));
+    check(bins.every(x=>x>=0 && x<=90+1e-8),"Nonphysical detector mean");
+    for(let j=0; j<2; j++){
+      const test=charges.reduce((y,v,i)=>y+v*weights[j][i],0);
+      check(Math.abs(test-bins[2*G.end+j])<1e-10,"Component sum");
+    }
+    check(off.every(x=>x>=0 && x<=90+1e-8) && Math.abs(off[G.end]-90*charges[4])<1e-10,
+          "Field-off control");
+    return {bins,charges,off};
   }
+  const fixed=bin(1);
+  const localScale=(1+d)/1.2;
+  const physical=localScale===1?null:bin(localScale);
+  const {bins,charges,off}=fixed;
 
   // Both distributions are even in z by paired charges. Do not fold the
   // q loop itself. The map is a separate mesh, never used to obtain the bin.
@@ -454,32 +484,27 @@ async function calculate(experiment, status){
         limits[2]=Math.max(limits[2],i);
       }
     }
-    status("Evolving momentum grid",31+Math.round((iy+1)*69/G.ny));
+    status("Evolving momentum grid",44+Math.round((iy+1)*56/G.ny));
   }
-  check(count===9*(cells+16*16) && gram<1e-9 && spin<1e-9,
+  check(count===9*(cells+(physical?2:1)*16*16) && gram<1e-9 && spin<1e-9,
         "Count or normalization");
   check(limits.every(Number.isFinite) && bins.every(x=>x>=0 && x<=90+1e-8),
         "Nonphysical result");
-  for(let j=0; j<2; j++){
-    const test=charges.reduce((y,v,i)=>y+v*weights[j][i],0);
-    check(Math.abs(test-bins[2*G.end+j])<1e-10,"Component sum");
-  }
-  check(off.every(x=>x>=0 && x<=90+1e-8) && Math.abs(off[G.end]-90*charges[4])<1e-10,
-        "Field-off control");
   if(p.every((x,i)=>x===[1,1,.5,.2][i])){
     check(Math.abs(off[G.end]-.14411301)<1e-7 &&
           Math.abs(bins[2*G.end]-7.28358882)<1e-7 &&
           Math.abs(bins[2*G.end+1]-9.04140135)<1e-7,
           "Reference bin disagreement");
   }
-  return {field,bins,off,charges,limits,G,p,gram,spin,count};
+  return {field,bins,off,charges,physical,limits,G,p,gram,spin,count};
 }
 
 if(typeof WorkerGlobalScope!="undefined" && self instanceof WorkerGlobalScope){
   self.onmessage=async ev=>{
     try{
       const result=await calculate(ev.data,(step,percent)=>self.postMessage({step,percent}));
-      self.postMessage({result},[result.field.buffer,result.bins.buffer,result.off.buffer,result.charges.buffer]);
+      self.postMessage({result},[result.field.buffer,result.bins.buffer,result.off.buffer,result.charges.buffer,
+            ...(result.physical?Object.values(result.physical).map(a=>a.buffer):[])]);
     }catch(error){ self.postMessage({error:String(error)}); }
   };
 }else if(typeof module!=="undefined" && module.exports){
@@ -510,8 +535,17 @@ const num=(x,k=4,sign=false)=>{
 };
 const at=t=>t===OUT?"out":(t-CENTRE)/8;
 const cleaned=x=>x.toLocaleString("en-US");
+view.physical=false;
+function choice(local=view.physical){return (local&&view.data.physical)||view.data;}
+function setWindow(local){
+  view.physical=!!local;
+  mark("windowMode",Number(view.physical));
+  render();
+}
+for(const el of $("windowMode").children)
+  el.onclick=()=>setWindow(Number(el.dataset.v));
 const outPair=t=>{
-  const a=view.data.bins;
+  const a=choice().bins;
   return [a[2*t],a[2*t+1-view.angle]];
 };
 const diff=(c,i)=>view.layer?(view.layer===1?c:i):i-c;
@@ -611,7 +645,8 @@ function map(){
   }
   label(g,X(0),H-(small?6:9),"Longitudinal   z  =  p∥ / m₀",alpha);
   g.lineWidth=.8;g.strokeStyle="#d6eee74d";g.strokeRect(left,top,w,h);
-  const cx=X(-.1),cy=Y(.15),dx=X(.1)-cx,dy=Y(.05)-cy;
+  const l=view.physical?(1+view.data.p[3])/1.2:1;
+  const cx=X(-.1*l),cy=Y(.15*l*l),dx=X(.1*l)-cx,dy=Y(.05*l*l)-cy;
   g.lineWidth=3.5;g.strokeStyle="#0c1a27c9";g.strokeRect(cx,cy,dx,dy);
   g.lineWidth=1.6;g.strokeStyle="white";g.strokeRect(cx,cy,dx,dy);
   $("plane").setAttribute("aria-label",labels[view.layer]+" occupation. Longitudinal momentum varies from −5 to 5. Transverse momentum squared varies from 0 to 2.");
@@ -643,7 +678,7 @@ function profile(){
   const {g,W,H}=cn,small=W<500;
   const left=small?33:42,right=W-15,bottom=H-(small?37:36),top=12;
   const ticks=4,w=right-left,h=bottom-top;
-  const height=Math.max(...view.data.bins);
+  const height=Math.max(...view.data.bins,...choice(true).bins);
   const step=height<1e-7 ? .25:height/4;
   const base=10**Math.floor(Math.log10(step));
   const unit=[1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*base>=step)*base;
@@ -690,6 +725,8 @@ function profile(){
 function render(){
   const out=view.frame===OUT;
   const [c,i]=outPair(view.frame);
+  const mode=view.physical?"physical":"comoving";
+  $("seriesLabel").textContent="Fixed "+mode+" bin · Instantaneous energy basis";
   $("kind").textContent=(out?"Outgoing":"Instantaneous")+" occupation  ·  "+(view.angle?"X′":"X");
   $("resultTitle").textContent=out?"Outgoing bin mean":"Instantaneous bin mean";
   $("outC").textContent=num(c);$("outI").textContent=num(i);$("diff").textContent=num(i-c,4,true);
@@ -823,22 +860,26 @@ for(const el of controls)el.oninput=update;
 $("sliders").onsubmit=e=>{e.preventDefault();start(params());};
 $("restore").onclick=()=>{
   controls.forEach((el,i)=>el.value=home[i]);
+  view.physical=false;mark("windowMode",0);
   select("layer",0);select("direction",0);to(OUT);
   if(view.runtime||view.data.preview||!same(home,view.data.p))start(home);
   else update();
 };
 $("download").onclick=()=>{
   const d=view.data;
-  const head=["m","A","tau","d","row","generator","eta_over_tau","z","s","C","I","I_minus_C"].join(",");
+  const head=["m","A","tau","d","row","generator","eta_over_tau","z","s","C","I","I_minus_C","coordinates"].join(",");
   const table=[head];
-  function add(type,t,z,s,angle,c,i){
+  function add(type,t,z,s,angle,c,i,coord="comoving"){
     const j=angle===1?c:i;
-    table.push([...d.p,type,angle===1?"Xprime":"X",at(t),z,s,c,j,j-c].join(","));
+    table.push([...d.p,type,angle===1?"Xprime":"X",at(t),z,s,c,j,j-c,coord].join(","));
   }
-  for(let angle=0;angle<=1;angle++)
-    for(let t=0;t<=OUT;t++)add("bin",t,"","",angle,d.bins[t*2],d.bins[t*2+1]);
-  for(let t=0;t<=OUT;t++)
-    table.push([d.p[0],0,d.p[2],d.p[3],"bin","off",at(t),"","",d.off[t],d.off[t],0].join(","));
+  for(const local of [false,true]){
+    const r=choice(local),coord=local?"physical":"comoving";
+    for(let angle=0;angle<=1;angle++)
+      for(let t=0;t<=OUT;t++)add("bin",t,"","",angle,r.bins[t*2],r.bins[t*2+1],coord);
+    for(let t=0;t<=OUT;t++)
+      table.push([d.p[0],0,d.p[2],d.p[3],"bin","off",at(t),"","",r.off[t],r.off[t],0,coord].join(","));
+  }
   for(let i=0;i<d.G.ny;i++)for(let j=1-d.G.nx;j<d.G.nx;j++){
     add("grid",view.frame,(j*d.G.dz).toFixed(1),(i*d.G.ds).toFixed(2),view.angle,
         ...pairAt(Math.abs(j),i));
@@ -872,15 +913,18 @@ function calibrated(p){
 function showMargin(change){
   view.change=change;
   mark("errors",change);
-  const f=change*.02, t=view.data, c=t.bins[2*OUT], i=t.bins[2*OUT+1];
+  const f=change*.02, t=choice(), c=t.bins[2*OUT], i=t.bins[2*OUT+1];
   const c1=c*(1+f),i1=i*(1+f),s=c*(1-f),z=t.off[OUT]*(1-f);
-  const ceiling=(51/49)*(1.073*s+.111*z);
+  const beta=view.physical ? .125 : .111;
+  $("coef").textContent=beta.toFixed(3);
+  $("frameUsed").textContent=view.physical?"Fixed physical bin":"Fixed comoving bin";
+  const ceiling=(51/49)*(1.073*s+beta*z);
   for(const [id,value] of Object.entries({c1,i1,c2:s,i2:s,c0:z,i0:z,mc:c1-ceiling,mi:i1-ceiling}))
     $(id).textContent=num(value,5,id[0]==="m");
   $("err1").textContent=num(100*f,0,true)+"%";
   $("err2").textContent=$("err0").textContent=num(-100*f,0,true)+"%";
-  $("decision").textContent=calibrated(t.p)?
-    "Within calibration. I violates the bound and C satisfies it. The margin for I stays above 0.023 even with independent changes between shots in the stated ranges.":
+  $("decision").textContent=calibrated(view.data.p)?
+    "Within calibration. I violates the bound and C satisfies it. The margin for I stays above "+(view.physical?"0.009":"0.023")+" per unit gain even with independent changes between shots in the stated ranges.":
     "Outside calibration. These figures illustrate the formula only. No exclusion follows.";
 }
 for(const el of $("testChoice").children)el.onclick=()=>choose(Number(el.dataset.v));
@@ -888,7 +932,7 @@ for(const el of $("errors").children)el.onclick=()=>showMargin(Number(el.dataset
 function updatePair(){
   showMargin(view.change);
   const data=view.data,p=data.p;
-  const c=data.bins[OUT*2],i=data.bins[OUT*2+1];
+  const c=choice().bins[OUT*2],i=choice().bins[OUT*2+1];
   const ok=c>1e-9;
   for(const [j,v] of Object.entries({cx:c,cs:c,ix:i,is:c}))$(j).textContent=num(v,5);
   $("cr").textContent=ok?"1.00000":"—";
@@ -899,7 +943,7 @@ function updatePair(){
       $(j).textContent=num(v,5);
   }
   const [m,A,tau,d]=pstrings(p);
-  $("pairParams").textContent="Displayed m/m₀ = "+m+", A/m₀ = "+A+", τm₀ = "+tau+" and d = "+d+".";
+  $("pairParams").textContent=(view.physical?"Fixed physical bin. ":"Fixed comoving bin. ")+"Displayed m/m₀ = "+m+", A/m₀ = "+A+", τm₀ = "+tau+" and d = "+d+".";
   const certified=calibrated(p);
   $("scope").textContent=!ok?"The denominator is numerically negligible. A ratio is not reported.":
     certified?"These settings are inside the checked region. Only I exceeds 10/9 in this two-list test.":

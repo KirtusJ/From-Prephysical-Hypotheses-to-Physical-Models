@@ -39,7 +39,11 @@
       <div id="tip" hidden></div>
     </div>
     <div class="under">
-      <div class="sublegend"><i></i>Detector bin</div>
+      <div class="sublegend"><div><i></i>Fixed bin</div>
+        <div class="switch" role="group" id="windowMode" aria-label="Detector momentum coordinates held fixed">
+          <button data-v="0" aria-pressed="true">Comoving</button>
+          <button data-v="1" aria-pressed="false">Physical</button>
+        </div></div>
       <div class="ramp"><span id="lowLabel"></span><div id="scale"></div><span id="highLabel"></span></div>
     </div>
 
@@ -108,7 +112,7 @@
       <button data-v="1" aria-pressed="false">Two readings</button>
     </div>
     <section id="three">
-      <p><strong>Outgoing means</strong> with unit gain. Select the errors that most reduce or increase the margin against complete lists.</p>
+      <p><strong id="frameUsed">Fixed comoving bin</strong> · Outgoing means at unit gain. Select the errors that most reduce or increase the margin against complete lists.</p>
       <div class="switch" role="group" id="errors" aria-label="Multiplicative errors on X, X prime and field off">
         <button data-v="-1" aria-pressed="false">Minimize</button>
         <button data-v="0" aria-pressed="true">No error</button>
@@ -123,7 +127,7 @@
           <tr class="verdict"><th scope="row" colspan="2">Margin</th><td id="mc"></td><td id="mi"></td></tr>
         </tbody>
       </table>
-      <p class="caption">Margin = X − (51/49) × (1.073 × X′ + 0.111 × field off). The coefficients already allow 2% error on each reading.</p>
+      <p class="caption">Margin = X − (51/49) × (1.073 × X′ + <span id="coef">0.111</span> × field off). The coefficients already allow 2% error on each reading.</p>
       <p class="assessment" id="decision" role="status"></p>
       <p>A positive margin excludes all finite lists of complete multiplets under the assumptions below. A nonpositive value gives no conclusion. A common positive gain preserves the sign. A different gain in each exposure beyond the error allowance can invalidate the test.</p>
     </section>
@@ -143,12 +147,12 @@
       <p class="caption">These endpoints use the same displayed pulse parameters in both shots. They are rounded predictions.</p>
     </div>
     <p id="scope"></p>
-      <p>The critical error for this pair under the specified variations is about 2.364%. Other lists can have identical readings, even at zero error.</p>
+      <p>For a fixed comoving bin the critical error for this pair is about 2.364%. Other lists can have identical readings, even at zero error.</p>
     </section>
     <h3>Calibration</h3>
     <p id="pairParams" class="caption"></p>
     <p>The proof uses the same uniform bin, a fixed matter list and a common positive gain. Allow m in 0.995–1.005, τ in 0.495–0.505 and d in 0.195–0.205. In the two pulses A lies in 0.99–1.01. The control has A = 0. Parameters can drift within these ranges.</p>
-    <p>For the comparison above, the three settings use the same mass, duration and expansion. In the three-reading test, a competing complete list can even use different masses for different complete multiplets in this window. Splitting the mass inside a multiplet or changing the detector can alter the conclusion. Neither test identifies a unified force.</p>
+    <p>For the comparison above, the three settings use the same mass, duration and expansion. The bound tolerates different masses for each subgroup multiplet within the window. Larger mass splittings or a different detector response can alter the conclusion. Neither test identifies a unified force.</p>
   </div>
 </dialog>
 <dialog id="about" aria-labelledby="aboutTitle">
@@ -159,7 +163,7 @@
     <p>Switch from X to X′. The third and fifth entries exchange places. The two predictions now agree at every mode because the charge counts match. Switch back and set A to zero to see what the changing geometry does on its own. Set d to zero as well to check stationarity.</p>
     <h3>What is computed</h3>
     <p>The prescribed geometry has scale factor 1 + d tanh(η/τ). The gauge potential is A X tanh(η/τ) along the longitudinal axis and includes the coupling. The reference mass m₀ stays fixed. Momenta are outgoing kinetic comoving coordinates. Divide them by 1 + d for late physical momenta. We set ℏ = c = 1.</p>
-    <p>Each list counts 45 internal components before including the antiparticles. The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The white rectangle marks the mean over s from 0.05 to 0.15 and z from −0.10 to 0.10 with uniform weight in ds dz. The mean sums spin and internal components. It can exceed one. For the late comoving number density in the bin multiply it by m₀³ / (400π²).</p>
+    <p>Each list counts 45 internal components before including the antiparticles. The solver evolves both negative-energy spinors from the in vacuum and projects onto positive out energies. In the out state, the map uses z = p∥ / m₀ and s = p⊥² / m₀². The axes are always comoving. In <strong>Comoving</strong> mode the white rectangle spans s from 0.05 to 0.15 and z from −0.10 to 0.10. Weight is uniform in ds dz. In <strong>Physical</strong> mode the detector keeps its late physical momenta fixed as d varies. The displayed s and z edges scale by ℓ² and ℓ, with ℓ = (1 + d) / 1.2. The bins coincide at d = 0.2. The mean sums spin and internal components. It can exceed one. Multiply by m₀³ / (400π²) for density per comoving volume in the first convention or by m₀³ / (400π² × 1.2³) for density per physical volume in the second.</p>
     <p>During playback the instantaneous projections describe a basis-dependent decomposition of the evolving state. The horizontal labels still refer to the same final modes. Only <strong>Out state</strong> uses the final asymptotic projector. Intermediate values are not detector clicks.</p>
     <h3>Matter components by absolute charge</h3>
     <table><thead><tr><th scope="col">List and setting</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
@@ -168,7 +172,7 @@
     <h3 id="checks" tabindex="-1">Numerical checks</h3>
     <p>The direct solver in this file runs locally on the CPU. It uses a fourth-order commutator-free propagator from −16τ to 16τ. The bin uses 4,096 steps and a 16 × 16 Gauss–Legendre rule. The display uses 1,024 steps and bilinear interpolation over 101 × 41 grid points. In five checks, the largest discrepancy between the interpolated out map at cell centers and the analytic result was about 0.0423. The solver integrates the bin on a separate mesh. Both summed maps use reflection symmetry in z. Playback displays the central −4τ to 4τ interval at time increments τ/8.</p>
     <p id="numbers">The reference state is available while the browser run completes.</p>
-    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, the bin histories for X, X′ and the field-off control and the selected momentum grid as CSV.</p>
+    <p>The file contains the compiled C solver and a computed reference snapshot. No remote service is needed. Save the current settings, the histories for X, X′ and field off in both bins and the selected momentum grid as CSV.</p>
     <p>This is a calculation in an external field. It omits interactions, backreaction and detector efficiency. Successful discrimination here does not identify an actual unified gauge force.</p>
   </div>
 </dialog>
