@@ -88,7 +88,7 @@ def direction():
         M=max(R0)
         A=s.zeros(2).row_join(D).col_join(D.T.row_join(R))
         B=-D.T.inv()*R*D.inv()
-        check(A==A.T and (A.inv()[:2,:2]-B).applyfunc(s.simplify)==s.zeros(2),"inverse")
+        check(A==A.T and (A.inv()[:2,:2]-B).applyfunc(s.expand)==s.zeros(2),"inverse")
         W=s.zeros(4)
         for j,a in enumerate(vals):
             k,= [i for i in range(2) if a*a-R0[i]*a==d[i]**2]
@@ -98,13 +98,31 @@ def direction():
             W[:,j]=s.diag(U.conjugate(),V)*w*(I if a<0 else 1)/s.sqrt(d[k]**2+a*a)
         sigma=s.diag(*map(abs,vals))
         check((W.H*W).applyfunc(s.simplify)==s.eye(4),"orthogonal")
-        check((W.T*A*W).applyfunc(s.simplify)==sigma,"Takagi")
+        check((W.T*A*W).applyfunc(s.expand)==sigma,"Takagi")
         b=(e.T*W[:2,:]).applyfunc(s.simplify)
         z=[s.simplify(b[j]**2/sigma[j,j]) for j in range(4)]
         c=(e.T*B*e)[0].simplify()
         check(sum(z)==c==-(v.T*R*v)[0].simplify()/16,"contraction")
         check(abs(c)<=s.Rational(M,16) and abs(sum(z[2:]))<=s.Rational(1,2),"tail")
         check(sum(abs(x)**2 for x in b)==1 and abs(b[0])**2==L2,"overlap")
+        # D has active rows. Test the transpose in the congruence and
+        # the conjugation in the doublet eigenvector separately.
+        L=s.Matrix([[5,12*I],[12,-5*I]])/13
+        check(L.H*L==s.eye(2),"doublet basis")
+        Y=D.T
+        vt=e.conjugate()
+        check((Y.H*Y*vt-16*vt).applyfunc(s.expand)==s.zeros(2,1),"top direction")
+        J=s.diag(L,s.eye(2))
+        Ap=J.T*A*J
+        Wp=J.H*W
+        Dp=L.T*D
+        ep=L.T*e
+        check(Ap[:2,2:]==Dp and (Dp*v-4*ep).applyfunc(s.expand)==s.zeros(2,1),
+              "doublet transpose")
+        check((Wp.T*Ap*Wp-sigma).applyfunc(s.expand)==s.zeros(4),"rotated Takagi")
+        check((ep.T*Wp[:2,:]-b).applyfunc(s.expand)==s.zeros(1,4),"invariant contraction")
+        check((ep.conjugate()-L.H*vt).applyfunc(s.expand)==s.zeros(2,1),
+              "mixing row")
         floor=L2/(s.Rational(M,16)+(1-L2)/2)
         check(floor==[0,s.Rational(256,263)][int(M==15)] and floor<=sigma[0,0],"floor")
         print("Projected mass floor",floor,"actual",sigma[0,0])

@@ -1,6 +1,6 @@
 # Marked line charges and an integral circle flux
 
-Research ledger, 17 December 2026 UTC. Gemini 4 Neon via the PCP-OS guest route proposed the question, withdrew two physical interpretations and derived the corrected orbit formula. The parent route supplied a critique of the magnetic symmetry and checked the qualifications on a change of topological coupling. OpenAI Codex supplied the four-charge objection, suggested testing the kernel in the circle, checked sources and proofs, implemented the guest programs and reproduced their tables on the host. [Common verification instructions](../README.md). This is an account of mathematical work in progress, without a physical identification or priority claim.
+Research note, 17 December 2026 UTC. Gemini 4 Neon via the PCP-OS guest route proposed the question, withdrew two physical interpretations and derived the corrected orbit formula. The parent route supplied a critique of the magnetic symmetry and checked the qualifications on a change of topological coupling. OpenAI Codex supplied the four-charge objection, suggested testing the kernel in the circle, checked sources and proofs, implemented the guest programs and reproduced their tables on the host. [Common verification instructions](../README.md). This is an account of mathematical work in progress, without a physical identification or priority claim.
 
 ## Finite calculation
 
@@ -25,9 +25,9 @@ $$
 
 Pair two dyons by $[(c-be)k'-(c'-be')k]/p$ modulo one. The pure integral circle flux is in the radical and must occur in every maximal mutually local group. Factoring by it and $W$ gives the finite symplectic plane of order $p^2$. Exact Wilson intersection rules out a nonzero purely electric element in this plane. Projection to the magnetic coordinate $k\bmod p$ is injective on the reduced group. A maximal isotropic group has order $p$, hence the projection is onto and the group is a graph
 
-$
+$$
  c-be=ak\bmod p,\qquad a\in\mathbb Z_p .
-$
+$$
 
 The conclusion also follows if maximality is required only among groups with the specified electric intersection. For an image $d\mathbb Z_p$, with $d\mid p$, the electric component of a lift of $d$ must be divisible by $d$ in $\mathbb Z_p$, since multiplying the lift by $p/d$ kills it. Choosing a quotient gives a graph on the full magnetic group that extends the lift.
 
@@ -49,7 +49,7 @@ For $p=kr,b=k$, compare [Bergman et al., Eqs. (2.1)–(2.4)](https://arxiv.org/p
 
 ## Scope and withdrawn claims
 
-The Standard Model has two nonabelian factors. Its center bookkeeping can use six residues, but identifying its gauge algebra with that of SU(6) would be incorrect. See [Tong](https://arxiv.org/abs/1705.01853) and the earlier [embedding calculation](../../reviews/U16/report.md). The initial claim of twelve physically separate theta vacua is withdrawn. The quotient with faithful projection to the circle has an infinite cyclic fundamental group, with a continuous magnetic one-form symmetry in the absence of dynamical magnetic charges. A finite grading alone cannot supply another independent finite order. The claim that the observed multiplets allow a common spin-charge element in this gauge group is also withdrawn. The right-handed charged lepton transforms as the determinant of the lepton doublet. Minus the identity on the latter acts as plus one on the former. Adding other symmetry factors changes the question.
+The Standard Model has two nonabelian factors. Its center bookkeeping can use six residues, but identifying its gauge algebra with that of SU(6) would be incorrect. See [Tong](https://arxiv.org/abs/1705.01853) and the earlier [embedding calculation](../../reviews/U16/report.md). The initial claim of twelve physically separate theta vacua is withdrawn. The quotient with faithful projection to the circle has an infinite cyclic fundamental group, with a continuous magnetic one-form symmetry in the absence of dynamical magnetic charges. A finite grading alone cannot supply another independent finite order. The claim that the observed multiplets allow a common spin-charge element in this gauge group is also withdrawn. The right-handed charged lepton transforms as the determinant of the lepton doublet, and its left-handed conjugate transforms by the inverse determinant. An element acting as minus the identity on the doublet has determinant one and hence acts as plus one on both singlets. Adding other symmetry factors changes the question.
 
 ## Native checks
 

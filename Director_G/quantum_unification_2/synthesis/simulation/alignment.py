@@ -151,6 +151,22 @@ def cube():
     print("Alternative absolute weight shifts",sorted(vals.items()))
 
 
+def crossing():
+    # A collision across strings in Sym^n(5) at an arbitrarily small
+    # traceless diagonal perturbation. Pair original positions 1 and 4.
+    X=(1,1,1,-3,0)
+    for n in (2,5,19,10001,10**8):
+        diff=(n,1-n,0,0,-1)
+        t=Q(1,2*n-1)
+        slope=(-t,t,0,0,0)
+        pair=lambda x:sum(a*b for a,b in zip(diff,x,strict=True))
+        check(sum(diff)==sum(slope)==0 and pair(X)==1 and diff[4],"labels")
+        check(pair(slope)==-1 and 4-2*t>0,"crossing")
+        if n>=10001:
+            check(t<=Q(1,20000),"crossing size")
+    print("Cross-string collision passed")
+
+
 def joint():
     check(8*(1+Q(22,7)**2/(3*Q(398,100)**2))<10,"strings")
     check(16*Q(202,100)/2<17,"neutral allowance")
@@ -194,5 +210,6 @@ if __name__=="__main__":
     tail()
     patterns()
     cube()
+    crossing()
     joint()
     print("Direction and joint perturbation bounds passed")

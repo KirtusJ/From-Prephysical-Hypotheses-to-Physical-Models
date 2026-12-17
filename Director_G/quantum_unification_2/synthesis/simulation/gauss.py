@@ -151,7 +151,7 @@ def expansion(ph,maximum,n=16):
         v=[mean(ph,par(maximum,d),q,True) for q in range(5)]
         q1.append(v[1].lower())
         cap.append(v[1].upper())
-        weighted.append(dot(I2 if maximum else I1,v).upper())
+        weighted.extend(dot(row,v).upper() for row in (I1,I2))
     check(min(q1)>over(5,10**4),"unit d sign")
     check((max(cap)<over(5,1000) if ph else min(q1)>over(15,1000)),
           "bin migration")
@@ -191,7 +191,7 @@ def all_large(ph, a, n=32):
     return floor-corr
 
 
-def contrast(ph):
+def contrast(ph, *, include_table=False):
     # First derivatives in m,A,tau and the neutral d derivative are
     # handled by the elementary inequalities in the proof.
     h,l=over(205,1000),over(195,1000)
@@ -203,6 +203,12 @@ def contrast(ph):
     hi=mean(ph,highpar,None)
     L=dot(I1,[mean(ph,lowpar,q) for q in range(5)])
     U=dot(I2,[mean(ph,highpar,q) for q in range(5)])
+    cmin=dot(I2,[mean(ph,lowpar,q) for q in range(5)])
+    bstar=((L*cmin).sqrt()-U)/((L*cmin).sqrt()+U)
+    if not ph:
+        check(abs(cmin-over(706421186025,10**11))<over(1,10**11),"pair minimum")
+        check(abs(bstar-over(2363882909,10**11))<over(1,10**11),"pair tolerance")
+    print("Cmin bstar",cmin.str(15),bstar.str(15))
     V=90*h0
     check(0<l0<li and 1<U/V<li/l0,"cone")
     alpha=(hi-h0)/(li-l0)
@@ -221,12 +227,21 @@ def contrast(ph):
     check(over(bound,10**8)<crit<over(bound+2,10**8),"critical error")
     check((crit>over(222063611 if ph else 227794702,10**10) and
            crit<over(222063613 if ph else 227794705,10**10)),"critical digits")
+    # Outward tolerance attached to each decimal in the manuscript.
+    centers=(147079097,174050067,9282652816,9891596543,12109472439,12900348251,876901542856,750707963793,15664506011,106385886334,11951845140)
+    if ph:
+        centers=(146208607,175074439,9289962680,9883971675,12104176427,12905912680,876295324651,751160896776,15756699533,106463225461,13279683550)
+    table=(l0,h0,l1,h1,li,hi,L,U,V,alpha,beta)
+    for x,c in zip(table,centers,strict=True):
+        check(abs(x-over(c,10**11))<over(1,10**11),"printed extrema")
     print("l0,h0,linf,hinf,l1,h1")
     for x in (l0,h0,li,hi,l1,h1):
         print(x.str(14))
     print("L,U,V,slopes,clearance,margin,relative error")
     for x in (L,U,V,alpha,beta,unit,margin,crit):
         print(x.str(14))
+    if include_table:
+        return table
     return a
 
 
@@ -245,7 +260,7 @@ def derivative_checks():
     check(xm0>over(70,100) and ym>over(113,100),"neutral mass")
     check(1/(kmin*mlo*dlo).tanh()<over(35,10),"neutral coth")
     check(dhi+(bmax-xm0)/2<over(46,100),"neutral v rate")
-    check(mhi*mhi*amin>p/bmin and p+(mhi*amax)**2<1,"neutral d")
+    check(mlo*mlo*amin>p/bmin and p+(mhi*amax)**2<1,"neutral d")
     ylo,yhi=over(1205,1000),over(1280,1000)
     check(plo+(mlo*bmin)**2>ylo**2 and p+(mhi*bmax)**2<yhi**2,"y")
     lo,zh=over(99,100),over(101,1000)
