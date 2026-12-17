@@ -1,0 +1,97 @@
+
+\section{Field calibration and stability}\label{sec:changes}
+
+We now relax two assumptions of~\thref{th:primary}. Each of the two driven settings may have a fixed traceless diagonal error $D_j$ with $\max_i|(D_j)_{ii}|\le\delta_X$. Write $q'=\mu(X_j+D_j)$. In the longitudinal term of~\eqref{eq:hamiltonian} replace $z+qg(\eta)$ by $z+q'[g(\eta)+v(\eta)]$, where
+\begin{equation}\label{eq:shape}
+ g(\eta)=A[1-\tanh(\eta/\tau)],\qquad
+ \int_{\RR}\frac{|v(\eta)|}{g(\eta)}\,\dd\eta\le s_0 .
+\end{equation}
+Here $g$ denotes the remaining change in longitudinal momentum per unit charge. The real measurable error $v$ tends to zero at both ends. It changes the shape of the spatial connection and leaves its asymptotic values fixed for a given $q'$. Both errors may differ between exposures. Keep the expansion unchanged in form, the off setting off and the momentum origin calibrated to the actual outgoing kinetic momentum.
+
+\begin{theorem}[Joint field tolerance]\label{th:joint}
+Retain the other assumptions of~\thref{th:primary}. For $0\le\delta_X\le10^{-4}$ set
+\begin{equation}\label{eq:tolerance}
+ \nu=3\delta_X+(8/3+17\delta_X)s_0,\qquad
+ \nu<0.092,\qquad
+ j_*\ge\frac{(1+\alpha)\nu}{0.092-\nu}.
+\end{equation}
+Replace $\alpha$ in~\eqref{eq:contrast} by $\alpha'=\alpha+j_*$. The resulting excess is nonpositive for every complete list. For $\inco$ a lower bound on the normalized excess is~\eqref{eq:excess} with $e=0.02$, $\alpha'$ in place of $\alpha$, and
+\begin{equation}\label{eq:disp}
+ L\mapsto L-E,\quad U\mapsto U+E,\qquad
+ E=27.6\,\delta_X+240s_0 .
+\end{equation}
+\end{theorem}
+
+For example, if $\delta_X=0.00005$ and $s_0=0.00002$, we may use $j_*=0.0047$. The lower bounds are then greater than $0.044$ and $0.024$ respectively. For direction error alone at $\delta_X=0.0001$, $j_*=0.007$ gives guarantees above $0.033$ and $0.013$. These are sufficient allowances. The optimization in~\thref{th:optimal} was for the exact directions and pulse family only.
+
+\subsection{Uniform control of pulse errors}\label{sec:pulseerror}
+The elementary perturbation estimate for a charge $q$ grows as $|q|\int|v|$. This leaves open whether any fixed allowance works for arbitrarily large representations. We use the small commutator of the perturbation with the evolving occupied subspace at early times. For other bounds on nonadiabatic transitions see \cite{Hatomura}.
+
+\begin{lemma}\label{lem:shape}
+At any bin momentum and any real charge $q$, a pulse change as in~\eqref{eq:shape} changes the vacuum occupation averaged over spin by at most
+\begin{equation}\label{eq:pulsebound}
+ \int_{\RR}|v(\eta)|\min\left(|q|,\frac{8}{3g(\eta)}\right)\,\dd\eta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $q\ne0$ use $r_0=|q|g$, $J=\operatorname{sgn}(q)\alpha_\parallel$ and $w=r_0+\operatorname{sgn}(q)z$. In the unperturbed Hamiltonian $wJ+B$ the two perpendicular Clifford coefficients of $B$ are $\sqrt s,ma(\eta)$, with combined length less than $1.28$ throughout. Write $P$ for the instantaneous negative projection and $\rho$ for the transported filled negative projection. Their difference tends to zero in the past. The Hamiltonian tails relative to the two limiting Hamiltonians are integrable for each fixed charge, including after the change. Thus interaction-picture limits exist by the unitary integral equation.
+
+If $r_0\ge8/3$ now, then $w>0$ throughout the past of this time. Write $V=B/w$ in coefficient coordinates. Since $B$ is affine in $w$, $V$ traverses a line segment. Its two components are nonnegative and nondecreasing. Thus its path length so far is at most $|V|$. Normalizing $(1,V)$ has differential norm at most one and the Clifford map preserves the norm. It follows that, for $P_J=(I-J)/2$,
+\[
+ \|P-P_J\|\le |V|/2,\qquad
+ \|\rho-P\|\le\int_{-\infty}^{\eta}\|P'(\xi)\|\,\dd\xi\le |V|/2 .
+\]
+For the second bound conjugate $P$ into the interaction picture of the unperturbed evolution and use $[P,\calH]=0$. Hence
+\[
+ r_0\|[J,\rho]\|\le2r_0\|\rho-P_J\|
+ \le 2.56\,r_0/(r_0-0.101)\le8/3 .
+\]
+For every $r_0$ the block form relative to $\rho$ gives $\|[J,\rho]\|\le1$. The difference of the two transported projections evolves by the perturbed commutator equation with source $-\ii qv[\alpha_\parallel,\rho]$. Integrating after unitary conjugation gives~\eqref{eq:pulsebound}. Compressing to the two-dimensional positive out band and dividing the trace by two cannot increase the bound. At $q=0$ the perturbation vanishes.
+\end{proof}
+
+A change of shape can split the two spin responses. The spin average still suffices. The two off-diagonal blocks of a unitary between equal band dimensions have equal squared Hilbert--Schmidt norm, by taking traces in the row and column identities. Thus the produced antiparticle count at the opposite momentum equals the particle count. In the symmetric bin one may count the particles and use the error bound twice per Dirac component. This assigns the same absolute allowance to both entries of the nominal conjugate pair.
+
+\subsection{Direction errors without a dimension cutoff}
+Consider a single irreducible constituent of the total $\SU(5)$ lift, counting conjugates as in~\eqref{eq:lift}. Let $N$ count its nominally nonzero charges. The multiplicity at zero is potentially troublesome because even a small change of direction can activate a neutral component. Two facts from~\appref{app:strings} control this effect.
+\begin{enumerate}
+\item For a highest weight written as a partition with first and last entries $n,0$, the weights split into $R$ strings of nominal spacing four with $nR\le4N$. At most one nominal zero lies on each string. Every charge displacement is at most $2n\delta_X$.
+\item The unperturbed bin average, extended to real charge, has $|B'_q|\le0.30/(1+q^2)$ throughout the calibration box.
+\end{enumerate}
+Along linear interpolation the charges in each string still have spacing $h\ge4-2\delta_X>3.98$. The sum of $1/(1+q^2)$ along that string is at most $5/4$, uniformly in the offset. Indeed, extend to the full lattice. The Fourier coefficients of the periodized kernel are $(\pi/h)\exp(-2\pi |k|/h)$ by the residue formula. They are nonnegative and summable, so the maximum occurs at zero offset, where the sum is bounded by $1+\pi^2/(3h^2)<5/4$.
+
+Integrating the derivative for each copy and summing absolute changes now costs at most $R(2n\delta_X)(0.30)(5/4)\le3\delta_X N$. Masses here can vary across copies. In the interpolation assign the mass of the same physical copy at both ends. Only the weight multiset is reorganized by the lift. Crossings between different strings do not enter the estimate, since the copies are followed individually. For instance, in $\operatorname{Sym}^n(\CC^5)$ the weights with exponent vectors $(n,0,0,0,0)$ and $(0,n-1,0,0,1)$ have $X_1$ charges $n,n-1$. They coincide in charge after the traceless shift $(-1,1,0,0,0)/(2n-1)$. They belong to different strings since their difference is not parallel to $e_1-e_4$. Thus arbitrarily small shifts can give a crossing.
+
+Apply~\lemref{lem:shape} at the shifted charges. On the $N$ originally charged entries this costs at most $(8/3)s_0 N$. On nominal zeros it costs at most $2.02(2n\delta_X)s_0 R\le17\delta_X s_0 N$ since $g\le2.02$. A trivial constituent contributes no error.
+
+\begin{proof}[Completion of the proof of~\thref{th:joint}]
+Sum over constituents and use $N$ for the total nonzero count, equal in the two nominal settings by Weyl symmetry. Let $\widetilde Y_i$ be the changed vacuum means. Then $|\widetilde Y_i-Y_i|\le\nu N$ for $i=1,2$, with $\widetilde Y_0=Y_0$. Since $l_1>0.092$ and the mean increases in $|q|$ above one, $Y_2\ge0.092 N$. Thus
+\[
+ \widetilde Y_1-\alpha'\widetilde Y_2-\beta Y_0
+ \le \big[(1+\alpha')\nu-0.092 j_*\big]N\le0 .
+\]
+The same gain calculation as before gives the reported inequality.
+
+For $\inco$ the sum of absolute shifts over the 90 weights is at most $92\delta_X$. Indeed, maximize this convex sum over the traceless unit cube. Four entries at a vertex must be saturated, forcing the fifth to vanish. Up to block permutations and overall sign the weak pair is $(1,1)$, $(1,-1)$ or $(1,0)$. Substitution in~\eqref{eq:incomplete}, including the dual, gives $80,80,92$ respectively. Use $0.30$ for the derivative cost per unit shift and $(8/3)s_0$ for the shape cost on each weight. This yields~\eqref{eq:disp}.
+\end{proof}
+
+\subsection{Failure under a relative coupling error}
+Let $J_c$ multiply the mean of each block of a generator by $c$ while preserving within-block differences. Thus, for example, the third component at $X_1$ changes from $1$ to $c$ and the last from $0$ to $-3(c-1)/2$. This models a relative change of the central coupling. Theorem~\ref{th:joint} covers $3|c-1|/2\le\delta_X$.
+
+Apply instead $J_{1.05}$ to both generators and use one complete Dirac five. Take $p_+$ in exposure 1, $p_-$ in exposure 2, and the latter with $d=0.195$ in the off exposure. Use mean errors $(0.02,-0.02,-0.02)$ in that order. Substitution of the actual charges into the unadjusted~\eqref{eq:contrast} gives $\Delta/G=0.010059$ and $0.010432$, respectively, to within $10^{-6}$. If the mass is fixed at one in all exposures, taking $c=1.10$ gives $0.015824$ and $0.016220$ with the same accuracy. Thus applying the nominal rule after such a calibration error can reject a complete list. These examples do not locate the smallest failing error.
+
+\subsection{Failure under a late change in the pulse}
+In~\eqref{eq:shape}, $1/g=(1+\exp(\lambda\eta))/(2A)$ with $\lambda=2/\tau$. The growth rate of this weight is important. For a fixed finite list the unweighted integral of $|v|$ already controls continuity. A different conclusion holds uniformly over all complete lists.
+\begin{prop}\label{pr:late}
+Fix the calibration within~\eqref{eq:box}, and take any $0\le\kappa<\lambda$. There is a sequence of complete rosters and smooth compactly supported changes to the longitudinal pulse in exposure 1 with
+\[
+ \int_{\RR}(1+\ee^{\kappa\eta})|v(\eta)|\,\dd\eta\longrightarrow0 .
+\]
+The changes tend to zero in every Schwartz seminorm. Nevertheless~\eqref{eq:contrast} rejects every roster of the sequence with zero reading error.
+\end{prop}
+Take $\operatorname{Sym}^n(\CC^5)$, $n\ge4$, write $M=n+4$, set $t_0=(12+\log M)/\lambda$ and $b_0=1/200$. For any fixed nonnegative smooth function $\phi$ supported on $[0,1]$ of unit integral set
+\begin{equation}\label{eq:bump}
+ v(\eta)=\frac{\pi}{M b_0}\phi\big((\eta-t_0)/b_0\big).
+\end{equation}
+The perturbation to the spatial connection is $-vX_1$. Although $\int v\,\dd\eta=\pi/M$, the change of the potential vanishes at both endpoints. Thus the extra electric impulse, proportional to $\int v'\,\dd\eta$, is zero. The weighted integral is $O(M^{-1+\kappa/\lambda})$. For every derivative, a polynomial time weight contributes at most a power of $\log M$ to a bound of order $1/M$. However the charge can be of order $M$, and the new pulse arrives after the nominal field has almost reached its out limit. It produces a finite rotation of the state. This is a distinct use of separated pulses from the interference calculations in \cite{Ramsey}.
+
+We show in~\appref{app:late} that the new first mean per weight exceeds $0.15$, whereas the upper bound inferred from the unaltered readings is below $0.146$. As a numerical check, at the central inputs we used $\phi$ proportional to $\exp[-0.8/(u(1-u))]$ in the open interval. At $n=4,9$ the nominal means per weight are $0.09519,0.10956$. Direct evolution resolving the late pulse in both spin sectors gives approximately $0.45337,0.47395$. The proof works at every $n\ge4$ and uses no numerical propagation.

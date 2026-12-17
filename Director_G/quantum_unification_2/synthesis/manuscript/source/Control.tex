@@ -1,141 +1,171 @@
-\section{A bound uniform in the number of multiplets}\label{sec:witness}
+\section{Optimal linear comparison of the three means}\label{sec:witness}
 
-We first prove the implication from single-component bounds to the observable inequality. This separates the representation argument from the numerical work needed for the constants.
+Fix one of the two protocols in~\eqref{eq:bin}. Let $B_q$ be the window average of~\eqref{eq:transition} for one spin state at $h=qA$. Reflection in $z$ gives $B_{-q}=B_q$. Write $l_q,h_q$ for its minimum and maximum over~\eqref{eq:box}. The limits $l_\infty,h_\infty$ exist by the uniform convergence proved below. The zero and infinite charge limits determine the test.
 
-\subsection{Matching without a dimension cutoff}
-Let $B_q$ denote the bin average of a single per-spin response~\eqref{eq:transition}, with the choice of $\ell$ held to one of the two conventions in~\eqref{eq:bin}. Write $B_q^{(a)}$ and $B_q^{(b)}$ for two arbitrary calibrations in~\eqref{eq:box}. The reversal identity $f(s,-z;m,h,\tau,d)=f(s,z;m,-h,\tau,d)$ gives $B_{-q}=B_q$.
+For a relative error allowance $0\le e<1$ write $r_e=(1+e)/(1-e)$. Consider the class of inequalities
+\begin{equation}\label{eq:tests}
+ R_1\le r_e(\alpha R_2+\beta R_0),\qquad \alpha,\beta\ge0 .
+\end{equation}
+The settings, alternative and window are fixed. We do not optimize the directions, pulse family or decision rule outside this class.
 
-\begin{lemma}[Component comparison]\label{lem:component}
-For every nonzero integer $q$, $B_q^{(a)}\le 1.073 B_q^{(b)}$. For $q=0$, $B_0^{(a)}\le(1.073+\beta) B_0^{(b)}$ with $\beta$ as in~\eqref{eq:contrast}.
+\begin{theorem}[Optimal coefficients]\label{th:optimal}
+Under the hypotheses of~\thref{th:primary}, with $|e_j|\le e$, the unique pair maximizing the minimum excess $[R_1-r_e(\alpha R_2+\beta R_0)]/G$ for $\inco$ among tests~\eqref{eq:tests} valid for all complete lists is
+\begin{equation}\label{eq:slopes}
+ \alpha_*=\frac{h_\infty-h_0}{l_\infty-l_0},\qquad
+ \beta_*=\frac{h_0}{l_0}-\alpha_* .
+\end{equation}
+\end{theorem}
+
+\subsection{The two necessary constraints}
+A singlet and a sequence of complete multiplets force, respectively,
+\begin{equation}\label{eq:faces}
+ (\alpha+\beta)l_0\ge h_0,\qquad
+ \alpha l_\infty+\beta l_0\ge h_\infty.
+\end{equation}
+For the first constraint use a singlet with the maximum neutral response in exposure 1 and the minimum in 2 and 0, and reading errors $(e,-e,-e)$. These choices are allowed simultaneously.
+
+For the second take the $n$th symmetric power of the defining representation and include its dual in the measurement convention. For $X_1$ the weights before adding the dual are indexed by the weak compositions of $n$ into five parts. Fix parts two through four. As the first part varies with the fifth chosen to give the required total, the charge increases in steps of one. Any fixed charge occurs at most $\binom{n+3}3$ times among $\binom{n+4}4$ weights. Hence the fraction of weights in any bounded charge interval tends to zero. The permutation $X_2$ gives the same multiplicities. Use the maximizing and minimizing inputs for the limiting means in exposures 1 and 2, respectively, and minimize the neutral response in exposure 0. Normalize by the number of weights. The bounded response, reflection symmetry and convergence as $|q|\to\infty$ give the second inequality with the same choice of reading errors. No high-dimensional truncation is involved.
+
+\subsection{Sufficiency and optimization}
+We give the numerical steps for the following lemma in the remainder of this section.
+
+\begin{lemma}\label{lem:component}
+Both coefficients in~\eqref{eq:slopes} are positive. For every integral charge,
+\begin{equation}\label{eq:allq}
+ h_q\le\alpha_* l_q+\beta_* l_0 .
+\end{equation}
+Put $L=\min Y_1$, $U=\max Y_2$ and $V_0=\max Y_0$ for $\inco$. Then $l_\infty>l_0>0$ and $1<U/V_0<l_\infty/l_0$.
 \end{lemma}
 
-\begin{lemma}[Separated list]\label{lem:list}
-For the matter content of $\inco$ throughout~\eqref{eq:box} the following outward bounds hold.
-\[
- \begin{array}{lrrr}
- \toprule
- &Y_1\text{ greater than}&Y_2\text{ less than}&Y_0\text{ less than}\\
- \midrule
- \text{Comoving}&8.7690&7.5071&0.1567\\
- \text{Physical}&8.7629&7.5117&0.1576\\
- \bottomrule
- \end{array}
-\]
-\end{lemma}
+\begin{proof}[Proof of Theorems~\ref{th:primary} and~\ref{th:optimal} given the lemma]
+The diagonals $X_1,X_2$ exponentiate to the identity after multiplication by $2\pi\ii$, so their weights have integral charges. If the total character lifts, Weyl symmetry gives identical charge multisets in the two exposures. Match these weights by charge after suppressing the masses, and assign a distinct weight from the control to each pair. Equation~\eqref{eq:allq} gives the comparison for each triple even if the three masses differ. Addition gives $Y_1\le\alpha_*Y_2+\beta_*Y_0$. Equation~\eqref{eq:gain} now gives~\eqref{eq:tests}.
 
-\begin{proof}[Proof of \thref{th:primary} given the two lemmas]
-The entries of $X_1$ and $X_2$ are integers summing to zero. Hence $\exp(2\pi\ii X_j)=1$ and every weight has integral charge. In any complete representation their evaluation gives the same multiset by Weyl symmetry. Suppress the mass labels and match all entries of $W$ in exposures 1 and 2 by charge. Match each pair with a distinct entry in exposure 0. No equality of masses in this matching is required.
+The extrema for $\inco$ are jointly attainable because the exposures vary independently. For any admissible coefficients the minimum normalized excess is
+\begin{equation}\label{eq:excess}
+ (1-e)L-\frac{(1+e)^2}{1-e}(\alpha U+\beta V_0).
+\end{equation}
+By the lemma $(U,V_0)$ is a strictly positive linear combination of $(1,1)$ and $(l_\infty,l_0)$. Thus $\alpha U+\beta V_0$ is uniquely minimized at equality in both constraints~\eqref{eq:faces}. Their intersection is~\eqref{eq:slopes} and we have just shown it is feasible.
 
-For each nonzero charge apply~\lemref{lem:component} to the first two terms. The control contribution is nonnegative. For each neutral charge let $u,v,w$ denote the three means in order. With $a=1.073$ we have
+Rounding each coefficient upwards preserves feasibility. For the values in~\eqref{eq:contrast}, Table~\ref{tab:corners} in~\eqref{eq:excess} gives lower bounds of $0.09505$ and $0.07548$ at $e=0.02$. The critical $e$ for a positive excess is
 \[
- u\le (a+\beta)\min(v,w)\le av+\beta w .
+ e_{\rm crit}=\frac{\sqrt L-\sqrt{\alpha U+\beta V_0}}
+                   {\sqrt L+\sqrt{\alpha U+\beta V_0}} .
 \]
-Summing proves $Y_1\le aY_2+\beta Y_0$. Passing through~\eqref{eq:gain} costs at most the ratio $(1+0.02)/(1-0.02)=51/49$.
-
-In the other direction, write $L,U,V$ for a row of~\lemref{lem:list}. Direct substitution gives
-\[
- \frac{\Delta_\beta}{G}>
- \frac{49}{50} L-\frac{51^2}{49\cdot50}(a U+\beta V).
-\]
-The right side exceeds $0.02357$ in the comoving case and $0.00991$ in the physical case.
+For the rounded pair it lies in $(0.02277946,0.02277948)$ and $(0.02220635,0.02220637)$, respectively. At equality the worst case has zero excess.
 \end{proof}
 
-In fact the upper bound requires only equality of the projected absolute-charge multisets, an integral spectrum and the component comparisons. There is no factor proportional to the number of multiplets in the error allowance. In particular one can add arbitrarily many neutral copies to the complete hypothesis without defeating its upper bound. Adding them to the specified alternative would change that hypothesis.
-
 \subsection{Comparison over all integral charges}
-For positive $q$ set $c=x-2r$, $g(v)=1-\exp(-kv)$. Factoring~\eqref{eq:transition} gives
+For $q\ge0$ set $c=x-2r$, $g(v)=1-\exp(-kv)$. Factoring~\eqref{eq:transition} gives
 \begin{equation}\label{eq:factor}
- f= f_0\,T,\qquad
- f_0=\exp[-k(y+c)]\frac{g(y-c)}{g(2y)},\qquad
+ f= f_{\rm a}\,T,\qquad
+ f_{\rm a}=\exp[-k(y+c)]\frac{g(y-c)}{g(2y)},\qquad
  T=\frac{g(2r+x-y)}{g(2x)}.
 \end{equation}
-The subscript in $f_0$ labels the retained part of the factorization. Both factors are strictly positive throughout the bin by $s>0$. We use $L=\log f$ at $q=1$ and $L=\log f_0$ at $q\ge2$. For the latter range the variation in $T$ is small. In both conventions $|z|\le0.101$, $x>3.85$, $r\ge1.98$ and $y<1.30$. Thus
-\begin{equation}\label{eq:tail}
- \frac{T^{(a)}}{T^{(b)}}\le
- \frac{1}{(1-\ee^{-6.5 k_{\min}})(1-\ee^{-7.7 k_{\min}})},\qquad k_{\min}=0.495\pi.
-\end{equation}
-Indeed, bound the two factors $g$ in the numerator of the ratio by one, and use the lower bounds on $2r+x-y$ and $2x$ for those in the denominator.
-
-A compact parameter covers the infinitely many remaining charges. Let $t=1/q$, $b=2A+tz$, $V=s+m^2(1-d)^2$, $x_t=\sqrt{b^2+t^2V}$ and $r_t=\sqrt{A^2+t^2m^2d^2}$. For $0<t\le1/2$ we have $x_t=tx$ and $r_t=tr$. Use either of the equivalent expressions
-\begin{equation}\label{eq:c}
- \begin{split}
- c&=\frac{4zA+t[s+z^2+m^2(1+d)(1-3d)]}{x_t+2r_t}\\
-  &=z+t\left(\frac{V}{x_t+b}-\frac{2m^2d^2}{r_t+A}\right).
- \end{split}
-\end{equation}
-These extend smoothly to $t=0$, where $c=z$. In particular a derivative bound for $L$ needs no subtraction of two large numbers.
-
-At each $(S,Z)$ and fixed charge the line segment joining the two input vectors stays in the box. The absolute change of $L$ is at most the maximum on that segment of
-\begin{equation}\label{eq:logdiff}
- D=0.01\big(|L_m|+2|L_A|+|L_\tau|+|L_d|\big).
-\end{equation}
-In the physical convention the derivative with respect to $d$ includes the two terms from differentiating $s=\ell^2S$ and $z=\ell Z$. These terms describe migration of the bin in comoving momenta.
-
-The interval calculation below gives $D\le 0.07022$ for the comoving bin and $D\le 0.07020$ for the physical bin. Adding the possible effect of~\eqref{eq:tail} multiplicatively gives
+Since $s>0$, the triangle inequalities are strict, $|c|<y$ and $0<T<1$. For $q\ge1$ put
 \[
- \frac{f^{(a)}}{f^{(b)}}\le
- \frac{\exp(0.07022)}{(1-\ee^{-6.5 k_{\min}})(1-\ee^{-7.7 k_{\min}})}<1.073 .
+ t=1/q,\quad w=2A+tz,\quad V=s+m^2(1-d)^2,\quad
+ x_t=\sqrt{w^2+t^2V},\quad r_t=\sqrt{A^2+t^2m^2d^2}.
 \]
-The inequality holds pointwise in reference coordinates. Averaging and using reflection for negative charges proves the charged part of~\lemref{lem:component}.
+Then $x_t=tx$, $r_t=tr$. Subtracting the leading terms analytically gives
+\begin{equation}\label{eq:c}
+ c=z+t\gamma,\qquad \gamma=\frac{V}{x_t+w}-\frac{2m^2d^2}{r_t+A}.
+\end{equation}
+Write $B=2r+x-y$, $k_- = 0.495\pi$ and $k_+=0.505\pi$. For $q\ge2$, $|z|\le0.101$ and $y<1.30$ give
+\begin{equation}\label{eq:tail}
+ 2x>B\ge 3.96/t-1.401>6.5,\qquad
+ 0<1-T\le \ee^{-kB}.
+\end{equation}
+Consequently the convergence to
+\begin{equation}\label{eq:limitf}
+ f_\infty=\frac{\ee^{-kz}-\ee^{-ky}}{2\sinh(ky)}
+\end{equation}
+is uniform on the calibration box and window. This proves the assertions about limits used in~\eqref{eq:faces}.
+
+\paragraph{Calibration extrema.}
+The corners governing both the limit and all $q\ge2$ are, in the order $(m,A,\tau,d)$,
+\begin{equation}\label{eq:extrema}
+ p_+=(0.995,1.01,0.495,0.195),\qquad
+ p_-=(1.005,0.99,0.505,0.205)
+\end{equation}
+for the maximum and minimum respectively. At $q=0,1$ interchange the two values of $d$. For the two nonproportional rows of Table~\ref{tab:charge} use~\eqref{eq:extrema} without this interchange.
+
+Here is how we obtain these assignments. The occupation decreases with $m$ and $\tau$ for each integral charge at each momentum in the bin. It increases with $h$ for $h\ge0.99$. In fact, $wmd<A\sqrt V$ in~\eqref{eq:c} for $q\ge1$, so $c$ decreases with $A$. Both factors in~\eqref{eq:factor} then increase. Thus a roster mean attains its extrema with all masses at a common endpoint, even when different multiplets can have different masses. The derivative with respect to $d$ is positive at zero charge and negative for $q\ge2$. We prove the pointwise assertions in~\appref{app:corners}.
+
+At unit charge the pointwise $d$ derivative can change sign. After taking the endpoints for $(m,A,\tau)$, the \emph{average} derivative exceeds $0.0005$ throughout the allowed $d$ interval in both windows. For either weighted row in Table~\ref{tab:charge} the corresponding derivative is below $-1$. These last signs require integration. We give the enclosures in~\secref{sec:bounds}.
+
+\paragraph{The comparison at the limiting slope.}
+A direct subtraction of independent enclosures at large $q$ would lose the sign in~\eqref{eq:allq}. The leading terms agree by~\eqref{eq:slopes}. Define
+\begin{equation}\label{eq:loss}
+ J(v)=\int_0^1\ee^{-uv}\,\dd u,\qquad
+ F=\frac{k\gamma\ee^{-kz}}{2\sinh(ky)} J(kt\gamma).
+\end{equation}
+Then $f_\infty-f_{\rm a}=tF$. Denote the normalized bin average by $\langle\cdot\rangle$. Since $f_{\rm a}\le 1$,
+\begin{equation}\label{eq:scaled}
+ \frac{\alpha_*l_q+\beta_*l_0-h_q}{t}
+ \ge\big\langle F(p_+)-\alpha_*F(p_-)\big\rangle
+       -2\alpha_*\ee^{-6.5 k_-}.
+\end{equation}
+In fact the correction from $1-T$ at $p_+$ has favorable sign. At $p_-$ use~\eqref{eq:tail} and maximize $t^{-1}\exp[-k_-(3.96/t-1.401)]$ on $(0,1/2]$ at $t=1/2$. The lower bounds on the right of~\eqref{eq:scaled}, including the subtracted term, are $0.00021$ and $0.00013$ for the comoving and physical bins. This is a bound on $q$ times the slack, which can itself approach zero.
 
 \subsection{Reproducible enclosures}\label{sec:bounds}
-We describe the finite arithmetic used for the two lemmas. A second calculation with Arb \cite{Arb} uses different derivatives and quadrature for the comoving case. The following check uses only integer operations.
 
-\paragraph{Arithmetic.}
-Store an interval as two signed integers in units of $2^{-112}$. Round the endpoints of sums, products and quotients outwards, checking the sign of the divisor. Bound the square root by integer square roots of scaled endpoints, advancing the upper one by one unit. Use 30 and 31 terms of the alternating series in
-$\pi=16\arctan(1/5)-4\arctan(1/239)$.
-For $N=2^{52}$ and $|v|<N$,
-\begin{equation}\label{eq:exp}
- (1+v/N)^N\le\exp(v)\le (1-v/N)^{-N}.
-\end{equation}
-This follows from $\log(1+w)\le w$ and uses 52 successive squarings. Derivatives enclose those of the exact functions, using the interval for the exponential as the value of its derivative.
+The numerical proof needs three integrations. The first locates the extrema in $d$ where signs are known only after integration. The second compares the limiting and finite slopes in~\eqref{eq:scaled}. The third gives the corner values in Table~\ref{tab:corners}. We describe one certificate for all three. It uses real ball arithmetic at 155-bit working precision \cite{Arb}. Bounds for the quadrature error use analytic continuation only to control Taylor coefficients.
 
-\paragraph{First derivatives.}
-Propagate the four first partials by the chain rule. In~\eqref{eq:logdiff}, for example, evaluate
-$\partial\log(1-\ee^{-v})=\partial(1-\ee^{-v})/(1-\ee^{-v})$
-without taking a numerical logarithm. For the comoving calculation use the first expression in~\eqref{eq:c}. At $q=1$ take $9,16,3,3,3,3$ equal subintervals in $S,Z,m,A,\tau,d$, respectively. For $q\ge2$ take $5$ in $S$, $10$ in $Z$, $24$ in $t\in[0,1/2]$ and one in each other variable.
+\paragraph{Nodes and arithmetic.}
+Use the 22-point Gauss--Legendre rule on each axis. For each numerical root of the Legendre polynomial $P_{22}$ enclose the root by checking opposite signs at offsets $\pm10^{-28}$. Evaluate by the three-term recurrence and require 22 disjoint intervals in $(-1,1)$. At a root $u$ the weight for the normalized mean is
+$(1-u^2)/(22P_{21}(u))^2$ \cite{Gauss}. These weights are positive and integrate polynomials through degree 43 exactly. The implementation also checks containment of the first 44 monomial means.
 
-For the physical calculation use the second expression in~\eqref{eq:c}. Start with $3\times6$ momentum cells. At $q=1$ set $t=1$. Otherwise cross these cells with six equal subintervals in $[0,1/2]$. Wherever the test $D\le 0.07020$ is inconclusive, bisect the coordinate maximizing weighted width in the order $S,Z,t,m,A,\tau,d$, breaking ties by the first maximum. The weights for the two cases are respectively
+For the needed integrands, including the $d$ derivative, a common modulus bound on the two disks $|S-0.1|\le0.25$, $|Z|\le0.4$ is $4\cdot10^9$ by~\appref{app:corners}. The ratios of half-width to radius are $1/5$ and $1/4$. Truncate one Taylor series at degree 43. The error of the normalized integral minus the quadrature is bounded by twice the Cauchy tail since both have unit mass. Telescoping the two axes gives total error at most
 \[
- (2,3,3,6,20,9,9),\qquad(1,5,1,5,5,8,3).
+ 4(4\cdot10^9)\,\frac{4^{-44}}{1-1/4}<10^{-15}.
 \]
-The calculation must certify every child. It accepts 231 and 16,890 terminal boxes, respectively, at maximum depths 7 and 18.
+Increase each scalar enclosure by $10^{-15}$ on each side before combining charges.
 
-\paragraph{Locations of the extrema.}
-For the neutral response and the first two charge rows of Table~\ref{tab:charge}, sum first-derivative intervals times the normalized area of $10\times20$ equal cells over the full calibration box. To avoid cancellation in the neutral numerator use
-\begin{equation}\label{eq:neutral}
- 2md+x-y=(s+z^2)\,
- \frac{2md+4m^2d/(x+y)}{(x+ma_-)(y+ma_+)} .
-\end{equation}
-In both detector conventions the integrated mass derivative is strictly negative separately for $|q|=0,\ldots,4$. Hence the maximum over even independently varying masses is attained when every mass is $0.995$, and the minimum when every mass is $1.005$. Now use a common $m$ in the weighted rows. The signs of the mean derivatives in $m,A,\tau,d$ are $(-,0,-,+)$ for the neutral response and $(-,+,-,-)$ for each weighted row. These are signs of bin averages. They need not hold pointwise or for a single charged species.
+\paragraph{Interval subdivisions.}
+For the derivative calculation divide the allowed range of $d$ into 16 closed intervals of equal length covering $[0.195,0.205]$. Differentiate~\eqref{eq:transition} with respect to $d$, using $s_d=2\ell S\ell_d$ and $z_d=Z\ell_d$, where $\ell_d=0$ for fixed comoving momenta and $5/6$ for fixed physical momenta. Enclose each node over the entire subinterval before summing with positive weights. Test both triples of endpoints from~\eqref{eq:extrema}. This gives the unit and weighted derivative bounds above.
 
-\paragraph{Values at the corners.}
-Use $7\times 7$ equal panels and the two-node Gauss rule on each axis. On a one-dimensional panel with half-width $H$, bound the error of the normalized mean by
+For the scaled comparison use 32 equal closed intervals in $0\le t\le1/2$. At every node enclose $\gamma$ by~\eqref{eq:c}, checking positivity. At the endpoints of the resulting interval for $v=kt\gamma$ use $J(0)=1$ and $J(v)=(1-\ee^{-v})/v$ for $v>0$. The integral in~\eqref{eq:loss} proves monotonicity. Use the upper rounding of $\alpha_*$ from~\eqref{eq:contrast} on the right of~\eqref{eq:scaled}. This weakens a lower bound since $F(p_-)$ is positive. The cell containing $t=0$ is included.
+
+Finally integrate~\eqref{eq:transition} for $q=0,\ldots,4$ and~\eqref{eq:limitf} at the stated corners. Table~\ref{tab:corners} and~\eqref{eq:slopes} give the sign and cone conditions of~\lemref{lem:component}. In particular $l_1>0.092$, a bound used below. At $q=0$ the inequality is an equality. We find
 \[
- \left(\frac15+\frac19\right)H^4\sup_{\text{panel}}\left|f^{(4)}/4!\right|.
+ \alpha_*l_1+\beta_*l_0-h_1>
+ \begin{cases}
+ 0.00001414&\text{comoving},\\
+ 0.00025838&\text{physical}.
+ \end{cases}
 \]
-The cubic Taylor polynomial at the center integrates exactly. The two constants bound the Taylor remainder under the continuous mean and the quadrature using their respective fourth moments. Positivity and unit total weight permit addition of the two coordinate bounds, uniform in the other coordinate. We enclose the normalized derivatives through degree four by truncated series arithmetic. For multiplication use convolution, for division solve $bq=a$ in ascending degrees and for the square root solve $w^2=a$ about the positive root. The exponential coefficients follow from $w'=a'w$.
+Along with~\eqref{eq:scaled} this completes the proof of~\lemref{lem:component}.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}lcc@{}}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Extreme & Fixed comoving bin & Fixed physical bin\\
+Quantity & Fixed comoving bin & Fixed physical bin\\
 \midrule
-$\min B_0$ & $[0.0014707905,0.0014707917]$ & $[0.0014620856,0.0014620868]$\\
-$\max B_0$ & $[0.0017405002,0.0017405015]$ & $[0.0017507439,0.0017507452]$\\
-$\min Y_1$ for $\inco$ & $[8.76901536,8.76901553]$ & $[8.76295318,8.76295335]$\\
-$\max Y_2$ for $\inco$ & $[7.50707957,7.50707973]$ & $[7.51160890,7.51160906]$\\
+$l_0$ & $0.00147079097$ & $0.00146208607$ \\
+$h_0$ & $0.00174050067$ & $0.00175074439$ \\
+$l_1$ & $0.09282652816$ & $0.09289962680$ \\
+$h_1$ & $0.09891596543$ & $0.09883971675$ \\
+$l_\infty$ & $0.12109472439$ & $0.12104176427$ \\
+$h_\infty$ & $0.12900348251$ & $0.12905912680$ \\
+\midrule
+$L$ & $8.76901542856$ & $8.76295324651$ \\
+$U$ & $7.50707963793$ & $7.51160896776$ \\
+$V_0$ & $0.15664506011$ & $0.15756699533$ \\
+\midrule
+$\alpha_*$ & $1.06385886334$ & $1.06463225461$ \\
+$\beta_*$ & $0.11951845140$ & $0.13279683550$ \\
 \bottomrule
 \end{tabular}
-\caption{Enclosed ideal means at the adverse corners. The field-off response for either list is bounded by 90 times the maximum neutral mean. The interval widths reflect arithmetic and quadrature error.}\label{tab:corners}
+\caption{Each entry is enclosed within $10^{-11}$ of the printed value. The first six rows bound per-spin means. The next three are the adverse total means $L=\min Y_1$, $U=\max Y_2$, $V_0=90h_0$ of $\inco$. The last two give the optimal coefficients before upward rounding.}\label{tab:corners}
 \end{table}
 
-Table~\ref{tab:corners} gives the resulting intervals. The neutral maximum divided by the minimum is below $1.184$ and $1.198$, respectively. This proves the remaining part of~\lemref{lem:component}. The weighted entries and the neutral maximum imply~\lemref{lem:list}, completing the computer-assisted proof.
+A second implementation using integer intervals and a composite two-node rule also proves positivity at unit charge and over the unbounded range. It uses coarser estimates in the physical bin. The two methods use the same mode formula and multiplicities. Details of the arithmetic and their different treatments of derivatives are in~\appref{app:corners}.
 
-\paragraph{Further errors.}
-If each output has an additional additive error of absolute magnitude at most $\delta_{\rm out}$, the change in~\eqref{eq:contrast} is bounded by
+\paragraph{Additional absolute error.}
+An extra additive error of magnitude at most $\delta_{\rm out}$ on each reported mean can change~\eqref{eq:contrast} by at most
 \[
- E_\beta=\big[1+(51/49)(1.073+\beta)\big]\delta_{\rm out}.
+ E=\big[1+(51/49)(\alpha+\beta)\big]\delta_{\rm out}.
 \]
-An observed excess must exceed $E_\beta$ for the rejection to be sound. To guarantee such a rejection for $\inco$ one needs the proven lower bound on its excess to exceed $2E_\beta$. The factor two accounts for adverse errors on either hypothesis. Sufficient conditions are $\delta_{\rm out}\le G/200$ for the comoving test and $\delta_{\rm out}\le G/500$ for the physical test. With no positive lower bound on $G$, a fixed absolute tolerance offers no such uniform guarantee.
+Reject only for a measured excess greater than $E$. To guarantee rejection on $\inco$ the lower bound on the excess must exceed $2E$, allowing adverse errors under either hypothesis. Sufficient conditions are $\delta_{\rm out}\le G/50$ and $\delta_{\rm out}\le G/60$, respectively. If there is no positive lower bound on the gain, a fixed absolute tolerance offers no such uniform guarantee.

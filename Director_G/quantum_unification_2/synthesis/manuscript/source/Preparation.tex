@@ -1,0 +1,134 @@
+
+\section{Initial matter state and the interpretation of counts}\label{sec:prepared}
+
+The reported count includes particles already present in the incoming state. An occupation in a momentum region that feeds only one of the three settings can change the comparison even if the total incoming free stress is known. We first give an example and then state a sufficient additional preparation requirement.
+
+\subsection{Matched incoming modes}
+Fix a component of a Dirac field and a conserved momentum. A cell consists of the two incoming particle spin modes at longitudinal kinetic momentum $z+2q'A$ and the antiparticle modes at the opposite momentum, including reversal of transverse momentum. Here $q'$ is the actual charge, and the shift vanishes in the off exposure. Different exposures can sample different incoming cells.
+
+Use a column $c$ of particle annihilators and antiparticle creators, and set $\Gamma_{ij}=\langle c_j^\dagger c_i\rangle$. The canonical anticommutators applied to linear combinations imply $0\le\Gamma\le I$ \cite[cf.\ Lemma~2.53]{Bach}. Let $P$ be the filled incoming negative projection and $Q$ the filled outgoing negative projection pulled back by scattering. Both have rank two. Define
+\begin{equation}\label{eq:counts}
+ \begin{aligned}
+ X(D,E)&=\tfrac12\tr(D+E-2DE),\\
+ N&=X(\Gamma,P),\qquad O=X(\Gamma,Q),\qquad F=X(P,Q).
+ \end{aligned}
+\end{equation}
+Then $2N$ counts incoming particles and vacancies, since it is $\tr(\Gamma(I-P))+\tr((I-\Gamma)P)$. Likewise $O$ and $F$ are the measured outgoing counts for the prepared state and the vacuum, before gain. Count each physical Dirac cell once. Its vacuum contribution $F=2-\tr(PQ)$ equals twice the actual spin-averaged particle response. This already accounts for both entries in $W$ after symmetric bin integration. Use the feeding regions and projections of the actual exposure. An unchanged off-field vacuum prediction need not imply an unchanged prepared count.
+
+Use identical positive weights for the three quantities when summing cells, including the bin normalization. At finite volume this computation only requires the indicated compressions of the one-body covariance. We use continuum limits where those normalized means exist.
+
+\paragraph{An incoherent population.}
+With equal incoming occupations $n$ per spin for particles and antiparticles and no pair coherence, $\Gamma=(1-n)P+n(I-P)$. A response $f$ becomes $n+(1-2n)f$ per spin. For a uniform $0\le n\le1/2$ across the required cells, the unchanged comparison in~\eqref{eq:contrast} remains valid for all complete lists since $\alpha+\beta\ge1$. For $\inco$, with nominal directions and the original box, the minimum of $\Delta/G$ is exactly
+\begin{equation}\label{eq:occupied}
+ M(n)=(1-2n)M(0)+90n\{0.98-(51/49)1.02(\alpha+\beta)\}.
+\end{equation}
+Here $M(0)$ is~\eqref{eq:excess} with the rounded coefficients. The first zero lies in $(0.0037934,0.0037935)$ in the comoving bin and $(0.0028636,0.0028637)$ in the physical bin. Above this level the guarantee is lost. A smooth occupation constant on the finitely many required compact regions and vanishing outside a larger set suffices for these three settings. An added exposure has its own set of feeding cells.
+
+\subsection{Equality of three readings and of the incoming free stress}
+\begin{prop}\label{pr:shells}
+At the central calibrations in Table~\ref{tab:settings}, there are homogeneous, isotropic, internally invariant preparations of $\co$ and $\inco$ with identical total incoming occupations at each vector momentum and identical three outgoing bin means. Each list uses a single preparation specified in incoming kinetic momenta for all exposures.
+\end{prop}
+\begin{proof}
+Let a smooth radial profile have value $t$ on $[5.9,6.2]$, vanish outside $(5,7)$, and take values in $[0,t]$. In $\co$ populate only the weak exterior line in the ten and its conjugate line in the dual. Give their particles and antiparticles this occupation in each spin. In $\inco$ give $2/9$ of the same profile to each of the nine color states in the three copies of $(3,1)_{-1/3}$. Use diagonal mixtures and leave all other modes empty. The two total profiles agree for particles and for antiparticles separately. With equal masses the incoming excess free stress over vacuum therefore agrees, and the initial mean currents vanish.
+
+In $\co$ the two chosen charges are $\pm3$ in exposure 1 and $\pm2$ in exposure 2. In $\inco$ all selected charges have modulus at most one. The radius of the incoming particle momentum is $\sqrt{s+(z+2qA)^2}$. The only feeding cells meeting the support are those for the two selected lines of $\co$ in exposure 1, where the entire bin is on the plateau. The added contribution is $4t(1-2B_3)$ by reflection. Set
+\begin{equation}\label{eq:shell}
+ t=\frac{Y_1(\inco)-Y_1(\co)}{4(1-2B_3)}\in(0.569878,0.569879).
+\end{equation}
+The denominator includes two spins on each of two lines. The other two vacuum readings already agree. The two bin conventions coincide at this calibration.
+\end{proof}
+
+A second construction relaxes isotropy to axial symmetry and matches the differential mean throughout the measured window. On the two translated patches at $z\pm6$, replace the constant $t$ by
+\[
+ t(s,z)=
+ \frac{F_{1,\inco}(s,z)-F_{1,\co}(s,z)}
+      {4[1-f_3(s,z)-f_{-3}(s,z)]},
+\]
+where $F_{1,D}$ is the vacuum sum~\eqref{eq:data} for list $D$ and $f_q$ denotes~\eqref{eq:transition} at the central inputs. Here $f_{-q}(s,z)=f_q(s,-z)$, so both numerator and denominator are even. At outgoing $z$, the two selected particle lines sample $z+6$ and $z-6$, respectively. The reversed partner momenta give the same $t$ by evenness. For each spin the changes in particle occupation on the two lines are $t(1-2f_3)$ and $t(1-2f_{-3})$. The nominal pulse has equal spin responses and the sum is even in $z$. Including both spins and averaging with the antiparticles therefore adds the denominator times $t$ pointwise, without invoking a bin integral. On the collar $0.045\le s\le0.155$, $|z|\le0.11$ the numerator lies in $(1.50,2.04)$, the denominator in $(3.01,3.15)$ and the quotient in $(0.48,0.68)$ by direct interval evaluation on $5\times10$ equal cells. Multiply by an even smooth cutoff supported in the collar and equal to one on the bin. Redistribute in $\inco$ as above. The aggregate profiles still agree, and no additional feeding cell enters the support.
+
+A fourth exposure can distinguish the original radial pair. Use $X_1$ with $A=1/2$, outside the calibration box of the first shots. This samples no occupied region. The means are approximately $6.09418$ and $7.12821$. Even at two per cent error, $R_4/R_2<0.871$ for $\co$ and $R_4/R_2>0.940$ for $\inco$. However, add a second radial plateau $[2.9,3.2]$ supported inside $(2.5,3.5)$, with the same redistribution. It changes only exposure 4 in $\co$. Equation~\eqref{eq:shell} evaluated at half amplitude gives height in $(0.327136,0.327137)$, matching all four bin means. Figure~\ref{fig:feeding} shows the geometry. These examples concern a specific set of controls.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,outer sep=1pt]
+\fill[grid!34] (9,0) rectangle (12.60,4.22);
+\fill[grid] (10.62,0) rectangle (11.16,4.22);
+\fill[grid!34] (4.5,0) rectangle (6.3,4.22);
+\fill[grid] (5.22,0) rectangle (5.76,4.22);
+\draw[note,densely dashed,line width=.45pt] (4.5,0)--(4.5,4.22)--(6.3,4.22)--(6.3,0);
+\node at (5.40,4.5) {Added shell};
+\node at (10.80,4.5) {First shell};
+\foreach \y/\key in {3.72/1,2.72/2,1.72/0,.72/4}{
+  \draw[grid,line width=.28pt] (0,\y)--(12.60,\y);
+  \node[anchor=east] at (-.10,\y) {$\key$};}
+\node[rotate=90] at (-.89,2.22) {Exposure};
+\draw[ink,line width=.42pt] (0,4.22)--(0,0)--(12.60,0);
+\foreach \x in {0,...,7}{
+ \draw[ink] ({1.8*\x},0)--++(0,-.07);
+ \node[anchor=north] at ({1.8*\x},-.09) {$\x$};}
+\node[anchor=north] at (6.30,-.56) {Magnitude of incoming kinetic momentum};
+\draw[fill=sea,draw=sea,line width=.85pt] (0,4.43) rectangle (.40,4.57);
+\node[anchor=west] at (.47,4.5) {$\co$};
+\draw[fill=white,draw=clay,line width=.85pt] (1.43,4.43) rectangle (1.83,4.57);
+\node[anchor=west] at (1.90,4.5) {$\inco$};
+% START FEEDING
+\draw[fill=sea,draw=sea,line width=.85pt] (10.62762,3.767) rectangle (11.00211,3.909);
+\draw[fill=white,draw=clay,line width=.85pt] (3.44360,3.531) rectangle (3.84375,3.673);
+\draw[fill=sea,draw=sea,line width=.85pt] (7.03153,2.767) rectangle (7.41285,2.909);
+\draw[fill=white,draw=clay,line width=.85pt] (0.40249,2.531) rectangle (0.72000,2.673);
+\draw[fill=white,draw=clay,line width=.85pt] (3.44360,2.531) rectangle (3.84375,2.673);
+\draw[fill=sea,draw=sea,line width=.85pt] (0.40249,1.767) rectangle (0.72000,1.909);
+\draw[fill=white,draw=clay,line width=.85pt] (0.40249,1.531) rectangle (0.72000,1.673);
+\draw[fill=sea,draw=sea,line width=.85pt] (5.23549,0.767) rectangle (5.62338,0.909);
+\draw[fill=white,draw=clay,line width=.85pt] (1.66925,0.531) rectangle (2.09914,0.673);
+% END FEEDING
+\end{tikzpicture}
+\caption{Incoming radii feeding the detector for the selected components of $\co$ (solid) and $\inco$ (open). Bars show ranges, regardless of multiplicity. Each pale band is the allowed support of a radial profile, with a darker band for its constant part. Only $\co$ in exposure 1 samples the first shell. Exposure 4 halves the amplitude and probes a disjoint interval. A second shell there can hide the difference again.}
+\label{fig:feeding}
+\end{figure}
+
+
+\subsection{A preparation bound with possible coherence}
+For a general positive contraction $\Gamma$, the counts in~\eqref{eq:counts} obey
+\begin{equation}\label{eq:triangle}
+ |\sqrt O-\sqrt F|\le\sqrt N.
+\end{equation}
+Indeed, in the real Hilbert space of Hermitian matrices with trace inner product, adjoin one coordinate. Give $\Gamma$ the coordinate $\sqrt{\tr\Gamma(I-\Gamma)}$ and give $P,Q$ zero. The three squared distances are $2N,2O,2F$. The triangle inequality also holds in the orthogonal sum or integral over cells with the measurement weights. Equality is possible for $\Gamma=Q$.
+
+Delete the two blocks of $\Gamma$ between the bands of $P$, leaving $\Gamma_{\rm d}$. The two diagonal blocks of $\Gamma_{\rm d}-P$ have opposite semidefinite signs and total trace norm $2N$. Since $\|I-2Q\|=1$, the resulting count obeys $|O_{\rm d}-F|\le N$.
+
+For a way to bound the off-diagonal contribution, take a random time translation $W$ of the \emph{whole} prescribed history, including the expansion and any change of pulse. Keep the preparation fixed at a common free phase reference independently of $W$. The scattering matrix changes as
+\[
+ S\ \longmapsto\ \ee^{\ii H_{\rm out}W}S\ee^{-\ii H_{\rm in}W}.
+\]
+The first exponential commutes with the measured projection. Averaging the second conjugation multiplies the off-diagonal block by a phase factor of modulus $d_x=|\mathbb E\exp(2\ii xW)|$, with $x$ the actual incoming energy. The resulting cell is a convex mixture of $\Gamma_{\rm d}$ and a rephased $\Gamma$ with weights $1-d_x,d_x$. The rephasing preserves $N$. By~\eqref{eq:triangle} and the diagonal estimate, if $d_x\le\epsilon$ in all cells, the totals obey
+\begin{equation}\label{eq:prepared}
+ |\mathbb E O-F|\le N+2\epsilon\sqrt{NF}
+ \le (1+\xi)N+\frac{\epsilon^2}{\xi}F,\qquad \xi>0.
+\end{equation}
+Here the middle expression follows by summing the cell bounds and applying Cauchy--Schwarz.
+
+Every incoming energy in the model is at least $0.995(1-0.205)>0.79$, even with the modified directions. For $\epsilon=10^{-4}$ one explicit choice is a sum of four independent uniform delays on $[0,13]$ since $d_x\le(13x)^{-4}$. A law on $[0,13]$ alone suffices by~\appref{app:delay}. An incoming covariance diagonal between bands requires no delay. If the source phase is reset by the trigger, the cancellation can fail even with fixed incoming counts. This argument neither translates the gauge pulse relative to the metric nor asserts that an experiment can translate a cosmological history.
+
+\subsection{Decision with a separate incoming count}
+For each exposure let $N_i,O_i$ be the incoming and outgoing counts of the actual feeding cells, and $F_i=\widetilde Y_i$ the vacuum count for those fields. The index $i$ here labels a bin mean. Suppose one has a simultaneous upper bound $K\ge G N_i$ in recorded units. For example, an independent bound on the total incoming population covering all possible preimages suffices after conversion to the same normalization. The three outgoing readings alone do not furnish such a certificate.
+
+\begin{corollary}\label{cor:prepared}
+Use the hypotheses on the fields in~\thref{th:joint} and the timing or diagonality condition of~\eqref{eq:prepared} with $\epsilon=10^{-4}$. Report $R_i=G(1+e_i)\mathbb E O_i$, $|e_i|\le0.02$. Put $u=10^{-5}$, $b_{\rm p}=1.001$. For every complete list $D_K\le0$, where
+\begin{equation}\label{eq:safe}
+ \begin{aligned}
+ D_K={}&(1-u)(R_1/1.02-b_{\rm p}K)\\
+ &-(1+u)\big\{\alpha'(R_2/0.98+b_{\rm p}K)+\beta(R_0/0.98+b_{\rm p}K)\big\}.
+ \end{aligned}
+\end{equation}
+For $\inco$, take $\delta_X=0.00005$, $s_0=0.00002$, $j_*=0.0047$. If $K/G\le0.002$, the lower bounds for $D_K/G$ are $0.034$ and $0.015$ in the comoving and physical bins, respectively.
+\end{corollary}
+
+\begin{proof}
+With $\xi=0.001$ the estimate~\eqref{eq:prepared} gives
+\[
+ 0.98[(1-u)GF_i-b_{\rm p}K]\le R_i\le1.02[(1+u)GF_i+b_{\rm p}K] .
+\]
+Thus $D_K\le(1-u^2)G(F_1-\alpha'F_2-\beta F_0)$, which proves the first assertion. For $\inco$ take the lower bound on $R_1$ and the upper bounds on $R_2,R_0$. Substitution of $F_1\ge L-E$, $F_2\le U+E$, $F_0\le V_0$ from~\eqref{eq:disp}, with $E=0.00618$ and Table~\ref{tab:corners}, gives the two margins. On this alternative $K\le R_0/100$ implies $K/G\le0.002$ by the upper reading bound and $V_0<0.158$.
+\end{proof}
+
+The condition on $K/R_0$ is sufficient for this margin on $\inco$. Validity on complete lists requires a valid $K$ but no such ratio. Any uncertainty in the incoming measurement has to be included when constructing $K$. For finite samples one would need simultaneous coverage of all three mean readings and the three incoming bounds. On such an event a conservative lower bound on $D_K$ uses the lower endpoint for $R_1$ and the upper endpoints for $R_2,R_0$ and $K$. To certify $K\le R_0/100$ one instead uses a lower endpoint for $R_0$. Unconditional coverage need not hold conditionally after selecting experiments on that ratio. We infer no confidence level or detection probability from the deterministic margins.

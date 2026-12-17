@@ -55,13 +55,14 @@ def sources():
     def names(pattern):
         return re.findall(pattern + r'{([^{}]+)}', text)
     keys = names(r'\\bibitem')
-    cited = {k for group in names(r'\\cite') for k in group.split(',')}
+    cited = {k for group in names(r'\\cite(?:\[[^\]]*\])?') for k in group.split(',')}
     require(len(keys) == len(set(keys)) and set(keys) == cited, "citation keys")
     labels = names(r'\\label')
     refs = [v for v in names(r'\\(?:ref|eqref|thref|appref|secref|prref|lemref)') if v != '#1']
     require(len(labels) == len(set(labels)) and not (set(refs) - set(labels)), "references")
-    urls = sorted(set(names(r'\\href')))
+    urls = sorted({s.replace(r'\#','#') for s in names(r'\\href')})
     require(all(u.startswith('https://') for u in urls), "non-HTTPS link")
+    require(len(keys)==22 and len(urls)>=24, "bibliography or link coverage")
     print(len(keys), 'citations,', len(labels), 'labels,', len(urls), 'external URLs')
     return urls
 
@@ -72,7 +73,7 @@ def pages(path, urls):
     links = 0
     with pdf.open(path) as doc:
         require((doc.metadata['title'], doc.metadata['author']) == (TITLE, OWNER), 'metadata')
-        require(not doc.is_encrypted and doc.page_count >= 10, "incomplete")
+        require(not doc.is_encrypted and doc.page_count == 37, "incomplete")
         toc = doc.get_toc()
         require(toc[0][1] == 'Title and abstract' and toc[-1][1] == 'References', "bookmarks")
         require(all(1 <= t[2] <= len(doc) for t in toc), "bookmark destination")

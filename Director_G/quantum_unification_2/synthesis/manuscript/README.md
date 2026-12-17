@@ -1,31 +1,37 @@
 # Testing SU(5) multiplet content by Dirac particle production
 
-**M0 · 17 December 2026 · Working manuscript for adversarial review.** [22-page paper](Multiplets.pdf) · [LaTeX](source/Multiplets.tex) · [Forward simulation](../Simulation.md) · [Original question](../Question.md).
+**M1 · 17 December 2026 · Manuscript for review**
 
-This is one integrated baseline for revision. It is neither an issued paper in the program series nor a finding of quantum unification. The author line follows the research program's public attribution. Any submission requires the principal's own review. The versioned links in the paper point to the design and numerical work as they stood before the manuscript.
+[37-page manuscript](Multiplets.pdf) · [LaTeX](source/Multiplets.tex) · [Forward calculation](../Simulation.md) · [Original question](../Question.md)
 
-## What to examine
+This is the version circulated at 08:03 UTC. The [earlier M0](https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/9a66921c1eebdb7a32ab271fe1c578a32ee46325/Director_G/quantum_unification_2/synthesis/manuscript/Multiplets.pdf) remains available. M1 cites that revision for the underlying calculations. The two manuscripts have different text and different bounds. Subsequent reviews and responses are separate records. This is a working contribution to the research program. Submission or issue remains a decision for the principal.
 
-1. Pages 1–7 define the hypotheses, representation identity, vacuum, out momenta and the two choices of bin. The experiment is hypothetical. The metric and the connection are inputs.
-2. Pages 7–12 prove an exclusion under bounded calibration errors in the means. They give the direct evolution and show why a singlet matters when the gauge-off observation is missing. The coefficients and exposure design were informed by the earlier calculations.
-3. Pages 12–18 ask a different question about ideal exact data. The translated-bin result uses a fixed direction and the countable charge patterns of finite representations of the stated compact group. It does not allow continuous free fitting of each charge.
-4. Pages 19–21 show why unrestricted finite accuracy fails and estimate the external energy cost of high charge. Page 22 gives the references.
+## Scope
 
-The critical checks for the next version concern the scope of the measurement, the bridge from interval code to printed bounds, angular calibration, material prior results, and whether finite-count constraints or the cost of external field preparation materially alter the interpretation. New conclusions should carry their own assumptions and checks.
+1. Pages 1–7 define the problem, lists of representations, incoming vacuum and choices of momentum bin. The metric and the connection are prescribed. The calculation concerns free Dirac fields.
+2. Pages 7–13 develop an inequality for three mean responses and compare the exact solution with direct spinor evolution. The calibration budgets apply to means. The contrast was developed after inspecting calculations.
+3. Pages 13–21 examine changes to the applied directions, pulse shape, initial state and phases. The hypotheses matter to both the complete class and the particular incomplete list.
+4. Pages 21–28 study information in exact spectra and limitations at finite accuracy. The appendices and computational record on pages 29–37 give additional arguments, code dependencies, contributions and references.
+
+The exclusion concerns compatibility of the specified light list in a narrow mass interval. It leaves heavy, split and unobserved partners open. The paper provides no laboratory realization or physical identification of a gauge group.
 
 ## Reproduce the manuscript
 
-Run in this directory using Python and PyMuPDF. The original build used Python 3.14, PyMuPDF 2.2 with MuPDF 1.28.6 and Tectonic 0.17.0. The second command assumes the TeX bundle is already cached. To prepare another installation, build `source/Multiplets.tex` once with Tectonic in a scratch copy.
+Use Python 3.11 or later, PyMuPDF, python-flint 0.9.0 and Tectonic with its TeX bundle cached. In this directory run
 
 ```text
 python -IBO review.py
 python -IBO review.py --rebuild
+python -IBO numerics.py
+python -IBO numerics.py --solve new-directory
 ```
 
-The check compares the manifest, TeX labels, citations, page bounds, font embedding and PDF link destinations. The cached rebuild checks the page text, bookmark tree, link targets and rasterization in the same MuPDF installation. It does not require binary identity across TeX builds. The PDF's SHA-256 is `8e6cb5bfb0ff6fa0c7552f77cc44326acd449b597c678b988439e7221a0c2012`. Use a trusted commit to anchor the hashes. A checksum alone cannot establish authenticity or mathematical validity.
+The cached rebuild compares page text, bookmarks, links and rasterization in one MuPDF installation. The last two commands use the adjacent [simulation](../simulation/) and [convergence data](../data/accuracy.csv). The optional last command retains a native build in a new directory. It repeats four-component evolution at the points of Figure 1. See [build requirements](../Calculation.md).
 
-## Reproduce the evidence
+The reference PDF has SHA-256 `3d81fa5f22106bde3c0566eedb21c79e867ca809b37bea4bd1c07842f2194978`. Anchor the checksum manifest to the commit before using it. A digest checks bytes. The mathematical hypotheses and the implementation of numerical bounds need separate scrutiny.
 
-* [Director's detector test](../Test.md), [numerical convergence](../Calculation.md) and [conventions and guest checks](../Simulation.md). The step count that missed the target is retained.
-* [Interval estimates](../Witness.md) and [integer-only implementation](../simulation/dyadic.py) extended to the [physical detector and variable masses](../simulation/physical.py). Run both files from the parent directory with `python -IBO`. Do not substitute point samples for the interval check.
-* [Projected weights](../Directions.md), [finite precision](../Precision.md) and the [formal checks](../../checks/verify_lean.py). From the parent directory use `python -IBO ../checks/verify_lean.py /path/to/built/mathlib4 --only SpectrumRecovery PairCalibration ReadoutWitness PhysicalDetector`. The 85 selected declarations cover parts of the derivations. The physical model, empirical feasibility, representation classification and correctness of the integration code are outside that assurance.
+## Evidence
+
+* [Measurement design](../Test.md), [conventions](../Simulation.md), [independent integration](../simulation/gauss.py), [optimized contrast](../simulation/sharp.py) and [direction error](../simulation/alignment.py).
+* [Initial preparation](../simulation/prepared.py), [delayed pulse](../simulation/delayed.py) and [delay distribution](../simulation/phase_law.py).
+* From the study root two levels above this directory, use `python -IBO checks/verify_lean.py PATH_TO_MATHLIB --only SpectrumRecovery PairCalibration ReadoutWitness PhysicalDetector LinearContrast TailCriterion ModeCounts WeightStrings`. The eight files check 165 selected declarations. Their inputs include analytic and numerical premises. Coverage excludes the full Dirac reduction, proof of the interval code, the full representation theory and experimental feasibility.

@@ -1,0 +1,34 @@
+
+\section{Delay distributions at a fixed energy gap}\label{app:delay}
+The damping condition in~\secref{sec:prepared} is a uniform condition over frequencies. Phase randomization via characteristic functions and an obstruction in terms of the \emph{mean} waiting time appear in Boixo, Knill and Somma \cite{Boixo}. We fix the maximum wait. The extremal cosine transform below also occurs as a continuous limit of a Dolph--Chebyshev array pattern \cite[Sec.~1.4.4]{Array}. We give a probability realization and a uniqueness argument including asymmetric laws.
+
+\begin{prop}\label{pr:clock}
+For $T,g>0$, among all probability laws supported on $[0,T]$,
+\begin{equation}\label{eq:clock}
+ \min_W\ \sup_{x\ge g}|\mathbb E\exp(2\ii xW)|=\frac1{\cosh(Tg)} .
+\end{equation}
+The minimizing law is unique. It assigns each endpoint probability $1/(2\cosh(Tg))$.
+\end{prop}
+\begin{proof}
+Let $M$ denote the supremum for a given law and set $Y=2W-T$. Consider the even entire function
+\[
+ H(z)=\mathbb E\cos(Y\sqrt{z^2+g^2}).
+\]
+The power series removes the root ambiguity. Its exponential type is at most $T$ since $|\operatorname{Im}\sqrt{z^2+g^2}|\le|\operatorname{Im}z|$. On the real axis $|H|\le M$ by taking real parts of the centered characteristic function. Iterating Bernstein's inequality for entire functions of exponential type \cite{Bernstein} gives $|H^{(2k)}(0)|\le MT^{2k}$. The Taylor series implies $1=H(\ii g)\le M\cosh(Tg)$. Equality forces equality term by term, so $H(z)=\cos(Tz)/\cosh(Tg)$.
+
+For attainment start a velocity $V=\pm1$ with equal probability and flip its sign at each event of a Poisson process of rate $2g$ on $[0,T/2]$. Condition on an even number of events and set $W=T/2+\int_0^{T/2}V(t)\,\dd t$. Before conditioning, weighting paths by $\exp(2\ii x\int V)$ gives the generator
+\[
+ -2gI+2\begin{pmatrix}\ii x&g\\g&-\ii x\end{pmatrix}
+\]
+in the two velocity states. Returning to the initial sign selects the diagonal entries of its exponential at $T/2$. Divide half the trace by its value at zero. The displayed traceless matrix squares to $(g^2-x^2)I$, giving
+\[
+ \mathbb E\exp(\ii xY)=\frac{\cos(T\sqrt{x^2-g^2})}{\cosh(Tg)} .
+\]
+This attains the bound. Only the zero-event paths give atoms, with the probabilities stated.
+
+For uniqueness the cosine transform is fixed by equality in the Taylor bound. At $x=\pm\sqrt{g^2+(k\pi/T)^2}$, $k=0,1,\ldots$, its modulus reaches $M$. The entire sine transform $J(z)=\mathbb E\sin(zY)$ therefore vanishes at these points. They are all the zeros of $B(z)=\sqrt{z^2-g^2}\sin(T\sqrt{z^2-g^2})$, each simple, including $\pm g$ by the leading term $T(z^2-g^2)$. Thus $J/B$ is entire.
+
+Take squares centered at zero with sides parallel to the axes and half-width $R_n=(n+1/2)\pi/T$. On the boundary choose $\sqrt{z^2-g^2}=z+O(1/R_n)$ uniformly. There $|\sin(Tz)|$ equals $\cosh(T\operatorname{Im}z)$ on the vertical sides and is at least $\sinh(TR_n)$ on the horizontal sides. The shift of argument costs $O(\exp(T|\operatorname{Im}z|)/R_n)$. Hence $|B|\ge cR_n\exp(T|\operatorname{Im}z|)$ for large $n$, while $|J|\le\exp(T|\operatorname{Im}z|)$. The maximum modulus principle applied to $J/B$ gives $J=0$. This determines the characteristic function and the law.
+\end{proof}
+
+With $g=0.79$ and ceiling $10^{-4}$ the minimum duration for this uniform guarantee is $\operatorname{arcosh}(10^4)/g\simeq12.53606$. In particular $T=13$ suffices. No finite grid of times works for the entire unbounded frequency range. Simultaneous approximation of the finitely many phases gives arbitrarily large arguments with modulus arbitrarily close to one. For a known band $[g,L]$, rounding each delay by at most $b$ costs at most $2Lb$ by the Lipschitz bound on the exponential. A bin-integrated test for a specified finite spectrum can require less time.

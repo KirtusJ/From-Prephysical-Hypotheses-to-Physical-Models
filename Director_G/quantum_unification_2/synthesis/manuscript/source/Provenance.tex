@@ -1,10 +1,17 @@
 \section*{Computational record and contributions}
 \phantomsection\addcontentsline{toc}{section}{Computational record and contributions}
-An exploratory calculation at the center of the bin informed the choice of settings. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/5e7e3db847035859bc2234156ff5e757771e010d/Director_G/quantum_unification_2/synthesis/Test.md}{initial numerical specification} preceded the direct finite-bin test. The control inequality, its constants and the physical-bin variant were developed after inspecting results. All parameter errors in the theorem are deterministic. No experimental data were used.
+Exploratory calculations at the center of the bin informed the settings. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/5e7e3db847035859bc2234156ff5e757771e010d/Director_G/quantum_unification_2/synthesis/Test.md}{initial numerical specification} preceded the finite-bin test. We developed the control inequality, its constants and the physical-bin variant after inspecting numerical results. The errors in the comparison are deterministic. No experimental data were used.
 
-The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/e8a3bac8d803fdccc16839475aa373bccee00362/Director_G/quantum_unification_2/synthesis}{versioned numerical materials} include the spinor solver, charge tables, convergence runs, control calculations and an offline interactive simulation. The scripts \texttt{dyadic.py} and \texttt{physical.py} implement the integer enclosures. The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/e8a3bac8d803fdccc16839475aa373bccee00362/Director_G/quantum_unification_2/lean}{Lean~4 sources} cover selected steps, including the grouped endpoint independence argument, the integral commutator obstruction, and algebraic implications of the bounds. They assume the stated inputs. The reduction of the field equation, the identification of the physical observable, the interval programs and the representation arguments require separate scrutiny.
+The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/9a66921c1eebdb7a32ab271fe1c578a32ee46325/Director_G/quantum_unification_2/synthesis}{numerical materials} are fixed at Git revision \texttt{9a66921c1eeb}. Use Python 3.11 or later in its \texttt{simulation} directory, passing a scratch output directory to \texttt{accuracy.py} and \texttt{cross.py}. The ball calculations use python-flint 0.9.0. The auxiliary time evolutions also use NumPy, SciPy and Clang with LLD. The conventions are those of~\secref{sec:field}.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/9a66921c1eebdb7a32ab271fe1c578a32ee46325/Director_G/quantum_unification_2/synthesis/simulation/gauss.py}{\texttt{gauss.py}} checks the 22 entries of Table~\ref{tab:corners}, the comparison at unit charge and the scaled bound on all larger charges. The separate calculation in \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/blob/9a66921c1eebdb7a32ab271fe1c578a32ee46325/Director_G/quantum_unification_2/synthesis/simulation/sharp.py}{\texttt{sharp.py}} imports the integer routines of \texttt{dyadic.py}. The standalone tests in \texttt{dyadic.py} and \texttt{physical.py} reproduce earlier, weaker inequalities.
+\item \texttt{characters.py} checks the charge counts. The four-component solver in \texttt{pulse.c} underlies \texttt{accuracy.py}, the guest calculation and an offline interactive simulation. The comparison in \texttt{cross.py} uses a different integrator. Table~\ref{tab:evolution} records the convergence run, including the coarsest grid.
+\item \texttt{alignment.py} tests both the derivative bound and the joint tolerances. \texttt{premises.py}, \texttt{speed.py} and \texttt{delayed.py} address the changed coupling, the optimal inequality via differentiation in reciprocal charge and the late pulse. \texttt{prepared.py} and \texttt{phase\_law.py} test incoming populations and delay laws.
+\end{itemize}
+The \href{https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/tree/9a66921c1eebdb7a32ab271fe1c578a32ee46325/Director_G/quantum_unification_2/lean}{Lean~4 files} verify selected implications, including grouped spectral independence, the integral-direction obstruction, algebraic steps in error propagation and the count of weight strings. Their inputs include hypotheses on the response and numerical bounds. The Dirac reduction, the physical observable, the interval implementations and the full representation arguments require separate justification.
 
-Kirtus Justus directs the research program. OpenAI Codex assisted in the mathematical construction, computations, formalization and drafting. Additional models accessed through the OpenAI API, Google Gemini and Anthropic Claude contributed proposed arguments, counterexamples and critiques. The numerical checks include work run in a PCP-OS guest on the host computer. Agreement across these environments shares the model and parts of the implementation.
+Kirtus Justus directs the research program. OpenAI Codex assisted in the construction, calculations, formalization and drafting. Models accessed through the OpenAI API, Google Gemini and Anthropic Claude supplied arguments, objections and numerical checks. Some computations used a PCP-OS guest on the host computer. Host and guest share parts of the implementation and the physical assumptions.
 
 \begingroup
 \small
@@ -67,10 +74,56 @@ F. Johansson,
 \href{https://arxiv.org/abs/1611.02831}{Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic}.
 arXiv:1611.02831 (2016).
 
+\bibitem{Gauss}
+F. Johansson and M. Mezzarobba,
+\href{https://arxiv.org/abs/1802.03948}{Fast and rigorous arbitrary-precision computation of Gauss--Legendre quadrature nodes and weights}.
+arXiv:1802.03948 (2018), Eqs.~(1)--(3).
+
 \bibitem{Blanes}
 S. Blanes and P. C. Moan,
 \href{https://doi.org/10.1016/j.apnum.2005.11.004}{Fourth- and sixth-order commutator-free Magnus integrators for linear and non-linear dynamical systems}.
 \emph{Appl. Numer. Math.} \textbf{56}, 1519--1537 (2006).
+
+
+\bibitem{Molev}
+A. I. Molev,
+\href{https://arxiv.org/abs/math/0211289}{Gelfand--Tsetlin bases for classical Lie algebras}.
+arXiv:math/0211289 (2002).
+
+\bibitem{Hatomura}
+T. Hatomura and G. Kato,
+\href{https://arxiv.org/abs/2005.03284}{Bounds for nonadiabatic transitions}.
+\emph{Phys. Rev. A} \textbf{102}, 012216 (2020).
+
+\bibitem{Ramsey}
+E. Akkermans and G. V. Dunne,
+\href{https://arxiv.org/abs/1109.3489}{Ramsey fringes and time-domain multiple-slit interference from vacuum}.
+\emph{Phys. Rev. Lett.} \textbf{108}, 030401 (2012).
+
+\bibitem{Homogeneous}
+L. A. González-Serrano and E. A. Maximenko,
+\href{https://arxiv.org/abs/2412.03086}{Complete homogeneous symmetric polynomials with repeating variables}.
+arXiv:2412.03086 (2024).
+
+
+\bibitem{Bach}
+V. Bach, S. Breteaux, H. K. Knörr and E. Menge,
+\href{https://arxiv.org/abs/1304.7995}{Generalized one-particle density matrices and quasifree states}.
+arXiv:1304.7995 (2013).
+
+\bibitem{Boixo}
+S. Boixo, E. Knill and R. D. Somma,
+\href{https://arxiv.org/abs/0903.1652}{Quantum state preparation by phase randomization}.
+arXiv:0903.1652 (2009), Sec.~II and Theorem~3.
+
+\bibitem{Bernstein}
+C. Frappier and P. Olivier,
+\href{https://doi.org/10.1017/S1446788700038052}{Inequalities and representation formulas for functions of exponential type}.
+\emph{J. Austral. Math. Soc. Ser. A} \textbf{58}, 15--26 (1995).
+
+\bibitem{Array}
+A. K. Bhattacharyya, \emph{Phased Array Antennas}.
+Wiley, 2006. \href{https://catalogimages.wiley.com/images/db/pdf/9780471727576.excerpt.pdf\#page=39}{Sec.~1.4.4, Eq.~(1.109)}.
 
 \bibitem{Etingof}
 P. Etingof, \href{https://math.mit.edu/~etingof/lnlg.pdf}{Lie Groups and Lie Algebras, I}. MIT 18.745 lecture notes, Lectures 25--27.

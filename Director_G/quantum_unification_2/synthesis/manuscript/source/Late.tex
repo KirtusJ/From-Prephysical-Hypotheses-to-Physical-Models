@@ -1,0 +1,34 @@
+
+\section{Late pulse on a symmetric power}\label{app:late}
+\begin{proof}[Proof of~\prref{pr:late}]
+Refer free out phases to $t_0$. At fixed charge $q$ the pulse~\eqref{eq:bump} acts, up to an error in operator norm below $0.007$, as the rotation
+$\exp(-\ii\theta_q\alpha_\parallel)$ on the nominal out state, where $\theta_q=\pi q/M$. To see this, use $|q|\le3n$. The time integral of the norm of the difference between the nominal Hamiltonian and its out limit from $t_0$ onwards is at most
+\[
+ (6.06n+0.42)\,\frac{\exp(-12)}{\lambda M}.
+\]
+One such allowance replaces the state at $t_0$ by its nominal out state evolved freely back to that time. A second replaces the background during and after the extra pulse by the out limit. Dropping this limit during the pulse costs at most $1.28b_0$ since $y<1.28$. These three errors sum to less than $0.007$ by the unitary integral inequality. With the free term dropped, the pulse generator is always proportional to $\alpha_\parallel$, so the rotation is exact. Subsequent free motion preserves the band count.
+
+Put $\vartheta=2\pi/M$, $a_1=\exp(\ii\vartheta)$ and $b_1=a_1^{-3}$. Sum over the weights with their multiplicities before adjoining the dual. The character $\chi=\sum_q\exp(\ii\vartheta q)$ is the complete homogeneous polynomial of degree $n$ evaluated at the five arguments $a_1,a_1,a_1,b_1,1$. Since $M\ge8$, the three nodes $a_1,b_1,1$ are distinct. For general repeated-variable identities see \cite{Homogeneous}. Expanding at infinity, $\chi$ is the coefficient of $X^{-1}$ in
+\[
+ \frac{X^{n+4}}{(X-a_1)^3(X-b_1)(X-1)} .
+\]
+It equals the sum of finite residues. Subtracting one from the numerator preserves that coefficient and cancels both simple poles. At $a_1$ the remaining residue is
+\[
+ \frac{M}{a_1^2(a_1-b_1)(a_1-1)}
+ \left(\frac{M-1}{2}-\frac{a_1}{a_1-b_1}-\frac{a_1}{a_1-1}\right).
+\]
+Using $1/(1-\ee^{-\ii u})=(1-\ii\cot(u/2))/2$ gives
+\[
+ \operatorname{Re}\chi=
+ -\frac{M\{(M-3)\cos(3\vartheta/2)+
+ [\cot(2\vartheta)+\cot(\vartheta/2)]\sin(3\vartheta/2)\}}
+ {8\sin(2\vartheta)\sin(\vartheta/2)}<0,
+\]
+since $0<\vartheta\le\pi/4$. Therefore the mean of $\sin^2\theta_q$ exceeds $1/2$, including after adjoining the dual.
+
+For the out projections $P_\pm$ we have $P_\pm\alpha_\parallel P_\pm=\pm(z/y)P_\pm$ by the Clifford relations. On the negative band the fraction of squared norm transferred by the rotation to the positive band is $D_q=(1-z^2/y^2)\sin^2\theta_q\ge0.99\sin^2\theta_q$. On the positive band the retained fraction is $1-D_q$. Before the pulse the mean positive fraction $p_q$ for each charge satisfies $p_q<0.13$. At zero charge use $h_0$. At $|q|\ge1$ monotonicity and the uniform limit give $p_q\le h_\infty$ in Table~\ref{tab:corners}. In the direct integral over charges, momenta and spins with normalized measure, the incoming negative-band contribution to the new positive amplitude thus has norm at least $\sqrt{0.99\cdot0.87/2}$. The other contribution has norm at most $\sqrt{0.13(1-0.99/2)}$. These estimates first bound the contribution for each $q$ and then average $\sin^2\theta_q$. The uniform rotation error costs at most $0.007$ in the direct integral norm since the measure has mass one. The reverse triangle inequality bounds the new mean per weight below by
+\[
+ \big(\sqrt{0.99\cdot0.87/2}-\sqrt{0.13(1-0.99/2)}-0.007\big)^2>0.15 .
+\]
+The right side of~\eqref{eq:tests} per weight after division by $G$ is below $(51/49)(1.073\cdot0.13+0.133\cdot0.0018)<0.146$ by the same table. This proves false rejection. In contrast, if both permuted shots are changed identically with matched masses and calibrations, the charge multiplicities still give equality of their vacuum means.
+\end{proof}
