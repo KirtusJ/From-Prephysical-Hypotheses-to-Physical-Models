@@ -36,8 +36,10 @@ Each statement is given with its hypotheses in the form its proof uses. Proofs a
 
 1. **Closure** (S2). If A is a class step of degree d_A and every C_x has degree d_C, then (A ⊗ I)·Σ_x |x⟩⟨x| ⊗ C_x is a class step of degree d_A·d_C. *Proof:* each entry is a single product; then X*X = d_A·d_C·I (G4 O5).
    *Strengthened by builder 2 (`builder_whole/attempt2/`; proof read here; both programs rerun, identical apart from their path line):* **if and only if.**
-   - (A ⊗ I)G, and likewise G(A ⊗ I), with G the controlled step of S2 (renamed from W, which names the walker factor in D3; challenger 3, wound 5), is a class step with gains in μ_M exactly when every C_x is a class step with gains in μ_M and all the C_x have one degree.
-   - So S2's "one degree" clause is necessary, not only sufficient.
+   - For d_A ≥ 1 (equivalently A ≠ 0): (A ⊗ I)G, and likewise G(A ⊗ I), with G the controlled step of S2 (renamed from W, which names the walker factor in D3; challenger 3, wound 5), is a class step with gains in μ_M exactly when every C_x is a class step with gains in μ_M and all the C_x have one degree.
+   - For d_A = 0 only the "if" direction holds. A*A = 0 gives A = 0, so the product is 0, a class step of degree 0, for every family C_x. Witness: two walker vertices, one register vertex, C₀ = [1], C₁ = [0] (Lean, `sub_directors/lean/DegreeCheck.lean`).
+   - So, for d_A ≥ 1, S2's "one degree" clause is necessary, not only sufficient.
+   - Lean (sub-director lean, PR 328; `sub_directors/lean/Closure.lean`): the Lemma below and both orders of the "if and only if", with the degree d_A·d_C. Lean's statement assumes d_A ≥ 1, M ≥ 1 and non-empty W and R. The two corollaries are not formalised.
    - Lemma: a square matrix with entries 0 or of modulus 1 and Y*Y = DI already has D non-zero entries in every row and column. So D1's count clause follows from its other two clauses.
    - Corollary: a walker-controlled register permutation is always in the class.
    - (A ⊗ B)G needs every B·C_x to be in the class with one degree. Common-degree C_x are not enough: A = I, B = C₀ = C₁ = H gives I ⊗ 2I.
@@ -57,13 +59,13 @@ Each statement is given with its hypotheses in the form its proof uses. Proofs a
 
 | Item | Self-check | Challenger (same family) | Lean | Other family | Read by this side |
 |---|---|---|---|---|---|
-| S2 closure | yes | no | no | no | proof |
+| S2 closure | yes | no | yes, for d_A ≥ 1 (PR 328) | no | proof |
 | F1 | yes | once | algebra | G6 corrected wording | yes |
 | F2 | yes | once | yes | no | yes |
 | F3 | yes | once (tick-1 reduction) | no (G6 reports Lean for its backward step) | G6 separately, as reported | ACR14 proof read |
 | F4 | yes | once | no | no | yes |
 | F5 | yes | once | yes | G6 corrected | yes |
-| F6 | yes | once | no | G6 separately | yes |
+| F6 | yes | once | inequality only, by an algebraic route, not Z6-11's integral (PR 328) | G6 separately | yes |
 | F7 | yes | no | no | GPTAuditor1 | O7 check here |
 | F8 | — | — | — | G6's own | cross-reviewed |
 | F9 (E3, E4) | yes | once (24th-root value) | no | G6's certificate (GPT family) | certificate re-implemented |
