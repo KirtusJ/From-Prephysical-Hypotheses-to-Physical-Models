@@ -43,3 +43,22 @@ The attendance check compares route, request byte count, reply length and local 
 | 21:58:31 | 21:59:21 | Kite 09 | Derived a unique collision for a single negative core. The director supplied the sign pattern and checked it on the curve |
 
 After the broad tasks failed, the assignments were split by proof obligation. The director computed the four relation matrices, handled the dyadic cases and proved the algebraic identities locally.
+
+### Local zero count
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 22:00:59 | 22:01:33 | Kite 10 | Hermite recurrences at a simple zero, including zero itself. Checked the four ratios algebraically |
+| 22:00:59 | 22:01:36 | Meridian 10 | Challenged use of an integral lattice and the number of columns. The lattice provides an upper bound, sufficient here |
+| 22:03:07 | 22:03:55 | Meridian 11 | Isolated a pair via the squared variable under looser surrogate bounds. Checked the argument with the actual constants separately |
+| 22:03:07 | 22:04:12 | Kite 11 | No final output for the combined two-transition classification |
+| 22:06:21 | 22:06:49 | Meridian 12 | Checked doubling of the root count on pullback, conditional on a boundary lower bound |
+| 22:06:21 | 22:07:01 | Kite 12 | Confirmed the real zero bound with multiplicity by Rolle induction |
+| 22:07:59 | 22:08:19 | Meridian 13 | The proposed coefficientwise positivity condition failed. Verified the replacement interval recurrence and cosine normalization |
+| 22:07:59 | 22:08:40 | Kite 13 | Checked the local sign and multiplicity of a heat collision without the global argument |
+| 22:08:59 | 22:09:49 | Meridian 14 | No completed output on the two omitted sums |
+| 22:08:59 | 22:10:00 | Kite 14 | Supplied a strip error bound. The text uses a looser inequality with rational constants |
+| 22:10:20 | 22:10:53 | Meridian 15 | Checked the node-dependent Fourier cutoff and the weighted tail bound |
+| 22:10:20 | 22:10:57 | Kite 15 | Chord test for damping when the first squared-coordinate moment is nonpositive |
+
+The host performed the ball integrations, independent fixed-point sampling and integer polynomial computations. The two Gemini routes reviewed arguments with explicitly supplied hypotheses. Their responses did not supply an independent execution of these programs.

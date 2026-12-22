@@ -13,3 +13,5 @@ The [review record](Review.md) and [participation record](Attendance.md) disting
 [Comparison of the December proof claim with the problem statement](Formal.md)
 
 [Arithmetic rank certificates for four rational elliptic curves](Arithmetic.md)
+
+[Analytic rank bounds](Critical.md) · [Heat evolution and excess zeros](Heat.md) · [Local zero count for 234446.a1](Spectrum.md) · [Second numerical method](Sampling.md)
