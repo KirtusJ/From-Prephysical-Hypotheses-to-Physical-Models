@@ -33,3 +33,5 @@ The [one-step Gaussian bridge](Bridge.md) gives a separate route using the exact
 [Six-point obstruction](Switch.md) and its [numerical test](checks/switch.json) show how optimizing the observable separately at every intermediate step can lose the entire asymptotic rate, even for a restricted class of observables.
 
 [Wilson plaquette estimates](Wilson.md) control local defects under the unconditioned equilibrium law. The [ball arithmetic replay](checks/intervals.json) evaluates the spectral bounds, the Gaussian criterion and a two-dimensional gauge calibration.
+
+The [microscopic curvature comparison](Curvature.md) uses a local Gaussian integral with matching normalizations on both sides. It is a proposed mathematical result under adversarial review. It concerns short distances even though the patterns can grow in lattice units.
