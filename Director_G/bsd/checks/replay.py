@@ -13,6 +13,7 @@ import sampling
 import scales
 import spectrum
 import shifts
+import hankel
 
 def load(name):
     return json.loads((HERE.parent/"records"/(name+".json")).read_bytes(),
@@ -90,6 +91,7 @@ def main():
     reproduce("spectrum",spectrum.verify(p))
     reproduce("scales",scales.results())
     reproduce("shifts",shifts.results(samples))
+    reproduce("hankel",hankel.results())
     negatives(p,samples)
     if args.arb:
         import collision

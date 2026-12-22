@@ -92,3 +92,16 @@ The two export files, index construction and structural comparison of the statem
 | 22:25:58 | 22:26:32 | Meridian 23 | Finite derivative interpolation control and holomorphy at the cusp |
 
 The director derived the residuals, implemented the series check and extended the fixed-point bounds. The independent challenges supplied neither a computation of the 101 ratios nor a proof of exact vanishing.
+
+### Positivity at one scale
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 22:28:56 | 22:29:22 | Meridian 24 | Tested a subtractive formal rank defect and the asymmetry of an order-two anchor |
+| 22:28:56 | 22:30:00 | Kite 24 | No completed answer on uniform rounding for dyadic comparisons |
+| 22:29:53 | 22:30:45 | Meridian 25 | Checked propagation of positivity by the squared exponential and Cauchy estimates |
+| 22:30:09 | 22:30:46 | Kite 25 | Checked Laguerre normalization and an absolute estimate with constant 9 |
+| 22:31:19 | 22:31:41 | Meridian 26 | Finite matrix translation by exponentials needs a nonnegative floor |
+| 22:31:19 | 22:32:04 | Kite 26 | Supplied an independent density argument for the sharp limiting constant |
+
+The director replaced the two-sided Laguerre estimate with a one-sided completion of the square. The improved constant 1 and the resulting size bound were checked separately. The local proof uses analytic propagation to establish the optimal constant without assuming density.
