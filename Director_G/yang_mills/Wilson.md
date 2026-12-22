@@ -84,3 +84,13 @@ $$
  \mathbb E|Z_{s,e}\cdot\nabla_e f_s|^2\le C'\|f\|_\infty^2 .
 $$
 This repairs an attempted pointwise estimate. Conditional displacement need not be small at a point far from the group. The result is an averaged upper bound for one radial derivative. It supplies neither a lower bound on the total gradient nor uniform control for every unit-variance state with growing sup norm. That distinction prevents a false gap inference.
+
+## 6. Rare defects and a massless control
+
+In a local limit with the time limit taken first, fix $d_0>0$. For any $m$ specified distinct plaquettes, the probability that every defect exceeds $d_0$ is at most $\exp[-m(\beta d_0/8-C)]$ by (1). On a plaquette adjacency graph of maximum degree $b\ge2$, a connected set of size $m$ containing a given plaquette can be encoded by a walk of length $2(m-1)$ starting there, by walking around a spanning tree. Thus at most $b^{2(m-1)}$ such sets need to be counted. A connected component of size at least $m$ containing the specified root includes one such rooted subset. If $\beta\ge c_0\log(1/\alpha)$ then in any region containing $O(\alpha^{-4})$ possible roots the probability of such a bad component intersecting the region tends to zero for fixed $m>32/(c_0 d_0)$. This does not suppress coherent variations of small defects.
+
+For comparison take a single real Gaussian curl $G$ with the projection covariance in [the curvature study](Curvature.md), and set $D_P=G_P^2/(2\beta)$ in this comparison only. For a finite set $A$ the covariance submatrix is between zero and identity. Diagonalizing gives
+$$
+ \mathbb E e^{(\beta/8)\sum_{P\in A}D_P}\le(1-1/8)^{-|A|/2}.
+$$
+Yet the connected covariance of the rescaled squares is $R(j)^2/2\sim1/(2\pi^4 j^8)$ by [the Fourier calculation](Transfer.md). A strictly positive spectral gap for that correlation is impossible. This furnishes a massless control for the tail criterion. It has no compact Wilson interaction. For closely related work on generating functions see [Faria da Veiga and O'Carroll](https://arxiv.org/abs/2205.07376).

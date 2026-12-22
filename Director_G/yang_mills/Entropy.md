@@ -102,3 +102,7 @@ $$
  =O\big(\beta^{-1/96}(\log\beta)^{1/16}\big).
 $$
 This conclusion concerns the stated dyadic, iterated limits. The quantity bounded in the cited preprint is defined using an asymptotic correlation rate and its tori are more general. The exponents here are a hand-derived proposal, with no formal verification of the analytical chain. Converting the estimate to physical units still divides by the lattice spacing.
+
+## 7. Audit of the tree estimate
+
+A challenge was that the true-law bound in (2) would need cancellation on a surface of order $n^2$ plaquettes. That would indeed break the stated exponent if all that were available was a triangle inequality over such a surface. For this tree the exact number of required plaquettes at $x\to x+e_i$ is $\sum_{j>i}x_j\le3(n-1)$. The word for the path to $x$ consists of $x_1$ steps in direction 1, then $x_2$ in direction 2 and so on. Append one letter $i$ and swap **that single letter** to the left through all letters greater than $i$. The resulting word is exactly the tree path to $x+e_i$. Every interchange changes the product by a left and right unitary translate of a difference around one square. The Frobenius distances add by the triangle inequality. Taking the $L^q$ norm uses Minkowski, even if all the distances are correlated. This verifies the strip bound without assuming cancellation. The [enumeration](checks/paths.json) checks the words and square locations for small tiles.

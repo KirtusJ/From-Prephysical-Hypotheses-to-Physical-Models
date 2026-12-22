@@ -41,3 +41,5 @@ The [spectral consequence](Transfer.md) derives a reweighted energy distribution
 [Mean action and relative entropy](Entropy.md) extend the proposed rate on dyadic boxes, with a two-difference test that removes a possible vacuum atom. The literature comparison there is essential to assessing the scope of the result.
 
 [Gauge-invariant slab observable](Slab.md) proposes a cutoff-dependent one-slice vector with a fixed amount of weight in a moving positive-energy band. The band goes to zero in lattice units while escaping to high physical energies on logarithmic trajectories.
+
+[Thin path observables](Holonomy.md) lose bounded-energy visibility for specified spatial graphs even with arbitrary one-slice nonlinear normalization. The result is sensitive to which links the paths share.
