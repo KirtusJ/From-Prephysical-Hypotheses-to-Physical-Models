@@ -1,0 +1,20 @@
+diff --git a/Director_Z/findings/QU1_field_and_composition/NOTE.md b/Director_Z/findings/QU1_field_and_composition/NOTE.md
+index ae53ed2e..f0f8a925 100644
+--- a/Director_Z/findings/QU1_field_and_composition/NOTE.md
++++ b/Director_Z/findings/QU1_field_and_composition/NOTE.md
+@@ -68,13 +68,13 @@ Under (H), `m ≥ 2`, so `N ≥ 2`. If only one vertex is reached at a parity, e
+ 
+ This is the known counting of Wootters (1990) and Hardy–Wootters (2012), stated for the program's carriers. It uses mixtures, which are not events of G8.
+ 
+-**Proposition 4 (pure events are locally tomographic in both fields).** On a product of two carriers of the same field (both `ν ≠ 0`, or both `ν = 0`), two event rays of the product are equal if they have the same transition probability to every product event `S₁ × S₂`.
++**Proposition 4 (pure events are locally tomographic in both fields).** On a product of two carriers satisfying (H) at a common parity and of the same field (both `ν ≠ 0`, or both `ν = 0`), two event rays of the product are equal if they have the same transition probability to every product event `S₁ × S₂`.
+ 
+ *Proof.* Write the product vectors as bilinear forms `U, W` on the factor spaces. By Proposition 1(c) and continuity, equality for product events extends to all product vectors `a ⊗ b`. In the real case, `(aᵀ U b)² ‖W‖² = (aᵀ W b)² ‖U‖²` as polynomials. After normalizing, `(aᵀ(U−W)b)(aᵀ(U+W)b) ≡ 0`, and a polynomial ring is an integral domain, so `U = ±W`. In the complex case, `f = ⟨a⊗b, U⟩` and `g = ⟨a⊗b, W⟩` are holomorphic polynomials in `(ā, b̄)` with `|f| = |g|` after normalization. So `f/g` is a meromorphic function of constant modulus, hence a constant phase. ∎
+ 
+ So a locality requirement on pure events does not select the field. Proposition 3 needs mixtures. The next proposition shows that the product supplies them natively, through a record that is read and discarded.
+ 
+-**Proposition 5 (selection by locality of marginals).** For events `S` of `A × B × C` and `T` of `A × B`, define the *marginal* `q(S;T) = Σ_{y ∈ V_C} |D(S, T × {w_y})|²`, where `w_y` is one walk of `C` to `y`. This is the record of `C` read and discarded. Let `𝒞` be a class of carriers satisfying (H), closed under products at a common parity. Events are of one length `k` of that parity, and the statements are asserted for every sufficiently large such `k`. The following are equivalent:
++**Proposition 5 (selection by locality of marginals).** For events `S` of `A × B × C` and `T` of `A × B`, define the *marginal* `q(S;T) = Σ_{y ∈ V_C} |D(S, T × {w_y})|²`, where `w_y` is one walk of `C` to `y`. This is the record of `C` read and discarded. Let `𝒞` be a class of carriers satisfying (H), closed under products at a common parity. Events are of one length `k` of that parity. In (i) the threshold on `k` depends on the triple: for each `A, B, C` the implication is asserted for every sufficiently large such `k`. (No threshold uniform over the class is claimed: for cycles `C_L` with one `Z3` edge, all walks of length `k < L/2` have trivial gain, and the construction below fails (i) at every `k`.) The following are equivalent:
+ 
+ (i) *Locality of marginals.* For all `A, B, C ∈ 𝒞` and events `S, S'` of `A × B × C`, if `q(S; T₁×T₂) = q(S'; T₁×T₂)` for all events `T₁` of `A` and `T₂` of `B`, then `q(S;T) = q(S';T)` for all events `T` of `A × B`.
+ 
