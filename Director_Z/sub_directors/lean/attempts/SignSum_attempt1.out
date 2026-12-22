@@ -1,0 +1,38 @@
+SignSum.lean:23:29: error: unknown constant 'Fintype.sum_prod_type'
+SignSum.lean:23:29: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.2599
+R : Type u_1
+inst✝ : CommRing R
+n : ℕ
+f : Fin n → Fin n → R
+hf : ∀ (i j : Fin n), f i j = f j i
+⊢ (∑ a : Fin n × Fin n, if a.1 < a.2 then f a.1 a.2 else 0) = ∑ i : Fin n, ∑ j : Fin n, if i < j then f i j else 0
+SignSum.lean:40:48: error: application type mismatch
+  ![1, -1, 1]
+argument
+  [1, -1, 1]
+has type
+  List ?m.23362 : Type ?u.23361
+but is expected to have type
+  Bool : Type
+SignSum.lean:40:78: error: application type mismatch
+  ![1, -1, 1]
+argument
+  [1, -1, 1]
+has type
+  List ?m.24037 : Type ?u.24036
+but is expected to have type
+  Bool : Type
+SignSum.lean:94:28: error: unknown constant 'Fin.sum_univ_eq_sum_range'
+SignSum.lean:94:26: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.51422
+n : ℕ
+⊢ ∑ i : Fin n, alt n i = ∑ i ∈ range n, (-1) ^ i
+'SdLean.control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.two_mul_pairSum_sign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.pairSum_sign_ge_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.pairSum_sign_ge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.attained_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.attained_even' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.pairSum_corr_ge_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.pairSum_corr_ge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

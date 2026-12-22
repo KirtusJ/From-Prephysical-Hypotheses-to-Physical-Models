@@ -1,0 +1,25 @@
+Contrast.lean:89:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  inner ?x ?y
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+n : ℕ
+v : Fin n → E
+hv : ∀ (i : Fin n), v i ≠ 0
+hp : ∀ (i : Fin n), 0 < ‖v i‖ ^ 2
+h0 : 0 ≤ ∑ i : Fin n, ∑ j : Fin n, (inner (v i) (v j)).re / (‖v i‖ ^ 2 + ‖v j‖ ^ 2)
+i j : Fin n
+⊢ (fun i j => 2 * (inner (v i) (v j)).re / (‖v i‖ ^ 2 + ‖v j‖ ^ 2)) i j =
+    (fun i j => 2 * (inner (v i) (v j)).re / (‖v i‖ ^ 2 + ‖v j‖ ^ 2)) j i
+Contrast.lean:105:39: error: unknown constant 'Complex.sq_norm'
+Contrast.lean:105:2: error: type mismatch
+  h✝
+has type
+  -↑n / 2 ≤ pairSum fun i j => 2 * (inner (v i) (v j)).re / (‖v i‖ ^ 2 + ‖v j‖ ^ 2) : Prop
+but is expected to have type
+  -↑n / 2 ≤
+    pairSum fun i j => 2 * ((starRingEnd ℂ) (v i) * v j).re / (Complex.normSq (v i) + Complex.normSq (v j)) : Prop
+Contrast.lean:115:35: error: unknown constant 'Complex.sq_norm'
+'SdLean.pairSum_contrast_ge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.pairSum_contrast_ge_complex' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.pairSum_contrast_ge_coord' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
