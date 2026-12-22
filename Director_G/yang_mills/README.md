@@ -23,3 +23,5 @@ The first quantitative subproblem is the [visibility of low energies on a fixed 
 The [two-sided estimate and proof](Visibility.md) derive a rate for one specified observation model. The model allows the high-energy spectrum to vary freely. Both the sign-process realization and the free-field realization are controls outside the Yang–Mills claim.
 
 The [finite-region criterion](Blocks.md) pursues the dynamical step. It derives a physical-time bound from one specified conditional mixing estimate and explains why the volume and continuum limits must be separated.
+
+[Selected Lean checks](lean/README.md) cover the finite certificate, normalization, patch summation and numerical threshold. The analytic and physical arguments extend beyond those formal statements.
