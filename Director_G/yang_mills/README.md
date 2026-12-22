@@ -39,3 +39,5 @@ The [microscopic curvature comparison](Curvature.md) uses a local Gaussian integ
 The [spectral consequence](Transfer.md) derives a reweighted energy distribution on shrinking physical scales and explains why it leaves the physical mass question open.
 
 [Mean action and relative entropy](Entropy.md) extend the proposed rate on dyadic boxes, with a two-difference test that removes a possible vacuum atom. The literature comparison there is essential to assessing the scope of the result.
+
+[Gauge-invariant slab observable](Slab.md) proposes a cutoff-dependent one-slice vector with a fixed amount of weight in a moving positive-energy band. The band goes to zero in lattice units while escaping to high physical energies on logarithmic trajectories.
