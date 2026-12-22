@@ -57,3 +57,5 @@ python -IBO replay.py
 ~~~
 
 This runs all five programs as separate processes. Exact results use equality, floating-point comparisons use absolute and relative tolerances of $10^{-8}$, and reported intervals must overlap with bounded radius inflation. Eight deliberate corruptions test the comparator. This verifies the specified fixtures only. The local compiler checks have [separate instructions](../lean/README.md).
+
+The [execution record](Record.md) includes the extracted replay output and Lean axiom reports.
