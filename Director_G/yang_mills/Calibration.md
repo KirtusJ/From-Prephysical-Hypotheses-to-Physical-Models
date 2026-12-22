@@ -84,3 +84,24 @@ $$
 The proposed universal upper bound $C(1+\beta C_X)$ is too small by at least a factor of order $\beta$. At the unfavorable saddle $x=\pi/2$, the conditional variance of $\partial_x V$ is of order $\beta^2$. This is a counterexample to a generic step. A Wilson transition has more structure than an arbitrary smooth pair.
 
 The circle example was proposed independently in closely related forms by OpenAI Codex and Gemini 4 Neon. The displayed version uses the latter's choice of coefficients with an elementary order estimate. No exact saddle prefactors from the review are needed.
+
+## 4. A gauge theory with an exact answer
+
+Take $1+1$ dimensions, a spatial circle of $n$ links and the SU(2) Wilson exponent $\beta\,\operatorname{tr}(U_P)/2$. There are no spatial plaquette factors on a single slice. In temporal gauge the transfer kernel is a product of $n$ central kernels $e^{\beta\cos\theta}$. On the physical space the only coordinate up to conjugation is the holonomy $W=U_1\cdots U_n$. Successive vertex transformations set the first $n-1$ links to identity. The last is $W$ up to conjugation, with Haar distribution under product Haar.
+
+The characters $\chi_j=\sin(d_j\theta)/\sin\theta$ with spins $j=0,1/2,1,\ldots$ and $d_j=2j+1$ form the class-function basis. The coefficient of $\chi_j$ is
+$$
+ \frac2\pi\int_0^\pi e^{\beta\cos\theta}\sin\theta\sin(d_j\theta)d\theta
+ = I_{d_j-1}(\beta)-I_{d_j+1}(\beta)
+ = \frac{2d_j}{\beta}I_{d_j}(\beta).
+$$
+Here $I_n$ is the modified Bessel function. The last identity follows by integration by parts. Orthogonality in convolution divides the coefficient by $d_j$ on each link, and the holonomy character uses the same representation on every link. Its transfer eigenvalue is $[2 I_{d_j}(\beta)/\beta]^n$. The largest nontrivial ratio uses $d_j=2$. To see monotonicity, [the integral representation](https://dlmf.nist.gov/10.32) gives $I_{m+1}/I_m$ as the expectation of $u$ under the density proportional to $e^{\beta u}(1-u^2)^{m-1/2}$ on $[-1,1]$, by integration by parts. This expectation is strictly below one. Comparison of individual power series terms or only every second order would not justify the assertion.
+
+At spatial length $L_0=n\alpha$ and convention $\beta=4/(g_2^2\alpha^2)$, the [large-argument expansion](https://dlmf.nist.gov/10.40) at fixed order yields
+$$
+ E_j=\frac{n}{\alpha}\log\frac{I_1(\beta)}{I_{d_j}(\beta)}
+   =\frac{g_2^2 L_0}{2}j(j+1)+O(\alpha^2).
+$$
+For $g_2=L_0=1$ the first level tends to $3/8$. Keeping just one link in the energy would divide this by $n$ and give zero in the limit. This is a genuine distinction caused by the gauge constraint. The degree-two spatial vertices of the circle are essential. A three-dimensional spatial graph admits intertwiners and small contractible loops, so the common-label argument fails there. The continuum limit here is at fixed circle length, with different coupling scaling from the target theory.
+
+The circle calculation was supplied by Claude Opus 5.6 and checked with the integral argument and the [interval replay](checks/intervals.json).

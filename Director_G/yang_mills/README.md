@@ -31,3 +31,5 @@ The [finite-region criterion](Blocks.md) pursues the dynamical step. It derives 
 The [one-step Gaussian bridge](Bridge.md) gives a separate route using the exact temporal Wilson interaction. [Finite rational checks](checks/README.md) test both signs of the observation claim, including exact agreement of finite samples in the presence of different lowest energies.
 
 [Six-point obstruction](Switch.md) and its [numerical test](checks/switch.json) show how optimizing the observable separately at every intermediate step can lose the entire asymptotic rate, even for a restricted class of observables.
+
+[Wilson plaquette estimates](Wilson.md) control local defects under the unconditioned equilibrium law. The [ball arithmetic replay](checks/intervals.json) evaluates the spectral bounds, the Gaussian criterion and a two-dimensional gauge calibration.

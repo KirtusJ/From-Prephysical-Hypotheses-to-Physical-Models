@@ -23,3 +23,17 @@ python -IBO switch.py
 ~~~
 
 The output [switch.json](switch.json) records a deterministic floating-point cross-check. The reference run used NumPy 2.5.5 and SciPy 1.18.1. Each row diagonalizes the transition matrices and integrates the posterior against independent conditional standard normals. The integration truncates at 12 standard deviations and checks the midpoint against its independent transition formula. The largest parameter makes the raw smallest probabilities underflow in binary64. Log normalization preserves the order-one transitions and the conditioned posterior calculation avoids dividing by the rare mass. Printed values of 1 or 0 may involve rounding. Compare numerical rows to absolute tolerance $10^{-8}$. This is a diagnostic, with no rigorous quadrature enclosure. The [analytical argument](../Switch.md) establishes the exponential loss independently.
+
+## Ball arithmetic
+
+With python-flint 0.9.0 installed, run
+
+~~~sh
+python -IBO intervals.py
+~~~
+
+The [recorded balls](intervals.json) enclose the quantities evaluated by that script. All comparisons must be decidable at the stated precision. Use overlapping output balls for cross-platform comparisons. At each $L$ the grid computation uses $192+\lfloor3L/2\rfloor$ bits. The summands alternate and can be exponentially larger than their sum. Ordinary machine precision is insufficient at large $L$.
+
+For [the window theorem](../Visibility.md) the evaluation uses $T=\Delta=1$ and $a=b=1/2$. Put $Q_m=\prod_{i=1}^m\coth(ih/2)$, with $Q_0=1$. The reflected grid gives $|c_j|=2t_j Q_{N-j} Q_{N+j-1}/\coth((2j-1)h/2)$. The sign is $(-1)^{j-1}$. Direct products check this shortcut at the three smallest settings. At every $0\le v\le\operatorname{arcosh}(L+1)$ the finite reflected grid has at least $m=N-\lceil\operatorname{arcosh}(L+1)/h+1/2\rceil$ points on either side, whose ordered distances are at most $h,2h,\ldots,mh$. Consequently $|B|\le Q_m^{-2}$ for the lower construction. The code adds the two upper bounds for the normalizer rather than evaluating a maximum with possible interval overlap. The reported lower and upper quantities bound the supremum, with the upper quantity truncated at one if necessary. Their finite separation can be wide. No asymptotic claim is inferred from the finite rows.
+
+The other rows check [Dirichlet thresholds and the SU(2) circle](../Calibration.md). The Gaussian test requires both $\rho<1/2$ and a positive formal margin. A positive fourth power by itself is unsafe. The wrong-single-link column is an intentional adverse control.
