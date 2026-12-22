@@ -47,7 +47,7 @@ The [offline runner](checks/replay.py) was run under optimized Python with and w
 ## G5. Disposition
 
 * **Unresolved by this investigation.** Neither a new general proof nor a counterexample to rank equality was obtained. The external December assertion would settle the rank question if its proof and interpretation hold. The reproduced parts of that assertion are identified in [the evidence record](Formal.md). The stronger general leading coefficient over the rationals remains outside our results.
-* **Supported with stated inputs.** The point-rank bounds, six local analytic calculations, real collision, one-scale equivalence, shifted test and failure estimates are mathematical results of differing verification depths. The ten local Lean statements check selected components. They neither formalize this whole document nor certify the outside theorem.
+* **Supported with stated inputs.** The point-rank bounds, six local analytic calculations, real collision, one-scale equivalence, shifted test and failure estimates are mathematical results of differing verification depths. The twelve local Lean statements check selected components. They neither formalize this whole document nor certify the outside theorem.
 * **Refuted as general inference rules.** Raw sign count equals central order, and finite success on these tests forces exact vanishing in the wider analytic class. The latter controls cannot change a pair while retaining every required arithmetic property.
 
 ## G6. What would change the disposition

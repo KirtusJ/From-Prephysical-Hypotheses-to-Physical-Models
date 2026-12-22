@@ -21,6 +21,25 @@ theorem trial_margin :
     (8:ℝ) * (26 / 10^118)^2 * (5 * 10^60)^4 + 280768000 = 46080 * 860^2 := by
   norm_num
 
+-- P = B-c-A and K = A n^3. This form is three times the lower bound.
+theorem mass_lower (P K D x y : ℝ) (hp : 0 < P)
+    (h : K^2 ≤ 36*P*D) :
+    0 ≤ 3 * P * x^2 - K * x * y + 3 * D * y^2 := by
+  have coef : 0 < 12 * P := by linarith only [hp]
+  apply nonneg_of_mul_nonneg_right _ coef
+  nlinarith only [sq_nonneg (6*P*x-K*y),
+    mul_nonneg (sub_nonneg.mpr h) (sq_nonneg y)]
+
+-- S = A+B, t = A J^2, z = J^2, h = 39 C. Use S e = t.
+theorem trial_negative (S t z h e : ℝ) (hs : 0 < S)
+    (he : S*e = t) (margin : S*h < t^2*z) :
+    (S*e^2 - 2*t*e)*z + h < 0 := by
+  subst t
+  apply neg_of_mul_neg_right _ hs.le
+  nlinarith only [margin]
+
+#print axioms mass_lower
+#print axioms trial_negative
 #print axioms signed_part
 #print axioms trial_margin
 end RankReview

@@ -28,7 +28,7 @@ python -IBO checks/replay.py --arb
 
 The [checks](checks/) compare regenerated results against the [records](records/). The integer route uses the stored polynomial only after forming its own interval enclosures. The degree count uses mathematical input for exact vanishing of the constant coefficient. Individual JSON files document claimed outputs, with assumptions and error estimates in the linked notes.
 
-For the ten **local** partial formalizations use a Mathlib checkout at [c44e0c8e](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b) with Lean 4.19.0 and its built dependencies. From that checkout run the following, replacing PATH with the absolute path to this directory.
+For the twelve **local** partial formalizations use a Mathlib checkout at [c44e0c8e](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b) with Lean 4.19.0 and its built dependencies. From that checkout run the following, replacing PATH with the absolute path to this directory.
 
 ~~~text
 lake env lean PATH/lean/Descent.lean
