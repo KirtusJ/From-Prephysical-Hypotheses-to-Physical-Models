@@ -78,7 +78,7 @@ $$
 $$
 These are exactly the moments of $e^{-Y}$ for $Y$ distributed as in (2). Polynomial approximation on $[0,1]$ gives weak convergence there, and the limiting law has no mass at zero in the transformed coordinate. This proves (2). On a compact positive interval multiply by $e^y$ and undo the normalization. Neither endpoint carries limiting mass. This gives (3).
 
-If $m_{\rm lat}$ denotes the infimum of the strictly positive physical-sector lattice energies, (3) implies $r m_{\rm lat}\to0$: for every fixed $v>0$ there is ultimately nonzero weight between $v/(2r)$ and $v/r$. This conclusion is insensitive to an additional zero-energy atom. In a thermodynamic moment limit it refers to the spectral support of the reconstructed observable.
+If $m_{\rm lat}$ denotes the infimum of the strictly positive physical-sector lattice energies, (3) implies $r m_{\rm lat}\to0$: for every fixed $v>0$ there is ultimately nonzero weight between $v/(2r)$ and $v/r$. The inference about a band away from zero uses no assumption of a unique vacuum. The premise (1) itself forces $r^8\mu_\beta(\{0\})\to0$ by taking arbitrarily large fixed $t$. An unrestricted added vacuum atom could violate (1). For a diagnostic cancelling any constant term see [the two-difference estimate](Entropy.md). In a thermodynamic moment limit it refers to the spectral support of the reconstructed observable.
 
 ## 5. Why this does not decide the Millennium problem
 

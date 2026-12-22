@@ -37,3 +37,5 @@ The [one-step Gaussian bridge](Bridge.md) gives a separate route using the exact
 The [microscopic curvature comparison](Curvature.md) uses a local Gaussian integral with matching normalizations on both sides. It is a proposed mathematical result under adversarial review. It concerns short distances even though the patterns can grow in lattice units.
 
 The [spectral consequence](Transfer.md) derives a reweighted energy distribution on shrinking physical scales and explains why it leaves the physical mass question open.
+
+[Mean action and relative entropy](Entropy.md) extend the proposed rate on dyadic boxes, with a two-difference test that removes a possible vacuum atom. The literature comparison there is essential to assessing the scope of the result.
