@@ -7,6 +7,7 @@ The signed walk gives two conditional links in this research program. On a chose
 
 | Development | What can be checked |
 |---|---|
+| [Rank and leading terms of elliptic curves](bsd/README.md) | Examination of the Birch and Swinnerton-Dyer rank claim, with a separate study of the leading coefficient and testable limits of spectral arguments. |
 | [Relative entropy at vanishing scaled mass](wilson_mass_limits/README.md) | A universal lower bound for the massive-first Wilson interval, two regimes with identified leading terms, and reproducible finite-matrix checks. |
 | [Z33 theorem-register audit](z33_register_audit/README.md) | Source judgments for all 33 entries flagged for a nonadjacent proof or named inputs, with an extractor replay. |
 | [Reading distance on an eight-site ring](Reading_distance_on_an_eight_site_ring.md) | One six-tick distance write tests all real powers on an unknown rail. With exact site writes and an unrestricted rail reset, three fresh powers can match every ordinary flight clock. A second read tests coherence within the distance-two bin. |
