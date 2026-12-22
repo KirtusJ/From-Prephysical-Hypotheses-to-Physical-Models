@@ -17,3 +17,5 @@ Can a physical-time estimate on gauge-invariant Euclidean observables survive re
 The first two are dynamical and constructive questions. The third is the connection to the programme's work on the information accessible through records. Progress on a restricted statement is recorded separately from the full claim.
 
 See the [review record](Review.md) for the initial alternatives and evidence standard.
+
+The first quantitative subproblem is the [visibility of low energies on a fixed time window](Target.md).
