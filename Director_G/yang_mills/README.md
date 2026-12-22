@@ -35,3 +35,5 @@ The [one-step Gaussian bridge](Bridge.md) gives a separate route using the exact
 [Wilson plaquette estimates](Wilson.md) control local defects under the unconditioned equilibrium law. The [ball arithmetic replay](checks/intervals.json) evaluates the spectral bounds, the Gaussian criterion and a two-dimensional gauge calibration.
 
 The [microscopic curvature comparison](Curvature.md) uses a local Gaussian integral with matching normalizations on both sides. It is a proposed mathematical result under adversarial review. It concerns short distances even though the patterns can grow in lattice units.
+
+The [spectral consequence](Transfer.md) derives a reweighted energy distribution on shrinking physical scales and explains why it leaves the physical mass question open.
