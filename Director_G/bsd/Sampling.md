@@ -41,3 +41,13 @@ The scaled integers use denominator $10^{154}$. We enclose $\pi$ from $4(\arctan
 The prime traces come from finite differences of $4x^3-3x^2-316x+1156$ modulo odd primes. Its initial value and first three forward differences are $1156,-315,18,24$. The only bad prime below the largest Fourier index is 2. Its affine count is three. A least-prime-factor sieve constructs the composite coefficients. This implementation does not read the earlier coefficient array. It meets the polynomial record only after computing all 41 enclosures.
 
 The two routes share the mathematical curve input, functional equation, Python runtime and host. Agreement tests discretization, analytic tails, numerical operations and indexing. It cannot establish exact vanishing of the quadratic coefficient.
+
+## Sharper bounds from this method alone
+
+Keeping the full rounding reserve gives $|A_2|<2.6\cdot10^{-117}$ by integer comparisons. The [scale checks](checks/scales.py) verify three consequences with this bound. These refinements use the fixed-point calculation alone. The coarser bounds in the other notes continue to apply when one uses only the common precision of both integrations.
+
+* With $r_0=2\cdot10^{-60}$, the bound $|A_2|/r_0^2+2\cdot10^6 r_0^2/(1-r_0^2)<689$ gives four zeros in $|z|<r_0$ by the same circle comparison as in [the local count](Spectrum.md). In particular $|\xi|<4\cdot10^{-120}$.
+* If $A_2>0$, the [heat collision](Heat.md) is later than $3\cdot10^{119}$ in ordinary dimensionless heat time. Substitute $\tau=1/(12\cdot10^{119})$ in the Taylor lower bound.
+* The [height comparison](Energy.md) is strictly decreasing through $5\cdot10^{60}$ in its scale $T$, four times the heat time. The strict comparison uses $8(2.6\cdot10^{-117})^2(5\cdot10^{60})^4<46080\cdot860^2$.
+
+The narrower circle does not decide whether the four zeros coincide. The [shifted derivatives](Shifts.md) use the same mesh through degree 200, with the identical error majorant.

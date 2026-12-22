@@ -75,12 +75,13 @@ def fourier():
             a[p]=tr
     return a
 
-def sample():
+def sample(pairs=40):
+    check(40<=pairs<=120,"Taylor range")
     c,step=constants()
     a=fourier()
-    den=[25**j*factorial(j) for j in range(81)]
-    L=[0]*41
-    H=[0]*41
+    den=[25**j*factorial(j) for j in range(2*pairs+1)]
+    L=[0]*(pairs+1)
+    H=[0]*(pairs+1)
     yl=yr=S
     work=0
     for k in range(551):
@@ -99,7 +100,7 @@ def sample():
             high=up(high*(qr if high>=0 else ql),S)
         low=low*(yl if low>=0 else yr)//S
         high=up(high*(yr if high>=0 else yl),S)
-        for j in range(0,81,2):
+        for j in range(0,2*pairs+1,2):
             num=(2 if k else 1)*k**j
             L[j//2]+=low*num//den[j]
             H[j//2]+=up(high*num,den[j])
@@ -108,20 +109,22 @@ def sample():
     reserve=Q(1,10**116)
     return [(Q(l,M*S)-reserve,Q(h,M*S)+reserve) for l,h in zip(L,H)],work
 
-def results():
-    data,work=sample()
+def results(samples=None):
+    data,work=sample() if samples is None else samples
+    data=data[:41]
+    check(len(data)==41,"Taylor sample")
     p=Path(__file__).resolve().parents[1]/"records"/"spectrum.json"
     cert=json.loads(p.read_bytes())
     check(cert["denominator"]==10**21 and len(cert["numerators"])==39, "list shape")
     check(data[0][0]<=0<=data[0][1],"constant")
-    check(-Q(4,10**100)<data[1][0]<=data[1][1]<Q(4,10**100),"second")
+    check(-4*Q(26,10**118)<data[1][0]<=data[1][1]<4*Q(26,10**118),"second")
     check(16*Q("689.2327823095034")<data[2][0]<=data[2][1]<16*Q("689.2327823095035"),"fourth")
     for j,(l,h) in enumerate(data[2:]):
         x=cert["numerators"][j]
         check(x-1<l*10**21<=h*10**21<x+1,"coefficient "+str(2*j+4))
     return dict(N=234446,mesh_denominator=M,nonnegative_nodes=551,
                 horner_steps=work,rounded_coefficients_confirmed=39,
-                absolute_a2_strictly_below="1e-100",
+                absolute_a2_strictly_below="2.6e-117",
                 interval_width_below_1e_minus_114=all(h-l<Q(1,10**114) for l,h in data))
 
 if __name__=="__main__":

@@ -1,7 +1,6 @@
 """Count all zeros of the completed function in |s-1|<2 for conductor 234446."""
 from math import factorial
 import json
-from flint import arb, acb, acb_poly, ctx
 from curves import CURVES, coeffs, need
 
 N=234446
@@ -9,6 +8,7 @@ DEG=80
 D=10**21
 
 def coefficients():
+    from flint import arb, acb, acb_poly, ctx
     ctx.prec=210
     c=2*arb.pi()/arb(N).sqrt()
     n=7200

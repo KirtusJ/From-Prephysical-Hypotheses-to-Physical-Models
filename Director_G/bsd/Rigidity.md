@@ -61,3 +61,17 @@ $$
   \left[\psi(1+x)-\log c-D_{\rm out}(x)-4/x\right].
 $$
 Rank equality here would require this limit to vanish. This is an exact reduction to outer data, not a finite precision algorithm. We have not obtained a rate and a cancellation identity that force zero from the arithmetic rank. Knowledge of a few outer zeros cannot replace the full sum.
+
+## Finite derivatives and an asymptotic expansion do not replace modularity
+
+There is a different obstruction to inferring the central order from a finite jet. Let $k(t)=\exp(-\cosh(2t))$ and $K=\mathcal Lk$. For the actual positive height $\gamma$ and an arbitrary positive integer $n$ put
+$$
+P(z)=z^2(z^2-1)^{n+1}(z^2+\gamma^2),\qquad
+h_\varepsilon=h+\varepsilon P(-d/dt)k .
+$$
+
+The transform is $F+\varepsilon P K$ by repeated integration by parts. The perturbation is real and even, vanishes at the specified outer pair, and preserves the derivatives of $F$ of orders zero through $n$ at $z=1$. In particular it preserves the first $n$ [shifted power sums](Shifts.md) as derivatives, since $F(1)\ne0$. Its quadratic coefficient changes by $\varepsilon(-1)^{n+1}\gamma^2 K(0)\ne0$ for $\varepsilon\ne0$. There is precisely one parameter making that coefficient zero. All other parameters give order two. This construction does not assert retention of the other zeros or the zero strip.
+
+Each term in the perturbation on the positive tail is bounded by a constant times $u^a\exp(-u^2/2)$ for some fixed $a$, $u=e^t$. Even after division by $u$ it is smaller than $q^d$ for every fixed $d$, $q=e^{-cu}$. Thus it preserves every coefficient in the asymptotic expansion at the cusp. It cannot be holomorphic there in $q$ for nonzero $\varepsilon$. Such a function with every Taylor coefficient zero would vanish identically, contradicting the quadratic change.
+
+By contrast, for genuine forms already known to belong to the same space the [Sturm bound](https://www.lmfdb.org/knowledge/show/cmf.sturm_bound) is finite. For weight two, level $234446=2\cdot117223$ and trivial character it gives $\lfloor(2/12)3(117223+1)\rfloor=58612$. Equality of those first Fourier coefficients for cusp forms forces equality of the forms. Neither analytic control defeats this theorem. Identifying a form in its space still leaves the problem of proving identities for its critical derivatives.

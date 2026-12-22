@@ -79,3 +79,16 @@ The host performed the ball integrations, independent fixed-point sampling and i
 | 22:19:43 | 22:20:15 | Meridian 20 | Proposed an additional control preserving finite cusp asymptotics |
 
 The two export files, index construction and structural comparison of the statements were handled locally, outside the API routes.
+
+### Derivatives at a real shift
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 22:23:04 | 22:23:53 | Kite 21 | Hasse estimate including bad primes at the absolute-convergence shift |
+| 22:23:04 | 22:23:29 | Meridian 21 | Genus-zero product after substituting the squared variable and the central multiplicity |
+| 22:24:21 | 22:25:21 | Kite 22 | Remainder cutoff at 80, both directions of divergence and need for conjugation symmetry |
+| 22:24:21 | 22:24:48 | Meridian 22 | Norm inversion in a truncated polynomial ring and the essential factor in the derivative |
+| 22:25:58 | 22:26:36 | Kite 23 | Cost of transferring all Taylor terms beyond degree 200 |
+| 22:25:58 | 22:26:32 | Meridian 23 | Finite derivative interpolation control and holomorphy at the cusp |
+
+The director derived the residuals, implemented the series check and extended the fixed-point bounds. The independent challenges supplied neither a computation of the 101 ratios nor a proof of exact vanishing.
