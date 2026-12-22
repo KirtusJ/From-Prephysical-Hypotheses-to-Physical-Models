@@ -29,3 +29,7 @@ python -IB checks/exports.py CACHE --download
 Use Python 3.14 for both commands. Omit the download flag on subsequent local checks. The pins establish identity relative to the named sources. They do not certify the sources themselves.
 
 **Disposition.** The pinned formal target matches the rational rank problem on inspection and has substantial reported external verification. Treating the conjecture as untouched or calling the target a full leading-coefficient formula over number fields would both misreport the evidence. Prize status is a separate institutional question. The calculations in this supplement keep the new theorem out of the premises unless explicitly labelled conditional.
+
+## Local export readback
+
+Both pairs of SHA-256 digests in [the script](checks/exports.py) matched on 22 December. The challenge was 36,382,640 bytes compressed and 277,797,271 bytes decompressed. The solution was 1,151,531,726 bytes compressed and 9,330,341,358 bytes decompressed. The cache keeps the compressed copies. This is an integrity result only.

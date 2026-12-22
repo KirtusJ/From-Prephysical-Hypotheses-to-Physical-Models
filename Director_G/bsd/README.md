@@ -11,3 +11,5 @@ For every elliptic curve $E/\mathbb Q$, write $r=\operatorname{rank} E(\mathbb Q
 The [review record](Review.md) and [participation record](Attendance.md) distinguish our work from the external claims. This research supplement is outside the issued edition.
 
 [Comparison of the December proof claim with the problem statement](Formal.md)
+
+[Arithmetic rank certificates for four rational elliptic curves](Arithmetic.md)

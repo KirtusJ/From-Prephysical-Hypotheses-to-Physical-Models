@@ -29,3 +29,17 @@ Private execution receipts and exact assignments are kept separately from the re
 | 21:50:29 | 21:51:17 | Meridian 05 | Checked the character at a simple cubic root, vertical lines, and division of a relation by two. The director owns the numerical search |
 
 The attendance check compares route, request byte count, reply length and local SHA-256 with each receipt. Guest returns additionally need UEFI, Ethernet readback and both lengths. No delivery counts as a negative attendance event, never a mathematical objection.
+
+### Descent and heat evolution
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 21:54:16 | 21:54:17 | Both 06 | Two separate submissions refused locally. I requested 11,264 tokens where the wrapper allows 8,192 |
+| 21:55:42 | 21:56:35 | Meridian 07 | Broad class-group challenge at the supported cap returned no final answer |
+| 21:55:42 | 21:56:45 | Kite 07 | Expansion of the collision roots returned no final answer |
+| 21:57:15 | 21:57:39 | Meridian 08 | Checked odd valuations at integral and non-integral abscissae, including ramification |
+| 21:57:15 | 21:57:51 | Kite 08 | No completed answer on perturbation algebra. No partial output used |
+| 21:58:31 | 21:59:07 | Meridian 09 | Confirmed the localized unit count and the two independent norm conditions |
+| 21:58:31 | 21:59:21 | Kite 09 | Derived a unique collision for a single negative core. The director supplied the sign pattern and checked it on the curve |
+
+After the broad tasks failed, the assignments were split by proof obligation. The director computed the four relation matrices, handled the dyadic cases and proved the algebraic identities locally.
