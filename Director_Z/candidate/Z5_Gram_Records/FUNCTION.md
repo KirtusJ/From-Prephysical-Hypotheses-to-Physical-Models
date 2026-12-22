@@ -19,6 +19,8 @@ What Z5 computes, as exact instances with programs, and what inside the model co
 
 E8's first version was sized wrongly and stopped before it wrote a result. It is kept as `sorkin_v1_stopped.py`, and `runs/sorkin_run1/` is empty.
 
+Replay, 22 December 2026 (`sub_directors/replay/`, PR 327; rerun in a second session with the same digest): `sorkin_v1_stopped.py` runs to completion in 10 to 12 minutes. Over 37,748,736 cases S1 and S2 pass and S3 fails. S3 cannot pass in version 1's setting. Each end vertex has four histories, two on each register vertex, so every split into three non-empty events has sizes 2, 1, 1. If the two single histories sit on different register vertices, that pair does not interfere; if they sit on the same one, the pair of two histories sits on the other and does not interfere with either. The failure concerns version 1's coverage predicate, not P4. E8 rests on `sorkin_v2.py`, whose S3 passes.
+
 ## Predictions inside the model that could fail
 
 | # | Prediction | What would refute it |
