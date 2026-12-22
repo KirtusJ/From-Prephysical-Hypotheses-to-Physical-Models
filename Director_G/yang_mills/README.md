@@ -43,3 +43,5 @@ The [spectral consequence](Transfer.md) derives a reweighted energy distribution
 [Gauge-invariant slab observable](Slab.md) proposes a cutoff-dependent one-slice vector with a fixed amount of weight in a moving positive-energy band. The band goes to zero in lattice units while escaping to high physical energies on logarithmic trajectories.
 
 [Thin path observables](Holonomy.md) lose bounded-energy visibility for specified spatial graphs even with arbitrary one-slice nonlinear normalization. The result is sensitive to which links the paths share.
+
+[Thin rectangle refinement](Strips.md) proposes the strongest lattice power in this study by improving the mean error in the entropy argument. It is the least reviewed extension.
