@@ -105,3 +105,16 @@ The director derived the residuals, implemented the series check and extended th
 | 22:31:19 | 22:32:04 | Kite 26 | Supplied an independent density argument for the sharp limiting constant |
 
 The director replaced the two-sided Laguerre estimate with a one-sided completion of the square. The improved constant 1 and the resulting size bound were checked separately. The local proof uses analytic propagation to establish the optimal constant without assuming density.
+
+### Failure dimension and dispositions
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 22:33:54 | 22:34:12 | Meridian 27 | Confirmed orthogonality of the two disjoint Laguerre index sets in the negative witness |
+| 22:33:54 | 22:34:56 | Kite 27 | No final answer on the upper bound for the tail density. The director derived the displayed estimate directly |
+| 22:34:29 | 22:34:44 | Meridian 28 | Checked the discriminant bound retaining the excess mass and the dimension exponent |
+| 22:35:05 | 22:35:28 | Kite 28 | Checked the trial value and asymptotic growth of the negative witness |
+| 22:35:47 | 22:35:59 | Meridian 29 | Closing assessment on formal evidence. Require independent typechecking and semantic inspection of dependencies before claiming a full local check |
+| 22:35:47 | 22:36:14 | Kite 29 | Closing assessment on analytic scope. The windows alone cannot imply vanishing. A proof using exact arithmetic remains possible |
+
+**Closeout.** Of 59 logged assignments or attempted dispatches, 45 returned complete responses. Meridian returned 24 of 29. Kite returned 21 of 30. Fourteen attempts produced no usable response, including local refusals. There were zero pending requests at the last readback. A missing response was never counted as agreement. The director narrowed a suggested general impossibility claim to these specific tests. An unrelated finite argument could establish vanishing. The [receipt index](records/attendance.tsv) contains UTC timestamps and digests of private inputs and completed returns. It is an inventory, not a public replay of private exchanges or a measure of correctness.

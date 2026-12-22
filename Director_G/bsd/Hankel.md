@@ -80,3 +80,44 @@ For the [movable-pair controls](Rigidity.md) take any $0<|\lambda|\le10^{-120}$ 
 [Exact rational comparisons and 256 Gram entries](checks/hankel.py) · [Record](records/hankel.json) · [Lean verification of the one-sided inequality and numerical margin](lean/Hankel.lean)
 
 **Interpretation.** A proof using all matrix sizes would have to establish a uniform arithmetic lower bound on their quadratic forms. This result explains why increasingly large tests can still miss a wrong central multiplicity. It does not demonstrate failure of a genuine elliptic curve or give a lower bound on the effort of every possible decision method.
+
+## A two-sided estimate of the first failure dimension
+
+This sharper statement concerns the **bare** matrix $M_n(B_4,1)$ at unit scale. Write
+$$
+ A=8A_2^2,\qquad B=384 A_4^2,\qquad D=46080A_6^2,\qquad c=384\cdot689^2 .
+$$
+The numerals on $A_j$ always denote Taylor coefficients. In the controlled family let $n_*$ be the first dimension where $M_n(B_4,1)-c e_0e_0^\top$ fails to be positive semidefinite. For changes with $|\lambda|\downarrow0$ and $\lambda\ne0,\xi$,
+$$
+ n_*=\Theta(A^{-1/3})=\Theta(|\lambda|^{-2/3}).
+$$
+Here $\Theta$ denotes two-sided asymptotic bounds. All constants can be chosen uniformly in this family. The assertion concerns only this matrix test for these analytic controls.
+
+**Lower bound.** Retain the positive mass $B-c$ instead of discarding it. The form after subtraction is bounded below by
+$$
+ (B-c-A)u^2-\tfrac13 A n^3 |u|\,\|p\|+D\|p\|^2.
+$$
+It is nonnegative if $B>c+A$ and $A^2 n^6\le36(B-c-A)D$. With $A_4>689.1$ for the original and the controls, this proves positivity through $n=10^{80}$ for all the curves and controls under consideration here at conductor 234446. The margin above $689.1$ follows already from $A_4>689.23$ before perturbation and a change below $0.1$. Positive translation extends this lower bound to the height version.
+
+**Upper bound.** The tail with $j\ge6$ has a density bounded by $C x e^{-x/2}$ at scale one, with $C=10^{206}$ sufficient. Indeed, write $l=j-4\ge2$. The gamma density $e^{-x}x^{l-1}/(l-1)!$ is at most $2^{l-2} x e^{-x/2}$ by the exponential series. The sum of the weighted coefficients is at most $\mathcal E(1/2)$. This is bounded by
+$$
+ \left(\int_{\mathbb R}|h(t)|e^{2t^2}\,dt\right)^2
+$$
+by $4|tu|\le2t^2+2u^2$. The [kernel bound](Rigidity.md) gives $|h(t)|\le14000 e^t\exp(-e^t/80)$ for $t\ge0$ including the controls. Use $2t^2\le200+e^t/160$, immediate through 10 and thereafter by differentiation. The integral is below $2\cdot14000\cdot160\cdot 3^{200}<10^{103}$.
+
+For positive integer $J$ put
+$$
+ U_j(x)=L_j^{(1)}(x/2)/(j+1),\qquad
+ V_J=J^{-1}\sum_{j=J}^{2J-1}(2U_j-U_{2j}).
+$$
+Then $V_J(0)=1$, $V_J'(0)=0$ and $V_J''(0)$ is the average of $-j^2/12$, between $-J^2/3$ and $-J^2/12$. The two index sets are disjoint. Orthogonality for $xe^{-x/2}$ gives squared norm
+$$
+ J^{-2}\sum_{j=J}^{2J-1}\left(\frac{16}{j+1}+\frac4{2j+1}\right)<18/J^2.
+$$
+For $0<e<1$ use $p=V_{4J}-(1-e)V_J$. Its degree is below $16J$, $u=e$, $v=0$, $w\le-J^2$. The squared norm with this new weight is below $39/J^2$ by the squared triangle inequality. The full quadratic form **even before subtraction** is at most
+$$
+ (A+B)e^2-2AeJ^2+39C/J^2.
+$$
+Taking $e=AJ^2/(A+B)$ makes this negative if $A^2J^6>39C(A+B)$ and $e<1$. Choosing $J$ just above a sufficiently large fixed multiple of $A^{-1/3}$ works for all sufficiently small $A>0$, since $B$ stays bounded above and away from zero and $e=O(A^{1/3})$. Also $A$ is a positive constant times $\lambda^2$ by division of the original transform. This proves the growth rate.
+
+For example, take $\tfrac12\cdot10^{-120}\le|\lambda|\le10^{-120}$ excluding an unchanged pair. Here $A\ge8(688\cdot10^{-120}/2)^2$ and $B<384\cdot691^2$. The [integer checks](checks/hankel.py) verify that $J=10^{115}$ suffices. Thus the local test passes through $10^{80}$ yet must fail by $16\cdot10^{115}$. These loose constants quantify an obstruction. They are neither practical matrix sizes nor the number of operations performed. The upper estimate does not transfer to the product with the height sum by the positive translation argument.
