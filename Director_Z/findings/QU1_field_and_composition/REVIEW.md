@@ -57,7 +57,7 @@ All agents share the director's model family. Their agreement reduces exposure b
 |---|---|---|
 | QU1 checker v1 | `python3 -B qu1_check.py OUT` (copy in `runs/run1_v1/`) | exit 1, P1 failed (kept) |
 | QU1 checker v2 | same, `runs/run2_v2/` | exit 0, all predicates pass, results sha256 `0b815546…4d59`, 17 min |
-| v2 rerun in a fresh directory | same | see the line added after completion below |
+| v2 rerun in a fresh directory | same, `runs/run2_v2_rerun/` | exit 0. `notes.txt` byte-identical. The result JSON differs only in the recorded argument (the output path `/tmp/qu1_run2` against `/tmp/qu1_run2_rerun`); every computed value is identical (sha256 `3be6de1d…` against `0b815546…`) |
 | challenger 1 | `python3 ch15.py results.json` in a fresh dir | exit 0, bytes equal (`98c7a6d4…`) |
 | micro-review v2 | `python3 mr_check_v2.py` in a fresh dir | exit 0, output identical |
 | formalizer 1 | `lake env lean QU1Algebra.lean` (Lean 4.12.0, Mathlib v4.12.0, scratch project `/tmp/qu1ml`) | exit 0, `.out` identical, axioms ⊆ {propext, Quot.sound, Classical.choice}, no sorry |
