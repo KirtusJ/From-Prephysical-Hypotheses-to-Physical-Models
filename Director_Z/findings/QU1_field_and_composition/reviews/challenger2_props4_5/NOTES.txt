@@ -1,0 +1,10 @@
+challenger2_props4_5 NOTES (appended as work proceeds)
+step 0: control. (a(x)b)^T (J(x)J)(a(x)b) = (a^T J a)(b^T J b) = 0*0 = 0 (J antisymmetric). Answered before reading the note.
+step 1: read NOTE.md Setting, Props 1-5; G8 Sections 2-6 (setting, Prop 5.1, 6.2, composition 7.1). Did not open qu1_check.py, runs/, other reviews/.
+step 2: hand check. Prop 4 real case: W_AB = span_R{rho1(h1)(x)rho2(h2)} has dim (d1d2)^2 by Prop1(b) applied to product (nu1nu2 != 0), equal to dim W1(x)W2, so W1(x)_R W2 -> W_AB iso; HS form factorizes. Polynomial/integral-domain step follows.
+  Complex case: f/g constant modulus on complement of {g=0} (connected, dense) -> open mapping -> constant. Follows.
+  Mixed case: candidate counterexample psi=(e0+i e1)(x)u vs (e0-i e1)(x)u, tests a real, b complex: |a0+i a1||<b,u>| both. So exclusion of mixed is necessary.
+  Prop 5: quantifier on 'sufficiently large k' ambiguous: a product-closed class may contain carriers with unbounded thresholds (cycles C_L, Z3 gain far from x). Test in program (P5e).
+step 3: c2_check.py v1 -> run1.json: P4d FALSE (kept). Cause: random integer event vectors that are zero (e.g. Z2 n0=n1) gave nan p; nan>TOL is False. Min separation over non-nan cases 0.049. v2 skips zero vectors (not rays) -> run2.json all true. v1 kept as c2_check_v1.py. Fresh-dir rerun of v2 byte-identical.
+step 4: P5e: cycles C_L with Z3 edge: first k with all gains at all records grows ~3L. c2_uniform_k.py -> run3 P5f FALSE (kept): absolute tol 1e-8 vs q scale ~1e12; dq relative ~1e-16? v2 relative tol -> run4.
+step 5: run4 P5f TRUE (rel dq ~4e-16, q+T=4, q-T=0 at k=10,12,14, A=B=C_{2k+3}, C=C_3). So uniform-in-class threshold reading of Prop 5 is false; per-triple reading holds. Wrote props4_5_quantifier.patch (wording only).

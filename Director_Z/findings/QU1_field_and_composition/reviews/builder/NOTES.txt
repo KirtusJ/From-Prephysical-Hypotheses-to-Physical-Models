@@ -1,0 +1,112 @@
+QU1 builder (positive arc), 2026-12-22. Read: NOTE.md, G8 body.tex (sections 2-7). Not read: qu1_check.py, runs/, other reviews/.
+Control answered first: dim_R span{v v^T : v in R^3} = 6 (symmetric 3x3).
+
+Plan / pencil observations before any program:
+ O1. Prop 5 proof of (i)=>(ii) uses only B=C=A; (ii)=>(i) uses only A,B complex and C arbitrary. Product closure of the class is never used.
+ O2. In (i)=>(ii), C only supplies two single-walk vectors f0,f1 at distinct records; any carrier with >=2 records at that length works,
+     including one with trivial gains (outside (H)). D(psi, T x {w_j}) = |chi_C(w_j)|^2 <U_j,T> (d_C=1), d_C <U_j,T> in general.
+ O3. Mixed pair A real-type, B complex-type: PURE events of A x B already violate pure-event locality:
+     psi+- = e0(x)b +- e1(x)c with c = (s - conj s) b, s = central scalar of a class sum on which chi_B is non-real.
+     So pure-event locality on all pairs of a class <=> class field-homogeneous (with Prop 4). Seeded selection.
+ O4. Over-broad no-go "no requirement on pure events selects nu=0" is FALSE: a single-carrier p-only predicate
+     (two orthogonal rays r1,r2 and x,y in their span, p(x,ri)=p(y,ri)=p(x,y)=1/2) holds in CP, fails in RP.
+ O5. d=1 exact span criterion: span_R{aa^dag : a event at length k} = Herm(m) iff at most one reached vertex has all its walk
+     character values on one real line through 0.
+Before first run: realizability search caps counts at 2 per distinct character value (witness => realizable; no witness is inconclusive). Docstring amended before run 1.
+Run 1 (run1/result.txt) and run 2 (run2/result.txt, fresh dir): exit 0, TOTAL FAIL 0, byte-identical,
+  sha256 d53e2369...f68f9e8; script sha256 30e39fed...0c2c. Command: cd runN && python3 ../qu1_builder.py result.txt
+  Re-opening an existing result file raises FileExistsError (checked).
+Observation after run: C3K4/C4K4 have Full_2 false (2 collinear vertices), Full_k true k=3..7. Matches O5.
+Pencil (after run 1): necessity of Full_k. If two vertices y0,y1 of V_k(A) have collinear value sets and C has two records
+  each reached by walks of opposite character values at length k, the P3 construction with signs carried by C works
+  for B = A at that k, whatever nu_A. Predicates for that fixed in qu1_builder_p6.py before its first run.
+Run 3 / run 4 (P6, fresh dirs): exit 0, 2 of 2 cases qualify, TOTAL FAIL 0, byte-identical sha256 03f7ac8e...cd01.
+  qu1_builder_p6.py sha256 b12f58f0...64f9 (imports qu1_builder.py sha256 30e39fed...0c2c).
+
+==================== STATEMENTS AND PROOFS ====================
+Notation. Carriers as in G8 Sections 2-7 with rule chi_rho irreducible unitary of dimension d; length k fixed, parity pi.
+X_k(A) = complex span of the event vectors of A at length k. Full_k(A): span_R{v v^dag : v event vector of A at k}
+= all Hermitian forms on X_k(A). Loc_k(A,B,C): statement (i) of NOTE Prop 5 for the one triple (A,B,C) at length k.
+PL_k(A,B): pure-event locality on A x B at length k (two events with equal p to every product event have equal p to
+every event). Inner product <u,v> = sum_y Tr u_y v_y^dag (so D(S,S') = <v_S, v_S'>).
+
+B1 (PROVED). (1) For any carriers A, B, C (no (H), no class, no product closure needed) and any k:
+   Full_k(A) and Full_k(B) imply Loc_k(A,B,C).
+ Proof. Write psi_y for the C-contraction: D(S, T x {w_y}) = sum Tr[A_S(yA,yB,y) (v_T(yA,yB) (x) rho_C(phi(w_y)))^dag],
+ which is conjugate-linear in v_T. So q(S;T) = sum_y |l_y(v_T)|^2 = R_S(v_T) for a positive Hermitian form R_S on
+ X_k(A) (x) X_k(B) (all A x B event vectors lie there: a single pair of walks has vector rho_A(g) (x) rho_B(h) at
+ (yA,yB), the tensor of single-walk vectors). For product events v = a (x) b (G8 Prop 7.1, same proof for any d),
+ R_S(a (x) b) = Tr[R_S (a a^dag (x) b b^dag)]. If q(S;.) = q(S';.) on product events then Tr[(R_S - R_S') Z] = 0 for Z
+ in span{aa^dag} (x)_R span{bb^dag} = Herm(X_A) (x)_R Herm(X_B) = Herm(X_A (x) X_B) (the last equality: the real
+ tensor product of the Hermitian spaces injects into Herm of the tensor product and both have real dimension
+ n_A^2 n_B^2). Hence R_S = R_S' as forms on X_A (x) X_B, so q(S;T) = q(S';T) for every event T of A x B.  QED
+ (2) If B satisfies (H) with nu_B != 0 [or symmetrically A], then Loc_k(A,B,C) fails for every A with two records
+   y0,y1 in V_k(A), every C with two records c0,c1 in V_k(C), at every k at which B reaches two records z0,z1 and A's
+   walks of length k to y1 realise every gain of g_{y1} H_e(A) [or: any one factor supplies the sign; see (4)].
+ Proof. e_j single-walk vector of A at y_j, e'_j of B at z_j, f_j the vectors of the walks w_{c_j} used in q.
+ psi+- = (e0e0' +- e1e1') f0 + (e0e1' -+ e1e0') f1. Realisable: the four terms sit at four distinct vertex triples;
+ -e1 = sum_{h != h1} rho_A(g h) (Schur, rho_A|H_e irreducible non-trivial, if A has (H); otherwise take the sign from
+ B or C), each a set of distinct walk triples. D(psi, T x {w_{c_j}}) = n_j <U_j, v_T>, n_j = Tr f_j f_j^dag = d_C,
+ U_0 = e0e0' +- e1e1', U_1 = e0e1' -+ e1e0'. For v_T = a (x) b put alpha_j = <a, e_j>, beta_j = <b, e'_j>; beta_j is
+ real because the Hilbert-Schmidt form is real on W_B and left multiplication by rho_B(g_z) is unitary (NOTE Prop
+ 1(b)). Then q(psi+;a (x) b) - q(psi-;a (x) b) = d_C^2 * 4 Re[ conj(alpha_0) alpha_1 (beta_0 beta_1 - beta_1 beta_0)]
+ = 0 (sign/conjugation conventions aside, the bracket is conj(b0)b1 - conj(b1)b0 = 2i Im(conj(b0) b1) = 0).
+ For T = e0e0' + e1e1' (an event): <U_1,T> = 0 and <U_0,T> = |e0|^2|e0'|^2 +- |e1|^2|e1'|^2 = d^2 (1 +- 1) up to the
+ normalisation, so q(psi+;T) > 0 = q(psi-;T). Note A may be of either type: only B's reality is used.  QED
+ (3) Corollary (PROVED from (1),(2) and NOTE Prop 1(c)). For A, B satisfying (H) at parity pi and any C:
+   for all large k of parity pi with m_C(k) >= 2:  Loc_k(A,B,C)  <=>  nu_A = nu_B = 0.
+   In particular, for one carrier, Loc_k(A,A,A) <=> nu_A = 0, and Loc_k(A,A,C0) <=> nu_A = 0 for any fixed C0 with
+   two records, including a carrier with trivial gains (outside (H)).
+   (Large k for (1): with nu = 0, event rays are dense in the rays of X = W^m (NOTE Prop 1(c)); outer products over a
+   dense set span Herm(X), so finitely many event vectors do; each is a fixed integer combination, realised for all
+   k beyond its multiplicities.)
+   Consequences for NOTE Prop 5: the class C need not be closed under products, and (i) may be weakened to the
+   diagonal (A,A,A) or to (A,A,C0) with C0 one fixed two-record carrier; it still selects nu = 0 carrier by carrier.
+ (4) d = 1, exact k-threshold (PROVED). Let P_y(k) = {chi(phi(w)) : w walk of length k from x to y}.
+   (a) rank_R span{aa^dag : a event at k} = m + sum_{y<y'} r(y,y'), r = 1 if P_y and P_y' each lie on one real line
+       through 0, else 2. Hence Full_k(A) <=> at most one y in V_k has P_y(k) collinear.
+   Proof. aa^dag = sum |a_y|^2 E_yy + sum_{y<y'} (a_y conj(a_y') E_yy' + c.c.), a_y in Z-span P_y, so the span is
+   inside D (+) (+)_{y<y'} L_yy' with L_yy' entries in span_R(P_y conj P_y'). Conversely single-walk events give E_yy
+   (|p| = 1) and two-walk events at y != y' give E_yy + E_y'y' + (p conj(p') E_yy' + c.c.); subtract. span_R of
+   P_y conj(P_y') has dimension 1 iff all p conj(p') lie on one line, iff P_y and P_y' are each collinear (if
+   p1,p2 in P_y are not collinear then p1 conj(p'), p2 conj(p') are not).  QED
+   (b) If Full_k(A) fails, Loc_k(A,A,C*) fails for any C* with two records each reached at length k by walks of
+       opposite character values (e.g. R2K4 at k = 2: records 2,3, COMPUTED). Proof: y0,y1 collinear vertices,
+       e_j a walk of value p_j; for every event a, <a, e_j> = a_{y_j} conj(p_j) is real, so (2) applies with B = A
+       restricted to {y0,y1} (only beta_0, beta_1 enter), the sign carried by C*'s opposite-valued walk.  QED
+   (c) So, for d = 1: [Loc_k(A,A,C) for every C] <=> Full_k(A) <=> #{y in V_k : P_y(k) collinear} <= 1.
+       This is the exact threshold asked for in (b): the "every sufficiently large k" clause of Prop 5 can be
+       replaced by this per-k condition (for the diagonal premise). For K4 with a generator on one edge (Z3, Z4):
+       fails at k = 2 (vertices 0,1 collinear), holds k = 3..7 (COMPUTED, qu1_builder.py P2).
+
+B2 (PROVED). Mixed pair, pure events. A with (H), nu_A != 0, two records y0, y1; B with (H), nu_B = 0. At every k at
+ which B realises every coset gain at one record z (and the needed signs), PL_k(A,B) fails.
+ Proof. chi_B non-real on H_e(B) (irreducible, nu=0). Pick a class K of H_e(B) with chi(h_K) non-real; by Schur
+ rho_B(sum_{h in K} h) = (|K| chi(h_K)/d) I and the class K^{-1} gives the conjugate. Let b = single walk vector at z
+ of gain g_z h0, c = sum_{h in K} rho_B(g_z h h0) - sum_{h in K} rho_B(g_z h^{-1} h0) = i lambda b,
+ lambda = 2 |K| Im chi(h_K) / d != 0 (an integer combination, realisable with Schur negatives).
+ psi+- = e0 (x) b +- e1 (x) c. For any product vector a (x) t: alpha_j = <a,e_j> real (NOTE Prop 1(b)),
+ <a (x) t, psi+-> = alpha_0 <t,b> +- alpha_1 <t,c> = <t,b>(alpha_0 -+ i lambda alpha_1) [<t,c> = -i lambda <t,b>],
+ modulus^2 = |<t,b>|^2 (alpha_0^2 + lambda^2 alpha_1^2), sign-independent; mu(psi+) = mu(psi-) (e0 ⟂ e1). psi- is not
+ a multiple of psi+, so p(psi-,psi+) < 1 = p(psi+,psi+).  QED
+ COMPUTED instances: P4 (R2K4 x C3K4, R2K4 x C4K4, R4odd x C4K4, R4odd x C3K4, k = 4,5,6).
+ Corollary (PROVED, with NOTE Prop 4 taken as proved there): for a class of (H)-carriers at a common parity and large k,
+ PL_k on every pair <=> all carriers in the class have nu != 0, or all have nu = 0. Pure-event locality enforces
+ homogeneity of the field, not its value. With one complex-type carrier in the class (a seed), pure-event locality
+ alone selects nu = 0 for every other carrier, with no discarded record.
+
+B3 (attempted no-go, FALSE as overbroad). "No requirement on pure events, stated in terms of D, can select nu = 0."
+ Counterexample (PROVED): predicate Q(A): there exist events r1,r2,x,y with p(r1,r2) = 0, p(x,r1)+p(x,r2) = 1,
+ p(y,r1)+p(y,r2) = 1, all four of these p non-zero, and p(x,y) not in {cos^2(t-s), cos^2(t+s)} where
+ cos^2 t = p(x,r1), cos^2 s = p(y,r1), t,s in (0,pi/2). Real type: p-sum 1 forces x,y into the real span of r1,r2,
+ where p(x,y) is one of the two values: Q false. Complex type: r1 = e0, r2 = e1, x = e0+e1, y = e0 + c1 with
+ c1 = i lambda e1 (as in B2): p(x,y) = 1/2, while the real candidates are (1 +- 2lambda/(1+lambda^2))/2 != 1/2: Q true.
+ So a single-carrier pure-event predicate selects nu = 0; it is P4 restated, not a composition principle. The no-go
+ that survives is the narrower one: pure-event LOCALITY does not select nu = 0 (the all-real class satisfies it, NOTE
+ Prop 4), and by B2 it selects only homogeneity.
+
+Not attempted (budget): relations to G9-01-05/06 (complex structure of a reversible step), G10-01-10/12, G7-01-15.
+Not proved: necessity of Full_k for d > 1 (B1(4b) uses d = 1 collinearity). Not checked in Lean: B1(2) identity
+ |a0b0 + a1b1|^2 + |a0b1 - a1b0|^2 - |a0b0 - a1b1|^2 - |a0b1 + a1b0|^2 = 4Re(conj(a0)a1 (conj(b0)b1 - conj(b1)b0))-type
+ polynomial identity (pure algebra; candidate for the formalizer).
+Float sanity check of the B1(2) identity: 5 random complex cases, residual 0 to 1e-12 (not a proof; the identity is expanded by hand above).

@@ -1,0 +1,31 @@
+diff --git a/Director_Z/findings/QU1_field_and_composition/NOTE.md b/Director_Z/findings/QU1_field_and_composition/NOTE.md
+index 3de5d03..6fcb1ff 100644
+--- a/Director_Z/findings/QU1_field_and_composition/NOTE.md
++++ b/Director_Z/findings/QU1_field_and_composition/NOTE.md
+@@ -40,7 +40,7 @@ Write `ν = |H_e|^{-1} Σ_{h∈H_e} χ_ρ(h²)`, the Frobenius–Schur indicator
+ 
+ (c) The closure of the set of event rays `[A(S)]`, with the transition probability `p(S,S') = |D(S,S')|² / (μ(S) μ(S'))` of G8, Proposition 5.1, is the real projective space `RP^{N−1}` if `ν ≠ 0` and the complex projective space `CP^{N−1}` if `ν = 0`, with their standard transition probabilities.
+ 
+-(d) In particular no G8 rule produces a quaternionic projective geometry. For a quaternionic-type rule the geometry is real projective of dimension `d² m − 1`. Two walks to the same vertex whose gains differ by an `h` with `χ(h) = 0` have `p = 0` (perfectly distinguishable) although, read as quaternions, their matrices lie on one quaternionic ray. For `Q8` with gains `1` and `i`: `D = 0`, while `|⟨1, i⟩_H| = 1`.
++(d) In particular no rule `f = χ_ρ` satisfying (H) produces a quaternionic projective geometry. For a quaternionic-type rule the geometry is real projective of dimension `d² m − 1`. Two walks to the same vertex whose gains differ by an `h` with `χ(h) = 0` have `p = 0` (perfectly distinguishable) although, read as quaternions, their matrices lie on one quaternionic ray. For `Q8` with gains `1` and `i`: `D = 0`, while `|⟨1, i⟩_H| = 1`.
+ 
+ *Proof.* (a) For walks `w, w'` to `y` with gains `g_y h`, `g_y h'`, `Tr ρ(g_y h) ρ(g_y h')* = χ(h h'^{-1})`, which is real for all `h, h'` exactly when `χ|H_e` is real. Bi-additivity gives the first statement. If `χ(h)` is non-real, the single-walk events with gains `g_y h` and `g_y` give `D = χ(h)`.
+ 
+@@ -72,7 +72,7 @@ This is the known counting of Wootters (1990) and Hardy–Wootters (2012), state
+ 
+ So a locality requirement on pure events does not select the field. Proposition 3 needs mixtures. The next proposition shows that the product supplies them natively, through a record that is read and discarded.
+ 
+-**Proposition 5 (selection by locality of marginals).** For events `S` of `A × B × C` and `T` of `A × B`, define the *marginal* `q(S;T) = Σ_{y ∈ V_C} |D(S, T × {w_y})|²`, where `w_y` is one walk of `C` to `y`. This is the record of `C` read and discarded. Let `𝒞` be a class of carriers satisfying (H) with `m ≥ 2`, closed under products at a common parity. The following are equivalent:
++**Proposition 5 (selection by locality of marginals).** For events `S` of `A × B × C` and `T` of `A × B`, define the *marginal* `q(S;T) = Σ_{y ∈ V_C} |D(S, T × {w_y})|²`, where `w_y` is one walk of `C` to `y`. This is the record of `C` read and discarded. Let `𝒞` be a class of carriers satisfying (H) with `m ≥ 2`, closed under products at a common parity. Events below are of one length `k`, taken so large that for each carrier the outer products `a a†` of its event vectors span all Hermitian (`ν = 0`) or symmetric (`ν ≠ 0`) forms on the span of its event vectors (by (H) this holds for all large `k` of the parity). The following are equivalent:
+ 
+ (i) *Locality of marginals.* For all `A, B, C ∈ 𝒞` and events `S, S'` of `A × B × C`, if `q(S; T₁×T₂) = q(S'; T₁×T₂)` for all events `T₁` of `A` and `T₂` of `B`, then `q(S;T) = q(S';T)` for all events `T` of `A × B`.
+ 
+@@ -86,7 +86,7 @@ So a locality requirement on pure events does not select the field. Proposition
+ 
+ `ψ± = (e₀e₀ ± e₁e₁) ⊗ f₀ + (e₀e₁ ∓ e₁e₀) ⊗ f₁`
+ 
+-exist, since every integer combination of single-walk vectors is an event vector by (H), as in the proof of Proposition 1(c). Their marginal forms are `ρ± = I ± J⊗J` on `span{e₀,e₁}^{⊗2}`. For real product vectors, `(a⊗b)ᵀ (J⊗J) (a⊗b) = (aᵀJa)(bᵀJb) = 0`, so every product test agrees. The entangled event `T` with vector `e₀e₀ + e₁e₁` gives `q = 4` against `q = 0`. ∎
++exist, where `f_y` is the single-walk vector of `w_y` itself (if `f_y` is off `w_y` by a gain `h_y`, the two blocks of `ρ±` are weighted by `|χ(h_y)|²` and product tests agree only when these are equal), since every integer combination of single-walk vectors is an event vector by (H), as in the proof of Proposition 1(c). Their marginal forms are `ρ± = I ± J⊗J` on `span{e₀,e₁}^{⊗2}`. For real product vectors, `(a⊗b)ᵀ (J⊗J) (a⊗b) = (aᵀJa)(bᵀJb) = 0`, so every product test agrees. The entangled event `T` with vector `e₀e₀ + e₁e₁` gives `q = 4` against `q = 0` (for `d = 1`; in general `4 d^6` against `0` with single-walk vectors of Hilbert–Schmidt norm `√d`). Without the condition on `k`, (ii)⇒(i) fails: for `ℤ₃` carriers at `k = 2` whose length-2 walks of `A`, `B` all have trivial gain, the phases of `C` give the same `ψ±` (challenger record `reviews/challenger_props1_5/`). ∎
+ 
+ ## What the result says, and what it does not
+ 
