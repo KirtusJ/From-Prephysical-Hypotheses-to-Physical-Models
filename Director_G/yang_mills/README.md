@@ -27,3 +27,5 @@ The [finite-region criterion](Blocks.md) pursues the dynamical step. It derives 
 [Selected Lean checks](lean/README.md) cover the finite certificate, normalization, patch summation and numerical threshold. The analytic and physical arguments extend beyond those formal statements.
 
 [Calibration and failed estimates](Calibration.md) include a massive and massless Gaussian test, the cost of a uniform slice bound for the Wilson action and a double-well counterexample to a proposed shortcut.
+
+The [one-step Gaussian bridge](Bridge.md) gives a separate route using the exact temporal Wilson interaction. [Finite rational checks](checks/README.md) test both signs of the observation claim, including exact agreement of finite samples in the presence of different lowest energies.
