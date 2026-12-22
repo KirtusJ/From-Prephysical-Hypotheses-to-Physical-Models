@@ -29,3 +29,5 @@ The [finite-region criterion](Blocks.md) pursues the dynamical step. It derives 
 [Calibration and failed estimates](Calibration.md) include a massive and massless Gaussian test, the cost of a uniform slice bound for the Wilson action and a double-well counterexample to a proposed shortcut.
 
 The [one-step Gaussian bridge](Bridge.md) gives a separate route using the exact temporal Wilson interaction. [Finite rational checks](checks/README.md) test both signs of the observation claim, including exact agreement of finite samples in the presence of different lowest energies.
+
+[Six-point obstruction](Switch.md) and its [numerical test](checks/switch.json) show how optimizing the observable separately at every intermediate step can lose the entire asymptotic rate, even for a restricted class of observables.
