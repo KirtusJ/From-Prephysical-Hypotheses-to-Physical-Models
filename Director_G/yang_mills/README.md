@@ -19,3 +19,5 @@ The first two are dynamical and constructive questions. The third is the connect
 See the [review record](Review.md) for the initial alternatives and evidence standard.
 
 The first quantitative subproblem is the [visibility of low energies on a fixed time window](Target.md).
+
+The [two-sided estimate and proof](Visibility.md) derive a rate for one specified observation model. The model allows the high-energy spectrum to vary freely. Both the sign-process realization and the free-field realization are controls outside the Yang–Mills claim.
