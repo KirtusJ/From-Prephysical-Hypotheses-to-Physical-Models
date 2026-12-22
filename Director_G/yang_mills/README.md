@@ -1,0 +1,19 @@
+# Yang–Mills existence and the spectral gap
+
+Research supplement · Scarlett Research · Kirtus Justus · 22 December 2026
+
+This investigation takes up [problem 6 in the programme's Millennium record](../candidates/edge_record_walk/millennium.md). The [Clay statement by Jaffe and Witten, p. 6](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf) calls for a nontrivial continuum theory on four-dimensional Euclidean space for every compact simple gauge group, with the required axiomatic properties and an open interval above zero containing no Hamiltonian spectrum. The interval may depend on the group. [Clay lists the problem as unsolved](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
+
+**Initial status.** The problem is open in this investigation. No quantum unification or experimental identification follows from the proposed tests.
+
+## Strategy
+
+Can a physical-time estimate on gauge-invariant Euclidean observables survive removal of the regulators and exclude a low-energy sector that the initial observables miss? We separate three obligations.
+
+1. Construct four-dimensional gauge-invariant fields with the required positivity, regularity, locality, symmetries, short-distance interpretation and nontriviality.
+2. Derive decay in physical units along a continuum scaling sequence. A finite-volume transfer gap can shrink with volume or lattice spacing.
+3. Prove that the resulting bound covers the physical Hilbert space, checking both the spectral estimate and the observables on which it has been established.
+
+The first two are dynamical and constructive questions. The third is the connection to the programme's work on the information accessible through records. Progress on a restricted statement is recorded separately from the full claim.
+
+See the [review record](Review.md) for the initial alternatives and evidence standard.
