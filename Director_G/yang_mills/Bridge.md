@@ -90,3 +90,22 @@ $$
 Completing the square and applying weighted arithmetic–geometric mean bounds the density by $e^{D^2/(8v)}[(1-\theta)p_v(z-a)+\theta p_v(z-b)]$. Average over independent component means with factor $1/2$ to get (3).
 
 The bound does prove a strictly positive finite-volume rate. But $D^2\le4mN$ used in its right side gives an exponent of order $m\beta$ on the central quarter interval. This is precisely the volume and weak-coupling loss that must be removed. Substituting the diameter of an individual link would be unjustified for correlated link means. The missing step is a bound on the actual equilibrium mixture on the invariant sector.
+
+## 5. Equivalent midpoint problem and a cancellation
+
+There is an alternative to looking for a Poincaré inequality at every bridge time. Put $u=u_{\tau/2}$, $\rho=u^2/\Lambda$ and $P f(z)=\mathbb E[f(X)\mid Z_{\tau/2}=z]$. Then $P$ maps $L^2(h^2dx)$ to $L^2(\rho dz)$ and its adjoint takes the conditional expectation given $X$. By conditional independence $P^*P=K$. Constants correspond under both operators, and both maps commute with the gauge action. Restricting both spaces to centered invariants, $\|PP^*\|=\|P\|^2=r$. Consequently
+$$
+ 1-r=\inf_{\substack{\mathbb E_\rho g=0,\ \mathbb E_\rho |g|^2=1\\g\ {\rm invariant}}}
+ \mathbb E\,\operatorname{Var}(g(Z_{\tau/2})\mid X).
+$$
+This expression allows all invariant midpoint functions. It retains the full conditional jump.
+
+For Lebesgue measure at the midpoint and spatial Haar measure at the endpoint, the operator obtained from $P$ by multiplying by $\sqrt\rho$ on the output and dividing by $h$ on the input has kernel
+$$
+ L(z,x)=\Lambda^{-1/2}p_{\tau/2}(z-x)e^{V(x)} .
+$$
+Indeed $\sqrt\rho=u/\sqrt{\Lambda}$ cancels the posterior denominator. Thus $LL^*$ has kernel
+$$
+ \frac{1}{\Lambda}\int p_{\tau/2}(z-x)p_{\tau/2}(z'-x)e^{2V(x)}\,dx .
+$$
+The unknown ground function has left the kernel, but it remains in the centering condition through $u$ and the overall scale still requires $\Lambda$. Factoring the operator in either order has the same positive spectrum. No uniform bound on its second invariant eigenvalue is known from this factorization. The [switching example](Switch.md) explains why replacing the global infimum by unrelated pointwise optimizations can be costly.

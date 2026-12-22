@@ -47,3 +47,13 @@ The numerical tests use Gaussian comparison fields and exactly specified small e
 ## Paths and adverse control
 
 Run **python -IBO paths.py**. Each [tree row](paths.json) records side length, all positive edges, non-tree edges, total swaps, and largest number for one edge. The program checks the actual order of the coordinate paths and both corners of every square. Each graph row records coarse spacing and co-plaquette collisions for alternating and constant selection parity. Reusing the same interior links in successive slices must fail. The samples are finite checks of the arguments in [the mean action estimate](../Entropy.md) and [the graph bound](../Holonomy.md).
+
+## Combined replay
+
+The reference environment used CPython 3.14.7 and [these dependency versions](requirements.txt). In a compatible environment from this directory run
+
+~~~sh
+python -IBO replay.py
+~~~
+
+This runs all five programs as separate processes. Exact results use equality, floating-point comparisons use absolute and relative tolerances of $10^{-8}$, and reported intervals must overlap with bounded radius inflation. Eight deliberate corruptions test the comparator. This verifies the specified fixtures only. The local compiler checks have [separate instructions](../lean/README.md).
