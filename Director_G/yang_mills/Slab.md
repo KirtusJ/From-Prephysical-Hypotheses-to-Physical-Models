@@ -78,3 +78,14 @@ For $sE<u=\delta/4$ the integrand is at most $u$. For $sE>v=\log(4/\delta)$ it i
 ## 5. Physical test
 
 Take a candidate asymptotically free scaling with $\beta$ of order $\log(1/\alpha)$ in step size $\alpha$. The support size $s\alpha$ tends to zero. Every energy in (1) divided by $\alpha$ tends to infinity. Even a state with substantial norm in the band need have no low-energy limit. A physical gap is a lower bound in a different regime. Extrapolating (2) to $s$ of order $1/\alpha$ would make its error bound uninformative. The calculation constructs a lattice test and identifies that failure quantitatively.
+
+## 6. An additional check on the Gaussian calculation
+
+In fact $V_s=1/2$ exactly. The multiplier of the normalized box average in four dimensions has squared norm integrating to one, invariant under all permutations of the axes. Averaging the numerator of the 12 projection symbol over these permutations gives half its denominator. For fixed $k\ge1$ the limit of $c_s(ks)$ is
+$$
+ \int_{\mathbb R^3}\prod_i\left(\frac{\sin(w_i/2)}{w_i/2}\right)^2
+ \left(\frac{1-e^{-|w|}}{|w|}\right)^2
+ \frac{w_1^2+w_2^2}{2|w|}e^{-k|w|}
+ \frac{d^3w}{(2\pi)^3}.
+$$
+To justify the limit substitute $w=s k_{\rm spatial}$ into §3. Both normalized sums are at most one, while the scaled fraction times the damping is bounded by $C |w|e^{-c|w|}$. This proves convergence and strict separation without a cut at finite momentum. The [numerical comparison](checks/lattice.json) at $s=1024$ gives a difference of about $6.57\times10^{-6}$ for three Gaussian colors. That is small enough to matter for any proposed finite-cutoff test. No finite Wilson sample or minimum working $\beta$ has been inferred from these numbers.
