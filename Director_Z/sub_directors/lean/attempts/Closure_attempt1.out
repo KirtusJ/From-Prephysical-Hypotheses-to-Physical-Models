@@ -1,0 +1,61 @@
+Closure.lean:18:4: error: compiler IR check failed at 'List.filterTR.loop._at.SdLean.colCount._spec_3._rarg', error: unknown declaration 'Complex.instDecidableEq'
+Closure.lean:20:4: error: compiler IR check failed at 'List.filterTR.loop._at.SdLean.rowCount._spec_3._rarg', error: unknown declaration 'Complex.instDecidableEq'
+Closure.lean:44:6: error: ambiguous, possible interpretations 
+  Matrix.mul_smul : ∀ (M : Matrix ?m.10110 ?m.10111 ?m.10113) (a : ?m.10112) (N : Matrix ?m.10111 ?m.10109 ?m.10113),
+    M * a • N = a • (M * N)
+  
+  MulAction.mul_smul : ∀ (x y : ?m.10981) (b : ?m.10982), (x * y) • b = x • y • b
+Closure.lean:44:6: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.15158
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+Y : Matrix n n ℂ
+D : ℂ
+hD : D ≠ 0
+hY : Yᴴ * Y = D • 1
+h1 : D⁻¹ • Yᴴ * Y = 1
+h2 : Y * D⁻¹ • Yᴴ = 1
+⊢ Y * Yᴴ = D • 1
+Closure.lean:81:55: error: ambiguous, possible interpretations 
+  _root_.map_one : ∀ (f : ?m.24416), f 1 = 1
+  
+  Matrix.map_one : ∀ (f : ?m.24772 → ?m.24773), f 0 = 0 → f 1 = 1 → Matrix.map 1 f = 1
+Closure.lean:81:55: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.28640
+M : ℕ
+hM : M ≠ 0
+z : ℂ
+h✝ : z = 0 ∨ z ^ M = 1
+h : z ^ M = 1
+⊢ Complex.abs 1 = 1
+Closure.lean:124:0: warning: automatically included section variable(s) unused in theorem 'SdLean.controlled_apply':
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Closure.lean:216:4: error: unknown identifier 'conjTranspose_kronecker'
+Closure.lean:216:4: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.84358
+W : Type u_1
+R : Type u_2
+inst✝⁵ : Fintype W
+inst✝⁴ : DecidableEq W
+inst✝³ : Fintype R
+inst✝² : DecidableEq R
+inst✝¹ : Nonempty W
+inst✝ : Nonempty R
+M a : ℕ
+hM : M ≠ 0
+ha : a ≠ 0
+A : Matrix W W ℂ
+hA : IsClassStep M a A
+C : W → Matrix R R ℂ
+D : ℕ
+⊢ IsClassStep M D ((kroneckerMap (fun x1 x2 => x1 * x2) A 1)ᴴ * controlled fun x => (C x)ᴴ) ↔
+    ∃ c, D = a * c ∧ ∀ (x : W), IsClassStep M c (C x)
+'SdLean.count_of_gram' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.IsClassStep.of_gram' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.closure_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SdLean.closure_iff'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
