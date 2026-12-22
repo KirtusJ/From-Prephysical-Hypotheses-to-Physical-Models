@@ -79,3 +79,21 @@ Use $|a_j|\le2j$, $e^{-\tau t^2}\le1$ and integrate in $e^t$. The runs used $(n,
 ## Relation to prior work
 
 [Angenent's account of nodal properties](https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-21/issue-2/Nodal-Properties-of-Solutions-of-Parabolic-Equations/10.1216/rmjm/1181072953.pdf) and [Ishii, Theorem 3.3](https://arxiv.org/abs/2109.14559) give the parabolic and Laplace-transform context, including the Hermite splitting and zeros moving on a linear scale. The argument above specializes those mechanisms with a uniform tail bound and an exact finite count. The [de Bruijn–Newman comparison for the extended Selberg class](https://arxiv.org/abs/2005.05142) and [recent certified collision work](https://arxiv.org/abs/2611.06245) concern related deformations with different axes or signs. None of their numerical constants is used here. We make no priority claim for the counting principle.
+
+## A late transition under the order-two alternative
+
+For [234446.a1](Spectrum.md), $h$ is even with strict signs $+,-,+$ on the positive half-line. Let $\alpha,\beta$ be the **squares** of the two crossing locations in increasing order. The integral of $h$ vanishes. For a strictly convex function $\phi(y)$ on $y\ge0$ with convergent integrals, its interpolating line through $\alpha,\beta$ has slope $d$. The residual has the signs of $h(\sqrt y)$. Thus
+$$
+\int_{\mathbb R}\phi(t^2)h(t)\,dt > 2d A_2 .
+$$
+Use $\phi(y)=\cosh(x\sqrt y)$ for $x\ne0$ or $\phi(y)=e^{-\tau y}$ for $\tau>0$, whose slopes have opposite signs.
+
+* If $A_2=0$, the order is four and the counting identity leaves no positive damping event.
+* If $A_2<0$, there is a real pair by the local zero count. The total real count is already four and there is no event. The chord also gives $F_\tau(0)>0$.
+* If $A_2>0$, the chord gives $F(x)>0$ for all real $x\ne0$. The initial real count is two. One double event at the center is forced, with no noncentral event possible. Evenness excludes odd multiplicity there.
+
+In the last case the unique positive crossing satisfies $0<\tau_*<1/(4\cdot10^{103})$. Indeed $F_\tau(0)/\tau$ tends to $-2A_2<0$, while Taylor's theorem for $e^{-v}$ at $v\ge0$ gives
+$$
+ F_\tau(0)/\tau\ \ge\ -2A_2+12 A_4\tau-120\cdot2{,}000{,}000\,\tau^2 .
+$$
+The same **absolute** moment estimate used in the inner disk bounds $\int |h(t)|t^6\,dt/720$. The right side is positive at $1/(4\cdot10^{103})$ by [rational arithmetic](checks/scales.py). Thus the ordinary heat time of this hypothetical merger exceeds $10^{103}$ in the dimensionless normalization. It is not an observed event. In particular an exact fourth-order zero would have no such merger.

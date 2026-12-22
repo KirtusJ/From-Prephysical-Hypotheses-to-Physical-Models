@@ -62,3 +62,20 @@ After the broad tasks failed, the assignments were split by proof obligation. Th
 | 22:10:20 | 22:10:57 | Kite 15 | Chord test for damping when the first squared-coordinate moment is nonpositive |
 
 The host performed the ball integrations, independent fixed-point sampling and integer polynomial computations. The two Gemini routes reviewed arguments with explicitly supplied hypotheses. Their responses did not supply an independent execution of these programs.
+
+### Height lattice, controls and export reader
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 22:13:24 | 22:14:13 | Kite 16 | Checked the lower bound on dimensionless heat time in the two-zero alternative |
+| 22:13:24 | 22:13:58 | Meridian 16 | Checked the lattice index factor with all torsion retained |
+| 22:14:25 | 22:15:21 | Kite 17 | Checked the sign of the Green kernel and removable double-root case |
+| 22:14:25 | 22:15:16 | Meridian 17 | Checked real-shift rigidity with the completion fixed |
+| 22:16:47 | 22:17:35 | Kite 18 | Checked the Gaussian variance and factorial in the coefficient sum |
+| 22:16:47 | 22:17:39 | Meridian 18 | No completed answer |
+| 22:18:11 | 22:19:18 | Kite 19 | No completed answer |
+| 22:18:11 | 22:18:29 | Meridian 19 | Checked the exact threshold in the finite-scale decrease argument |
+| 22:19:43 | 22:20:15 | Kite 20 | Reviewed the normalized derivative bound on the perturbed kernel |
+| 22:19:43 | 22:20:15 | Meridian 20 | Proposed an additional control preserving finite cusp asymptotics |
+
+The two export files, index construction and structural comparison of the statements were handled locally, outside the API routes.

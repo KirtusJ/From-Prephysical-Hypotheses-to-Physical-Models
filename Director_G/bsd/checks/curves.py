@@ -117,13 +117,19 @@ def central_sum(cs,u,v):
     err=ceil(S*2*Q(v,S)**(len(p)+1)/(1-Q(v,S)))
     return y[0]-err,y[1]+err
 
-def isolate(N, a, terms=None):
+def isolate(N, a, terms=None, *, perturb=False):
     (u,v),c=center(N)
     n=terms or 11*(1+isqrt(N))
     cs=coeffs(a,n)
     f=[x*S for x in reversed(cs)]
     df=[k*f[n-1-k] for k in range(n-1,0,-1)]
     e,de=tail(n,v)
+    if perturb:
+        need(N==234446 and a==CURVES[N],"perturbation scope")
+        # Reserve one unit each for the value and the q derivative on [1/8,q0].
+        # The initial segment has a separate positive lower bound in Rigidity.md.
+        e+=1
+        de+=1
     def P(x,y): return horner(f,(x,y),e)
     def dP(x,y): return horner(df,(x,y),de)
     p=P(u,v)
@@ -135,7 +141,7 @@ def isolate(N, a, terms=None):
     parity=int(sign(hprime)!=0)
     if parity:
         need(sign(dp)!=0, "central zero need not be simple")
-    todo=[(0,u)]
+    todo=[(S//8 if perturb else 0,u)]
     hits=[]
     visited=0
     while todo:
