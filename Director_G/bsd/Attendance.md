@@ -13,3 +13,19 @@ The parent and guest use the same model family. These are separate prompts with 
 The first guest launch stopped before dispatch on the disk reserve check. The unchanged transient guest launcher was given a working directory on the secondary drive with the pinned base image, kernel, firmware and emulator. The second attempt returned through the guest with its UEFI and Ethernet readback. The standing room had already declined a claim in the preceding study. No room membership was counted. The unavailable API seat and the excluded harness received no task.
 
 Private execution receipts and exact assignments are kept separately from the research notes. The public record gives the mathematical inputs, exposure and decisions.
+
+| Sent | Closed | Seat | Assignment and decision |
+|---|---|---|---|
+| 21:43:18 | 21:43:19 | Kite 00 | Reserve refusal. No delivery |
+| 21:43:18 | 21:43:26 | Meridian 00 | Index calibration accepted |
+| 21:44:08 | 21:44:38 | Kite 01 | Normalization calibration accepted |
+| 21:44:29 | 21:45:18 | Meridian 02 | Checked the index square in quadratic descent. Scaling a single curve without attending to twists fails |
+| 21:44:58 | 21:45:49 | Kite 02 | Logarithmic derivatives at a real shift. Positivity off the critical strip alone cannot identify the central multiplicity |
+| 21:46:47 | 21:47:28 | Meridian 03 | Tested a multiplicity defect under Weil restriction. Retain for explicitly specified formal rules only |
+| 21:46:47 | 21:47:32 | Kite 03 | Tail integral in the squared coordinate. Verified the factorial weights. Raw sign bounds can be strict |
+| 21:49:12 | 21:50:03 | Meridian 04 | No final answer to the combined curve search and proof request. No evidence counted |
+| 21:49:12 | 21:50:16 | Kite 04 | No final answer to the combined heat question. No evidence counted |
+| 21:50:29 | 21:51:12 | Kite 05 | Verified the compact and tail split for Gaussian damping. Treat identically zero negative part separately |
+| 21:50:29 | 21:51:17 | Meridian 05 | Checked the character at a simple cubic root, vertical lines, and division of a relation by two. The director owns the numerical search |
+
+The attendance check compares route, request byte count, reply length and local SHA-256 with each receipt. Guest returns additionally need UEFI, Ethernet readback and both lengths. No delivery counts as a negative attendance event, never a mathematical objection.

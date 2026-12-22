@@ -9,3 +9,5 @@ For every elliptic curve $E/\mathbb Q$, write $r=\operatorname{rank} E(\mathbb Q
 [Clay](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/) lists the problem as unsolved at the time of this review. A [19 December preprint and formalization claim](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026) materially changes the starting point. The status of that claim, its precise scope and what we can establish by independent reasoning must be assessed separately.
 
 The [review record](Review.md) and [participation record](Attendance.md) distinguish our work from the external claims. This research supplement is outside the issued edition.
+
+[Comparison of the December proof claim with the problem statement](Formal.md)
