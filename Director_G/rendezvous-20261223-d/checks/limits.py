@@ -43,9 +43,10 @@ def main():
     peaks=best()
     rs=roots()
     # Entire late portion after the first crossing.
+    move=max(abs(y) for _,y in peaks[1:])/2
     for lines in H,W:
         for pi,t in zip(PI,lines):
-            require(pi-rs[0]*(abs(t[0])+rs[0]*abs(t[1]))>F('.18'),"probability floor")
+            require(pi-rs[0]*(abs(t[0])+rs[0]*abs(t[1]))-move>F('.18'),"probability floor")
     # Tail shift is nonnegative and <= z*c/2. Remove at most that from either surplus.
     c=-H[0][0]-W[0][0]
     d=H[0][1]+W[0][1]

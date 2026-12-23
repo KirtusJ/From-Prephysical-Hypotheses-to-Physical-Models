@@ -52,6 +52,7 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 
 | Model | Why it is retained |
 |---|---|
+| [Thermal reversals with finite measurements](../Director_G/rendezvous-20261223-d/README.md) | Sampling limits for resolving four reversals and a conditional calibration experiment with a false-report control. |
 | [Thermal detector and rate variations](../Director_G/rendezvous-20261223-c/Sensitivity.md) | Changing an instrument or the fast direction can reduce the four reversals. The unchanged generator and temperature claim survives. [Individual signals](../Director_G/rendezvous-20261223-c/README.md) |
 | [Time-independent convex comparison functions](../Director_G/rendezvous-20261223-c/Construction.md) | A smooth strictly convex function with infinitely many simple changes and analytic choices with arbitrarily many finite changes. These are designed mathematical observables. [Curvature threshold](../Director_G/rendezvous-20261223-c/Order.md) |
 | [Symmetric and perturbative comparison models](../Director_G/rendezvous-20261223-b/Review.md#alternative-constructions) | Claude's four rational roots pass. Gemini's proposed equilibrium, modes and slow-amplitude sign test pass. Its small-offset argument remains a lead. [Exact subsidiary checks](../Director_G/rendezvous-20261223-b/results/variants.txt) |
