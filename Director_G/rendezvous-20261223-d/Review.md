@@ -36,7 +36,7 @@ Google Gemini Desktop received a self-contained timing question in ordinary math
 
 ## Reproduction
 
-Use the directory containing this file. The reference run used Python 3.14.7 on x86-64 Windows and NumPy 2.5.5 for the last two commands only. All checks use explicit exceptions, including under optimization.
+Use the directory containing this file. The reference run used Python 3.14.7 on x86-64 Windows and NumPy 2.5.5 for the two simulated counting experiments. All checks use explicit exceptions, including under optimization.
 
 ```text
 python -IB -O checks/model.py
@@ -48,6 +48,8 @@ python -IB -O checks/faults.py
 python -IB -O checks/sampling.py
 python -IB -O checks/combined.py
 ```
+
+An additional, optional [propagation check](checks/propagate.py) uses NumPy 2.5.5 and SciPy 1.18.1. Run `python -IB -O checks/propagate.py` with one BLAS thread. It integrates the forward shutter using a block matrix exponential, then solves for [the reported ties](results/propagate.txt) numerically. It shares the measurement inputs and provides a separate arithmetic check. The algebraic count is established by the piecewise sign argument. Last-digit differences in the printed numerical comparisons can vary by platform.
 
 The [combined test](checks/combined.py) uses PCG64 seed 23122627 for the published channel, a uniform grid phase per experiment and independent fresh trials within the 32 quarter-unit gates. Its [record](results/combined.txt) gives the results in the 012 assignment. For all assignments it checks that both ties sit inside the sampled window and their spacing exceeds one gate.
 
