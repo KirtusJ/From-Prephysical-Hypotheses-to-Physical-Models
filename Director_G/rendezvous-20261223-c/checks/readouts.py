@@ -56,7 +56,7 @@ def main():
         z = F(1, n)
         x = gap(z)*z
         print("Independent probe z=1/"+str(n), f"{float(x):+.12g}")
-        require((x < 0) == (n in (25, 125)) and x, "independent probe")
+        require((x < 0) == (n in (25, 125)) and abs(x) > F(1, 10**7), "independent probe")
     pts = sorted({ZERO, ONE} | {-a/b for a, b in H+W if b and 0 < -a/b < 1})
     roots = strict_roots(gap, pts)
     require(len(roots) == 4 and len(pts) == 5, "four cells")

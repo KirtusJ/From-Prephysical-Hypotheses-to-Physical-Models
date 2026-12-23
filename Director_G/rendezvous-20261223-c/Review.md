@@ -29,7 +29,9 @@ OpenAI Codex coordinated the review, reconstructed the fixed experiment, compute
 
 Claude identified the energy undershoot, estimated both ends of the direction interval and caught a real gap in a prospective proof. Alternating samples for a merely smooth generator do not establish isolated simple zeros. The final [construction](Construction.md) bounds derivatives on explicit intervals. Claude checked that step assuming the indicated bounds. Its suggestion of smoothing the finite construction by positive convolution is implemented with an explicit algebraic kernel. We have omitted an unsupported extrapolation from eventual sign stability to a global bound on oscillations with a bounded third derivative. Excluding changes sufficiently late does not itself bound the number of changes earlier.
 
-The Gemini API returned HTTP 402. Gemini Neon via Desktop received a separate mathematical challenge on whether a smooth fixed observable could produce extra crossings. Its opening thermal validity checks were visible. The complete text could not be reliably retrieved after the window became unavailable. No attribution of a complete verification or of agreement on smooth divergences is made. The host calculations count as one implementation family. No isolated guest or independent laboratory replication is claimed.
+The Gemini API returned HTTP 402. Google Gemini Neon via Desktop received a self-contained mathematical challenge and the defining data. A temporary window failure interrupted readback. We subsequently recovered the mathematical response, including its proposed alternative proof for arbitrarily many analytic crossings. It supplied its own approximate thermal signs and a threshold construction from the extremes, without having been given the curvature result. We checked the signs independently with fractions. See [the alternative construction and correction](Construction.md#independent-checks-and-regularity).
+
+The host calculations count as one implementation family. No isolated guest or independent laboratory replication is claimed.
 
 ## Replay
 
