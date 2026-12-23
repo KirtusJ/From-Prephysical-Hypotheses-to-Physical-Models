@@ -45,4 +45,14 @@ With an independently estimated bath shared across times, the last certified-fou
 
 A combined test uses 32 forward exposures, interval and width 0.25, a random phase per run, and 0.4% swaps. Even with $10^{15}$ draws per arm per gate, 4,296 runs have four exact sampled alternations and only 1,171 certify four. At 1,000 draws the raw average is 15.09 alternations, far beyond the four in the underlying curves, with none certified. [All counts](results/sampling.txt).
 
+In the [combined detector test](results/combined.txt), applying the normalized published matrix with the same quarter-unit schedule retains two noiseless reversals for **every** phase and all six state assignments. For assignment 012 and a known reported bath, the results separate what reaches the detector from what the counts support.
+
+| Draws per preparation per gate | Mean raw changes | Experiments certifying at least one | Experiments certifying two |
+|---:|---:|---:|---:|
+| 1,000 | 15.091 | 0 | 0 |
+| 1 million | 12.352 | 0 | 0 |
+| 1 trillion | 7.140 | 20,000 | 0 |
+| 100 trillion | 2.321 | 20,000 | 25 |
+| 1 quadrillion | 2.000 | 20,000 | 20,000 |
+
 These simulations draw aggregated counts directly. They do not represent trillions of physically acquired observations. The simulations illustrate performance under the specified designs. The probability guarantees follow from the inequalities, separately from the simulation.
