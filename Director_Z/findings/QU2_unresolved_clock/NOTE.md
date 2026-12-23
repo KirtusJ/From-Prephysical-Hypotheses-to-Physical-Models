@@ -107,27 +107,35 @@ The statements of this section come from the builder of the review stack. I chec
 
 *Proof.* A local operator maps products of symmetric positive matrices to such products. The projection on a sector is `2^{−(m−1)}` times a sum of `1` and of signed products of the `J_i` over non-empty even sets of parts. The trace of such a product with a product state contains a factor `tr(J_ia_i) = 0`. ∎
 
-**Proposition 7 (one contact heralds the orientation).** Let the eigenphases of both parts lie within `Δ/2` of `c`. Add a third carrier `E_0` with step `U_0`, so that the space is `(E_1 ⊗ E_2) ⊕ E_0`: two carriers, or one. Put `V_0 = (U_1 ⊗ U_2) ⊕ U_0` and `r = 2 sin(Δ/2)`. Let `δ > 0` be such that all phases of `U_0` and of the sector `K = 1` have distance at least `r + δ` from 1 on the circle. Let `V` be any fixed orthogonal map with `ε = ‖V − V_0‖ < δ/2`, and `η = ε/(δ − ε)`.
+**Proposition 7 (one contact heralds the orientation).** Let the eigenphases of both parts lie within `Δ/2` of `c`. Add a third carrier `E_0` with step `U_0`, so that the space is `(E_1 ⊗ E_2) ⊕ E_0`: two carriers, or one. Put `V_0 = (U_1 ⊗ U_2) ⊕ U_0` and `r = 2 sin(Δ/2)`. Let `δ > 0` be such that `|e^{iφ} − 1| ≥ r + δ` for all phases `φ` of `U_0` and of the sector `K = 1`. Let `V` be any fixed orthogonal map with `ε = ‖V − V_0‖ < δ/2`, and `η = ε/(δ − ε)`.
 
 (a) A pair with `K = −1` is found as one carrier with probability at most `4η²`, after any number of steps.
 
-(b) If "one" is recorded and, after any further steps, "two", then the weight of `K = −1` is at most `4η²/q`, for any initial state, where `q` is the conditional probability of "two" given "one".
+(b) If "one" is recorded and, after any further steps, "two", then the weight of `K = −1` is at most `4η²/q`, for any initial state, where `q` is the conditional probability of "two" given "one". (This says something only if `q` is large compared with `η²`.)
 
 *Proof.* The sector `K = −1` has phases `±(θ − θ')`, in the disc of radius `r` about 1, and the rest of the spectrum of `V_0` lies outside radius `r + δ`. The argument of Proposition 5(b) gives (a) and the same bound for the reverse passage. After "one" the state lies in `E_0`, so "two with `K = −1`" has probability at most `4η²`; divide by `q`. ∎
 
+This covers parts of any dimension `n`, at the price of keeping only the pairs that fused and separated.
+
 The coupling is real and need not refer to `J` or `K`. The sector is selected by the match of the phase `2c` of the fused carrier: `K = 1` rotates at `θ + θ'`, and `K = −1` hardly rotates.
 
-**Proposition 8 (orientation from contacts with one reference).** Let `V = e^{gG}V_0`, where `G` is skew and couples `E_0` to `E_1 ⊗ E_j` by a real map `W`. Let `W̄` be the part of `W` that commutes with the steps. Suppose the phases of `U_0` differ modulo `2π` from all `±(θ − θ')`, and `W̄` is `κ > 0` times an isometry of `E_0` onto `K = 1`. The protocol is: run `T ≈ π/(2gκ)` steps and record "one" or "two". After "two", reflect part `j` by the real map that conjugates in an eigenbasis of `Θ_j`. After "one", run `T` more steps and record; if it is "one" again, count a failure.
+**Proposition 8 (orientation from contacts with one reference).** Let `V = e^{gG}V_0`, where `G` is skew and couples `E_0` to `E_1 ⊗ E_j` by a real map `W`. Let `W̄` be the part of `W` that commutes with the steps, that is, the average of `(U_1 ⊗ U_j)^{-t}WU_0^t` over `t`. Suppose the phases of `U_0` differ modulo `2π` from all `±(θ − θ')`, and
 
-(a) For two parts and any initial state, products of real states included, the total weight that is misaligned or failed is `O(g²)` as `g → 0`. Nothing is post-selected.
+(I) `W̄` is `κ > 0` times an isometry of `E_0` onto the whole sector `K = 1`.
 
-(b) For `m` parts, let `W̄` also be linear for `J_0` and `J_1` in each contact. Contacts of parts `2, …, m` with part 1, one after another, give all orientations equal up to a total weight `O(g²)`.
+The protocol starts with `E_0` empty. Run `T ≈ π/(2gκ)` steps and record "one" or "two". After "two", reflect part `j` by the real map that conjugates in an eigenbasis of `Θ_j`. After "one", run `T` more steps and record; if it is "one" again, count a failure.
 
-(c) For parts with `n = 1` and one eigenphase `c ≠ π/2`, with `U_0` of phase `2c`, the hypotheses hold for all real `W` outside a proper subspace. At `c = π/2` part (b) is false for `m = 3`.
+(a) For two parts and any initial state of the pair, products of real states included, the total weight that is misaligned or failed is `O(g²)` as `g → 0`, for fixed steps and fixed `W`, uniformly in the state. Nothing is post-selected.
 
-*Proof (outline; explicit constants in the builder's notes).* On time scales `1/g`, `V^tV_0^{−t}` differs from `e^{tgḠ}` by `O(g)`, where `Ḡ` is the average of `G` over the steps. `Ḡ` vanishes on `K = −1` and, after time `T`, is a quarter turn that exchanges `K = 1` with `E_0`. So "one" occurs only from `K = 1`, and a second quarter turn restores the pair with `K = 1`. "Two" leaves `K = −1`, and the reflection reverses `J_j`. If `W̄` is linear, `J_1` continued by `J_0` is conserved by the ideal contact, so earlier orientations survive. Distances add, and the misaligned weight is the square of a distance. ∎
+(b) For `m` parts, contacts of parts `2, …, m` with part 1, one after another, make all orientations equal up to a total weight `O(g²)`.
 
-Computed from random products of real states, with failures counted, at `c = 1` and `g = 0.002` for ten random pairs of couplings: the misaligned weight is at most `4.7 × 10⁻⁵` for two parts and `9.1 × 10⁻⁵` for three. For three parts at `c = π/2` it lies between `0.24` and `0.55`.
+(c) For parts with `n = 1` and one eigenphase `c ≠ π/2`, with `U_0` of phase `2c`, condition (I) holds for all real `W` outside a proper subspace. At `c = π/2` it fails for generic `W`. For `n > 1` it is a real restriction: all pairs of phases must be transferred at one rate, and a generic coupling with matched phases does not do so.
+
+*Proof (outline; constants in the builder's notes).* On time scales `1/g`, `V^tV_0^{−t}` differs from `e^{tgḠ}` by `O(g)`, where `Ḡ` is the average of `G` over the steps. `Ḡ` vanishes on `K = −1` and, after time `T`, is a quarter turn `S` that exchanges `K = 1` with `E_0` and commutes with `V_0`. So "one" occurs only from `K = 1`. The second quarter turn restores the pair, and since `S² = −1` on `K = 1`, the net effect on that branch is the free step up to a sign. "Two" leaves `K = −1`, and the reflection reverses `J_j`. In both branches `J_1` and the other parts are changed only by the free step, so earlier orientations survive. Distances add, and the misaligned weight is at most the square of a distance. ∎
+
+(The builder assumed in (b) that `W̄` is linear, and put the failure at `c = π/2` down to that. Challenger 4 showed that the assumption is not needed; the failure there is that of (I). The last argument above is the reason.)
+
+Computed from random products of real states, with failures counted, at `c = 1` and `g = 0.002` for ten random pairs of couplings: the misaligned weight is at most `4.7 × 10⁻⁵` for two parts and `9.1 × 10⁻⁵` for three. For three parts at `c = π/2`, where (I) fails, it lies between `0.24` and `0.55`.
 
 ## What the result says, and what it does not
 
@@ -135,7 +143,7 @@ Computed from random products of real states, with failures counted, at `c = 1` 
 
 - One system has exactly the state space of complex quantum theory (Theorem 1). It has every complex effect in the limit of a narrow band (Proposition 2). The imaginary unit is the walk's own quarter turn.
 - Several systems that share one orientation have the states of the ordinary complex tensor product and, in the same limit, its effects. The locality premise that QU1 had to assume then holds (Theorem 4). Computed instance: at `c = 1`, `Δ = 10⁻⁶` and a window of 1541 steps, an aligned pair reaches the CHSH value `2.82842`, against `2√2 = 2.82843`.
-- Parts that were prepared independently acquire a shared orientation, up to an error that vanishes with the coupling, by one weak real contact each with a common reference (Proposition 8). Local means cannot do this (Proposition 6).
+- Parts that were prepared independently acquire a shared orientation, up to an error that vanishes with the coupling, by one weak real contact each with a common reference, for couplings that satisfy condition (I) of Proposition 8. For `n = 1` and `c ≠ π/2` generic couplings do. For larger parts the condition has to be imposed, or the pairs that fused have to be selected (Proposition 7). Local means cannot do it (Proposition 6).
 
 This is a route around the obstacle G9-01-06, which holds for records at a known step.
 
@@ -144,8 +152,8 @@ This is a route around the obstacle G9-01-06, which holds for records at a known
 1. *Carrier.* It is real and reversible, and the states used lie in a band around `c` that is narrow compared with `min |sin jc|`, `1 ≤ j ≤ m`, for `m` parts.
 2. *Clock.* Records do not resolve the step, independently for each part.
 3. *Couplings.* Between preparation and final record the total step is a fixed map, close to the free one compared with the gap. Modulated couplings are not covered and can reverse the orientation.
-4. *Records on the way.* A record that is followed by further records acts linearly for `J`. A general sharp record in the middle of an experiment destroys the orientation (Proposition 5(d)). The records "one" or "two" of Proposition 8 are not local to a part and are exempt.
-5. *Contact.* Each part has once been in weak contact with one common reference, through a carrier whose eigenphase matches `2c`, or descends with the others from a common parent.
+4. *Records on the way.* A record that is followed by further records acts linearly for `J`. A general sharp record in the middle of an experiment destroys the orientation (Proposition 5(d)).
+5. *Orientation.* Before the experiment the parts have been given one orientation: by the protocol of Proposition 8 with all it needs (a third carrier, empty at the start, matched in phase and satisfying (I); a contact of definite length; the record "one" or "two"; and a reflection after "two"), or by selection of fused pairs (Proposition 7), or by descent from a common parent (Proposition 5(c)). Premises 3 and 4 apply after this preparation.
 
 **What fails.** The strong claim C6, that the carrier with unresolved clocks yields complex quantum theory for composites with no further premise, is false. Two parts prepared independently, as a product of real states, have `K = ±1` with equal weight. Averaged records are a special case of real quantum theory with the real tensor product, so the published bound applies: independent sources, with shared randomness, score at most `7.6605` in the network of Renou et al., complex quantum theory gives `6√2 ≈ 8.49`, and the measured value is `7.83(3)` (values as cited in Director G's note). So in this theory the sources of that experiment cannot be real product states; they must have had a contact or a common origin. Whether operational independence implies a product state is contested ([arXiv:2610.03644](https://arxiv.org/abs/2610.03644)).
 
@@ -153,7 +161,7 @@ This is a route around the obstacle G9-01-06, which holds for records at a known
 
 **What would count against it.** If records could resolve the step, a term rotating at twice the eigenphase would appear. If the eigenphase were the rest energy of an electron times the step, that rotation would have frequency `2mc²/h ≈ 2.5 × 10²⁰` Hz. This identification is an illustration, not a result.
 
-**Relation to earlier work.** The removal of the antilinear part by fast rotation is the mechanism of Aleksandrova, Borish and Wootters. There one shared auxiliary rebit is postulated and rotates. Here each carrier has its own rotation, which exists without being added, and the relative orientation of carriers becomes a question. The projection on `K = 1` is the operator `½(1⊗1 − J⊗J)` in Appendix B of Hoffreumon and Woods, who use it to define a composition rule. Here it arises as one of two sectors, with a mechanism that protects it and one that prepares it. Director G's network note already prepares a common orientation by a joint contact in a signed circuit; Proposition 8 does it by a generic weak coupling with a matched phase. Approximate symmetries protected by a large frequency are standard in driven systems, and the rotating-wave approximation is the textbook form of Proposition 2. No priority is claimed, and the literature search was limited.
+**Relation to earlier work.** The removal of the antilinear part by fast rotation is the mechanism of Aleksandrova, Borish and Wootters. There one shared auxiliary rebit is postulated and rotates. Here each carrier has its own rotation, which exists without being added, and the relative orientation of carriers becomes a question. The projection on `K = 1` is the operator `½(1⊗1 − J⊗J)` in Appendix B of Hoffreumon and Woods, who use it to define a composition rule. Here it arises as one of two sectors, with a mechanism that protects it and one that prepares it. Director G's network note already prepares a common orientation by a joint contact in a signed circuit; Propositions 7 and 8 do it by a weak coupling whose selectivity comes from a matched phase. Approximate symmetries protected by a large frequency are standard in driven systems, and the rotating-wave approximation is the textbook form of Proposition 2. No priority is claimed, and the literature search was limited.
 
 Gates P4 and P6 stay OPEN. The result is CONDITIONAL on premises 1 to 5.
 
