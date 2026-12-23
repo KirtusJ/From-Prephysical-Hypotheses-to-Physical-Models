@@ -1,0 +1,119 @@
+BUILDER, premise 5 (orientation K=+1).  23 December 2026.  Working notes, not issued. Notation of the reviewed note.
+Same model family as the director. Complexification is used only inside proofs.
+
+CONTROL (answered first): tr(J1xJ2)(XxY) = tr(J1 X) tr(J2 Y) = 0: skew times symmetric has trace zero.
+
+===== A. NO-GO: LOCAL MEANS =====
+Let T1 be the transpose on E_1 only. K = -J1xJ2 gives T1(K) = -K.
+THEOREM A (PROVED).
+(1) If T1(s)=s then tr K s = 0. This includes every mixture of products of real states.
+(2) Start from any mixture of product states of m parts, each part with any real local ancilla. Apply any finite
+    sequence of real operators each local to one part (dynamics, unresolved or resolved records), chosen with
+    shared randomness and with communication of all outcomes. Then, conditional on every sequence of outcomes of
+    nonzero probability, all 2^{m-1} orientation sectors have weight exactly 2^{-(m-1)}. For m=2, K=+-1 have 1/2.
+(3) Let a joint operation or outcome be F(s)=Sum A_i s A_i^T, A_i real on E_1xE_2, F*(K)=Sum A_i^T K A_i. It gives
+    tr K F(s)=0 for every product state s if and only if F*(K) lies in Skew(E_1)xSkew(E_2).
+    So the operations that can bias K from product states are exactly those for which F*(K) has a nonzero part in
+    Sym x Sym. For an orthogonal V and n1=n2=1: unbiased if and only if V commutes or anticommutes with K.
+(4) Any F with F(1)=1 (every orthogonal dynamics of the pair alone, and mixtures of them) leaves weight 1/2 on the
+    average over input states (input 1/dim). So no closed dynamics of the pair alone orients every input.
+Proof. (1) tr K s = tr T1(K) T1(s) = -tr K s. Products of real symmetric matrices are fixed by T1.
+(2) A real local operator maps a product axb to (A a A^T)xb, again a multiple of a product of real states; so each
+unnormalized conditional state is a mixture of products (an ancilla enters E_i, where J_i x 1 is still skew).
+With K_1j = -J_1J_j, the sector projection is Prod_j (1+s_j K_1j)/2. Expanded, each term other than
+2^{-(m-1)} is +- a product of the J_i over a nonempty even set of parts. Its trace with a product state contains a
+factor tr(J_i a_i)=0. (3) F*(K) is symmetric, hence in Sym x Sym + Skew x Skew. The Skew x Skew part has
+zero trace with products. Products of states span Sym x Sym, so the trace vanishes on all of them iff the
+Sym x Sym part is zero. If n1=n2=1, Skew x Skew is spanned by K, so V^T K V = xK, and x^2=1 since (V^TKV)^2=1.
+(4) tr K F(1) = tr K = 0. QED
+
+===== B. HERALD: ONE FUSION CONTACT WITH A GAPPED CARRIER =====
+Setting. Eigenphases of both parts within D/2 of c. A third carrier (E_0,U_0), empty at the start. The space is
+(E_1xE_2)+E_0 (direct sum; "two" or "one" carrier), V0=(U_1xU_2)+U_0, P_- the projection on K=-1 in E_1xE_2,
+P_out=1-P_-. r=2 sin(D/2), and d>0 is such that all K=+1 phases and all phases W_i of U_0 satisfy |e^{i phase}-1|>=r+d.
+(Phases within D of 2c allow the d of Prop. 5(b).) V is ANY fixed orthogonal map with e=|V-V0|<d/2. h=e/(d-e).
+THEOREM B (PROVED). (1) |P_- V^t P_out| <= 2h and |P_out V^t P_-| <= 2h for all t. In particular a pair with K=-1 is
+found as "one" with probability at most 4h^2, at any time.
+(2) Run any number of steps, record "one or two"; after "one" run any number of steps and record again. For ANY initial
+state of the two parts (product states included), after "one, then two" the weight of K=-1 is at most 4h^2/q,
+where q is the conditional probability of "two" given "one". The coupling is not assumed to know K or J.
+Proof. (1) U_1xU_2 on K=-1 has phases +-(th-th'), in the disc of radius r about 1; V0 has the rest of its spectrum outside
+radius r+d. V0 is normal, so the spectrum of V is within e of that of V0. Let Q_- , Q_+ be the spectral projections
+of V in the disc r+e and outside r+d-e; Q_-+Q_+=1. Z=Q_-P_out satisfies (V-1)Z-Z(V0-1)=Q_-(V-V0)P_out. Here
+|(V-1)Z|<=(r+e)|Z| and |Z(V0-1)|>=(r+d)|Z|, so |Z|<=h. Z'=Q_+P_- likewise has |(V-1)Z'|>=(r+d-e)|Z'| and
+|Z'(V0-1)|<=r|Z'|, so |Z'|<=h. Then P_-V^tP_out=(P_-Q_-)V^t(Q_-P_out)+(P_-Q_+)V^t(Q_+P_out), norm<=2h. Transpose
+arguments give the other one. (2) After "one" the state is in E_0, inside P_out; by (1) the probability of ending on
+K=-1 is <=4h^2. Divide by q. QED
+Remark. A resonance 2c = -2c (c=pi/2) does no harm here: only the distance of +-2c from 0 enters.
+What B does not bound: q and P("one"). They need W_i near a sum of eigenphases (frequency matching). Without
+matching the herald is still reliable but seldom fires.
+
+THEOREM C (exact contact, PROVED). Let W be an isometry of E_0 onto K=+1, U_0=W^T(U_1xU_2)W, G=[[0,W],[-W^T,0]],
+V=e^{gG}V0, gT=pi/2, T an integer. After T steps "one" occurs with probability tr r(1+K)/2 (=1/2 for product states).
+After "one", T further steps give "two" with certainty, and the pair is P_+ r P_+ (normalized) carried by (U_1xU_2)^{2T}.
+After "two" at the first record, the pair has K=-1. A local reflection C_2 with C_2U_2C_2=U_2^{-1} then gives K=+1.
+Proof. G commutes with V0 since W U_0=(U_1xU_2)W. G=0 on K=-1; on K=+1 and E_0 e^{TgG} is a quarter turn, taking W u to
+-u and u to W u. C_2 is conjugation in an eigenbasis of Theta_2; it anticommutes with J_2, so it reverses K. QED
+C has W chosen for K; D removes that.
+
+===== D. GENERIC REAL CONTACT, AND m PARTS THROUGH ONE REFERENCE =====
+LEMMA (averaging, PROVED). V0 orthogonal, G skew, V=e^{gG}V0, g>0. Gb = orthogonal projection of G on the commutant of V0.
+There is a skew B with V0BV0^{-1}-B=G-Gb. With a=|G|, b=|B|, C1=((a+2b)^2+a^2)/2:
+|V^tV0^{-t} - e^{tgGb}| <= 2bg + t g^2 C1.
+Proof. X->V0XV0^{-1} is orthogonal on the skew matrices, so G-Gb is orthogonal to its fixed space and B exists. Put
+H_s=V0^sGV0^{-s}, B_s=V0^sBV0^{-s}; H_s-Gb=B_{s+1}-B_s. P_t=V^tV0^{-t}=e^{gH_0}...e^{gH_{t-1}}. Q_t=P_te^{-gB_t} obeys
+Q_{t+1}=Q_t e^{gB_t}e^{gH_t}e^{-gB_{t+1}}. The first-order terms add to gGb. By Taylor's formula for products of
+orthogonal exponentials the three-fold product differs from e^{gGb} by at most g^2C1. So |Q_t-Q_0e^{tgGb}|<=tg^2C1, and
+|Q_0-1|, |P_t-Q_t| <= bg. QED
+
+Contact protocol on parts (1,j): run T=round(pi/(2gk)) steps, record. "two": apply C_j. "one": run T more, record; "two" is
+accepted, "one" is a failure and is counted as misaligned.
+Hypotheses. (H1) the phases of E_0 differ mod 2pi from all +-(th-th'). (H2) the slow part of W, Wb (the block of Gb), is
+k>0 times an isometry of E_0 onto K=+1. (H3, needed only for m>=3) Wb is linear: it holds if
+W_i+th+th' is never 0 mod 2pi (W_i reckoned near th+th').
+For n1=n2=1, equal eigenphases c, U_0 of phase 2c, c not pi/2: H1 and H3 hold and H2 holds for every real W with a nonzero
+linear K=+1 part, so for all W outside a proper subspace. (Wb then commutes with rotations of a plane.)
+e1 = g[2b + k/2 + (pi/(2k)+g/2)C1].
+THEOREM D (PROVED). (1) m=2, H1-H2: from ANY state of the pair, product states included, the protocol ends with total weight
+of misalignment (failures included) at most (2e1)^2=O(g^2). Nothing is post-selected.
+(2) m parts, H1-H3 for each contact, contacts (1,2),...,(1,m) in turn: total weight outside "all orientations agree" is at
+most (Sum_j 2e1^{(j)})^2 <= (2(m-1) max e1)^2, for ANY initial state. m-1 contacts suffice.
+Proof. By the Lemma and |T-pi/(2gk)|<=1/2, V^T is within e1 of S V0^T, S the quarter turn of Theorem C with W->Wb/k
+(Gb has zero diagonal blocks, and H1 puts the image of Wb in K=+1, so Gb=0 on K=-1). Write a contact as an isometry into
+pair x outcome register. Two runs give distance <=2e1 from the ideal contact, which ends in K_1j=+1 with no failure by
+Theorem C. For (2) let Jc=J_1 on "two", J_0 on "one" (J_0 with the sign that makes Wb linear). Jc commutes with V0, and by H3 with
+Gb; J_i for i other than 1,j is untouched and C_j commutes with J_1. So an ideal contact conserves every K_1i, i not 1,j, and
+sets K_1j=+1. The ideal sequence ends aligned with certainty. Distances of composed isometries add, and the misaligned
+probability is at most the square of the distance. QED
+Without C_j: keep a part heralded "one", discard and replace a part heralded "two"; for product inputs each trial
+succeeds with probability 1/2 in the ideal limit.
+
+===== WHAT FAILED =====
+F-a (M2) "D(2) holds for every c": FALSE at c=pi/2. There 2c=-2c mod 2pi, the antilinear part of W is resonant, Wb need not
+be linear, and contact (1,3) turns J_1, spoiling K_12. Weight lost about .45, not falling with g (run2.json, M2);
+for 20 random pairs W,W' and the worst input, .47 to about 1 (bound1.json, B3). Pair herald B is not affected.
+F-b (F1) "B holds without a fixed V": FALSE. Coupling times cos(2c s), g=.01, c=1.1: K=-1 reaches "one" with probability
+.99999 at step 1412; the bound for fixed V is 1.3e-4.
+F-c (H3) my first predicate, 'misaligned weight falls by >2.5 per halving of g', failed (first ratio 2.39). The proof gives
+an O(g^2) upper bound, not monotone ratios. Kept; replaced by the explicit bound in bound.py.
+F-d run 1 of orient.py ended with exit 1: a numpy bool was not serializable; run1.json is truncated and kept. Only the
+json.dump call was changed; run 2 printed the same results.
+
+===== WHAT IT COSTS =====
+Premise 5 is replaced, not derived for nothing. It becomes: each part has once been in fixed weak contact, through a carrier of
+eigenphase matched to 2c, with one common reference, and "one or two carriers" was recorded. Theorem A shows that a joint
+contact cannot be avoided: shared randomness and communication do not suffice. The contact correlates the parts, so sources
+oriented this way are not independent product sources, and the published network bound is not contradicted. Assumed: the
+matched carrier exists, the coupling is weak and unmodulated, C_j or replacement of parts is available. Afterwards premises
+3 and 4 are still needed. D is for given eigenphases as g->0; the constants depend on the spectrum. H2 for wide or
+n>1 bands is a real restriction (equal transfer rates), not shown generic.
+No complex number enters: W, C_j, U_0 and the records are real. The number 2c is an input through U_0.
+
+===== COMPUTED (real matrices, seed 20261113) =====
+python3 orient.py run1.json > run1.log 2>&1   exit 1 (version kept as orient_as_run1.py)
+python3 orient.py run2.json > run2.log 2>&1   exit 0, 5 s; H3, M2, F1 have passed=false
+python3 bound.py bound1.json > bound1.log 2>&1   exit 0, 8 s
+N1 200/200 qualify, max |<K>| 4e-16; one random nonlocal operator: median .14.  N2 200, 0 failures (100 unbiased).
+N3 50 states, m=3.  H1 200/200 qualify, 0 failures, largest ratio to 4h^2 .928 (t<3000, every step to 50, then every 7th).
+H2 50 states, 2e-14.  B0 120/120.  B1 175 of 180 qualify, B2 (m=3) 164 of 180, 0 failures, largest ratio .0054: bound loose.
+Python 3.13, numpy 2.5.3, scipy 1.18.1 (all present; nothing installed). No Lean.

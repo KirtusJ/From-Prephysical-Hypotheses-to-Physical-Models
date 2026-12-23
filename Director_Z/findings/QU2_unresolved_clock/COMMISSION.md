@@ -71,3 +71,11 @@ The first round (two challengers, one formalizer) refuted wording in C1, C4 and 
 - **P12.** Three parts, `c = 1.0`, random static three-body coupling: the probability of leaving the aligned sector stays below `8ε²/(δ_3 − ε)²` for 20000 steps. Control: at `c = π/2`, where `δ_3 < 0`, the coupling found by challenger 2 leaves it with probability above 0.99.
 - **P13 (control, must fail to protect).** A coupling modulated at twice the eigenphase, of size 0.01, reverses `K` with probability above 0.99.
 - **P14.** For eigenphases `(d, 2d)` every clock of Theorem 1 has `|ŵ(d)| ≤ 1/√2`, so sharp complex effects are out of reach there.
+
+## Second addendum, fixed before run 6 (24 December 2026 UTC)
+
+The builder replaced the bare premise of a common orientation by a contact protocol, with a no-go for local means. The checker tests these with code written separately from the builder's program. In `qu2_check.py`:
+
+- **P15.** From products of real states of three parts, random local operators chosen with shared randomness and communicated outcomes leave each of the four orientation sectors with weight 1/4, conditional on the outcomes (100 runs, 1e-9).
+- **P16.** For a random fixed real coupling to a third carrier of eigenphase near `2c`, a pair with `K = −1` is found fused with probability at most `4η²` over 5000 steps (20 couplings, `c` including `π/2`).
+- **P17.** The contact protocol at `c = 1`, from product states and with failures counted, ends misaligned with probability below 0.01 at `g = 0.002`, for two parts and for three. Control: at `c = π/2` with three parts it must fail (above 0.1).

@@ -1,6 +1,7 @@
 """QU2 checker. Usage: python3 -B qu2_check.py OUTDIR   (OUTDIR must not exist)
 
-Predicates P1 to P9 are fixed in COMMISSION.md (committed before the first run).
+Predicates P1 to P9 are fixed in COMMISSION.md (committed before the first run), P10 to P14 in its
+addendum (committed before run 4).
 All input data are real. The complex structure J is computed from the step.
 """
 import itertools, json, os, sys
@@ -191,6 +192,8 @@ def main(out):
         errs.append(err / bound); worst = max(worst, err / bound)
     R["P4"], ok["P4"] = dict(largest_ratio=worst, median_ratio=float(np.median(errs))), bool(worst <= 1)
 
+    worst_p4 = worst
+
     # P5
     rows = []; good = True
     for n1, n2 in ((2, 2), (2, 3)):
@@ -289,6 +292,87 @@ def main(out):
         A, B = A @ V, B @ U0; out_ = out_ + a*(A.T @ W @ B + A @ W @ B.T)
     q1, q2, q3 = np.abs(Pm @ out_).max(), np.abs(J1 @ out_ - out_ @ J0).max(), np.abs(out_).max()
     R["P9"], ok["P9"] = dict(least_multiplier=z, minus_part=q1, nonlinearity=q2, size=q3), bool(q1 < TOL and q2 < TOL and q3 > 1e-2)
+
+    # P10 (same instances as P4: the P4 bound divided by 2)
+    R["P10"], ok["P10"] = dict(largest_ratio=2*worst_p4), bool(2*worst_p4 <= 1)
+
+    # P11
+    def lin2(X, J1, J2):
+        Y = (X - J1 @ X @ J1)/2
+        return (Y - J2 @ Y @ J2)/2
+    ratio = 0
+    def window(X, U1, U2, T1, T2):
+        X = sum(np.linalg.matrix_power(U1, t).T @ X @ np.linalg.matrix_power(U1, t) for t in range(T1))/T1
+        return sum(np.linalg.matrix_power(U2, t).T @ X @ np.linalg.matrix_power(U2, t) for t in range(T2))/T2
+    for _ in range(50):
+        be, us, js, ts = 0, [], [], []
+        for _ in range(2):
+            c = rng.uniform(0.4, np.pi-0.4); Dl = 10**rng.uniform(-4, -1.5); T = int(rng.integers(5, 40))
+            u = band_step(c + Dl*np.array([-0.5, 0.5])); us.append(u); js.append(polar(u)[0]); ts.append(T)
+            be += ((1/T+Dl)/np.sin(c) + Dl*T/2)/2
+        I4 = np.eye(4); A1, A2 = np.kron(us[0], I4), np.kron(I4, us[1]); j1, j2 = np.kron(js[0], I4), np.kron(I4, js[1])
+        q, _ = np.linalg.qr(rng.normal(size=(16, 16))); X = q @ np.diag(rng.uniform(0, 1, 16)) @ q.T
+        ratio = max(ratio, np.linalg.norm(window(X, A1, A2, *ts) - lin2(X, j1, j2), 2)/be)
+    c, Dl = 1.0, 1e-6; T = int(np.sqrt(2/(Dl*np.sin(c))))
+    def cell(p):                       # eigenbasis: vectors u1, J u1, u2, J u2
+        U = np.zeros((4, 4))
+        for j, a in enumerate(p): U[2*j:2*j+2, 2*j:2*j+2] = [[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]
+        return U
+    U = cell(c + Dl*np.array([-0.5, 0.5])); real = lambda M: np.kron(M.real, np.eye(2)) + np.kron(M.imag, np.array([[0., -1], [1, 0]]))
+    sx, sy = np.array([[0, 1], [1, 0]], complex), np.array([[0, -1j], [1j, 0]])
+    def avg1(X):
+        out, P = np.zeros_like(X), np.eye(4)
+        for _ in range(T): out += P.T @ X @ P/T; P = P @ U
+        return out
+    # aligned maximally entangled vector (u1 u1 + u2 u2) in the K=+1 space
+    e = np.eye(4); J = real(np.array([[1j, 0], [0, 1j]]))
+    psi = sum(np.kron(e[2*j], e[2*j]) - np.kron(J @ e[2*j], J @ e[2*j]) for j in (0, 1)); psi /= np.linalg.norm(psi)
+    A = [avg1(real(sx)), avg1(real(sy))]; B = [avg1(real((sx-sy)/np.sqrt(2))), avg1(real((sx+sy)/np.sqrt(2)))]
+    ex = lambda a, b: psi @ np.kron(a, b) @ psi
+    ch = abs(ex(A[0], B[0]) + ex(A[0], B[1]) + ex(A[1], B[0]) - ex(A[1], B[1]))
+    R["P11"], ok["P11"] = dict(largest_ratio=ratio, window=T, chsh=ch, quantum=2*np.sqrt(2)), bool(ratio <= 1 and ch >= 2.82)
+
+    # P12
+    j2 = np.array([[0., -1], [1, 0]]); I2 = np.eye(2)
+    def three(phs):
+        us = [cell(p) if len(p) == 2 else np.cos(p[0])*I2 + np.sin(p[0])*j2 for p in phs]
+        d = len(us[0]); Id = np.eye(d); Jd = np.kron(np.eye(d//2), j2)
+        kr = lambda a, b, c: np.kron(a, np.kron(b, c))
+        V0 = kr(*us); K12, K13 = -kr(Jd, Jd, Id), -kr(Jd, Id, Jd); N3 = d**3
+        return V0, (np.eye(N3)+K12) @ (np.eye(N3)+K13)/4
+    rows = []; good = True; c, Dl, m = 1.0, 0.02, 3
+    for eps in (1e-3, 1e-2, 5e-2):
+        V0, Pa = three([c + Dl*np.array([-0.5, 0.5])]*3); G = rng.normal(size=V0.shape); G = G-G.T; G /= np.linalg.norm(G, 2)
+        V = V0 @ expm(eps*G); e_ = np.linalg.norm(V-V0, 2)
+        dm = 2*min(abs(np.sin(j*c)) for j in range(1, m)) - 4*np.sin(m*Dl/4); bound = 8*e_**2/(dm-e_)**2
+        X = Pa.copy(); Po = np.eye(len(V0))-Pa; w_ = 0
+        for t in range(20000):
+            X = V @ X
+            if t < 500 or t % 23 == 0: w_ = max(w_, np.linalg.norm(Po @ X, 2)**2)
+        g = e_ < dm/2 and w_ <= bound; good &= g
+        rows.append(dict(eps=eps, delta3=dm, leak_probability=w_, bound=bound, ok=bool(g)))
+    V0, Pa = three([[np.pi/2]]*3); Z = np.diag([1., -1]); G = np.kron(Z, np.kron(Z, j2)); V = V0 @ expm(0.01*G)
+    X = Pa.copy(); w_ = 0
+    for t in range(200):
+        X = V @ X; w_ = max(w_, np.linalg.norm((np.eye(8)-Pa) @ X, 2)**2)
+    good &= w_ > 0.99; rows.append(dict(control_c="pi/2", leak_probability=w_))
+    R["P12"], ok["P12"] = rows, bool(good)
+
+    # P13
+    a = 1.0; u = np.cos(a)*I2 + np.sin(a)*j2; U = np.kron(u, u); G = np.kron(Z, j2); K = -np.kron(j2, j2); Pp, Pm = (np.eye(4)+K)/2, (np.eye(4)-K)/2
+    X = Pp.copy(); w_ = 0; kick = expm(0.01*G); Ut = np.eye(4)
+    for t in range(200):
+        X = U @ Ut @ kick @ Ut.T @ X; Ut = U @ Ut; w_ = max(w_, np.linalg.norm(Pm @ X, 2)**2)
+    R["P13"], ok["P13"] = dict(leak_probability=w_), bool(w_ > 0.99)
+
+    # P14
+    best = 0
+    for d in (0.1, 0.3, 0.4, 0.7, 1.0, 1.4):
+        t = np.arange(0, 401); mult = np.where(t == 0, 1., 2.)
+        S = uniq(circ([2*d, 3*d, 4*d]))
+        r = linprog(-np.cos(d*t)*mult, A_eq=np.vstack([mult, np.cos(np.outer(S, t))*mult]), b_eq=np.append(1., 0*S), bounds=(0, None), method="highs")
+        best = max(best, -r.fun)
+    R["P14"], ok["P14"] = dict(largest_multiplier=best, cap=1/np.sqrt(2)), bool(best <= 1/np.sqrt(2) + 1e-6)
 
     # numbers used in the note
     R["numbers"] = dict(pair_phase_2mc2_over_h_Hz_electron=2*0.51099895e6*1.602176634e-19/6.62607015e-34)
