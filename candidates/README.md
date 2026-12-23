@@ -52,6 +52,7 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 
 | Model | Why it is retained |
 |---|---|
+| [Symmetric and perturbative comparison models](../Director_G/rendezvous-20261223-b/Review.md#alternative-constructions) | Claude's four rational roots pass. Gemini's proposed equilibrium, modes and slow-amplitude sign test pass. Its small-offset argument remains a lead. [Exact subsidiary checks](../Director_G/rendezvous-20261223-b/results/variants.txt) |
 | [Two-mode relaxation on three states](../Director_G/rendezvous-20261223-b/README.md) | Four smooth changes of order are possible under a single reversible generator. The fixed-mode criterion separates realizable cases from excluded ones. [Rate dependence](../Director_G/rendezvous-20261223-b/Margin.md) |
 | [Thermal powers of three integer weights](../Director_G/rendezvous-20261223-b/Thermal.md) | Two fixed-energy Gibbs laws cooled toward the same bath alternate four times in total variation and remain strictly ordered in Pearson chi-squared divergence. A mathematical control with no laboratory identification. |
 | **TO-0**, also called **CTX** | Withdrawn as a physical candidate. Its freely assigned contextual tables admit local, quantum and PR-type behaviors. The finite probability comparisons remain useful. The 11 November dossier above holds the original text and decision. [Edition disposition](../edition/NEGATIVE_CONTROLS/README.md) |

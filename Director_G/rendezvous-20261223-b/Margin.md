@@ -91,4 +91,4 @@ Finally $p_3 x L^2=p_1^2 p_3(p_2+p_3)/p_2$. If $p_1<p_2$, interchanging those la
 
 ## Resolution limits
 
-In the tied case $d/k-A=O(B)$, so the separation of these two observations is $O(1/(ar^2))$. The extremal comparison therefore allows precise timing. A minimum time spacing, thermal ordering, a variable stationary law, or finite-count noise changes the optimization. The proof is analytical. The [Lean file](lean/Three.lean) verifies the small-gap inequality and the example roots only. The [rational checks](results/margin.txt) test selected parameters along a joint sequence, independently of the iterated limits in the proof.
+In the tied case $d/k-A=O(B)$, so the separation of these two observations is $O(1/(ar^2))$. The extremal comparison therefore allows precise timing. A minimum time spacing, thermal ordering, a variable stationary law, or finite-count noise changes the optimization. The proof is analytical. The [Lean file for this bound](lean/Three.lean) verifies the small-gap inequality and the example roots only. The [rational checks](results/margin.txt) test selected parameters along a joint sequence, independently of the iterated limits in the proof.
