@@ -52,6 +52,8 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 
 | Model | Why it is retained |
 |---|---|
+| [Thermal detector and rate variations](../Director_G/rendezvous-20261223-c/Sensitivity.md) | Changing an instrument or the fast direction can reduce the four reversals. The unchanged generator and temperature claim survives. [Individual signals](../Director_G/rendezvous-20261223-c/README.md) |
+| [Time-independent convex comparison functions](../Director_G/rendezvous-20261223-c/Construction.md) | A smooth strictly convex function with infinitely many simple changes and analytic choices with arbitrarily many finite changes. These are designed mathematical observables. [Curvature threshold](../Director_G/rendezvous-20261223-c/Order.md) |
 | [Symmetric and perturbative comparison models](../Director_G/rendezvous-20261223-b/Review.md#alternative-constructions) | Claude's four rational roots pass. Gemini's proposed equilibrium, modes and slow-amplitude sign test pass. Its small-offset argument remains a lead. [Exact subsidiary checks](../Director_G/rendezvous-20261223-b/results/variants.txt) |
 | [Two-mode relaxation on three states](../Director_G/rendezvous-20261223-b/README.md) | Four smooth changes of order are possible under a single reversible generator. The fixed-mode criterion separates realizable cases from excluded ones. [Rate dependence](../Director_G/rendezvous-20261223-b/Margin.md) |
 | [Thermal powers of three integer weights](../Director_G/rendezvous-20261223-b/Thermal.md) | Two fixed-energy Gibbs laws cooled toward the same bath alternate four times in total variation and remain strictly ordered in Pearson chi-squared divergence. A mathematical control with no laboratory identification. |

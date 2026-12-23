@@ -7,6 +7,7 @@ The signed walk gives two conditional links in this research program. On a chose
 
 | Development | What can be checked |
 |---|---|
+| [Observable dependence in three-state cooling](rendezvous-20261223-c/README.md) | A challenge to the thermal construction, exact direction and detector thresholds, a comparison over all convex divergences and a sharp curvature criterion. |
 | [Ordering relaxation in three states](rendezvous-20261223-b/README.md) | Four sharp total variation reversals, an exact pair of hotter Gibbs preparations, and a sharp estimate of the smallest observable separation. |
 | [Relative entropy at vanishing scaled mass](wilson_mass_limits/README.md) | A universal lower bound for the massive-first Wilson interval, two regimes with identified leading terms, and reproducible finite-matrix checks. |
 | [Z33 theorem-register audit](z33_register_audit/README.md) | Source judgments for all 33 entries flagged for a nonadjacent proof or named inputs, with an extractor replay. |
