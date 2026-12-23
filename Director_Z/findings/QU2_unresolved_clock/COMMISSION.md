@@ -61,3 +61,13 @@ Fixed seed 20261223. A tolerance of 1e-9 is about 1e6 times the rounding error o
 - **P9.** A slowly averaged real map from a parent at eigenphase Ω near 2c lands in `K = +1` and is `J`-linear, to 1e-9.
 
 A failed predicate is kept, with its run.
+
+## Addendum after the first review round, fixed before run 4 (24 December 2026 UTC)
+
+The first round (two challengers, one formalizer) refuted wording in C1, C4 and C5 and in the summary of the note. The claims above are left as commissioned; the narrowed statements are different claims and are reported beside them. New predicates:
+
+- **P10.** The bound of Proposition 2 with an extra factor 1/2 (suggested by challenger 1) holds on the 200 instances of P4.
+- **P11.** For two narrow-band parts with uniform windows, the averaged joint effect differs from its part linear in both factors by at most the sum of the two bounds (50 random joint effects). At `Δ = 1e-6` the CHSH value of an aligned maximally entangled state is at least 2.82.
+- **P12.** Three parts, `c = 1.0`, random static three-body coupling: the probability of leaving the aligned sector stays below `8ε²/(δ_3 − ε)²` for 20000 steps. Control: at `c = π/2`, where `δ_3 < 0`, the coupling found by challenger 2 leaves it with probability above 0.99.
+- **P13 (control, must fail to protect).** A coupling modulated at twice the eigenphase, of size 0.01, reverses `K` with probability above 0.99.
+- **P14.** For eigenphases `(d, 2d)` every clock of Theorem 1 has `|ŵ(d)| ≤ 1/√2`, so sharp complex effects are out of reach there.
