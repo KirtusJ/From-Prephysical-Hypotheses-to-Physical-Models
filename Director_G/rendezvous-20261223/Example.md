@@ -17,7 +17,7 @@ r_\pm(0)=S(u\pm v)/2400,\quad
 u=(2,48,1152)^T,\qquad v=(-900,-9303/4,81/2)^T.
 $$
 
-The steady state is $I/2$. The leading principal minors of $G$ exceed $0.71$ and those of $GJ+J^TG-\operatorname{tr}(J)G$ exceed $6$. The latter is $4S^T K S$ for the real Kossakowski matrix $K$ in the unnormalized Pauli convention. Thus $G$ and $K$ are positive definite. Both initial squared radii are below $0.95$. [Exact checks](checks/witness.py) use integer and rational arithmetic.
+The steady state is $I/2$. The leading principal minors of $G$ exceed $0.71$ and those of $GJ+J^TG-\operatorname{tr}(J)G$ exceed $6$. The latter is $4S^T K S$ for the real Kossakowski matrix $K$ in the unnormalized Pauli convention. Thus $G$ and $K$ are positive definite. Both initial squared radii are below $0.95$. [Exact checks](checks/witness.py) use integer and rational arithmetic. [Lean](lean/Certificate.lean) also verifies strict positivity of the nontrivial leading minors, the physical radii, the scalar identity and six strict orders.
 
 Write $D_\pm$ for trace distance to $I/2$. The signs of $D_+-D_-$ are the signs of
 

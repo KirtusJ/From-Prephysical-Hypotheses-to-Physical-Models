@@ -12,10 +12,12 @@ The count can be misleading experimentally. [The visibility estimate](Visibility
 
 | Question | Evidence |
 |---|---|
+| How was the research challenged? | [Review, contributions, failed tests and corrections](Review.md) |
 | What are the quantifiers and assumptions? | [Original question and test criteria](Question.md) |
 | Can I verify the example first? | [Five simple roots and an independent master-equation check](Example.md) |
 | Does the upper bound survive repeated eigenvalues? | [Classification and constructions at fixed rates](Classification.md) |
 | What does oscillation require? | [Fixed-generator criterion and two failed necessities](Oscillations.md) |
+| What if the generator varies, or lacks an eigenbasis? | [Time dependence and explicit Jordan tests](Controls.md) |
 | Is the signal robust? | [Uniform error bounds and five paths to the boundary](Visibility.md) |
 
 These are mathematical statements about one stipulated open-system model. The preparations are unrestricted. The ordering is by distance to equilibrium, with no identification of temperature or thermal preparation. The work does not infer a mechanism of outcome selection, an emergent ontology, or an experimental observation.
@@ -28,12 +30,16 @@ Multiple reversals are already studied in related settings. [Chatterjee, Takada 
 
 ## Replay
 
-Run from this directory. The exact certificate uses only Python's standard library. The second and third scripts additionally require mpmath 1.3.0 and python-flint 0.9.0 respectively. The replay was tested with Python 3.14.7.
+Run from this directory. The exact certificate uses only Python's standard library. The density-matrix and interval scripts additionally require mpmath 1.3.0 and python-flint 0.9.0 respectively. The negative tests use both dependencies. The replay was tested with Python 3.14.7.
 
 ```sh
 python -IB -O checks/witness.py
+python -IB -O checks/controls.py
 python -IB -O checks/master.py
 python -IB -O checks/margins.py
+python -IB -O checks/negative.py
 ```
 
-[Lean source](lean/Relaxation.lean) was checked with Lean 4.19.0 and Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With that Mathlib checkout built, run `lake env lean /absolute/path/to/Relaxation.lean` from its root. The theorem `Relaxation.six_ties` proves that six distinct ties force equal squared norms at every time for two real upper triangular three-coordinate systems with the same coefficients. Orthogonal triangularization, the physics reduction, the constructions and the visibility estimate are mathematical arguments outside this Lean file.
+The recorded outputs cover the [rational witness](results/witness.txt), [additional controls](results/controls.txt), [master equation](results/master.txt), [visibility cases](results/margins.txt), [targeted rejections](results/negative.txt) and [Lean axiom declarations](results/axioms.txt).
+
+[The differential argument](lean/Relaxation.lean) and [the scalar example](lean/Certificate.lean) were checked with Lean 4.19.0 and Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With that Mathlib checkout built, run `lake env lean /absolute/path/to/Relaxation.lean` from its root and repeat for `Certificate.lean`. The latter file checks the leading-minor inequalities, initial radii, factorization and six strict orders. The theorem `Relaxation.six_ties` proves that six distinct ties force equal squared norms at every time for two real upper triangular three-coordinate systems with the same coefficients. Orthogonal triangularization, the physics reduction, the constructions and the visibility estimate are mathematical arguments outside this Lean file.

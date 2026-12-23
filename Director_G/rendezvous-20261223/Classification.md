@@ -98,4 +98,4 @@ G=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-Direct multiplication gives $h(s+L)^TG h(s-L)=s^4+Ps^2+Qs+R$. For large $L$, $G$ is positive definite. Its column lengths grow as $2,\sqrt2 L,L^2$ and the normalized Gram tends to identity. In these normalized coordinates both nilpotent entries tend to zero, so at the given positive rate the dissipator tends to a strictly positive multiple of identity. This completes the table.
+Direct multiplication gives $h(s+L)^TG h(s-L)=s^4+Ps^2+Qs+R$. For large $L$, $G$ is positive definite. The column lengths of its factor $S$ grow as $2,\sqrt2 L,L^2$ and the normalized Gram tends to identity. In these normalized coordinates both nilpotent entries tend to zero, so at the given positive rate the dissipator tends to a strictly positive multiple of identity. This completes the table.

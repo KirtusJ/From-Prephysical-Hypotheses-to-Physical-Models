@@ -76,4 +76,4 @@ if __name__ == "__main__":
     for path in PATHS:
         for n in POWERS:
             print(path, n, one(path, n).str(9))
-    print("PASS", len(PATHS)*len(POWERS), "valid designs with six opposite orders each")
+    print("PASS", len(PATHS)*len(POWERS), "valid designs with six alternating orders each")

@@ -19,7 +19,7 @@ This is a focused review using ACR Core and Mathematics 1.0. The ordered gates a
 * An upper bound must cover every allowed state and generator, without an eigenbasis assumption or a finite sampling horizon.
 * A lower bound requires a physically valid generator and two valid states, with exact sign changes. A generic stable linear system or a plot alone would fail.
 * A claim of infinitely many crossings requires a sequence of finite times with alternating order. Absolute visibility under noise is a separate question.
-* Keep a tie control, an inadmissible generator control and an independent calculation of the intervention-free trajectories. Assess any changes to the premises explicitly. No claim of experimental observation, universality beyond qubits, or historical priority is commissioned.
+* Keep a tie control, an inadmissible generator control and a second calculation of the trajectories from the master equation. Assess any changes to the premises explicitly. No claim of experimental observation, universality beyond qubits, or historical priority is commissioned.
 
 ### Distinct first assignments
 
