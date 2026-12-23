@@ -1,0 +1,12 @@
+CONTROL (answered first): equal single eigenphase c, K=-1: phases +-(c-c)=0, so U1(x)U2 is the identity there (eigenvalue 1, twice). On K=1: +-2c.
+Own attack before reading the builder's notes:
+- 7: "distance on the circle" read as arc: V0=diag(1,-1) tilted by angle a has eps=2 sin a, one-step leak amplitude sin 2a, about 2a > 2 eps/(pi-eps). Chord reading needed.
+- 8(b): two quarter turns give -1 on K=1 for ANY isometric Wbar, so linearity for J_0 looks unnecessary, and "(b) false at c=pi/2" would be failure of isometry, not of (b).
+- 8(c), c>pi/2: eigenphase of U_0 in (0,pi) is 2pi-2c, so the Setting's J_0 is intertwined with -J_1: literal linearity hypothesis fails.
+- 8, n>1: commuting part is generically not a multiple of an isometry.
+- Reflection of part j is conditional feedback, neither fixed map nor contact: missing in premises 3 and 5.
+cmd: OPENBLAS_NUM_THREADS=2 timeout 300 python3 /home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/QU2_unresolved_clock/reviews/challenger_orientation/chal.py /home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/QU2_unresolved_clock/reviews/challenger_orientation/run1.txt
+exit 0
+exit 0 recorded for run1 above. FAILED predicates kept: C3 (expected), C7, C8, C11 (expected), C10 m=2 (1 of 24: ratio .471 against my 1/4; an O(g^2) upper bound does not promise monotone ratios, all values <= 5.1e-7; my predicate had no basis).
+Builder NOTES.txt read only after run1 had finished being written and launched.
+cmd: python3 /home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/QU2_unresolved_clock/reviews/challenger_orientation/extra.py /home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/QU2_unresolved_clock/reviews/challenger_orientation/extra1.txt ; exit 0

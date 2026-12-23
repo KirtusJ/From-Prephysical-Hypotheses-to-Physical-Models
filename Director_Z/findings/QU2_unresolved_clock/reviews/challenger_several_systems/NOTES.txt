@@ -1,0 +1,14 @@
+Challenger, "Several systems" + summary. Same model family as the author; not an independent review.
+Control: tr(JS) = 0 for J skew, S symmetric (tr JS = tr (JS)^T = -tr SJ = -tr JS).
+Not read: qu2_check.py, runs/, REVIEW.md.
+Runs (OPENBLAS_NUM_THREADS=2):
+ python3 chk.py result_1.txt 11 (piped through tail, exit code not captured)
+ python3 chk.py result_2.txt 11
+ python3 chk.py result_3_seed12.txt 12
+Failed predicates, kept: P3 P5 P6 P9 P10 P11. Held: P0 P1 P2 P4 P7 P8. P12, P13 are tables only, no pass/fail.
+An intermediate rerun attempt never started: a grep with an empty file list waited on stdin.
+QU1 is not in this checkout; its Prop. 5(i) definition was not checked.
+66a9cbb1e423610a2035f497cc657954f481075ff2cb77e26fd16a147107511b  result_1.txt
+66a9cbb1e423610a2035f497cc657954f481075ff2cb77e26fd16a147107511b  result_2.txt
+02c9b56dc9266a96761294f2a97fd52794667f5e40a2f33af4a2c7f12b024c6a  result_3_seed12.txt
+074e79a42a12611fa76d83101deab5ea1d92f4e7ec9476839da360151b4814c0  chk.py

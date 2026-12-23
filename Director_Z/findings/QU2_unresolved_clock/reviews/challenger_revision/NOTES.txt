@@ -1,0 +1,6 @@
+Control: |e^{ia}-e^{ib}| = 2|sin((a-b)/2)|
+Command: OPENBLAS_NUM_THREADS=2 timeout 300 python3 chk.py result_1.txt
+result_1 exit=0
+numpy 2.5.3, scipy 1.18.1; one run, 11 s, stderr in err_1.txt. No predicate edited after the run.
+Counterexamples: P2x, P2y (sharp effects without narrow band), P7a (premise 1 too weak), P7b (premise 3 too weak), P7c (premises allow non-J-linear dynamics).
+Hand only: phases 10d,11d give |w(d)|<=1-1/800 or |w(20d)|>=1/2, from 1-cos(kx)<=k^2(1-cos x).

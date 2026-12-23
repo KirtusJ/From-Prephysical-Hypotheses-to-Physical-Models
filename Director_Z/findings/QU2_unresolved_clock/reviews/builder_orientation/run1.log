@@ -1,0 +1,29 @@
+C0 {'value': 0.0}
+N1 {'cases': 200, 'q': 200, 'fail': 0, 'max': 4.257599450769825e-16, 'nonlocal_median': 0.14297495492884765, 'passed': True}
+N2 {'cases': 200, 'unbiased': 100, 'fail': 0, 'passed': np.True_}
+N3 {'max': 1.1102230246251565e-16, 'passed': True}
+H1 {'cases': 200, 'q': 200, 'fail': 0, 'max_ratio': 0.9279161468043924, 'note': 't<50 every step, then every 7th', 'passed': True}
+H2 {'max': 1.892930256985892e-14, 'passed': True}
+H3 {'misaligned': [0.00021186308436089315, 8.876659828031407e-05, 1.1399487073399599e-05, 4.085182928447836e-06], 'ratios': [2.386743307340171, 7.786894068896185, 2.7904471533006308], 'passed': False}
+M1 {'misaligned': [0.00043735005368017443, 0.00012999340272967785, 2.668968787911119e-05, 6.553021286936911e-06], 'ratios': [3.3644019196085417, 4.870547880457523, 4.07288282922499], 'passed': True}
+M2 {'misaligned': [0.4500773186011351, 0.4494895668937837, 0.4496977992335308, 0.44956926101122563], 'ratios': [1.0013075981082566, 0.9995369505029778, 1.000285914170413], 'passed': False}
+F1 {'bound': 0.00012732850950456488, 'max': 0.9999885368934965, 'at_step': 1412, 'passed': False}
+Traceback (most recent call last):
+  File "/home/user/From-Prephysical-Hypotheses-to-Physical-Models/Director_Z/findings/QU2_unresolved_clock/reviews/builder_orientation/orient.py", line 143, in <module>
+    json.dump(out,f,indent=1);f.close()
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/local/lib/python3.13/json/encoder.py", line 435, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "/usr/local/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "/usr/local/lib/python3.13/json/encoder.py", line 442, in _iterencode
+    o = _default(o)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable
