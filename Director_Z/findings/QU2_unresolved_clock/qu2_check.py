@@ -1,7 +1,7 @@
 """QU2 checker. Usage: python3 -B qu2_check.py OUTDIR   (OUTDIR must not exist)
 
 Predicates P1 to P9 are fixed in COMMISSION.md (committed before the first run), P10 to P14 in its
-addendum (committed before run 4).
+addendum (committed before run 4), P15 to P17 in its second addendum (committed before run 6).
 All input data are real. The complex structure J is computed from the step.
 """
 import itertools, json, os, sys
@@ -373,6 +373,76 @@ def main(out):
         r = linprog(-np.cos(d*t)*mult, A_eq=np.vstack([mult, np.cos(np.outer(S, t))*mult]), b_eq=np.append(1., 0*S), bounds=(0, None), method="highs")
         best = max(best, -r.fun)
     R["P14"], ok["P14"] = dict(largest_multiplier=best, cap=1/np.sqrt(2)), bool(best <= 1/np.sqrt(2) + 1e-6)
+
+    # P15
+    def on(op, i, dims):
+        M = np.eye(1)
+        for k, d in enumerate(dims): M = np.kron(M, op if k == i else np.eye(d))
+        return M
+    dims = [4, 2, 2]; Js = [np.kron(np.eye(d//2), j2) for d in dims]; JJ = [on(Js[i], i, dims) for i in range(3)]
+    N3 = 16; Kab, Kac = -JJ[0] @ JJ[1], -JJ[0] @ JJ[2]; dev = 0; runs = 0
+    for _ in range(100):
+        rho = np.zeros((N3, N3))
+        for p in rng.dirichlet([1, 1, 1]): rho += p*np.kron(np.kron(rstate(4), rstate(2)), rstate(2))
+        for _ in range(6):                                 # next part and record depend on the last outcome
+            i = int(rng.integers(3)); A = rng.normal(size=(dims[i], dims[i])); A /= np.linalg.norm(A, 2)
+            w_, V_ = np.linalg.eigh(np.eye(dims[i]) - A.T @ A); B = V_ @ np.diag(np.sqrt(np.clip(w_, 0, None))) @ V_.T
+            Ma, Mb = on(A, i, dims), on(B, i, dims); pa_ = np.trace(Ma @ rho @ Ma.T)/np.trace(rho)
+            M = Ma if rng.random() < pa_ else Mb
+            rho = M @ rho @ M.T; rho /= np.trace(rho)
+        for s1 in (1, -1):
+            for s2 in (1, -1):
+                q_ = np.trace((np.eye(N3)+s1*Kab) @ (np.eye(N3)+s2*Kac) @ rho)/4; dev = max(dev, abs(q_-0.25))
+        runs += 1
+    R["P15"], ok["P15"] = dict(runs=runs, largest_deviation=dev), bool(dev < TOL)
+
+    # P16
+    def rot(a): return np.cos(a)*I2 + np.sin(a)*j2
+    rows = []; good = True
+    for trial in range(20):
+        c = np.pi/2 if trial % 4 == 0 else rng.uniform(0.5, np.pi-0.5); Dl = 0.02; f = lambda: c + Dl*np.array([-0.5, 0.5])
+        U12 = np.kron(cell(f()), cell(f())); U0 = cell(2*c + Dl*rng.uniform(-1, 1, 2)); V0 = np.zeros((20, 20)); V0[:16, :16] = U12; V0[16:, 16:] = U0
+        Jd = np.kron(I2, j2); K = -np.kron(Jd, Jd); Pmin = np.zeros((20, 20)); Pmin[:16, :16] = (np.eye(16)-K)/2; Pone = np.diag([0.]*16+[1.]*4)
+        G = np.zeros((20, 20)); W = rng.normal(size=(16, 4)); G[:16, 16:] = W; G[16:, :16] = -W.T; G /= np.linalg.norm(G, 2)
+        V = V0 @ expm(0.02*G); e_ = np.linalg.norm(V-V0, 2); r_ = 2*np.sin(Dl/2)
+        dd_ = 2*min(np.sin(c-Dl/2), np.sin(c+Dl/2)) - r_; eta = e_/(dd_-e_); X = Pmin.copy(); w_ = 0
+        for t in range(5000):
+            X = V @ X; w_ = max(w_, np.linalg.norm(Pone @ X, 2)**2)
+        g = e_ < dd_/2 and w_ <= 4*eta**2; good &= g; rows.append(w_/(4*eta**2))
+    R["P16"], ok["P16"] = dict(largest_ratio=max(rows), couplings=len(rows)), bool(good)
+
+    # P17. One-plane parts (n=1). Space of a contact (1,j): (E1 x Ej) + E0, spectator carried along.
+    def contact(c, g, W):
+        V0 = np.zeros((6, 6)); V0[:4, :4] = np.kron(rot(c), rot(c)); V0[4:, 4:] = rot(2*c)
+        G = np.zeros((6, 6)); G[:4, 4:] = W; G[4:, :4] = -W.T; V = V0 @ expm(g*G)
+        # slow part of W by averaging over the common period structure: solve the fixed-point projection exactly
+        L = np.kron(V0[:4, :4], V0[4:, 4:]) - np.eye(8)
+        u_, s_, vt = np.linalg.svd(L); Nl = vt[s_ < 1e-9]; Wb = (Nl.T @ (Nl @ W.ravel())).reshape(4, 2)
+        k = np.linalg.norm(Wb, 2); T = int(round(np.pi/(2*g*k))); return np.linalg.matrix_power(V, T)
+    refl = np.diag([1., -1.])
+    def run(rho, VT, spect):                                # rho on (E1 x Ej) x spect; returns state, failure weight
+        S = np.eye(spect); two = np.kron(np.eye(6)[:4], S); one = np.kron(np.eye(6)[4:], S); VV = np.kron(VT, S)
+        full = VV @ two.T @ rho @ two @ VV.T
+        a = two @ full @ two.T; Cj = np.kron(np.kron(I2, refl), S); a = Cj @ a @ Cj.T
+        b = VV @ one.T @ (one @ full @ one.T) @ one @ VV.T
+        return a + two @ b @ two.T, float(np.trace(one @ b @ one.T))
+    def protocol(c, g, m, Ws):
+        kk = -np.kron(j2, j2); rho = np.kron(rstate(2), rstate(2))
+        if m == 2:
+            out_, fail = run(rho, contact(c, g, Ws[0]), 1)
+            return float(np.trace((np.eye(4)-kk)/2 @ out_)) + fail
+        rho = np.kron(rho, rstate(2)); out_, f1 = run(rho, contact(c, g, Ws[0]), 2)
+        P = np.zeros((8, 8))                                 # swap parts 2 and 3
+        for x, y, z in itertools.product(range(2), repeat=3): P[4*x+2*z+y, 4*x+2*y+z] = 1
+        out_, f2 = run(P @ out_ @ P.T, contact(c, g, Ws[1]), 2); out_ = P.T @ out_ @ P
+        k12, k13 = -np.kron(np.kron(j2, j2), I2), -np.kron(np.kron(j2, I2), j2)
+        return float(1 - np.trace((np.eye(8)+k12) @ (np.eye(8)+k13) @ out_)/4)
+    rows = []; good = True
+    for _ in range(10):
+        Ws = [rng.normal(size=(4, 2)) for _ in range(2)]
+        a_, b_ = protocol(1.0, 0.002, 2, Ws), protocol(1.0, 0.002, 3, Ws); cc = protocol(np.pi/2, 0.002, 3, Ws)
+        good &= a_ < 0.01 and b_ < 0.01 and cc > 0.1; rows.append(dict(two=a_, three=b_, control_half_pi=cc))
+    R["P17"], ok["P17"] = rows, bool(good)
 
     # numbers used in the note
     R["numbers"] = dict(pair_phase_2mc2_over_h_Hz_electron=2*0.51099895e6*1.602176634e-19/6.62607015e-34)
