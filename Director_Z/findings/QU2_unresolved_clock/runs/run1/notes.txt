@@ -1,0 +1,5 @@
+python3 -B qu2_check.py runs/run1     (v1, kept as qu2_check_v1.py)   exit 1
+P1 failed at N = 9 (residue 1.03e-9 against 1e-9) and N = 11 (3.9e-8, rank 129 against 121); P9 failed (1.3e-7).
+Cause: the linear-programming solver meets its equality constraints only to about 1e-7, so the clock it returned
+did not have exact zeros. The predicate is unchanged. In v2 the solution keeps every weight at least 1e-6 and is
+then corrected by the least-norm solution of the same equalities; the correction must leave all weights non-negative.
