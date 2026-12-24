@@ -64,3 +64,10 @@ A failed predicate is kept, with its run.
 ## Correction to E3, fixed before run 1 (24 December 2026)
 
 The second control of E3 was worked out by hand while writing the program, and the number `1/2` is wrong for one messenger: the other messenger still routes correctly in some branches, and the weight of `K_12 = −1` from products is `3/8`. It is `1/2` when the records of both messengers are copied. E3 tests both numbers.
+
+## Addendum after run 1, fixed before run 2 (24 December 2026)
+
+Run 1 passed P1 to P6 and E1 to E3. While the proofs were written, two statements of the note turned out to have no check of their own.
+
+- **E4.** The whole ten-tick map of the carrier commutes exactly with the free step of the three parts (messengers untouched), and each single waiting tick does not.
+- **P7.** Three walkers on the second-signing ring with three sites, random products of real states, decisions from `r` passes for each of parts 1, 2, 3 and pairs 12, 13, then routing: the exact probability that outputs 1 and 2 are misaligned is at most `10 exp(−r/72)` for `r = 400` and `800`, and below `1e-3` at `r = 100`.
