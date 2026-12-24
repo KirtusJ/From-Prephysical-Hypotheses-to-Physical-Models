@@ -1,0 +1,25 @@
+CONTROL: 2^{-1/2}[[-1,-1],[1,-1]].
+
+One defect of record (P3), three small gaps; no mathematical failure found. Rerun: exit 0, result.json byte-identical. Probe: /tmp/rw2/work/probe.py.
+
+PREDICATES
+- E1, E2, P1: NONE FOUND.
+- E3: GAP, minor. COMMISSION says E-predicates use integers; E3 uses floats with 1e-9. start_mixed just averages start_0 and start_1.
+- P2: NONE FOUND as worded. Samples reach only 15-54% of kappa^4. Launch is fixed at site 0 (harmless).
+- P3: DEFECT (record). As commissioned (200 random maps) the bound is vacuous: right side positive in 0 of 200, maximum -0.154. The program runs 400; all 197 informative maps come from 200 added near-aligning ones. The docstring still calls the predicates COMMISSION's, "fixed before the first run"; COMMISSION and NOTE do not mention the change.
+- P4: NONE FOUND as worded. The link between shift direction and s (Prop. 2) is untested.
+- P5: NONE FOUND. One fixed U_F, n = 2 only; the rest of Prop. 3 rests on proof.
+
+NOTE AGAINST result.json
+- GAP: "the computed weight is 1/2 (P2)" is 0.4980 to 0.5028; say "about 1/2".
+- GAP (AMBIGUOUS WORDING): "A used messenger is of this kind" holds if the earlier parts were a product; after already aligned parts its register is known (p = 1).
+- Other numbers agree.
+
+BOUNDARIES
+- n = 2, launch 0, 1, 7, 200, 1001 sites upstream, idle register arbitrary: PASS, exact zero.
+- n = 4, all three at part 1: PASS; entries 0, +-1, degree 128, misaligned 0, entropy 3 bits.
+- kappa: PASS. Supremum/kappa^4 = 0.994 at 0.098; at pi/2 the supremum is 1 against 6.09. The bound is empty for kappa >= 1.
+- N = 3: PASS (zero momentum 3e-31; next momentum 2.09 is outside the hypothesis).
+- epsilon: PASS at 0 and 1. For m = 2 the bound is positive only for epsilon < 0.2271. The same proof gives the stronger 1 - h(epsilon), since tr(1-P) = D/2; it held on all 400 maps.
+
+OUTLIERS: none unexplained. P2 worst/bound is uneven (0.54 to 0.15): random sampling, EXPLAINED.

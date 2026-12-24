@@ -1,0 +1,34 @@
+--- a/NOTE.md
++++ b/NOTE.md
+@@ -47,7 +47,7 @@
+ 
+ **Remark (reflections and phase sources).** The reflection of one part, `R U_j R = U_j^{−1}`, reverses `s_j`. It is not covariant. By (d) it can be part of a covariant process only together with an ancilla that supplies a phase `2jc`. The earlier protocols (QU2, Proposition 8; Director G's contact with correction) contain such a reflection.
+ 
+-**Remark (a meeting of two walkers).** Let two parts have the property that sums `θ + θ'` and differences `±(θ − θ')` of their eigenphases do not meet modulo `2π`, up to a null set of a continuous spectrum. Then `K` is a function of the joint step. If a fixed contact of any strength has complete wave operators, the scattering operator commutes with the joint free step and hence with `K`: walkers that were prepared apart and meet once separate with `K = ±1` still at `½` each. For the second signing of G9 on the line, sums lie in `[π/2, 3π/2]` and differences in `[−π/2, π/2]`, so the condition holds although the band is as wide as the gap. In a computed meeting with a sign contact (R1), an aligned pair had weight up to `0.157` on `K = −1` during the contact and `0.014` twenty steps later, still falling. This remark replaces the weak coupling of QU2, Proposition 5(b), by a statement about the state long after the contact. Completeness is assumed here and was not proved.
++**Remark (a meeting of two walkers).** Let two parts have the property that sums `θ + θ'` and differences `±(θ − θ')` of their eigenphases do not meet modulo `2π`, up to a null set of a continuous spectrum. Then `K` is a function of the joint step. If a fixed contact of any strength has complete wave operators, the scattering operator commutes with the joint free step and hence with `K`: walkers that were prepared apart and meet once separate with `K = ±1` still at `½` each. For the second signing of G9 on the line, sums lie in `[π/2, 3π/2]` and differences in `[−π/2, π/2]`, so the condition holds although the band is as wide as the gap. In a computed meeting with a sign contact (R1), an aligned pair had weight up to `0.157` on `K = −1` during the contact and between `0.013` and `0.015` over the last four recorded steps (ring of 48 sites, 28 steps). The product start keeps `½` at every step by a sublattice symmetry of that start, so it does not test the remark. This remark replaces the weak coupling of QU2, Proposition 5(b), by a statement about the state long after the contact. Completeness is assumed here and was not proved.
+ 
+ ## What covariant processes can do
+ 
+@@ -79,7 +79,7 @@
+ 
+ The exact errors are far below the bound. On the second-signing ring with `N = 3` to `40` sites, 75 passes of each kind bring the worst error for one pair to `1.7 × 10⁻⁴` (P6). For three walkers on the ring of three sites, 100 passes of each kind leave a misaligned weight of `3.2 × 10⁻⁶` (P7).
+ 
+-Nothing here needs a gap above zero that is wide compared with a band, a matched phase, or a condition on `c`. For a carrier with an eigenphase near `0` or `π` the number of passes grows like `1/s²`.
++Nothing here needs a gap above zero that is wide compared with a band, a matched phase, or a condition on `c`. For a carrier with an eigenphase near `0` or `π` the number of passes that Theorem 4 guarantees to suffice grows like `1/s²`.
+ 
+ ## An exact carrier of the program
+ 
+--- a/qu3_check.py
++++ b/qu3_check.py
+@@ -316,9 +316,9 @@
+     total = one
+     for a in g: total = a.astype(object) @ total
+     F3 = ikron([U, U, U, E, E, E, E]).astype(object)
+-    wait = g[1]
++    waits = g[1:5]
+     rE4 = dict(whole_commutes=bool((F3 @ total == total @ F3).all()),
+-               one_waiting_tick_commutes=bool((F3 @ wait == wait @ F3).all()))
++               one_waiting_tick_commutes=any(bool((F3 @ a == a @ F3).all()) for a in waits))
+     rE4['ok'] = rE4['whole_commutes'] and not rE4['one_waiting_tick_commutes']
+     return rE1, rE2, rE3, rE4
+ 

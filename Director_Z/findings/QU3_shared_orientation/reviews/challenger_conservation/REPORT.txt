@@ -1,0 +1,32 @@
+PATCH: /tmp/rv1/work/scope.patch (against the reviewed NOTE.md; dry-run applies)
+
+CONTROL. 0. It equals tr(J1 r1) tr(J2 r2), and skew times symmetric has trace zero.
+
+RESULT. Prop. 1 (a)-(c), (e) and Prop. 2 hold under the note's operator definition of covariance. (d) fails for an infinite-dimensional ancilla. The reflection remark and the summary claim more than is proved.
+
+STEPS
+Phase condition: NONE FOUND. q-q'=2j covers both signs; {n,-n} lies in one P_q. Also necessary: for each j<=n-1, q=n and q'=n-2j collide (9 excluded c, n=3..5, all leak). Vacuous for n=2.
+(a) follows.
+(b) follows. Only the parts' marginal matters, so ancilla correlation or entanglement is harmless if that marginal is a mixture of products. "Requires n>=2m-1" is exact (rationals, n<=40).
+(c) follows, on average only; a single outcome can have all parts aligned.
+(d) DEFECT, unstated assumption: U_F finite-dimensional (or pure point spectrum). Counterexample: F=l2(Z), U_F=shift, no eigenphases, V=sum_x U^x R_1 U^-x (x)|x><x|. It is covariant and reverses s_1. Finite F: follows. One sign suffices, since differences come in +- pairs. q'=-q is harmless.
+(e) follows; "more than" is needed (a case at equality leaks).
+Prop. 2 follows: orthogonal, covariant, all m at once, ties harmless. GAP: "attains B" needs product preparation and ancilla start f_0; the first is absent from the statement, the second only in the proof. B is an upper bound only under Prop. 1's phase condition.
+
+DEFECT, scope ("whatever is done"). The Setting motivates covariance by "same result, now or later". Commuting with U x 1 is sufficient for that, not necessary. Counterexample, n=2, ancilla at rest: read K; if K=-1, let part 1 wait a random 0-3 quarter turns, then reflect it. This map of states commutes exactly with rho->U rho U^T and gives K=+1 with probability 1 (c=1; also c=pi/4 with random waits of 0-7 ticks). At c=pi/2, allowed for n=2, the bare reflection satisfies R U=-U R, so it is already covariant on states and swaps K=+1 and K=-1. Prop. 1 is not contradicted: these operators do not commute with U x 1. The closing list of three options is therefore incomplete.
+
+DEFECT, "supplies a phase 2jc". For one reflection j=1. The ancilla need not supply phase: started in a rest vector, with an unoccupied plane of phase 2c, it allows a real covariant V taking K=-1 to K=+1 with certainty. It needs levels differing by 2c.
+
+"A reflection is not covariant": true for operators, since U_j^2 has no eigenvalue 1.
+"Nothing is reversed": on K=-1 of two bare planes, exchange equals R x R exactly, so the difference is not testable there.
+"About sqrt n": rms exactly sqrt n, mean 0.80 sqrt n. NONE FOUND.
+Scattering remark: follows, given wave operators and completeness (stated). My own contact run (ring of 80): K=-1 weight peaks at 0.183, 0.023 at the end, still falling.
+
+HYPOTHESES
+In the statement: flatness, phase condition, product states, copies (Prop. 2).
+Surrounding text: no eigenvalues +-1; ancilla at rest; V orthogonal. GAP
+Nowhere: finite dimension of F in (d); product preparation in Prop. 2; operator rather than state covariance as a restriction. GAP
+
+COMPUTED. python3 chal.py (seed 20261224), python3 scat.py, no arguments. Qualifying: A1 40/40, E1 146/180, D1 36 without and 72 with a phase match. Failed predicates, kept: X1, X2, X3, S2 (the four counterexamples above). E1 is a weak test: its unequal phases are mostly non-degenerate.
+
+NOT CHECKED. Prop. 3 onward, the note's own checker and R1, completeness, literature, Lean. "Three parts are the least number" (Theorem 6) inherits the scope defect. Same model family as the author; not independent.

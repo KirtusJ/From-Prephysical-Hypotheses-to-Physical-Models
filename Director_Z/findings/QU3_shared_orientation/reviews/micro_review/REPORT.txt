@@ -1,0 +1,28 @@
+Patch: /tmp/rv3/work/qu3.patch.
+CONTROL: B(3,2)=1, B(4,3)=5/8, B(5,4)=3/8.
+Rerun: exit 0, result.json byte-identical.
+
+PREDICATES
+- P1, P3, P5, E1, E2, E3: NONE FOUND.
+- P2: GAP. For m=n equality is forced by P1; for (3,2), (4,2), (5,2), (5,3) the bound is 1. Only (4,3) and (5,4) can fail. In 8 random maps each they reached 0.259 of 0.625 and 0.188 of 0.375.
+- P4: GAP. The solo pass (1-cos theta)/2, used by P5-P7, is never simulated. My check: error 4e-16.
+- P5: 294 of 600 bounds are at least 1, hence vacuous (disclosed).
+- P6: NONE FOUND. Phases come from a formula; they match the ring matrix for N=3,4,5,8,9,40.
+- P7: GAP, harmless. At r=400 the recorded 0.0 is consistent with a negative rounding sum clipped by worst=0; 2.9e-16 at r=800 is rounding. With cdf: about 4e-17 and 3e-32. Predicate still holds.
+- E4: GAP. Commission says "each single waiting tick"; code tests only the first. I tested all four: none commutes. Patched.
+
+NOTE AGAINST result.json
+- DEFECT: R1 "0.014 twenty steps later, still falling". Peak is step 9, last is step 28 (19 later); the last values are 0.013225, 0.014749, 0.013191, 0.013539. At N=120 step 28 gives 0.0120, so 0.0135 includes a ring-size effect; continued at N=48, it rises to 0.027. Patched.
+- DEFECT (wording): "number of passes grows like 1/s^2" is the bound's scaling. For equal phases, passes for error 0.01 are 187, 770, 3123 at s=0.152, 0.0395, 0.00997: about 1/s. Patched.
+- Other quoted numbers agree: 0.157, 1.7e-4, 3.2e-6, 1/4, 1/2, 3/8, 1280, 32.
+
+OUTLIERS
+- P6 identical for all N: EXPLAINED (k=0 gives phase pi/4 at every N, and that pair is worst).
+- R1 product exactly 0.5 throughout: EXPLAINED, uninformative (sublattice sign flips K on even N for a one-site start). A two-site start reaches 0.540 during contact, then about 0.498.
+- least_s below 1/2 by 4e-13: EXPLAINED (phases rounded to 12 digits).
+
+BOUNDARIES
+- n=2, m=n: PASS (1/2; 2^(1-n)).
+- theta=0.001 or pi-0.001: PASS; error near 1, bound near 6, vacuous.
+- r=1, 2: PASS, vacuous. On the ring the bound is below 1 only from r=130, so it says nothing at the quoted 75 and 100 passes.
+- N=3 and even N: PASS. On even N, sums and differences of phases both reach pi/2, so the meeting remark's condition fails on R1's finite ring.

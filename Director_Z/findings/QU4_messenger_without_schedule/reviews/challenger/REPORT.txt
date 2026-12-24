@@ -1,0 +1,37 @@
+CONTROL: at least 1 bit (total stays 2 bits; the equal pair holds at most 1; attained).
+Same model family as the author.
+
+THEOREM 1. Proof follows; no counterexample.
+Integers: 140 contact configurations for n=2,3 (n=4: sorted site tuples), degree 2^(2n-1). Alignment on all basis states, q arbitrary: 16 delays (n=2), 81 pairs (n=3), 12 later ticks; 20 launch-superposed entangled vectors. Exchanging or spacing contacts 1 and 2 is harmless; overtaking cannot occur.
+- GAP: "any superposition" needs bounded launch support.
+- GAP: G9 defines gain digraphs as finite; this one is infinite. On a track closed to a ring the returning messenger resets K to 1/2.
+- DEFECT (cosmetic): with the stated S the p=1 factor is +(1+K)/2.
+- DEFECT: "There is no common clock". One global tick drives everything; contacts must last exactly one tick (two at part 1 give K=1/2). Write "no common starting time".
+
+PROPOSITION 2. Follows; error 5e-15; k -> k - s*pi/2.
+- GAP: all messengers must start upstream, uncorrelated with the parts.
+- DEFECT: "The initial distribution does not matter; ... sharp momentum serves as well". Exactly sharp momentum contradicts y<=0; a coherent wide packet gains 1.5 bits, a sharp site 1. Write "does not matter for the alignment".
+
+PROPOSITION 3. Follows in any dimension (functional calculus). Touching spectra violate the hypothesis.
+- GAP: at c=pi/4 the hypothesis fails for n>=5, so Theorem 1's planes are not covered there. For n=5 a conserving map can raise P(all agree) from 1/16 to 3/8; certainty remains impossible (mod 8 argument).
+
+THEOREM 4. Follows, including epsilon form and infinite-dimensional F; 360 cases, least slack 0. GAP: finite-dimensional parts only implied.
+- DEFECT: "no process does with less", "takes n-1 bits that are known beforehand". The theorem bounds an entropy rise for maximally mixed parts. Known parts need no F: a reflection takes e0e0 to (e0e0-e1e1)/sqrt2, K=+1. "Known bits" follows only for finite F (log dim F - S >= m-1). Write "no orthogonal process that works for every product of real states, with an independent finite remainder, does with less".
+
+COROLLARY 5. Both probabilities follow.
+- DEFECT: "A used messenger is of this kind". Its path register is maximally mixed only after maximally mixed parts; after pure real parts its entropy ranged from 0.003 to 1.000 bits.
+
+PROPOSITION 6. NONE FOUND. Rings N=3..12 in integers.
+
+PROPOSITION 7. Follows, including entangled and mixed K. The bound is empty for kappa>=1. 56 ring states, no violation.
+- DEFECT: "momenta over the whole band ... weight is 1/2". For product states it is (1-<sin2theta><sin2theta'>)/2. Localized walkers: 1/2 for even N, 0.4942 at N=3. Momenta 0 and pi: 1, exactly opposite. Likewise planes with phases pi/4 and 3pi/4.
+
+FINAL SECTION.
+- DEFECT: "When it did so does not matter" and "All steps are those of a signed gain digraph" fail for n>=3 walkers with nonzero k: messengers must not meet at part 1 (U^-3 has five unequal entries per column). Add this to 5''. The error is kappa^4 per pair.
+- DEFECT: "The schedule can go. What remains is this." Order and one-tick contacts are laid out along the track, and the waiting contact became a backward step U^-1, unmentioned. 5'' also omits reversal conditioned on p=0, uniform motion, matched phase and no return. Write "The common start can go".
+
+FAILED PREDICATES, kept: P13 (1/2 at every N), P14 (U^-3 a legal step), P17 (used register mixed).
+
+NOT CHECKED: literature, QU2, Lean, n=4 beyond one launch. P10 (Prop 3) is nearly tautological.
+
+FILES, /tmp/rw1/work: check_qu4.py (seed 20261224, 31 s; result1.json, result2.json byte-identical), check_return.py (return2.json; return1.json truncated).

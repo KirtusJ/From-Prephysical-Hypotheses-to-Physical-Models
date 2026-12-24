@@ -1,0 +1,35 @@
+Target: NOTE.md of QU3 (Theorem 6 remarks, P7 sentence, final section).
+Corrects the 3/8 control, the scope of 'least number', the no-reflection sentence and the list of inputs.
+Evidence: chk.py (r1.txt: D5b D6b D8 D9 D10 D11), p7.py (r2.txt).
+--- a/NOTE.md
++++ b/NOTE.md
+@@ -77,7 +77,7 @@
+ 
+ *Proof.* There are `2n − 1` estimates. If all are within `s/3`, every `K_1j` is decided correctly, and these determine the class. Since `J_j` and `Θ_j` are carried along by the permutation, Proposition 2 applies. For the ring, `θ ∈ [π/4, 3π/4]` (QU2, Proposition 3). ∎
+ 
+-The exact errors are far below the bound. On the second-signing ring with `N = 3` to `40` sites, 75 passes of each kind bring the worst error for one pair to `1.7 × 10⁻⁴` (P6). For three walkers on the ring of three sites, 100 passes of each kind leave a misaligned weight of `3.2 × 10⁻⁶` (P7).
++The exact errors are far below the bound. On the second-signing ring with `N = 3` to `40` sites, 75 passes of each kind bring the worst error for one pair to `1.7 × 10⁻⁴` (P6). For three walkers on the ring of three sites, 100 passes of each kind leave a misaligned weight of at most `8.6 × 10⁻⁶` for any product of real states (P7: `3.2 × 10⁻⁶` for the state used there).
+ 
+ Nothing here needs a gap above zero that is wide compared with a band, a matched phase, or a condition on `c`. For a carrier with an eigenphase near `0` or `π` the number of passes grows like `1/s²`.
+ 
+@@ -98,7 +98,7 @@
+ 
+ After tick 6, `p_a = 1` on `K_12 = +1` and `p_a = 0` on `K_12 = −1`, and `p_b` does the same for `K_13`. Routing: if `p_a = 1`, nothing; if `(p_a, p_b) = (0, 1)`, exchange parts 2 and 3; if `(0, 0)`, exchange parts 1 and 3. ∎
+ 
+-The proof is the table, and the checker confirms the statement in integer arithmetic (E1, E2). The whole ten-tick map commutes with the free step of the three parts, though a single waiting tick does not (E4). With `c = π/4` and `n = 3` the hypothesis of Proposition 1 holds, so three parts are the least number from which this is possible. Without the routing the weight of `K_12 = −1` is `½`. If the path register of one messenger is copied to a spectator between its two visits the weight is `3/8`, and `½` if both are copied (E3). The effect rests on the coherence of the messenger, in agreement with the no-go for classical communication (QU2, Proposition 6).
++The proof is the table, and the checker confirms the statement in integer arithmetic (E1, E2). The whole ten-tick map commutes with the free step of the three parts, though a single waiting tick does not (E4). With `c = π/4` and `n = 3` the hypothesis of Proposition 1 holds, so three parts are the least number from which a covariant ten-tick map can do this. Without covariance two parts suffice: if tick 7 applies `S` to part 2 when `p_a = 0`, `K_12 = −1` also vanishes exactly. For a product of real states the weight of `K_12 = −1` is `½` without the routing. If the path register of messenger a is copied to a spectator between its two visits the weight is `3/8`, for messenger b it is `1/4`, and `½` if both are copied (E3). The map must be started at stage 0 with fresh messengers; if the same ten steps are repeated with the used messengers, the weight of `K_12 = −1` returns. A single tick of `S` is a reflection of the part and reverses its `J`; only the pair of ticks is covariant. The effect rests on the coherence of the messenger, in agreement with the no-go for classical communication (QU2, Proposition 6).
+ 
+ ## What the result says, and what it does not
+ 
+@@ -106,9 +106,9 @@
+ 
+ - *5′.* Before the experiment, the parts and some spare copies of them have been visited by real two-state messengers at rest that make a part wait, carried coherently from part to part, and have been routed accordingly.
+ 
+-This needs no matched phase, no tuned coupling, no reflection, no recorded outcome and no knowledge of `J`. It works for whole bands, including the full second-signing ring at every size. It is indifferent to the step at which it is done, so it fits the premise that records do not resolve the step; a reflection does not. For planes with eigenphase `π/4` it is one fixed step of a signed gain digraph of the kind G9 studies. This meets the first remaining obligation of QU2 for flat parts, by a different process from the one QU2 proposed.
++This needs no matched phase, no tuned coupling, no recorded outcome and no knowledge of `J`. The completed process reverses no orientation; the carrier of Theorem 6 uses reflections in pairs inside it. The number of passes needs a lower bound `s`, and for finitely many passes the alignment is approximate, except in Theorem 6. It works for whole bands, including the full second-signing ring at every size. It is indifferent to the step at which it is done, so it fits the premise that records do not resolve the step; a reflection does not. For planes with eigenphase `π/4` it is one fixed step of a signed gain digraph of the kind G9 studies. This meets the first remaining obligation of QU2 for flat parts, by a different process from the one QU2 proposed.
+ 
+-**What fails.** The strong claim C5, that premise 5 goes away with nothing in its place, is not established. The messengers, their known initial state, the waiting contact and the routing are inputs. A messenger is itself a system prepared in a known state, and its waiting contact is a designed interaction, not one that the program derives.
++**What fails.** The strong claim C5, that premise 5 goes away with nothing in its place, is not established. The messengers, their known initial state, the waiting contact, the routing, the stage register that times them, and an identification of the spare copies that carries one step into the other are inputs. A messenger is itself a system prepared in a known state, and its waiting contact is a designed interaction, not one that the program derives.
+ 
+ **What Proposition 1 adds.** Within covariant processes a shared direction is sorted out and never created. From `n` independent parts the probability that all agree is `2^{1−n}` whatever is done, and the two camps have sizes that differ by about `√n`. Parts with one direction for all of them need a common origin, a source of phase `2jc`, or the removal of nearly half of the parts. This is a statement about flat or narrow-band parts at generic `c`.
+ 
