@@ -1,7 +1,7 @@
 /- Algebra of the note QU3 (shared orientation). Lean 4.12.0, Mathlib v4.12.0.
    Covered: the counting behind the bound (L1, L2), the routing of three parts (L3), the midpoint
    rule and its stability (L4, L5), and conservation of a commuting weight (L6).
-   Not covered: the spectral step of Proposition 1, Hoeffding's inequality, the carrier. -/
+   Not covered: the spectral step of Proposition 1, Hoeffding's inequality, the carriers. -/
 import Mathlib
 
 namespace QU3
