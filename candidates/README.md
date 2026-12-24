@@ -52,6 +52,7 @@ The [eight-site position-reader comparison](../Director_G/Reading_distance_on_an
 
 | Model | Why it is retained |
 |---|---|
+| [Finite calibration of thermal readout](../Director_G/rendezvous-20261223-e/README.md) | A measured reference can remove a bias while the reversal count remains statistically unresolved. |
 | [Thermal reversals with finite measurements](../Director_G/rendezvous-20261223-d/README.md) | Sampling limits for resolving four reversals and a conditional calibration experiment with a false-report control. |
 | [Thermal detector and rate variations](../Director_G/rendezvous-20261223-c/Sensitivity.md) | Changing an instrument or the fast direction can reduce the four reversals. The unchanged generator and temperature claim survives. [Individual signals](../Director_G/rendezvous-20261223-c/README.md) |
 | [Time-independent convex comparison functions](../Director_G/rendezvous-20261223-c/Construction.md) | A smooth strictly convex function with infinitely many simple changes and analytic choices with arbitrarily many finite changes. These are designed mathematical observables. [Curvature threshold](../Director_G/rendezvous-20261223-c/Order.md) |

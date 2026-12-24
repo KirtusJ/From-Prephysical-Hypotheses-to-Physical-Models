@@ -7,6 +7,7 @@ The signed walk gives two conditional links in this research program. On a chose
 
 | Development | What can be checked |
 |---|---|
+| [Calibration and reversal detection](rendezvous-20261223-e/README.md) | Matched bath estimation, timing artifacts and power limits for a finite schedule. |
 | [Resolving thermal reversals](rendezvous-20261223-d/README.md) | Finite exposure, detector confusion, direct sampling costs and an indirect test using recorded departures. |
 | [Observable dependence in three-state cooling](rendezvous-20261223-c/README.md) | A challenge to the thermal construction, exact direction and detector thresholds, a comparison over all convex divergences and a sharp curvature criterion. |
 | [Ordering relaxation in three states](rendezvous-20261223-b/README.md) | Four sharp total variation reversals, an exact pair of hotter Gibbs preparations, and a sharp estimate of the smallest observable separation. |
