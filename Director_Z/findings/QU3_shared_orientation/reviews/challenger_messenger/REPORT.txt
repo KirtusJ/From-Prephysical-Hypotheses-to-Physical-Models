@@ -1,0 +1,34 @@
+PATCH: /tmp/rv2/work/note.patch (against NOTE.md; not applied)
+
+Same model family as the author; not independent review.
+
+CONTROL. Pr(e1) = (1 - tr(rX))/2.
+
+STEPS
+Prop. 3: follows. NONE FOUND. 100 random carriers, 100 qualify; superposed eigenphases included.
+Theorem 4: follows. NONE FOUND. Independence given (theta, theta', K) checked on 5-pass sequences. Constants, strictness and ties are right. 10000 instances (exact binomial sums), no violation, largest error/bound 0.17. At r = 75 or 100 with s = 1/2 the bound exceeds 1, so the quoted small errors are numerical only.
+Corollary 5: follows; 2n-1 estimates; routing orthogonal and covariant (n = 3, r = 1). s = 1/2 confirmed for N = 3..40, and for all N from cos theta = cos k/sqrt2.
+ P6: 1.7e-4 reproduced (1.69e-4, N = 40).
+ GAP: P7's 3.2e-6 names no input state. My values run from 0 to 8.6e-6 over product inputs; a vertex start gives 9.6e-7.
+Theorem 6: follows. Rebuilt from the table: 1280 vertices, entries 0/+-1, 32 per row and column, A^T A = 32. The K_12 = -1 component is the zero integer matrix on all 8 basis states, hence for every real input. The ten-tick map commutes with the free step.
+
+DEFECTS
+1. "3/8 if the path register of one messenger is copied": true for messenger a only. For b it is exactly 1/4. Both: 1/2, confirmed.
+2. "Three parts are the least number from which this is possible": false for the property Theorem 6 states. Counterexample: two parts, messenger a, ticks 1-6 unchanged; tick 7 applies S to part 2 if p_a = 0; tick 8 free. It has 128 vertices, degree 8, A^T A = 8, and a K_12 = -1 component exactly zero after 8 steps. Its 8-tick map is not covariant. The claim needs "by a covariant map".
+3. "No reflection": S has determinant -1 and SJ = -JS. Each waiting tick in Theorem 6 reflects the part and reverses its J; only pairs of ticks are harmless. The sentence holds for Prop. 3 and for the completed map, not for the fixed step.
+
+GAPS IN THE FINAL SECTION
+4. Stage register: a clock in step with the parts, started at stage 0. It is missing from 5' and from the "What fails" inputs. Other start stages (vertex start): weight 1/2 for 1-6, 0 for 7-9. The hypothesis of Prop. 1(d) fails for it (eigenphase difference pi = 4c). I found no phase-source effect in the completed map, which is covariant with the messengers at rest.
+5. Alignment does not persist under the fixed step: weight 0, 1/4, 1/2, 1/4 after 10, 20, 30, 40 steps (vertex start). Fresh messengers are needed; unstated.
+6. 5' omits that finite-r alignment is approximate, that choosing r needs a lower bound s, and that Corollary 5's routing acts jointly on n parts and (2n-1)r messengers.
+
+HYPOTHESES
+In the statements: no eigenvalue +-1; real product input (Cor. 5); fresh messengers (Thm 4); stage 0 and messengers (0,0) (Thm 6); copies of one carrier.
+GAP, surrounding text only: messengers at rest; other parts step during a pass.
+GAP, nowhere: product input for the "1/2 without routing" control (entangled inputs differ); the exchange needs an identification of the copies that intertwines their steps, hence carries J to J.
+
+FAILED PREDICATES KEPT: C5, D5b, D6b, D8, D9, D10, D11, D12 (r1.txt).
+
+NOT CHECKED: proofs of Props. 1 and 2; QU2 (not found in the checkout; the ring range was rederived); R1; literature claims; Corollary 5 beyond n = 3.
+
+Files in /tmp/rv2/work: chk.py (run: python3 chk.py r1.txt, seed 20261224), p7.py (python3 p7.py r2.txt), note.patch.

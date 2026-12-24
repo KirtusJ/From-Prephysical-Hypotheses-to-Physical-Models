@@ -1,0 +1,50 @@
+Scope of Proposition 1 in note QU3: covariance of operators versus covariance of state maps.
+Adds the missing finiteness in (d), the preparation in Prop. 2, and corrects the reflection remark and the summary.
+Paths are relative to the folder of NOTE.md (copy reviewed: /tmp/rv1/NOTE.md); evidence chal.py D2, X1, X2, X3.
+
+diff --git a/NOTE.md b/NOTE.md
+--- a/NOTE.md	2026-12-24 10:04:53.030857260 +0000
++++ b/NOTE.md	2026-12-24 10:04:53.042413429 +0000
+@@ -21,7 +21,7 @@
+ 
+ Part `j`, `1 ≤ j ≤ n`, is a real space `E_j` with an orthogonal step `U_j = e^{J_jΘ_j}` without eigenvalues `±1`; `Θ_j` is symmetric, commutes with `J_j` and has spectrum in `(0, π)`. The parts are *flat* if all `Θ_j` equal one number `c`. The joint free step is `U = U_1 ⊗ … ⊗ U_n`. On the complexification, `J_j` has eigenvalues `s_j i`, `s_j = ±1`. Put `Q = s_1 + … + s_n`. The value of `|Q|` is unchanged when all `s_j` are reversed, and the projection `P_q` on `|Q| = q` is a real operator, a polynomial in the `K_ij`. If `p` of the signs are `+1`, the largest set of parts that agree has `max(p, n−p) = (n + |Q|)/2` members.
+ 
+-An *ancilla at rest* is a real space `F` with step `1`. A *covariant process* is a real orthogonal map `V` of `E_1 ⊗ … ⊗ E_n ⊗ F` with `V(U ⊗ 1) = (U ⊗ 1)V`. Such a process gives the same result, up to free steps, whether it is applied now or some steps later, so it can be used when the step is not known.
++An *ancilla at rest* is a real space `F` with step `1`. A *covariant process* is a real orthogonal map `V` of `E_1 ⊗ … ⊗ E_n ⊗ F` with `V(U ⊗ 1) = (U ⊗ 1)V`. Such a process gives the same result, up to free steps, whether it is applied now or some steps later, so it can be used when the step is not known. The condition is sufficient for this, not necessary: a map of states can commute with `ρ → UρUᵀ` although its operators do not commute with `U ⊗ 1`. Such maps are not covered below.
+ 
+ ## What covariant processes cannot do
+ 
+@@ -37,7 +37,7 @@
+ 
+ (c) The same holds on average for a process with recorded outcomes whose real operators `V_a` each commute with `U ⊗ 1` and satisfy `Σ V_aᵀV_a = 1`.
+ 
+-(d) If the ancilla has a step `U_F` and `V` commutes with `U ⊗ U_F`, (a) and (b) still hold when no difference of two eigenphases of `U_F` equals `2jc` modulo `2π` for any `1 ≤ j ≤ n−1`.
++(d) If the ancilla is finite-dimensional with a step `U_F` and `V` commutes with `U ⊗ U_F`, (a) and (b) still hold when no difference of two eigenphases of `U_F` equals `2jc` modulo `2π` for any `1 ≤ j ≤ n−1`.
+ 
+ (e) If the eigenphases of all parts lie within `Δ/2` of `c` and every `2jc`, `1 ≤ j ≤ n−1`, has distance more than `nΔ` from `2πZ`, then (a) to (c) hold.
+ 
+@@ -45,13 +45,13 @@
+ 
+ **The hypothesis on `c` is needed.** At `c = π/2` and `n = 3`, `e^{3ic} = e^{−ic}`, and a covariant process aligns all three parts with certainty, where `B(3, 3) = ¼` (P3 of the checker).
+ 
+-**Remark (reflections and phase sources).** The reflection of one part, `R U_j R = U_j^{−1}`, reverses `s_j`. It is not covariant. By (d) it can be part of a covariant process only together with an ancilla that supplies a phase `2jc`. The earlier protocols (QU2, Proposition 8; Director G's contact with correction) contain such a reflection.
++**Remark (reflections and phase sources).** The reflection of one part, `R U_j R = U_j^{−1}`, reverses `s_j`. It is not covariant. By (d) it can be part of a covariant process only together with an ancilla that has levels differing by the phase `2c`; the ancilla may start at rest. As a map of states the reflection becomes covariant when the part first waits a random number of quarter turns: with a reading of `K` this aligns two parts with certainty, and Proposition 1 does not apply to it. The earlier protocols (QU2, Proposition 8; Director G's contact with correction) contain such a reflection.
+ 
+ **Remark (a meeting of two walkers).** Let two parts have the property that sums `θ + θ'` and differences `±(θ − θ')` of their eigenphases do not meet modulo `2π`, up to a null set of a continuous spectrum. Then `K` is a function of the joint step. If a fixed contact of any strength has complete wave operators, the scattering operator commutes with the joint free step and hence with `K`: walkers that were prepared apart and meet once separate with `K = ±1` still at `½` each. For the second signing of G9 on the line, sums lie in `[π/2, 3π/2]` and differences in `[−π/2, π/2]`, so the condition holds although the band is as wide as the gap. In a computed meeting with a sign contact (R1), an aligned pair had weight up to `0.157` on `K = −1` during the contact and `0.014` twenty steps later, still falling. This remark replaces the weak coupling of QU2, Proposition 5(b), by a statement about the state long after the contact. Completeness is assumed here and was not proved.
+ 
+ ## What covariant processes can do
+ 
+-**Proposition 2 (the bound is attained).** Let the `E_j` be copies of one flat carrier. For all `2 ≤ m ≤ n` one covariant process attains `B(n, m)` for every `m`, without a reflection and without reading any record. In particular `2m − 1` independent parts yield `m` aligned parts with certainty, and three yield two.
++**Proposition 2 (the bound is attained).** Let the `E_j` be copies of one flat carrier. For product preparations and an ancilla prepared in a known state `f_0`, one covariant process attains `B(n, m)` for every `2 ≤ m ≤ n` at once, without a reflection and without reading any record. In particular `2m − 1` independent parts yield `m` aligned parts with certainty, and three yield two.
+ 
+ *Proof.* Let the ancilla have one basis vector `f_σ` for each class `σ = {s, −s}` of sign strings, and let `P_σ` be the projection on the class. Let `X^σ` be commuting permutations of the basis with `X^σf_0 = f_σ`. The map `Σ_σ P_σ ⊗ X^σ` is orthogonal and covariant and writes the class into the ancilla. For each `σ` let `π_σ` be a permutation of the parts that puts a largest agreeing set first. `Σ_σ π_σ ⊗ |f_σ⟩⟨f_σ|` is orthogonal and commutes with `U ⊗ 1`, because the parts have the same step. After both maps, outputs `1, …, m` agree whenever `max(p, n−p) ≥ m`. ∎
+ 
+@@ -110,7 +110,7 @@
+ 
+ **What fails.** The strong claim C5, that premise 5 goes away with nothing in its place, is not established. The messengers, their known initial state, the waiting contact and the routing are inputs. A messenger is itself a system prepared in a known state, and its waiting contact is a designed interaction, not one that the program derives.
+ 
+-**What Proposition 1 adds.** Within covariant processes a shared direction is sorted out and never created. From `n` independent parts the probability that all agree is `2^{1−n}` whatever is done, and the two camps have sizes that differ by about `√n`. Parts with one direction for all of them need a common origin, a source of phase `2jc`, or the removal of nearly half of the parts. This is a statement about flat or narrow-band parts at generic `c`.
++**What Proposition 1 adds.** Within covariant processes a shared direction is sorted out and never created. From `n` independent parts the probability that all agree, averaged over recorded outcomes, is `2^{1−n}` for every process whose operators commute with the free step, and the two camps have sizes that differ by about `√n`. Parts with one direction for all of them need a common origin, an ancilla with levels differing by `2jc`, a process covariant only as a map of states (such as a reflection after random waiting), or the removal of nearly half of the parts. This is a statement about flat or narrow-band parts at generic `c`.
+ 
+ **Still open or assumed.**
+ 

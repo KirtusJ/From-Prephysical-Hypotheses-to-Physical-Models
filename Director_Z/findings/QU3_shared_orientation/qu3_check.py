@@ -4,7 +4,8 @@
 Usage: python3 -B qu3_check.py OUTDIR      (OUTDIR/result.json must not exist)
 
 The predicates P1-P6, E1-E3 and the report R1 are those of COMMISSION.md, fixed before
-the first run; E4 and P7 are those of its addendum, fixed before run 2. All data are real. Complex numbers occur only in spectral projections.
+the first run; E4 and P7 are those of its addendum, fixed before run 2;
+E5, P8, R2 and the extensions of E3, E4, P4, P7 are those of its second addendum, fixed before run 3. All data are real. Complex numbers occur only in spectral projections.
 Seed 20261224.
 """
 import itertools, json, math, os, sys
@@ -173,7 +174,7 @@ def random_step(n):
 
 def p4():
     H = np.array([[1., 1.], [1., -1.]]) / math.sqrt(2)
-    worst_p, worst_c = 0, 0
+    worst_p, worst_c, worst_s = 0, 0, 0
     for n1, n2 in itertools.product((1, 2, 3), repeat=2):
         for _ in range(5):
             U1, Ja = random_step(n1); U2, Jb = random_step(n2)
@@ -189,9 +190,13 @@ def p4():
             # joint phase Phi: cos Phi is the symmetric part of the joint step
             pred = np.trace(rho @ (np.eye(D) - (Us + Us.T) / 2)) / 2
             worst_p = max(worst_p, abs(np.trace(B1 @ rho @ B1.T) - pred))
+            s1 = np.kron(H, np.eye(D)) @ t1 @ np.kron(H, np.eye(D))
+            worst_s = max(worst_s, abs(np.trace(s1[D:, :D] @ rho @ s1[D:, :D].T)
+                                       - np.trace(rho @ (np.eye(D) - np.kron((U1 + U1.T) / 2, np.eye(d2)))) / 2))
             K = -np.kron(Ja, Jb)
             worst_c = max(worst_c, np.abs(B0 @ K - K @ B0).max(), np.abs(B1 @ K - K @ B1).max())
-    return dict(probability_error=worst_p, commutator_with_K=worst_c, ok=bool(max(worst_p, worst_c) < TOL))
+    return dict(probability_error=worst_p, solo_probability_error=worst_s, commutator_with_K=worst_c,
+                ok=bool(max(worst_p, worst_c, worst_s) < TOL))
 
 
 def exact_error(t1, t2, r):
@@ -305,22 +310,70 @@ def e123():
     psis = [kron(*[rng.normal(size=(2, 1)) for _ in range(3)])[:, 0] for _ in range(20)]
     psis = [p / np.linalg.norm(p) for p in psis]
     br_n, br_a, br_ab = run(gates(route=False)), run(g, copy_a=True), run(g, copy_a=True, copy_b=True)
+    br_b = run(g, copy_b=True)
     w = lambda br: [min(weight(br, p) for p in psis), max(weight(br, p) for p in psis)]
-    wn, wa, wab, wok = w(br_n), w(br_a), w(br_ab), w(run(g))
+    wn, wa, wab, wok, wb = w(br_n), w(br_a), w(br_ab), w(run(g)), w(br_b)
     # outcome law of the messengers and state left on parts 1, 2
     rE1 = dict(gates=T, vertices=128 * T, degree=d, ok=bool(e1))
     rE2 = dict(largest_entry_of_misaligned_component=max(amp), ok=max(amp) == 0)
-    rE3 = dict(no_routing=wn, copied_one=wa, copied_both=wab, unchanged=wok,
+    rE3 = dict(no_routing=wn, copied_a=wa, copied_b=wb, copied_both=wab, unchanged=wok,
                ok=bool(max(abs(np.array(wn) - .5)) < TOL and max(abs(np.array(wa) - .375)) < TOL
+                       and max(abs(np.array(wb) - .25)) < TOL
                        and max(abs(np.array(wab) - .5)) < TOL and max(wok) < TOL))
     total = one
     for a in g: total = a.astype(object) @ total
     F3 = ikron([U, U, U, E, E, E, E]).astype(object)
-    wait = g[1]
     rE4 = dict(whole_commutes=bool((F3 @ total == total @ F3).all()),
-               one_waiting_tick_commutes=bool((F3 @ wait == wait @ F3).all()))
-    rE4['ok'] = rE4['whole_commutes'] and not rE4['one_waiting_tick_commutes']
+               waiting_ticks_that_commute=[i + 1 for i in (1, 2, 3, 4) if (F3 @ g[i] == g[i] @ F3).all()])
+    rE4['ok'] = rE4['whole_commutes'] and not rE4['waiting_ticks_that_commute']
     return rE1, rE2, rE3, rE4
+
+
+def star(n):
+    """Part 1 is compared with parts 2..n in turn, one messenger (p, q) each; a disagreeing part is reflected.
+    Eight ticks per messenger; the other messengers idle on q. Degree 2^(2n-1)."""
+    seq = []
+    for j in range(1, n):
+        def tick(p_coin=False, wait=None, reflect=False):
+            tot = 0
+            for a in (0, 1):
+                ops = [U] * n
+                if wait is not None and a == 1: ops[wait] = S
+                if reflect and a == 0: ops[j] = S
+                mess = []
+                for i in range(1, n):
+                    mess += ([S, E] if p_coin else [(Z0, Z1)[a], S]) if i == j else [E, S]
+                tot = tot + ikron(ops + mess)
+                if p_coin: break
+            return tot
+        seq += [tick(p_coin=True), tick(wait=0), tick(wait=0), tick(wait=j), tick(wait=j), tick(p_coin=True),
+                tick(reflect=True), tick()]
+    return seq
+
+
+def e5():
+    out, ok = {}, True
+    JJ = np.array([[0, -1], [1, 0]])
+    for n in (2, 3):
+        g, r = star(n), 3 * n - 2
+        dim, d = 2 ** r, 2 ** (2 * n - 1)
+        one = np.eye(dim, dtype=object)
+        legal = all(set(np.unique(a)) <= {-1, 0, 1} and (np.abs(a).sum(0) == d).all() and (np.abs(a).sum(1) == d).all()
+                    and (a.T @ a == d * np.eye(dim, dtype=int)).all() for a in g)
+        tot = one
+        for a in g: tot = a.astype(object) @ tot
+        start = ikron([E] * n + [np.array([[1], [0]])] * (2 * n - 2)).astype(object)
+        bad = 0
+        for j in range(1, n):
+            K = -ikron([JJ if i in (0, j) else E for i in range(n)] + [E] * (2 * n - 2)).astype(object)
+            bad = max(bad, int(np.abs((one - K) @ tot @ start).max()))
+        F = ikron([U] * n + [E] * (2 * n - 2)).astype(object)
+        com = bool((F @ tot == tot @ F).all())
+        out[f'n={n}'] = dict(vertices=dim * len(g), degree=d, legal=bool(legal), largest_misaligned_entry=bad,
+                             commutes_with_free_step=com)
+        ok = ok and legal and bad == 0 and not com
+    out['ok'] = bool(ok)
+    return out
 
 
 def ring_step(N):
@@ -342,35 +395,50 @@ def p7():
     for a in vals:
         q, _ = np.linalg.qr(v[:, np.abs(ph - a) < 1e-6]); proj[a] = q @ q.conj().T
     out, ok = {}, True
-    states = [[random_real_state(6) for _ in range(3)] for _ in range(20)]
+    mags = sorted({round(abs(a), 9) for a in vals})
+    near = lambda x: min(vals, key=lambda a: abs(a - x))
     for r in (100, 400, 800):
         k = np.arange(r + 1); c = 1 - 2 * k / r
         pm = lambda t: binom.pmf(k, r, (1 - math.cos(t)) / 2)
         x = np.floor(r * (1 - np.outer(c, c)) / 2 + 1e-9)
-        # P(read "agree" for the pair (1,j) | k1)
-        agree = {(a, b): binom.sf(x, r, (1 - math.cos(a + b)) / 2) @ pm(b) for a in vals for b in vals}
-        bad = {}
-        for a, b, e in itertools.product(vals, repeat=3):
-            sa, sb, se = np.sign([a, b, e])
-            g12, g13, w1 = agree[a, b], agree[a, e], pm(a)
-            t = 0.
-            if sa != sb: t += (w1 * g12).sum()                       # ports hold 1, 2
-            if sa != se: t += (w1 * (1 - g12) * g13).sum()           # ports hold 1, 3
-            if sb != se: t += (w1 * (1 - g12) * (1 - g13)).sum()     # ports hold 3, 2
-            bad[a, b, e] = t
+        yes = {(a, b): binom.sf(x, r, (1 - math.cos(a + b)) / 2) @ pm(b) for a in vals for b in vals}
+        no = {(a, b): binom.cdf(x, r, (1 - math.cos(a + b)) / 2) @ pm(b) for a in vals for b in vals}
         worst = 0.
-        for rs in states:
-            p = [[np.trace(proj[a] @ rho).real for a in vals] for rho in rs]
-            worst = max(worst, sum(p[0][i] * p[1][j] * p[2][l] * bad[vals[i], vals[j], vals[l]]
-                                   for i, j, l in itertools.product(range(len(vals)), repeat=3)))
-        out[str(r)] = dict(worst_misaligned=worst, bound=10 * math.exp(-r / 72))
+        for m in itertools.product(mags, repeat=3):
+            tot = 0.
+            for sg in itertools.product((1, -1), repeat=3):
+                a, b, e = (near(u * v) for u, v in zip(m, sg))
+                w1 = pm(a)
+                if sg[0] != sg[1]: tot += (w1 * yes[a, b]).sum()                    # ports hold 1, 2
+                if sg[0] != sg[2]: tot += (w1 * no[a, b] * yes[a, e]).sum()         # ports hold 1, 3
+                if sg[1] != sg[2]: tot += (w1 * no[a, b] * no[a, e]).sum()          # ports hold 3, 2
+            worst = max(worst, tot / 8)
+        out[str(r)] = dict(worst_misaligned_over_products=worst, bound=10 * math.exp(-r / 72))
         ok &= worst < 1e-3 if r == 100 else worst <= 10 * math.exp(-r / 72)
     out['ok'] = bool(ok)
     return out
 
 
-def r1():
-    N = 48
+def p8():
+    c = math.pi / 4
+    U1, U2 = np.kron(rot(c), I2), np.kron(I2, rot(c))
+    K, R = -np.kron(J2, J2), np.kron(np.diag([1., -1.]), I2)
+    Pp, Pm = (np.eye(4) + K) / 2, (np.eye(4) - K) / 2
+    kr = [Pp] + [R @ np.linalg.matrix_power(U1, t) @ Pm / math.sqrt(8) for t in range(8)]
+    L = lambda rho: sum(a @ rho @ a.T for a in kr)
+    W = U1 @ U2
+    cov = al = 0
+    for i in range(4):
+        for j in range(4):
+            e = np.zeros((4, 4)); e[i, j] = 1
+            cov = max(cov, np.abs(L(W @ e @ W.T) - W @ L(e) @ W.T).max())
+    for _ in range(20):
+        al = max(al, abs(np.trace(Pp @ L(product_state(2))) - 1))
+    return dict(state_covariance_error=cov, misaligned=al, reflection_operator_commutator=np.abs(R @ W - W @ R).max(),
+                ok=bool(cov < TOL and al < TOL and np.abs(R @ W - W @ R).max() > .1))
+
+
+def meeting(N, x1, x2, steps, spread):
     d = 2 * N
     Us = ring_step(N)
     C, K = (Us + Us.T) / 2, (Us - Us.T) / 2
@@ -380,17 +448,24 @@ def r1():
     contact = np.where(site[:, None] == site[None, :], -1., 1.)
     out = {}
     for name in ('product', 'aligned'):
-        psi = np.zeros((d, d)); psi[2 * 12, 2 * 20 + 1] = 1          # R at 12, L at 20
+        psi = np.zeros((d, d)); psi[2 * x1, 2 * x2 + 1] = 1          # R at x1, L at x2
+        if spread: psi[:, :] = 0; psi[np.ix_([2 * x1, 2 * x1 - 1], [2 * x2 + 1, 2 * x2 + 2])] = .5
         if name == 'aligned':
             psi = psi - J @ psi @ J.T; psi /= np.linalg.norm(psi)
         rec, free = [], psi.copy()
         ov = []
-        for t in range(29):
+        for t in range(steps + 1):
             m = (psi + J @ psi @ J.T) / 2                              # K=-1 part of psi (K = -J x J)
             rec.append(float((m ** 2).sum())); ov.append(float((psi * free).sum()))
             psi = contact * (Us @ psi @ Us.T); free = Us @ free @ Us.T
         out[name] = dict(weight_K_minus=[round(x, 6) for x in rec], final_overlap_with_free=ov[-1])
     return out
+
+
+def r1(): return meeting(48, 12, 20, 28, False)
+
+
+def r2(): return meeting(121, 56, 64, 75, True)
 
 
 def main():
@@ -399,9 +474,10 @@ def main():
     if os.path.exists(fn): sys.exit('refusing to overwrite ' + fn)
     res = {}
     res['P1'], res['P2'] = p1_p2()
-    res['P3'] = p3(); res['P4'] = p4(); res['P5'] = p5(); res['P6'] = p6(); res['P7'] = p7()
+    res['P3'] = p3(); res['P4'] = p4(); res['P5'] = p5(); res['P6'] = p6(); res['P7'] = p7(); res['P8'] = p8()
     res['E1'], res['E2'], res['E3'], res['E4'] = e123()
-    res['R1'] = r1()
+    res['E5'] = e5()
+    res['R1'] = r1(); res['R2'] = r2()
     ok = all(v['ok'] for k, v in res.items() if 'ok' in v)
     res['all_pass'] = ok
     with open(fn, 'x') as f:

@@ -71,3 +71,19 @@ Run 1 passed P1 to P6 and E1 to E3. While the proofs were written, two statement
 
 - **E4.** The whole ten-tick map of the carrier commutes exactly with the free step of the three parts (messengers untouched), and each single waiting tick does not.
 - **P7.** Three walkers on the second-signing ring with three sites, random products of real states, decisions from `r` passes for each of parts 1, 2, 3 and pairs 12, 13, then routing: the exact probability that outputs 1 and 2 are misaligned is at most `10 exp(−r/72)` for `r = 400` and `800`, and below `1e-3` at `r = 100`.
+
+## Second addendum, after the first adversarial round, fixed before run 3 (24 December 2026)
+
+The two challengers and the micro-review refuted wording of the note and found a shorter construction. The commissioned claims are left as they stand. New statement, from challenger 2:
+
+- **C6.** A signed gain digraph with 128 vertices, norm-preserving of degree 8, with one fixed step, takes any real state of *two* planes of eigenphase `π/4` to one with `K_12 = +1`, exactly. It contains a controlled reflection and is outside the class of C1.
+
+New or repaired predicates:
+
+- **E3, extended.** Copying the path register of messenger b alone gives `1/4`.
+- **E4, extended.** All four waiting ticks are tested.
+- **E5.** The carrier of C6: entries `0, ±1`, eight nonzero entries in each row and column, `AᵀA = 8`, misaligned component exactly zero, and the whole map does *not* commute with the free step. A star of `n − 1` messengers built from the same gates aligns `n = 3` parts, exactly.
+- **P4, extended.** The solo pass reads "1" with probability `tr ρ(1 − cos Θ_1)/2`.
+- **P7, repaired.** The misaligned weight is maximized over all products of real states (eigenphase by eigenphase, signs independent and uniform) and computed without cancellation. Same thresholds.
+- **P8.** For two planes at `c = π/4`: read `K`; if `−1`, let part 1 wait a uniformly random number of 0 to 7 ticks and reflect it. This map of states commutes with `ρ → UρUᵀ` to `1e-9` and gives `K = +1` with probability 1. (It shows that insensitivity to the time of application is weaker than the hypothesis of C1.)
+- **R2 (report only).** The meeting of R1 on a ring of 121 sites, for an aligned start and for a product start in which each walker is spread over two sites, up to 75 steps.
