@@ -3,7 +3,8 @@
 
 Usage: python3 -B qu4_check.py OUTDIR      (OUTDIR/result.json must not exist)
 
-Predicates E1-E3 and P1-P5 are those of COMMISSION.md, fixed before the first run. All data are real;
+Predicates E1-E3 and P1-P5 are those of COMMISSION.md, fixed before the first run, with the changes to P3 and
+P4 recorded in its addendum, fixed before run 3. All data are real apart from one probe in P4;
 complex numbers occur only in spectral projections and Fourier transforms. Seed 20261225.
 
 Registers: parts 1..n (planes), then (p_j, q_j) for messengers j = 2..n. A messenger at site y moves to
@@ -207,7 +208,7 @@ def p3():
     f1 = np.diag([0., 1., 0., 0.])                        # write K into the remainder, then reflect part 2 if K = -1
     good = (np.kron(np.eye(4), np.eye(4) - f1) + np.kron(np.kron(E, np.diag([1., -1.])), f1)) @ (np.kron(Pp, np.eye(4)) + np.kron(Pm, X4))
     assert np.allclose(good.T @ good, np.eye(16))
-    viol, inform, least = 0, 0, 9
+    viol, sharp, inform, least, leasts = 0, 0, [0, 0], 9, 9
     for i in range(400):
         g = rng.normal(size=(16, 16)); g = g - g.T
         V = expm(g) if i < 200 else expm(rng.uniform(0, .12) * g) @ good
@@ -216,9 +217,11 @@ def p3():
         out_ = V @ np.kron(np.eye(4) / 4, np.outer(f0, f0)) @ V.T
         R = out_.reshape(4, 4, 4, 4)
         eps = np.trace(Pm @ np.einsum('iaja->ij', R)); dS = entropy(np.einsum('iaib->ab', R))
-        rhs = (1 - eps) - h(eps); viol += dS < rhs - TOL; inform += rhs > 0; least = min(least, dS - rhs)
-    out.update(maps=400, bound_positive=int(inform), violations=int(viol), least_margin=least)
-    out['ok'] = bool(ok and viol == 0 and inform > 50)
+        rhs = (1 - eps) - h(eps); viol += dS < rhs - TOL; inform[i >= 200] += rhs > 0; least = min(least, dS - rhs)
+        sharp += dS < 1 - h(eps) - TOL; leasts = min(leasts, dS - 1 + h(eps))
+    out.update(maps='200 random, 200 near aligning', bound_positive=inform, violations=int(viol), least_margin=least,
+               sharp_violations=int(sharp), sharp_least_margin=leasts)
+    out['ok'] = bool(ok and viol == 0 and sharp == 0 and inform[1] > 50)
     return out
 
 
@@ -235,7 +238,18 @@ def p4():
         P0 = np.abs(np.fft.fft(phi)) ** 2 / L
         a, b = F[:, 1] / F[:, 1].sum(), F[:, 0] / F[:, 0].sum()
         worst = max(worst, np.abs(a - P0).max(), np.abs(b - (np.roll(P0, L // 4) + np.roll(P0, -L // 4)) / 2).max())
-    return dict(largest_difference=worst, ok=bool(worst < TOL))
+    probe = 0
+    for s in (1, -1):                                     # J u = s i u; launch index is -y, so k -> k - s pi/2 reads + here
+        u = np.array([1, -1j * s]) / math.sqrt(2)
+        assert np.allclose(J @ u, 1j * s * u)
+        for _ in range(5):
+            a = rng.normal(size=2); v = np.kron(a / np.linalg.norm(a), u)
+            phi = rng.normal(size=L); phi /= np.linalg.norm(phi)
+            psi = np.array([phi[y] * (Ms[y] @ v) for y in range(L)]).reshape(L, 4, 2, 2)
+            F = (np.abs(np.fft.fft(psi, axis=0)) ** 2).sum(axis=(1, 3)) / L
+            P0 = np.abs(np.fft.fft(phi)) ** 2 / L
+            probe = max(probe, np.abs(F[:, 0] / F[:, 0].sum() - np.roll(P0, s * L // 4)).max())
+    return dict(largest_difference=worst, direction_difference=probe, ok=bool(max(worst, probe) < TOL))
 
 
 def rot(c): return math.cos(c) * np.eye(2) + math.sin(c) * J
