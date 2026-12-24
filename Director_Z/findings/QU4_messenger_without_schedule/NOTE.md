@@ -15,7 +15,7 @@ Assistance: Claude (Anthropic), a thread session of the Scarlett Research projec
 
 Real systems compose as in complex quantum theory when their steps rotate in one shared direction (QU2, Theorem 4). QU3 gave exact walks that bring independently prepared systems to a shared direction. Those walks contain a *stage*: a register that all systems share, that starts together with the experiment and that makes different steps act differently. QU3 left open what takes the place of the stage in a walk without a designed schedule.
 
-The answer here has two parts. The motion of a messenger can replace the shared stage, exactly and for every launch time. And there is a price: a reversible process that aligns `n` systems, whatever real states they were prepared in, must push at least `n − 1` bits of entropy into something else. The messengers here do so with one known bit each.
+The answer here has two parts. The motion of a messenger can replace the shared stage, exactly and for every launch time. And there is a price: a reversible process that aligns `n` systems for every preparation must, when their states are maximally mixed, raise the entropy of something else by at least `n − 1` bits. The messengers here do so with one known bit each.
 
 ## Setting
 
@@ -68,7 +68,7 @@ This completes QU3, Proposition 1(d), for ancillas of infinite dimension. A shif
 
 ## What it costs
 
-**Theorem 4 (one bit per part).** Let an orthogonal map act on `n` finite-dimensional parts and a remainder `F` that starts in a state `φ` of finite entropy, independent of the parts. Suppose that `m` designated outputs agree with certainty for every product of real states of the parts. Then for maximally mixed parts the entropy of `F` rises by at least `m − 1` bits. If for maximally mixed parts the outputs disagree with probability `ε`, it rises by at least
+**Theorem 4 (one bit per part).** Let `m ≥ 2`. Let an orthogonal map act on `n` finite-dimensional parts and a remainder `F` that starts in a state `φ` of finite entropy, independent of the parts. Suppose that `m` designated outputs agree with certainty for every product of real states of the parts. Then for maximally mixed parts the entropy of `F` rises by at least `m − 1` bits. If for maximally mixed parts the outputs disagree with probability `ε`, it rises by at least
 
 `(1 − ε)(m − 1) − h(ε) − ε log₂(1 − 2^{1−m})`,
 
@@ -76,13 +76,13 @@ This completes QU3, Proposition 1(d), for ancillas of infinite dimension. A shif
 
 *Proof.* Let `D` be the dimension of all parts together. The maximally mixed state is a product of real states. The projection `P` on agreement of the `m` outputs has trace `D·2^{1−m}`, since every non-empty product of the `J_i` is traceless. An output state `ρ'` of the parts with `tr ρ'P = 1 − ε` has entropy at most `h(ε) + (1−ε) log₂(D·2^{1−m}) + ε log₂(D(1 − 2^{1−m}))`. The total entropy is `log₂ D + S(φ)` before and after. By subadditivity `S(F') ≥ log₂ D + S(φ) − S(ρ')`. ∎
 
-If `F` has finite dimension, its entropy can rise by `m − 1` bits only if `S(φ) ≤ log₂ dim F − (m − 1)`: at least `m − 1` bits about `F` are known beforehand. The theorem concerns processes that work for every preparation. Parts in one known state can be brought to agreement by a fixed orthogonal map without any remainder.
+If `F` has finite dimension, its entropy can rise by `m − 1` bits only if `S(φ) ≤ log₂ dim F − (m − 1)`: at least `m − 1` bits about `F` are known beforehand. The theorem concerns processes that work for every preparation. Parts in one known pure state can be brought to agreement by a fixed orthogonal map without any remainder.
 
 The carrier of Theorem 1 meets the bound: with messengers launched from one vertex each and maximally mixed parts, the entropy of the messengers afterwards is `n − 1` bits exactly (P3). Each messenger carries off the bit that says whether its part had to be reversed.
 
 **Corollary 5 (no alignment by maximal ignorance).** If `F` is finite-dimensional and maximally mixed, then for maximally mixed parts the probability that `m` outputs agree is `2^{1−m}` for every orthogonal map. In the carrier of Theorem 1 with `n = 2`, a messenger whose path register is maximally mixed leaves `K = ±1` at `½` each for every product of real states, and one that starts in `p = 1` makes the parts *opposite* with certainty.
 
-*Proof.* The total state is proportional to the identity and stays so. For the carrier, starting in `p = 1` exchanges the two branches: the parts with `K = +1` are reversed and those with `K = −1` are not. In a product of real states each has weight `½`. ∎
+*Proof.* The total state is proportional to the identity and stays so. For the carrier, starting in `p = 1` exchanges the two branches: the parts with `K = +1` are reversed and those with `K = −1` are not. A path register that is mixed with equal weights gives the mean of the two cases, which is `½`. ∎
 
 A messenger that has aligned maximally mixed parts is in this condition, so it cannot be used again without being reset.
 
@@ -104,11 +104,11 @@ The single passage does not serve walkers with momenta over the whole band. For 
 
 **What is obtained.** Premise 5′ of QU3 asked for messengers, a waiting contact, routing or reflection, and a schedule shared by all parts. The common start can go. What remains is this.
 
-- *5″.* Every further part has been passed once by its own messenger, which moved one site per tick, brought one known bit and did not come back. Along its track it met part 1, then the part, with a coin toss before and after, and then the part again. In the first two meetings the part steps backwards for one tick if the path register says so; in the last it is reversed if the register says so. Parts and contacts are matched: two backward steps differ from two free ones by a half turn, which holds for eigenphase `π/4`.
+- *5″.* Every further part has been passed once by its own messenger. The messenger was independent of the parts, moved one site per tick, brought its path register in the known state `p = 0`, kept it uncopied and did not come back. Along its track it met part 1, then the part, with a toss of `p` before and after, and then the part again. In each of the first two meetings the part that is met steps backwards for one tick if `p = 1`; in the last, the part is reversed if `p = 0`. Parts and contacts are matched: one backward step on each of two parts changes the phase by a half turn if they are aligned and not at all if they are opposite. This holds when both eigenphases are `π/4`, or both `3π/4`.
 
-When the messengers were launched does not matter. For planes at rest, and for walkers of the second-signing ring with zero momentum, the result is exact, and all steps are those of a signed gain digraph with one fixed step. For slow walkers the error is at most `κ⁴` for each pair. If there are more than two of them, their messengers must in addition not meet at part 1, because `U^{−3}` is then not a step of the same kind.
+When the messengers were launched does not matter. For planes at rest the result is exact, and all steps are those of a signed gain digraph with one fixed step. For two walkers of the second-signing ring the same is true at zero momentum, and for slow ones the error is at most `κ⁴`. With more than two walkers it is at most `κ⁴` for each pair that contains part 1 and `2κ⁴` for the others, and the messengers must in addition not meet at part 1, because `U^{−3}` is then not a step of the same kind.
 
-**What fails.** The strong claim D5, that moving messengers align the parts with no further input, is false by Corollary 5. For a process that must work for all preparations, a shared direction for `n` independent parts takes `n − 1` bits that are known beforehand. In that respect it is like any other order made out of disorder. Which of the two directions is shared is not selected and has no meaning; that it is shared has a price.
+**What fails.** The strong claim D5, that moving messengers align the parts with no further input, is false: with an unknown path register the carrier leaves `K` at `½` (Corollary 5). More generally a process that works for all preparations raises the entropy of the remainder by `n − 1` bits when the parts are maximally mixed, and if the remainder is finite-dimensional, at least that many bits about it must be known beforehand. In that respect it is like any other order made out of disorder. Which of the two directions is shared is not selected and has no meaning; that it is shared has a price.
 
 **Still open or assumed.**
 
@@ -116,7 +116,7 @@ When the messengers were launched does not matter. For planes at rest, and for w
 2. The known bit, and the coherence of the messenger between its contacts. If the path register is copied on the way from part 1 to part 2, `K` stays at `½` (E3).
 3. The track: coins and contacts sit at given sites. They depend on where the messenger is and not on time, but they are designed, and nothing in the program selects them.
 4. For a walker on a ring the contact acts on the whole ring at once. It is a local contact only if the ring is small enough to count as one place.
-5. Eigenphases other than `π/4`, pairs of planes with different eigenphases, and walkers over the whole band.
+5. Eigenphases other than `π/4` and `3π/4`, pairs of planes with different eigenphases, and walkers over the whole band.
 6. The other inputs of the program: the second-order rule, end vertices as records, the signed gains.
 
 **Relation to earlier work.** The use of a ladder as a source of phase is Åberg's; whether it is truly used up or not is disputed in the literature and does not matter here, as each messenger is used once. That walks of several particles compute without time-dependent control is due to Childs, Gosset and Webb. Yuasa et al. bring two fixed qubits to a singlet by flying ancillas. Theorem 4 is the usual argument for the cost of erasure, applied to the relative orientation. No source was found that states it for a shared complex structure; the search was short and no priority is claimed.
