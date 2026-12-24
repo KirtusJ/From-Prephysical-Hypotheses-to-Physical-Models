@@ -7,6 +7,7 @@ The signed walk gives two conditional links in this research program. On a chose
 
 | Development | What can be checked |
 |---|---|
+| [Thermal reversal disposition](rendezvous-20261224-f/README.md) | Independent assessments, an exact readout control and the remaining kinetic comparison. |
 | [Calibration and reversal detection](rendezvous-20261223-e/README.md) | Matched bath estimation, timing artifacts and power limits for a finite schedule. |
 | [Resolving thermal reversals](rendezvous-20261223-d/README.md) | Finite exposure, detector confusion, direct sampling costs and an indirect test using recorded departures. |
 | [Observable dependence in three-state cooling](rendezvous-20261223-c/README.md) | A challenge to the thermal construction, exact direction and detector thresholds, a comparison over all convex divergences and a sharp curvature criterion. |
