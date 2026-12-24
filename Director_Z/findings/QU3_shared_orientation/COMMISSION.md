@@ -60,3 +60,7 @@ Seed 20261224. Tolerance `1e-9` for double precision at these sizes, about `1e6`
 - **R1 (report only).** Two walkers on the second-signing ring with a sign contact of full strength: the weight of `K = −1` before, during and after one meeting.
 
 A failed predicate is kept, with its run.
+
+## Correction to E3, fixed before run 1 (24 December 2026)
+
+The second control of E3 was worked out by hand while writing the program, and the number `1/2` is wrong for one messenger: the other messenger still routes correctly in some branches, and the weight of `K_12 = −1` from products is `3/8`. It is `1/2` when the records of both messengers are copied. E3 tests both numbers.
