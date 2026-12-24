@@ -1,0 +1,41 @@
+QU3 repaired text: challenger report (author's model family)
+
+CONTROL. S is a reflection (det -1). SJS = -J.
+
+DEFECT (wording; theorems stand)
+
+D1. "Without an exchange of phase ... the balance of orientations cannot change"; also Question: "never change their balance". False without flat (or narrow-band) parts and generic c. The note's c = pi/2 case and Corollary 5's ring contradict it. For N = 4 let b be a real vector of eigenphase 3pi/4. A real orthogonal V commuting with U x 1 takes b,b,b from Pr(all three agree) = 1/4 to 1 (computed).
+Correction: "For flat parts at generic c, or under Proposition 1(e), ...".
+
+D2. "a larger process that contains one and commutes with U x U_F needs an ancilla ...". Theorem 6 contains controlled reflections S, and its block commutes with U x 1.
+Correction: "a larger process that changes the weight of some |Q| and commutes ...".
+
+D3. "meets the first remaining obligation of QU2 for flat parts". The digraphs exist only at c = pi/4.
+Correction: "for planes of eigenphase pi/4".
+
+GAP
+
+G1. Theorem 7's statement omits stage 0 and messengers at (0,0). For n = 2, a path register starting in 1 gives K = -1 with certainty; starting at stages 1 to 6 gives misaligned weight up to 1/2.
+G2. "The whole ten-tick map commutes": add "started at stage 0". Begun at stage 2 or 4 it does not (largest entry 0.53).
+G3. "something must exchange phase 2jc with them": justified only for flat parts, generic c, finite ancilla and V commuting with U x U_F. Add these.
+G4. "a phase source in the sense of Proposition 1 ... the source is the stage": Proposition 1 defines no phase source, and no U_F is exhibited. Only non-commutation with U is shown.
+G5. 5' honestly lists inputs but omits: copies with equal steps, 2m-1 for certainty (routing); for each part an R with R U_j R = U_j^-1, proved here only for pi/4 planes (reflecting); a lower bound on sin(theta) sin(theta'); no reuse of messengers.
+G6. "no third carrier of matched phase, no tuned coupling strength": the exact carriers rely on c = pi/4, two-tick waits and an exact coin, and Theorem 7's stage is "in step with the parts". Restrict it.
+G7. "a random number of 0 to 7 ticks": say uniform. {0,1} fails (defect 0.06).
+
+HYPOTHESES
+Stated: flatness, jc/pi (Prop. 1), copies (Prop. 2, Cor. 5), start (Thm 6). Surrounding text only (GAP): finite ancilla, Prop. 1(a)-(c). Nowhere (GAP): G1, G5, G7.
+
+NONE FOUND
+Setting; Props. 1(a)-(e), 2, 3; Thm 4; Cor. 5 with added sentences; Thm 6, including "three is the least"; Thm 7's construction; "The alignment is made once".
+
+COMPUTED (chk.py, seed 20261224)
+- Thm 6, integers: 1280 vertices, degree 32, A^T A = 32, exact on all 8 basis states; controls 1/2, 3/8, 1/4, 1/2; after 20 steps misaligned 1/4.
+- Thm 7, integers: n = 2 (128, degree 8) and n = 3 (2048, degree 32) exact; n = 2 after 16 steps misaligned 1/2.
+- Prop. 1(d), n = 2, 3: of 84 instances 51 qualify and conserve |Q|; 33 do not.
+- Uniform wait: covariant, K = +1 weight 1. Prop. 2 exact, n = 2 to 5.
+Failed predicates kept: A3 (other start stages), B3, D2 (non-uniform), D3, G1. Run 1 crashed (overflow in my norm check); fixed, predicates unchanged.
+
+NOT CHECKED
+Thm 7 for n >= 4 by computation; P6, P7, R2; "about 1/s"; wave operators; literature; QU2's proofs (premise lines read at 936b8af).
+Files in /tmp/rv4/work: chk.py, result.txt, chk_run1_crashed.py
