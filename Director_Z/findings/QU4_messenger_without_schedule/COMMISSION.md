@@ -53,3 +53,11 @@ Seed 20261225. E-predicates and P1 use integers. Tolerance `1e-9` elsewhere, as 
 - **P5.** Two planes with `c = 1`: 40 random orthogonal maps that commute with `U ⊗ U_F`, `U_F` of dimension 6 with eigenphases in `(−0.95, 0.95)`: the weight of `K` is unchanged. Control: `U_F` with eigenphases `0` (twice) and `±2`: some commuting map aligns every product state.
 
 A failed predicate is kept, with its run.
+
+## Addendum after the adversarial round, fixed before run 3 (24 December 2026)
+
+Run 1 failed P3 through an error in the program (the map meant to align was not orthogonal); the predicate was not changed. Run 2 passed. Two departures from the text above were found by the micro-review and are recorded here.
+
+- **P3 as commissioned is vacuous** in its second half: for random orthogonal maps the right-hand side is negative in all 200 cases. Runs 1 and 2 already contained 200 further maps close to an aligning one, which this file did not say. Both families are kept and counted separately. New: for two outputs the sharper form `ΔS ≥ 1 − h(ε)` (micro-review) must hold for all 400 maps.
+- **E3** uses floating point with tolerance `1e-9`, not integers.
+- **P4, extended.** For part 2 prepared in orientation `s = ±1` (a complex vector, used only as a probe), the momentum distribution of the messenger given path register 0 is the initial one displaced by `−sπ/2`.
