@@ -37,7 +37,7 @@ The fresh question was whether finite detector calibration or the method of comb
 
 ## Replay
 
-Python 3.14.7 and NumPy 2.5.5 were used. Only the simulation needs NumPy. From this directory run each script and compare stdout with the corresponding text file under [results](results/calibration.txt). A zero budget in the simulation record denotes exact probabilities. The very large finite budgets are numerical controls. The last five histogram entries count trials reporting zero through four certified reversals in the alternate analysis. The final number counts trials with any true contrast outside its interval.
+Python 3.14.7 and NumPy 2.5.5 were used. The simulation and spectral regression use NumPy. From this directory run each script and compare stdout with the corresponding text file under [results](results/calibration.txt). A zero budget in the simulation record denotes exact probabilities. The very large finite budgets are numerical controls. The last five histogram entries count trials reporting zero through four certified reversals in the alternate analysis. The final number counts trials with any true contrast outside its interval.
 
 ```sh
 python -IB -O checks/model.py
@@ -45,6 +45,7 @@ python -IB -O checks/readout.py
 python -IB -O checks/gates.py
 python -IB -O checks/power.py
 python -IB -O checks/calibration.py
+python -IB -O checks/spectral.py
 ```
 
-The [model](checks/model.py), [generator](checks/law.py) and [assignment checks](checks/readout.py) are carried over unchanged. New calculations cover [two exposures and the alias](checks/gates.py), [direct power](checks/power.py) and [matched calibration](checks/calibration.py). The random seed is fixed. Identical pseudo-random output across arbitrary library versions is not assumed.
+The [model](checks/model.py), [generator](checks/law.py) and [assignment checks](checks/readout.py) are carried over unchanged. New calculations cover [two exposures and the alias](checks/gates.py), [direct power](checks/power.py) and [matched calibration](checks/calibration.py). A [second numerical route](checks/spectral.py) integrates the generator by reversible diagonalization, uses the half-sum definition of TV and constructs the competing gate means on 4,096 phases. Both [numerical divergence maxima](results/spectral.txt) fall below the analytic bounds. The phase grid tests the calculation without proving the continuous claim. The random seed is fixed. Identical pseudo-random output across arbitrary library versions is not assumed.
